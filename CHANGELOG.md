@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.30.0
+
+- 2026-12-27 (b92fe0f): feat(ui): PlÃ¼ndern und Handeln ermÃ¶glichen
+
 ## SemVer v0.29.0
 
-- 2026-12-27 (2b4eb43): feat(ui): Taschenregistratur fÃ¼r Aufgaben und Rasten Ã¶ffnen
+- 2026-12-27 (2a0b0a7): feat(ui): Taschenregistratur fÃ¼r Aufgaben und Rasten Ã¶ffnen
 
 ## SemVer v0.28.0
 
