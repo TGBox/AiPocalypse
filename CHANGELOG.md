@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.13.0
+
+- 2026-12-27 (7980f79): feat(story): Vorspann, Kampftexte und sechs Enden schreiben
+
 ## SemVer v0.12.0
 
-- 2026-12-27 (89e1107): feat(city): Stadtplan mit Orten und Begegnungen anlegen
+- 2026-12-27 (055d2c6): feat(city): Stadtplan mit Orten und Begegnungen anlegen
 
 ## SemVer v0.11.0
 
