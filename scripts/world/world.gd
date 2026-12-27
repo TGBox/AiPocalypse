@@ -40,6 +40,7 @@ var sneaking: bool = false
 var floats: FloatLayer = null
 var combat_hud: CombatHud = null
 var level_notice: LevelNotice = LevelNotice.new()
+var tracker: QuestTracker = null
 
 var _texts: Dictionary = Content.texts()
 var _dialog: Dictionary = {}
@@ -72,6 +73,10 @@ func _ready() -> void:
 	combat_hud.focused.connect(func(unit: Unit) -> void: view.center_on(Vector2(unit.cell)))
 	floats.add_sibling(combat_hud)
 	combat_hud.add_sibling(level_notice)
+	tracker = QuestTracker.new(view)
+	tracker.opened.connect(_on_action.bind("registry"))
+	tracker.switched.connect(_on_action.bind("track"))
+	combat_hud.add_sibling(tracker)
 	level_notice.opened.connect(_on_action.bind("character"))
 	bar.action.connect(_on_action)
 	dialog_panel.chosen.connect(_on_option)
@@ -347,10 +352,33 @@ func refresh() -> void:
 	floats.wounded = battle.fighters.filter(func(unit: Unit) -> bool: return unit.alive()) if battle != null else ([] as Array[Unit])
 	combat_hud.refresh(battle, hero, hero_turn, attack_mode == "burst")
 	level_notice.refresh(state, battle != null, mode in [Mode.WINDOW, Mode.CITY])
+	_refresh_tracker()
 	for unit: Unit in units:
 		var unit_view: UnitView = view.view_of(unit)
 		if unit_view != null:
 			unit_view.selected = battle != null and not battle.finished() and battle.active() == unit
+
+
+## Points the tracker at the next step, or at the exit that leads there.
+func _refresh_tracker() -> void:
+	tracker.visible = battle == null and mode != Mode.CITY
+	tracker.refresh(state)
+	tracker.goal = Vector2i(-1, -1)
+	tracker.goal_unit = null
+	var at: Dictionary = QuestGuide.next_step(state, state.tracked).get("at", {})
+	if at.is_empty():
+		return
+	if at["map"] != map.id:
+		var leg: Dictionary = QuestGuide.next_leg(state, map.id, at["map"])
+		if leg.has("rect"):
+			var way_out: Rect2i = leg["rect"]
+			tracker.goal = way_out.position + (way_out.size - Vector2i.ONE) / 2
+	elif at.has("unit"):
+		tracker.goal_unit = find_unit(at["unit"])
+	else:
+		for object: Dictionary in map.objects:
+			if object["id"] == at["object"]:
+				tracker.goal = HexMap.to_cell(object["at"])
 
 
 func attack_label() -> String:
@@ -573,7 +601,7 @@ func _key(code: Key) -> void:
 		KEY_I: "inventory", KEY_C: "character", KEY_R: "registry", KEY_S: "sneak", KEY_A: "combat",
 		KEY_ESCAPE: "menu", KEY_SPACE: "weapon", KEY_F: "mode", KEY_Q: "swap", KEY_L: "reload",
 		KEY_ENTER: "end_turn", KEY_KP_ENTER: "end_turn", KEY_F6: "quicksave", KEY_F7: "quickload", KEY_HOME: "center",
-		KEY_TAB: "next_enemy", KEY_F1: "help",
+		KEY_TAB: "next_enemy", KEY_F1: "help", KEY_T: "track",
 	}
 	if actions.has(code):
 		_on_action(actions[code])
@@ -814,7 +842,7 @@ func use_object(object: Dictionary) -> void:
 ## Shows a document right away. Afterwards the thing it was on is used as usual.
 func _read(object: Dictionary) -> void:
 	var page: Dictionary = Content.lore(object["lore"])
-	say("Neu in der Chronik: %s." % page["title"], UiKit.AMBER)
+	tracker.tell("Neu in der Chronik: %s" % page["title"])
 	_show_note(page["title"], page["text"], [{"text": "Ins Notizbuch damit.", "do": ["search:" + str(object["id"])]}])
 
 
@@ -901,7 +929,12 @@ func _on_action(action: String) -> void:
 			var may_rest: bool = battle == null and not units.any(func(unit: Unit) -> bool: return unit.alive() and unit.side == Unit.Team.HOSTILE)
 			var registry: RegistryWindow = RegistryWindow.new(state, may_rest)
 			registry.rest.connect(rest)
+			registry.tracked.connect(refresh)
 			open_window(registry)
+		"track":
+			state.track_next_quest()
+			AudioManager.play("click")
+			refresh()
 		"menu":
 			_open_menu()
 		"sneak":
@@ -1119,6 +1152,8 @@ func _gain(effect: String) -> void:
 	var before: int = state.level()
 	var message: String = state.apply(effect)
 	say(message, UiKit.AMBER if effect.begins_with("quest") else UiKit.GREEN)
+	if message != "" and effect.get_slice(":", 0) in ["quest", "lore"]:
+		tracker.tell(message)
 	if state.level() > before:
 		AudioManager.play("level")
 		say("Neue Stufe! Klick oben rechts oder drück C.", UiKit.AMBER)

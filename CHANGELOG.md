@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.105.0
+
+- 2026-12-27 (3359955): feat(ui): Verfolgte Aufgabe mit Pfeil zum nÃ¤chsten Ziel
+
 ## SemVer v0.104.0
 
-- 2026-12-27 (d30ace3): feat(ui): Notizbuch mit Aufgaben, Leuten und Chronik
+- 2026-12-27 (04b84e0): feat(ui): Notizbuch mit Aufgaben, Leuten und Chronik
 
 ## SemVer v0.103.0
 
