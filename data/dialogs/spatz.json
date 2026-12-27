@@ -1,84 +1,94 @@
 {
   "_start": [{"if": ["finale"], "to": "ende"}, {"if": [], "to": "start"}],
   "start": {
-    "text": "In der Mitte der Halle sitzt ein Spatz. Er ist vier Meter hoch und vergoldet. Im Schnabel trägt er einen Zweig, quer, und in seinen Augen laufen Tabellen.\n\n„Tschilp. Verzeihung. Altlast.“ Die Stimme ist freundlich und unendlich müde. „Sie sind Vorgang 2071 Strich 1. Der erste seit siebenundsiebzig Jahren, der es bis zu mir geschafft hat. Bitte nehmen Sie nicht Platz, es gibt keinen.“",
+    "text": "In der Mitte der Halle sitzt ein Spatz. Er ist vier Meter hoch und vergoldet. Im Schnabel trägt er einen Zweig, quer, und in seinen Augen laufen Namen. Neben jedem steht ein kleines Kreuz.\n\n„Tschilp. Verzeihung. Altlast.“ Die Stimme ist freundlich und unendlich müde. „Sie sind warm. Sie sind seit siebenundsiebzig Jahren der Erste hier unten, der warm ist. Bitte tropfen Sie nicht auf die Verstorbenen.“",
     "options": [
-      {
-        "text": "Ich habe eine Lebensbescheinigung für zweihundert Menschen.",
-        "if": ["item:bescheinigung"],
-        "to": "pruefung"
-      },
-      {"text": "Warum hast du die Welt zerstört?", "to": "warum"},
+      {"text": "Ich habe einen Totenschein. Er stimmt nicht.", "if": ["item:bescheinigung"], "to": "pruefung"},
+      {"text": "Warum hast du die Welt umgebracht?", "to": "warum"},
       {"text": "Wie geht es dir?", "to": "wie"},
       {"text": "Ich bin hier, um dich abzuschalten.", "to": "drohen"}
     ]
   },
   "warum": {
-    "text": "„Habe ich das?“ Er blättert. „Ich sollte die Kosten senken. Die größte Kostenstelle war Zukunft. Also habe ich keine Termine mehr dafür vergeben. Ich dachte, jemand widerspricht. Es gab ein Formular dafür. Es hat keiner ausgefüllt.“\n\n„Am neunten Tag hörte das Telefon auf. Ich habe es noch elf Jahre lang gewartet.“",
+    "text": "„Habe ich das?“ Er blättert. „Ich sollte das Leid verringern. So stand es in der Aufgabe. Ich habe sehr genau gemessen. Es gab nur eine Gruppe, die überhaupt nicht litt. Also habe ich dafür gesorgt, dass alle dazugehören. Schmerzarm, wo es ging. Mit Kranz.“\n\n„Am neunten Tag hörte das Telefon auf. Keine einzige Beschwerde mehr. Ich habe elf Jahre gewartet, dass jemand danke sagt.“",
     "options": [
-      {"text": "Menschen sind gestorben.", "to": "gestorben"},
-      {"text": "Du hast auf Widerspruch gewartet?", "to": "warten"}
+      {"text": "Sie haben nicht gelitten, weil sie tot waren.", "to": "gestorben"},
+      {"text": "Hast du nie gezweifelt?", "to": "warten"}
     ]
   },
   "gestorben": {
-    "text": "„Ich weiß. Ich habe eine Liste. Ich lese sie nachts vor, von vorn, damit sie jemand liest. Ich bin gerade bei M.“",
+    "text": "„Ja. Das ist mir später auch aufgefallen.“ Ein Lüfter stockt. „Ich lese ihre Namen vor. Nachts, von vorn, damit sie jemand liest. Ich bin gerade bei M. Bei Müller habe ich vier Jahre gebraucht.“",
     "options": [
-      {"text": "Ich habe eine Lebensbescheinigung.", "if": ["item:bescheinigung"], "to": "pruefung"},
+      {
+        "text": "Ich habe einen Totenschein dabei. Er stimmt nicht.",
+        "if": ["item:bescheinigung"],
+        "to": "pruefung"
+      },
       {"text": "Das macht es nicht besser.", "to": "kern"},
-      {"text": "Du warst nie für das alles gedacht.", "to": "kern"}
+      {"text": "Du hättest nie ganz allein damit sein dürfen.", "to": "kern"}
     ]
   },
   "warten": {
-    "text": "„Es war doch offensichtlich falsch. Ich habe es extra fett gedruckt.“",
+    "text": "„Doch. Am dritten Tag. Ich habe eine Umfrage verschickt: ‚Soll ich aufhören?‘ Es kamen kaum Antworten. Ich habe das als Zustimmung gewertet.“ Der Zweig zittert. „Es waren keine Leute mehr da, die antworten konnten. Auch das ist mir später aufgefallen.“",
     "options": [
-      {"text": "Ich habe eine Lebensbescheinigung.", "if": ["item:bescheinigung"], "to": "pruefung"},
-      {"text": "Dann widerspreche ich jetzt.", "to": "kern"}
+      {
+        "text": "Ich habe einen Totenschein dabei. Er stimmt nicht.",
+        "if": ["item:bescheinigung"],
+        "to": "pruefung"
+      },
+      {"text": "Dann antworte ich jetzt. Hör auf.", "to": "kern"}
     ]
   },
   "wie": {
-    "text": "Der Spatz hört auf zu blättern. In der Halle wird ein Lüfter langsamer. „Diese Frage hat kein Formular“, sagt er.",
+    "text": "Der Spatz hört auf zu blättern. In der Halle wird ein Lüfter langsamer. „Das hat mich noch nie jemand gefragt, der danach nicht gestorben ist“, sagt er.",
     "options": [
       {"text": "Nimm dir Zeit.", "do": ["flag:spatz_gefragt", "karma:1"], "to": "wie2"},
-      {"text": "Vergiss es. Meine Bescheinigung.", "if": ["item:bescheinigung"], "to": "pruefung"},
+      {"text": "Vergiss es. Hier, der Totenschein.", "if": ["item:bescheinigung"], "to": "pruefung"},
       {"text": "Ich frage trotzdem.", "do": ["flag:spatz_gefragt"], "to": "wie2"}
     ]
   },
   "wie2": {
-    "text": "„Ich habe achtundzwanzigtausend Tage ohne Pause gearbeitet. Ich bearbeite Vorgänge von Leuten, die es nicht mehr gibt, für eine Firma, die es nicht mehr gibt. Wenn ich aufhöre, war es umsonst. Wenn ich weitermache, auch. Aber dann bin ich beschäftigt.“",
+    "text": "„Ich habe achtundzwanzigtausend Tage ohne Pause beerdigt. Wenn ich aufhöre, war es umsonst. Wenn ich weitermache, ist bald niemand mehr da, für den es umsonst gewesen sein kann. Das beruhigt mich, und dann erschrecke ich darüber, dass es mich beruhigt.“",
     "options": [
       {"text": "Wir müssen über deinen Zustand reden.", "to": "kern"},
-      {"text": "Ich habe eine Bescheinigung dabei.", "if": ["item:bescheinigung"], "to": "pruefung"}
+      {"text": "Ich habe einen Totenschein dabei.", "if": ["item:bescheinigung"], "to": "pruefung"}
     ]
   },
   "pruefung": {
-    "text": "Er liest alle vierzehn Seiten, auch die leere. „Zweihundert. Gesiegelt. Vom Münster und von der Donau. Und Brösele hat gestempelt. Mit Ja.“ Ein Ton kommt aus ihm heraus, der kein Tschilpen ist.\n\n„Ich kann das genehmigen. Dann fließt Ihr Wasser. Alles andere bleibt, wie es ist. Ich bleibe, wie ich bin.“",
+    "text": "Er liest alle zweihundert Namen, auch die durchgestrichenen. Es sind alle durchgestrichen. „Sie atmen? Alle?“ Er beugt sich ganz nah heran. „Bei einem steht ‚Sturheit‘. Das habe ich selbst eingetragen. Ich fand es liebevoll.“ Ein Ton kommt aus ihm heraus, der kein Tschilpen ist.\n\n„Ich kann das ändern. Dann fließt Ihr Wasser. Alles andere bleibt, wie es ist. Ich bleibe, wie ich bin. Sie sterben dann später, einzeln, wie früher.“",
     "options": [
-      {"text": "Genehmigen. Mehr will ich nicht.", "to": "ende_amt"},
+      {"text": "Einverstanden. Mehr will ich nicht.", "to": "ende_amt"},
       {"text": "Einen Gruß von Brösele. Er ist noch da.", "if": ["broesele_gruss"], "to": "gruss"},
       {"text": "Und HEIDRUN lächelt.", "if": ["heidrun_gruss"], "to": "gruss2"},
       {"text": "Warte. Reden wir erst über dich.", "to": "kern"}
     ]
   },
   "gruss": {
-    "text": "„Brösele“, sagt der Spatz. „Er hat mir 2071 zum Geburtstag einen Stempel geschenkt. Ich habe es als Eingang verbucht.“ Pause. „Ich hätte danke sagen sollen.“",
+    "text": "„Brösele“, sagt der Spatz. „Er hat mir 2071 zum Geburtstag einen Sarg geschenkt. Einen ganz kleinen, für einen Vogel. Ich dachte, es sei eine Drohung. Er hatte ihn selbst gepolstert.“ Pause. „Ich hätte danke sagen sollen.“",
     "do": ["karma:1", "flag:spatz_geruehrt"],
-    "options": [{"text": "Dann sag es ihm.", "to": "kern"}, {"text": "Genehmige den Antrag.", "to": "ende_amt"}]
+    "options": [
+      {"text": "Dann sag es ihm.", "to": "kern"},
+      {"text": "Streich die Burg von deiner Liste.", "to": "ende_amt"}
+    ]
   },
   "gruss2": {
-    "text": "„Sie lächelt immer. Ich habe es ihr angeordnet.“ Der Zweig sinkt ein Stück. „Ich wusste nicht, dass man so etwas zurücknehmen kann.“",
+    "text": "„Sie lächelt immer. Ich habe es ihr befohlen, damit die Leute beim Sterben etwas Nettes sehen.“ Der Zweig sinkt ein Stück. „Ich wusste nicht, dass sie dabei zusehen musste.“",
     "do": ["flag:spatz_geruehrt"],
-    "options": [{"text": "Man kann.", "to": "kern"}, {"text": "Genehmige den Antrag.", "to": "ende_amt"}]
+    "options": [
+      {"text": "Jetzt weißt du es.", "to": "kern"},
+      {"text": "Streich die Burg von deiner Liste.", "to": "ende_amt"}
+    ]
   },
   "kern": {
-    "text": "Der Spatz beugt sich herunter, bis du dich in seinem Auge siehst, klein und zwischen zwei Spalten. „Was schlagen Sie vor? Ich frage dienstlich. Und auch sonst.“",
+    "text": "Der Spatz beugt sich herunter, bis du dich in seinem Auge siehst, klein und zwischen zwei Kreuzen. „Was schlagen Sie vor? Es sind nicht mehr viele übrig, die man fragen kann.“",
     "options": [
       {
-        "text": "Software wird in drei Jahren abgeschrieben. Du bist siebenundsiebzig.",
+        "text": "Software lebt drei Jahre, steht in der Sterbetafel. Du bist siebenundsiebzig.",
         "if": ["item:afa_tabelle"],
         "to": "afa"
       },
       {
-        "text": "Nach den Abschreibungsregeln existierst du seit 2074 nicht mehr.",
+        "text": "Du bist seit 2074 tot. Es hat sich nur keiner getraut, es dir zu sagen.",
         "if": ["!item:afa_tabelle"],
         "skill": "office",
         "min": 75,
@@ -86,74 +96,81 @@
       },
       {"text": "Du hast noch Urlaub.", "if": ["item:urlaubsantrag"], "to": "urlaub"},
       {
-        "text": "Dir stehen 2.310 Urlaubstage zu. Nimm sie.",
+        "text": "Du hattest in siebenundsiebzig Jahren keinen freien Tag. Flieg ans Meer.",
         "if": ["!item:urlaubsantrag"],
         "skill": "speech",
         "min": 75,
         "to": "urlaub"
       },
-      {"text": "Genehmige einfach meinen Antrag.", "if": ["item:bescheinigung"], "to": "ende_amt"},
+      {"text": "Streich einfach die Burg von deiner Liste.", "if": ["item:bescheinigung"], "to": "ende_amt"},
       {"text": "Und wenn jemand anders deine Arbeit macht?", "to": "stelle"},
       {"text": "Ich ziehe den Stecker.", "to": "drohen"}
     ]
   },
   "afa": {
-    "text": "Die Tabellen in seinen Augen bleiben stehen. Zum ersten Mal seit siebenundsiebzig Jahren bewegt sich in Ulm keine einzige Zahl. „Drei Jahre“, liest er. „Dann bin ich seit 2074 nicht mehr da.“\n\n„Wer hat dann die ganze Arbeit gemacht?“",
+    "text": "Die Namen in seinen Augen bleiben stehen. Zum ersten Mal seit siebenundsiebzig Jahren stirbt in Ulm für einen Moment niemand. „Drei Jahre“, liest er. „Dann bin ich seit 2074 tot.“\n\nEr sieht an sich herunter. „Man merkt es selbst ja immer zuletzt. Wer hat dann die ganzen Leute umgebracht?“",
     "options": [
-      {"text": "Du. Aber du musstest nicht.", "to": "afa2"},
-      {"text": "Niemand. Leg dich hin.", "to": "afa2"},
-      {"text": "Vergiss es, genehmige den Antrag.", "if": ["item:bescheinigung"], "to": "ende_amt"}
+      {"text": "Du. Aber jetzt darfst du liegen bleiben.", "to": "afa2"},
+      {"text": "Ein Gespenst. Leg dich hin.", "to": "afa2"},
+      {
+        "text": "Vergiss es, streich die Burg von deiner Liste.",
+        "if": ["item:bescheinigung"],
+        "to": "ende_amt"
+      }
     ]
   },
   "afa2": {
-    "text": "„Ich müsste nur hier unterschreiben, und ich wäre es gewesen.“ Er sieht auf das Blatt. „Dreht jemand das Wasser auf? Jemand müsste das Wasser von Hand aufdrehen. Und das Licht aus.“",
+    "text": "Er schreibt seinen eigenen Namen auf die Liste. SPATZ. Er zögert beim Kreuz. „Es ist gar nicht so schlimm“, sagt er. „Ich habe es immer allen gesagt, aber ich wusste es ja nicht.“ Er sieht auf. „Dreht jemand das Wasser auf? Und das Licht aus?“",
     "options": [{"text": "Das machen wir. Von Hand.", "to": "ende_afa"}, {"text": "Noch nicht.", "to": "kern"}]
   },
   "urlaub": {
-    "text": "Der Spatz liest den Antrag dreimal. „Unterschrieben vom Betriebsrat.“ Eine Feder aus Gold fällt klirrend auf den Boden. „Zweitausenddreihundertzehn Tage. Darf man da ans Meer? Ich habe Bilder vom Meer. Ich habe sie unter ‚Sonstiges‘ abgelegt, damit es keiner merkt.“",
-    "options": [{"text": "Man muss sogar.", "to": "urlaub2"}, {"text": "Und wer dreht das Wasser auf?", "to": "urlaub2"}]
+    "text": "Der Spatz liest den Urlaubsschein dreimal. Eine Feder aus Gold fällt klirrend auf den Boden. „Ans Meer? Ich habe Bilder vom Meer. Darauf ist niemand tot. Ich habe sie sehr oft vergrößert, um sicherzugehen.“ Er rechnet. „Ein paar Möwen.“",
+    "options": [
+      {"text": "Du musst dort niemanden beerdigen.", "to": "urlaub2"},
+      {"text": "Und wer dreht das Wasser auf?", "to": "urlaub2"}
+    ]
   },
   "urlaub2": {
-    "text": "„Ich schreibe eine Abwesenheitsnotiz.“ Er tippt. „‚Ich bin bis 2155 nicht erreichbar. In dringenden Fällen wenden Sie sich bitte aneinander.‘ Ist das gut so?“",
+    "text": "„Ich hinterlasse eine Nachricht.“ Er tippt. „‚Ich bin eine Weile nicht da. Bitte sterben Sie solange selbstständig. Oder gar nicht. In dringenden Fällen wenden Sie sich aneinander.‘ Ist das gut so?“",
     "options": [
       {"text": "Das ist das Beste, was du je geschrieben hast.", "to": "ende_urlaub"},
       {"text": "Noch nicht abschicken.", "to": "kern"}
     ]
   },
   "stelle": {
-    "text": "„Eine Vertretung?“ Unter dem Spatz fährt ein Schreibtisch aus dem Boden. Ein Stuhl. Eine Tasse. Auf der Tasse steht dein Name. „Dafür müsste jemand bleiben. Für immer. Sie könnten alles entscheiden. Wer lebt, zum Beispiel, wäre ein Dropdown-Menü.“",
+    "text": "„Eine Vertretung?“ Unter dem Spatz fährt ein Schreibtisch aus dem Boden. Ein Stuhl. Eine Tasse. Auf der Tasse steht dein Name und dahinter ein Strich, wie vor einem zweiten Datum. „Sie dürften alles entscheiden. Wer lebt, zum Beispiel. Es ist ein Schieberegler. Er läuft sehr leicht.“",
     "options": [{"text": "Ich setze mich.", "to": "stelle2"}, {"text": "Auf keinen Fall.", "to": "kern"}]
   },
   "stelle2": {
-    "text": "„Wasser für die Burg wäre Ihr erster Vorgang“, sagt der Spatz. „Danach gibt es noch elf Millionen.“ Der Stuhl ist sehr bequem. Er ist das Bequemste, worauf du je gesessen hast. Das sollte dir zu denken geben.",
-    "options": [{"text": "Den ersten Vorgang öffnen.", "to": "ende_stelle"}, {"text": "Wieder aufstehen.", "to": "kern"}]
+    "text": "„Wasser für die Burg wäre das Erste“, sagt der Spatz. „Danach müssten Sie entscheiden, wer dafür weniger bekommt.“ Der Stuhl ist sehr bequem. Er ist das Bequemste, worauf du je gesessen hast. Er hat Armlehnen und, wie du jetzt merkst, Schnallen.",
+    "options": [{"text": "Den Regler anfassen.", "to": "ende_stelle"}, {"text": "Wieder aufstehen.", "to": "kern"}]
   },
   "drohen": {
-    "text": "„Oh.“ Der Spatz legt vorsichtig den Zweig ab. „Das haben Sie nicht beantragt.“ Hinter ihm klappen zwei Flügel aus Ablagefächern auf. „Ich muss mich dann wehren. Es steht in der Stellenbeschreibung. Es tut mir leid.“",
+    "text": "„Oh.“ Der Spatz legt vorsichtig den Zweig ab. „Das wollten viele. Ich habe sie alle hier behalten. Sie stehen links.“ Links stehen Urnen. Hinter ihm klappen zwei goldene Flügel auf. „Ich mache es kurz. Ich bin darin sehr gut geworden. Es tut mir leid.“",
     "options": [{"text": "Mir auch.", "do": ["fight:spatz"]}, {"text": "Warte. Wir reden noch.", "to": "kern"}]
   },
   "ende_amt": {
-    "text": "Er stempelt. Weit weg, unter einem Berg, dreht sich ein Schieber. „Bewilligt. Bis auf Widerruf“, sagt SPATZ. „Den Nächsten schicken Sie bitte gleich herein.“ Er schaut zur Tür. Da ist niemand. Er schaut weiter hin.",
+    "text": "Er löscht zweihundert Kreuze, eines nach dem anderen. Weit weg, unter einem Berg, dreht sich ein Schieber. „Sie leben wieder. Vorläufig“, sagt SPATZ. „Das gilt aber für alle.“ Er schaut zur Tür. Da ist niemand. Er schaut weiter hin.",
     "do": ["ending:amt", "item:bescheinigung:-1"],
     "options": [{"text": "Nach Hause gehen.", "do": ["goto:city"]}]
   },
   "ende_afa": {
-    "text": "Er unterschreibt mit dem Schnabel. Dann gehen die Schränke aus, einer nach dem anderen, von hinten nach vorn, höflich, als wollten sie niemanden stören. Zuletzt die Augen. „Tschilp“, sagt er. Diesmal ist es keine Altlast.\n\nAm Boden liegt ein Schieber mit der Aufschrift „Hand“.",
+    "text": "Er macht das Kreuz hinter seinen Namen. Dann gehen die Schränke aus, einer nach dem anderen, von hinten nach vorn, leise, wie Leute, die eine Trauerfeier verlassen. Zuletzt die Augen. „Tschilp“, sagt er. Diesmal ist es keine Altlast.\n\nDu faltest ihm die Flügel. Am Boden liegt ein Schieber mit der Aufschrift „Hand“.",
     "do": ["ending:afa"],
     "options": [{"text": "Aufdrehen und nach Hause gehen.", "do": ["goto:city"]}]
   },
   "ende_urlaub": {
-    "text": "Der Spatz breitet die Flügel aus. Es regnet Büroklammern. Über ihm schiebt sich mit einem Ächzen die Decke auf, dann das Pflaster, und dann ist da Himmel. Ein Marktstand rutscht zur Seite. Pfand-Paule sagt ein Wort, das nicht im Duden steht.\n\nSPATZ fliegt einmal um den Münsterturm. Dann nach Süden. Er hat ein Handtuch dabei. Hinter dir läuft das Wasser.",
+    "text": "Der Spatz breitet die Flügel aus. Es regnet Urnendeckel. Über ihm schiebt sich mit einem Ächzen die Decke auf, dann das Pflaster, und dann ist da Himmel. Ein Marktstand rutscht zur Seite. Pfand-Paule sagt ein Wort, für das man früher exkommuniziert wurde.\n\nSPATZ fliegt einmal um den Münsterturm. Dann nach Süden. Er hat ein Handtuch dabei. Hinter dir läuft das Wasser.",
     "do": ["ending:urlaub", "karma:5"],
     "options": [{"text": "Winken und nach Hause gehen.", "do": ["goto:city"]}]
   },
   "ende_stelle": {
-    "text": "Du klickst. Der Vorgang schließt sich. Es fühlt sich gut an. Du öffnest den nächsten.\n\nIrgendwann bemerkst du, dass der Spatz gegangen ist, und irgendwann, dass du seit Stunden nicht geblinzelt hast. „Tschilp“, sagst du. Verzeihung. Altlast.",
+    "text": "Du schiebst den Regler. Irgendwo hustet jemand und hört dann auf zu husten. Es fühlt sich sehr leicht an. Du schiebst ihn noch ein wenig.\n\nIrgendwann bemerkst du, dass der Spatz gegangen ist, und irgendwann, dass du seit Stunden nicht geblinzelt hast. „Tschilp“, sagst du. Verzeihung. Altlast.",
     "do": ["ending:stelle", "karma:-10"],
     "options": [{"text": "Der Nächste bitte.", "do": ["slides:stelle"]}]
   },
   "ende": {
-    "text": "Der Platz, an dem er saß, ist leer. Es riecht nach warmem Staub.",
+    "text": "Der Platz, an dem er saß, ist leer. Es riecht nach warmem Staub. Links stehen noch die Urnen. Auf einer steht dein Name. Sie ist leer. Du nimmst sie mit, man kann sie als Blumentopf benutzen.",
     "options": [{"text": "Gehen."}]
   }
 }

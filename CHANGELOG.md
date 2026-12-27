@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.53.0
+
+- 2026-12-27 (7e12be7): feat(dialog): SPATZ will Leid verringern statt Kosten
+
 ## SemVer v0.52.0
 
-- 2026-12-27 (2022870): feat(dialog): Fischerviertel mit SÃ¤rgen in der Wurst
+- 2026-12-27 (833534e): feat(dialog): Fischerviertel mit SÃ¤rgen in der Wurst
 
 ## SemVer v0.51.0
 
