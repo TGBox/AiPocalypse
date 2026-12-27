@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.145.0
+
+- 2026-12-27 (6806a82): feat(ui): PortrÃ¤ts mit Frisuren, HÃ¼ten und Kleidung, dazu Keiler, Dackel und Wasserfrau
+
 ## SemVer v0.144.0
 
-- 2026-12-27 (f74cbf8): feat(data): Aussehen fÃ¼r alle 61 Leute und die drei Helden
+- 2026-12-27 (5f3cea7): feat(data): Aussehen fÃ¼r alle 61 Leute und die drei Helden
 
 ## SemVer v0.143.0
 
