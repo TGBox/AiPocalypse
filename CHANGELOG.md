@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.89.0
+
+- 2026-12-27 (b9f6d09): feat(ui): Werte von Waffen und Kleidung als Kacheln mit Vergleich
+
 ## SemVer v0.88.0
 
-- 2026-12-27 (be1fc80): feat(ui): GegenstÃ¤nde filtern und sortieren
+- 2026-12-27 (8b42979): feat(ui): GegenstÃ¤nde filtern und sortieren
 
 ## SemVer v0.87.0
 
