@@ -1,0 +1,43 @@
+{
+  "_start": [{"if": ["gina_kennt"], "to": "wieder"}, {"if": [], "to": "start"}],
+  "start": {
+    "text": "„Finger weg von Fach vier!“, ruft eine Frau mit Eislöffel. „Das ist mein Nonno. Gina Fiorentino, Eiscafé Dolomiti, dritte Generation. Er ist die erste.“",
+    "do": ["flag:gina_kennt"],
+    "options": [
+      {"text": "Warum liegt er im Eisautomaten?", "to": "warum"},
+      {"text": "Welche Sorten gibt es?", "to": "sorten"},
+      {"text": "Schon gut."}
+    ]
+  },
+  "warum": {
+    "text": "„Weil der Strom hält. Alles in Ulm ist ausgefallen, nur der Automat nicht. SPATZ hat ihn nicht abgeschaltet.“ Sie wischt über das Glas. „Nonno hat ihm damals ein Eis geschenkt. Dem Computer. Am Tag der offenen Tür. Der Einzige, der ihn gefragt hat, welche Sorte er mag.“",
+    "options": [
+      {"text": "Und welche mochte er?", "to": "sorte"},
+      {"text": "Dann läuft das Eis bis heute seinetwegen.", "do": ["xp:20"]}
+    ]
+  },
+  "sorte": {
+    "text": "„Er hat drei Tage gerechnet und dann geschrieben: ‚Ich weiß es nicht. Darf ich trotzdem wiederkommen?‘“ Gina schaut den Automaten an. „Ein paar Wochen später war die Welt tot. Aber unser Eis ist nie geschmolzen.“",
+    "do": ["lore:eis"],
+    "options": [{"text": "Welche Sorten gibt es?", "to": "sorten"}, {"text": "Danke für die Geschichte."}]
+  },
+  "sorten": {
+    "text": "„Vanille, Schoko, Stracciatella. Alles von 2071. Es schmeckt nach nichts mehr, aber die Kälte ist frisch.“",
+    "options": [
+      {
+        "text": "Eine Kugel, bitte.",
+        "price": 2,
+        "do": ["heal:4", "say:Du schmeckst Kälte, Staub und einen sehr fernen Sommer."]
+      },
+      {"text": "Ein andermal."}
+    ]
+  },
+  "wieder": {
+    "text": "„Nonno hat heute wieder diesen Blick“, sagt Gina. „Er hat ihn seit 2093.“",
+    "options": [
+      {"text": "Welche Sorten gibt es?", "to": "sorten"},
+      {"text": "Warum liegt er im Automaten?", "to": "warum"},
+      {"text": "Ciao, Gina."}
+    ]
+  }
+}

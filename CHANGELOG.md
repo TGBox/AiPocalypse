@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.99.0
+
+- 2026-12-27 (b8876f4): feat(dialog): Leute in HirschstraÃŸe und Bahnhof
+
 ## SemVer v0.98.0
 
-- 2026-12-27 (53621e0): feat(dialog): Leute auf dem MÃ¼nsterplatz erzÃ¤hlen ihre Geschichten
+- 2026-12-27 (f7d6764): feat(dialog): Leute auf dem MÃ¼nsterplatz erzÃ¤hlen ihre Geschichten
 
 ## SemVer v0.97.0
 

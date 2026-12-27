@@ -1,0 +1,28 @@
+{
+  "start": {
+    "text": "Ein junger Mann hält dir einen Stempel an die Stirn, bevor du etwas sagen kannst. „Basti Krumm, Haltbarkeitsprüfer. Darf ich? Ein Blick, ein Datum, ein Bon.“",
+    "options": [
+      {"text": "Einen Bon für mein Datum.", "price": 1, "to": "datum"},
+      {"text": "Woher willst du das wissen?", "to": "woher"},
+      {"text": "Nimm das weg."}
+    ]
+  },
+  "datum": {
+    "text": "Er riecht an dir, drückt zweimal auf deinen Bauch und kippt dich leicht zur Seite. „Mindestens haltbar bis: siehe Unterseite.“ Er schaut nach. „Verwischt. Das ist gut. Das haben sonst nur Honig und Politiker.“",
+    "options": [{"text": "Beruhigend."}, {"text": "Woher weißt du das alles?", "to": "woher"}]
+  },
+  "woher": {
+    "text": "„Ich habe im Supermarkt gelernt. Also, ich bin darin geboren. Meine Familie hat zwanzig Jahre in Gang sieben gelebt, Konserven und Haustierbedarf.“ Er wird ernst. „Als die letzte Dose weg war, hat Papa auf jeden von uns ein Datum geklebt. Damit es gerecht zugeht. Meins war das hinterste.“",
+    "options": [{"text": "Und die anderen?", "to": "andere"}, {"text": "Ich gehe dann mal."}]
+  },
+  "andere": {
+    "text": "„Abgelaufen.“ Er dreht den Stempel in der Hand. „Seitdem sage ich allen ein schönes, spätes Datum. Sie dürfen mich ruhig fragen, ob das stimmt. Aber dann kostet es fünf.“",
+    "do": ["karma:1"],
+    "options": [{"text": "Ich frage lieber nicht."}, {"text": "Hier sind fünf. Stimmt es?", "price": 5, "to": "stimmt"}]
+  },
+  "stimmt": {
+    "text": "„Nein“, sagt Basti. „Aber die Leute gehen danach aufrechter. Und wer aufrecht geht, stolpert seltener über die, die schon liegen.“",
+    "do": ["xp:25"],
+    "options": [{"text": "Das ist es wert."}]
+  }
+}
