@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.11.0
+
+- 2026-12-27 (37e5551): feat(shops): HÃ¤ndler und ihre VorrÃ¤te anlegen
+
 ## SemVer v0.10.0
 
-- 2026-12-27 (7493b31): feat(quests): Aufgaben rund um das Wasser beschreiben
+- 2026-12-27 (28f606b): feat(quests): Aufgaben rund um das Wasser beschreiben
 
 ## SemVer v0.9.0
 

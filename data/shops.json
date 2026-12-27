@@ -1,0 +1,44 @@
+{
+  "paule": {
+    "name": "Pfand-Paule",
+    "stock": {
+      "pfandbon": 120,
+      "wundspray": 5,
+      "vesper": 4,
+      "maultasche": 3,
+      "muni_klammern": 60,
+      "muni_naegel": 40,
+      "muni_schrot": 10,
+      "akku": 8,
+      "nagelgewehr": 1,
+      "fristlose": 1,
+      "spaetzlepresse": 1,
+      "lodenmantel": 1,
+      "werkzeug": 1,
+      "buch_waffen": 1,
+      "dackelherz": 1
+    }
+  },
+  "doktor": {"name": "Doktor Schupf", "stock": {"pfandbon": 60, "wundspray": 10, "kaffee": 3, "most": 4}},
+  "schachtel": {
+    "name": "Zunft der Fischer",
+    "stock": {
+      "pfandbon": 160,
+      "muni_klammern": 50,
+      "muni_schrot": 20,
+      "muni_naegel": 50,
+      "akku": 12,
+      "langhefter": 1,
+      "stromabnehmer": 1,
+      "aussendienstweste": 1,
+      "pruefgeraet": 1,
+      "maultasche": 4,
+      "wundspray": 4
+    }
+  },
+  "wirt": {
+    "name": "Zum Schiefen Haus",
+    "stock": {"pfandbon": 70, "most": 8, "maultasche": 6, "vesper": 6, "kaffee": 2, "buch_amt": 1}
+  },
+  "lager": {"name": "Lager der Burg", "stock": {"pfandbon": 30, "wundspray": 3, "muni_klammern": 40, "vesper": 3}}
+}
