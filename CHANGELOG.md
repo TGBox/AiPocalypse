@@ -2,7 +2,8 @@
 
 ## SemVer v0.137.0
 
-- 2026-12-27 (2b406af): feat(audio): Musik aus Noten mit Zither, Akkordeon und Tuba spielen
+- 2026-12-27 (8689945): test(audio): Noten, TaktlÃ¤ngen und nahtlose Schleifen prÃ¼fen
+- 2026-12-27 (4151315): feat(audio): Musik aus Noten mit Zither, Akkordeon und Tuba spielen
 
 ## SemVer v0.136.0
 

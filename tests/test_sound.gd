@@ -24,3 +24,43 @@ func test_sounds_are_soft_at_both_ends_and_never_clip() -> bool:
 			push_error("%s: peak %.2f" % [id, highest])
 			return false
 	return true
+
+
+func test_every_score_fills_its_bars_with_real_notes() -> bool:
+	var music: Dictionary = Content.load_file("music")
+	for track: String in AudioManager.TRACKS:
+		if not music.has(track):
+			push_error("No score for %s" % track)
+			return false
+		var sheet: Dictionary = music[track]
+		var beats: float = (sheet["chords"] as Array).size() * float(sheet["beats"])
+		for part: Dictionary in sheet["parts"]:
+			var words: PackedStringArray = str(part["notes"]).split(" ", false)
+			var length: float = 0.0
+			for i: int in range(0, words.size(), 2):
+				length += float(words[i + 1])
+				if words[i] != "-" and (Composer.pitch(words[i]) < 60.0 or Composer.pitch(words[i]) > 1400.0):
+					push_error("%s: strange note %s" % [track, words[i]])
+					return false
+			if length > beats:
+				push_error("%s: %s plays longer than the score" % [track, part["voice"]])
+				return false
+	return is_equal_approx(Composer.pitch("A4"), 440.0) and absf(Composer.pitch("Bb4") - 466.16) < 0.1
+
+
+func test_music_never_clips_and_loops_without_a_click() -> bool:
+	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	rng.seed = 7
+	var clip: SoundClip = Composer.new(rng).play("amt")
+	var highest: float = 0.0
+	for value: float in clip.samples:
+		highest = maxf(highest, absf(value))
+	return highest > 0.1 and highest < 0.95 and absf(clip.samples[0] - clip.samples[clip.samples.size() - 1]) < 0.05
+
+
+func test_every_map_has_a_tune() -> bool:
+	for file: String in DirAccess.get_files_at("res://data/maps"):
+		if not str(Content.map(file.get_basename()).get("music", "")) in AudioManager.TRACKS:
+			push_error("No music for %s" % file)
+			return false
+	return true
