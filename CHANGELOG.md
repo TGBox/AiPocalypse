@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.58.0
+
+- 2026-12-27 (9f423dd): feat(perks): Marotten, Eigenheiten und Figuren dÃ¼sterer beschrieben
+
 ## SemVer v0.57.0
 
-- 2026-12-27 (2fb3a0a): feat(units): neue Gegnernamen und SprÃ¼che rund ums Sterben
+- 2026-12-27 (44167cf): feat(units): neue Gegnernamen und SprÃ¼che rund ums Sterben
 
 ## SemVer v0.56.0
 
