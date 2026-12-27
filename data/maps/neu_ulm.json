@@ -4,6 +4,7 @@
   "tint": "#b9bfa6",
   "music": "freistaat",
   "place": "neu_ulm",
+  "sky": true,
   "floors": [
     {"rect": [17, 14, 18, 12], "kind": "grass"},
     {"rect": [38, 24, 16, 14], "kind": "dirt"},

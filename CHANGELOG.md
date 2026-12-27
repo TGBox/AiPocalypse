@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.138.0
+
+- 2026-12-27 (df9eba1): feat(core): Tageslicht und Wetter aus der Uhr berechnen
+
 ## SemVer v0.137.0
 
-- 2026-12-27 (8689945): test(audio): Noten, TaktlÃ¤ngen und nahtlose Schleifen prÃ¼fen
+- 2026-12-27 (398fc65): test(audio): Noten, TaktlÃ¤ngen und nahtlose Schleifen prÃ¼fen
 - 2026-12-27 (4151315): feat(audio): Musik aus Noten mit Zither, Akkordeon und Tuba spielen
 
 ## SemVer v0.136.0

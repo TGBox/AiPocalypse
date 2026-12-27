@@ -3,6 +3,7 @@
   "floor": "slab",
   "tint": "#c9b48c",
   "music": "burg",
+  "sky": true,
   "floors": [{"rect": [1, 1, 11, 9], "kind": "wood"}, {"rect": [17, 1, 16, 8], "kind": "wood"}],
   "entries": {"start": [7, 5], "stollen": [30, 23], "tor": [19, 24], "bett": [28, 6]},
   "exits": [],

@@ -4,6 +4,7 @@
   "tint": "#9fae7c",
   "music": "umland",
   "encounter": true,
+  "sky": true,
   "floors": [{"rect": [0, 14, 38, 3], "kind": "dirt"}],
   "entries": {"city": [4, 15], "feind": [24, 15]},
   "exits": [{"rect": [0, 1, 1, 30], "to": "region"}, {"rect": [37, 1, 1, 30], "to": "region"}],

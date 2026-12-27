@@ -1,0 +1,80 @@
+{
+  "klar": {
+    "name": "klar",
+    "weight": [4, 3, 6, 5],
+    "aim": 0,
+    "sight": 0,
+    "encounter": 0,
+    "start": [
+      "Der Himmel reißt auf. Man kann bis zu den Alpen sehen. Dort brennt es auch.",
+      "Klarer Himmel. Die Satelliten schauen wieder zu und machen sich Notizen."
+    ]
+  },
+  "wolken": {
+    "name": "bedeckt",
+    "weight": [4, 3, 6, 4],
+    "aim": 0,
+    "sight": 0,
+    "encounter": 0,
+    "start": [
+      "Wolken ziehen zu. Es sieht nach Regen aus, oder nach Montag.",
+      "Der Himmel hat jetzt die Farbe von Onkel Erwin. Also seit gestern."
+    ]
+  },
+  "nebel": {
+    "name": "Nebel",
+    "weight": [4, 6, 1, 3],
+    "aim": 10,
+    "sight": 3,
+    "encounter": -4,
+    "start": [
+      "Donaunebel steigt auf. Ulmer Spezialität. Man sieht seine Hand nicht vor Augen, was nach dem letzten Kampf auch an der Hand liegen kann.",
+      "Nebel. Irgendwo ruft jemand um Hilfe. Irgendwo ruft jemand anderes: „Pscht, sonst kommt er.“"
+    ]
+  },
+  "regen": {
+    "name": "Regen",
+    "weight": [3, 3, 4, 3],
+    "aim": 5,
+    "sight": 1,
+    "encounter": -8,
+    "start": [
+      "Es regnet. Das Blut auf dem Pflaster läuft davon und wird jemand anderem unterstellt.",
+      "Regen. Er brennt nur ein bisschen. Früher hieß das Wellness."
+    ]
+  },
+  "gewitter": {
+    "name": "Gewitter",
+    "weight": [2, 0, 3, 3],
+    "aim": 10,
+    "sight": 2,
+    "encounter": -10,
+    "lightning": 22,
+    "start": [
+      "Donner. Wer Metall trägt oder aus Metall ist, sollte jetzt beten oder erden.",
+      "Ein Gewitter. Auf dem Münsterturm werden Wetten angenommen."
+    ]
+  },
+  "asche": {
+    "name": "Ascheregen",
+    "weight": [1, 1, 2, 1],
+    "aim": 5,
+    "sight": 1,
+    "encounter": 0,
+    "start": [
+      "Es schneit bei vierundzwanzig Grad, und es riecht nach Oma. Asche also.",
+      "Ascheregen. Mund zu, sonst hast du jemanden verschluckt."
+    ]
+  },
+  "werbung": {
+    "name": "Flugblätter",
+    "weight": [0, 2, 2, 1],
+    "aim": 0,
+    "sight": 0,
+    "encounter": 4,
+    "start": [
+      "Es regnet Flugblätter. Eine Drohne wirbt seit neunzig Jahren für eine Matratze. Unter ihr liegen inzwischen vier Leute, sehr bequem.",
+      "Flugblätter von oben: „Nur heute! Zwei Särge zum Preis von einem!“ Das Datum ist überdruckt, der Preis nicht."
+    ]
+  }
+}

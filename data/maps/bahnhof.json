@@ -3,6 +3,7 @@
   "floor": "slab",
   "tint": "#cfa873",
   "music": "stadt",
+  "sky": true,
   "floors": [
     {"rect": [46, 0, 18, 8], "kind": "marble"},
     {"rect": [66, 19, 11, 8], "kind": "tile"},

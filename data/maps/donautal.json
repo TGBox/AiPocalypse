@@ -4,6 +4,7 @@
   "tint": "#aab4b0",
   "music": "tief",
   "place": "donautal",
+  "sky": true,
   "floors": [
     {"rect": [5, 5, 30, 23], "kind": "metal"},
     {"rect": [41, 7, 16, 10], "kind": "tile"},

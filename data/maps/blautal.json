@@ -5,6 +5,7 @@
   "music": "umland",
   "place": "blautal",
   "water": "#1f6f9a",
+  "sky": true,
   "floors": [
     {"rect": [0, 24, 58, 2], "kind": "dirt"},
     {"rect": [40, 6, 6, 10], "kind": "slab"},

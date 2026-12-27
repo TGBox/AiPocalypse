@@ -60,6 +60,8 @@ var injuries: Array = []
 ## One of Rules.DIFFICULTIES, can be changed at any time.
 var difficulty: String = Rules.DEFAULT_DIFFICULTY
 var finished: bool = false
+## Decides which weather this game gets.
+var weather_seed: int = 0
 ## The quest whose next step is shown on screen.
 var tracked: String = MAIN_QUEST
 ## Everything written down so far: people met and documents read, ids from data/lore.json.
@@ -89,6 +91,7 @@ static func create(choice: Dictionary) -> GameState:
 		"dienstpistole": 1, "besen": 1, "warnweste": 1, "muni_klammern": 24,
 		"wundspray": 3, "pfandbon": 25, "vesper": 1,
 	}
+	state.weather_seed = randi()
 	state.hero["hp"] = state.max_hp()
 	state.set_quest("wasser", "active")
 	return state
@@ -607,7 +610,7 @@ func hour() -> int:
 
 
 func is_night() -> bool:
-	return hour() < 6 or hour() >= 21
+	return Atmosphere.is_dark(minutes)
 
 
 func water_days_left() -> int:
@@ -666,6 +669,7 @@ func to_dict() -> Dictionary:
 		"finished": finished, "tracked": tracked, "lore": lore,
 		"reputation": reputation, "counters": counters, "water_bonus": water_bonus,
 		"bonds": bonds, "orders": orders, "offended": offended, "injuries": injuries, "difficulty": difficulty,
+		"weather_seed": weather_seed,
 	}
 
 
@@ -698,6 +702,7 @@ static func from_dict(data: Dictionary) -> GameState:
 	state.reputation = data.get("reputation", {})
 	state.counters = data.get("counters", {})
 	state.bonds = data.get("bonds", {})
+	state.weather_seed = int(data.get("weather_seed", 0))
 	state.orders = data.get("orders", {})
 	state.offended = data.get("offended", {})
 	state.injuries = data.get("injuries", [])

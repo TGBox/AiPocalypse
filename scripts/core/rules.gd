@@ -143,8 +143,8 @@ static func sell_price(value: int, barter: int) -> int:
 	return maxi(0, floori(value * minf(MAX_SELL_SHARE, 0.35 + barter / 300.0)))
 
 
-static func spot_distance(perception: int, sneaking: bool, sneak: int) -> int:
-	var reach: int = 6 + floori(perception / 2.0)
+static func spot_distance(perception: int, sneaking: bool, sneak: int, sight_loss: int = 0) -> int:
+	var reach: int = 6 + floori(perception / 2.0) - sight_loss
 	if sneaking:
 		reach -= floori(sneak / 14.0)
 	return maxi(1, reach)

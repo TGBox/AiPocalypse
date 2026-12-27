@@ -238,6 +238,19 @@ func _query(from: Vector2i, to: Vector2i) -> Array[Vector2i]:
 
 
 ## Name of the floor below a cell, for drawing and for the sound of footsteps.
+func is_outside() -> bool:
+	return def.get("sky", false)
+
+
+func lamps() -> Array[Vector2i]:
+	var out: Array[Vector2i] = []
+	for y: int in size.y:
+		for x: int in size.x:
+			if symbol(Vector2i(x, y)) == "L":
+				out.append(Vector2i(x, y))
+	return out
+
+
 func floor_kind(cell: Vector2i) -> String:
 	var kind: String = def.get("floor", "slab")
 	for raw: Variant in def.get("floors", []):

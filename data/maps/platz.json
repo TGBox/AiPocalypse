@@ -3,6 +3,7 @@
   "floor": "cobble",
   "tint": "#d2b07a",
   "music": "stadt",
+  "sky": true,
   "floors": [{"rect": [26, 44, 16, 12], "kind": "tile"}, {"rect": [52, 8, 11, 10], "kind": "tile"}],
   "entries": {"city": [53, 26], "muenster": [25, 7], "stadthaus": [12, 28], "hirsch": [2, 10], "gasse": [22, 57]},
   "exits": [

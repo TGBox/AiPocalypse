@@ -3,6 +3,7 @@
   "floor": "cobble",
   "tint": "#c4a878",
   "music": "stadt",
+  "sky": true,
   "floors": [
     {"rect": [0, 28, 54, 6], "kind": "dirt"},
     {"rect": [4, 5, 14, 11], "kind": "wood"},
