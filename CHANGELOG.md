@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.104.0
+
+- 2026-12-27 (d30ace3): feat(ui): Notizbuch mit Aufgaben, Leuten und Chronik
+
 ## SemVer v0.103.0
 
-- 2026-12-27 (a867396): feat(world): Tafeln und Protokolle lesen und Leute kennenlernen
+- 2026-12-27 (52be91d): feat(world): Tafeln und Protokolle lesen und Leute kennenlernen
 
 ## SemVer v0.102.0
 
