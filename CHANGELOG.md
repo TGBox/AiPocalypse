@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.62.0
+
+- 2026-12-27 (10fda79): feat(combat): makabre Treffer- und Todestexte
+
 ## SemVer v0.61.0
 
-- 2026-12-27 (235b955): feat(story): Vorspann erzÃ¤hlt vom schmerzfreien Weltuntergang
+- 2026-12-27 (d84cdab): feat(story): Vorspann erzÃ¤hlt vom schmerzfreien Weltuntergang
 
 ## SemVer v0.60.0
 

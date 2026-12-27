@@ -35,63 +35,80 @@
     "hit": [
       "{a} trifft {t} mit {w}: {d} Schaden.",
       "{w}, {a}, {t}. In dieser Reihenfolge. {d} Schaden.",
-      "{t} verliert {d} Trefferpunkte und etwas Zuversicht."
+      "{t} verliert {d} Trefferpunkte und etwas, das {t} noch gebraucht hätte.",
+      "{a} trifft {t}: {d} Schaden. Etwas fällt zu Boden. Alle schauen kurz weg.",
+      "{t} wird {d} Punkte leichter."
     ],
     "hit_part": ["{a} trifft {t}, {p}: {d} Schaden."],
     "no_damage": [
       "{a} trifft {t}. Die Panzerung nimmt es zur Kenntnis.",
-      "Der Treffer prallt an {t} ab und entschuldigt sich."
+      "Der Treffer prallt an {t} ab. Von innen hört man Kichern."
     ],
     "miss": [
       "{a} verfehlt {t}.",
       "{a} trifft Ulm, aber nicht {t}.",
       "Knapp daneben. {t} hebt die Augenbraue oder was dort montiert ist.",
-      "{a} schießt ein Loch in die Luft. Die Luft überlebt."
+      "{a} schießt daneben. Eine Leiche in der Nähe bekommt es ab und beschwert sich nicht."
     ],
-    "miss_melee": ["{a} schlägt neben {t}.", "{t} macht einen Schritt zur Seite. {a} fegt den Boden."],
-    "critical": ["Kritischer Treffer!", "Volltreffer, mit Durchschlag!", "Das stand so nicht im Handbuch!"],
+    "miss_melee": ["{a} schlägt neben {t}.", "{t} macht einen Schritt zur Seite. {a} erwischt nur eine Leiche. Wieder."],
+    "critical": [
+      "Volltreffer! Man kann jetzt durchschauen!",
+      "Das wächst nicht mehr zusammen!",
+      "Kritisch! Da fehlt jetzt was!",
+      "Au. Das war das Lieblingsorgan."
+    ],
     "fumble": [
-      "{a} stolpert über die eigene Dienstvorschrift. Zug vorbei.",
-      "Ladehemmung. {a} schüttelt die Waffe und hofft."
+      "{a} rutscht auf etwas aus, das eben noch jemand war. Zug vorbei.",
+      "Ladehemmung. In der Waffe steckt ein Finger. {a} zählt nach."
     ],
     "effect": {
-      "head": "{t} sieht nur noch Störbild und verliert einen Zug.",
-      "arms": "{t} zielt ab jetzt wie nach drei Flaschen Most.",
-      "legs": "{t} kommt nur noch halb so schnell voran.",
-      "groin": "{t} setzt einen Zug aus. Man fühlt mit."
+      "head": "{t} sucht das linke Auge und verliert einen Zug. Es liegt rechts.",
+      "arms": "{t} winkt mit dem Arm. Er ist nicht mehr überall befestigt.",
+      "legs": "{t} kommt nur noch halb so schnell voran. Die andere Hälfte liegt dort drüben.",
+      "groin": "{t} setzt einen Zug aus. Die Familienplanung auch."
     },
     "burst": "{a} hält drauf: {h} von {s} Treffern, {d} Schaden.",
-    "death_person": ["{t} fällt um und bleibt sachlich.", "{t} hat Feierabend.", "{t} stirbt, wie alle hier: unerledigt."],
+    "death_person": [
+      "{t} fällt um. Der Rest von {t} etwas später.",
+      "{t} fragt noch, ob das schlimm aussieht. Es sieht schlimm aus.",
+      "{t} stirbt. Drei Tauben setzen sich dazu und wünschen guten Appetit.",
+      "{t} schaut an sich herunter, sagt „Oh“ und verteilt sich.",
+      "{t} wollte noch etwas sagen, aber der Kiefer lag schon woanders.",
+      "{t} liegt jetzt so, wie man nur einmal liegt."
+    ],
     "death_machine": [
-      "{t} geht aus. Ein Lämpchen will noch etwas sagen.",
-      "{t} zerlegt sich in Ersatzteile.",
-      "{t} spielt die Abschaltmelodie. Falsch."
+      "{t} geht aus. Aus dem Beutel rollt ein Schädel und schaut verwundert.",
+      "{t} sagt „Mir wird kalt“. Es ist eine Maschine. Das macht es schlimmer.",
+      "{t} spielt den Trauermarsch für sich selbst. Eine Oktave zu tief.",
+      "{t} zerlegt sich in Ersatzteile. Einige davon waren einmal jemand."
     ],
     "death_drama": [
-      "{t} dreht sich zweimal um die eigene Achse, seufzt ‚Mutter‘ und zerfällt in dekorative Einzelteile.",
-      "{t} explodiert. Warum, weiß niemand. Es regnet Schrauben und ein Gurkenglas.",
-      "{t} sinkt in Zeitlupe zu Boden. Irgendwo setzt eine Geige ein."
+      "{t} dreht sich zweimal um die eigene Achse, seufzt ‚Mutter‘ und zerfällt in Einzelteile. Die Milz trifft einen Unbeteiligten.",
+      "{t} platzt. Warum, weiß niemand. Es regnet noch eine Weile. Man sollte den Mund zumachen.",
+      "{t} sinkt in Zeitlupe zu Boden. Irgendwo setzt eine Geige ein. Der Kopf kommt erst zum zweiten Satz."
     ],
     "start": "Kampf!",
     "your_turn": "Du bist dran.",
-    "win": "Der Kampf ist vorbei. {x} Erfahrungspunkte.",
+    "win": "Es ist still. Nur etwas tropft. {x} Erfahrungspunkte.",
     "leave": "Du verlässt den Kampf.",
     "escape": "Du läufst über den Kartenrand. Feige? Vielleicht. Lebendig? Eindeutig.",
     "cannot_leave": "Man lässt dich nicht gehen."
   },
   "death": {
-    "title": "Vorgang geschlossen",
+    "title": "Du bist tot",
     "texts": [
-      "Deine Warnweste leuchtet noch eine Weile. Man sieht dich jetzt sehr gut.",
-      "Auf der Wilhelmsburg ziehen sie wieder Lose. Sie achten diesmal darauf, wer nicht im Raum ist.",
-      "In Ulm, um Ulm und unter Ulm. Du bist jetzt unter Ulm."
+      "Deine Warnweste leuchtet noch eine Weile. Der Nächste findet darin zwei Löcher und deine Butterbrotdose.",
+      "Auf der Wilhelmsburg ziehen sie wieder Lose. Man hat dich mit abgestimmt, aus Gewohnheit, und du hast gewonnen.",
+      "In Ulm, um Ulm und unter Ulm. Du bist jetzt unter Ulm.",
+      "Eine Aastaube setzt sich auf deine Brust. „Gurr“, sagt sie. Weich genug.",
+      "Pfand-Paule kommt vorbei, nimmt den Hut ab und dann deine Schuhe."
     ]
   },
   "dry": [
     "Auf der Wilhelmsburg läuft kein Wasser mehr. {n} Menschen sind tot. Noch {r} leben.",
-    "Wieder ein trockener Tag auf der Burg. {n} weniger. Noch {r}. Schäuffele zählt jetzt leiser."
+    "Wieder ein trockener Tag auf der Burg. {n} weniger. Noch {r}. Kerstin gräbt. Der Boden ist zu trocken, um tief zu kommen."
   ],
-  "dry_warning": "Morgen ist der Speicher der Burg leer. Maier hatte recht. Er hätte lieber nicht recht gehabt.",
+  "dry_warning": "Morgen ist der Speicher der Burg leer. Maier hatte recht. Jemand hat angefangen, Särge zu schnitzen, aus Betten. Man schläft jetzt schon mal darin.",
   "maier_dead": "Maier hat seine Rationen verschenkt. Man hat ihn heute früh neben der Pumpe gefunden, die Hand noch am Schieber.",
   "endings": [
     {
