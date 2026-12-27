@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.92.0
+
+- 2026-12-27 (dfa663e): feat(ui): Banner und Knopf fÃ¼r neue Stufen
+
 ## SemVer v0.91.0
 
-- 2026-12-27 (3ae8484): feat(ui): Eigenheiten als Karten auswÃ¤hlen
+- 2026-12-27 (161ac7a): feat(ui): Eigenheiten als Karten auswÃ¤hlen
 
 ## SemVer v0.90.0
 

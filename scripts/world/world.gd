@@ -36,6 +36,7 @@ var attack_mode: String = "single"
 var sneaking: bool = false
 var floats: FloatLayer = null
 var combat_hud: CombatHud = null
+var level_notice: LevelNotice = LevelNotice.new()
 
 var _texts: Dictionary = Content.texts()
 var _dialog: Dictionary = {}
@@ -64,6 +65,8 @@ func _ready() -> void:
 	combat_hud = CombatHud.new(view)
 	combat_hud.focused.connect(func(unit: Unit) -> void: view.center_on(Vector2(unit.cell)))
 	floats.add_sibling(combat_hud)
+	combat_hud.add_sibling(level_notice)
+	level_notice.opened.connect(_on_action.bind("character"))
 	bar.action.connect(_on_action)
 	dialog_panel.chosen.connect(_on_option)
 	dialog_panel.hide()
@@ -336,6 +339,7 @@ func refresh() -> void:
 	view.threats = battle.enemies_of(hero) if battle != null else ([] as Array[Unit])
 	floats.wounded = battle.fighters.filter(func(unit: Unit) -> bool: return unit.alive()) if battle != null else ([] as Array[Unit])
 	combat_hud.refresh(battle, hero, hero_turn, attack_mode == "burst")
+	level_notice.refresh(state, battle != null, mode in [Mode.WINDOW, Mode.CITY])
 	for unit: Unit in units:
 		var unit_view: UnitView = view.view_of(unit)
 		if unit_view != null:
@@ -1048,7 +1052,7 @@ func _gain(effect: String) -> void:
 	say(message, UiKit.AMBER if effect.begins_with("quest") else UiKit.GREEN)
 	if state.level() > before:
 		AudioManager.play("level")
-		say("Neue Stufe! Öffne deine Werte (C) und verteile Punkte.", UiKit.AMBER)
+		say("Neue Stufe! Klick oben rechts oder drück C.", UiKit.AMBER)
 	_state_changed()
 
 
