@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.84.0
+
+- 2026-12-27 (1cb0abd): feat(data): Wurst, Kelle, Ohr und zwei Aufgaben fÃ¼r die Innenstadt
+
 ## SemVer v0.83.0
 
-- 2026-12-27 (e422f9c): feat(world): StadthÃ¤user, Backstein und Zugwaggons zeichnen
+- 2026-12-27 (8d10256): feat(world): StadthÃ¤user, Backstein und Zugwaggons zeichnen
 
 ## SemVer v0.82.2
 

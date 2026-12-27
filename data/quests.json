@@ -137,5 +137,30 @@
       },
       {"if": ["item:dackelherz"], "text": "Du hast die Feder. Der Dackel wartet."}
     ]
+  },
+  "rosi": {
+    "title": "Alles muss raus",
+    "notes": [
+      {
+        "text": "Hauptwachtmeisterin Rau vom Revier am Münsterplatz will Rabatt-Rosi loswerden. Rosi sitzt mit zwei Leuten im Kaufhaus in der Hirschstraße. Tot oder toter, ein handlicher Beweis genügt."
+      },
+      {"if": ["rosi_tot"], "text": "Rosi ist abverkauft. Rau wartet auf dem Revier mit der Belohnung."},
+      {
+        "if": ["item:ohr"],
+        "text": "Rosi hat dir ein Ohr mitgegeben. Damit ist sie offiziell tot. Zeig es Rau."
+      }
+    ]
+  },
+  "zug": {
+    "title": "Personen im Gleis",
+    "notes": [
+      {
+        "text": "Am Bahnhof warten seit 77 Jahren Leute auf den Zug nach München. Zugchef Bimmel lässt ihn erst abfahren, wenn er seine rote Kelle wiederhat. Rabatt-Rosi im Kaufhaus Hirschstraße hat sie mitgenommen."
+      },
+      {
+        "if": ["item:kelle"],
+        "text": "Du hast die Kelle. Bring sie Bimmel an Gleis 1, solange noch jemand mitfahren kann."
+      }
+    ]
   }
 }
