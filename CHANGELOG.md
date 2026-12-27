@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.27.0
+
+- 2026-12-27 (2d0c468): feat(ui): Rucksack Ã¶ffnen
+
 ## SemVer v0.26.0
 
-- 2026-12-27 (bdcaef5): feat(ui): GesprÃ¤che mit sprechenden PortrÃ¤ts fÃ¼hren
+- 2026-12-27 (a0a2fd8): feat(ui): GesprÃ¤che mit sprechenden PortrÃ¤ts fÃ¼hren
 
 ## SemVer v0.25.0
 
