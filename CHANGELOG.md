@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.70.0
+
+- 2026-12-27 (a3ef3f7): feat(ui): Anzeigebalken, TastenknÃ¶pfe und Regler im Blechlook
+
 ## SemVer v0.69.0
 
-- 2026-12-27 (93c2613): test(audio): KlÃ¤nge auf weiche Enden und Ãœbersteuerung prÃ¼fen
+- 2026-12-27 (8506556): test(audio): KlÃ¤nge auf weiche Enden und Ãœbersteuerung prÃ¼fen
 - 2026-12-27 (5604f65): feat(audio): Schritte je Boden, Treffer auf Fleisch und Blech hÃ¶rbar machen
 
 ## SemVer v0.68.0

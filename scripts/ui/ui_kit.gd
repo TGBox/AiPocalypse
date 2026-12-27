@@ -7,6 +7,7 @@ const GREEN: Color = Color(0.42, 1.0, 0.50)
 const GREEN_DIM: Color = Color(0.24, 0.58, 0.29)
 const AMBER: Color = Color(1.0, 0.74, 0.28)
 const RED: Color = Color(1.0, 0.36, 0.24)
+const WATER: Color = Color(0.36, 0.70, 0.95)
 const PAPER: Color = Color(0.86, 0.80, 0.64)
 const METAL: Color = Color(0.29, 0.25, 0.20)
 const METAL_LIGHT: Color = Color(0.45, 0.39, 0.30)
@@ -68,6 +69,9 @@ static func theme() -> Theme:
 	out.set_color("font_disabled_color", "Button", Color(0.48, 0.44, 0.37))
 	out.set_font("font", "Button", head_font())
 	out.set_font_size("font_size", "Button", 20)
+	out.set_stylebox("slider", "HSlider", box(METAL_DARK, METAL_LIGHT, 2, 4))
+	out.set_stylebox("grabber_area", "HSlider", box(GREEN_DIM, METAL_LIGHT, 2, 4))
+	out.set_stylebox("grabber_area_highlight", "HSlider", box(GREEN, AMBER, 2, 4))
 	out.set_stylebox("normal", "LineEdit", screen_box(6))
 	out.set_stylebox("focus", "LineEdit", box(SCREEN, GREEN_DIM, 3, 6))
 	out.set_color("font_color", "LineEdit", GREEN)
@@ -106,6 +110,30 @@ static func button(text: String, action: Callable, tooltip: String = "") -> Butt
 	out.pressed.connect(func() -> void: AudioManager.play("click"))
 	out.pressed.connect(action)
 	return out
+
+
+## Button that shows its key in the corner.
+static func key_button(text: String, key: String, action: Callable, tooltip: String = "") -> Button:
+	var out: Button = button(text, action, tooltip if key == "" else "%s (%s)" % [tooltip, key])
+	out.add_theme_font_size_override("font_size", 18)
+	if key != "":
+		out.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		var mark: Label = label(key, 17, Color(1.0, 0.86, 0.50, 0.75))
+		mark.set_anchors_preset(Control.PRESET_FULL_RECT)
+		mark.offset_right = -6
+		mark.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		mark.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		out.add_child(mark)
+	return out
+
+
+## Switched-on buttons get an amber frame.
+static func light_up(target: Button, on: bool) -> void:
+	if on:
+		target.add_theme_stylebox_override("normal", box(Color(0.52, 0.38, 0.16), AMBER, 2, 7))
+	else:
+		target.remove_theme_stylebox_override("normal")
 
 
 ## Text line on a monitor that lights up below the mouse.
