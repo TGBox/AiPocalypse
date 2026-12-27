@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.146.2
+
+- 2026-12-27 (ca92687): fix(core): Normale Schwierigkeit fÃ¼r die ersten Stufen entschÃ¤rfen
+
 ## SemVer v0.146.1
 
-- 2026-12-27 (1875242): fix(ui): Auswahl der Figur passt mit Schwierigkeitsgrad wieder auf den Bildschirm
+- 2026-12-27 (dcca1ad): fix(ui): Auswahl der Figur passt mit Schwierigkeitsgrad wieder auf den Bildschirm
 
 ## SemVer v0.146.0
 
