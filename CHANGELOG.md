@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.118.0
+
+- 2026-12-27 (bcb66f8): feat(maps): Blautal mit Blautopf, MÃ¼hle und einer traurigen Maschine
+
 ## SemVer v0.117.0
 
-- 2026-12-27 (e7b3832): feat(maps): Werk Donautal mit Belegschaft und Vorstandsetage
+- 2026-12-27 (189a8a2): feat(maps): Werk Donautal mit Belegschaft und Vorstandsetage
 
 ## SemVer v0.116.0
 

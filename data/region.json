@@ -6,6 +6,13 @@
   "encounter_chance": 40,
   "scenes": {"strasse": "landstrasse", "wald": "wald"},
   "places": {
+    "blautal": {
+      "name": "Blautal, Blautopf",
+      "at": [130, 230],
+      "map": "blautal",
+      "entry": "region",
+      "text": "Das Wasser ist blau und tief. Die Leute sind blass und tief unten."
+    },
     "donautal": {
       "name": "Donautal, Werk",
       "at": [330, 560],

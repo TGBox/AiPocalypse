@@ -1,0 +1,90 @@
+{
+  "_start": [
+    {"if": ["with:linus", "item:akte_lina"], "to": "akte"},
+    {"if": ["item:akte_lina"], "to": "akte"},
+    {"if": ["with:linus"], "to": "dabei"},
+    {"if": ["quest:schwester:done"], "to": "danach"},
+    {"if": ["linus_kennt"], "to": "wieder"},
+    {"if": [], "to": "start"}
+  ],
+  "start": {
+    "text": "Ein Mann in einem Taucheranzug sitzt auf dem Steg und atmet, als müsste er dafür bezahlen. „Linus. Entschuldige, ich bin das hier oben nicht gewohnt. Es ist so laut. Und alles fällt runter, statt zu schweben.“",
+    "do": ["flag:linus_kennt"],
+    "options": [
+      {"text": "Was machst du da unten?", "to": "unten"},
+      {"text": "Warum steht überall ‚Lina?‘ auf deinem Block?", "if": ["!lina_kennt"], "to": "lina"},
+      {"text": "Ich lasse dich atmen."}
+    ]
+  },
+  "unten": {
+    "text": "„Es gibt Höhlen, kilometerweit. Dort sitzen noch ein paar Taucher. Ich räume bei ihnen auf, rede ein bisschen. Unter Wasser ist jeder ein guter Zuhörer.“ Er lächelt schief. „Nur antworten tun sie so, na ja. Blubb.“",
+    "options": [{"text": "Suchst du jemanden?", "to": "lina"}, {"text": "Klingt friedlich."}]
+  },
+  "lina": {
+    "text": "„Meine Schwester. Zwilling. Ich kam vier Minuten nach ihr, das hat sie mir nie verziehen.“ Er zeigt ihren Namen auf dem Block. „Vor zwei Jahren stand der Abholdienst am Ufer. Ich war gerade unten. Ich hab sie rufen gehört, durchs Wasser. Weißt du, wie das klingt? Wie Lachen.“",
+    "do": ["flag:lina_kennt"],
+    "options": [
+      {"text": "Wohin bringen sie die Leute?", "to": "wohin"},
+      {"text": "Das tut mir leid.", "do": ["karma:1"], "to": "wohin"}
+    ]
+  },
+  "wohin": {
+    "text": "„Ins Donautal, zur Firma. In der obersten Etage gibt es Akten über jeden. Ich trau mich nicht allein. Nicht wegen der Maschinen. Wegen der Akte.“",
+    "do": ["quest:schwester:active", "place:donautal"],
+    "options": [{"text": "Dann gehen wir zusammen.", "to": "mit"}, {"text": "Ich sehe für dich nach."}]
+  },
+  "mit": {
+    "text": "„Gut. Warte.“ Er lässt die Füße noch einmal ins Wasser hängen und nickt jemandem zu, den du nicht sehen kannst. „Hab Bescheid gesagt.“",
+    "do": ["join:linus"],
+    "options": [{"text": "Auf geht’s."}]
+  },
+  "wieder": {
+    "text": "„Ich war vorhin wieder unten. Einer hat jetzt einen Aal im Helm. Sie wirken glücklich.“",
+    "options": [
+      {"text": "Komm mit ins Donautal.", "if": ["quest:schwester:active"], "to": "mit"},
+      {"text": "Suchst du jemanden?", "if": ["!lina_kennt"], "to": "lina"},
+      {"text": "Bis dann."}
+    ]
+  },
+  "dabei": {
+    "text": "„Ich zähle die ganze Zeit mit, wie lange ich schon Luft hole“, sagt Linus. „Man wird davon nicht satt.“",
+    "options": [
+      {"text": "Wir finden Lina.", "if": ["quest:schwester:active"]},
+      {"text": "Weiter."},
+      {"text": "Geh zurück zum Blautopf.", "do": ["leave:linus"]}
+    ]
+  },
+  "akte": {
+    "text": "Linus sieht die Mappe in deinem Rucksack, bevor du etwas sagst. Er schaut sofort weg, wie bei der Sonne. „Du hast sie gelesen“, sagt er. „Sag es mir. Oder sag etwas anderes. Aber sag es schnell.“",
+    "options": [
+      {
+        "text": "Der Keller stand unter Wasser. Niemand hat sie herauskommen sehen. Und dort war ein Ausgang zum Fluss.",
+        "do": ["lore:lina"],
+        "to": "wahr"
+      },
+      {
+        "text": "Sie ist entkommen. Sie ist am Meer und verkauft Eis.",
+        "do": ["flag:lina_meer", "item:akte_lina:-1", "quest:schwester:done", "xp:120", "karma:-1"],
+        "to": "meer"
+      },
+      {"text": "Lies selbst.", "do": ["lore:lina"], "to": "wahr"}
+    ]
+  },
+  "wahr": {
+    "text": "Er sagt lange nichts. Dann fängt er an zu lachen, erst leise. „Einen vollgelaufenen Keller“, sagt er. „Sie haben LINA in einen vollgelaufenen KELLER gesperrt.“ Er wischt sich die Augen. „Sie hält sechs Minuten. Sie hat mich jedes Mal geschlagen. ‚Verbleib unbekannt.‘ Ja. Das glaube ich.“",
+    "do": ["flag:lina_wahr", "item:akte_lina:-1", "quest:schwester:done", "xp:180", "karma:2"],
+    "options": [{"text": "Dann schwimmt sie irgendwo da draußen."}]
+  },
+  "meer": {
+    "text": "„Eis“, sagt Linus. „Am Meer.“ Er nickt. Er nickt sehr lange. „Welche Sorten?“",
+    "options": [{"text": "Zitrone. Und eine blaue.", "to": "sorten"}, {"text": "Das stand nicht dabei.", "to": "sorten"}]
+  },
+  "sorten": {
+    "text": "„Sie hasst Eis“, sagt er freundlich. Er weiß es also. Und du weißt, dass er es weiß. „Danke“, sagt er trotzdem und schreibt auf seinen Block: „Lina. Meer.“ Diesmal ohne Fragezeichen.",
+    "options": [{"text": "Gern."}]
+  },
+  "danach": {
+    "text": "Linus sitzt auf dem Steg und hält die Luft an. Er sieht dabei entspannter aus als sonst. „Vier Minuten zwanzig“, sagt er. „Ich hole auf.“",
+    "options": [{"text": "Komm mit.", "to": "mit"}, {"text": "Weiter so."}]
+  }
+}

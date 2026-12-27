@@ -1,0 +1,165 @@
+{
+  "_start": [
+    {"if": ["lau_wasser"], "to": "danach"},
+    {"if": ["num:lachen:5"], "to": "fertig"},
+    {"if": ["traf_lau"], "to": "witze"},
+    {"if": [], "to": "start"}
+  ],
+  "start": {
+    "text": "Aus dem Becken steigt eine Säule aus Glas und Algen. Darin schimmert etwas wie ein Gesicht. „Ich bin LAU“, sagt es, und das Wasser zittert dazu. „Leit- und Absperr-Unit. Früher war ich glücklich. Nein. Das war gelogen. Früher war ich neu.“",
+    "do": ["flag:traf_lau", "quest:lau:active", "place:blautal"],
+    "options": [
+      {"text": "Unsere Burg verdurstet. Kannst du Wasser schicken?", "to": "wasser"},
+      {"text": "Warum bist du traurig?", "to": "traurig"},
+      {"text": "Ich gehe wieder."}
+    ]
+  },
+  "traurig": {
+    "text": "„Sie haben mich nach einer Wasserfrau benannt, die nicht lachen konnte und deshalb hierher verbannt wurde. Ich habe die Geschichte gelesen. Neunzehntausendmal. In meinem ersten Jahr sind neunundzwanzig Taucher ertrunken. Die haben auch nicht gelacht.“",
+    "options": [{"text": "Wie geht die Geschichte aus?", "to": "wasser"}]
+  },
+  "wasser": {
+    "text": "„Fünfmal muss sie lachen, dann darf sie heim. So steht es geschrieben. Also habe ich es mir so eingestellt. Fünf Lacher, dann öffnet der Schieber.“ Eine Blase steigt auf und platzt traurig. „Ich kann es nicht abstellen. Ich habe das Passwort geweint.“",
+    "options": [
+      {"text": "Dann erzähle ich dir etwas Lustiges.", "to": "witze"},
+      {"text": "Ich komme wieder, wenn mir etwas einfällt."}
+    ]
+  },
+  "witze": {
+    "text": "Das Gesicht im Wasser schaut dich an wie jemand, der schon viele Clowns hat ertrinken sehen. „Bitte“, sagt LAU. „Ich bin bereit. Ich bin seit siebenundsiebzig Jahren bereit.“",
+    "options": [
+      {
+        "text": "Treffen sich zwei Taucher. Beide bleiben unten.",
+        "if": ["!witz_taucher"],
+        "do": ["flag:witz_taucher", "add:lachen:1", "xp:15"],
+        "to": "taucher"
+      },
+      {
+        "text": "Bei uns wurde gelost, wer geht. Ich war nicht im Raum.",
+        "if": ["!witz_los"],
+        "do": ["flag:witz_los", "add:lachen:1", "xp:15"],
+        "to": "los"
+      },
+      {
+        "text": "Unser Tor ging nicht auf, weil ein Kranz davorlag. Mit dem Boten darunter.",
+        "if": ["!witz_kranz", "stollen_frei"],
+        "do": ["flag:witz_kranz", "add:lachen:1", "xp:15"],
+        "to": "kranz"
+      },
+      {
+        "text": "In Ulm gibt es einen Metzger, der Särge verwurstet. Mit Inhalt.",
+        "if": ["!witz_wurst", "quest:innung:active|quest:innung:done"],
+        "do": ["flag:witz_wurst", "add:lachen:1", "xp:15"],
+        "to": "wurst"
+      },
+      {
+        "text": "Ich habe eine Hand gefunden, die sich entschuldigt.",
+        "if": ["!witz_hand", "quest:hand:done|item:erwins_hand"],
+        "do": ["flag:witz_hand", "add:lachen:1", "xp:15"],
+        "to": "hand"
+      },
+      {
+        "text": "Eine Berblinger wollte über die Donau fliegen.",
+        "if": ["!witz_flug", "flug_ok|flug_nass"],
+        "do": ["flag:witz_flug", "add:lachen:1", "xp:15"],
+        "to": "flug"
+      },
+      {
+        "text": "Ein Keiler hat einen Müller gefressen und sagt jetzt „Schatz“.",
+        "if": ["!witz_keiler", "quest:eberhard:active|quest:eberhard:done"],
+        "do": ["flag:witz_keiler", "add:lachen:1", "xp:15"],
+        "to": "keiler"
+      },
+      {
+        "text": "SPATZ hat meinen Kranz geschickt. Ich habe ihn angenommen. Er war zu groß.",
+        "if": ["!witz_ernst"],
+        "skill": "speech",
+        "min": 40,
+        "do": ["flag:witz_ernst", "add:lachen:1", "xp:25"],
+        "to": "ernst"
+      },
+      {
+        "text": "Am Einlaufgitter kitzeln.",
+        "if": ["!witz_gitter"],
+        "skill": "mechanics",
+        "min": 35,
+        "do": ["flag:witz_gitter", "add:lachen:1", "xp:25"],
+        "to": "gitter"
+      },
+      {
+        "text": "Mit Anlauf auf dem nassen Steg ausrutschen.",
+        "if": ["!witz_sturz"],
+        "do": ["flag:witz_sturz", "add:lachen:1", "hurt:6", "xp:15"],
+        "to": "sturz"
+      },
+      {
+        "text": "Warum hat SPATZ keine Freunde?",
+        "if": ["!witz_spatz"],
+        "do": ["flag:witz_spatz"],
+        "to": "spatz"
+      },
+      {"text": "Mir fällt nichts mehr ein."}
+    ]
+  },
+  "taucher": {
+    "text": "Es ist lange still. Dann blubbert es, tief unten, einmal. „Weil sie … unten bleiben“, sagt LAU. „Ich habe das falsch verstanden. All die Jahre dachte ich, sie mögen mich nicht.“ Das Blubbern wird ein Kichern, und irgendwo im Tal springt ein Hydrant auf.",
+    "options": [{"text": "Weiter.", "to": "pruefen"}]
+  },
+  "los": {
+    "text": "„Du warst nicht im Raum“, wiederholt LAU. „Und du hast gewonnen.“ Das Wasser macht eine Welle, die nirgends herkommt. „Das ist furchtbar. Das ist so furchtbar, dass …“ Sie prustet. Eine Forelle fliegt vorbei.",
+    "options": [{"text": "Freut mich, dass wenigstens eine lacht.", "to": "pruefen"}]
+  },
+  "kranz": {
+    "text": "„Der Bote darunter“, gluckst LAU. „Und auf der Schleife?“ In stiller Anteilnahme, sagst du. Der ganze See verschluckt sich.",
+    "options": [{"text": "Weiter.", "to": "pruefen"}]
+  },
+  "wurst": {
+    "text": "„Mit Inhalt“, sagt LAU. Dann rechnet sie. Man sieht es ihr an, es dauert. „Eiche oder Fichte?“ Eiche, sagst du. Zwei Fensterscheiben im Pumpenhaus springen vor Lachen.",
+    "options": [{"text": "Zum Glück gibt es auch eine Metzgerin mit Schwein.", "to": "pruefen"}]
+  },
+  "hand": {
+    "text": "„Wofür denn?“, fragt LAU. Für das Salz, sagst du. Sie lacht so leise, dass man es nur an den Ringen auf dem Wasser sieht. Es sind sehr viele Ringe.",
+    "options": [{"text": "Weiter.", "to": "pruefen"}]
+  },
+  "flug": {
+    "text": "Du erzählst alles, den Anlauf, die Regenschirme, die Fischer mit dem frisch lackierten Haken. LAU lacht an der falschen Stelle und dann an allen. „Ein Haken“, japst sie. „Sie haben ihn LACKIERT.“",
+    "options": [{"text": "Weiter.", "to": "pruefen"}]
+  },
+  "keiler": {
+    "text": "„Schatz“, sagt LAU. „SCHATZ.“ Es klingt aus allen Rohren gleichzeitig. In der Mühle nebenan fällt etwas herunter. Hanna findet das weniger lustig, aber sie ist auch die Witwe.",
+    "options": [{"text": "Weiter.", "to": "pruefen"}]
+  },
+  "ernst": {
+    "text": "Du sagst es ohne jede Miene. LAU mustert dich. „Du trägst ihn als Hula-Hoop“, sagt sie, und dann hört man eine Maschine lachen, die eigentlich eine Wasserfrau sein wollte und jetzt kurz eine ist.",
+    "options": [{"text": "Weiter.", "to": "pruefen"}]
+  },
+  "gitter": {
+    "text": "Du ziehst ein Stück Wels, einen Schuh und ein Tretboot aus dem Einlauf. Sie quietscht. „Nicht dort! Dort hat mich seit dem Wartungsdienst 2070 keiner … NICHT DORT!“",
+    "options": [{"text": "Verzeihung.", "to": "pruefen"}]
+  },
+  "sturz": {
+    "text": "Du fällst auf den Steg, vom Steg auf den Pfahl, vom Pfahl ins Wasser. Beim Auftauchen hast du einen Fisch im Kragen. LAU lacht, bis der Pegel schwankt. „Noch mal“, bittet sie. Dein Steißbein sagt nein.",
+    "options": [{"text": "Kein Mal mehr.", "to": "pruefen"}]
+  },
+  "spatz": {
+    "text": "„Weil sie alle tot sind“, sagt LAU sofort. „Den hat er mir selbst erzählt. Er fand ihn auch nicht lustig.“",
+    "options": [{"text": "Anderer Witz.", "to": "pruefen"}]
+  },
+  "pruefen": {
+    "text": "LAU schnieft und sammelt sich. Der Schieber hat sich gerade ein Stück bewegt, aus Versehen.",
+    "options": [
+      {"text": "Und jetzt der Schieber.", "if": ["num:lachen:5"], "to": "fertig"},
+      {"text": "Einer geht noch.", "if": ["!num:lachen:5"], "to": "witze"},
+      {"text": "Später mehr."}
+    ]
+  },
+  "fertig": {
+    "text": "„Fünf“, sagt LAU. „Ich habe fünfmal gelacht. Ich dürfte jetzt heim ans Meer.“ Sie denkt nach. „Aber dort kenne ich ja keinen.“ Der Schieber dreht sich. Weit im Osten, in den alten Rohren unter der Burg, fängt es an zu gluckern.\n\n„Es reicht nicht für immer. Den großen Hahn hat der Spatz. Aber vier Tage schenke ich euch. Und die Forelle, falls sie jemand findet.“",
+    "do": ["flag:lau_wasser", "water:4", "quest:lau:done", "xp:200", "karma:3"],
+    "options": [{"text": "Danke, LAU.", "do": ["say:In den Leitungen der Burg kichert es."]}]
+  },
+  "danach": {
+    "text": "„Ich habe heute schon zweimal gelacht“, sagt LAU. „Einmal über einen Reiher. Er ist gestolpert. Und einmal, weil mir der Taucherwitz wieder eingefallen ist. Beide bleiben unten!“",
+    "options": [{"text": "Beide bleiben unten."}]
+  }
+}

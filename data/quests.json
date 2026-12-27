@@ -432,6 +432,55 @@
       }
     ]
   },
+  "lau": {
+    "title": "Fünfmal lachen",
+    "notes": [
+      {
+        "text": "Maier sagt, im Blautopf bei Blaubeuren steht genug Wasser für alle. Den Schieber bewacht eine Maschine namens LAU. Sie ist seit siebenundsiebzig Jahren traurig und macht erst auf, wenn sie fünfmal gelacht hat."
+      },
+      {
+        "if": ["num:lachen:1"],
+        "text": "LAU hat gelacht. Es klang wie ein Abfluss, aber fröhlich. Fünfmal müssen es sein."
+      },
+      {
+        "if": ["num:lachen:5"],
+        "text": "Fünfmal. Jetzt muss sie nur noch den Schieber finden, vor lauter Tränen."
+      }
+    ],
+    "steps": [
+      {
+        "text": "Geh durch das Umland nach Westen ins Blautal und sprich mit LAU am Blautopf.",
+        "done": "traf_lau",
+        "at": {"map": "blautal", "unit": "lau"}
+      },
+      {
+        "text": "Bring LAU fünfmal zum Lachen. Wer viel erlebt hat, hat viel zu erzählen.",
+        "done": "num:lachen:5",
+        "at": {"map": "blautal", "unit": "lau"}
+      },
+      {"text": "Lass LAU den Schieber öffnen.", "done": "lau_wasser", "at": {"map": "blautal", "unit": "lau"}}
+    ]
+  },
+  "eberhard": {
+    "title": "Bis dass der Keiler uns scheidet",
+    "notes": [
+      {
+        "text": "Ein Keiler hat Müllerin Hannas Mann Eberhard gefressen, samt Sprachgerät. Seitdem ruft das Tier nachts „Schatz“. Hanna möchte, dass das aufhört. Oder näher kommt. Sie ist sich nicht sicher."
+      }
+    ],
+    "steps": [
+      {
+        "text": "Such den Keiler Eberhard im Wald nördlich der Mühle. Er spricht, falls man ihn lässt.",
+        "done": "eberhard_tot|eberhard_heim",
+        "at": {"map": "blautal", "unit": "eberhard"}
+      },
+      {
+        "text": "Sag Müllerin Hanna, was aus Eberhard geworden ist.",
+        "done": "nie",
+        "at": {"map": "blautal", "unit": "hanna"}
+      }
+    ]
+  },
   "schicht": {
     "title": "Feierabend",
     "notes": [
@@ -488,6 +537,21 @@
       {"text": "Zeig SPATZ den Beschluss.", "done": "finale", "at": {"map": "knoten", "unit": "spatz"}}
     ]
   },
+  "walter": {
+    "title": "Kaffee mit Walter",
+    "notes": [
+      {
+        "text": "Oma Hilde und ihr Mann Walter haben sich vor vierzig Jahren an einer Weggabelung gestritten. Sie ging rechts, er links. Links liegt das Blautal. Sie möchte ihm einen Kaffee bringen und sagen, dass sie recht hatte."
+      }
+    ],
+    "steps": [
+      {
+        "text": "Nimm Hilde und einen Kaffee mit zur Bank am Blautopf.",
+        "done": "walter_ok",
+        "at": {"map": "blautal", "object": "bank"}
+      }
+    ]
+  },
   "retoure": {
     "title": "Unzustellbar",
     "notes": [
@@ -501,6 +565,26 @@
         "done": "nie",
         "at": {"map": "burg", "unit": "gustl"}
       }
+    ]
+  },
+  "schwester": {
+    "title": "Luft holen",
+    "notes": [
+      {
+        "text": "Linus sucht seine Zwillingsschwester Lina. Der Abholdienst hat sie vor zwei Jahren mitgenommen, ins Donautal. In der obersten Etage gibt es Akten über alle, die dort waren."
+      },
+      {
+        "if": ["item:akte_lina"],
+        "text": "Du hast Linas Akte. Linus fragt nicht danach. Er schaut nur auf deinen Rucksack."
+      }
+    ],
+    "steps": [
+      {
+        "text": "Such Linas Akte in der obersten Etage im Donautal.",
+        "done": "item:akte_lina",
+        "at": {"map": "hq", "object": "personal"}
+      },
+      {"text": "Rede mit Linus über Lina.", "done": "nie"}
     ]
   }
 }

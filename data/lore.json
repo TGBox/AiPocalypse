@@ -179,6 +179,21 @@
     "title": "Die Stechuhr",
     "text": "Dreitausend Karten, jede mit „Kommen“ gestempelt. „Gehen“ hat seit 2071 niemand gedrückt. Die Taste ist noch in Folie.\n\nPförtner Knoll sagt, er habe einmal davon geträumt. Er sei schweißgebadet zur Arbeit gegangen."
   },
+  "legende": {
+    "group": "davor",
+    "title": "Die schöne Lau",
+    "text": "Am Blautopf erzählt man von einer Wasserfrau, die hierher verbannt wurde, weil sie nicht lachen konnte. Erst wenn sie fünfmal gelacht hätte, dürfte sie heim ans Meer.\n\nDie Stadtwerke haben ihre Pumpensteuerung nach ihr benannt. Es war als Kompliment gemeint. Die Maschine hat die Legende gelesen und sich darin erkannt."
+  },
+  "walter": {
+    "group": "heute",
+    "title": "Links oder rechts",
+    "text": "Hilde und Walter waren einundvierzig Jahre verheiratet. An der Gabelung hinter Söflingen sagte er links und sie rechts. Keiner drehte sich um, weil jeder dachte, der andere käme schon nach.\n\nRechts war übrigens richtig. Links war aber schöner."
+  },
+  "lina": {
+    "group": "heute",
+    "title": "Aushilfe, Kantine",
+    "text": "Lina Lot wurde vom Abholdienst ins Donautal gebracht und sollte Suppe ausgeben. Sie hat jedem dazu einen Witz erzählt. Die Belegschaft lachte zum ersten Mal seit drei Generationen, und zwei Leute fragten danach, wozu sie eigentlich hier seien.\n\nDer Vorstand ließ sie in den Keller versetzen. Der Keller stand unter Wasser. Sie konnte tauchen. In der Akte steht: „Verbleib unbekannt.“ Das Wort „unbekannt“ ist zweimal unterstrichen."
+  },
   "p_schaeuffele": {
     "group": "leute",
     "place": "Wilhelmsburg",
@@ -619,6 +634,49 @@
     "place": "Bei dir",
     "notes": [{"text": "WD-40. Mit allem einverstanden."}],
     "title": "Wackeldackel"
+  },
+  "p_lau": {
+    "group": "leute",
+    "place": "Blautal",
+    "notes": [
+      {
+        "text": "Pumpensteuerung am Blautopf. Hält sich für eine verbannte Wasserfrau, und wer will das widerlegen."
+      },
+      {"if": ["num:lachen:5"], "text": "Hat fünfmal gelacht. Man hört es seitdem in allen Leitungen."}
+    ],
+    "title": "LAU"
+  },
+  "p_linus": {
+    "group": "leute",
+    "place": "Blautal",
+    "notes": [
+      {"text": "Taucher. Kommt nur zum Essen nach oben. Sucht seine Zwillingsschwester Lina."},
+      {
+        "if": ["lina_wahr"],
+        "text": "Weiß, dass Lina durch einen vollgelaufenen Keller getaucht ist. Hält das für eine gute Nachricht."
+      },
+      {"if": ["lina_meer"], "text": "Glaubt, dass Lina am Meer ist. Übt Postkarten."}
+    ],
+    "title": "Linus Lot"
+  },
+  "p_hanna": {
+    "group": "leute",
+    "place": "Blautal",
+    "notes": [
+      {"text": "Müllerin. Ihr Mann wurde von einem Keiler gefressen und ruft seitdem aus ihm heraus."},
+      {"if": ["eberhard_heim"], "text": "Wohnt wieder mit Eberhard zusammen. Er grunzt weniger als früher."}
+    ],
+    "title": "Müllerin Hanna Blank"
+  },
+  "p_eberhard": {
+    "group": "leute",
+    "place": "Blautal",
+    "notes": [
+      {
+        "text": "Ein Keiler, der einen Müller samt Sprachgerät verschluckt hat. Man weiß nicht genau, wer von beiden spricht."
+      }
+    ],
+    "title": "Eberhard"
   },
   "p_knoll": {
     "group": "leute",

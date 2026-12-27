@@ -1,0 +1,58 @@
+{
+  "_start": [
+    {"if": ["quest:eberhard:done"], "to": "danach"},
+    {"if": ["eberhard_heim"], "to": "heim"},
+    {"if": ["eberhard_tot"], "to": "witwe"},
+    {"if": ["quest:eberhard:active"], "to": "warten"},
+    {"if": [], "to": "start"}
+  ],
+  "start": {
+    "text": "Die Müllerin knetet Teig, als hätte er etwas verbrochen. „Blank. Hanna. Wenn Sie nachts eine Männerstimme aus dem Wald hören, die ‚Schatz‘ ruft: Das ist mein Mann. Zum Teil.“",
+    "options": [
+      {"text": "Zu welchem Teil?", "to": "teil"},
+      {"text": "Haben Sie etwas zu essen?", "do": ["trade:muehle"]},
+      {"text": "Ich höre nichts."}
+    ]
+  },
+  "teil": {
+    "text": "„Zum gefressenen.“ Sie haut den Teig auf den Tisch. „Eberhard hatte einen Sprachkasten im Hals, wegen der Mühle, wegen des Staubs. Im März kam ein Keiler. Der hat ihn mit Haut, Haar und Kasten. Und jetzt redet das Vieh. Mit seiner Stimme. Es sagt alles, was er mir vierzig Jahre lang nicht gesagt hat.“",
+    "options": [{"text": "Was sagt er denn?", "to": "sagt"}, {"text": "Soll ich mich darum kümmern?", "to": "auftrag"}]
+  },
+  "sagt": {
+    "text": "„Dass der Teig gut ist.“ Sie hört auf zu kneten. „VIERZIG JAHRE.“",
+    "options": [
+      {"text": "Ich kümmere mich darum.", "to": "auftrag"},
+      {"text": "Haben Sie etwas zu essen?", "do": ["trade:muehle"]}
+    ]
+  },
+  "auftrag": {
+    "text": "„Machen Sie, dass es aufhört. Oder machen Sie, dass er heimkommt. Ich weiß nicht, was ich schlimmer fände. Er läuft im Wald herum, südlich der Straße. Mit zwei Neuen. Schlanker als ich.“",
+    "do": ["quest:eberhard:active"],
+    "options": [{"text": "Ich sehe nach ihm."}]
+  },
+  "warten": {
+    "text": "„Gestern hat er am Tor gescharrt und gesagt, es tue ihm leid mit dem Hochzeitstag. Welcher, hat er nicht gesagt. Es passen alle.“",
+    "options": [{"text": "Zeigen Sie mir, was Sie haben.", "do": ["trade:muehle"]}, {"text": "Ich suche ihn."}]
+  },
+  "heim": {
+    "text": "Neben dem Mahlwerk liegt ein Keiler auf einer Decke und hat eine Schürze um. „Schatz, der Teig ist gut“, sagt er. „Friss“, sagt Hanna. Sie krault ihn hinter dem Ohr und schaut dabei streng aus dem Fenster. „Kein Wort im Dorf.“",
+    "do": ["quest:eberhard:done", "xp:120", "karma:3", "item:vesper:3"],
+    "options": [{"text": "Kein Wort."}]
+  },
+  "witwe": {
+    "text": "„Ist er tot?“ Sie nickt, bevor du antwortest. „Hat er noch etwas gesagt?“",
+    "do": ["quest:eberhard:done", "xp:120", "item:pfandbon:45", "item:vesper:2"],
+    "options": [
+      {"text": "Er hat gesagt, der Teig sei gut.", "do": ["karma:2"], "to": "teig"},
+      {"text": "Er hat gegrunzt.", "to": "teig"}
+    ]
+  },
+  "teig": {
+    "text": "Sie knetet eine Weile weiter. Dann legt sie ein zweites Brot in den Ofen, wie jeden Tag, und stellt es ans Fenster. „Bringen Sie mir den Schinken“, sagt sie leise. „Man soll nichts verkommen lassen. Das hätte er auch gesagt. Gemeckert hätte er.“",
+    "options": [{"text": "Alles Gute, Hanna."}]
+  },
+  "danach": {
+    "text": "„Setzen Sie sich, essen Sie. Es sind zwei Teller gedeckt, das ist Gewohnheit. Den einen räume ich nie ab.“",
+    "options": [{"text": "Zeigen Sie mir, was Sie haben.", "do": ["trade:muehle"]}, {"text": "Danke, ich muss weiter."}]
+  }
+}
