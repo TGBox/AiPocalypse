@@ -1401,7 +1401,7 @@ func _apply_sky_to_battle() -> void:
 	battle.darkness = Atmosphere.DARK_PENALTY if Atmosphere.is_dark(state.minutes) else 0
 	battle.lightning = int(weather.get("lightning", 0))
 	if battle.haze + battle.darkness > 0:
-		say("%s: Schüsse über %d Felder treffen um %d Prozent schlechter.%s" % [Atmosphere.describe(state), Battle.CLEAR_DISTANCE, battle.haze + battle.darkness, " Neben einer Laterne nur um %d." % battle.haze if battle.darkness > 0 else ""], UiKit.AMBER)
+		say("%s: Schüsse über %d Felder treffen um %d Prozent schlechter.%s" % [Atmosphere.describe(state), Battle.CLEAR_DISTANCE, battle.haze + battle.darkness, "" if battle.darkness == 0 else " Neben einer Laterne nur um %d." % battle.haze if battle.haze > 0 else " Neben einer Laterne nicht."], UiKit.AMBER)
 
 
 func _attack_from_peace(target: Unit) -> void:

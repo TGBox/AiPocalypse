@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.146.4
+
+- 2026-12-27 (8a95823): fix(world): Hinweis auf Laternen verstÃ¤ndlich formulieren
+
 ## SemVer v0.146.3
 
-- 2026-12-27 (b38a675): fix(ui): Ziel zuerst und Ortsnamen nachts lesbar auf den Karten zeigen
+- 2026-12-27 (5eff2c3): fix(ui): Ziel zuerst und Ortsnamen nachts lesbar auf den Karten zeigen
 
 ## SemVer v0.146.2
 
