@@ -3,7 +3,9 @@ extends SceneTree
 ## Lightweight headless test runner executing all test_* methods without external addons.
 ## A test passes if it returns true. Script errors return null and count as failures.
 
-const TEST_SCRIPTS: Array[String] = []
+const TEST_SCRIPTS: Array[String] = [
+	"res://tests/test_rules.gd",
+]
 
 
 func _initialize() -> void:

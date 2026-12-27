@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.3.0
+
+- 2026-12-27 (ac61554): feat(rules): Attribute, Fertigkeiten und Formeln festlegen
+
 ## SemVer v0.2.0
 
-- 2026-12-27 (a03fa1d): feat(core): Spieldaten aus JSON-Dateien laden
+- 2026-12-27 (1ae4319): feat(core): Spieldaten aus JSON-Dateien laden
 
 ## SemVer v0.1.0
 
