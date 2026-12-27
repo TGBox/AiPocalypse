@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.110.0
+
+- 2026-12-27 (4547020): feat(ui): Reisekarte fÃ¼r das Land um Ulm
+
 ## SemVer v0.109.0
 
-- 2026-12-27 (d13b1b3): feat(core): Umland mit Nebel und zweiter Reisekarte im Spielstand
+- 2026-12-27 (b35cab8): feat(core): Umland mit Nebel und zweiter Reisekarte im Spielstand
 
 ## SemVer v0.108.0
 

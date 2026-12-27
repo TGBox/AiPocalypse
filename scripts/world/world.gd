@@ -14,7 +14,6 @@ enum Mode { EXPLORE, WALKING, BUSY, COMBAT, WINDOW, CITY }
 const WALK_TIME: float = 0.29
 const RUN_TIME: float = 0.17
 const FIGHT_STEP_TIME: float = 0.2
-const ENCOUNTER_MAP: String = "gasse"
 const NAMED_VICTIM_KARMA: int = -5
 ## Killing these is no loss to anybody.
 const OUTLAWS: Array[String] = ["blaese", "rosi"]
@@ -49,7 +48,7 @@ var _speaker_look: Dictionary = {}
 var _dialog_object: Dictionary = {}
 var _redirect: Vector2i = Vector2i(-1, -1)
 var _hover: Vector2i = Vector2i(-1, -1)
-var _city: CityMap = null
+var _city: TravelMap = null
 var _city_target: String = ""
 var _watched: int = -1
 var _idle_time: float = 0.0
@@ -213,8 +212,8 @@ func leave_through(target: Dictionary) -> void:
 		_gain("place:%s" % target["place"])
 	if target.has("minutes"):
 		advance_time(int(target["minutes"]))
-	if target.get("to", "") == "city":
-		open_city()
+	if target.has("to"):
+		open_plan(target["to"])
 	else:
 		_travel_to(target["map"], target["entry"])
 
@@ -225,45 +224,61 @@ func _travel_to(map_id: String, entry: String) -> void:
 
 
 func _autosave() -> void:
-	if map.id != ENCOUNTER_MAP:
+	if not in_encounter():
 		SaveStore.write(0, state)
 
 
 func _store_party() -> void:
 	state.store_hero_unit(hero)
 	for unit: Unit in units:
-		if unit.side == Unit.Team.PARTY and not unit.is_hero and unit.alive():
+		if _is_companion(unit) and unit.alive():
 			state.companions[unit.id] = unit.hp
 
 
 # --- City ---------------------------------------------------------------------
 
-func open_city() -> void:
+func in_encounter() -> bool:
+	return map.def.get("encounter", false)
+
+
+## Opens one of the plans: "city" or "region".
+func open_plan(plan: String) -> void:
 	mode = Mode.CITY
 	floats.clear()
 	floats.hint = ""
 	bar.hide()
-	if map.id != ENCOUNTER_MAP and map.id != "stollen":
-		for place: String in Content.load_file("city")["places"]:
-			if _place_of(map.id) == place:
-				state.city_position = CityMap.place_position(place)
-	AudioManager.play_music("stadt")
-	_city = CityMap.new(state, state.city_position)
+	var here: String = _place_of(map.id)
+	if (Content.load_file(plan)["places"] as Dictionary).has(here):
+		_set_plan_position(plan, TravelMap.place_position(here))
+	_show_plan(plan)
+
+
+func _set_plan_position(plan: String, at: Vector2) -> void:
+	if plan == "city":
+		state.city_position = at
+	else:
+		state.region_position = at
+
+
+func _show_plan(plan: String) -> void:
+	mode = Mode.CITY
+	AudioManager.play_music("stadt" if plan == "city" else "umland")
+	_city = CityMap.new(state, state.city_position) if plan == "city" else RegionMap.new(state, state.region_position)
 	_city.arrived.connect(_on_city_arrived)
 	_city.interrupted.connect(_on_encounter)
 	windows.add_child(_city)
-	if _city_target != "" and map.id == ENCOUNTER_MAP:
+	if _city_target != "" and in_encounter():
 		_city.go_to(_city_target)
 	_city_target = ""
 
 
 func _place_of(map_id: String) -> String:
-	return {"muenster": "platz", "stadthaus": "platz", "knoten": "platz"}.get(map_id, map_id)
+	return str(Content.map(map_id).get("place", map_id))
 
 
 func _close_city() -> void:
 	if _city != null:
-		state.city_position = _city.marker()
+		_set_plan_position(_city.area, _city.marker())
 		_city_target = _city.target()
 		_city.queue_free()
 		_city = null
@@ -273,8 +288,12 @@ func _close_city() -> void:
 func _on_city_arrived(place: String) -> void:
 	_close_city()
 	_city_target = ""
+	var data: Dictionary = Content.place(place)
+	if data.has("to"):
+		_set_plan_position(data["to"], TravelMap.place_position(data["at_place"]))
+		_show_plan(data["to"])
+		return
 	state.place = place
-	var data: Dictionary = Content.load_file("city")["places"][place]
 	_travel_to(data["map"], data["entry"])
 
 
@@ -284,24 +303,33 @@ func _on_encounter(encounter: Dictionary) -> void:
 		var look: Dictionary = Content.unit(str(encounter["dialog"])).get("look", {})
 		start_dialog(encounter["dialog"], encounter["name"], look, {})
 		return
+	var plan: String = _city.area
+	var scene: String = str(Content.load_file(plan)["scenes"][_city.terrain()])
 	_close_city()
-	state.maps.erase(ENCOUNTER_MAP)
-	enter_map(ENCOUNTER_MAP, entry_cell(ENCOUNTER_MAP, "city"))
-	var middle: Vector2i = entry_cell(ENCOUNTER_MAP, "feind")
-	var index: int = 0
-	for type: Variant in encounter["units"]:
-		var unit: Unit = Unit.from_type(str(type))
-		unit.id = "begegnung%d" % index
-		unit.group = "begegnung"
-		unit.side = Unit.Team.HOSTILE
+	state.maps.erase(scene)
+	enter_map(scene, entry_cell(scene, "city"))
+	_place_strangers(encounter["units"], entry_cell(scene, "feind"), false)
+	_place_strangers(encounter.get("friends", []), entry_cell(scene, "city") + Vector2i(4, 0), true)
+	say(encounter["text"], UiKit.AMBER)
+	_show_note("Unterwegs", encounter["text"], [{"text": "Kämpfen", "do": ["fight:begegnung"]}, {"text": "Weglaufen", "skill": "survival", "min": 45, "do": ["goto:" + plan]}])
+
+
+func _place_strangers(types: Array, middle: Vector2i, friendly: bool) -> void:
+	for index: int in types.size():
+		var unit: Unit = Unit.from_type(str(types[index]))
+		unit.id = "%s%d" % ["hilfe" if friendly else "begegnung", index]
+		unit.group = "hilfe" if friendly else "begegnung"
+		unit.side = Unit.Team.PARTY if friendly else Unit.Team.HOSTILE
+		unit.is_guest = friendly
 		var spread: Vector2i = Vector2i(_rng.randi_range(-3, 2), _rng.randi_range(-4, 4))
 		unit.cell = map.free_cell_near(middle + spread, occupied())
 		unit.home = unit.cell
 		units.append(unit)
 		view.add_unit(unit)
-		index += 1
-	say(encounter["text"], UiKit.AMBER)
-	_show_note("Unterwegs", encounter["text"], [{"text": "Kämpfen", "do": ["fight:begegnung"]}, {"text": "Weglaufen", "skill": "survival", "min": 45, "do": ["goto:city"]}])
+
+
+func _is_companion(unit: Unit) -> bool:
+	return unit.side == Unit.Team.PARTY and not unit.is_hero and not unit.is_guest
 
 
 # --- Time ---------------------------------------------------------------------
@@ -333,7 +361,7 @@ func rest(hours: int) -> void:
 	for id: String in state.companions:
 		state.companions[id] = 999
 	for unit: Unit in units:
-		if unit.side == Unit.Team.PARTY and not unit.is_hero:
+		if _is_companion(unit):
 			unit.hp = unit.max_hp
 	state.update_hero_unit(hero)
 	say("Du rastest %d %s. Es ist %s." % [hours, "Stunde" if hours == 1 else "Stunden", state.clock_text()])
@@ -461,7 +489,7 @@ func hint_for(cell: Vector2i) -> String:
 	if not object.is_empty():
 		return str(object.get("name", ""))
 	if not map.exit_at(cell).is_empty():
-		return "Zum Stadtplan"
+		return "Nach draußen"
 	if mode == Mode.COMBAT and not armed and not view.route.is_empty():
 		return "%d AP" % (view.route.size() * hero.step_cost())
 	return ""
@@ -1003,7 +1031,7 @@ func _open_inventory() -> void:
 
 
 func _open_menu() -> void:
-	var may_save: bool = battle == null and map.id != ENCOUNTER_MAP
+	var may_save: bool = battle == null and not in_encounter()
 	var window: SystemWindow = SystemWindow.new(may_save, true)
 	window.save_requested.connect(func(slot: int) -> void:
 		save_game(slot)
@@ -1016,7 +1044,7 @@ func _open_menu() -> void:
 
 
 func save_game(slot: int) -> void:
-	if battle != null or map.id == ENCOUNTER_MAP:
+	if battle != null or in_encounter():
 		say("Hier kannst du nicht speichern.")
 		return
 	_store_party()
@@ -1135,9 +1163,9 @@ func _run_effect(effect: String) -> void:
 				if object["id"] == part[1]:
 					use_object(object)
 		"goto":
-			if part[1] == "city":
+			if part[1] in QuestGuide.PLANS:
 				_store_party()
-				open_city()
+				open_plan(part[1])
 			else:
 				_travel_to(part[1], part[2])
 		"ending":
@@ -1462,6 +1490,8 @@ func _kill(unit: Unit, killer: Unit, brutal: bool) -> void:
 		view.view_of(unit).torn = true
 		AudioManager.play("splat")
 	say(_pick_line(key).format({"t": unit.name}), UiKit.AMBER)
+	if unit.is_guest:
+		return
 	if unit.side == Unit.Team.PARTY:
 		state.companions.erase(unit.id)
 		state.flags[unit.type + "_tot"] = true
