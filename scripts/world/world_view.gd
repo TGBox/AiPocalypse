@@ -6,6 +6,7 @@ extends SubViewportContainer
 
 const PIXEL_SIZE: int = 2
 const FADE_ALPHA: float = 0.28
+const MAX_STAINS: int = 80
 const HOVER_LIGHT: Color = Color(1.5, 1.4, 1.15)
 
 var map: HexMap = null
@@ -19,6 +20,8 @@ var route: Array[Vector2i] = []
 var route_affordable: int = -1
 var threats: Array[Unit] = []
 var beams: Array[Dictionary] = []
+## Blood and oil on the floor. Stays until the map changes.
+var stains: Array[Dictionary] = []
 
 var _viewport: SubViewport = SubViewport.new()
 var _root: Node2D = Node2D.new()
@@ -78,6 +81,7 @@ func show_map(new_map: HexMap, units: Array[Unit]) -> void:
 	_views.clear()
 	route.clear()
 	threats.clear()
+	stains.clear()
 	_ground.show_map(map)
 	for y: int in map.size.y:
 		for x: int in map.size.x:
@@ -251,7 +255,20 @@ func add_beam(from: Unit, to: Unit, hit: bool, color: Color) -> void:
 	beams.append({"from": start, "to": end, "life": 1.0, "color": color})
 
 
+func add_stain(unit: Unit, amount: float) -> void:
+	var color: Color = Color(0.05, 0.05, 0.06) if unit.is_machine else Color(0.36, 0.05, 0.03)
+	var foot: Vector2 = HexGrid.to_pixel(Vector2(unit.cell))
+	for i: int in clampi(roundi(amount * 0.6), 2, 9):
+		stains.append({"at": foot + Vector2(randf_range(-13, 13), randf_range(-7, 7)), "size": randf_range(0.8, 1.2 + amount * 0.14), "color": Color(color, randf_range(0.45, 0.8))})
+	while stains.size() > MAX_STAINS:
+		stains.pop_front()
+
+
 func _draw_marks() -> void:
+	for stain: Dictionary in stains:
+		_marks.draw_set_transform(stain["at"], 0.0, Vector2(1.0, 0.55))
+		_marks.draw_circle(Vector2.ZERO, stain["size"], stain["color"])
+	_marks.draw_set_transform(Vector2.ZERO)
 	for i: int in route.size():
 		var color: Color = Color(0.95, 0.80, 0.30, 0.55)
 		if route_affordable >= 0 and i >= route_affordable:

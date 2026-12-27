@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.82.0
+
+- 2026-12-27 (e706b9c): feat(world): Blut und Ã–l bleiben auf dem Boden liegen, KÃ¶rper auch in Teilen
+
 ## SemVer v0.81.0
 
-- 2026-12-27 (6cc0120): feat(ui): Mauszeiger, Kampfanzeige, Hilfe und Alt-Taste im Spiel verbinden
+- 2026-12-27 (e0297ed): feat(ui): Mauszeiger, Kampfanzeige, Hilfe und Alt-Taste im Spiel verbinden
 
 ## SemVer v0.80.0
 

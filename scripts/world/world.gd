@@ -17,6 +17,7 @@ const FIGHT_STEP_TIME: float = 0.2
 const ENCOUNTER_MAP: String = "gasse"
 const NAMED_VICTIM_KARMA: int = -5
 const EDGE: float = 5.0
+const TEARING_DAMAGE: int = 14
 const STEP_SOUNDS: Dictionary = {"wood": "step_wood", "dirt": "step_dirt", "metal": "step_metal"}
 const SILENT_KINDS: Array[String] = ["drone", "pigeon", "vacuum"]
 
@@ -1291,11 +1292,13 @@ func _strike(attacker: Unit, target: Unit, part: String, burst: bool) -> void:
 		AudioManager.play("clank" if target.is_machine else "flesh", -2.0)
 		var damage: int = int(result["damage"])
 		floats.add(target, str(damage) if damage > 0 else "prallt ab", UiKit.RED if result["critical"] else UiKit.AMBER, 1.3)
+		if damage > 0:
+			view.add_stain(target, damage)
 		if result["critical"] or damage > 14:
 			view.shake(3.0)
 	_report(attacker, target, result, burst)
 	if not target.alive():
-		_kill(target, attacker)
+		_kill(target, attacker, result["critical"] or int(result["damage"]) >= TEARING_DAMAGE)
 	refresh()
 	await _pause(0.28)
 
@@ -1328,7 +1331,7 @@ func _report(attacker: Unit, target: Unit, result: Dictionary, burst: bool) -> v
 		say(_pick_line("fumble").format(words), UiKit.AMBER)
 
 
-func _kill(unit: Unit, killer: Unit) -> void:
+func _kill(unit: Unit, killer: Unit, brutal: bool) -> void:
 	if unit.is_hero:
 		AudioManager.play("fall")
 		AudioManager.play("knell")
@@ -1337,7 +1340,11 @@ func _kill(unit: Unit, killer: Unit) -> void:
 	var key: String = "death_machine" if unit.is_machine else "death_person"
 	if state.bonus("drama") > 0:
 		key = "death_drama"
+		brutal = true
 		view.shake(5.0)
+	if brutal and not unit.is_machine:
+		view.view_of(unit).torn = true
+		AudioManager.play("splat")
 	say(_pick_line(key).format({"t": unit.name}), UiKit.AMBER)
 	if unit.side == Unit.Team.PARTY:
 		state.companions.erase(unit.id)

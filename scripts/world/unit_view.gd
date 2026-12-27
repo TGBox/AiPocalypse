@@ -11,6 +11,8 @@ var strike: float = 0.0
 var flash: float = 0.0
 var fallen: float = 0.0
 var selected: bool = false
+## True if the last hit was more than the body could hold together.
+var torn: bool = false
 
 var _time: float = 0.0
 
@@ -30,7 +32,7 @@ func _process(delta: float) -> void:
 	strike = maxf(0.0, strike - delta * 4.0)
 	flash = maxf(0.0, flash - delta * 4.0)
 	if not unit.alive() and fallen < 1.0:
-		fallen = minf(1.0, fallen + delta * 3.0)
+		fallen = minf(1.0, fallen + delta * (1.6 if torn else 3.0))
 		_update_depth()
 	queue_redraw()
 
@@ -93,7 +95,42 @@ func _from_behind() -> bool:
 	return unit.facing in [3, 4]
 
 
+## Pieces fly apart in small arcs and stay where they land.
+func _draw_pieces() -> void:
+	var coat: Color = _look_color("coat", "#6b6455")
+	var skin: Color = _look_color("skin", "#d8a982")
+	var blood: Color = Color(0.40, 0.05, 0.03)
+	draw_set_transform(Vector2(0, 2), 0.0, Vector2(1, 0.5))
+	draw_circle(Vector2.ZERO, 17.0 * fallen, Color(blood, 0.85))
+	draw_set_transform(Vector2.ZERO)
+	for i: int in 9:
+		var angle: float = TAU * (i + Painter.noise(unit.home, i + 40)) / 9.0
+		var reach: float = (11.0 + 17.0 * Painter.noise(unit.home, i + 50)) * fallen
+		var height: float = sin(PI * fallen) * (14.0 + 16.0 * Painter.noise(unit.home, i + 60))
+		var ground_spot: Vector2 = Vector2(cos(angle) * reach, sin(angle) * reach * 0.55)
+		var spot: Vector2 = ground_spot - Vector2(0, height)
+		var turn: Vector2 = Vector2.from_angle(angle + fallen * 7.0)
+		if fallen >= 1.0:
+			draw_circle(ground_spot + Vector2(1, 1), 3.0, Color(blood, 0.7))
+		match i:
+			0:
+				draw_circle(spot, 4.0, skin)
+				draw_line(spot + Vector2(-2, 1), spot + Vector2(2, 1), blood, 1.0)
+			1, 2:
+				Painter.limb(self, spot, spot + turn * Vector2(9, 5), 3.0, Color(0.22, 0.19, 0.16))
+			3, 4:
+				Painter.limb(self, spot, spot + turn * Vector2(7, 4), 2.0, coat)
+				draw_circle(spot + turn * Vector2(8, 5), 1.5, skin)
+			5:
+				Painter.limb(self, spot, spot + turn * Vector2(7, 4), 6.0, coat)
+			_:
+				draw_circle(spot, 1.5 + Painter.noise(unit.home, i + 70), blood.lightened(0.15))
+
+
 func _draw_remains(kind: String) -> void:
+	if kind == "person" and torn:
+		_draw_pieces()
+		return
 	if kind == "person":
 		var coat: Color = _look_color("coat", "#6b6455")
 		draw_set_transform(Vector2(0, 2), 0.0, Vector2(1, 0.5))
