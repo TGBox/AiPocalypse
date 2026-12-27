@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.85.0
+
+- 2026-12-27 (a65361d): feat(world): StraÃŸen verbinden Gebiete direkt und kosten Zeit
+
 ## SemVer v0.84.0
 
-- 2026-12-27 (1cb0abd): feat(data): Wurst, Kelle, Ohr und zwei Aufgaben fÃ¼r die Innenstadt
+- 2026-12-27 (a37cce4): feat(data): Wurst, Kelle, Ohr und zwei Aufgaben fÃ¼r die Innenstadt
 
 ## SemVer v0.83.0
 

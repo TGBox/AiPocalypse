@@ -16,6 +16,8 @@ const RUN_TIME: float = 0.17
 const FIGHT_STEP_TIME: float = 0.2
 const ENCOUNTER_MAP: String = "gasse"
 const NAMED_VICTIM_KARMA: int = -5
+## Killing these is no loss to anybody.
+const OUTLAWS: Array[String] = ["blaese", "rosi"]
 const EDGE: float = 5.0
 ## Footsteps stay in the background.
 const STEP_LOUDNESS: float = -13.0
@@ -192,6 +194,10 @@ func leave_through(target: Dictionary) -> void:
 		_gain("xp:60")
 		var start: Array = Content.load_file("city")["stollen_exit"]
 		state.city_position = Vector2(float(start[0]), float(start[1]))
+	if target.has("place") and not target["place"] in state.known_places:
+		_gain("place:%s" % target["place"])
+	if target.has("minutes"):
+		advance_time(int(target["minutes"]))
 	if target.get("to", "") == "city":
 		open_city()
 	else:
@@ -1357,7 +1363,7 @@ func _kill(unit: Unit, killer: Unit, brutal: bool) -> void:
 			state.count_kill(unit.type)
 		if unit.dialog != "":
 			state.flags[unit.type + "_tot"] = true
-		if unit.dialog != "" and not unit.is_machine and unit.type != "blaese" or unit.type.begins_with("bewohner") or unit.type.begins_with("passant"):
+		if unit.dialog != "" and not unit.is_machine and not unit.type in OUTLAWS or unit.type.begins_with("bewohner") or unit.type.begins_with("passant"):
 			_gain("karma:%d" % NAMED_VICTIM_KARMA)
 
 
