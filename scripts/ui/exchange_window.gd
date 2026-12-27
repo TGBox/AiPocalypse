@@ -1,7 +1,7 @@
 class_name ExchangeWindow
 extends GameWindow
 
-## Two lists side by side. Used for looting and for trading.
+## Two lists side by side with a common filter and order. Used for looting and for trading.
 
 signal changed
 
@@ -12,23 +12,25 @@ var _other_name: String = ""
 var _mine: VBoxContainer = null
 var _theirs: VBoxContainer = null
 var _footer: Label = null
-var _info: Label = null
+var _shown: String = ""
+var _info: HBoxContainer = UiKit.row(14)
+var _shelf: ItemShelf = ItemShelf.new(true)
 
 
 func _init(title: String, state: GameState, other: Dictionary, trading: bool) -> void:
-	super(title, Vector2(1160, 670))
+	super(title, Vector2(1200, 690))
 	_state = state
 	_other = other
 	_other_name = title
 	_trading = trading
+	_shelf.changed.connect(refresh)
+	content.add_child(_shelf)
 	var columns: HBoxContainer = UiKit.row(12)
 	columns.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	content.add_child(columns)
 	_mine = add_monitor(columns)
 	_theirs = add_monitor(columns)
-	_info = UiKit.wrapped("", 21, UiKit.AMBER)
-	_info.custom_minimum_size.y = 92
-	_info.max_lines_visible = 4
+	_info.custom_minimum_size.y = 150
 	content.add_child(_info)
 	var footer: HBoxContainer = UiKit.row()
 	_footer = UiKit.wrapped("", 20, UiKit.PAPER)
@@ -40,7 +42,7 @@ func _init(title: String, state: GameState, other: Dictionary, trading: bool) ->
 
 
 func refresh() -> void:
-	_info.text = "Fahr mit der Maus über etwas, um zu erfahren, wem es fehlt."
+	_explain(_shown)
 	_fill(_mine, "Dein Rucksack", _state.items, true)
 	_fill(_theirs, _other_name, _other, false)
 	var text: String = "Traglast %d von %d kg." % [_state.weight(), _state.carry_limit()]
@@ -52,9 +54,7 @@ func refresh() -> void:
 func _fill(column: VBoxContainer, title: String, items: Dictionary, mine: bool) -> void:
 	UiKit.clear(column)
 	column.add_child(UiKit.headline(title, 22))
-	if items.is_empty():
-		column.add_child(UiKit.label("Leer. Wie das meiste.", 21, UiKit.GREEN_DIM))
-	for id: String in items:
+	for id: String in _shelf.arrange(items):
 		if _trading and id == "pfandbon":
 			continue
 		var data: Dictionary = Content.item(id)
@@ -65,10 +65,11 @@ func _fill(column: VBoxContainer, title: String, items: Dictionary, mine: bool) 
 			text += " × %d" % int(items[id])
 		var allowed: bool = true
 		var poor: bool = false
+		var price_text: String = ""
 		if _trading:
 			allowed = not data.get("keep", false) or not mine
 			var price: int = _state.sell_price(id) if mine else _state.buy_price(id)
-			text += "  (%d)" % price if allowed else "  (unverkäuflich)"
+			price_text = "%d" % price if allowed else "nie"
 			poor = allowed and price > (int(_other.get("pfandbon", 0)) if mine else _state.count("pfandbon"))
 		elif mine:
 			allowed = not data.get("keep", false)
@@ -77,15 +78,46 @@ func _fill(column: VBoxContainer, title: String, items: Dictionary, mine: bool) 
 		button.disabled = not allowed
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		line.add_child(button)
+		line.add_child(UiKit.label(ItemShelf.headline_value(id, _state), 20, UiKit.GREEN))
+		if _trading:
+			line.add_child(_price_label(price_text, poor))
+		line.add_child(UiKit.label(" ", 20))
 		column.add_child(line)
+	if column.get_child_count() == 1:
+		column.add_child(UiKit.label("Nichts davon da.", 21, UiKit.GREEN_DIM))
 
 
-## Details of the thing below the mouse, with a comparison to the own equipment.
+func _price_label(text: String, poor: bool) -> Label:
+	var label: Label = UiKit.label(text, 23, UiKit.RED.lightened(0.25) if poor else UiKit.AMBER)
+	label.custom_minimum_size.x = 48
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	return label
+
+
+## Picture, values and story of the thing below the mouse.
 func _explain(id: String) -> void:
+	_shown = id
+	UiKit.clear(_info)
+	if id == "":
+		_info.add_child(UiKit.wrapped("Fahr mit der Maus über etwas, um zu erfahren, was es kann und wem es fehlt.", 22, UiKit.AMBER))
+		return
 	var data: Dictionary = Content.item(id)
-	var facts: String = InventoryWindow.describe(data, _state).replace("\n", ". ")
-	var difference: String = InventoryWindow.compare(id, _state)
-	_info.text = "%s\n%s%s" % [data.get("text", ""), facts, ". " + difference if difference != "" else ""]
+	var left: VBoxContainer = UiKit.column(2)
+	left.custom_minimum_size.x = 400
+	var top: HBoxContainer = UiKit.row(10)
+	top.add_child(ItemIcon.create(id, Vector2(110, 58)))
+	var title: Label = UiKit.wrapped(str(data["name"]), 23, UiKit.AMBER)
+	title.add_theme_font_override("font", UiKit.head_font())
+	title.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	top.add_child(title)
+	left.add_child(top)
+	var story: Label = UiKit.wrapped(str(data.get("text", "")), 19, UiKit.PAPER)
+	story.max_lines_visible = 4
+	left.add_child(story)
+	_info.add_child(left)
+	var facts: ItemFacts = ItemFacts.create(id, _state)
+	facts.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_info.add_child(facts)
 
 
 func _move(id: String, from_me: bool) -> void:

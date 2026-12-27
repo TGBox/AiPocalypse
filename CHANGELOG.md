@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.90.0
+
+- 2026-12-27 (1d69f76): feat(ui): Rucksack und Handel nutzen Filter und Wertekacheln
+
 ## SemVer v0.89.0
 
-- 2026-12-27 (b9f6d09): feat(ui): Werte von Waffen und Kleidung als Kacheln mit Vergleich
+- 2026-12-27 (73b2eba): feat(ui): Werte von Waffen und Kleidung als Kacheln mit Vergleich
 
 ## SemVer v0.88.0
 

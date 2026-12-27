@@ -1,25 +1,19 @@
 class_name InventoryWindow
 extends GameWindow
 
-## Backpack: what the hero wears, a list sorted by kind, and details with a comparison.
+## Backpack: what the hero wears, a list to filter and sort, and all values as tiles.
 
 signal used(item_id: String)
 signal changed
 
-const FILTERS: Array[Array] = [
-	["Alles", []], ["Waffen", ["weapon", "ammo"]], ["Kleidung", ["armor"]], ["Vorräte", ["aid"]], ["Anderes", ["misc", "scrap", "money"]],
-]
-const ORDER: Array[String] = ["weapon", "ammo", "armor", "aid", "money", "misc"]
-
 var _state: GameState = null
 var _slots: HBoxContainer = UiKit.row(8)
-var _tabs: HBoxContainer = UiKit.row(5)
+var _shelf: ItemShelf = ItemShelf.new(false)
 var _list: VBoxContainer = null
 var _detail: VBoxContainer = null
 var _load: Label = null
 var _load_meter: Meter = null
 var _selected: String = ""
-var _filter: int = 0
 var _drop_asked: bool = false
 var _drop_button: Button = null
 
@@ -33,7 +27,8 @@ func _init(state: GameState) -> void:
 	var left: VBoxContainer = UiKit.column(8)
 	left.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	halves.add_child(left)
-	left.add_child(_tabs)
+	_shelf.changed.connect(refresh)
+	left.add_child(_shelf)
 	_list = add_monitor(left)
 	var right: VBoxContainer = UiKit.column(8)
 	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -56,28 +51,15 @@ func _init(state: GameState) -> void:
 
 func refresh() -> void:
 	_drop_asked = false
-	_show_tabs()
 	_show_slots()
 	UiKit.clear(_list)
-	for id: String in _sorted_items():
+	for id: String in _shelf.arrange(_state.items):
 		_list.add_child(_line(id))
 	if _list.get_child_count() == 0:
 		_list.add_child(UiKit.wrapped("Nichts davon dabei. Der Nächste, der umfällt, hat vielleicht was.", 22, UiKit.GREEN_DIM))
 	_load.text = "Last %d von %d kg    Pfandbons %d" % [_state.weight(), _state.carry_limit(), _state.count("pfandbon")]
 	_load_meter.set_value(_state.weight(), _state.carry_limit(), UiKit.RED if _state.overloaded() else UiKit.GREEN)
 	_show_detail()
-
-
-func _show_tabs() -> void:
-	UiKit.clear(_tabs)
-	for i: int in FILTERS.size():
-		var tab: Button = UiKit.button(FILTERS[i][0], func() -> void:
-			_filter = i
-			refresh())
-		tab.add_theme_font_size_override("font_size", 18)
-		tab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		UiKit.light_up(tab, i == _filter)
-		_tabs.add_child(tab)
 
 
 func _show_slots() -> void:
@@ -101,19 +83,6 @@ func _show_slots() -> void:
 		_slots.add_child(button)
 
 
-func _sorted_items() -> Array[String]:
-	var out: Array[String] = []
-	var wanted: Array = FILTERS[_filter][1]
-	for id: String in _state.items:
-		if wanted.is_empty() or str(Content.item(id)["type"]) in wanted:
-			out.append(id)
-	out.sort_custom(func(a: String, b: String) -> bool:
-		var first: int = ORDER.find(str(Content.item(a)["type"]))
-		var second: int = ORDER.find(str(Content.item(b)["type"]))
-		return first < second if first != second else str(Content.item(a)["name"]) < str(Content.item(b)["name"]))
-	return out
-
-
 func _line(id: String) -> Control:
 	var line: HBoxContainer = UiKit.row(8)
 	line.add_child(ItemIcon.create(id, Vector2(52, 32)))
@@ -127,6 +96,10 @@ func _line(id: String) -> Control:
 		if event is InputEventMouseButton and event.double_click and event.button_index == MOUSE_BUTTON_LEFT:
 			_quick_use.call_deferred(id))
 	line.add_child(button)
+	var data: Dictionary = Content.item(id)
+	line.add_child(UiKit.label(ItemShelf.headline_value(id, _state), 21, UiKit.AMBER))
+	if data.has("ammo"):
+		line.add_child(ItemIcon.create(data["ammo"], Vector2(34, 24)))
 	return line
 
 
@@ -165,11 +138,8 @@ func _show_detail() -> void:
 	title.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	top.add_child(title)
 	_detail.add_child(top)
-	_detail.add_child(UiKit.wrapped(str(data.get("text", "")), 23, Color(0.74, 1.0, 0.76)))
-	_detail.add_child(UiKit.wrapped(describe(data, _state), 21, UiKit.AMBER))
-	var difference: String = compare(_selected, _state)
-	if difference != "":
-		_detail.add_child(UiKit.wrapped(difference, 21, UiKit.WATER))
+	_detail.add_child(ItemFacts.create(_selected, _state))
+	_detail.add_child(UiKit.wrapped(str(data.get("text", "")), 21, UiKit.GREEN_DIM.lightened(0.25)))
 	var buttons: HBoxContainer = UiKit.row()
 	match str(data["type"]):
 		"weapon":
@@ -185,42 +155,6 @@ func _show_detail() -> void:
 		buttons.add_child(drop)
 		_drop_button = drop
 	_detail.add_child(buttons)
-
-
-static func describe(data: Dictionary, state: GameState) -> String:
-	var parts: PackedStringArray = PackedStringArray()
-	match str(data["type"]):
-		"weapon":
-			parts.append("Schaden %d bis %d, %d AP, Reichweite %d" % [int(data["min"]), int(data["max"]), int(data["ap"]), int(data["range"])])
-			if data.has("burst"):
-				parts.append("Dauerfeuer: %d Schuss für %d AP" % [int(data["burst"]["shots"]), int(data["burst"]["ap"])])
-			if data.has("ammo"):
-				parts.append("Munition: %s (%d dabei)" % [Content.item(data["ammo"])["name"], state.count(data["ammo"])])
-			if data.get("ignores_armor", false):
-				parts.append("Durchschlägt die Panzerung von Maschinen")
-		"armor":
-			parts.append("Hält %d Schaden ab und schluckt %d %%, Ausweichen +%d" % [int(data["block"]), int(data["absorb"]), int(data["evasion"])])
-		"aid":
-			if data.has("heal"):
-				parts.append("Heilt etwa %d TP" % Rules.heal_amount(int(data["heal"]), state.skill("medicine")))
-	parts.append("Gewicht %.1f kg, Wert %d" % [int(data["grams"]) / 1000.0, int(data["value"])])
-	return "\n".join(parts)
-
-
-## Difference to what is in the hand or worn at the moment. Empty if there is nothing to compare.
-static func compare(id: String, state: GameState) -> String:
-	var data: Dictionary = Content.item(id)
-	var slot: String = {"weapon": "weapon", "armor": "armor"}.get(str(data["type"]), "")
-	var current: String = str(state.hero[slot]) if slot != "" else ""
-	if current == "" or current == id:
-		return ""
-	var other: Dictionary = Content.item(current)
-	var parts: PackedStringArray = PackedStringArray()
-	for entry: Array in ([["min", "Schaden mindestens"], ["max", "höchstens"], ["ap", "AP"], ["range", "Reichweite"]] if slot == "weapon" else [["block", "Schutz"], ["absorb", "Prozent"], ["evasion", "Ausweichen"]]):
-		var change: int = int(data.get(entry[0], 0)) - int(other.get(entry[0], 0))
-		if change != 0:
-			parts.append("%s %+d" % [entry[1], change])
-	return "Gegenüber %s: %s" % [other["name"], ", ".join(parts) if not parts.is_empty() else "kein Unterschied"]
 
 
 func _equip() -> void:
