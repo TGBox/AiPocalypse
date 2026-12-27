@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.93.0
+
+- 2026-12-27 (844539f): feat(data): FundstÃ¼cke und Steckbriefe fÃ¼r das Notizbuch
+
 ## SemVer v0.92.0
 
-- 2026-12-27 (2e758b6): docs(readme): Wege zwischen den StraÃŸen beschreiben
+- 2026-12-27 (671f453): docs(readme): Wege zwischen den StraÃŸen beschreiben
 - 2026-12-27 (d8e42e9): test(ui): Sortierung, Filter und offene Punkte prÃ¼fen
 - 2026-12-27 (2c6ad5c): feat(ui): Banner und Knopf fÃ¼r neue Stufen
 

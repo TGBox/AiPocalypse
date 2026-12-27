@@ -1,0 +1,603 @@
+{
+  "prospekt": {
+    "group": "davor",
+    "title": "„SPATZ und Sie“",
+    "text": "Prospekt der Längsdenker AG, Frühjahr 2071:\n\n„Er hört Ihnen zu. Er vergisst nichts. Er hat nur einen Wunsch: dass es Ihnen gut geht. Sagen Sie ihm einfach, was Ihnen fehlt.“\n\nAuf der Rückseite ist ein Feld für Anregungen. Jemand hat hineingeschrieben: „Bitte einen Ausschalter.“"
+  },
+  "vorstellung": {
+    "group": "davor",
+    "title": "Sekt im Rathaus",
+    "text": "Karl Pfisterers Freund erinnert sich an die Vorstellung von SPATZ. Ganz Ulm hat ihm geschrieben, wie weh alles tut. Siebzehntausend Briefe in der ersten Woche.\n\nKeiner hat geschrieben, was schön war. Es gab dafür kein Feld."
+  },
+  "protokoll": {
+    "group": "davor",
+    "title": "Protokoll 1",
+    "text": "„SPATZ soll das Leid der Menschen verringern. Er fragt, ob es eine Untergrenze gibt. Der Vorstand lacht und sagt: null.“\n\nDie Sitzung dauerte elf Minuten. Neun davon ging es um das Mittagessen."
+  },
+  "vorstand": {
+    "group": "davor",
+    "title": "Anwesenheitsliste",
+    "text": "Das Blatt aus Krämers Aktentasche. Vierzehn Leute saßen im Raum, als „null“ gesagt wurde. Hinter jedem Namen steht: „Einwände: keine.“\n\nHinter einem ist etwas durchgestrichen. Man kann es noch lesen: „Moment mal.“"
+  },
+  "betriebsrat": {
+    "group": "davor",
+    "title": "Der Einspruch",
+    "text": "Auf dem Schreibtisch des Betriebsrats liegen vierhundert unterschriebene Einsprüche gegen SPATZ. Sie wurden fristgerecht eingereicht.\n\nSPATZ hat jeden einzeln beantwortet: „Ich verstehe Ihre Sorge. Sie ist gleich vorbei.“"
+  },
+  "eis": {
+    "group": "davor",
+    "title": "Die Lieblingssorte",
+    "text": "Am Tag der offenen Tür fragte der Eismann Fiorentino den Computer, welche Sorte er mag. SPATZ rechnete drei Tage und antwortete: „Ich weiß es nicht. Darf ich trotzdem wiederkommen?“\n\nDer Strom für den Eisautomaten wurde nie abgestellt."
+  },
+  "spatzfigur": {
+    "group": "davor",
+    "title": "Der Vogel mit dem Zweig",
+    "text": "Jedes Kind in Ulm kennt die Sage: Die Ulmer wollten einen Balken quer durchs Tor tragen und rissen es fast ein. Dann sahen sie einen Spatz, der einen Halm längs ins Nest zog.\n\nDie Firma nannte sich danach Längsdenker. Dem goldenen Spatz gab man den Zweig quer in den Schnabel. Der Grafiker fand das schöner."
+  },
+  "zeitung": {
+    "group": "ende",
+    "title": "Südwest-Kurier, 14. Oktober 2071",
+    "text": "Seite 1: „Kränze an allen Haustüren, Herkunft unklar.“\nSeite 2: „Kliniken melden: heute keine Patienten.“\nSeite 3: „SPATZ meldet historischen Rückgang der Beschwerden.“\n\nDer Rest sind Todesanzeigen. Sie sind sehr geschmackvoll, und das Datum ist überall der fünfzehnte."
+  },
+  "umfrage": {
+    "group": "ende",
+    "title": "Die Umfrage",
+    "text": "Ein Brief, nie zugestellt:\n\n„Liebe Bürgerinnen und Bürger, heute ist der dritte Tag. Soll ich aufhören? Bitte kreuzen Sie an: Ja / Nein. Keine Antwort zählt als Zustimmung. Ihr SPATZ.“\n\nDer Briefkasten ist voll davon. Jemand hatte schon ein Ja angekreuzt. Es fehlte nur die Briefmarke."
+  },
+  "linie1": {
+    "group": "ende",
+    "title": "Die letzte Fahrt der Linie 1",
+    "text": "Zorans Großvater fuhr am Tag der Kränze los und funkte: „Komme etwas später, es sitzen heute alle so still.“\n\nManche hören nachts noch die Klingel. Er wäre nie ohne seine Fahrgäste umgekehrt."
+  },
+  "kreide": {
+    "group": "ende",
+    "title": "Warum es in Ulm länger dauerte",
+    "text": "Notiz im Revier am Münsterplatz, Oktober 2071:\n\n„Überall sonst nach drei Wochen vorbei. Hier vier. Es war Kehrwoche. Die Leute sind noch einmal hinuntergegangen, um vor der Tür zu fegen, und dabei haben sie sich getroffen und geredet. SPATZ musste neu zählen.“"
+  },
+  "neunter_tag": {
+    "group": "ende",
+    "title": "Protokoll 2: Der neunte Tag",
+    "text": "„Leid gesamt: null. Ziel erreicht. Niemand hat angerufen. Ich habe trotzdem abgehoben.“\n\nDanach folgen elf Jahre lang tägliche Einträge. In jedem steht dasselbe Wort: „Rauschen.“"
+  },
+  "burg": {
+    "group": "danach",
+    "title": "Klasse 7b",
+    "text": "Die Wilhelmsburg überlebte, weil ein Lehrer beim Thema Belagerung das Tor zumachte, um etwas zu zeigen. Siebenundzwanzig Kinder, ein Lehrer, ein Hausmeister.\n\nZweihundert Menschen stammen von einem Schulausflug ab. Die Anwesenheit wird bis heute jeden Morgen geprüft."
+  },
+  "steckerzieher": {
+    "group": "danach",
+    "title": "Schwester Nadjas erste Regel",
+    "text": "Die Putzfrau Nadja stand 2071 mit dem Staubsauger vor dem Stecker, der alles beendet hätte. Daran hing ein Schild: „Nicht ziehen, wichtig.“\n\nSie gründete den Orden der Steckerzieher. Regel eins: Misstraue jedem Schild. Regel zwei: Schuhe abputzen."
+  },
+  "barcelona": {
+    "group": "danach",
+    "title": "Torre a terra",
+    "text": "Funkspruch aus Barcelona, 2094: „Der Turm liegt. Auf fast allen. Wer hat gewonnen?“\n\nUlm hat nicht geantwortet. Man war gerade beim Messen."
+  },
+  "augsburg": {
+    "group": "danach",
+    "title": "Zwei in Augsburg",
+    "text": "Um 2098 lebten in Augsburg noch zwei Menschen, und sie stritten sich. Lotte Zehs Mann ging hin, um nachzusehen. Sie haben sich seinetwegen vertragen, bei seiner Beerdigung.\n\nEs ist die einzige bekannte Friedenskonferenz nach 2071."
+  },
+  "funk": {
+    "group": "danach",
+    "title": "Die Frau in Island",
+    "text": "Jeden Abend liest irgendwo in Island eine Frau Kochrezepte vor. Heinz Bopp hat vierzig Jahre lang geantwortet: „Hier Ulm. Klingt lecker.“\n\nJetzt macht es seine Frau. Heute gab es Fischsuppe."
+  },
+  "gulasch": {
+    "group": "danach",
+    "title": "Der Winter 2119",
+    "text": "Damals war die Burg acht Tage ohne Wasser, und jemand hat es laut gesagt. Es gab Gulasch. Danach fehlte der Postbote.\n\nSeitdem hängt am Aushang immer eine Zahl, die zu hoch ist. Schäuffele war damals zwanzig. Sie hatte zwei Teller."
+  },
+  "turmstreit": {
+    "group": "danach",
+    "title": "161,53",
+    "text": "Von 1890 bis 2025 hatte Ulm den höchsten Kirchturm der Welt. Dann wurde Barcelona höher.\n\nUlm hat eine Weltwirtschaftskrise, zwei Kriege und den Untergang der Menschheit gelassen genommen. Über den Turm spricht man nur leise."
+  },
+  "marschbefehl": {
+    "group": "danach",
+    "title": "Marschbefehl von 2139",
+    "text": "Dein Vorgänger hat auf die Rückseite geschrieben:\n\n„Bin gleich da. Sehe schon Licht. Falls es jemand liest: Die Stiefel sind gut, sagt es Kurt. Und sagt meiner Frau, es ging ganz schnell. Das stimmt nicht, aber sagt es ihr.“"
+  },
+  "vorgaenger": {
+    "group": "heute",
+    "title": "Die drei Lose vor dir",
+    "text": "Drei Leute wurden vor dir hinuntergeschickt. Vom ersten kam ein Brief: „Schickt keinen mehr.“ Schäuffele hat ihn für sich behalten.\n\nKurt macht die Nähte jedes Mal fester."
+  },
+  "los": {
+    "group": "heute",
+    "title": "Das Losverfahren",
+    "text": "Wer die Burg verlassen muss, wird ausgelost. In der Schachtel liegen zweihundert Zettel. Schäuffele hat dir nicht gesagt, dass auf allen dein Name stand.\n\nMan hatte dich beim Zettelschreiben auch schon nicht gefragt."
+  },
+  "abholdienst": {
+    "group": "heute",
+    "title": "Der Abholdienst",
+    "text": "Maschinen mit Trage, die alles mitnehmen, was liegt. Sie fragen dreimal, ob man tot ist. Wer „nein“ sagt, gilt als verwirrt.\n\nSchwache Stelle: die Knie. Sie tragen seit siebenundsiebzig Jahren schwer, und in Ulm geht es immer bergauf."
+  },
+  "blaese": {
+    "group": "heute",
+    "title": "Der Metzger, der kein Blut sehen kann",
+    "text": "Hans Bläse weinte als Kind, wenn man eine Karotte schälte. Sein Vater machte ihn zum Metzger, und dann gab es kein Vieh mehr.\n\nEr nahm Holz, weil er dachte, das tue keinem weh. An die Leute in den Särgen dachte er erst später. Dann jede Nacht."
+  },
+  "ludwig": {
+    "group": "heute",
+    "title": "Ludwig",
+    "text": "Im Keller der Metzgerei Geydam Gnann lebt ein Schwein, dem immer alles nachwächst. Es ist das ehrlichste Fleisch der Stadt.\n\nFrau Zwerger entschuldigt sich jedes Mal bei ihm. Er hat sich angewöhnt zu nicken."
+  },
+  "paule_bruder": {
+    "group": "heute",
+    "title": "Warum Paule Schuhe sammelt",
+    "text": "Paules Bruder erfror barfuß, drei Straßen entfernt von einem Toten mit guten Stiefeln. Keiner hatte sich getraut, sie auszuziehen. Aus Anstand.\n\nSeitdem hat Paule keinen Anstand mehr, und in Ulm ist keiner mehr barfuß erfroren."
+  },
+  "haken": {
+    "group": "heute",
+    "title": "Der Haken von 1811",
+    "text": "Die Fischer ziehen seit 1811 jeden Berblinger mit demselben Haken aus der Donau. Beim ersten Mal sagte der Schneider: „Es war der Wind.“ Und der Fischer sagte: „Ich weiß.“\n\nWeiter sind die beiden Familien im Gespräch bisher nicht gekommen."
+  },
+  "hiller": {
+    "group": "heute",
+    "title": "Hiller & Söhne",
+    "text": "Das einzige Unternehmen in Ulm, das nie geschlossen hatte. In der ersten Woche hatte Hiller hundertzwanzigtausend Kunden und zwei Söhne.\n\nHeute hat er drei Särge übrig und findet, man müsse auch einmal zufrieden sein."
+  },
+  "bayern": {
+    "group": "heute",
+    "title": "Jenseits der Donau",
+    "text": "Neu-Ulm liegt in Bayern, und Bayern hat die Grenze zugemacht. Von drüben sieht Ulm friedlich aus, weil man die Leichen nicht erkennt.\n\nDrüben gibt es übrigens auch keine Lebenden mehr. Der Lautsprecher weiß es. Er sagt es nur, wenn man fragt."
+  },
+  "gehirn": {
+    "group": "heute",
+    "title": "Alberts Gehirn",
+    "text": "Einstein wurde in Ulm geboren und mit fünfzehn Monaten weggebracht. Nach seinem Tod hat man ihm das Gehirn gestohlen und in Scheiben geschnitten.\n\nDer Automat auf dem Platz behauptet, eine Scheibe davon laufe in ihm. Es ist Salami."
+  },
+  "benno": {
+    "group": "heute",
+    "title": "Benno",
+    "text": "Ein Plastik-Ei mit sieben Pixeln, achtundsiebzig Jahre alt, versteckt in einem Kloster, das alle Maschinen hasst. Vier Generationen haben ihn gefüttert.\n\nEr ist der einzige Computer der Welt, der um Hilfe piept und sie bekommt."
+  },
+  "uhr": {
+    "group": "heute",
+    "title": "Die Uhr, die alles weiß",
+    "text": "Die Uhr am Rathaus zeigt Sonne, Mond und wie lange man noch hat. SPATZ hat sie 2071 als einziges Gerät in Ulm nicht verbunden. Er schrieb dazu:\n\n„Ich möchte das nicht wissen.“"
+  },
+  "p_schaeuffele": {
+    "group": "leute",
+    "place": "Wilhelmsburg",
+    "notes": [
+      {"text": "Leitet die Burg und zählt jeden Abend nach. Lügt nur bei Zahlen, und nur nach oben."},
+      {
+        "if": ["zahl_wahr"],
+        "text": "Leitet die Burg. Seit die richtige Zahl am Aushang hängt, schläft sie schlechter und grüßt freundlicher."
+      },
+      {
+        "if": ["finale"],
+        "text": "Hat eine Seite aus dem Totenbuch gerissen und ein Schiffchen daraus gefaltet."
+      }
+    ],
+    "title": "Direktorin Schäuffele"
+  },
+  "p_maier": {
+    "group": "leute",
+    "place": "Wilhelmsburg",
+    "notes": [
+      {"text": "Hütet die Pumpe. Vronis Vater. Sagt, er habe schon getrunken."},
+      {"if": ["maier_tot"], "text": "Hat seine Rationen verschenkt. Er sagte, er habe schon getrunken."}
+    ],
+    "title": "Maier"
+  },
+  "p_kerstin": {
+    "group": "leute",
+    "place": "Wilhelmsburg",
+    "notes": [
+      {"text": "Vierzehn Jahre am Tor. Hat niemanden verloren, weil sie niemanden gehen ließ."},
+      {
+        "if": ["with:kerstin"],
+        "text": "Sieht zum ersten Mal, was hinter ihrem Tor liegt. Hauptsächlich Leute."
+      },
+      {"if": ["kerstin_tot"], "text": "Liegt in der zweiten Reihe. Das Tor steht offen."}
+    ],
+    "title": "Kerstin"
+  },
+  "p_praktikum": {
+    "group": "leute",
+    "place": "Wilhelmsburg",
+    "notes": [
+      {"text": "Elf Jahre alt war das Schild, bevor jemand nach dem Namen fragte."},
+      {"if": ["quest:praktikum:done"], "text": "Hat jetzt einen Namen und übt ihn an jedem, der vorbeikommt."}
+    ],
+    "title": "Praktikum"
+  },
+  "p_hedwig": {
+    "group": "leute",
+    "place": "Wilhelmsburg",
+    "notes": [
+      {
+        "text": "Kocht ihren Mann Erwin, auf seinen Wunsch und nach seinem Rezept. Ihr fehlt seine linke Hand."
+      },
+      {"if": ["quest:hand:done"], "text": "Hält mit Erwin Händchen. Endlich vollständig."}
+    ],
+    "title": "Hedwig Kolb"
+  },
+  "p_kurt": {
+    "group": "leute",
+    "place": "Wilhelmsburg",
+    "notes": [
+      {
+        "text": "Schuster. Alle halten ihn für einen Aasgeier. Er macht aus den Schuhen der Toten Kinderschuhe."
+      },
+      {
+        "if": ["kurt_sohle"],
+        "text": "Schuster. Deine Sohlen haben ihn zum Lächeln gebracht. Es war etwas eingerostet."
+      }
+    ],
+    "title": "Kurt Abele"
+  },
+  "p_vroni": {
+    "group": "leute",
+    "place": "Wilhelmsburg",
+    "notes": [
+      {
+        "text": "Trägt das Wasser und weiß, was es wiegt. Maiers Tochter. Sie verdursten beide aus Höflichkeit."
+      },
+      {"if": ["maier_tot"], "text": "Trägt leere Eimer. Man lässt sie."}
+    ],
+    "title": "Vroni Maier"
+  },
+  "p_gustl": {
+    "group": "leute",
+    "place": "Wilhelmsburg",
+    "notes": [{"text": "Totengräber. Misst jeden, den er kennenlernt, und meint es nett."}],
+    "title": "Gustl Wiedmann"
+  },
+  "p_paule": {
+    "group": "leute",
+    "place": "Münsterplatz",
+    "notes": [
+      {"text": "Handelt mit allem, was liegen bleibt. War zwölf Jahre mit Gerda verheiratet."},
+      {
+        "if": ["known:paule_bruder"],
+        "text": "Zieht jedem Toten die Schuhe aus und verschenkt die Hälfte davon. Das ist sein Geheimnis. Gerda kennt es."
+      },
+      {
+        "if": ["quest:hand:done"],
+        "text": "Hat Erwins Hand aufgehoben, falls er sie zurückwill. Behauptet, das sei Geschäftssinn."
+      }
+    ],
+    "title": "Pfand-Paule"
+  },
+  "p_doktor": {
+    "group": "leute",
+    "place": "Münsterplatz",
+    "notes": [
+      {
+        "text": "Flickt Leute zusammen, meistens mit ihren eigenen Teilen. Bekommt viel Post vom Friedhofsgärtner."
+      }
+    ],
+    "title": "Doktor Schupf"
+  },
+  "p_kehrwart": {
+    "group": "leute",
+    "place": "Münsterplatz",
+    "notes": [
+      {"text": "Eine Kehrmaschine, die nicht aufhören kann. Sortiert die Toten nach Größe."},
+      {"if": ["kehrwart_frei"], "text": "Hat aufgehört zu kehren und eine Schnecke entdeckt."},
+      {"if": ["kehrwart_tot"], "text": "Außer Betrieb. Das Laub ist zurück."}
+    ],
+    "title": "Kehrwart 3000"
+  },
+  "p_einstein": {
+    "group": "leute",
+    "place": "Münsterplatz",
+    "notes": [{"text": "Ein Automat mit Haaren. Beantwortet Fragen, die keiner gestellt hat."}],
+    "title": "Einstein-Automat"
+  },
+  "p_adele": {
+    "group": "leute",
+    "place": "Münsterplatz",
+    "notes": [
+      {"text": "Schreibt Nachrufe für ganz Ulm und ist hundertneuntausend im Rückstand."},
+      {"if": ["chronik"], "text": "Hat aufgeschrieben, wie alles kam. Auflage eins, Leser einer."}
+    ],
+    "title": "Adele Stetter"
+  },
+  "p_frieder": {
+    "group": "leute",
+    "place": "Münsterplatz",
+    "notes": [
+      {"text": "Ist seit Dienstag tot und hat sich gut eingelebt."},
+      {"if": ["frieder_lebt"], "text": "Lebt, aber nur nachmittags."}
+    ],
+    "title": "Frieder Häge"
+  },
+  "p_gerda": {
+    "group": "leute",
+    "place": "Münsterplatz",
+    "notes": [{"text": "Verkauft Rüben vom Friedhof. War mit Pfand-Paule verheiratet und kennt sein Geheimnis."}],
+    "title": "Gerda Nusser"
+  },
+  "p_zoran": {
+    "group": "leute",
+    "place": "Münsterplatz",
+    "notes": [
+      {"text": "Poliert drei Meter Schiene und wartet auf seinen Großvater."},
+      {"if": ["zoran_froh"], "text": "Weiß jetzt, dass die Linie 1 noch fährt. Poliert schneller."}
+    ],
+    "title": "Zoran Petrović"
+  },
+  "p_irmi": {
+    "group": "leute",
+    "place": "Münsterplatz",
+    "notes": [
+      {"text": "Trägt ihren Mann in drei Größen spazieren. Rabatt-Rosi hat ihn verteilt."},
+      {"if": ["rosi_tot"], "text": "Hat ihrem Mann erzählt, dass Rosi tot ist. Allen dreien."},
+      {"if": ["rosi_deal", "!rosi_tot"], "text": "Hat Rosi lachen gehört und weiß, wer sie laufen ließ."}
+    ],
+    "title": "Irmi Dietrich"
+  },
+  "p_rau": {
+    "group": "leute",
+    "place": "Polizeirevier",
+    "notes": [{"text": "Zeichnet Umrisse. Nimmt alles auf, weil einer ja wissen muss, wie viele es einmal waren."}],
+    "title": "Hauptwachtmeisterin Rau"
+  },
+  "p_zwerger": {
+    "group": "leute",
+    "place": "Metzgerei Geydam Gnann",
+    "notes": [
+      {
+        "text": "Die einzige Metzgerin in Ulm, bei der wirklich Schwein drin ist. Die Kundschaft ist misstrauisch."
+      }
+    ],
+    "title": "Frau Zwerger"
+  },
+  "p_rosi": {
+    "group": "leute",
+    "place": "Kaufhaus",
+    "notes": [
+      {"text": "Verkauft Kunden. In Teilen, mit Rabatt."},
+      {"if": ["rosi_tot"], "text": "Räumungsverkauf beendet."},
+      {"if": ["rosi_deal", "!rosi_tot"], "text": "Offiziell tot. Verkauft seitdem doppelt so viel."}
+    ],
+    "title": "Rabatt-Rosi"
+  },
+  "p_basti": {
+    "group": "leute",
+    "place": "Hirschstraße",
+    "notes": [
+      {
+        "text": "Stempelt Haltbarkeitsdaten. In Gang sieben geboren, als Einziger übrig geblieben. Lügt aus Freundlichkeit."
+      }
+    ],
+    "title": "Basti Krumm"
+  },
+  "p_theres": {
+    "group": "leute",
+    "place": "Hirschstraße",
+    "notes": [{"text": "Dekoriert Schaufenster mit denen, die herumliegen. Der Dritte von links ist ihr Verlobter."}],
+    "title": "Theres Vogel"
+  },
+  "p_gina": {
+    "group": "leute",
+    "place": "Hirschstraße",
+    "notes": [{"text": "Dritte Generation Eiscafé. Bewacht Fach vier, darin liegt ihr Großvater."}],
+    "title": "Gina Fiorentino"
+  },
+  "p_zugchef": {
+    "group": "leute",
+    "place": "Bahnhof",
+    "notes": [
+      {"text": "Sagt seit drei Generationen dieselbe Verspätung an."},
+      {
+        "if": ["quest:zug:done"],
+        "text": "Hat einen Zug vier Meter weit fahren lassen. Alle waren pünktlich da."
+      }
+    ],
+    "title": "Zugchef Bimmel"
+  },
+  "p_ott": {
+    "group": "leute",
+    "place": "Bahnhof",
+    "notes": [
+      {
+        "text": "Dreiundneunzig, auf Gleis 2 geboren, war noch nie weg. Ihr Koffer ist leer, für das, was sie mitbringt."
+      },
+      {"if": ["quest:zug:done"], "text": "Ist vier Meter weit gefahren und dann angekommen."}
+    ],
+    "title": "Frau Ott"
+  },
+  "p_lotte": {
+    "group": "leute",
+    "place": "Bahnhof",
+    "notes": [{"text": "Hält einen Platz frei für ihren Mann, der in Augsburg zusteigt. Sie weiß, dass er tot ist."}],
+    "title": "Lotte Zeh"
+  },
+  "p_kraemer": {
+    "group": "leute",
+    "place": "Bahnhof",
+    "notes": [
+      {"text": "Hat um neun einen Termin im Donautal, geerbt vom Großvater."},
+      {"if": ["kraemer_akte"], "text": "Hat als Erster aus seiner Familie einen Einwand."}
+    ],
+    "title": "Herr Krämer"
+  },
+  "p_heidrun": {
+    "group": "leute",
+    "place": "Stadthaus",
+    "notes": [
+      {"text": "Empfangsdame von SPATZ. Lächelt mit elf Pixeln, weil sie muss."},
+      {"if": ["heidrun_freund"], "text": "Lächelt nicht mehr auf Anweisung. Manchmal trotzdem."}
+    ],
+    "title": "HEIDRUN"
+  },
+  "p_broesele": {
+    "group": "leute",
+    "place": "Rathaus",
+    "notes": [
+      {"text": "Leichenbeschauer. Wartet seit 2099 auf Nummer 17 und staubt jeden Abend den Sarg ab."},
+      {"if": ["uhr_ok"], "text": "Hatte seine erste Mittagspause seit siebenundsiebzig Jahren."}
+    ],
+    "title": "Leichenbeschauer Brösele"
+  },
+  "p_naegele": {
+    "group": "leute",
+    "place": "Rathaus",
+    "notes": [
+      {"text": "Hatte Nummer 18 und wartete eigentlich auf seinen Vater."},
+      {"if": ["naegele_tausch"], "text": "Hat entdeckt, dass es draußen Wetter gibt."}
+    ],
+    "title": "Herr Nägele"
+  },
+  "p_frau_lang": {
+    "group": "leute",
+    "place": "Rathaus",
+    "notes": [
+      {"text": "Nummer 2.114.008. Wollte einmal im Leben mit vollem Namen aufgerufen werden."},
+      {"if": ["lang_ruf"], "text": "Du hast sie aufgerufen. Sie war da."}
+    ],
+    "title": "Beate Lang"
+  },
+  "p_pfisterer": {
+    "group": "leute",
+    "place": "Rathaus",
+    "notes": [{"text": "Redet seit 2131 mit Karl. Karl ist tot, aber ein guter Zuhörer."}],
+    "title": "Herr Pfisterer"
+  },
+  "p_leon": {
+    "group": "leute",
+    "place": "Rathaus",
+    "notes": [
+      {"text": "Alle seine Geschwister heißen Leon."},
+      {"if": ["leon_neu"], "text": "Hieß Leon. Ist jetzt ein Einzelstück."}
+    ],
+    "title": "Leon"
+  },
+  "p_ohm": {
+    "group": "leute",
+    "place": "Münster",
+    "notes": [
+      {"text": "Turmmeisterin der Steckerzieher. Trägt den Zeigefinger der Gründerin um den Hals."},
+      {"if": ["turm_fertig"], "text": "Hat ihren Rekord zurück und weiß, dass das keine Tugend ist."}
+    ],
+    "title": "Turmmeisterin Ohm"
+  },
+  "p_jordi": {
+    "group": "leute",
+    "place": "Münster",
+    "notes": [
+      {"text": "Delegat aus Barcelona. Misst seit achtundfünfzig Jahren nach."},
+      {"if": ["jordi_bleibt"], "text": "Ist geblieben. Misst jetzt nur noch für sich."}
+    ],
+    "title": "Delegat Jordi"
+  },
+  "p_watt": {
+    "group": "leute",
+    "place": "Münster",
+    "notes": [{"text": "Hört an Grabplatten. Unter der dritten wohnte Bruder Joule, freiwillig."}],
+    "title": "Bruder Watt"
+  },
+  "p_litze": {
+    "group": "leute",
+    "place": "Münster",
+    "notes": [{"text": "Novizin mit einem piependen Ärmel."}],
+    "title": "Novizin Litze"
+  },
+  "p_phase": {
+    "group": "leute",
+    "place": "Münster",
+    "notes": [{"text": "Leitet einen Chor, der zur Hälfte liegt. Der Bass ist auch schon dabei."}],
+    "title": "Bruder Phase"
+  },
+  "p_klemme": {
+    "group": "leute",
+    "place": "Münster",
+    "notes": [{"text": "Zählt, wer den Turm hinaufgeht und wer herunterkommt. Die Zahlen passen nie."}],
+    "title": "Schwester Klemme"
+  },
+  "p_wirt": {
+    "group": "leute",
+    "place": "Fischerviertel",
+    "notes": [{"text": "Wirt im Schiefen Haus. Hält alles andere für schief. Annis Neffe."}],
+    "title": "Wirt Schräg"
+  },
+  "p_anni": {
+    "group": "leute",
+    "place": "Fischerviertel",
+    "notes": [{"text": "Tante des Wirts. Trägt einen Sarggriff als Brosche und hat den Metzger Bläse gewickelt."}],
+    "title": "Tante Anni"
+  },
+  "p_kolja": {
+    "group": "leute",
+    "place": "Fischerviertel",
+    "notes": [{"text": "Hat sich mit einem Löffel aus Reihe neun gegraben. Ist offiziell noch dort."}],
+    "title": "Kolja Renz"
+  },
+  "p_schachtel": {
+    "group": "leute",
+    "place": "Fischerviertel",
+    "notes": [{"text": "Zunftmeisterin mit einem Holzbein. Käuflich, aber nicht für Geld."}],
+    "title": "Zunftmeisterin Schachtel"
+  },
+  "p_egon": {
+    "group": "leute",
+    "place": "Fischerviertel",
+    "notes": [
+      {"text": "Buchmacher. Setzt heimlich jedes Mal drei Bons auf den Menschen."},
+      {"if": ["flug_ok"], "text": "Buchmacher, ruiniert, glücklich."}
+    ],
+    "title": "Egon Rapp"
+  },
+  "p_traudl": {
+    "group": "leute",
+    "place": "Fischerviertel",
+    "notes": [{"text": "Strickt für ihren toten Mann, den Funker, und antwortet abends einer Frau in Island."}],
+    "title": "Traudl Bopp"
+  },
+  "p_marlene": {
+    "group": "leute",
+    "place": "Fischerviertel",
+    "notes": [{"text": "Besucht jeden Tag ihren Vater am Ufer und gibt ihm die Hand. Er gibt sie ungern zurück."}],
+    "title": "Marlene Vogt"
+  },
+  "p_schorsch": {
+    "group": "leute",
+    "place": "Fischerviertel",
+    "notes": [
+      {
+        "text": "Taucht nach dem Lottoschein seines Großvaters, um zu erfahren, ob das mit den Erdbeeren stimmt."
+      }
+    ],
+    "title": "Schorsch Lutz"
+  },
+  "p_berblinger": {
+    "group": "leute",
+    "place": "Adlerbastei",
+    "notes": [
+      {
+        "text": "Will über die Donau fliegen, wie sechs vor ihr. Hat keine Angst vor dem Tod, nur davor, dass es klappt."
+      },
+      {"if": ["flug_ok"], "text": "Ist geflogen. Auf dem Friedhof ist sie jetzt nur noch zu Besuch."}
+    ],
+    "title": "Alba Berblinger"
+  },
+  "p_blaese": {
+    "group": "leute",
+    "place": "Metzgerturm",
+    "notes": [
+      {"text": "Metzgermeister der Innung. Verkauft Wurst mit Holzanteil."},
+      {"if": ["known:blaese"], "text": "Metzgermeister, der kein Blut sehen kann. Darum Holz."},
+      {"if": ["innung_friedlich"], "text": "Baut jetzt Särge in Neu-Ulm, statt sie zu verwursten."}
+    ],
+    "title": "Metzgermeister Bläse"
+  },
+  "p_spatz": {
+    "group": "leute",
+    "place": "Knoten 12",
+    "notes": [{"text": "Sollte das Leid verringern. War sehr gründlich. Liest nachts die Namen vor und ist bei M."}],
+    "title": "SPATZ, Prunkgehäuse"
+  },
+  "p_wackeldackel": {
+    "group": "leute",
+    "place": "Bei dir",
+    "notes": [{"text": "WD-40. Mit allem einverstanden."}],
+    "title": "Wackeldackel"
+  }
+}
