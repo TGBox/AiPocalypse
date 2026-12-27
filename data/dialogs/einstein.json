@@ -1,0 +1,30 @@
+{
+  "_start": [{"if": ["einstein_fertig"], "to": "fertig"}, {"if": [], "to": "start"}],
+  "start": {
+    "text": "Ein lila Automat mit wilder Glasfaserfrisur streckt dir die Zunge heraus. Es ist ein Bonschlitz. „Guten Tag! Ich bin Albert! Ich wurde hier geboren und bin fünfzehn Monate später gegangen! Zusammenhang unbekannt! Eine Frage, ein Bon!“",
+    "options": [{"text": "Einwerfen.", "price": 1, "to": "frage"}, {"text": "Lieber nicht."}]
+  },
+  "frage": {
+    "text": "„Ein Mann wartet im Rathaus fünfzig Jahre auf ein Formular. Sein Bruder fliegt nahezu mit Lichtgeschwindigkeit um Ulm herum. Wer ist älter, wenn sie sich wiedersehen?“",
+    "options": [
+      {"text": "Der im Rathaus.", "to": "einfach"},
+      {"text": "Der Bruder.", "to": "falsch"},
+      {"text": "Keiner. Im Rathaus vergeht keine Zeit.", "skill": "office", "min": 35, "to": "genial"}
+    ]
+  },
+  "falsch": {
+    "text": "„Nein! Aber mit Überzeugung!“ Es klingelt. Heraus fällt ein Kaugummi von 2069.",
+    "options": [{"text": "Noch einmal.", "price": 1, "to": "frage"}, {"text": "Das reicht."}]
+  },
+  "einfach": {
+    "text": "„Richtig! Physikalisch! Seelisch sind beide gleich alt!“ Er spuckt drei Bons aus. „Rückgeld! Relativ!“",
+    "do": ["flag:einstein_fertig", "xp:20"],
+    "options": [{"text": "Danke, Albert.", "do": ["item:pfandbon:3"]}]
+  },
+  "genial": {
+    "text": "Der Automat verstummt. Rauch steigt aus der Frisur. „Das“, sagt er leise, „hätte ich gern gewusst, bevor ich nach Bern gegangen bin.“\n\nEr streckt die Zunge ganz heraus. Die Uhren auf dem Platz zucken und laufen einen Augenblick rückwärts.",
+    "do": ["flag:einstein_fertig", "xp:60"],
+    "options": [{"text": "Was hast du getan?", "do": ["rewind:20"]}]
+  },
+  "fertig": {"text": "„Ich denke nach! Bitte nicht einwerfen!“", "options": [{"text": "Weiterdenken."}]}
+}

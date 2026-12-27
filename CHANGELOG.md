@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.39.0
+
+- 2026-12-27 (1188468): feat(maps): MÃ¼nsterplatz mit Markt und Kehrwart anlegen
+
 ## SemVer v0.38.0
 
-- 2026-12-27 (91d6833): feat(maps): Fluchtstollen mit Saugrobotern anlegen
+- 2026-12-27 (fcde2ac): feat(maps): Fluchtstollen mit Saugrobotern anlegen
 
 ## SemVer v0.37.0
 
