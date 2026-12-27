@@ -2,7 +2,8 @@
 
 ## SemVer v0.136.0
 
-- 2026-12-27 (61582b6): feat(maps): Kranzwerfer bewachen den Vorstand und die LandstraÃŸe
+- 2026-12-27 (19aa400): test(core): Wunden, Explosionen und Schwierigkeitsgrade prÃ¼fen
+- 2026-12-27 (c0c69cd): feat(maps): Kranzwerfer bewachen den Vorstand und die LandstraÃŸe
 
 ## SemVer v0.135.0
 
