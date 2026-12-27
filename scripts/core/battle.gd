@@ -5,7 +5,6 @@ extends RefCounted
 ## and animates what they return.
 
 const ACCEPTABLE_CHANCE: int = 30
-const FLEE_SHARE: float = 0.25
 const DISENGAGE_DISTANCE: int = 14
 
 var map: HexMap
@@ -227,7 +226,7 @@ func decide(unit: Unit) -> Dictionary:
 	var target: Unit = _pick_target(unit)
 	if target == null:
 		return {"do": "wait"}
-	if unit.flees and float(unit.hp) / unit.max_hp < FLEE_SHARE:
+	if unit.flees and float(unit.hp) / unit.max_hp < unit.flee_share:
 		return _flee(unit, target)
 	if unit.uses_gun() and unit.loaded <= 0:
 		return {"do": "reload"} if unit.ap >= unit.reload_cost else {"do": "wait"}

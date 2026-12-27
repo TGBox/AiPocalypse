@@ -47,6 +47,12 @@ var reputation: Dictionary = {}
 var counters: Dictionary = {}
 ## Extra days of water found outside the fortress.
 var water_bonus: int = 0
+## Trust of every companion met so far, 0 to 100.
+var bonds: Dictionary = {}
+## How companions fight: "attack" or "careful".
+var orders: Dictionary = {}
+## Companions who left in anger and the day they did.
+var offended: Dictionary = {}
 ## Group that runs the shop currently open. Not saved.
 var trading_with: String = ""
 var finished: bool = false
@@ -317,7 +323,7 @@ func consume(id: String) -> String:
 
 ## Conditions are short texts such as "flag", "!flag", "item:id:2",
 ## "attribute:presence:7", "skill:office:50", "quest:id:done", "karma:20", "with:kerstin",
-## "known:document", "lore:8", "rep:zunft:15", "num:lachen:5". Several joined by "|" need only one of them to be true.
+## "known:document", "lore:8", "rep:zunft:15", "num:lachen:5", "bond:hilde:60". Several joined by "|" need only one of them to be true.
 func check(condition: String) -> bool:
 	if "|" in condition:
 		for part_condition: String in condition.split("|"):
@@ -350,6 +356,8 @@ func check(condition: String) -> bool:
 			return standing(part[1]) >= int(part[2])
 		"num":
 			return int(counters.get(part[1], 0)) >= int(part[2])
+		"bond":
+			return Company.trust(self, part[1]) >= int(part[2])
 		"trait":
 			return part[1] in hero["traits"]
 		"day":
@@ -409,6 +417,8 @@ func apply(effect: String) -> String:
 			return change_standing(part[1], int(part[2]))
 		"add":
 			counters[part[1]] = int(counters.get(part[1], 0)) + int(part[2])
+		"bond":
+			Company.shift(self, part[1], int(part[2]))
 		"water":
 			water_bonus += int(part[1])
 			return "Das Wasser der Burg reicht %s Tage länger." % part[1]
@@ -642,6 +652,7 @@ func to_dict() -> Dictionary:
 		"residents": residents, "dry_days": dry_days, "karma": karma, "kills": kills,
 		"finished": finished, "tracked": tracked, "lore": lore,
 		"reputation": reputation, "counters": counters, "water_bonus": water_bonus,
+		"bonds": bonds, "orders": orders, "offended": offended,
 	}
 
 
@@ -673,6 +684,9 @@ static func from_dict(data: Dictionary) -> GameState:
 	state.explored = data.get("explored", {})
 	state.reputation = data.get("reputation", {})
 	state.counters = data.get("counters", {})
+	state.bonds = data.get("bonds", {})
+	state.orders = data.get("orders", {})
+	state.offended = data.get("offended", {})
 	state.water_bonus = int(data.get("water_bonus", 0))
 	if data.has("region_position"):
 		state.region_position = Vector2(float(data["region_position"][0]), float(data["region_position"][1]))

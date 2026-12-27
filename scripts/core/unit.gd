@@ -41,6 +41,8 @@ var loaded: int = 0
 var reload_cost: int = Rules.RELOAD_COST
 var wanders: bool = false
 var flees: bool = false
+## Share of life below which somebody who flees starts running.
+var flee_share: float = 0.25
 var xp: int = 0
 var loot: Dictionary = {}
 

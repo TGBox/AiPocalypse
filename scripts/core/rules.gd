@@ -84,7 +84,7 @@ static func points_per_level(intellect: int) -> int:
 
 
 static func companion_limit(presence: int) -> int:
-	return maxi(1, floori(presence / 3.0))
+	return maxi(2, floori(presence / 3.0))
 
 
 static func xp_for_level(level: int) -> int:

@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.127.0
+
+- 2026-12-27 (9de3ce5): feat(core): Vertrauen, Meinungen und Befehle fÃ¼r Begleiter
+
 ## SemVer v0.126.0
 
-- 2026-12-27 (fdf5242): feat(texts): Abspann, GerÃ¼chte und GesprÃ¤che zum Umland
+- 2026-12-27 (1135c58): feat(texts): Abspann, GerÃ¼chte und GesprÃ¤che zum Umland
 
 ## SemVer v0.125.0
 
