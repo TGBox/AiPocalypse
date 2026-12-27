@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.87.0
+
+- 2026-12-27 (4f6a487): feat(maps): HirschstraÃŸe mit Kaufhaus, Apotheke und Bahnhof anlegen
+
 ## SemVer v0.86.0
 
-- 2026-12-27 (bf061f6): feat(dialog): Polizei, Metzgerin, Rabatt-Rosi und Zugchef sprechen
+- 2026-12-27 (b93ce90): feat(dialog): Polizei, Metzgerin, Rabatt-Rosi und Zugchef sprechen
 
 ## SemVer v0.85.0
 

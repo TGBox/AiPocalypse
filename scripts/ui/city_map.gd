@@ -197,5 +197,10 @@ func _draw_landmark(place: String, at: Vector2, ink: Color) -> void:
 		"rathaus":
 			draw_colored_polygon(PackedVector2Array([at + Vector2(-13, 12), at + Vector2(-13, -4), at + Vector2(0, -17), at + Vector2(13, -4), at + Vector2(13, 12)]), ink)
 			draw_circle(at + Vector2(0, -1), 5, Color(0.85, 0.72, 0.40))
+		"bahnhof":
+			draw_rect(Rect2(at + Vector2(-17, -4), Vector2(34, 15)), ink)
+			draw_circle(at + Vector2(0, -6), 9, ink)
+			draw_circle(at + Vector2(0, -6), 6, Color(0.85, 0.72, 0.40))
+			draw_line(at + Vector2(0, -6), at + Vector2(0, -11), ink, 2.0)
 		"fischer":
 			draw_colored_polygon(PackedVector2Array([at + Vector2(-9, 13), at + Vector2(-5, -10), at + Vector2(4, -18), at + Vector2(11, -7), at + Vector2(9, 13)]), ink)

@@ -3,7 +3,7 @@ extends RefCounted
 ## Checks the data files against each other, so that a typo in a dialog
 ## does not wait for a player to find it.
 
-const MAPS: Array[String] = ["burg", "stollen", "platz", "muenster", "rathaus", "stadthaus", "fischer", "knoten", "gasse"]
+const MAPS: Array[String] = ["burg", "stollen", "platz", "muenster", "rathaus", "stadthaus", "fischer", "knoten", "gasse", "bahnhof"]
 const WORLD_EFFECTS: Array[String] = ["say", "bark", "time", "rest", "fight", "trade", "join", "leave", "remove", "removeobj", "goto", "ending", "slides"]
 const STATE_EFFECTS: Array[String] = ["flag", "unflag", "xp", "item", "karma", "quest", "place", "heal", "hurt", "rewind", "skillup"]
 
@@ -81,6 +81,9 @@ func test_maps_only_use_known_things() -> bool:
 				problems.append("%s: unit %s" % [id, spec["type"]])
 			elif map.blocked(HexMap.to_cell(spec["at"])):
 				problems.append("%s: %s stands in a wall" % [id, spec["type"]])
+		for zone: Variant in map.def.get("exits", []):
+			if zone.has("map") and not (Content.map(zone["map"])["entries"] as Dictionary).has(zone["entry"]):
+				problems.append("%s: way to %s" % [id, zone["map"]])
 		for object: Dictionary in map.objects:
 			if object.has("dialog") and not object["dialog"] in dialogs:
 				problems.append("%s: dialog %s" % [id, object["dialog"]])

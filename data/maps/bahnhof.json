@@ -1,0 +1,222 @@
+{
+  "name": "Hirschstraße und Bahnhof",
+  "floor": "slab",
+  "tint": "#cfa873",
+  "music": "stadt",
+  "floors": [
+    {"rect": [46, 0, 18, 8], "kind": "marble"},
+    {"rect": [66, 19, 11, 8], "kind": "tile"},
+    {"rect": [0, 2, 8, 30], "kind": "dirt"},
+    {"rect": [8, 2, 2, 30], "kind": "stone"},
+    {"rect": [10, 4, 10, 26], "kind": "tile"}
+  ],
+  "entries": {"city": [21, 28], "platz": [93, 13]},
+  "exits": [
+    {"rect": [95, 8, 1, 11], "map": "platz", "entry": "hirsch", "place": "platz", "minutes": 45},
+    {"rect": [34, 25, 6, 1], "to": "city"},
+    {"rect": [20, 31, 4, 1], "to": "city"}
+  ],
+  "objects": [
+    {
+      "id": "tuer_kaufhaus",
+      "at": [55, 7],
+      "prop": "door",
+      "name": "Kaufhaus",
+      "text": "„Alles muss raus.“ An der Klinke hängen drei Leute, die nicht rauswollten."
+    },
+    {
+      "id": "rosis_kasse",
+      "at": [62, 1],
+      "prop": "chest",
+      "name": "Kasse drei",
+      "text": "Rosis Beute. Zuunterst liegt das Trinkgeld von sehr vielen Leuten, die es nicht geben wollten.",
+      "loot": {"pfandbon": 38, "muni_naegel": 20, "most": 1},
+      "lock": {
+        "skill": "mechanics",
+        "min": 55,
+        "text": "Die Kasse verlangt einen Storno. Rosi hat schon einmal jemanden storniert."
+      },
+      "karma": -1
+    },
+    {
+      "id": "wuehltisch",
+      "at": [49, 5],
+      "prop": "chest",
+      "name": "Wühltisch",
+      "text": "Handschuhe, zwei zum Preis von einem. In manchen steckt noch was.",
+      "loot": {"pfandbon": 4, "wundspray": 1}
+    },
+    {
+      "id": "tuer_apotheke",
+      "at": [71, 19],
+      "prop": "door",
+      "name": "Löwen-Apotheke",
+      "text": "„Notdienst.“ Die Klingel ist mit dem Finger durchgedrückt. Der Finger ist noch dran, der Rest hat aufgegeben.",
+      "lock": {
+        "skill": "mechanics",
+        "min": 40,
+        "text": "Von innen verriegelt. Jemand wollte hier wirklich nicht gestört werden."
+      }
+    },
+    {
+      "id": "apotheker",
+      "at": [71, 24],
+      "prop": "corpse",
+      "name": "Der Apotheker",
+      "text": "Er hat alles gegen alles genommen. Er sieht großartig aus. Er ist seit einem Menschenleben tot.",
+      "solid": false,
+      "loot": {"wundspray": 3, "kaffee": 1}
+    },
+    {
+      "id": "giftschrank",
+      "at": [72, 25],
+      "prop": "locker",
+      "name": "Giftschrank",
+      "text": "„Nur für besondere Kundschaft.“ Es gab offenbar viel davon.",
+      "loot": {"wundspray": 2, "most": 1, "pfandbon": 9},
+      "lock": {"skill": "mechanics", "min": 55, "text": "Drei Riegel und ein Totenkopf. Der Totenkopf ist echt."}
+    },
+    {
+      "id": "geiger",
+      "at": [85, 11],
+      "prop": "corpse",
+      "name": "Straßenmusiker",
+      "text": "Er hat den Bogen noch in der Hand. In seinem Geigenkasten liegen elf Bons und ein Zettel: „Bitte aufhören.“",
+      "solid": false,
+      "loot": {"pfandbon": 11}
+    },
+    {
+      "id": "litfass",
+      "at": [67, 15],
+      "prop": "board",
+      "name": "Plakatwand",
+      "text": "„HEUTE GROSSE NEUERÖFFNUNG!“ Darunter, in kleinerer Schrift: „Bestattungen Hiller & Söhne. Die ersten hundert Gäste liegen umsonst.“"
+    },
+    {
+      "id": "brunnen_hirsch",
+      "at": [60, 11],
+      "prop": "fountain",
+      "name": "Hirschbrunnen",
+      "text": "Ein Hirsch aus Bronze. Im Geweih hängt ein Jogger. Er trägt noch seinen Schrittzähler: null.",
+      "once": ["xp:15"],
+      "once_text": "Du stupst ihn an. Der Schrittzähler springt auf eins. Er hätte sich gefreut."
+    },
+    {
+      "id": "schaufenster",
+      "at": [44, 10],
+      "prop": "corpse",
+      "name": "Schaufensterpuppe",
+      "text": "Du gehst näher heran. Es ist keine Puppe. Aber die Jacke war wirklich reduziert.",
+      "solid": false,
+      "loot": {"pfandbon": 3}
+    },
+    {
+      "id": "eisautomat",
+      "at": [78, 18],
+      "prop": "vending",
+      "name": "Eisautomat",
+      "text": "Vanille, Schoko, Stracciatella. In Fach vier wird Herr Fiorentino gekühlt. Er wollte immer im Laden bleiben."
+    },
+    {
+      "id": "tuer_halle",
+      "at": [19, 13],
+      "prop": "door",
+      "name": "Hauptbahnhof",
+      "text": "„Willkommen in Ulm.“ Die Uhr darüber steht. Der Mann darunter auch. Er ist erfroren und hat vergessen umzufallen."
+    },
+    {
+      "id": "tuer_gleis",
+      "at": [10, 17],
+      "prop": "door",
+      "name": "Zu den Gleisen",
+      "text": "„Vorsicht an der Bahnsteigkante.“ Das hat hier nicht jeder gelesen."
+    },
+    {
+      "id": "anzeige",
+      "at": [14, 17],
+      "prop": "display",
+      "name": "Anzeigetafel",
+      "text": "JETZT WIRD BEERDIGT: 17. Der Punkt am Ende flackert wie eine Hoffnung.",
+      "shows": "+77"
+    },
+    {
+      "id": "schliessfach",
+      "at": [18, 28],
+      "prop": "locker",
+      "name": "Schließfach 13",
+      "text": "Von innen zerkratzt. Man sollte sich merken, wo man seine Kinder abstellt.",
+      "loot": {"pfandbon": 17, "muni_schrot": 4, "akku": 2},
+      "lock": {
+        "skill": "mechanics",
+        "min": 45,
+        "text": "Der Schlüssel steckt. Leider in jemandem, den du nicht kennst."
+      }
+    },
+    {
+      "id": "wartender",
+      "at": [14, 9],
+      "prop": "corpse",
+      "name": "Fahrgast mit Sitzplatz",
+      "text": "Fahrkarte, Butterbrot, Skelett. Auf dem Zettel an der Brust steht: „Bitte wecken in Stuttgart.“",
+      "solid": false,
+      "loot": {"pfandbon": 8, "vesper": 1}
+    },
+    {
+      "id": "schild_stadt",
+      "at": [23, 20],
+      "prop": "sign",
+      "name": "Wegweiser",
+      "text": "„Zentrum: Hirschstraße, immer geradeaus. Friedhof: egal wohin.“"
+    }
+  ],
+  "units": [
+    {"id": "rosi0", "type": "rosi", "at": [58, 2], "group": "rabatt"},
+    {"id": "pluenderer0", "type": "pluenderer", "at": [51, 3], "group": "rabatt"},
+    {"id": "pluenderin0", "type": "pluenderin", "at": [60, 5], "group": "rabatt"},
+    {"id": "sauger0", "type": "sauger", "at": [31, 11], "group": "strasse", "side": "hostile"},
+    {"id": "sauger1", "type": "sauger", "at": [33, 16], "group": "strasse", "side": "hostile"},
+    {"id": "passant0", "type": "passant", "at": [83, 15]},
+    {"id": "passantin0", "type": "passantin", "at": [63, 15]},
+    {"id": "passantin1", "type": "passantin", "at": [76, 12]},
+    {"id": "zugchef0", "type": "zugchef", "at": [8, 17]},
+    {"id": "reisende0", "type": "reisende", "at": [8, 11]},
+    {"id": "reisende1", "type": "reisende", "at": [9, 22]},
+    {"id": "reisende2", "type": "reisende", "at": [12, 12]}
+  ],
+  "rows": [
+    "                        111111        22222222WWWWWWWWWWWWWWWWWW    555555555         4444444444",
+    "                        1111113333333322222222Wcc..kkk.........W    5555555551111111114444444444",
+    " .......................1111113333333322222222W................W    5555555551111111114444444444",
+    " ..zzz..................1111113333333322222222W..m......nn..m..W    5555555551111111114444444444",
+    " ..zzz....WWWWWWWWWW....1111113333333322222222W.......P........W33335555555551111111114444444444",
+    " ..zzz....W........W....1111113333333322222222W.....m..........W33335555555551111111114444444444",
+    " ..zzz..L.Wv.......W....1111113333333322222222W...............cW33335555555551111111114444444444",
+    " ..zzz....W........W....1111113333333322222222WWWWWWWWW.WWWWWWWW33335555555551111111114444444444",
+    " ..zzz....W..p.p...W............................................................................",
+    " ..zzz....W........W......................L..w...........b........L.....................L.......",
+    " ..zzz....W..p.p...W..............................u......................aaa...u................",
+    " ..zzz....W........W....................u.......................................................",
+    " ..zzz....W........W............................................u...............................",
+    " ..zzz....W.......................T...........T...........T...........T...........T.............",
+    " ..zzz....W...P....W........u...................................................................",
+    " ..zzz....W........W......................................................................u.....",
+    " ..zzz....W........W.................aa.........................................................",
+    " ..zzz.............W..........L.....................L........ww.............L...cc..w...........",
+    " ..zzz....W........W............................................................................",
+    " ..zzz....W........W....2222222222......1111111155555555444444444455555.555553333333333322222222",
+    " ..zzz....W...P..n.W....2222222222w.....111111115555555544444444445.........53333333333322222222",
+    " ..zzz....W......n.W....2222222222......111111115555555544444444445.........53333333333322222222",
+    " ..zzz....W......n.W....2222222222......111111115555555544444444445.........53333333333322222222",
+    " ..zzz....W........W....2222222222L....w111111115555555544444444445..nn.nn..53333333333322222222",
+    " ..zzz....W..p.p...W....2222222222......111111115555555544444444445.........53333333333322222222",
+    " ..zzz....W........W....2222222222......        55555555          5kk.....kk533333333333        ",
+    " ..zzz....W..p.p...W....                                          55555555555                   ",
+    " ..zzz....W........W....                                                                        ",
+    " .......L.W........W....                                                                        ",
+    " .........WWWWWWWWWW....                                                                        ",
+    " ........c..............                                                                        ",
+    " .......................                                                                        ",
+    "                                                                                                ",
+    "                                                                                                "
+  ]
+}

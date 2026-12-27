@@ -21,6 +21,13 @@
       "entry": "city",
       "text": "Bunte Fassade, blasse Gäste. Manche warten noch, manche haben es hinter sich."
     },
+    "bahnhof": {
+      "name": "Hirschstraße, Bahnhof",
+      "at": [250, 272],
+      "map": "bahnhof",
+      "entry": "city",
+      "text": "Einkaufen bis zum Umfallen. Die meisten sind schon bei Schritt zwei."
+    },
     "fischer": {
       "name": "Fischerviertel",
       "at": [455, 470],
