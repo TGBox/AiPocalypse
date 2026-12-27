@@ -1,0 +1,49 @@
+{
+  "_start": [{"if": ["litze_kennt"], "to": "wieder"}, {"if": [], "to": "start"}],
+  "start": {
+    "text": "Eine Novizin steckt etwas sehr schnell in den Ärmel. Der Ärmel piept. „Das war mein Magen“, sagt sie. Der Ärmel piept noch einmal, trauriger.",
+    "do": ["flag:litze_kennt"],
+    "options": [
+      {"text": "Dein Magen hat Hunger.", "to": "ei"},
+      {"text": "Bei euch sind doch alle Maschinen verboten?", "to": "verboten"},
+      {"text": "Gute Besserung."}
+    ]
+  },
+  "verboten": {
+    "text": "„Alle! Wer einen Bildschirm besitzt, geht die Treppe hinauf und nimmt danach nicht die Treppe.“ Der Ärmel piept. Sie wird blass. „Bitte.“",
+    "options": [{"text": "Zeig mal her.", "to": "ei"}, {"text": "Ich habe nichts gehört.", "do": ["karma:1"]}]
+  },
+  "ei": {
+    "text": "Sie zieht ein kleines Plastik-Ei hervor. Auf dem Bildschirm hüpfen sieben Pixel. „Das ist Benno. Er ist achtundsiebzig. Meine Uroma hat ihn gefüttert, als SPATZ alle geholt hat, und meine Oma, und meine Mutter. Er ist der einzige Computer, der noch nie jemandem etwas getan hat. Er will nur Kuchen.“",
+    "options": [
+      {
+        "text": "Er braucht neue Batterien.",
+        "if": ["item:akku"],
+        "do": ["item:akku:-1", "karma:3", "xp:60", "flag:benno_ok", "lore:benno"],
+        "to": "satt"
+      },
+      {"text": "Turmmeisterin Ohm sollte das wissen.", "do": ["karma:-3"], "to": "verrat"},
+      {"text": "Dein Geheimnis ist sicher.", "do": ["karma:1", "lore:benno"]}
+    ]
+  },
+  "satt": {
+    "text": "Benno hüpft höher. Auf dem Bildschirm erscheint ein Herz, vier Pixel breit. Litze hält ihn an die Wange. „Neunzehn Tage hatte er noch“, flüstert sie. „Ich habe jeden Abend gebetet. Ich wusste nur nicht, zu wem.“",
+    "options": [{"text": "Pass gut auf ihn auf."}]
+  },
+  "verrat": {
+    "text": "„Sie weiß es“, sagt Litze sehr leise. „Sie füttert ihn, wenn ich Dienst habe.“",
+    "options": [{"text": "Oh."}]
+  },
+  "wieder": {
+    "text": "Der Ärmel piept, zufrieden. „Magen“, sagt Litze und grinst.",
+    "options": [
+      {
+        "text": "Er braucht neue Batterien.",
+        "if": ["item:akku", "!benno_ok"],
+        "do": ["item:akku:-1", "karma:3", "xp:60", "flag:benno_ok", "lore:benno"],
+        "to": "satt"
+      },
+      {"text": "Gute Besserung, Magen."}
+    ]
+  }
+}

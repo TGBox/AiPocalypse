@@ -1,0 +1,52 @@
+{
+  "_start": [{"if": ["watt_joule"], "to": "danach"}, {"if": ["watt_kennt"], "to": "wieder"}, {"if": [], "to": "start"}],
+  "start": {
+    "text": "Ein Mönch kniet neben einer Grabplatte und hält das Ohr darauf. „Bruder Watt, Krypta. Hören Sie das?“ Von unten klopft es. Dreimal kurz. „Nicht antworten.“",
+    "do": ["flag:watt_kennt"],
+    "options": [
+      {"text": "Da unten lebt jemand!", "to": "lebt"},
+      {"text": "Warum nicht antworten?", "to": "warum"},
+      {"text": "Ich höre nichts."}
+    ]
+  },
+  "lebt": {
+    "text": "„Bruder Joule. Ja. Er hat sich vorgestern beerdigen lassen, auf eigenen Wunsch. Er sagt, dann hat er es hinter sich.“ Watt legt die Stirn auf den Stein. „Wir schieben ihm Bratkartoffeln durch den Spalt. Er beschwert sich über das Salz.“",
+    "options": [
+      {"text": "Warum darf man nicht antworten?", "to": "warum"},
+      {"text": "Joule! Wie ist es da unten?", "to": "joule"}
+    ]
+  },
+  "warum": {
+    "text": "„Weil er dann reden will. Er war dreißig Jahre im Schweigegelübde, da staut sich etwas an.“",
+    "options": [{"text": "Joule! Wie ist es da unten?", "to": "joule"}, {"text": "Dann lieber nicht."}]
+  },
+  "joule": {
+    "text": "„ENG!“, ruft es von unten. „UND RUHIG! UND ICH HABE ETWAS BEGRIFFEN!“ Watt schließt die Augen. „ES IST ÜBERHAUPT NICHT SCHLIMM! ES IST NUR SEHR, SEHR LANGWEILIG! HOLT MICH RAUS!“",
+    "do": ["flag:watt_joule", "xp:40"],
+    "options": [
+      {
+        "text": "Ich helfe beim Anheben.",
+        "if": ["attribute:strength:6"],
+        "do": ["karma:3", "xp:40", "flag:joule_frei"],
+        "to": "raus"
+      },
+      {"text": "Bruder Watt, er hat es begriffen.", "do": ["karma:2", "flag:joule_frei"], "to": "raus"},
+      {"text": "Er klingt zufrieden.", "do": ["karma:-1"]}
+    ]
+  },
+  "raus": {
+    "text": "Zu zweit rückt ihr die Platte zur Seite. Joule klettert heraus, bleich, blinzelnd, eine Bratkartoffel im Bart. „Gibt es hier Fenster?“, fragt er. „Ich möchte sehr lange aus einem Fenster schauen.“ Und das tut er dann.",
+    "options": [{"text": "Viel Vergnügen."}]
+  },
+  "danach": {
+    "text": "„Jetzt klopft es unter der vierten Platte“, sagt Watt müde. „Da hat aber keiner darum gebeten. Der liegt da seit 1604.“",
+    "options": [{"text": "Nicht antworten."}]
+  },
+  "wieder": {
+    "text": "Es klopft wieder. Dreimal kurz, einmal lang. „Das heißt: mehr Salz“, sagt Bruder Watt.",
+    "options": [
+      {"text": "Joule! Wie ist es da unten?", "if": ["!watt_joule"], "to": "joule"},
+      {"text": "Ich gehe leise."}
+    ]
+  }
+}

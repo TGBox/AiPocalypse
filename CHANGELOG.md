@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.101.0
+
+- 2026-12-27 (acb0173): feat(dialog): Leute in MÃ¼nster und Rathaus
+
 ## SemVer v0.100.0
 
-- 2026-12-27 (cee2d92): feat(dialog): Leute im Fischerviertel
+- 2026-12-27 (93c8c60): feat(dialog): Leute im Fischerviertel
 
 ## SemVer v0.99.0
 

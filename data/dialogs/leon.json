@@ -1,0 +1,35 @@
+{
+  "_start": [{"if": ["namen_geholt"], "to": "namen"}, {"if": [], "to": "start"}],
+  "start": {
+    "text": "„Leon“, sagt ein kräftiger Mann und gibt dir die Hand. „Ich warte auf einen anderen Namen. Meine Brüder heißen auch alle Leon. Meine Schwester heißt Leon.“",
+    "options": [
+      {"text": "Warum denn das?", "to": "warum"},
+      {"text": "Leon ist doch schön.", "to": "schoen"},
+      {"text": "Viel Erfolg, Leon."}
+    ]
+  },
+  "warum": {
+    "text": "„Meine Urgroßmutter war Hebamme, 2071. Als alles vorbei war, hatte sie noch einen ganzen Karton Geburtsurkunden. Vorgedruckt. Der beliebteste Name des Jahres.“ Er hebt die Schultern. „Papier war knapp.“",
+    "options": [{"text": "Wie unterscheidet ihr euch?", "to": "unter"}, {"text": "Mein Beileid, Leon."}]
+  },
+  "unter": {
+    "text": "„Gar nicht. Beim Essen ruft Mama ‚Leon!‘, und alle kommen. Bei der Arbeit ruft sie ‚Leon!‘, und keiner. Eigentlich ist es sehr praktisch. Nur auf dem Friedhof wird es unübersichtlich.“",
+    "options": [{"text": "Verstehe."}]
+  },
+  "schoen": {
+    "text": "„Das sagen immer die, die nur einen kennen.“",
+    "options": [{"text": "Warum heißt ihr alle so?", "to": "warum"}, {"text": "Auch wieder wahr."}]
+  },
+  "namen": {
+    "text": "„Sie waren im Archiv!“ Leon beugt sich vor. „Gibt es da noch andere? Schöne? Ich hätte gern etwas mit K. Irgendwas, wo man sich beim Schreiben Mühe geben muss.“",
+    "options": [
+      {"text": "Konstantin.", "if": ["!leon_neu"], "do": ["flag:leon_neu", "karma:1", "xp:30"], "to": "neu"},
+      {"text": "Kevin.", "if": ["!leon_neu"], "do": ["flag:leon_neu", "xp:30"], "to": "neu"},
+      {"text": "Es gab nur Leons."}
+    ]
+  },
+  "neu": {
+    "text": "Er spricht den Namen langsam aus, als müsste er ihn erst anwärmen. Dann steht er auf. „Mama!“, ruft er quer durch den Saal, und eine sehr kleine, sehr staubige Frau hebt den Kopf. „Mama, ich bin jetzt ein Einzelstück!“",
+    "options": [{"text": "Passt zu dir."}]
+  }
+}

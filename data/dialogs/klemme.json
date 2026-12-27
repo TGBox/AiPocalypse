@@ -1,0 +1,28 @@
+{
+  "_start": [{"if": ["turm_fertig"], "to": "hoch"}, {"if": ["klemme_kennt"], "to": "wieder"}, {"if": [], "to": "start"}],
+  "start": {
+    "text": "Eine Nonne sitzt mit einem Klemmbrett neben der Turmtreppe und macht Striche in zwei Spalten. „Schwester Klemme. Hinauf vierzig, herunter neununddreißig. Einer fehlt mir immer.“",
+    "do": ["flag:klemme_kennt"],
+    "options": [
+      {"text": "Vielleicht hat er den kurzen Weg genommen.", "to": "kurz"},
+      {"text": "Hast du Bruder Ampere gekannt?", "to": "ampere"},
+      {"text": "Zähl weiter."}
+    ]
+  },
+  "kurz": {
+    "text": "„Den zähle ich extra. Dritte Spalte.“ Sie dreht das Brett um. Die dritte Spalte ist auf der Rückseite, und sie geht auf dem nächsten Blatt weiter.",
+    "options": [{"text": "Hast du Bruder Ampere gekannt?", "to": "ampere"}, {"text": "Ich gehe zu Fuß."}]
+  },
+  "ampere": {
+    "text": "„Er hat jeden Morgen gemessen. Mit der Schnur, wie es sich gehört. Heute früh war die Schnur zu kurz, und er hat gesagt: Nur ein kleines Stück noch.“ Sie macht einen Strich, ganz zart. „Das war das Netteste an ihm. Dass er immer gedacht hat, es sei nur ein kleines Stück.“",
+    "options": [{"text": "Es tut mir leid.", "do": ["karma:1"]}]
+  },
+  "wieder": {
+    "text": "„Siebenunddreißig hinauf, siebenunddreißig herunter“, sagt Schwester Klemme. „Heute ist ein guter Tag.“",
+    "options": [{"text": "Hoffentlich bleibt es dabei."}]
+  },
+  "hoch": {
+    "text": "„Vierundsiebzig hinauf!“, sagt Schwester Klemme. „Alle wollen sehen, wie weit es jetzt ist. Und die meisten schauen nur und kommen wieder herunter. Zu FUSS.“ Sie wischt sich die Augen mit dem Klemmbrett.",
+    "options": [{"text": "Zähl weiter, Schwester."}]
+  }
+}
