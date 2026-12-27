@@ -7,7 +7,16 @@
       "attributes": {"strength": 6, "agility": 6, "perception": 6, "intellect": 8, "presence": 4, "luck": 5},
       "tags": ["mechanics", "electronics", "guns"],
       "traits": ["abitur"],
-      "look": {"kind": "person", "coat": "#a86a2c", "hat": "", "skin": "#d9a982", "hair": "#6b2f1c", "goggles": true}
+      "look": {
+        "kind": "person",
+        "coat": "#a86a2c",
+        "hat": "",
+        "skin": "#d9a982",
+        "hair": "#6b2f1c",
+        "goggles": true,
+        "hairdo": "tail",
+        "wear": "suspenders"
+      }
     },
     {
       "name": "Konrad Faltblatt",
@@ -16,7 +25,15 @@
       "attributes": {"strength": 4, "agility": 5, "perception": 6, "intellect": 7, "presence": 8, "luck": 5},
       "tags": ["speech", "office", "barter"],
       "traits": ["vereinsmeier"],
-      "look": {"kind": "person", "coat": "#46566b", "hat": "#2a323d", "skin": "#c08a66", "hair": "#1f1813"}
+      "look": {
+        "kind": "person",
+        "coat": "#46566b",
+        "hat": "#2a323d",
+        "skin": "#c08a66",
+        "hair": "#1f1813",
+        "hatkind": "brim",
+        "wear": "tie"
+      }
     },
     {
       "name": "Trude Amboss",
@@ -31,7 +48,11 @@
         "hat": "#3a3a30",
         "skin": "#dcae8a",
         "hair": "#d8c49a",
-        "size": 1.05
+        "size": 1.05,
+        "hatkind": "kerchief",
+        "hairdo": "braid",
+        "build": 1.2,
+        "wear": "suspenders"
       }
     }
   ]

@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.144.0
+
+- 2026-12-27 (f74cbf8): feat(data): Aussehen fÃ¼r alle 61 Leute und die drei Helden
+
 ## SemVer v0.143.0
 
-- 2026-12-27 (9de46e4): feat(world): Leute mit Gesichtern, Frisuren, Kleidung und KÃ¶rperbau zeichnen
+- 2026-12-27 (46da35a): feat(world): Leute mit Gesichtern, Frisuren, Kleidung und KÃ¶rperbau zeichnen
 
 ## SemVer v0.142.0
 

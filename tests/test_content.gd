@@ -159,3 +159,19 @@ func test_every_ending_has_its_slide() -> bool:
 		if not known:
 			return false
 	return true
+
+
+func test_every_person_wears_something_that_can_be_drawn() -> bool:
+	var known: Dictionary = {
+		"hairdo": ["long", "braid", "bun", "bald", "curls", "mohawk", "tail"],
+		"hatkind": ["cap", "brim", "helmet", "cook", "kerchief"],
+		"wear": ["skirt", "coat", "uniform", "suspenders", "tie", "scarf", "rags"],
+	}
+	var units: Dictionary = Content.load_file("units")
+	for id: String in units:
+		var look: Dictionary = units[id]["look"]
+		for key: String in known:
+			if look.has(key) and not look[key] in known[key]:
+				push_error("%s: unknown %s %s" % [id, key, look[key]])
+				return false
+	return true

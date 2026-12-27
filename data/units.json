@@ -6,7 +6,16 @@
     "skill": 40,
     "weapon": "fists",
     "xp": 0,
-    "look": {"kind": "person", "coat": "#5b5f73", "hat": "", "skin": "#dcb08c", "hair": "#c9c6bd", "glasses": true},
+    "look": {
+      "kind": "person",
+      "coat": "#5b5f73",
+      "hat": "",
+      "skin": "#dcb08c",
+      "hair": "#c9c6bd",
+      "glasses": true,
+      "hairdo": "bun",
+      "wear": "skirt"
+    },
     "dialog": "schaeuffele",
     "barks": [
       "Wer hat meinen Sarg als Wäscheständer benutzt?",
@@ -27,7 +36,10 @@
       "hat": "#3b4a3b",
       "skin": "#cf9c78",
       "hair": "#a7a199",
-      "beard": true
+      "beard": true,
+      "hatkind": "cap",
+      "wear": "suspenders",
+      "build": 1.1
     },
     "dialog": "maier",
     "barks": [
@@ -45,7 +57,16 @@
     "perception": 8,
     "evasion": 9,
     "armor": {"block": 2, "absorb": 20},
-    "look": {"kind": "person", "coat": "#5d6b3f", "hat": "", "skin": "#d9a982", "hair": "#8a3b22", "gun": "rifle"},
+    "look": {
+      "kind": "person",
+      "coat": "#5d6b3f",
+      "hat": "",
+      "skin": "#d9a982",
+      "hair": "#8a3b22",
+      "gun": "rifle",
+      "hairdo": "braid",
+      "wear": "uniform"
+    },
     "dialog": "kerstin",
     "barks": [
       "Tor ist zu. Bleibt zu. Das Klopfen hat ja auch aufgehört.",
@@ -59,7 +80,18 @@
     "skill": 20,
     "weapon": "fists",
     "xp": 0,
-    "look": {"kind": "person", "coat": "#7c8794", "hat": "", "skin": "#e0b594", "hair": "#c99a4a", "size": 0.88},
+    "look": {
+      "kind": "person",
+      "coat": "#7c8794",
+      "hat": "",
+      "skin": "#e0b594",
+      "hair": "#c99a4a",
+      "size": 0.88,
+      "hairdo": "curls",
+      "wear": "tie",
+      "build": 0.85,
+      "trousers": "#4a5a6b"
+    },
     "dialog": "praktikum",
     "wanders": true,
     "barks": [
@@ -80,7 +112,10 @@
       "hat": "#2f4d3a",
       "skin": "#d29b74",
       "hair": "#3c2b1c",
-      "beard": true
+      "beard": true,
+      "hatkind": "brim",
+      "wear": "rags",
+      "build": 1.05
     },
     "dialog": "paule",
     "barks": ["Schuhe! Fast neu! Einer mit Inhalt!", "Gebisse, das Stück drei Bons! Anprobieren kostet nichts!"]
@@ -92,7 +127,16 @@
     "skill": 30,
     "weapon": "fists",
     "xp": 0,
-    "look": {"kind": "person", "coat": "#d6d3c6", "hat": "", "skin": "#caa07d", "hair": "#6f6a62", "glasses": true},
+    "look": {
+      "kind": "person",
+      "coat": "#d6d3c6",
+      "hat": "",
+      "skin": "#caa07d",
+      "hair": "#6f6a62",
+      "glasses": true,
+      "hairdo": "bald",
+      "wear": "coat"
+    },
     "dialog": "doktor",
     "barks": [
       "Der Nächste! Oder was von ihm übrig ist!",
@@ -162,7 +206,8 @@
       "hat": "#8c7a3a",
       "skin": "#a8734f",
       "hair": "#ddd8cc",
-      "robe": true
+      "robe": true,
+      "build": 1.05
     },
     "dialog": "ohm",
     "barks": ["Gezogen sei der Stecker.", "Bruder Volt ist gestern vom Turm gegangen. Er war immer schon ungeduldig."],
@@ -217,7 +262,10 @@
       "hat": "#54503f",
       "skin": "#d4b094",
       "hair": "#d9d6cc",
-      "beard": true
+      "beard": true,
+      "hatkind": "brim",
+      "wear": "tie",
+      "build": 0.9
     },
     "dialog": "naegele",
     "barks": ["Achtzehn. Ich bin die Achtzehn. Südseite.", "Liegt da schon einer? Nein. Gut."]
@@ -231,7 +279,16 @@
     "xp": 0,
     "perception": 7,
     "armor": {"block": 2, "absorb": 20},
-    "look": {"kind": "person", "coat": "#2f5163", "hat": "#1f2f3a", "skin": "#b9805c", "hair": "#c9b48a"},
+    "look": {
+      "kind": "person",
+      "coat": "#2f5163",
+      "hat": "#1f2f3a",
+      "skin": "#b9805c",
+      "hair": "#c9b48a",
+      "hatkind": "brim",
+      "wear": "coat",
+      "hairdo": "long"
+    },
     "dialog": "schachtel",
     "barks": ["Fluss ist Fluss. Was drin schwimmt, gehört uns.", "Wer in die Donau fällt, zahlt Kurtaxe. Oder treibt."],
     "faction": "zunft"
@@ -249,7 +306,11 @@
       "hat": "#d8c9a0",
       "skin": "#d9ab86",
       "hair": "#5a3a1c",
-      "goggles": true
+      "goggles": true,
+      "hatkind": "kerchief",
+      "hairdo": "tail",
+      "wear": "scarf",
+      "scarf": "#d8c9a0"
     },
     "dialog": "berblinger",
     "barks": [
@@ -264,7 +325,18 @@
     "skill": 40,
     "weapon": "fists",
     "xp": 0,
-    "look": {"kind": "person", "coat": "#6d4a34", "hat": "", "skin": "#cf9a74", "hair": "#241b14", "beard": true},
+    "look": {
+      "kind": "person",
+      "coat": "#6d4a34",
+      "hat": "",
+      "skin": "#cf9a74",
+      "hair": "#241b14",
+      "beard": true,
+      "hairdo": "bald",
+      "wear": "suspenders",
+      "build": 1.25,
+      "apron": true
+    },
     "dialog": "wirt",
     "barks": [
       "Das Haus ist gerade. Ulm ist schief.",
@@ -287,7 +359,10 @@
       "hat": "#e4ded0",
       "skin": "#dca184",
       "hair": "#3a2a20",
-      "size": 1.12
+      "size": 1.12,
+      "hatkind": "cook",
+      "build": 1.35,
+      "apron": true
     },
     "dialog": "blaese",
     "loot": {"hackbeil": 1, "pfandbon": 35, "kassenbuch": 1},
@@ -302,7 +377,15 @@
     "xp": 35,
     "evasion": 7,
     "armor": {"block": 1, "absorb": 10},
-    "look": {"kind": "person", "coat": "#8d3f38", "hat": "#d8d2c4", "skin": "#d8a982", "hair": "#4a3826"},
+    "look": {
+      "kind": "person",
+      "coat": "#8d3f38",
+      "hat": "#d8d2c4",
+      "skin": "#d8a982",
+      "hair": "#4a3826",
+      "hatkind": "cook",
+      "apron": true
+    },
     "flees": true,
     "loot": {"pfandbon": 8, "vesper": 1},
     "barks": ["Was guckst du? Wurst guck ich auch nicht.", "Zart schaust du aus. Um die Schulter rum."]
@@ -316,7 +399,16 @@
     "xp": 40,
     "evasion": 8,
     "armor": {"block": 1, "absorb": 10},
-    "look": {"kind": "person", "coat": "#7f3d44", "hat": "", "skin": "#c58d6c", "hair": "#6b2a1c", "gun": "rifle"},
+    "look": {
+      "kind": "person",
+      "coat": "#7f3d44",
+      "hat": "",
+      "skin": "#c58d6c",
+      "hair": "#6b2a1c",
+      "gun": "rifle",
+      "hairdo": "tail",
+      "apron": true
+    },
     "loot": {"nagelgewehr": 1, "muni_naegel": 18},
     "barks": ["Ich vernagel dir den Deckel, bevor du drin liegst."]
   },
@@ -350,7 +442,11 @@
       "hat": "#1d2c40",
       "skin": "#c99170",
       "hair": "#b9b2a4",
-      "gun": "pistol"
+      "gun": "pistol",
+      "hatkind": "cap",
+      "hairdo": "bun",
+      "wear": "uniform",
+      "trousers": "#22304a"
     },
     "dialog": "rau",
     "barks": [
@@ -366,7 +462,17 @@
     "skill": 45,
     "weapon": "hackbeil",
     "xp": 0,
-    "look": {"kind": "person", "coat": "#e4ded0", "hat": "#ffffff", "skin": "#dba084", "hair": "#7a3f22"},
+    "look": {
+      "kind": "person",
+      "coat": "#e4ded0",
+      "hat": "#ffffff",
+      "skin": "#dba084",
+      "hair": "#7a3f22",
+      "hatkind": "cook",
+      "hairdo": "long",
+      "wear": "skirt",
+      "apron": true
+    },
     "dialog": "zwerger",
     "barks": [
       "Schwein. Wirklich nur Schwein. Warum weinen dann alle?",
@@ -384,7 +490,16 @@
     "perception": 7,
     "evasion": 9,
     "armor": {"block": 1, "absorb": 20},
-    "look": {"kind": "person", "coat": "#b0347a", "hat": "", "skin": "#d8a488", "hair": "#d8b04a", "gun": "pistol"},
+    "look": {
+      "kind": "person",
+      "coat": "#b0347a",
+      "hat": "",
+      "skin": "#d8a488",
+      "hair": "#d8b04a",
+      "gun": "pistol",
+      "hairdo": "curls",
+      "wear": "skirt"
+    },
     "dialog": "rosi",
     "loot": {"kelle": 1, "dienstpistole": 1, "pfandbon": 22, "muni_klammern": 16},
     "barks": ["Heute zwanzig Prozent auf alles, was noch zuckt!", "Umtausch nur mit Kassenzettel und beiden Händen."]
@@ -402,7 +517,11 @@
       "hat": "#8f1f1f",
       "skin": "#d2a080",
       "hair": "#dcd8cf",
-      "beard": true
+      "beard": true,
+      "hatkind": "cap",
+      "wear": "uniform",
+      "build": 1.15,
+      "trousers": "#1f2536"
     },
     "dialog": "zugchef",
     "barks": [
@@ -501,7 +620,9 @@
       "hat": "#26221c",
       "skin": "#d8a982",
       "hair": "#4a3826",
-      "gun": "pistol"
+      "gun": "pistol",
+      "hatkind": "kerchief",
+      "wear": "rags"
     },
     "flees": true,
     "loot": {"muni_klammern": 10, "pfandbon": 7, "dienstpistole": 1},
@@ -518,7 +639,15 @@
     "weapon": "hackbeil",
     "xp": 30,
     "evasion": 9,
-    "look": {"kind": "person", "coat": "#6b3f3a", "hat": "", "skin": "#b57e59", "hair": "#1a1512"},
+    "look": {
+      "kind": "person",
+      "coat": "#6b3f3a",
+      "hat": "",
+      "skin": "#b57e59",
+      "hair": "#1a1512",
+      "hairdo": "mohawk",
+      "wear": "rags"
+    },
     "loot": {"pfandbon": 9, "wundspray": 1},
     "barks": [
       "Nichts Persönliches! Doch, deine Leber schon!",
@@ -561,7 +690,15 @@
     "skill": 25,
     "weapon": "fists",
     "xp": 0,
-    "look": {"kind": "person", "coat": "#7d4f4a", "hat": "", "skin": "#cf9b78", "hair": "#b8b2a6"},
+    "look": {
+      "kind": "person",
+      "coat": "#7d4f4a",
+      "hat": "",
+      "skin": "#cf9b78",
+      "hair": "#b8b2a6",
+      "hairdo": "bun",
+      "wear": "skirt"
+    },
     "flees": true,
     "barks": ["Erwin, der Topf ist zu klein. Du warst immer schon sperrig.", "Es fehlt Salz. Und eine Hand."],
     "wanders": false,
@@ -580,7 +717,9 @@
       "hat": "#3a3226",
       "skin": "#d2a17c",
       "hair": "#6a6258",
-      "beard": true
+      "beard": true,
+      "hatkind": "cap",
+      "wear": "suspenders"
     },
     "flees": true,
     "barks": [
@@ -597,7 +736,15 @@
     "skill": 25,
     "weapon": "fists",
     "xp": 0,
-    "look": {"kind": "person", "coat": "#5f7f8c", "hat": "", "skin": "#d9a982", "hair": "#a86a3a"},
+    "look": {
+      "kind": "person",
+      "coat": "#5f7f8c",
+      "hat": "",
+      "skin": "#d9a982",
+      "hair": "#a86a3a",
+      "hairdo": "braid",
+      "wear": "skirt"
+    },
     "flees": true,
     "barks": ["Drei Becher. Nicht drängeln, wer drängelt, schwitzt.", "Heute ist der linke Eimer leichter."],
     "wanders": true,
@@ -616,7 +763,9 @@
       "hat": "#2c2b22",
       "skin": "#c99a74",
       "hair": "#8c877c",
-      "beard": true
+      "beard": true,
+      "hatkind": "brim",
+      "wear": "coat"
     },
     "flees": true,
     "barks": [
@@ -639,7 +788,10 @@
       "hat": "#2d2438",
       "skin": "#d8ad8e",
       "hair": "#d8d4ca",
-      "glasses": true
+      "glasses": true,
+      "hatkind": "brim",
+      "hairdo": "bun",
+      "wear": "coat"
     },
     "flees": true,
     "barks": [
@@ -656,7 +808,16 @@
     "skill": 25,
     "weapon": "fists",
     "xp": 0,
-    "look": {"kind": "person", "coat": "#7f7a68", "hat": "", "skin": "#e2c7ae", "hair": "#9a7b4a"},
+    "look": {
+      "kind": "person",
+      "coat": "#7f7a68",
+      "hat": "",
+      "skin": "#e2c7ae",
+      "hair": "#9a7b4a",
+      "wear": "scarf",
+      "scarf": "#6f7f5a",
+      "build": 0.85
+    },
     "flees": true,
     "barks": ["Ich bin tot, du musst nicht grüßen.", "Für einen Toten habe ich erstaunlich Hunger."],
     "wanders": true,
@@ -669,7 +830,17 @@
     "skill": 25,
     "weapon": "fists",
     "xp": 0,
-    "look": {"kind": "person", "coat": "#8a5a2c", "hat": "#b5452f", "skin": "#d29b74", "hair": "#5b3a22"},
+    "look": {
+      "kind": "person",
+      "coat": "#8a5a2c",
+      "hat": "#b5452f",
+      "skin": "#d29b74",
+      "hair": "#5b3a22",
+      "hatkind": "kerchief",
+      "hairdo": "long",
+      "wear": "skirt",
+      "apron": true
+    },
     "flees": true,
     "barks": ["Rüben! Mit Charakter! Manche mit Zähnen!", "Zwölf Jahre! Und einmal hatte ich ein Preisschild am Zeh!"],
     "wanders": false,
@@ -688,7 +859,10 @@
       "hat": "#26364a",
       "skin": "#cda07c",
       "hair": "#c9c4b8",
-      "beard": true
+      "beard": true,
+      "hatkind": "cap",
+      "wear": "scarf",
+      "scarf": "#b5452f"
     },
     "flees": true,
     "barks": ["Drei Meter. Aber was für welche.", "Pst. Hat es eben geklingelt?"],
@@ -702,7 +876,16 @@
     "skill": 25,
     "weapon": "fists",
     "xp": 0,
-    "look": {"kind": "person", "coat": "#5c4f58", "hat": "#3b3239", "skin": "#dcb496", "hair": "#3a2a20"},
+    "look": {
+      "kind": "person",
+      "coat": "#5c4f58",
+      "hat": "#3b3239",
+      "skin": "#dcb496",
+      "hair": "#3a2a20",
+      "hatkind": "kerchief",
+      "wear": "skirt",
+      "hairdo": "long"
+    },
     "flees": true,
     "barks": ["L ist schwer heute. Er hat schlecht geschlafen.", "Nein, Manfred, M war zuerst dran."],
     "wanders": true,
@@ -715,7 +898,16 @@
     "skill": 25,
     "weapon": "fists",
     "xp": 0,
-    "look": {"kind": "person", "coat": "#4c7a56", "hat": "", "skin": "#d8a982", "hair": "#c07a2e"},
+    "look": {
+      "kind": "person",
+      "coat": "#4c7a56",
+      "hat": "",
+      "skin": "#d8a982",
+      "hair": "#c07a2e",
+      "hairdo": "mohawk",
+      "wear": "scarf",
+      "scarf": "#e0b030"
+    },
     "flees": true,
     "barks": ["Mindestens haltbar bis Freitag! Oh. Entschuldigung.", "Stempel gefällig? Tut nur beim ersten Mal weh."],
     "wanders": true,
@@ -728,7 +920,16 @@
     "skill": 25,
     "weapon": "fists",
     "xp": 0,
-    "look": {"kind": "person", "coat": "#6a3f6e", "hat": "", "skin": "#cf9d7d", "hair": "#1f1a18", "glasses": true},
+    "look": {
+      "kind": "person",
+      "coat": "#6a3f6e",
+      "hat": "",
+      "skin": "#cf9d7d",
+      "hair": "#1f1a18",
+      "glasses": true,
+      "hairdo": "long",
+      "wear": "coat"
+    },
     "flees": true,
     "barks": [
       "Lächeln, Herr Direktor. Noch mehr. Das ist der Kiefer, lassen Sie.",
@@ -744,7 +945,16 @@
     "skill": 25,
     "weapon": "fists",
     "xp": 0,
-    "look": {"kind": "person", "coat": "#e8e0d0", "hat": "#c23b3b", "skin": "#c08a62", "hair": "#241a14"},
+    "look": {
+      "kind": "person",
+      "coat": "#e8e0d0",
+      "hat": "#c23b3b",
+      "skin": "#c08a62",
+      "hair": "#241a14",
+      "hatkind": "kerchief",
+      "hairdo": "curls",
+      "apron": true
+    },
     "flees": true,
     "barks": ["Fach vier bleibt zu!", "Vanille! Schoko! Nonno! Nein, Nonno nicht!"],
     "wanders": false,
@@ -763,7 +973,9 @@
       "hat": "#4b5b78",
       "skin": "#e0c0a6",
       "hair": "#f0ece2",
-      "size": 0.86
+      "size": 0.86,
+      "hatkind": "kerchief",
+      "wear": "skirt"
     },
     "flees": true,
     "barks": ["Ist das der Zug? Nein. Das war eine Taube.", "Ich fahre heute. Ich habe die gute Bluse an."],
@@ -777,7 +989,15 @@
     "skill": 25,
     "weapon": "fists",
     "xp": 0,
-    "look": {"kind": "person", "coat": "#75606b", "hat": "", "skin": "#cf9d7d", "hair": "#a59c90"},
+    "look": {
+      "kind": "person",
+      "coat": "#75606b",
+      "hat": "",
+      "skin": "#cf9d7d",
+      "hair": "#a59c90",
+      "hairdo": "tail",
+      "wear": "scarf"
+    },
     "flees": true,
     "barks": ["Hier ist besetzt. Er kommt gleich. In Augsburg.", "Wir sind früher viel gereist. Bis zum Kiosk."],
     "wanders": false,
@@ -790,7 +1010,17 @@
     "skill": 25,
     "weapon": "fists",
     "xp": 0,
-    "look": {"kind": "person", "coat": "#30343c", "hat": "", "skin": "#d9b090", "hair": "#5a4a38", "glasses": true},
+    "look": {
+      "kind": "person",
+      "coat": "#30343c",
+      "hat": "",
+      "skin": "#d9b090",
+      "hair": "#5a4a38",
+      "glasses": true,
+      "wear": "tie",
+      "build": 0.9,
+      "trousers": "#22252c"
+    },
     "flees": true,
     "barks": ["Um neun. Es ist immer noch vor neun.", "Ich habe mich dreimal rasiert. Einmal davon den Koffer."],
     "wanders": true,
@@ -803,7 +1033,16 @@
     "skill": 25,
     "weapon": "fists",
     "xp": 0,
-    "look": {"kind": "person", "coat": "#5a4a34", "hat": "", "skin": "#c9a184", "hair": "#3b2c1c", "beard": true},
+    "look": {
+      "kind": "person",
+      "coat": "#5a4a34",
+      "hat": "",
+      "skin": "#c9a184",
+      "hair": "#3b2c1c",
+      "beard": true,
+      "hairdo": "long",
+      "wear": "rags"
+    },
     "flees": true,
     "barks": ["Hat eben jemand „Reihe neun“ gesagt?", "Ich bin nicht da. Ich liege."],
     "wanders": false,
@@ -816,7 +1055,16 @@
     "skill": 25,
     "weapon": "fists",
     "xp": 0,
-    "look": {"kind": "person", "coat": "#8c6a7a", "hat": "", "skin": "#d6ab8c", "hair": "#cfc9bd"},
+    "look": {
+      "kind": "person",
+      "coat": "#8c6a7a",
+      "hat": "",
+      "skin": "#d6ab8c",
+      "hair": "#cfc9bd",
+      "hairdo": "curls",
+      "wear": "skirt",
+      "build": 1.2
+    },
     "flees": true,
     "barks": ["Kauen Sie langsam. Dann merken Sie es früher.", "Ich sitze gerade. Das Haus soll sich schämen."],
     "wanders": false,
@@ -829,7 +1077,16 @@
     "skill": 25,
     "weapon": "fists",
     "xp": 0,
-    "look": {"kind": "person", "coat": "#4f6b52", "hat": "#2f4232", "skin": "#c99170", "hair": "#6b4a2c"},
+    "look": {
+      "kind": "person",
+      "coat": "#4f6b52",
+      "hat": "#2f4232",
+      "skin": "#c99170",
+      "hair": "#6b4a2c",
+      "hatkind": "kerchief",
+      "hairdo": "braid",
+      "wear": "suspenders"
+    },
     "flees": true,
     "barks": ["Papa hatte heute kalte Finger. Na ja. Immer.", "Er drückt fester, wenn die Fischer da sind."],
     "wanders": true,
@@ -842,7 +1099,17 @@
     "skill": 25,
     "weapon": "besen",
     "xp": 0,
-    "look": {"kind": "person", "coat": "#3d6070", "hat": "", "skin": "#d8b092", "hair": "#7a5a34", "beard": true},
+    "look": {
+      "kind": "person",
+      "coat": "#3d6070",
+      "hat": "",
+      "skin": "#d8b092",
+      "hair": "#7a5a34",
+      "beard": true,
+      "hairdo": "bald",
+      "wear": "suspenders",
+      "build": 1.2
+    },
     "flees": true,
     "barks": ["Brr! Diesmal war ich ganz knapp dran!", "Sechs Richtige! Unter Wasser!"],
     "wanders": true,
@@ -862,7 +1129,10 @@
       "hat": "#3b3e20",
       "skin": "#d2a17c",
       "hair": "#4a3826",
-      "glasses": true
+      "glasses": true,
+      "hatkind": "cap",
+      "wear": "scarf",
+      "scarf": "#6a4a8a"
     },
     "flees": true,
     "barks": ["Neun zu eins auf Flussmitte!", "Wer setzt auf den Haken? Der Haken ist Favorit!"],
@@ -877,7 +1147,16 @@
     "skill": 25,
     "weapon": "fists",
     "xp": 0,
-    "look": {"kind": "person", "coat": "#9c5a6a", "hat": "", "skin": "#dcb496", "hair": "#d8d4ca"},
+    "look": {
+      "kind": "person",
+      "coat": "#9c5a6a",
+      "hat": "",
+      "skin": "#dcb496",
+      "hair": "#d8d4ca",
+      "hairdo": "bun",
+      "wear": "skirt",
+      "apron": true
+    },
     "flees": true,
     "barks": ["Zwei rechts, zwei links. Heinz, halt still. Braver Heinz.", "Pst! Island!"],
     "wanders": false,
@@ -972,7 +1251,16 @@
     "skill": 25,
     "weapon": "fists",
     "xp": 0,
-    "look": {"kind": "person", "coat": "#7a5f6b", "hat": "#5b3f4b", "skin": "#cf9d7d", "hair": "#8d8478"},
+    "look": {
+      "kind": "person",
+      "coat": "#7a5f6b",
+      "hat": "#5b3f4b",
+      "skin": "#cf9d7d",
+      "hair": "#8d8478",
+      "hatkind": "brim",
+      "hairdo": "bun",
+      "wear": "skirt"
+    },
     "flees": true,
     "barks": ["Nummer 2.114.008! Ich bin guter Dinge!", "Es hat geflackert! Es geht bestimmt gleich weiter!"],
     "wanders": false,
@@ -985,7 +1273,15 @@
     "skill": 25,
     "weapon": "fists",
     "xp": 0,
-    "look": {"kind": "person", "coat": "#5f5a4b", "hat": "#3b372c", "skin": "#d4b094", "hair": "#d9d6cc"},
+    "look": {
+      "kind": "person",
+      "coat": "#5f5a4b",
+      "hat": "#3b372c",
+      "skin": "#d4b094",
+      "hair": "#d9d6cc",
+      "hatkind": "brim",
+      "wear": "tie"
+    },
     "flees": true,
     "barks": ["Haha, Karl. Den habe ich noch nicht gekannt.", "Karl findet das auch."],
     "wanders": false,
@@ -998,7 +1294,18 @@
     "skill": 25,
     "weapon": "fists",
     "xp": 0,
-    "look": {"kind": "person", "coat": "#4f6f8c", "hat": "", "skin": "#d8a982", "hair": "#c99a4a", "size": 1.08},
+    "look": {
+      "kind": "person",
+      "coat": "#4f6f8c",
+      "hat": "",
+      "skin": "#d8a982",
+      "hair": "#c99a4a",
+      "size": 1.08,
+      "hairdo": "curls",
+      "wear": "scarf",
+      "build": 0.9,
+      "scarf": "#d8d4ca"
+    },
     "flees": true,
     "barks": ["Leon! Nein, nicht du. Du auch nicht.", "Ich nehme alles. Hauptsache, nicht mit L."],
     "wanders": false,
@@ -1020,7 +1327,11 @@
       "hat": "#22344c",
       "skin": "#dcae8a",
       "hair": "#8a5a2c",
-      "beard": true
+      "beard": true,
+      "hatkind": "cap",
+      "wear": "uniform",
+      "build": 1.25,
+      "trousers": "#22344c"
     },
     "dialog": "gruber",
     "faction": "freistaat",
@@ -1033,7 +1344,17 @@
     "skill": 40,
     "weapon": "fists",
     "xp": 0,
-    "look": {"kind": "person", "coat": "#7a2f3a", "hat": "", "skin": "#dfb08c", "hair": "#c99a4a", "apron": true},
+    "look": {
+      "kind": "person",
+      "coat": "#7a2f3a",
+      "hat": "",
+      "skin": "#dfb08c",
+      "hair": "#c99a4a",
+      "apron": true,
+      "hairdo": "braid",
+      "wear": "skirt",
+      "build": 1.1
+    },
     "dialog": "resi",
     "faction": "freistaat",
     "barks": ["Oans, zwoa, der ist schon steif!", "Der Stammtisch zahlt nicht mehr, aber er bröselt auch weniger."]
@@ -1047,7 +1368,16 @@
     "xp": 40,
     "evasion": 7,
     "armor": {"block": 1, "absorb": 20},
-    "look": {"kind": "person", "coat": "#3f5f8a", "hat": "#22344c", "skin": "#d8a982", "hair": "#4a3826"},
+    "look": {
+      "kind": "person",
+      "coat": "#3f5f8a",
+      "hat": "#22344c",
+      "skin": "#d8a982",
+      "hair": "#4a3826",
+      "hatkind": "cap",
+      "wear": "uniform",
+      "trousers": "#22344c"
+    },
     "faction": "freistaat",
     "wanders": true,
     "loot": {"muni_klammern": 10, "pfandbon": 6},
@@ -1062,7 +1392,16 @@
     "xp": 40,
     "evasion": 9,
     "armor": {"block": 1, "absorb": 20},
-    "look": {"kind": "person", "coat": "#45658f", "hat": "", "skin": "#c98f69", "hair": "#2e241c"},
+    "look": {
+      "kind": "person",
+      "coat": "#45658f",
+      "hat": "",
+      "skin": "#c98f69",
+      "hair": "#2e241c",
+      "hairdo": "tail",
+      "wear": "uniform",
+      "trousers": "#22344c"
+    },
     "faction": "freistaat",
     "wanders": true,
     "loot": {"muni_klammern": 12, "wundspray": 1},
@@ -1089,7 +1428,8 @@
       "hair": "#e8e4da",
       "glasses": true,
       "size": 0.92,
-      "hairdo": "bun"
+      "hairdo": "bun",
+      "wear": "skirt"
     },
     "dialog": "hilde",
     "barks": [
@@ -1119,7 +1459,16 @@
     "perception": 7,
     "evasion": 11,
     "armor": {"block": 1, "absorb": 15},
-    "look": {"kind": "person", "coat": "#2f5f6f", "hat": "", "skin": "#d8a982", "hair": "#c07a2e", "goggles": true},
+    "look": {
+      "kind": "person",
+      "coat": "#2f5f6f",
+      "hat": "",
+      "skin": "#d8a982",
+      "hair": "#c07a2e",
+      "goggles": true,
+      "wear": "tie",
+      "hairdo": "curls"
+    },
     "dialog": "linus",
     "barks": ["Oben gibt es zu viel Luft. Die ist doch gebraucht.", "Unter Wasser schreit wenigstens keiner."]
   },
@@ -1136,7 +1485,10 @@
       "hat": "#e4ded0",
       "skin": "#d9a982",
       "hair": "#7a4a2a",
-      "apron": true
+      "apron": true,
+      "hatkind": "kerchief",
+      "hairdo": "braid",
+      "wear": "skirt"
     },
     "dialog": "hanna",
     "barks": ["Er hat wieder am Tor gescharrt und „Schatz“ gesagt.", "Das Mehl ist von heute. Fragt nicht, wer."]
@@ -1213,7 +1565,9 @@
       "hat": "#2c2c35",
       "skin": "#d4b094",
       "hair": "#d9d6cc",
-      "glasses": true
+      "glasses": true,
+      "hatkind": "cap",
+      "wear": "uniform"
     },
     "dialog": "knoll",
     "faction": "belegschaft",
@@ -1232,7 +1586,16 @@
     "perception": 7,
     "evasion": 8,
     "armor": {"block": 1, "absorb": 20},
-    "look": {"kind": "person", "coat": "#c07a2e", "hat": "#e0b030", "skin": "#cf9d7d", "hair": "#3a2a20"},
+    "look": {
+      "kind": "person",
+      "coat": "#c07a2e",
+      "hat": "#e0b030",
+      "skin": "#cf9d7d",
+      "hair": "#3a2a20",
+      "hatkind": "helmet",
+      "hairdo": "tail",
+      "wear": "uniform"
+    },
     "dialog": "eisele",
     "faction": "belegschaft",
     "barks": ["Wer umfällt, meldet sich vorher ab!", "Noch elf Minuten bis zur Pause. Wie immer."]
@@ -1246,7 +1609,16 @@
     "xp": 45,
     "evasion": 8,
     "armor": {"block": 2, "absorb": 20},
-    "look": {"kind": "person", "coat": "#3a3f46", "hat": "#c07a2e", "skin": "#d8a982", "hair": "#4a3826"},
+    "look": {
+      "kind": "person",
+      "coat": "#3a3f46",
+      "hat": "#c07a2e",
+      "skin": "#d8a982",
+      "hair": "#4a3826",
+      "hatkind": "helmet",
+      "wear": "uniform",
+      "trousers": "#24282e"
+    },
     "faction": "belegschaft",
     "wanders": true,
     "loot": {"muni_klammern": 14, "pfandbon": 7},
@@ -1263,7 +1635,15 @@
     "weapon": "besen",
     "xp": 20,
     "wanders": true,
-    "look": {"kind": "person", "coat": "#5a7080", "hat": "#e0b030", "skin": "#d8a982", "hair": "#4a3826"},
+    "look": {
+      "kind": "person",
+      "coat": "#5a7080",
+      "hat": "#e0b030",
+      "skin": "#d8a982",
+      "hair": "#4a3826",
+      "hatkind": "helmet",
+      "wear": "suspenders"
+    },
     "faction": "belegschaft",
     "flees": true,
     "loot": {"vesper": 1},
@@ -1327,7 +1707,10 @@
       "hat": "#d0c79c",
       "skin": "#c98f69",
       "hair": "#3a2a20",
-      "beard": true
+      "beard": true,
+      "hatkind": "brim",
+      "wear": "coat",
+      "build": 1.1
     },
     "faction": "zunft",
     "wanders": true,
