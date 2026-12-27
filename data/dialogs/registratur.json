@@ -1,0 +1,20 @@
+{
+  "_start": [{"if": ["quest:praktikum:active", "!namen_geholt"], "to": "suchen"}, {"if": [], "to": "start"}],
+  "start": {
+    "text": "Schubladen von Aab bis Zyx. Auf jeder ein Zettel: „Nicht abgeholt.“",
+    "options": [{"text": "Schließen."}]
+  },
+  "suchen": {
+    "text": "Schubladen von Aab bis Zyx. Ganz unten, hinter „Zyx“, eine Lade ohne Schild. Darin liegt eine leere, gültige Namensurkunde. Man müsste nur den Ausgabeschein ausfüllen. Er ist länger als die Urkunde.",
+    "options": [
+      {
+        "text": "Den Schein ausfüllen.",
+        "skill": "office",
+        "min": 30,
+        "do": ["item:namensurkunde:1", "flag:namen_geholt", "xp:40"]
+      },
+      {"text": "Einfach einstecken.", "do": ["item:namensurkunde:1", "flag:namen_geholt", "karma:-1"]},
+      {"text": "Schließen."}
+    ]
+  }
+}

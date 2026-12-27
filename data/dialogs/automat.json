@@ -1,0 +1,23 @@
+{
+  "start": {
+    "text": "Der Automat spuckt dir einen Zettel vor die Füße: „IHRE NUMMER: 4.117.203. ES IST NUR EINER VOR IHNEN.“ Darunter kleiner: „(jeweils).“",
+    "options": [
+      {"text": "Wie lange dauert das?", "do": ["quest:nummer:active"], "to": "dauer"},
+      {
+        "text": "Gegen den Automaten treten.",
+        "if": ["!tritt", "attribute:strength:6"],
+        "do": [
+          "flag:tritt",
+          "item:pfandbon:9",
+          "karma:-1",
+          "say:Es klimpert. Offenbar haben andere vor dir Bons in den Schlitz gesteckt, um sich Hoffnung zu kaufen."
+        ]
+      },
+      {"text": "Einstecken.", "do": ["quest:nummer:active"]}
+    ]
+  },
+  "dauer": {
+    "text": "Der Automat rechnet. Auf dem Display dreht sich ein Kreis, dann ein zweiter Kreis, der auf den ersten wartet. „BITTE BRINGEN SIE ETWAS ZU LESEN MIT.“",
+    "options": [{"text": "Verstehe."}]
+  }
+}

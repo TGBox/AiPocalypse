@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.41.0
+
+- 2026-12-27 (c3aeb6c): feat(maps): Rathaus mit ewiger Warteschlange anlegen
+
 ## SemVer v0.40.0
 
-- 2026-12-27 (367de09): feat(maps): Ulmer MÃ¼nster mit den Steckerziehern anlegen
+- 2026-12-27 (ba121ee): feat(maps): Ulmer MÃ¼nster mit den Steckerziehern anlegen
 
 ## SemVer v0.39.0
 

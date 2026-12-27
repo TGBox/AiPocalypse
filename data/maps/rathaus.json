@@ -1,0 +1,115 @@
+{
+  "name": "Rathaus, Bürgerbüro",
+  "floor": "tile",
+  "tint": "#b9c09a",
+  "music": "amt",
+  "floors": [],
+  "entries": {"city": [18, 26]},
+  "exits": [{"rect": [16, 28, 6, 1], "to": "city"}],
+  "objects": [
+    {
+      "id": "automat",
+      "at": [22, 26],
+      "prop": "ticket",
+      "name": "Nummernautomat",
+      "text": "Er rattert, sobald man ihn ansieht.",
+      "dialog": "automat"
+    },
+    {
+      "id": "anzeige",
+      "at": [12, 12],
+      "prop": "display",
+      "name": "Anzeigetafel",
+      "text": "JETZT WIRD BEDIENT: 17. Der Punkt am Ende flackert wie eine Hoffnung.",
+      "dialog": "anzeige"
+    },
+    {
+      "id": "kunstuhr",
+      "at": [30, 14],
+      "prop": "clock",
+      "name": "Astronomische Uhr",
+      "text": "Zeigt Sonne, Mond, Tierkreis und die voraussichtliche Bearbeitungsdauer. Der Zeiger dafür ist abgebrochen, weil er gegen die Wand stieß.",
+      "once": ["xp:10"],
+      "once_text": "Du ziehst sie auf. Irgendwo in der Stadt atmet ein Uhrmacher aus."
+    },
+    {
+      "id": "tuer_archiv",
+      "at": [26, 12],
+      "prop": "door",
+      "name": "Tür zum Archiv",
+      "text": "„Zutritt nur für Befugte und Befugtenbefugte.“",
+      "lock": {"skill": "mechanics", "min": 50, "text": "Ein Schloss, das nach Dienstschluss klingt."}
+    },
+    {
+      "id": "registratur",
+      "at": [33, 3],
+      "prop": "locker",
+      "name": "Registratur, Abteilung Namen",
+      "text": "Tausende Namen, alphabetisch, nicht abgeholt.",
+      "dialog": "registratur"
+    },
+    {
+      "id": "fundbuero",
+      "at": [33, 9],
+      "prop": "chest",
+      "name": "Fundbüro",
+      "text": "Neunzehn Regenschirme, ein Gebiss, ein Jahrzehnt.",
+      "loot": {"regenschirme": 1, "wundspray": 1, "pfandbon": 8}
+    },
+    {
+      "id": "buechertisch",
+      "at": [22, 9],
+      "prop": "desk",
+      "name": "Schreibtisch",
+      "text": "Darauf ein Kalender. Jeder Tag ist durchgestrichen, auch die kommenden.",
+      "loot": {"buch_amt": 1, "kaffee": 1}
+    },
+    {
+      "id": "stempelkissen",
+      "at": [7, 9],
+      "prop": "desk",
+      "name": "Stempelkarussell",
+      "text": "Vierundsechzig Stempel. Dreiundsechzig davon sagen Nein.",
+      "dialog": "stempel"
+    }
+  ],
+  "units": [
+    {"id": "broesele0", "type": "broesele", "at": [10, 8], "facing": 1},
+    {"id": "naegele0", "type": "naegele", "at": [6, 16]},
+    {"id": "wartende0", "type": "wartende", "at": [13, 19]},
+    {"id": "wartende1", "type": "wartende", "at": [8, 22]},
+    {"id": "wartende2", "type": "wartende", "at": [15, 16]}
+  ],
+  "rows": [
+    "####################################",
+    "#kkkkkkkkk.kkkkkkkk##..............#",
+    "#...................#.kkk...kkk....#",
+    "#...................#..............#",
+    "#...................#..............#",
+    "#...................#..............#",
+    "#...................#.kkk...kkk....#",
+    "#...................#..............#",
+    "#...................#..............#",
+    "#..nnnn.nn.nnnnnnn###..............#",
+    "#...................#..............#",
+    "#...................#..............#",
+    "#...................######.#########",
+    "#..................................#",
+    "#..................................#",
+    "#....ssssss.ssssss.................#",
+    "#..................................#",
+    "#..................................#",
+    "#....ssssss.ssssss.................#",
+    "#..................................#",
+    "#..........................stts..v.#",
+    "#....ssssss.ssssss.................#",
+    "#..................................#",
+    "#..................................#",
+    "#..................................#",
+    "#..................................#",
+    "#..................................#",
+    "#..T.............................b.#",
+    "#..................................#",
+    "####################################"
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "_start": [
+    {"if": ["naegele_tausch"], "to": "frei"},
+    {"if": ["item:wartenummer"], "to": "frei"},
+    {"if": ["quest:nummer:active"], "to": "start"},
+    {"if": [], "to": "vorher"}
+  ],
+  "vorher": {
+    "text": "Ein alter Mann sitzt sehr gerade und hält einen Zettel sehr fest. „Achtzehn“, sagt er. „Ich bin gleich dran.“",
+    "options": [{"text": "Viel Glück."}, {"text": "Wie lange warten Sie schon?", "to": "lang"}]
+  },
+  "start": {
+    "text": "Herr Nägele zeigt dir seinen Zettel, lässt ihn aber nicht los. „Achtzehn. Gezogen 2098. Mein Vater hatte die Siebzehn.“ Er nickt zum Schalter. „Er wurde aufgerufen. Er war nur gerade draußen, eine rauchen. Das war 2099.“",
+    "options": [
+      {"text": "Wie lange warten Sie schon?", "to": "lang"},
+      {"text": "Ich gebe Ihnen vierzig Bons für die Nummer.", "price": 40, "to": "verkauft"},
+      {"text": "Sie haben Hunger, oder?", "if": ["item:maultasche"], "to": "hunger"},
+      {
+        "text": "Sie warten nicht auf einen Termin. Sie warten auf Ihren Vater.",
+        "skill": "speech",
+        "min": 55,
+        "to": "vater"
+      },
+      {
+        "text": "Ich nehme Ihnen das jetzt ab.",
+        "if": ["attribute:strength:6"],
+        "do": [
+          "item:wartenummer:1",
+          "flag:naegele_tausch",
+          "karma:-6",
+          "say:Er wehrt sich nicht. Er schaut nur auf seine leere Hand. Das ist schlimmer."
+        ]
+      },
+      {"text": "Weiter warten."}
+    ]
+  },
+  "lang": {
+    "text": "„Fünfzig Jahre im Herbst. Man gewöhnt sich. Die Bank kennt mich. Ich habe hier geheiratet, die Nummer 2.004.511. Sie ist jetzt drüben am Fenster, da zieht es weniger.“",
+    "options": [{"text": "Weshalb warten Sie?", "to": "weshalb"}, {"text": "Alles Gute."}]
+  },
+  "weshalb": {
+    "text": "„Ein Parkausweis.“ Er denkt nach. „Das Auto ist inzwischen ein Baum.“",
+    "options": [{"text": "Alles Gute."}]
+  },
+  "verkauft": {
+    "text": "Er zählt die Bons zweimal. Dann steht er auf. Seine Knie klingen wie zwei Türen. „Und was mache ich jetzt?“",
+    "do": ["item:wartenummer:1", "flag:naegele_tausch", "quest:nummer:active", "xp:40"],
+    "options": [
+      {"text": "Gehen Sie an die Sonne.", "do": ["karma:2"]},
+      {"text": "Ziehen Sie eine neue.", "do": ["karma:-1"]}
+    ]
+  },
+  "hunger": {
+    "text": "Er isst die Maultasche mit geschlossenen Augen. Lange. „Neunzehn Jahre keine mehr“, sagt er dann. „Man verlässt ja seinen Platz nicht.“ Er legt dir den Zettel in die Hand. „Ich glaub, ich hol mir noch eine.“",
+    "do": ["item:maultasche:-1", "item:wartenummer:1", "flag:naegele_tausch", "xp:70", "karma:3"],
+    "options": [{"text": "Guten Appetit, Herr Nägele."}]
+  },
+  "vater": {
+    "text": "Er schweigt so lange, dass die Tafel zweimal flackert. „Er raucht ja nicht mal“, sagt er schließlich. Er steht auf, faltet den Zettel auseinander und gibt ihn dir. „Ich geh mal schauen, wo er bleibt.“",
+    "do": ["item:wartenummer:1", "flag:naegele_tausch", "xp:90", "karma:3"],
+    "options": [{"text": "Grüßen Sie ihn."}]
+  },
+  "frei": {
+    "text": "„Wissen Sie, dass es draußen Wetter gibt?“ Er sitzt noch, aber anders. Schräg. Fast verwegen.",
+    "options": [{"text": "Genießen Sie es."}]
+  }
+}
