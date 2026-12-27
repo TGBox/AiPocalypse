@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.47.0
+
+- 2026-12-27 (09cc8b8): feat: add ulm
+
 ## SemVer v0.46.0
 
-- 2026-12-27 (a64241b): docs(readme): Spiel, Steuerung und Inhalte beschreiben
+- 2026-12-27 (93078c5): docs(readme): Spiel, Steuerung und Inhalte beschreiben
 - 2026-12-27 (a1fc745): feat(game): Erkunden, Reden und KÃ¤mpfen zum Spiel verbinden
 
 ## SemVer v0.45.0
