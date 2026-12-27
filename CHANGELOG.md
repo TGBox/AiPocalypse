@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.139.0
+
+- 2026-12-27 (81bc043): feat(core): Dunkelheit, Nebel und Blitze im Kampf berÃ¼cksichtigen
+
 ## SemVer v0.138.0
 
-- 2026-12-27 (df9eba1): feat(core): Tageslicht und Wetter aus der Uhr berechnen
+- 2026-12-27 (d179bf6): feat(core): Tageslicht und Wetter aus der Uhr berechnen
 
 ## SemVer v0.137.0
 

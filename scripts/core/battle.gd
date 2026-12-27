@@ -10,6 +10,10 @@ const DISENGAGE_DISTANCE: int = 14
 const DOWN_CLOSE_BONUS: int = 25
 const DOWN_FAR_PENALTY: int = 10
 const BLAST_REACH: int = 1
+const METAL_ICONS: Array[String] = ["sword", "prod", "cleaver", "press"]
+const LIGHTNING_DAMAGE: Vector2i = Vector2i(8, 16)
+const CLEAR_DISTANCE: int = 3
+const LAMP_REACH: int = 4
 const AIMED_CHANCE: int = 55
 const AIMED_SHARE: float = 0.3
 
@@ -26,7 +30,14 @@ var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 ## One of Rules.DIFFICULTIES.
 var difficulty: String = Rules.DEFAULT_DIFFICULTY
 
+## Penalties for far shots. Lamps help against the dark, but not against fog.
+var haze: int = 0
+var darkness: int = 0
+## Chance per round that lightning looks for somebody made of metal.
+var lightning: int = 0
+
 var _turn: int = 0
+var _lamps: Array[Vector2i] = []
 
 
 func _init(battle_map: HexMap, hero_unit: Unit, fighting: Array[Unit], watching: Array[Unit]) -> void:
@@ -34,6 +45,7 @@ func _init(battle_map: HexMap, hero_unit: Unit, fighting: Array[Unit], watching:
 	hero = hero_unit
 	fighters = fighting
 	bystanders = watching
+	_lamps = battle_map.lamps()
 	rng.randomize()
 
 
@@ -97,6 +109,7 @@ func end_turn() -> void:
 		if _turn >= order.size():
 			_turn = 0
 			round_number += 1
+			_strike_lightning()
 		if not active().alive():
 			continue
 		if active().turns_lost > 0:
@@ -106,6 +119,27 @@ func end_turn() -> void:
 			continue
 		break
 	_begin_turn()
+
+
+## Machines attract it, and so do blades and prods.
+func _strike_lightning() -> void:
+	if lightning <= 0 or rng.randi_range(1, 100) > lightning:
+		return
+	var metal: Array[Unit] = fighters.filter(func(unit: Unit) -> bool: return unit.alive() and (unit.is_machine or not unit.uses_gun() and str(unit.weapon.get("icon", "")) in METAL_ICONS))
+	if metal.is_empty():
+		return
+	var victim: Unit = metal[rng.randi_range(0, metal.size() - 1)]
+	var damage: int = rng.randi_range(LIGHTNING_DAMAGE.x, LIGHTNING_DAMAGE.y)
+	victim.hp = maxi(1 if victim.is_hero else 0, victim.hp - damage)
+	events.append({"unit": victim, "kind": "lightning", "amount": damage})
+
+
+## What dark and fog add to the penalty of a far shot.
+func gloom(attacker: Unit, target: Unit) -> int:
+	if not attacker.uses_gun() or HexGrid.distance(attacker.cell, target.cell) <= CLEAR_DISTANCE:
+		return 0
+	var lit: bool = _lamps.any(func(lamp: Vector2i) -> bool: return HexGrid.distance(lamp, target.cell) <= LAMP_REACH)
+	return haze + (0 if lit else darkness)
 
 
 ## Returns true if the wounded did not make it.
@@ -191,6 +225,7 @@ func chance(attacker: Unit, target: Unit, part: String = "", burst: bool = false
 	var distance: int = HexGrid.distance(attacker.cell, target.cell)
 	if target.down:
 		penalty += -DOWN_CLOSE_BONUS if distance <= 2 else DOWN_FAR_PENALTY
+	penalty += gloom(attacker, target)
 	return Rules.hit_chance(attacker.skill(), attacker.weapon, distance, target.evasion, cover, penalty)
 
 
