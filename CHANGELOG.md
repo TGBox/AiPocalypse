@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.77.0
+
+- 2026-12-27 (fa30104): feat(ui): Notizbuch trennt Offenes von Erledigtem
+
 ## SemVer v0.76.0
 
-- 2026-12-27 (45e0535): feat(ui): Handel erklÃ¤rt Waren und zeigt Unbezahlbares
+- 2026-12-27 (1a645f0): feat(ui): Handel erklÃ¤rt Waren und zeigt Unbezahlbares
 
 ## SemVer v0.75.0
 
