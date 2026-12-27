@@ -189,6 +189,8 @@
   ],
   "units": [
     {"id": "sprecher0", "type": "sprecher", "at": [19, 9], "group": "vorstand", "facing": 0},
+    {"id": "kranzwerfer0", "type": "kranzwerfer", "at": [18, 15], "group": "vorstand", "facing": 0},
+    {"id": "kranzwerfer1", "type": "kranzwerfer", "at": [36, 15], "group": "vorstand", "facing": 2},
     {"id": "taucher0", "type": "taucher", "at": [9, 26], "group": "archiv", "side": "hostile"},
     {"id": "drohne0", "type": "drohne", "at": [12, 22], "group": "archiv", "side": "hostile"}
   ],

@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.136.0
+
+- 2026-12-27 (61582b6): feat(maps): Kranzwerfer bewachen den Vorstand und die LandstraÃŸe
+
 ## SemVer v0.135.0
 
-- 2026-12-27 (870338a): feat(data): Kranzwerfer, platzende MÃ¤hroboter und ein fairer SPATZ
+- 2026-12-27 (65e9258): feat(data): Kranzwerfer, platzende MÃ¤hroboter und ein fairer SPATZ
 
 ## SemVer v0.134.0
 

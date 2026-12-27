@@ -133,6 +133,14 @@
       "if": ["!finale", "level:5"]
     },
     {
+      "id": "kranzwerfer",
+      "weight": 2,
+      "kind": "fight",
+      "text": "Es pfeift. Neben dir schlägt ein Kranz ein, zwei Meter breit, mit deinem Namen. Der zweite ist schon unterwegs. Er hat die Schleife „Verzeihung, daneben“.",
+      "units": ["kranzwerfer", "drohne", "sauger"],
+      "if": ["!finale", "level:4"]
+    },
+    {
       "id": "streife_freistaat",
       "weight": 2,
       "kind": "fight",
