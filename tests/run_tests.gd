@@ -14,6 +14,7 @@ const TEST_SCRIPTS: Array[String] = [
 	"res://tests/test_quest_guide.gd",
 	"res://tests/test_travel.gd",
 	"res://tests/test_factions.gd",
+	"res://tests/test_company.gd",
 ]
 
 
