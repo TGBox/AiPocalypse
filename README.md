@@ -42,6 +42,7 @@ godot --path .
 | Linksklick | Gehen, reden, benutzen, angreifen |
 | Umschalt + Klick oder Doppelklick | Rennen |
 | Rechtsklick | Menü mit Ansehen, Benutzen, Reden, Angreifen |
+| Grüne Felder am Rand | In die nächste Straße oder auf den Stadtplan |
 | Mausrand oder Pfeiltasten | Kamera bewegen, `Pos1` zurück zur Figur |
 | `Alt` halten | Namen von allem zeigen, was man anfassen kann |
 | `I` / `C` / `R` | Rucksack / Werte / Notizbuch (Aufgaben, Rasten) |
