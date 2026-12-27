@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.31.0
+
+- 2026-12-27 (ba689b8): feat(ui): KÃ¶rperteile fÃ¼r gezielte Angriffe wÃ¤hlen
+
 ## SemVer v0.30.0
 
-- 2026-12-27 (b92fe0f): feat(ui): PlÃ¼ndern und Handeln ermÃ¶glichen
+- 2026-12-27 (b31dde4): feat(ui): PlÃ¼ndern und Handeln ermÃ¶glichen
 
 ## SemVer v0.29.0
 
