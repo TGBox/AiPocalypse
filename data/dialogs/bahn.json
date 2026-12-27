@@ -1,0 +1,22 @@
+{
+  "start": {
+    "text": "Eine Straßenbahn der Linie 1 steht mit offenen Türen da. Innen sitzt ein Fahrer aus Schaufensterpuppe. „Nächster Halt: Donautal“, sagt der Lautsprecher. „Dieser Zug endet hier. Bitte alle einsteigen.“",
+    "options": [
+      {"text": "Einsteigen.", "to": "innen"},
+      {
+        "text": "Den Stromabnehmer vom Dach schrauben.",
+        "skill": "mechanics",
+        "min": 65,
+        "do": ["item:stromabnehmer:1", "xp:60", "time:60"]
+      },
+      {"text": "Nicht einsteigen."}
+    ]
+  },
+  "innen": {
+    "text": "Unter einem Sitz liegt eine Aktentasche. Auf dem Sitz liegt ein Zettel: „Nur kurz weg.“",
+    "options": [
+      {"text": "Die Tasche nehmen.", "do": ["item:muni_klammern:15", "item:akku:2", "item:vesper:1", "xp:20"]},
+      {"text": "Dem Fahrer zunicken und gehen.", "do": ["karma:1", "xp:20"]}
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "start": {
+    "text": "Ein Wanderer mit Sonnenbrand hält dir einen Zollstock hin. „Perdoni. Ich komme aus Barcelona, zu Fuß. Wir haben den Turm wieder aufgebaut. Hundertvierundsiebzig Meter.“ Er schaut zum Münster. „Wie hoch ist denn Ihrer?“",
+    "options": [
+      {"text": "Hundertfünfundsiebzig.", "do": ["xp:40", "karma:-1"], "to": "luege"},
+      {"text": "Kommen Sie, wir trinken erst mal etwas.", "do": ["xp:40", "karma:3"], "to": "most"},
+      {"text": "Fragen Sie nicht. Bitte.", "do": ["xp:20"]}
+    ]
+  },
+  "luege": {
+    "text": "Er steckt den Zollstock ein, dreht um und geht den ganzen Weg zurück. Man sieht ihm an, dass er schon rechnet.",
+    "options": [{"text": "Hinterherwinken."}]
+  },
+  "most": {
+    "text": "Nach der zweiten Flasche Most beschließt ihr feierlich, dass Meter eine schlechte Erfindung sind.",
+    "options": [{"text": "Adéu!", "do": ["heal:10"]}]
+  }
+}

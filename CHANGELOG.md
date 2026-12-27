@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.45.0
+
+- 2026-12-27 (2b5c829): feat(maps): Begegnungen auf dem Weg durch die Stadt schreiben
+
 ## SemVer v0.44.0
 
-- 2026-12-27 (efb2d91): feat(maps): Knoten 12 mit SPATZ anlegen
+- 2026-12-27 (c739070): feat(maps): Knoten 12 mit SPATZ anlegen
 
 ## SemVer v0.43.0
 
