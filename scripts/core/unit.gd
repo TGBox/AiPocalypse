@@ -50,6 +50,15 @@ var arms_crippled: bool = false
 var legs_crippled: bool = false
 var blinded: bool = false
 var turns_lost: int = 0
+## Turns that still cost life because something drips.
+var bleeding: int = 0
+## Lying on the ground, has to get up first.
+var down: bool = false
+## Action points missing at the start of the next turn.
+var stunned_ap: int = 0
+var lost_weapon: String = ""
+## Damage to everybody next to this unit when it breaks.
+var explodes: int = 0
 
 
 static func from_type(unit_type: String) -> Unit:
@@ -76,6 +85,7 @@ static func from_type(unit_type: String) -> Unit:
 	unit.flees = data.get("flees", false)
 	unit.xp = int(data.get("xp", 0))
 	unit.loot = data.get("loot", {})
+	unit.explodes = int(data.get("explodes", 0))
 	unit.equip(data.get("weapon", "fists"))
 	unit.loaded = int(unit.weapon.get("magazine", 0))
 	return unit
@@ -111,6 +121,12 @@ func reset_conditions() -> void:
 	legs_crippled = false
 	blinded = false
 	turns_lost = 0
+	bleeding = 0
+	down = false
+	stunned_ap = 0
+	if lost_weapon != "":
+		equip(lost_weapon)
+		lost_weapon = ""
 
 
 func face(target: Vector2i) -> void:

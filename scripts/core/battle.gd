@@ -6,6 +6,12 @@ extends RefCounted
 
 const ACCEPTABLE_CHANCE: int = 30
 const DISENGAGE_DISTANCE: int = 14
+## Easier to hit from close up when somebody lies on the ground, harder from far away.
+const DOWN_CLOSE_BONUS: int = 25
+const DOWN_FAR_PENALTY: int = 10
+const BLAST_REACH: int = 1
+const AIMED_CHANCE: int = 55
+const AIMED_SHARE: float = 0.3
 
 var map: HexMap
 var hero: Unit
@@ -13,7 +19,12 @@ var fighters: Array[Unit] = []
 var bystanders: Array[Unit] = []
 var order: Array[Unit] = []
 var round_number: int = 1
+## What happened between two turns: {unit, kind, amount}. Kinds: "bleed", "stand".
+var events: Array[Dictionary] = []
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+
+## One of Rules.DIFFICULTIES.
+var difficulty: String = Rules.DEFAULT_DIFFICULTY
 
 var _turn: int = 0
 
@@ -91,12 +102,42 @@ func end_turn() -> void:
 		if active().turns_lost > 0:
 			active().turns_lost -= 1
 			continue
+		if _bleed(active()):
+			continue
 		break
 	_begin_turn()
 
 
+## Returns true if the wounded did not make it.
+func _bleed(unit: Unit) -> bool:
+	if unit.bleeding <= 0:
+		return false
+	unit.bleeding -= 1
+	unit.hp = maxi(0, unit.hp - Wounds.BLEEDING_DAMAGE)
+	events.append({"unit": unit, "kind": "bleed", "amount": Wounds.BLEEDING_DAMAGE})
+	return not unit.alive()
+
+
 func _begin_turn() -> void:
-	active().ap = active().max_ap
+	var unit: Unit = active()
+	unit.ap = unit.max_ap - unit.stunned_ap
+	unit.stunned_ap = 0
+	if unit.down:
+		unit.down = false
+		unit.ap -= Wounds.GETTING_UP
+		events.append({"unit": unit, "kind": "stand", "amount": 0})
+	unit.ap = maxi(0, unit.ap)
+
+
+## Everybody close to a bursting machine gets hurt. Returns {unit, damage} for each of them.
+func blast(center: Unit) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for unit: Unit in fighters + bystanders:
+		if unit != center and unit.alive() and HexGrid.distance(unit.cell, center.cell) <= BLAST_REACH:
+			var damage: int = Rules.damage_after_armor(center.explodes + rng.randi_range(-2, 3), unit.armor)
+			unit.hp = maxi(0, unit.hp - damage)
+			out.append({"unit": unit, "damage": damage})
+	return out
 
 
 func step(unit: Unit, to: Vector2i) -> bool:
@@ -135,7 +176,7 @@ func why_not(attacker: Unit, target: Unit, part: String = "", burst: bool = fals
 
 
 func chance(attacker: Unit, target: Unit, part: String = "", burst: bool = false) -> int:
-	var penalty: int = 0
+	var penalty: int = -int(Rules.DIFFICULTIES[difficulty]["aim"]) if attacker.side == Unit.Team.HOSTILE else 0
 	if part != "":
 		penalty += int(Rules.BODY_PARTS[part]["penalty"])
 		if not attacker.uses_gun():
@@ -148,10 +189,12 @@ func chance(attacker: Unit, target: Unit, part: String = "", burst: bool = false
 		penalty += int(attacker.weapon["burst"].get("penalty", 10))
 	var cover: int = map.cover(attacker.cell, target.cell) if attacker.uses_gun() else 0
 	var distance: int = HexGrid.distance(attacker.cell, target.cell)
+	if target.down:
+		penalty += -DOWN_CLOSE_BONUS if distance <= 2 else DOWN_FAR_PENALTY
 	return Rules.hit_chance(attacker.skill(), attacker.weapon, distance, target.evasion, cover, penalty)
 
 
-## Result: {hits, shots, damage, critical, effect, fumble, chance}
+## Result: {hits, shots, damage, critical, wound, fumble, chance}. The wound comes from data/wounds.json.
 func attack(attacker: Unit, target: Unit, part: String = "", burst: bool = false) -> Dictionary:
 	if why_not(attacker, target, part, burst) != "":
 		return {}
@@ -163,7 +206,7 @@ func attack(attacker: Unit, target: Unit, part: String = "", burst: bool = false
 		attacker.loaded -= shots
 	var result: Dictionary = {
 		"hits": 0, "shots": shots, "damage": 0, "critical": false,
-		"effect": "", "fumble": false, "chance": needed, "part": part,
+		"wound": {}, "fumble": false, "chance": needed, "part": part,
 	}
 	for i: int in shots:
 		var roll: int = rng.randi_range(1, 100)
@@ -173,6 +216,8 @@ func attack(attacker: Unit, target: Unit, part: String = "", burst: bool = false
 			result["fumble"] = true
 			attacker.ap = 0
 	target.hp = maxi(0, target.hp - int(result["damage"]))
+	if result.get("deadly", false):
+		target.hp = 0
 	return result
 
 
@@ -186,28 +231,16 @@ func _hit(attacker: Unit, target: Unit, part: String, result: Dictionary) -> voi
 	var armor: Dictionary = target.armor
 	if rng.randi_range(1, 100) <= crit_chance:
 		result["critical"] = true
-		rolled = roundi(rolled * rng.randf_range(1.5, 2.5))
+		var wound: Dictionary = Wounds.pick(part, rng.randi_range(1, 100) + attacker.luck + attacker.crit_bonus)
+		rolled = roundi(rolled * float(wound["factor"]))
 		armor = {"block": 0, "absorb": floori(int(armor.get("absorb", 0)) / 2.0)}
-		result["effect"] = _cripple(target, part)
+		result["wound"] = wound
+		result["deadly"] = Wounds.inflict(target, wound) or result.get("deadly", false)
 	elif weapon.get("ignores_armor", false) and target.is_machine:
 		armor = {}
+	if attacker.side == Unit.Team.HOSTILE:
+		rolled = roundi(rolled * float(Rules.DIFFICULTIES[difficulty]["damage"]))
 	result["damage"] = int(result["damage"]) + Rules.damage_after_armor(rolled, armor)
-
-
-func _cripple(target: Unit, part: String) -> String:
-	match part:
-		"head":
-			target.blinded = true
-			target.turns_lost = 1
-		"arms":
-			target.arms_crippled = true
-		"legs":
-			target.legs_crippled = true
-		"groin":
-			target.turns_lost = 1
-		_:
-			return ""
-	return part
 
 
 func reload(unit: Unit, available: int) -> int:
@@ -221,7 +254,7 @@ func reload(unit: Unit, available: int) -> int:
 
 
 ## Next single action of a computer-controlled fighter.
-## {"do": "attack"|"move"|"reload"|"wait", ...}
+## {"do": "attack"|"move"|"reload"|"wait", ...}. An attack may name a body part.
 func decide(unit: Unit) -> Dictionary:
 	var target: Unit = _pick_target(unit)
 	if target == null:
@@ -234,14 +267,22 @@ func decide(unit: Unit) -> Dictionary:
 		and why_not(unit, target, "", true) == ""
 	if why_not(unit, target, "", burst) == "":
 		if chance(unit, target, "", burst) >= ACCEPTABLE_CHANCE or unit.ap <= attack_cost(unit, "", burst):
-			return {"do": "attack", "target": target, "burst": burst}
+			return {"do": "attack", "target": target, "burst": burst, "part": "" if burst else _pick_part(unit, target)}
 		var closer: Dictionary = _approach(unit, target)
 		if closer["do"] == "move":
 			return closer
-		return {"do": "attack", "target": target, "burst": burst}
+		return {"do": "attack", "target": target, "burst": burst, "part": ""}
 	if unit.uses_gun() and map.sees(unit.cell, target.cell) and HexGrid.distance(unit.cell, target.cell) <= unit.reach():
 		return {"do": "wait"}
 	return _approach(unit, target)
+
+
+## Good shots sometimes aim at something that hurts.
+func _pick_part(unit: Unit, target: Unit) -> String:
+	if rng.randf() > AIMED_SHARE:
+		return ""
+	var part: String = ["legs", "arms", "head", "groin"][rng.randi_range(0, 3)]
+	return part if why_not(unit, target, part) == "" and chance(unit, target, part) >= AIMED_CHANCE else ""
 
 
 func _pick_target(unit: Unit) -> Unit:

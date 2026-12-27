@@ -120,4 +120,5 @@ static func treat(state: GameState, unit: Unit) -> int:
 	unit.hp = mini(unit.max_hp, unit.hp + healing(state, unit))
 	unit.legs_crippled = false
 	unit.arms_crippled = false
+	unit.bleeding = 0
 	return unit.hp - before

@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.132.0
+
+- 2026-12-27 (6a69bc8): feat(core): Makabre Wunden, Blutungen und bleibende Verletzungen
+
 ## SemVer v0.131.0
 
-- 2026-12-27 (19b52bc): feat(world): Funken, Blut, Rauch und Explosionen
+- 2026-12-27 (e2cf988): feat(world): Funken, Blut, Rauch und Explosionen
 
 ## SemVer v0.130.0
 

@@ -61,12 +61,6 @@
       "{a} rutscht auf etwas aus, das eben noch jemand war. Zug vorbei.",
       "Ladehemmung. In der Waffe steckt ein Finger. {a} zählt nach."
     ],
-    "effect": {
-      "head": "{t} sucht das linke Auge und verliert einen Zug. Es liegt rechts.",
-      "arms": "{t} winkt mit dem Arm. Er ist nicht mehr überall befestigt.",
-      "legs": "{t} kommt nur noch halb so schnell voran. Die andere Hälfte liegt dort drüben.",
-      "groin": "{t} setzt einen Zug aus. Die Familienplanung auch."
-    },
     "burst": "{a} hält drauf: {h} von {s} Treffern, {d} Schaden.",
     "death_person": [
       "{t} fällt um. Der Rest von {t} etwas später.",

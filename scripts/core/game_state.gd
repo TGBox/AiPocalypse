@@ -55,6 +55,10 @@ var orders: Dictionary = {}
 var offended: Dictionary = {}
 ## Group that runs the shop currently open. Not saved.
 var trading_with: String = ""
+## Lasting injuries of the hero: "arms", "legs", "head".
+var injuries: Array = []
+## One of Rules.DIFFICULTIES, can be changed at any time.
+var difficulty: String = Rules.DEFAULT_DIFFICULTY
 var finished: bool = false
 ## The quest whose next step is shown on screen.
 var tracked: String = MAIN_QUEST
@@ -64,6 +68,7 @@ var lore: Array = []
 
 static func create(choice: Dictionary) -> GameState:
 	var state: GameState = GameState.new()
+	state.difficulty = choice.get("difficulty", Rules.DEFAULT_DIFFICULTY)
 	state.hero = {
 		"name": choice["name"],
 		"attributes": (choice["attributes"] as Dictionary).duplicate(),
@@ -229,11 +234,15 @@ func update_hero_unit(unit: Unit) -> void:
 	unit.reload_cost = maxi(1, Rules.RELOAD_COST - bonus("fast_reload"))
 	unit.equip(str(hero["weapon"]) if str(hero["weapon"]) != "" else "fists")
 	unit.loaded = int(hero["loaded"].get(unit.weapon_id, 0))
+	unit.arms_crippled = "arms" in injuries
+	unit.legs_crippled = "legs" in injuries
+	unit.blinded = "head" in injuries
 
 
 ## Writes what combat changed back into the state.
 func store_hero_unit(unit: Unit) -> void:
 	hero["hp"] = unit.hp
+	injuries = Wounds.lasting(unit)
 	if unit.uses_gun():
 		hero["loaded"][unit.weapon_id] = unit.loaded
 	cell = unit.cell
@@ -307,10 +316,12 @@ func consume(id: String) -> String:
 		return ""
 	var parts: PackedStringArray = PackedStringArray([str(data.get("used", ""))])
 	if data.has("heal"):
-		if int(hero["hp"]) >= max_hp() and not data.has("effect"):
+		if int(hero["hp"]) >= max_hp() and injuries.is_empty() and not data.has("effect"):
 			return "Du bist kerngesund. Den Doktor wird das traurig machen."
 		var amount: int = heal(healing(id))
 		parts.append("+%d TP." % amount)
+		if not data.get("food", false) and not injuries.is_empty():
+			parts.append("%s ist wieder zu gebrauchen." % {"arms": "Der Arm", "legs": "Das Bein", "head": "Die Sicht"}[injuries.pop_back()])
 	add_item(id, -1)
 	if data.has("effect"):
 		var message: String = apply(str(data["effect"]))
@@ -433,6 +444,8 @@ func apply(effect: String) -> String:
 				return "Neuer Ort auf der Karte: %s." % Content.place(part[1])["name"]
 		"heal":
 			heal(max_hp() if part[1] == "full" else int(part[1]))
+			if part[1] == "full":
+				injuries.clear()
 			return "Du fühlst dich besser."
 		"hurt":
 			hero["hp"] = maxi(1, int(hero["hp"]) - int(part[1]))
@@ -652,7 +665,7 @@ func to_dict() -> Dictionary:
 		"residents": residents, "dry_days": dry_days, "karma": karma, "kills": kills,
 		"finished": finished, "tracked": tracked, "lore": lore,
 		"reputation": reputation, "counters": counters, "water_bonus": water_bonus,
-		"bonds": bonds, "orders": orders, "offended": offended,
+		"bonds": bonds, "orders": orders, "offended": offended, "injuries": injuries, "difficulty": difficulty,
 	}
 
 
@@ -687,6 +700,8 @@ static func from_dict(data: Dictionary) -> GameState:
 	state.bonds = data.get("bonds", {})
 	state.orders = data.get("orders", {})
 	state.offended = data.get("offended", {})
+	state.injuries = data.get("injuries", [])
+	state.difficulty = data.get("difficulty", Rules.DEFAULT_DIFFICULTY)
 	state.water_bonus = int(data.get("water_bonus", 0))
 	if data.has("region_position"):
 		state.region_position = Vector2(float(data["region_position"][0]), float(data["region_position"][1]))

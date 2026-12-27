@@ -22,6 +22,8 @@ const EDGE: float = 5.0
 const EARSHOT: int = 12
 const TALK_PAUSE: float = 3.0
 const RUMOR_CHANCE: float = 0.4
+## A rest this long mends broken bones. People are practical about it.
+const HEALING_REST: int = 6
 ## Footsteps stay in the background.
 const STEP_LOUDNESS: float = -13.0
 const TEARING_DAMAGE: int = 14
@@ -157,6 +159,7 @@ func _spawn(spec: Dictionary) -> void:
 	var angry: bool = unit.dialog == "" and state.hated_by(unit.faction)
 	if spec.get("side", "") == "hostile" and not calm or unit.group in saved["hostile"] or angry:
 		unit.side = Unit.Team.HOSTILE
+	Rules.toughen(unit, state.difficulty)
 	if (saved["dead"] as Dictionary).has(unit.id):
 		unit.hp = 0
 		unit.cell = HexMap.to_cell(saved["dead"][unit.id])
@@ -332,6 +335,7 @@ func _place_strangers(types: Array, middle: Vector2i, friendly: bool) -> void:
 		unit.group = "hilfe" if friendly else "begegnung"
 		unit.side = Unit.Team.PARTY if friendly else Unit.Team.HOSTILE
 		unit.is_guest = friendly
+		Rules.toughen(unit, state.difficulty)
 		var spread: Vector2i = Vector2i(_rng.randi_range(-3, 2), _rng.randi_range(-4, 4))
 		unit.cell = map.free_cell_near(middle + spread, occupied())
 		unit.home = unit.cell
@@ -369,6 +373,8 @@ func rest(hours: int) -> void:
 	_store_party()
 	advance_time(hours * 60)
 	state.heal(ceili(state.max_hp() * minf(1.0, hours / 8.0)))
+	if hours >= HEALING_REST:
+		state.injuries.clear()
 	for id: String in state.companions:
 		state.companions[id] = 999
 	for unit: Unit in units:
@@ -1349,6 +1355,7 @@ func start_battle(group: String, first: Unit) -> void:
 		state.map_state()["hostile"].append(group)
 	_alarmed.clear()
 	battle = Battle.new(map, hero, fighting, watching)
+	battle.difficulty = state.difficulty
 	battle.start(first if first != null else hero)
 	armed = false
 	AudioManager.play("alarm")
@@ -1395,8 +1402,8 @@ func _escape(zone: Dictionary) -> void:
 	say(_texts["combat"]["escape"], UiKit.AMBER)
 	battle = null
 	view.threats.clear()
-	hero.reset_conditions()
 	state.store_hero_unit(hero)
+	hero.reset_conditions()
 	leave_through(zone)
 
 
@@ -1450,6 +1457,7 @@ func _end_hero_turn() -> void:
 	armed = false
 	mode = Mode.BUSY
 	battle.end_turn()
+	_show_events()
 	_next_turn()
 
 
@@ -1462,6 +1470,7 @@ func _next_turn() -> void:
 		if battle == null:
 			return
 		battle.end_turn()
+		_show_events()
 	if battle == null:
 		return
 	if battle.finished():
@@ -1470,6 +1479,23 @@ func _next_turn() -> void:
 	mode = Mode.COMBAT
 	view.center_on(Vector2(hero.cell))
 	refresh()
+
+
+## Bleeding and getting up happen between the turns.
+func _show_events() -> void:
+	var words: Dictionary = Content.load_file("wounds")
+	for event: Dictionary in battle.events:
+		var unit: Unit = event["unit"]
+		if event["kind"] == "stand":
+			say(str(words["stand_up"]).format({"t": unit.name}))
+			continue
+		var lines: Array = words["bleeding"] if unit.alive() else words["bled_out"]
+		say(str(lines[_rng.randi_range(0, lines.size() - 1)]).format({"t": unit.name, "d": event["amount"]}), UiKit.RED if unit.side == Unit.Team.PARTY else UiKit.GREEN)
+		floats.add(unit, "−%d" % event["amount"], UiKit.RED, 1.3)
+		view.add_stain(unit, 6)
+		if not unit.alive():
+			_kill(unit, unit if unit.side == Unit.Team.PARTY else hero, false)
+	battle.events.clear()
 
 
 func _computer_turn(unit: Unit) -> void:
@@ -1488,7 +1514,7 @@ func _computer_turn(unit: Unit) -> void:
 					return
 				await _glide(unit, target, FIGHT_STEP_TIME)
 			"attack":
-				await _strike(unit, next["target"], "", next["burst"])
+				await _strike(unit, next["target"], next["part"], next["burst"])
 			"reload":
 				battle.reload(unit, 99)
 				say("%s lädt nach." % unit.name)
@@ -1529,6 +1555,7 @@ func _strike(attacker: Unit, target: Unit, part: String, burst: bool) -> void:
 		floats.add(target, str(damage) if damage > 0 else "prallt ab", UiKit.RED if result["critical"] else UiKit.AMBER, 1.3)
 		if damage > 0:
 			view.add_stain(target, damage)
+			view.add_impact(target, damage)
 		if result["critical"] or damage > 14:
 			view.shake(3.0)
 	_report(attacker, target, result, burst)
@@ -1564,8 +1591,8 @@ func _report(attacker: Unit, target: Unit, result: Dictionary, burst: bool) -> v
 	if result["critical"]:
 		line = _pick_line("critical") + " " + line
 	say(line.format(words), UiKit.RED if target.side == Unit.Team.PARTY and int(result["damage"]) > 0 else UiKit.GREEN)
-	if result["effect"] != "":
-		say(str(_texts["combat"]["effect"][result["effect"]]).format(words), UiKit.AMBER)
+	if not (result["wound"] as Dictionary).is_empty():
+		say(str(result["wound"]["machine" if target.is_machine else "person"]).format(words), UiKit.AMBER)
 	if result["fumble"]:
 		say(_pick_line("fumble").format(words), UiKit.AMBER)
 
@@ -1585,6 +1612,8 @@ func _kill(unit: Unit, killer: Unit, brutal: bool) -> void:
 		view.view_of(unit).torn = true
 		AudioManager.play("splat")
 	say(_pick_line(key).format({"t": unit.name}), UiKit.AMBER)
+	if unit.explodes > 0 and battle != null:
+		_blow_up(unit, killer)
 	if unit.is_guest:
 		return
 	if unit.side == Unit.Team.PARTY:
@@ -1604,6 +1633,20 @@ func _kill(unit: Unit, killer: Unit, brutal: bool) -> void:
 			_gain("karma:%d" % NAMED_VICTIM_KARMA)
 
 
+func _blow_up(center: Unit, killer: Unit) -> void:
+	say(str(Content.load_file("wounds")["blast"]).format({"t": center.name}), UiKit.RED)
+	AudioManager.play("boom")
+	view.shake(6.0)
+	view.add_blast(center)
+	for hit: Dictionary in battle.blast(center):
+		var unit: Unit = hit["unit"]
+		floats.add(unit, str(hit["damage"]), UiKit.RED, 1.4)
+		view.view_of(unit).flash = 1.0
+		view.add_stain(unit, int(hit["damage"]))
+		if not unit.alive():
+			_kill(unit, killer, true)
+
+
 func _finish_battle() -> void:
 	var fought: Battle = battle
 	battle = null
@@ -1617,9 +1660,14 @@ func _finish_battle() -> void:
 	for unit: Unit in fought.fighters:
 		if unit.side == Unit.Team.HOSTILE and not unit.alive():
 			reward += unit.xp
+		if unit.is_hero:
+			state.store_hero_unit(hero)
 		unit.reset_conditions()
 		unit.ap = unit.max_ap
-	state.store_hero_unit(hero)
+	state.update_hero_unit(hero)
+	hero.ap = hero.max_ap
+	if not state.injuries.is_empty():
+		say(str(Content.load_file("wounds")["injured"]).format({"n": Wounds.describe(state.injuries)}), UiKit.RED)
 	mode = Mode.EXPLORE
 	if reward > 0:
 		say(str(_texts["combat"]["win"]).format({"x": reward}), UiKit.AMBER)

@@ -43,7 +43,7 @@ func _update_depth() -> void:
 
 ## Screen rectangle that counts as a click on this figure.
 func click_area() -> Rect2:
-	var height: float = {"sparrow": 78.0, "sweeper": 54.0, "walker": 54.0, "vacuum": 14.0, "pigeon": 20.0, "dog": 24.0, "boar": 32.0, "mower": 22.0, "diver": 54.0, "nymph": 62.0}.get(str(unit.look.get("kind", "person")), 44.0)
+	var height: float = {"sparrow": 78.0, "sweeper": 54.0, "walker": 54.0, "vacuum": 14.0, "pigeon": 20.0, "dog": 24.0, "boar": 32.0, "mower": 22.0, "diver": 54.0, "nymph": 62.0, "mortar": 40.0}.get(str(unit.look.get("kind", "person")), 44.0)
 	return Rect2(position + Vector2(-11, -height), Vector2(22, height + 5))
 
 
@@ -68,8 +68,10 @@ func _draw() -> void:
 	if fallen < 0.5:
 		Painter.shadow(self, Vector2.ZERO, 26.0 if kind == "sparrow" else 11.0)
 	if fallen > 0.0:
+		rotation = 0.0
 		_draw_remains(kind)
 		return
+	rotation = lerp_angle(rotation, -side() * 1.45 if unit.down else 0.0, 0.25)
 	match kind:
 		"person": _draw_person()
 		"vacuum": _draw_vacuum()
