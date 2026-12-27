@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.32.0
+
+- 2026-12-27 (146683a): feat(ui): SpeicherplÃ¤tze und Einstellungen Ã¶ffnen
+
 ## SemVer v0.31.0
 
-- 2026-12-27 (ba689b8): feat(ui): KÃ¶rperteile fÃ¼r gezielte Angriffe wÃ¤hlen
+- 2026-12-27 (6db0499): feat(ui): KÃ¶rperteile fÃ¼r gezielte Angriffe wÃ¤hlen
 
 ## SemVer v0.30.0
 
