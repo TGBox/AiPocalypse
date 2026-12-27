@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.67.0
+
+- 2026-12-27 (17cb91d): feat(audio): Rezepte fÃ¼r Schritte, Waffen, Treffer und Musik mit Varianten
+
 ## SemVer v0.66.0
 
-- 2026-12-27 (e66b49d): feat(audio): weiche KlÃ¤nge aus gefiltertem Rauschen und ObertÃ¶nen mischen
+- 2026-12-27 (e61ce12): feat(audio): weiche KlÃ¤nge aus gefiltertem Rauschen und ObertÃ¶nen mischen
 
 ## SemVer v0.65.0
 
