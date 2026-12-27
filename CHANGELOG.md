@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.121.0
+
+- 2026-12-27 (654e600): feat(dialog): Maier, KrÃ¤mer und SPATZ kennen Wege ins Umland
+
 ## SemVer v0.120.0
 
-- 2026-12-27 (5a50001): feat(data): Keiler, MÃ¤hroboter und eine Pannenhilfe als Begegnungen
+- 2026-12-27 (6d4813a): feat(data): Keiler, MÃ¤hroboter und eine Pannenhilfe als Begegnungen
 
 ## SemVer v0.119.0
 

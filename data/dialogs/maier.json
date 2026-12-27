@@ -34,7 +34,15 @@
   "acht": {
     "text": "„Acht.“ Er zeigt dir den Messstab. Er hat ihn abgesägt, damit es nach mehr aussieht. „Danach fängt es bei den Alten an. Die trocknen am schnellsten, die sind schon halb fertig. Bei mir, zum Beispiel.“\n\n„Ich sag das nicht, damit Sie sich schlecht fühlen. Ich sag es, damit Sie zügig gehen.“",
     "do": ["flag:wahrheit", "quest:wahrheit:active", "xp:25"],
-    "options": [{"text": "Ich beeile mich."}, {"text": "Warum sagen Sie es niemandem?", "to": "niemand"}]
+    "options": [
+      {"text": "Ich beeile mich."},
+      {
+        "text": "Gibt es sonst nirgends Wasser?",
+        "if": ["!quest:lau:active", "!quest:lau:done"],
+        "to": "quelle"
+      },
+      {"text": "Warum sagen Sie es niemandem?", "to": "niemand"}
+    ]
   },
   "niemand": {
     "text": "„Hab ich. Dem Doktor. Der hat genickt und angefangen, die Kinder zu wiegen.“ Er schüttelt den Kopf. „Für die Ration, sagt er. Ich hoff’s.“",
@@ -42,7 +50,20 @@
   },
   "wieder": {
     "text": "„Der Pegel fällt. Ich fall auch, aber langsamer.“ Er grinst. „Laufen Sie. Aber laufen Sie gescheit. Leichen haben wir selber.“",
-    "options": [{"text": "Haben Sie noch einen Rat?", "to": "rat"}, {"text": "Bis dann."}]
+    "options": [
+      {"text": "Haben Sie noch einen Rat?", "to": "rat"},
+      {
+        "text": "Gibt es sonst nirgends Wasser?",
+        "if": ["!quest:lau:active", "!quest:lau:done"],
+        "to": "quelle"
+      },
+      {"text": "Bis dann."}
+    ]
+  },
+  "quelle": {
+    "text": "„Im Blautal. Der Blautopf, neunundzwanzig Meter tief und so blau, dass man reinfällt, wenn man hinschaut. Von da ging früher ein Rohr bis zu uns.“ Er kratzt sich. „Aber am Schieber sitzt eine Maschine, die ist so traurig, dass sie nichts mehr rauslässt. Mein Vater wollte sie aufheitern. Er hat Akkordeon gespielt. Sie hat ihn ertränkt, aber das hätten wir auch gemacht.“",
+    "do": ["place:blautal", "quest:lau:active"],
+    "options": [{"text": "Ich versuche es ohne Akkordeon."}]
   },
   "trocken": {
     "text": "Maiers Lippen sind weiß. „Seit gestern kommt nichts mehr. Ich hab meine Ration dem Kind vom Bett sieben gegeben. Und ich hab mir einen Sarg ausgesucht. Den mit der Wäsche drauf. Der riecht frisch.“",
