@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.12.0
+
+- 2026-12-27 (89e1107): feat(city): Stadtplan mit Orten und Begegnungen anlegen
+
 ## SemVer v0.11.0
 
-- 2026-12-27 (37e5551): feat(shops): HÃ¤ndler und ihre VorrÃ¤te anlegen
+- 2026-12-27 (6350412): feat(shops): HÃ¤ndler und ihre VorrÃ¤te anlegen
 
 ## SemVer v0.10.0
 
