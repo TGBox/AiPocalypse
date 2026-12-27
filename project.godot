@@ -12,7 +12,7 @@ config_version=5
 
 config/name="A(I)Pocalypse"
 config/description="A Fallout style game playing in a dark future where AI has caused humanity to deteriorate into chaos."
-config/version="0.74.0"
+config/version="0.75.0"
 run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.4", "Forward Plus")
 config/icon="res://assets/AiPocalypse.png"

@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.75.0
+
+- 2026-12-27 (287700d): feat(ui): Rucksack mit AusrÃ¼stung, Sortierung und Vergleich
+
 ## SemVer v0.74.0
 
-- 2026-12-27 (ee56da6): feat(ui): GesprÃ¤che grÃ¶ÃŸer und mit Meldungen Ã¼ber Erhaltenes
+- 2026-12-27 (b435592): feat(ui): GesprÃ¤che grÃ¶ÃŸer und mit Meldungen Ã¼ber Erhaltenes
 
 ## SemVer v0.73.0
 
