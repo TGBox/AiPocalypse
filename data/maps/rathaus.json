@@ -1,5 +1,5 @@
 {
-  "name": "Rathaus, Bürgerbüro",
+  "name": "Rathaus, Wartesaal",
   "floor": "tile",
   "tint": "#b9c09a",
   "music": "amt",
@@ -12,7 +12,7 @@
       "at": [22, 26],
       "prop": "ticket",
       "name": "Nummernautomat",
-      "text": "Er rattert, sobald man ihn ansieht.",
+      "text": "„Ziehen Sie ein Grab.“ Er rattert, sobald man blass wird.",
       "dialog": "automat"
     },
     {
@@ -20,7 +20,7 @@
       "at": [12, 12],
       "prop": "display",
       "name": "Anzeigetafel",
-      "text": "JETZT WIRD BEDIENT: 17. Der Punkt am Ende flackert wie eine Hoffnung.",
+      "text": "JETZT WIRD BEERDIGT: 17. Der Punkt am Ende flackert wie eine Hoffnung.",
       "dialog": "anzeige"
     },
     {
@@ -28,24 +28,24 @@
       "at": [30, 14],
       "prop": "clock",
       "name": "Astronomische Uhr",
-      "text": "Zeigt Sonne, Mond, Tierkreis und die voraussichtliche Bearbeitungsdauer. Der Zeiger dafür ist abgebrochen, weil er gegen die Wand stieß.",
+      "text": "Zeigt Sonne, Mond, Tierkreis und wie lange du noch hast. Der Zeiger dafür ist gerade an dir vorbeigegangen. Du beschließt, dass sie falsch geht.",
       "once": ["xp:10"],
-      "once_text": "Du ziehst sie auf. Irgendwo in der Stadt atmet ein Uhrmacher aus."
+      "once_text": "Du ziehst sie auf. Der letzte Zeiger springt vierzig Jahre vor. Du bedankst dich."
     },
     {
       "id": "tuer_archiv",
       "at": [26, 12],
       "prop": "door",
       "name": "Tür zum Archiv",
-      "text": "„Zutritt nur für Befugte und Befugtenbefugte.“",
-      "lock": {"skill": "mechanics", "min": 50, "text": "Ein Schloss, das nach Dienstschluss klingt."}
+      "text": "„Zutritt nur für Mitarbeiter und Erben.“ Drinnen raschelt es. Es sind vermutlich die Erben.",
+      "lock": {"skill": "mechanics", "min": 50, "text": "Verschlossen. Von innen, was dich nachdenklich macht."}
     },
     {
       "id": "registratur",
       "at": [33, 3],
       "prop": "locker",
-      "name": "Registratur, Abteilung Namen",
-      "text": "Tausende Namen, alphabetisch, nicht abgeholt.",
+      "name": "Schublade der Ungeborenen",
+      "text": "Tausende Namen, 2071 ausgesucht, nie gebraucht. Drei Schubladen nur Leon.",
       "dialog": "registratur"
     },
     {
@@ -53,7 +53,7 @@
       "at": [33, 9],
       "prop": "chest",
       "name": "Fundbüro",
-      "text": "Neunzehn Regenschirme, ein Gebiss, ein Jahrzehnt.",
+      "text": "Neunzehn Regenschirme, vier Gebisse, ein Bein, links. Am Bein hängt ein Zettel: „Hole ich morgen ab.“",
       "loot": {"regenschirme": 1, "wundspray": 1, "pfandbon": 8}
     },
     {
@@ -61,7 +61,7 @@
       "at": [22, 9],
       "prop": "desk",
       "name": "Schreibtisch",
-      "text": "Darauf ein Kalender. Jeder Tag ist durchgestrichen, auch die kommenden.",
+      "text": "Der Beamte sitzt noch da, den Finger auf der Türklingel für die Pause. Im Kalender ist jeder Tag durchgestrichen, auch die kommenden.",
       "loot": {"buch_amt": 1, "kaffee": 1}
     },
     {
@@ -69,8 +69,17 @@
       "at": [7, 9],
       "prop": "desk",
       "name": "Stempelkarussell",
-      "text": "Vierundsechzig Stempel. Dreiundsechzig davon sagen Nein.",
+      "text": "Vierundsechzig Stempel, jeder eine Todesursache. Am abgegriffensten ist „Selber schuld“.",
       "dialog": "stempel"
+    },
+    {
+      "id": "vordraengler",
+      "at": [12, 24],
+      "prop": "corpse",
+      "name": "Nummer 9",
+      "text": "Vorgedrängelt, steht auf dem Zettel an seinem Rücken. In vielen verschiedenen Handschriften. Der Zettel steckt sehr tief.",
+      "solid": false,
+      "loot": {"pfandbon": 5}
     }
   ],
   "units": [

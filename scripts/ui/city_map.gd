@@ -17,6 +17,7 @@ var _minutes: float = 0.0
 var _trail: PackedVector2Array = PackedVector2Array()
 var _info: Label = null
 var _hover: String = ""
+var _durations: Dictionary = {}
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 
@@ -34,12 +35,24 @@ func _init(state: GameState, start: Vector2) -> void:
 	var column: VBoxContainer = UiKit.column(8)
 	side.add_child(column)
 	column.add_child(UiKit.headline("Stadtplan Ulm", 32))
-	_info = UiKit.wrapped("", 22)
+	_info = UiKit.wrapped("", 24)
 	_info.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	column.add_child(_info)
 	for id: Variant in _state.known_places:
 		var place: String = str(id)
-		column.add_child(UiKit.button(str(_city["places"][place]["name"]), func() -> void: go_to(place)))
+		var button: Button = UiKit.key_button(str(_city["places"][place]["name"]), "", func() -> void: go_to(place))
+		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		button.mouse_entered.connect(func() -> void: _hover = place)
+		button.mouse_exited.connect(func() -> void: _hover = "")
+		var note: Label = UiKit.label("", 19, UiKit.AMBER)
+		note.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		note.offset_right = -8
+		note.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		note.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		note.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		button.add_child(note)
+		_durations[place] = note
+		column.add_child(button)
 
 
 static func place_position(place: String) -> Vector2:
@@ -59,14 +72,22 @@ func marker() -> Vector2:
 	return _position
 
 
+## "3 Std." until the place is reached, or "hier" when standing on it.
+func duration_text(place: String) -> String:
+	var minutes: float = _position.distance_to(place_position(place)) * float(_city["minutes_per_pixel"]) * (1.0 - _state.bonus("travel") / 100.0)
+	return "hier" if minutes < 5.0 else "%d Min." % roundi(minutes) if minutes < 60.0 else "%.1f Std." % (minutes / 60.0)
+
+
 func _process(delta: float) -> void:
+	for place: String in _durations:
+		(_durations[place] as Label).text = duration_text(place)
 	var text: String = "%s\nWasser: %s\n\n" % [_state.clock_text(), "fließt" if _state.flags.has("wasser_fliesst") else "%d Tage" % _state.water_days_left()]
 	if _hover != "":
-		text += "%s\n%s" % [_city["places"][_hover]["name"], _city["places"][_hover]["text"]]
+		text += "%s\n%s\n\nWeg: %s" % [_city["places"][_hover]["name"], _city["places"][_hover]["text"], duration_text(_hover)]
 	elif _target != "":
 		text += "Unterwegs nach: %s" % _city["places"][_target]["name"]
 	else:
-		text += "Klicke auf einen Ort, um hinzugehen. Die Umleitungen von 2069 gelten noch, jeder Weg kostet Stunden. Und unterwegs ist man nie allein. Leider."
+		text += "Klicke auf einen Ort, um hinzugehen. Jeder Weg kostet Stunden, man muss um so viele herumsteigen. Unterwegs bist du nie allein. Manche davon bewegen sich."
 	_info.text = text
 	if _target != "":
 		_walk(delta)
@@ -147,7 +168,7 @@ func _draw() -> void:
 	]:
 		draw_polyline(street, Color(0.66, 0.57, 0.40), 7.0)
 	draw_string(UiKit.body_font(), Vector2(640, 565), "Neu-Ulm (Ausland)", HORIZONTAL_ALIGNMENT_LEFT, -1, 24, Color(ink, 0.7))
-	draw_string(UiKit.body_font(), Vector2(60, 650), "Donautal: Betreten auf eigene Kosten", HORIZONTAL_ALIGNMENT_LEFT, -1, 22, Color(ink, 0.7))
+	draw_string(UiKit.body_font(), Vector2(60, 650), "Donautal: Betreten nur einmal möglich", HORIZONTAL_ALIGNMENT_LEFT, -1, 22, Color(ink, 0.7))
 	for i: int in _trail.size():
 		draw_circle(_trail[i], 2.5, Color(0.62, 0.12, 0.08))
 	for id: Variant in _state.known_places:

@@ -1,5 +1,5 @@
 {
-  "name": "Stadthaus, Empfang",
+  "name": "Stadthaus, Haus der Abschiede",
   "floor": "marble",
   "tint": "#a8c4cc",
   "music": "amt",
@@ -12,12 +12,12 @@
       "at": [18, 8],
       "prop": "door",
       "name": "Personenschleuse",
-      "text": "Panzerglas mit einem Aufkleber: „Hier arbeiten Menschen.“ Darunter das Datum, an dem das aufhörte.",
+      "text": "Panzerglas mit einem Aufkleber: „Hier arbeiten Menschen.“ Auf der anderen Seite des Glases ein Handabdruck, sehr weit unten.",
       "lock": {
         "skill": "electronics",
         "min": 75,
         "key": "besucherausweis",
-        "text": "Die Schleuse verlangt einen Ausweis."
+        "text": "Die Schleuse verlangt einen Ausweis. Oder einen Zehenzettel."
       },
       "id_open": "schleuse"
     },
@@ -26,7 +26,7 @@
       "at": [22, 3],
       "prop": "lift",
       "name": "Aufzug zum Knoten 12",
-      "text": "Zwei Knöpfe: „E“ und „Verantwortung“.",
+      "text": "Zwei Knöpfe: „Erdgeschoss“ und „Unter der Erde“. Traglast: acht Personen oder zwanzig Urnen.",
       "exit": {"map": "knoten", "entry": "aufzug"}
     },
     {
@@ -34,23 +34,23 @@
       "at": [9, 19],
       "prop": "board",
       "name": "Prospektständer",
-      "text": "„Längsdenker AG: Wir denken in die Länge.“ „SPATZ und Sie: Eine Beziehung mit Verfallsdatum.“ „Abschreibung leicht gemacht (für Kinder).“",
+      "text": "„SPATZ und Sie: Eine Beziehung bis zum Schluss.“ „Sterben leicht gemacht (für Kinder, mit Stickern).“ „Lebt meine Software noch? Drei Jahre Freude, dann loslassen.“",
       "once": ["xp:10"],
-      "once_text": "In einem Prospekt sind drei Wörter unterstrichen: „Software“, „drei“, „Jahre“."
+      "once_text": "Im letzten Prospekt hat jemand unterstrichen: „Software“, „drei“, „Jahre“. Der Stift steckt noch im Prospekt. Die Hand am Stift."
     },
     {
       "id": "tuer_dach",
       "at": [6, 8],
       "prop": "door",
       "name": "Tür zum Treppenhaus",
-      "text": "„Dachzugang. Hier ist nichts.“ Das klingt nach etwas."
+      "text": "„Dachzugang. Bitte nicht springen, unten ist Publikumsverkehr.“"
     },
     {
       "id": "dachleiter",
       "at": [5, 3],
       "prop": "stairs",
       "name": "Dachleiter",
-      "text": "Oben klappert der Fahnenmast des Stadthauses. Dreizehn Meter, ausziehbar, seit Jahrzehnten ohne Fahne.",
+      "text": "Oben klappert der Fahnenmast des Stadthauses. Dreizehn Meter, ausziehbar. Es riecht ganz schwach nach Sonnencreme.",
       "dialog": "mast"
     },
     {
@@ -58,7 +58,7 @@
       "at": [10, 5],
       "prop": "locker",
       "name": "Putzschrank",
-      "text": "Eimer, Mopp, ein Zettel: „Bin gleich zurück. 2071.“",
+      "text": "Eimer, Mopp, Putzfrau. Ein Zettel: „Bin gleich zurück. 2071.“ Sie war sehr gründlich, sie hat sich selbst weggeräumt.",
       "loot": {"wundspray": 2, "akku": 2}
     },
     {
@@ -68,6 +68,15 @@
       "name": "Ausgang zum Münsterplatz",
       "text": "Draußen ist es dreckig und ehrlich.",
       "exit": {"map": "platz", "entry": "stadthaus"}
+    },
+    {
+      "id": "taschentuch",
+      "at": [10, 14],
+      "prop": "corpse",
+      "name": "Trauernder Gast",
+      "text": "Er kam zur Beerdigung seiner Schwester und ist gleich geblieben. HEIDRUN hat ihm ein Kissen gebracht. Seitdem lächelt er auch.",
+      "solid": false,
+      "loot": {"wundspray": 1}
     }
   ],
   "units": [

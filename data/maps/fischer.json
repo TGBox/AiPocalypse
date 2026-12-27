@@ -17,14 +17,14 @@
       "at": [12, 15],
       "prop": "door",
       "name": "Zum Schiefen Haus",
-      "text": "Im Schild steht „Hotel“. Es hängt gerade, das fällt hier auf."
+      "text": "„Zimmer mit Frühstück. Bei Ableben keine Erstattung.“ Das Schild hängt gerade, das fällt hier auf."
     },
     {
       "id": "gaestebett",
       "at": [16, 6],
       "prop": "bed",
       "name": "Gästebett",
-      "text": "Mit Holzkeilen unter den Beinen, damit man nicht nach Neu-Ulm rollt.",
+      "text": "Die Kuhle in der Mitte ist tiefer als bei Betten üblich. Etwa sechs Fuß.",
       "dialog": "gastbett"
     },
     {
@@ -32,14 +32,14 @@
       "at": [29, 16],
       "prop": "door",
       "name": "Zunfthaus der Schiffleute",
-      "text": "Über der Tür ein Fisch, darunter ein Kabel. Beides getrocknet."
+      "text": "Über der Tür ein Fisch, darunter ein Kabel, darunter der Vorbesitzer. Alles getrocknet."
     },
     {
       "id": "funkgeraet",
       "at": [34, 7],
       "prop": "radio",
       "name": "Funkgerät",
-      "text": "Kurzwelle, Röhren, warm. Es rauscht in mehreren Sprachen.",
+      "text": "Kurzwelle, Röhren, warm. Der Funker sitzt noch davor. Auch noch warm, aber das kommt von den Röhren.",
       "dialog": "funk"
     },
     {
@@ -47,7 +47,7 @@
       "at": [24, 14],
       "prop": "chest",
       "name": "Zunfttruhe",
-      "text": "Mit Seilen gesichert und mit Blicken.",
+      "text": "Mit Seilen gesichert und mit einem abgetrennten Finger als Warnung. Er hat noch einen Ehering. Zwei sogar.",
       "loot": {"muni_schrot": 4, "akku": 3, "pfandbon": 18},
       "lock": {"skill": "mechanics", "min": 60, "text": "Seemannsknoten aus Stahl."},
       "karma": -3
@@ -57,46 +57,50 @@
       "at": [42, 12],
       "prop": "door",
       "name": "Metzgerturm",
-      "text": "Der Turm neigt sich um drei Grad. Der Sage nach haben sich darin die Metzger vor Scham in eine Ecke gedrückt. Diese hier schämen sich nicht."
+      "text": "Der Turm neigt sich um drei Grad. Der Sage nach drückten sich darin die Metzger vor Scham in eine Ecke. An der Tür steht: „Hunde bitte mitbringen.“"
     },
     {
       "id": "wurstfass",
       "at": [50, 5],
       "prop": "barrel",
       "name": "Wurstfass",
-      "text": "Obenauf Wurst. Darunter Sägemehl. Darunter mehr Sägemehl. Ganz unten ein Zettel: „Es tut mir leid.“",
+      "text": "Obenauf Wurst. Darunter Sägemehl. Darunter ein Sarggriff, eine Schleife „In Liebe“ und ein Zettel: „Es tut mir leid.“",
       "once": ["flag:saegemehl", "xp:25"],
-      "once_text": "Jetzt weißt du, warum die Wurst hier so staubt."
+      "once_text": "Sägemehl aus Särgen. Du hattest dich gerade an den Gedanken gewöhnt, es sei Mensch. Jetzt ist es Möbel mit Mensch."
     },
     {
       "id": "buero_blaese",
       "at": [51, 6],
       "prop": "locker",
       "name": "Geldschrank der Innung",
-      "text": "Riecht nach Pökelsalz und Steuerhinterziehung.",
+      "text": "Riecht nach Pökelsalz und schlechtem Gewissen.",
       "loot": {"pfandbon": 45, "kassenbuch": 1, "fristlose": 1, "muni_schrot": 8},
-      "lock": {"skill": "mechanics", "min": 60, "text": "Zahlenschloss. Die Zahl ist vermutlich ein Gewicht."}
+      "lock": {
+        "skill": "mechanics",
+        "min": 60,
+        "text": "Zahlenschloss. Die Zahl ist vermutlich ein Gewicht. Du hoffst, ein Hund."
+      }
     },
     {
       "id": "flugapparat",
       "at": [46, 29],
       "prop": "glider",
       "name": "Flugapparat Nummer sieben",
-      "text": "Weidenruten, Fahrradketten, Zuversicht. An der Stelle der Tragflächen steckt ein Zettel: „Stoff fehlt“."
+      "text": "Weidenruten, Fahrradketten, Zuversicht. Einige der Streben sind keine Weide. „Onkel Max“, steht auf der längsten. „Er wollte immer mit.“"
     },
     {
       "id": "gedenkstein",
       "at": [40, 26],
       "prop": "plinth",
       "name": "Gedenktafel",
-      "text": "„Hier flog am 31. Mai 1811 der Schneider Albrecht Berblinger, bis zur Donau.“ Jemand hat „bis zur“ unterstrichen."
+      "text": "„Hier flog am 31. Mai 1811 der Schneider Albrecht Berblinger, bis zur Donau.“ Darunter fünf weitere Namen, jeder etwas flacher eingemeißelt. Der Steinmetz verlor das Interesse."
     },
     {
       "id": "dackelwrack",
       "at": [8, 25],
       "prop": "dogwreck",
       "name": "Wackeldackel, außer Betrieb",
-      "text": "Ein Dackel, hüfthoch, Baujahr 2069, Kunstfell. Der Kopf hängt. Auf dem Halsband steht „WD-40“.",
+      "text": "Ein Dackel, hüfthoch, Baujahr 2069, Kunstfell. Der Kopf hängt. Er liegt auf seinem Herrchen. Das Herrchen liegt auf der Leine.",
       "dialog": "dackelwrack"
     },
     {
@@ -104,14 +108,14 @@
       "at": [15, 33],
       "prop": "boat",
       "name": "Ulmer Schachtel",
-      "text": "Ein flaches Holzboot mit Solarzellen aus Joghurtdeckeln. „Bis Wien, einfache Fahrt.“ Niemand hat je nach der Rückfahrt gefragt."
+      "text": "Ein flaches Holzboot. „Bis Wien, einfache Fahrt.“ Es hat sechs Griffe an den Seiten und einen Deckel. Man hat früher praktischer gedacht."
     },
     {
       "id": "angelkiste",
       "at": [31, 32],
       "prop": "chest",
       "name": "Kiste am Steg",
-      "text": "Gefangen heute: drei Meter Kupferkabel, ein Stiefel, noch ein Stiefel. Verschiedene Größen.",
+      "text": "Gefangen heute: drei Meter Kupferkabel, ein Stiefel, noch ein Stiefel, der Rest.",
       "loot": {"muni_klammern": 14, "maultasche": 1, "schrott": 2}
     },
     {
@@ -119,8 +123,26 @@
       "at": [21, 42],
       "prop": "sign",
       "name": "Grenzschild",
-      "text": "„Freistaat Bayern. Sie verlassen jetzt den funktionierenden Teil.“ Beide Seiten der Brücke haben dasselbe Schild.",
+      "text": "„Freistaat Bayern. Hier endet der bewohnte Teil.“ Dahinter liegen drei Leute, die nachgefragt haben.",
       "dialog": "grenze"
+    },
+    {
+      "id": "vogt",
+      "at": [26, 33],
+      "prop": "corpse",
+      "name": "Der alte Vogt",
+      "text": "Halb im Wasser, halb am Ufer. Er greift nach allem, was vorbeikommt. Der Doktor nennt es Reflex, die Fischer nennen es Vogt.",
+      "solid": false,
+      "loot": {"muni_klammern": 6}
+    },
+    {
+      "id": "koch",
+      "at": [12, 18],
+      "prop": "corpse",
+      "name": "Leiche mit Suppenlöffel",
+      "text": "Er hat sich beim Wirt beschwert. Der Löffel steckt. Es war einer für Suppe, keiner für Dessert, da legt man hier Wert drauf.",
+      "solid": false,
+      "loot": {"most": 1}
     }
   ],
   "units": [

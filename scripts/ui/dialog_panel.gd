@@ -9,6 +9,7 @@ var _portrait: Portrait = Portrait.new()
 var _name: Label = null
 var _text: RichTextLabel = RichTextLabel.new()
 var _options: VBoxContainer = UiKit.column(2)
+var _notice: Label = null
 var _visible_options: Array[Dictionary] = []
 
 
@@ -19,15 +20,15 @@ func _init() -> void:
 	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(shade)
 	var frame: PanelContainer = UiKit.panel(UiKit.metal_box(16))
-	frame.position = Vector2(150, 20)
-	frame.size = Vector2(980, 680)
+	frame.position = Vector2(120, 16)
+	frame.size = Vector2(1040, 688)
 	add_child(frame)
 	var column: VBoxContainer = UiKit.column(10)
 	frame.add_child(column)
 	var upper: HBoxContainer = UiKit.row(14)
 	column.add_child(upper)
 	var head: PanelContainer = UiKit.panel(UiKit.box(UiKit.METAL_DARK, UiKit.METAL_LIGHT, 3, 5))
-	_portrait.custom_minimum_size = Vector2(250, 290)
+	_portrait.custom_minimum_size = Vector2(262, 318)
 	head.add_child(_portrait)
 	upper.add_child(head)
 	var speech: PanelContainer = UiKit.panel(UiKit.screen_box(16))
@@ -38,16 +39,24 @@ func _init() -> void:
 	_name = UiKit.headline("", 26)
 	words.add_child(_name)
 	_text.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_text.add_theme_font_size_override("normal_font_size", 23)
+	_text.add_theme_font_size_override("normal_font_size", 25)
 	_text.add_theme_color_override("default_color", Color(0.74, 1.0, 0.76))
 	words.add_child(_text)
 	var answers: PanelContainer = UiKit.panel(UiKit.screen_box(14))
 	answers.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	column.add_child(answers)
 	answers.add_child(UiKit.scroll(_options))
+	var footer: HBoxContainer = UiKit.row()
+	_notice = UiKit.wrapped("", 21, UiKit.AMBER)
+	_notice.max_lines_visible = 2
+	footer.add_child(_notice)
+	footer.add_child(UiKit.label("Tasten 1 bis 9 antworten", 19, Color(0.70, 0.64, 0.50)))
+	column.add_child(footer)
 
 
 func show_node(speaker: String, look: Dictionary, node: Dictionary, state: GameState) -> void:
+	if not visible:
+		_notice.text = ""
 	show()
 	_name.text = speaker
 	_portrait.show_look(look)
@@ -62,6 +71,12 @@ func show_node(speaker: String, look: Dictionary, node: Dictionary, state: GameS
 			_add_option(option, state)
 
 
+## What the last answer has changed. The message monitor is hidden behind this panel.
+func notice(text: String) -> void:
+	if text != "":
+		_notice.text = text if _notice.text == "" else _notice.text + "  " + text
+
+
 func _add_option(option: Dictionary, state: GameState) -> void:
 	_visible_options.append(option)
 	var tag: String = ""
@@ -74,7 +89,9 @@ func _add_option(option: Dictionary, state: GameState) -> void:
 	if not allowed and option.has("skill"):
 		line += " (du hast %d)" % state.skill(str(option["skill"]))
 	var color: Color = UiKit.AMBER if option.has("skill") else UiKit.GREEN
-	var button: Button = UiKit.screen_button(line, func() -> void: chosen.emit(option), color)
+	var button: Button = UiKit.screen_button(line, func() -> void:
+		_notice.text = ""
+		chosen.emit(option), color, 25)
 	button.disabled = not allowed
 	_options.add_child(button)
 

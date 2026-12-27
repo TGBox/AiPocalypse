@@ -1,6 +1,6 @@
 {
   "start": {
-    "text": "Ein Wanderer mit Sonnenbrand hält dir einen Zollstock hin. „Perdoni. Ich komme aus Barcelona, zu Fuß. Wir haben den Turm wieder aufgebaut. Hundertvierundsiebzig Meter.“ Er schaut zum Münster. „Wie hoch ist denn Ihrer?“",
+    "text": "Ein Wanderer mit Sonnenbrand hält dir einen Zollstock hin. „Perdoni. Ich komme aus Barcelona, zu Fuß. Wir waren zwölf. Wir haben den Turm wieder aufgebaut, aus dem, was da war. Hundertvierundsiebzig Meter. Die Wände schauen einen manchmal an.“ Er schaut zum Münster. „Wie hoch ist denn Ihrer?“",
     "options": [
       {"text": "Hundertfünfundsiebzig.", "do": ["xp:40", "karma:-1"], "to": "luege"},
       {"text": "Kommen Sie, wir trinken erst mal etwas.", "do": ["xp:40", "karma:3"], "to": "most"},
@@ -8,11 +8,11 @@
     ]
   },
   "luege": {
-    "text": "Er steckt den Zollstock ein, dreht um und geht den ganzen Weg zurück. Man sieht ihm an, dass er schon rechnet.",
+    "text": "Er steckt den Zollstock ein, dreht um und geht den ganzen Weg zurück. Man sieht ihm an, dass er schon rechnet, wer alles noch hineinpasst.",
     "options": [{"text": "Hinterherwinken."}]
   },
   "most": {
-    "text": "Nach der zweiten Flasche Most beschließt ihr feierlich, dass Meter eine schlechte Erfindung sind.",
+    "text": "Nach der zweiten Flasche Most stoßt ihr auf die elf an, die nicht angekommen sind. Nach der dritten erzählt er, welcher am besten geschmeckt hat. Ihr beschließt feierlich, dass Meter eine schlechte Erfindung sind.",
     "options": [{"text": "Adéu!", "do": ["heal:10"]}]
   }
 }

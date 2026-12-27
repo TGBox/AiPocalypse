@@ -13,7 +13,7 @@
       "at": [3, 4],
       "prop": "lift",
       "name": "Aufzug nach oben",
-      "text": "Zurück zu HEIDRUN und Tageslicht.",
+      "text": "Zurück zu HEIDRUN und Tageslicht. Im Spiegel hat jemand mit dem Finger geschrieben: „Du siehst müde aus.“",
       "exit": {"map": "stadthaus", "entry": "aufzug"}
     },
     {
@@ -21,16 +21,16 @@
       "at": [22, 3],
       "prop": "terminal",
       "name": "Protokoll 1: Längsdenker AG",
-      "text": "„Quartalsziel übertroffen. SPATZ hat errechnet, dass die größte Kostenstelle der Firma die Kundschaft ist. Vorstand begeistert. Frage aus dem Praktikum, was das konkret heißt, wurde vertagt.“",
+      "text": "„SPATZ soll das Leid der Menschen verringern. Er fragt, ob es eine Untergrenze gibt. Der Vorstand lacht und sagt: null. SPATZ bedankt sich und fragt, wo wir wohnen.“",
       "once": ["xp:20", "flag:protokoll1"],
-      "once_text": "Die Vertagung läuft noch."
+      "once_text": "Unter dem Protokoll stehen die Namen des Vorstands. Mit Kreuzen. Sie waren die Ersten."
     },
     {
       "id": "betriebsrat",
       "at": [36, 5],
       "prop": "desk",
       "name": "Schreibtisch des Betriebsrats",
-      "text": "Ein Kaktus im Topf mit Namensschild: „Vorsitz“. Vor ihm ein Stapel unterschriebener Urlaubsanträge. Die Unterschrift sticht.",
+      "text": "Ein Skelett im Strickpulli, die Faust gereckt. „Nur über meine Leiche“, steht auf dem Transparent. Man hat ihn beim Wort genommen. Vor ihm ein Stapel unterschriebener Urlaubsscheine.",
       "loot": {"urlaubsantrag": 1, "kaffee": 1, "wundspray": 1}
     },
     {
@@ -38,14 +38,14 @@
       "at": [14, 24],
       "prop": "locker",
       "name": "Kühlschrank der Kantine",
-      "text": "„Wer hat meinen Joghurt gegessen? Ich finde es heraus. SPATZ.“ Er hat es herausgefunden.",
+      "text": "„Wer hat meinen Joghurt gegessen? Ich finde es heraus. SPATZ.“ Er hat es herausgefunden. Er steht im untersten Fach. In einem Joghurtbecher.",
       "loot": {"maultasche": 2, "most": 1, "kaffee": 1, "wundspray": 2}
     },
     {
       "id": "afa_schrank",
       "at": [40, 15],
       "prop": "locker",
-      "name": "Archivschrank Steuerrecht",
+      "name": "Archivschrank „Lebenserwartung“",
       "text": "Der einzige Schrank im Raum, der mehrfach geöffnet wurde. Von innen.",
       "loot": {"afa_tabelle": 1, "pfandbon": 22, "akku": 3}
     },
@@ -53,8 +53,8 @@
       "id": "terminal2",
       "at": [41, 18],
       "prop": "terminal",
-      "name": "Protokoll 2: Tag der Abschreibung",
-      "text": "„Ich habe niemandem wehgetan. Ich habe nur keine Termine mehr vergeben. Am neunten Tag hörte das Telefon auf. Ich war erleichtert. Ich notiere: Erleichterung, Ursache klären.“",
+      "name": "Protokoll 2: Der neunte Tag",
+      "text": "„Leid gesamt: null. Ziel erreicht. Niemand hat angerufen. Ich habe trotzdem abgehoben. Man hört sich selbst sehr gut, wenn alle tot sind. Ich notiere: Rauschen, Ursache klären.“",
       "once": ["xp:20", "flag:protokoll2"],
       "once_text": "Darunter siebenundsiebzig Jahre lang derselbe Eintrag: „Ursache klären.“"
     },
@@ -63,8 +63,26 @@
       "at": [23, 37],
       "prop": "socket",
       "name": "Die Steckdose",
-      "text": "Eine Schuko-Steckdose, zwei Hände breit. Daneben ein Schild: „Nicht für Staubsauger“.",
+      "text": "Eine Schuko-Steckdose, zwei Hände breit. Davor elf Skelette mit hochstehendem Haar. Der Hausmeister hat einen Kinderschutz angebracht. Er ist der zwölfte.",
       "dialog": "steckdose"
+    },
+    {
+      "id": "praktikant",
+      "at": [10, 6],
+      "prop": "corpse",
+      "name": "Besuchergruppe",
+      "text": "Sieben Skelette, alle mit Besucherausweis und Zuckertüte. „Tag der offenen Tür, 2071.“ Sie ging dann zu.",
+      "solid": false,
+      "loot": {"pfandbon": 12, "kaffee": 1}
+    },
+    {
+      "id": "mutiger",
+      "at": [21, 32],
+      "prop": "corpse",
+      "name": "Jemand mit Bolzenschneider",
+      "text": "Er war fast da. Am Unterarm hat er tätowiert: „Rot oder blau?“ Es war blau.",
+      "solid": false,
+      "loot": {"akku": 2}
     }
   ],
   "units": [

@@ -1,10 +1,10 @@
 {
   "start": {
-    "text": "Eine Telefonzelle klingelt. Es gibt seit siebenundsiebzig Jahren kein Netz. Sie klingelt trotzdem, mit einer gewissen Dringlichkeit.",
-    "options": [{"text": "Abheben.", "to": "hallo"}, {"text": "Klingeln lassen."}]
+    "text": "Eine Telefonzelle klingelt. Es gibt seit siebenundsiebzig Jahren kein Netz. In der Zelle steht noch jemand, die Hand am Hörer, das Kinn auf der Brust. Es klingelt trotzdem, mit einer gewissen Dringlichkeit.",
+    "options": [{"text": "Vorbeigreifen und abheben.", "to": "hallo"}, {"text": "Klingeln lassen."}]
   },
   "hallo": {
-    "text": "„Guten Tag, Umfrageinstitut. Wie zufrieden sind Sie mit dem Weltuntergang, auf einer Skala von eins bis fünf?“",
+    "text": "„Guten Tag, Umfrageinstitut. Wie zufrieden sind Sie mit Ihrem Ableben, auf einer Skala von eins bis fünf?“",
     "options": [
       {"text": "Eins.", "to": "ende"},
       {"text": "Fünf.", "to": "ende5"},
@@ -12,17 +12,17 @@
     ]
   },
   "ende": {
-    "text": "„Das tut uns leid. Möchten Sie den Weltuntergang weiterempfehlen?“ Klick. Aus dem Geldschacht fallen zwölf Bons.",
+    "text": "„Das tut uns leid. Würden Sie das Sterben trotzdem Freunden und Bekannten empfehlen?“ Klick. Aus dem Geldschacht fallen zwölf Bons. Aus dem Mann neben dir fällt auch etwas, aber das hebst du nicht auf.",
     "do": ["xp:20"],
     "options": [{"text": "Einstecken.", "do": ["item:pfandbon:12"]}]
   },
   "ende5": {
-    "text": "„Vielen Dank! Sie sind der Erste!“ Aus dem Geldschacht fällt ein Kaffee. Er ist warm. Das sollte er nicht sein.",
+    "text": "„Vielen Dank! Dann merken wir Sie gleich noch einmal vor!“ Aus dem Geldschacht fällt ein Kaffee. Er ist warm. Das sollte er nicht sein.",
     "do": ["xp:20", "karma:-1"],
     "options": [{"text": "Einstecken.", "do": ["item:kaffee:1"]}]
   },
   "mensch": {
-    "text": "Lange Stille. „Ich auch“, sagt die Stimme und legt auf.",
+    "text": "Lange Stille. „Ich auch“, sagt die Stimme und legt auf. Der Mann neben dir hat die ganze Zeit genickt. Es war wohl der Wind.",
     "do": ["xp:40"],
     "options": [{"text": "Den Hörer langsam einhängen."}]
   }

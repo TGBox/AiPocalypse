@@ -6,7 +6,7 @@
     {"if": [], "to": "start"}
   ],
   "start": {
-    "text": "Die Zunftmeisterin nimmt die Füße nicht vom Tisch, sie zeigt nur mit dem einen auf den Stuhl. „Schachtel. Wie das Boot. Wenn du Kupfer hast, setz dich. Wenn du Papier hast, bleib stehen.“",
+    "text": "Die Zunftmeisterin nimmt die Füße nicht vom Tisch, sie zeigt nur mit dem einen auf den Stuhl. Der andere ist aus Holz. „Schachtel. Wie das Boot. Setz dich, wenn du etwas willst. Bleib stehen, wenn du etwas verkaufst. Schwimm, wenn du mich langweilst.“",
     "options": [
       {"text": "Ich brauche Ihr Zunftsiegel.", "to": "siegel"},
       {"text": "Was fischt man hier?", "to": "fischen"},
@@ -14,27 +14,24 @@
     ]
   },
   "fischen": {
-    "text": "„Kabel. Die Längsdenker haben Glasfaser bis Wien in den Fluss gelegt. Wir ziehen sie wieder heraus. Es ist wie Angeln, nur dass der Fisch früher recht hatte.“",
+    "text": "„Kabel, Kupfer, Bekannte. Letzte Woche meinen Schwager. Er war acht Jahre weg und sah besser aus als vorher.“ Sie zuckt die Schultern. „Die Kleinen werfen wir wieder rein. Die Fische, mein ich.“",
     "options": [{"text": "Ich brauche Ihr Zunftsiegel.", "to": "siegel"}]
   },
   "siegel": {
-    "text": "„Für SPATZ? Damit er euch wieder Wasser gibt?“ Sie lacht, bis sie husten muss. „Ich hab einen ganzen Fluss vor der Tür, und du brauchst einen Stempel, um zu trinken. Gut. Ich bin käuflich. Aber nicht für Geld.“",
+    "text": "„Du willst, dass ich bezeuge, dass ihr lebt? Damit euch der Vogel wieder Wasser gibt?“ Sie lacht, bis sie husten muss, und sie hustet, bis etwas herauskommt. Sie schaut es an und steckt es ein. „Gut. Ich bin käuflich. Aber nicht für Geld.“",
     "options": [{"text": "Wofür dann?", "to": "innung"}]
   },
   "innung": {
-    "text": "„Drüben im Metzgerturm sitzt Bläse mit seiner Innung. Fünf Leute, vier Beile, null Fleisch. Sie nehmen Schutzgeld vom ganzen Viertel und zahlen mit Wurst zurück. Das ist die eigentliche Strafe.“\n\n„Ich will sie weg haben. Wie, ist mir gleich. Rede, stiehl, schieß. Wenn der Turm leer ist, bekommst du dein Siegel.“",
+    "text": "„Drüben im Metzgerturm sitzt Bläse mit seiner Innung. Fünf Leute, vier Beile, und auf dem Alten Friedhof werden die Särge weniger. Sie nehmen Schutzgeld vom ganzen Viertel und zahlen mit Wurst zurück. Das ist die eigentliche Strafe.“\n\n„Ich will sie weg haben. Wie, ist mir gleich. Rede, stiehl, schieß. Wenn der Turm leer ist, bekommst du dein Siegel.“",
     "do": ["quest:innung:active"],
-    "options": [
-      {"text": "Woher kommt die Wurst, wenn es kein Fleisch gibt?", "to": "wurst"},
-      {"text": "Ich rede mit ihm."}
-    ]
+    "options": [{"text": "Särge und Wurst. Hängt das zusammen?", "to": "wurst"}, {"text": "Ich rede mit ihm."}]
   },
   "wurst": {
     "text": "„Das ist eine sehr gute Frage. Stell sie nicht, während du kaust.“",
     "options": [{"text": "Ich kümmere mich darum."}]
   },
   "warten": {
-    "text": "„Der Turm ist noch voll. Ich rieche es.“",
+    "text": "„Der Turm ist noch voll. Ich rieche es. Heute gibt es wohl Eiche.“",
     "options": [
       {"text": "Tipps?", "to": "tipp"},
       {"text": "Zeigen Sie mir Ihre Ware.", "do": ["trade:schachtel"]},
@@ -42,16 +39,16 @@
     ]
   },
   "tipp": {
-    "text": "„Er führt Buch. Metzger führen immer Buch. Und er hat Angst, dass seine Gesellen darin lesen.“",
+    "text": "„Er führt Buch. Metzger führen immer Buch. Und er hat Angst, dass seine Gesellen darin lesen, wen sie gefrühstückt haben. Oder worin.“",
     "options": [{"text": "Verstanden."}]
   },
   "erledigt": {
-    "text": "„Hört ihr das?“, fragt sie. Draußen ist es still. „Kein Beil. Man hört wieder den Fluss.“ Sie wirft dir etwas zu. Es riecht nach Donau. „Das Siegel. Und ab jetzt handeln wir.“",
+    "text": "„Hört ihr das?“, fragt sie. Draußen ist es still. „Kein Beil. Man hört wieder den Fluss.“ Sie wirft dir etwas zu. Es riecht nach Donau und ein wenig nach Schwager. „Das Siegel. Und ab jetzt handeln wir.“",
     "do": ["item:siegel_zunft:1", "item:pfandbon:80", "flag:schachtel_siegel", "quest:innung:done", "xp:120"],
     "options": [{"text": "Zeigen Sie mir Ihre Ware.", "do": ["trade:schachtel"]}, {"text": "Danke."}]
   },
   "danach": {
-    "text": "„Da kommt der Mensch, der noch Papier glaubt. Setz dich trotzdem.“",
+    "text": "„Da kommt der Mensch, der Tote zurückbringt. Setz dich. Aber lass meinen Schwager, wo er ist.“",
     "options": [
       {"text": "Zeigen Sie mir Ihre Ware.", "do": ["trade:schachtel"]},
       {"text": "Fahren Sie wirklich bis Wien?", "to": "wien"},
@@ -59,7 +56,7 @@
     ]
   },
   "wien": {
-    "text": "„Zwei sind hingefahren. Einer hat geschrieben, es sei schön und alle seien unfreundlich. Also ist alles noch da.“",
+    "text": "„Zwei sind hingefahren. Einer hat geschrieben, es gebe dort Friedhöfe mit Straßenbahnanschluss, und alle seien unfreundlich, auch die Lebenden. Also ist alles noch da.“",
     "options": [{"text": "Gut zu wissen."}]
   }
 }

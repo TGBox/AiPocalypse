@@ -1,6 +1,6 @@
 {
   "start": {
-    "text": "Das Bett ist an den unteren Beinen mit drei Bibeln und einem Telefonbuch unterlegt.",
+    "text": "Das Bett ist an den unteren Beinen mit drei Bibeln und einem Schädel unterlegt. „Der Schädel ist vom Vorbesitzer“, ruft der Wirt von unten. „Er wollte, dass es gerade steht!“",
     "options": [{"text": "Acht Stunden schlafen.", "price": 6, "do": ["rest:8"]}, {"text": "Lieber nicht."}]
   }
 }

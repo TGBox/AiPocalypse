@@ -7,21 +7,21 @@ const ATTRIBUTES: Dictionary = {
 	"strength": {"name": "Kraft", "text": "Lebenspunkte, Traglast, Nahkampf. Wer viel davon hat, muss bei jedem Umzug helfen."},
 	"agility": {"name": "Geschick", "text": "Aktionspunkte, Ausweichen, Schusswaffen. Hilft auch beim Balancieren von Kaffee."},
 	"perception": {"name": "Wahrnehmung", "text": "Reichweite, Reihenfolge im Kampf, Elektronik. Du liest das Kleingedruckte."},
-	"intellect": {"name": "Verstand", "text": "Fertigkeitspunkte je Stufe, Mechanik, Amtsdeutsch. Macht einsam."},
+	"intellect": {"name": "Verstand", "text": "Fertigkeitspunkte je Stufe, Mechanik, Hochstapeln. Macht einsam und den Doktor neugierig."},
 	"presence": {"name": "Auftreten", "text": "Überreden, Feilschen, Zahl der Begleiter. Der feste Händedruck unter den Werten."},
-	"luck": {"name": "Dusel", "text": "Kritische Treffer und alles, was sich keiner erklären kann."},
+	"luck": {"name": "Dusel", "text": "Kritische Treffer und warum der Ziegel immer den Nebenmann trifft."},
 }
 const SKILLS: Dictionary = {
 	"guns": {"name": "Schusswaffen", "from": ["agility", "perception"], "text": "Alles, was vorne lauter ist als hinten."},
-	"melee": {"name": "Nahkampf", "from": ["strength", "agility"], "text": "Besen, Fäuste, Spätzlepressen."},
-	"sneak": {"name": "Schleichen", "from": ["agility", "luck"], "text": "Maschinen bemerken dich später. Kollegen auch."},
+	"melee": {"name": "Nahkampf", "from": ["strength", "agility"], "text": "Besen, Fäuste, Spätzlepressen. Man lernt die Leute näher kennen."},
+	"sneak": {"name": "Schleichen", "from": ["agility", "luck"], "text": "Maschinen bemerken dich später. Tote gar nicht."},
 	"mechanics": {"name": "Mechanik", "from": ["strength", "intellect"], "text": "Schlösser, Pumpen, Dinge mit Schrauben."},
 	"electronics": {"name": "Elektronik", "from": ["perception", "intellect"], "text": "Dinge ohne Schrauben."},
-	"medicine": {"name": "Medizin", "from": ["intellect", "perception"], "text": "Wundspray wirkt stärker, Ausreden auch."},
+	"medicine": {"name": "Medizin", "from": ["intellect", "perception"], "text": "Wundspray wirkt stärker. Du weißt, welche Organe man doppelt hat."},
 	"speech": {"name": "Überreden", "from": ["presence", "perception"], "text": "Menschen und Maschinen zu Dingen bewegen, die ihnen nicht nützen."},
 	"barter": {"name": "Feilschen", "from": ["presence", "luck"], "text": "Bessere Preise. Im Schwäbischen eine Kampfkunst."},
-	"office": {"name": "Amtsdeutsch", "from": ["intellect", "presence"], "text": "Die Sprache der Maschinen und derer, die sie gebaut haben."},
-	"survival": {"name": "Überleben", "from": ["strength", "perception"], "text": "Begegnungen unterwegs vermeiden, Essbares erkennen."},
+	"office": {"name": "Hochstapeln", "from": ["intellect", "presence"], "text": "Als Arzt, Priester oder Leiche durchgehen. Notfalls alles gleichzeitig."},
+	"survival": {"name": "Überleben", "from": ["strength", "perception"], "text": "Begegnungen unterwegs vermeiden. Riechen, wer hier schon wen gegessen hat."},
 }
 
 const ATTRIBUTE_BASE: int = 5

@@ -12,10 +12,11 @@ var _other_name: String = ""
 var _mine: VBoxContainer = null
 var _theirs: VBoxContainer = null
 var _footer: Label = null
+var _info: Label = null
 
 
 func _init(title: String, state: GameState, other: Dictionary, trading: bool) -> void:
-	super(title, Vector2(1100, 620))
+	super(title, Vector2(1160, 670))
 	_state = state
 	_other = other
 	_other_name = title
@@ -25,6 +26,10 @@ func _init(title: String, state: GameState, other: Dictionary, trading: bool) ->
 	content.add_child(columns)
 	_mine = add_monitor(columns)
 	_theirs = add_monitor(columns)
+	_info = UiKit.wrapped("", 21, UiKit.AMBER)
+	_info.custom_minimum_size.y = 92
+	_info.max_lines_visible = 4
+	content.add_child(_info)
 	var footer: HBoxContainer = UiKit.row()
 	_footer = UiKit.wrapped("", 20, UiKit.PAPER)
 	footer.add_child(_footer)
@@ -35,6 +40,7 @@ func _init(title: String, state: GameState, other: Dictionary, trading: bool) ->
 
 
 func refresh() -> void:
+	_info.text = "Fahr mit der Maus über etwas, um zu erfahren, wem es fehlt."
 	_fill(_mine, "Dein Rucksack", _state.items, true)
 	_fill(_theirs, _other_name, _other, false)
 	var text: String = "Traglast %d von %d kg." % [_state.weight(), _state.carry_limit()]
@@ -58,24 +64,35 @@ func _fill(column: VBoxContainer, title: String, items: Dictionary, mine: bool) 
 		if int(items[id]) > 1:
 			text += " × %d" % int(items[id])
 		var allowed: bool = true
+		var poor: bool = false
 		if _trading:
 			allowed = not data.get("keep", false) or not mine
 			var price: int = _state.sell_price(id) if mine else _state.buy_price(id)
 			text += "  (%d)" % price if allowed else "  (unverkäuflich)"
+			poor = allowed and price > (int(_other.get("pfandbon", 0)) if mine else _state.count("pfandbon"))
 		elif mine:
 			allowed = not data.get("keep", false)
-		var button: Button = UiKit.screen_button(text, _move.bind(id, mine), UiKit.GREEN, 21)
-		button.tooltip_text = "%s\n%s" % [data.get("text", ""), InventoryWindow.describe(data, _state)]
+		var button: Button = UiKit.screen_button(text, _move.bind(id, mine), Color(0.80, 0.42, 0.30) if poor else UiKit.GREEN, 22)
+		button.mouse_entered.connect(_explain.bind(id))
 		button.disabled = not allowed
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		line.add_child(button)
 		column.add_child(line)
 
 
+## Details of the thing below the mouse, with a comparison to the own equipment.
+func _explain(id: String) -> void:
+	var data: Dictionary = Content.item(id)
+	var facts: String = InventoryWindow.describe(data, _state).replace("\n", ". ")
+	var difference: String = InventoryWindow.compare(id, _state)
+	_info.text = "%s\n%s%s" % [data.get("text", ""), facts, ". " + difference if difference != "" else ""]
+
+
 func _move(id: String, from_me: bool) -> void:
 	for i: int in 10 if Input.is_key_pressed(KEY_SHIFT) else 1:
 		if not _move_one(id, from_me):
 			break
+	AudioManager.play("bons" if _trading else "bag")
 	changed.emit()
 	refresh()
 

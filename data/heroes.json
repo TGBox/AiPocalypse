@@ -3,7 +3,7 @@
     {
       "name": "Mina Deichsel",
       "title": "Mechanikerin",
-      "text": "Wurde in der Pumpenkammer geboren und hat sie repariert, bevor sie laufen konnte. Redet mit Schrauben. Die Schrauben hören zu.",
+      "text": "Wurde in der Pumpenkammer geboren und hat sie repariert, bevor sie laufen konnte. Redet mit Schrauben. Hat ihrem Vater ein neues Knie gebaut und ihrem Großvater einen neuen Großvater.",
       "attributes": {"strength": 6, "agility": 6, "perception": 6, "intellect": 8, "presence": 4, "luck": 5},
       "tags": ["mechanics", "electronics", "guns"],
       "traits": ["abitur"],
@@ -12,7 +12,7 @@
     {
       "name": "Konrad Faltblatt",
       "title": "Unterhändler",
-      "text": "Hat dreimal eine Schlägerei beendet, indem er sie protokollierte. Trägt Schlips, auch im Wasserdienst.",
+      "text": "Hat schon vier Grabreden für Leute gehalten, die noch zuhörten. Zwei davon hat er damit überzeugt. Trägt Schlips, auch im Wasserdienst.",
       "attributes": {"strength": 4, "agility": 5, "perception": 6, "intellect": 7, "presence": 8, "luck": 5},
       "tags": ["speech", "office", "barter"],
       "traits": ["vereinsmeier"],
@@ -21,7 +21,7 @@
     {
       "name": "Trude Amboss",
       "title": "Fürs Grobe",
-      "text": "Die Tür war zu. Jetzt ist da eine Aussicht. Wird geschickt, wenn höfliche Leute aufgegeben haben.",
+      "text": "Die Tür war zu. Jetzt ist da eine Aussicht. Wird geschickt, wenn höfliche Leute aufgegeben haben, und bringt meistens etwas von ihnen mit zurück.",
       "attributes": {"strength": 8, "agility": 7, "perception": 6, "intellect": 4, "presence": 4, "luck": 6},
       "tags": ["melee", "guns", "survival"],
       "traits": ["bruddler"],

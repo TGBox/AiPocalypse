@@ -9,9 +9,9 @@
     "look": {"kind": "person", "coat": "#5b5f73", "hat": "", "skin": "#dcb08c", "hair": "#c9c6bd", "glasses": true},
     "dialog": "schaeuffele",
     "barks": [
-      "Ordnung ist das halbe Leben. Die andere Hälfte ist beantragt.",
-      "Wer hat den Wasserstand ohne Kopfzeile ausgehängt?",
-      "Zweihundert. Ich zähle jeden Abend."
+      "Wer hat meinen Sarg als Wäscheständer benutzt?",
+      "Zweihundert. Ich zähle jeden Abend. Morgens noch einmal, mit Spiegel.",
+      "Sterben können Sie nach Feierabend."
     ]
   },
   "maier": {
@@ -30,7 +30,10 @@
       "beard": true
     },
     "dialog": "maier",
-    "barks": ["Die Pumpe hustet. Ich huste zurück.", "Nicht aufregen. Aufregen kostet Wasser."]
+    "barks": [
+      "Die Pumpe hustet. Ich huste zurück. Bei mir kommt mehr raus.",
+      "Nicht aufregen. Aufregen kostet Wasser, und Weinen erst recht."
+    ]
   },
   "kerstin": {
     "name": "Kerstin",
@@ -45,8 +48,8 @@
     "look": {"kind": "person", "coat": "#5d6b3f", "hat": "", "skin": "#d9a982", "hair": "#8a3b22", "gun": "rifle"},
     "dialog": "kerstin",
     "barks": [
-      "Tor ist zu. Bleibt zu. War schon immer zu.",
-      "Ich hab heute drei Tauben gesehen. Zwei davon mit Kennzeichen."
+      "Tor ist zu. Bleibt zu. Das Klopfen hat ja auch aufgehört.",
+      "Ich hab heute drei Tauben gesehen. Eine hatte ein Ohr im Schnabel."
     ]
   },
   "praktikum": {
@@ -59,7 +62,10 @@
     "look": {"kind": "person", "coat": "#7c8794", "hat": "", "skin": "#e0b594", "hair": "#c99a4a", "size": 0.88},
     "dialog": "praktikum",
     "wanders": true,
-    "barks": ["Ich soll hier nur schauen.", "Bin im elften Jahr. Man sagt, bald darf ich an den Kopierer."]
+    "barks": [
+      "Ich gieß die Gräber. Trocken. Aber mit Gefühl.",
+      "Ich leih mir manchmal einen Namen von hinten bei den Kreuzen. Nur kurz."
+    ]
   },
   "bewohner": {
     "name": "Bewohner",
@@ -72,9 +78,9 @@
     "look": {"kind": "person", "coat": "#6b6455", "hat": "#4b4438", "skin": "#d8a982", "hair": "#4a3826"},
     "flees": true,
     "barks": [
-      "Meine Dusche war gut. 2146.",
-      "Haben Sie auch so Durst oder ist das politisch?",
-      "Früher war mehr Wasser."
+      "Heute war ich fast tot. Dann gab’s doch Suppe.",
+      "Wenn ich sterbe, kriegt der Kurt meine Schuhe. Der schaut schon so.",
+      "Haben Sie auch so Durst, oder schwitzen Sie das noch? Darf ich mal?"
     ]
   },
   "bewohnerin": {
@@ -87,7 +93,10 @@
     "wanders": true,
     "look": {"kind": "person", "coat": "#74584f", "hat": "", "skin": "#c98f69", "hair": "#2e241c"},
     "flees": true,
-    "barks": ["Die Suppe ist heute eher ein Gerücht.", "Ich zähl schon die Tropfen. Vierhundertelf."]
+    "barks": [
+      "In der Suppe war ein Knopf. Vom Erwin. Den Erwin such ich seit Dienstag.",
+      "Ich hab mir schon ein Kreuz geschnitzt. Es ist sehr schön. Ich freu mich fast."
+    ]
   },
   "passant": {
     "name": "Passant",
@@ -100,10 +109,10 @@
     "look": {"kind": "person", "coat": "#4f5a62", "hat": "#30363a", "skin": "#d8a982", "hair": "#4a3826"},
     "flees": true,
     "barks": [
-      "Bitte rechts gehen. Links ist seit 2071 gesperrt.",
-      "Schönes Wetter. Das orangefarbene ist das gute.",
-      "Haben Sie einen Termin? Nicht? Beneidenswert.",
-      "Der Turm ist wieder kürzer. Man spricht nicht darüber."
+      "Schönes Wetter. Wenn’s orange wird, einfach nicht einatmen.",
+      "Vorsicht, da liegt einer. Ach so, das bin ich, gleich.",
+      "Ich war gestern auf drei Beerdigungen. Bei zweien gab’s was zu essen. Bei einer war’s dasselbe.",
+      "Drehen Sie sich nicht um. Er mag das nicht, seit er tot ist."
     ]
   },
   "passantin": {
@@ -117,9 +126,9 @@
     "look": {"kind": "person", "coat": "#80604a", "hat": "#a34a35", "skin": "#b57e59", "hair": "#1d1712"},
     "flees": true,
     "barks": [
-      "In Ulm, um Ulm und unter Ulm herum.",
-      "Mein Mann ist Nummer drei Millionen. Er ist zuversichtlich.",
-      "Vorsicht, frisch gekehrt."
+      "Mein Mann ist auch so gegangen. In Teilen.",
+      "In Ulm, um Ulm und unter Ulm. Unter Ulm wird’s langsam eng.",
+      "Schöne Zähne haben Sie. Sind die schon versprochen?"
     ]
   },
   "paule": {
@@ -138,7 +147,7 @@
       "beard": true
     },
     "dialog": "paule",
-    "barks": ["Pfand! Kaufe Pfand! Verkaufe auch, aber mit Tränen!", "Einweg, Mehrweg, Ausweg! Alles da!"]
+    "barks": ["Schuhe! Fast neu! Einer mit Inhalt!", "Gebisse, das Stück drei Bons! Anprobieren kostet nichts!"]
   },
   "doktor": {
     "name": "Doktor Schupf",
@@ -151,7 +160,7 @@
     "dialog": "doktor",
     "barks": [
       "Der Nächste! Oder was von ihm übrig ist!",
-      "Ich habe geschworen, niemandem zu schaden. Gut, eher angedeutet."
+      "Wer hat hier eine Niere liegen lassen? Sie ist noch gut! Ich zähle bis drei!"
     ]
   },
   "kehrwart": {
@@ -168,7 +177,7 @@
     "look": {"kind": "sweeper", "color": "#c77b2a"},
     "dialog": "kehrwart",
     "loot": {"laubblaeser": 1, "akku": 6, "schrott": 2},
-    "barks": ["KEHRWOCHE. WOCHE VIERTAUSENDUNDVIER.", "SIE STEHEN AUF MEINER ARBEIT.", "SAUBERKEIT IST KEINE MEINUNG."]
+    "barks": ["KEHRWOCHE. WOCHE VIERTAUSENDUNDVIER.", "WER LIEGEN BLEIBT, WIRD MITGEKEHRT.", "SIE HAAREN."]
   },
   "heidrun": {
     "name": "HEIDRUN",
@@ -184,7 +193,10 @@
     "look": {"kind": "desk", "color": "#c9c2ae"},
     "dialog": "heidrun",
     "loot": {"besucherausweis": 1, "akku": 4},
-    "barks": ["Willkommen. Sie sind uns wichtig. In dieser Reihenfolge.", "Ihre Wartezeit beträgt. Danke."]
+    "barks": [
+      "Mein herzliches Beileid. Zu welchem Anlass, klären wir gleich.",
+      "Bitte nehmen Sie Platz. Der Herr auf dem Stuhl braucht ihn nicht mehr."
+    ]
   },
   "einstein": {
     "name": "Einstein-Automat",
@@ -197,8 +209,8 @@
     "look": {"kind": "kiosk", "color": "#7a5a9a"},
     "dialog": "einstein",
     "barks": [
-      "Hier geboren! Früh weggezogen! Bitte einen Bon einwerfen!",
-      "Zeit ist, was die Uhr anzeigt. Diese Uhr zeigt Karies."
+      "Hier geboren! Früh weggezogen! Hirn gestohlen! Bitte einen Bon einwerfen!",
+      "Tot ist relativ! Aber nur sehr knapp!"
     ]
   },
   "ohm": {
@@ -217,7 +229,7 @@
       "robe": true
     },
     "dialog": "ohm",
-    "barks": ["Gezogen sei der Stecker.", "Höher. Es fehlen dreizehn Meter und die Demut."]
+    "barks": ["Gezogen sei der Stecker.", "Bruder Volt ist gestern vom Turm gegangen. Er war immer schon ungeduldig."]
   },
   "moench": {
     "name": "Steckerzieher",
@@ -237,8 +249,8 @@
     },
     "barks": [
       "Aus. Und wieder aus. Amen.",
-      "Wer Bildschirme putzt, der putzt auch Götzen.",
-      "Siebenhundertachtundsechzig Stufen. Ich zähle sie im Schlaf."
+      "Wir liegen hier in Reihen. Die Lebenden links.",
+      "Unter der dritten Platte klopft es. Nicht antworten, das macht ihm Hoffnung."
     ],
     "loot": {"pfandbon": 4}
   },
@@ -255,11 +267,11 @@
     "loot": {"schrott": 1},
     "barks": [
       "Einhundertsechzig Komma eins. Mit Verlaub: kürzer.",
-      "Barcelona lässt grüßen. Seit achtundfünfzig Jahren."
+      "Dieser Mönch dort ist eins vierundsiebzig. Er war eins neunundsiebzig, bevor er fiel."
     ]
   },
   "broesele": {
-    "name": "Amtsautomat Brösele",
+    "name": "Leichenbeschauer Brösele",
     "hp": 80,
     "ap": 7,
     "skill": 55,
@@ -272,7 +284,11 @@
     "look": {"kind": "clerk", "color": "#77806a"},
     "dialog": "broesele",
     "loot": {"antrag": 1, "schrott": 2},
-    "barks": ["Nummer siebzehn. Nummer siebzehn, bitte.", "Mittagspause in drei Minuten. Seit 2071."]
+    "barks": [
+      "Nummer siebzehn. Nummer siebzehn, bitte. Kopf hier, Füße da.",
+      "Bitte nicht umfallen, bevor Sie dran sind.",
+      "Eins achtzig. Oder eins sechzig, wenn man die Knie anwinkelt."
+    ]
   },
   "naegele": {
     "name": "Herr Nägele",
@@ -290,7 +306,7 @@
       "beard": true
     },
     "dialog": "naegele",
-    "barks": ["Achtzehn. Ich bin die Achtzehn.", "Bewegt sich da was? Nein. Gut."]
+    "barks": ["Achtzehn. Ich bin die Achtzehn. Südseite.", "Liegt da schon einer? Nein. Gut."]
   },
   "wartende": {
     "name": "Wartende",
@@ -301,7 +317,11 @@
     "xp": 0,
     "look": {"kind": "person", "coat": "#5f5a6b", "hat": "", "skin": "#c69573", "hair": "#8d8478"},
     "flees": true,
-    "barks": ["Nummer 2.114.008. Ich bin guter Dinge.", "Mein Großvater stand schon hier. Dort. Genau da."]
+    "barks": [
+      "Nummer 2.114.008. Ich bin guter Dinge.",
+      "Der neben mir riecht seit 2130. Aber er hört gut zu.",
+      "Setzen Sie sich ruhig. Einfach die Rippen beiseite."
+    ]
   },
   "schachtel": {
     "name": "Zunftmeisterin Schachtel",
@@ -314,7 +334,7 @@
     "armor": {"block": 2, "absorb": 20},
     "look": {"kind": "person", "coat": "#2f5163", "hat": "#1f2f3a", "skin": "#b9805c", "hair": "#c9b48a"},
     "dialog": "schachtel",
-    "barks": ["Fluss ist Fluss. Papier ist Papier. Nur eins davon trägt.", "Wer in die Donau fällt, zahlt Kurtaxe."]
+    "barks": ["Fluss ist Fluss. Was drin schwimmt, gehört uns.", "Wer in die Donau fällt, zahlt Kurtaxe. Oder treibt."]
   },
   "fischer": {
     "name": "Fischer",
@@ -325,7 +345,10 @@
     "xp": 25,
     "wanders": true,
     "look": {"kind": "person", "coat": "#3d6070", "hat": "#d0c79c", "skin": "#d8a982", "hair": "#4a3826"},
-    "barks": ["Heut beißt nichts. Außer der Donau.", "Ich fisch nach Kupfer. Karpfen sind zu elektrisch."],
+    "barks": [
+      "Heut beißt nichts. Außer dem alten Vogt.",
+      "Hab ihn am Haken! Ach. Ist bloß der Schorsch. Den hatten wir schon."
+    ],
     "loot": {"pfandbon": 5}
   },
   "berblinger": {
@@ -345,8 +368,8 @@
     },
     "dialog": "berblinger",
     "barks": [
-      "Der Wind ist nicht schuld. Der Wind ist NIE schuld.",
-      "Noch einmal rechnen. Dann springen. Reihenfolge wichtig."
+      "Der Wind ist nicht schuld. Der Wind ist NIE schuld. Tante Ida war schuld.",
+      "Noch einmal rechnen. Dann springen. Reihenfolge wichtig, sagt der Friedhof."
     ]
   },
   "wirt": {
@@ -358,7 +381,10 @@
     "xp": 0,
     "look": {"kind": "person", "coat": "#6d4a34", "hat": "", "skin": "#cf9a74", "hair": "#241b14", "beard": true},
     "dialog": "wirt",
-    "barks": ["Das Haus ist gerade. Ulm ist schief.", "Suppe rutscht nach links. Mitgehen!"]
+    "barks": [
+      "Das Haus ist gerade. Ulm ist schief.",
+      "Suppe rutscht nach links! Mitgehen! Die Augen nicht mitessen, die gehören zum Service!"
+    ]
   },
   "blaese": {
     "name": "Metzgermeister Bläse",
@@ -380,7 +406,7 @@
     },
     "dialog": "blaese",
     "loot": {"hackbeil": 1, "pfandbon": 35, "kassenbuch": 1},
-    "barks": ["Garantiert Fleisch! Welches, ist Betriebsgeheimnis!"]
+    "barks": ["Garantiert Fleisch! Welches, ist Betriebsgeheimnis!", "Bei uns kommt nichts weg! Und niemand!"]
   },
   "metzger": {
     "name": "Innungsgeselle",
@@ -394,7 +420,7 @@
     "look": {"kind": "person", "coat": "#8d3f38", "hat": "#d8d2c4", "skin": "#d8a982", "hair": "#4a3826"},
     "flees": true,
     "loot": {"pfandbon": 8, "vesper": 1},
-    "barks": ["Was guckst du? Wurst guck ich auch nicht."]
+    "barks": ["Was guckst du? Wurst guck ich auch nicht.", "Zart schaust du aus. Um die Schulter rum."]
   },
   "metzger_gewehr": {
     "name": "Innungsgesellin",
@@ -406,7 +432,8 @@
     "evasion": 8,
     "armor": {"block": 1, "absorb": 10},
     "look": {"kind": "person", "coat": "#7f3d44", "hat": "", "skin": "#c58d6c", "hair": "#6b2a1c", "gun": "rifle"},
-    "loot": {"nagelgewehr": 1, "muni_naegel": 18}
+    "loot": {"nagelgewehr": 1, "muni_naegel": 18},
+    "barks": ["Ich vernagel dir den Deckel, bevor du drin liegst."]
   },
   "wackeldackel": {
     "name": "Wackeldackel",
@@ -421,7 +448,7 @@
     "armor": {"block": 2, "absorb": 20},
     "look": {"kind": "dog", "color": "#8a5a34"},
     "dialog": "wackeldackel",
-    "barks": ["*nickt*", "*nickt anerkennend*", "*nickt, aber besorgt*"]
+    "barks": ["*nickt*", "*nickt und kaut auf etwas mit Fingernägeln*", "*nickt, aber besorgt*"]
   },
   "sauger": {
     "name": "Saugroboter",
@@ -436,10 +463,10 @@
     "armor": {"block": 0, "absorb": 5},
     "look": {"kind": "vacuum", "color": "#6c6c73"},
     "loot": {"schrott": 1},
-    "barks": ["Hindernis erkannt. Hindernis hat Beine."]
+    "barks": ["Krümel erkannt. Krümel hat Beine. Beine sind abnehmbar.", "Beutel fast voll. Beutel wimmert."]
   },
   "drohne": {
-    "name": "Zustelldrohne",
+    "name": "Kranzdrohne",
     "hp": 18,
     "ap": 7,
     "skill": 44,
@@ -451,10 +478,10 @@
     "armor": {"block": 0, "absorb": 10},
     "look": {"kind": "drone", "color": "#6d7f8c"},
     "loot": {"akku": 1},
-    "barks": ["Sie waren nicht zu Hause. Seit 2071."]
+    "barks": ["Ihr Kranz ist da. Sie leben noch. Das korrigieren wir.", "In stiller Anteilnahme. Bitte stillhalten."]
   },
   "taube": {
-    "name": "Kontrolltaube",
+    "name": "Aastaube",
     "hp": 9,
     "ap": 8,
     "skill": 44,
@@ -464,10 +491,10 @@
     "perception": 8,
     "evasion": 22,
     "look": {"kind": "pigeon", "color": "#8c93a0"},
-    "barks": ["Gurr. Fahrschein. Gurr."]
+    "barks": ["Gurr. Schon weich?", "Gurr. Ich nehm die Augen."]
   },
   "aussendienst": {
-    "name": "Außendienst",
+    "name": "Abholdienst",
     "hp": 32,
     "ap": 8,
     "skill": 52,
@@ -479,10 +506,14 @@
     "armor": {"block": 1, "absorb": 20},
     "look": {"kind": "guard", "color": "#4a5a66"},
     "loot": {"akku": 2, "pfandbon": 6},
-    "barks": ["Bitte bleiben Sie zur Abschreibung stehen.", "Dieser Vorgang wird zu Schulungszwecken beendet."]
+    "barks": [
+      "Bitte bleiben Sie liegen. Sie liegen noch nicht? Moment.",
+      "Wir haben eine Bestellung für einen Verstorbenen. Sie sind etwas früh dran.",
+      "Kopf oder Füße zuerst? Sie dürfen wählen."
+    ]
   },
   "mahner": {
-    "name": "Mahnläufer, dritte Stufe",
+    "name": "Sargträger, vierbeinig",
     "hp": 52,
     "ap": 7,
     "skill": 60,
@@ -494,7 +525,7 @@
     "armor": {"block": 4, "absorb": 30},
     "look": {"kind": "walker", "color": "#7a3f38"},
     "loot": {"schrott": 2, "muni_schrot": 4},
-    "barks": ["LETZTE MAHNUNG. WIRKLICH."]
+    "barks": ["BEILEID. BEILEID. BEILEID.", "ICH HABE IHRE GRÖSSE DABEI."]
   },
   "pluenderer": {
     "name": "Plünderer",
@@ -514,7 +545,10 @@
     },
     "flees": true,
     "loot": {"muni_klammern": 10, "pfandbon": 7, "dienstpistole": 1},
-    "barks": ["Bons her oder du wirst Altglas!"]
+    "barks": [
+      "Bons her! Oder die Zähne! Eins davon hab ich gleich!",
+      "Halt still, die Jacke soll keine Löcher kriegen!"
+    ]
   },
   "pluenderin": {
     "name": "Plünderin",
@@ -526,7 +560,10 @@
     "evasion": 9,
     "look": {"kind": "person", "coat": "#6b3f3a", "hat": "", "skin": "#b57e59", "hair": "#1a1512"},
     "loot": {"pfandbon": 9, "wundspray": 1},
-    "barks": ["Nichts Persönliches! Doch, eigentlich schon!"]
+    "barks": [
+      "Nichts Persönliches! Doch, deine Leber schon!",
+      "Meine Kinder haben Hunger, und du siehst nahrhaft aus!"
+    ]
   },
   "spatz": {
     "name": "SPATZ, Prunkgehäuse",
@@ -555,6 +592,6 @@
     "machine": true,
     "look": {"kind": "delegate", "color": "#3f7f86"},
     "dialog": "tourist",
-    "barks": ["Bitte alle zusammenbleiben! Alle bin ich!"]
+    "barks": ["Bitte alle zusammenbleiben! Herr Krause, Ihr Arm!"]
   }
 }

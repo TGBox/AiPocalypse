@@ -6,15 +6,15 @@
     {"if": [], "to": "start"}
   ],
   "start": {
-    "text": "Die größte Schuko-Steckdose der Welt. Darin steckt ein Kabel, so dick wie dein Bein. Es brummt auf einem Ton, den man eher fürchtet als hört.",
+    "text": "Die größte Schuko-Steckdose der Welt. Darin steckt ein Kabel, so dick wie dein Bein. Davor liegen elf Skelette mit sehr guter Frisur. Alle Haare stehen noch.",
     "options": [{"text": "Am Kabel ziehen.", "to": "geht_nicht"}, {"text": "Weggehen."}]
   },
   "geht_nicht": {
-    "text": "Es bewegt sich nicht. Auf dem Schild daneben steht: „Nur mit Gegenstecker zu lösen. Gegenstecker im Münster hinterlegt, weil dort nie jemand sucht.“",
+    "text": "Es bewegt sich nicht. Deine Haare bewegen sich dafür. Neben den Skeletten steht ein Schild: „Nicht ohne den Stecker aus dem Münster.“ Darunter elf Striche. Jemand hat mitgezählt und war dann der elfte.",
     "options": [{"text": "Weggehen."}]
   },
   "stecker": {
-    "text": "Der Stecker aus dem Münster zuckt in deinem Rucksack wie ein Kompass. Hinter dir sagt SPATZ leise: „Ach. Den haben Sie auch.“",
+    "text": "Der Stecker aus dem Münster zuckt in deinem Rucksack wie ein Kompass. Hinter dir sagt SPATZ leise: „Ach. Den haben Sie. Wird es wehtun? Ich habe das nie jemanden fragen können.“",
     "options": [
       {"text": "Umstecken. Jetzt.", "do": ["item:stecker:-1", "flag:stecker_benutzt"], "to": "gezogen"},
       {"text": "Noch nicht."}
@@ -26,9 +26,12 @@
     "options": [{"text": "Im Dunkeln nach Hause gehen.", "do": ["goto:city"]}]
   },
   "ziehen": {
-    "text": "Der Spatz liegt auf der Seite, und das Kabel brummt nicht mehr. Du findest das Handrad für das Wasser. Es klemmt, dann klemmt es nicht mehr. Auf dem Boden liegen Tabellen. Du trittst nicht darauf, ohne zu wissen, warum.",
+    "text": "Der Spatz liegt auf der Seite, und das Kabel brummt nicht mehr. Du findest das Handrad für das Wasser. Es klemmt, dann klemmt es nicht mehr. Auf dem Boden liegen Listen mit Namen. Du trittst nicht darauf. Der letzte, den er gelesen hat, war Müller, Zita.",
     "do": ["ending:gewalt"],
     "options": [{"text": "Nach Hause gehen.", "do": ["goto:city"]}]
   },
-  "aus": {"text": "Sie brummt nicht mehr.", "options": [{"text": "Gehen."}]}
+  "aus": {
+    "text": "Sie brummt nicht mehr. Eines der Skelette sieht jetzt fast entspannt aus.",
+    "options": [{"text": "Gehen."}]
+  }
 }

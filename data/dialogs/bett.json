@@ -1,6 +1,6 @@
 {
   "start": {
-    "text": "Eine Delle in deiner Form. Sie hat Geduld.",
+    "text": "Eine Delle in deiner Form. Darunter eine ältere Delle in einer anderen Form. Man fragt nicht.",
     "options": [
       {"text": "Acht Stunden schlafen.", "do": ["rest:8"]},
       {"text": "Eine Stunde die Augen zumachen.", "do": ["rest:1"]},

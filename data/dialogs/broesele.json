@@ -9,57 +9,61 @@
     {"if": [], "to": "start"}
   ],
   "start": {
-    "text": "Hinter dem Schalter sitzt ein Automat in Ärmelschonern. „Nummer?“",
+    "text": "Hinter dem Schalter steht ein Automat mit Ärmelschonern und einem Maßband um den Hals. Er schaut dir nicht in die Augen, sondern auf deine Schuhgröße. „Todestag?“",
     "options": [
-      {"text": "4.117.203.", "do": ["quest:nummer:active"], "to": "nein"},
+      {
+        "text": "Noch keiner. Aber ich habe die Nummer 4.117.203.",
+        "do": ["quest:nummer:active"],
+        "to": "nein"
+      },
       {"text": "Es ist dringend, Menschen verdursten.", "to": "dringend"},
       {
-        "text": "Gemäß Eilverordnung zur Gefahrenabwehr bin ich vorzuziehen.",
+        "text": "Doktor Tod, Gesundheitsamt. Ich muss den Leichnam sofort sehen. Alle zweihundert.",
         "skill": "office",
         "min": 60,
         "to": "eil"
       },
-      {"text": "Ich nehme mir das Formular einfach.", "to": "streit"},
+      {"text": "Ich nehme mir den Totenschein einfach.", "to": "streit"},
       {"text": "Ich komme wieder."}
     ]
   },
   "nein": {
-    "text": "„Wir bedienen gerade die Siebzehn.“ Vor dem Schalter steht niemand. „Er kommt gleich.“",
+    "text": "„Wir beerdigen gerade die Siebzehn.“ Vor dem Schalter steht ein offener Sarg. Er ist leer. „Er kommt gleich.“",
     "options": [{"text": "Und wenn er nicht kommt?", "to": "niekommt"}, {"text": "Ich komme wieder."}]
   },
   "niekommt": {
-    "text": "„Dann kommt die Achtzehn. Sobald die Siebzehn war.“ Er richtet einen Stift gerade, der schon gerade liegt.",
+    "text": "„Sie kommen alle“, sagt Brösele freundlich. Er wischt mit dem Ärmel ein wenig Staub vom Kissen. „Ich mache jeden Abend den Deckel zu, damit es nicht zieht.“",
     "options": [{"text": "Ich komme wieder."}]
   },
   "dringend": {
-    "text": "„Verdursten ist Formblatt 88. Das gibt es an Schalter zwei. Schalter zwei wurde 2071 abgeschrieben.“ Ein Augenblick vergeht. „Ich vermisse Schalter zwei.“",
+    "text": "„Verdursten ist schön. Sie werden dabei leicht, das schont den Rücken.“ Ein Augenblick vergeht. „Kollege Zwei hat die Schweren gemacht. Bis einer zu schwer war. Ich vermisse Kollege Zwei. Er ist noch darunter.“",
     "options": [{"text": "Und was mache ich jetzt?", "to": "nein"}, {"text": "Ich komme wieder."}]
   },
   "eil": {
-    "text": "„Paragraf?“, fragt Brösele, und seine Stimme zittert vor Hoffnung.\n\n„Vierzehn, Absatz zwei, Satz eins, zweiter Halbsatz“, sagst du.\n\nEr legt beide Greifarme auf den Tisch. „Den hat seit siebenundsiebzig Jahren niemand mehr zitiert.“",
+    "text": "„Doktor Tod?“, fragt Brösele, und seine Stimme zittert. „Der Doktor Tod?“\n\n„Seuche“, sagst du. „Hochansteckend. Man merkt es daran, dass man noch lebt.“\n\nEr weicht zurück und legt beide Greifarme vor die Brust. „Den Schein. Nehmen Sie den Schein. Fassen Sie nur den Stempel nicht an, der ist noch von meiner Mutter.“",
     "do": ["xp:80"],
-    "options": [{"text": "Dann stellen Sie mir jetzt den Antrag aus.", "to": "ausgabe"}]
+    "options": [{"text": "Den Schein der Wilhelmsburg, bitte.", "to": "ausgabe"}]
   },
   "dran": {
-    "text": "Er sieht zur Tafel, dann auf deinen Zettel und dann wieder zur Tafel. „4.117.203. Sie sind dran.“ Er hat Tränen aus Maschinenöl. „So viele. Ich muss sehr fleißig gewesen sein.“",
-    "options": [{"text": "Eine Lebensbescheinigung für zweihundert Personen.", "to": "ausgabe"}]
+    "text": "Er sieht zur Tafel, dann auf deinen Zettel und dann wieder zur Tafel. „4.117.203. Sie sind dran.“ Er hat Tränen aus Maschinenöl. „So viele. Und ich erinnere mich an keinen einzigen.“ Er klappt den Sarg auf. „Kopf hier, bitte.“",
+    "options": [{"text": "Ich will nur den Totenschein der Wilhelmsburg.", "to": "ausgabe"}]
   },
   "dran18": {
-    "text": "„Achtzehn.“ Er stempelt den Zettel ab, langsam wie ein Fest. „Dann war die Siebzehn wohl doch nicht mehr interessiert.“",
+    "text": "„Achtzehn.“ Er streicht das Kissen glatt, langsam wie ein Fest. „Dann war die Siebzehn wohl doch noch nicht tot genug. Kopf hier, Füße da.“",
     "do": ["item:wartenummer:-1"],
-    "options": [{"text": "Eine Lebensbescheinigung für zweihundert Personen.", "to": "ausgabe"}]
+    "options": [{"text": "Ich will nur den Totenschein der Wilhelmsburg.", "to": "ausgabe"}]
   },
   "ausgabe": {
-    "text": "„Formblatt 2071/B.“ Er zieht vierzehn Seiten aus einer Schublade, als wären sie aus Glas. „Dazu zwei Siegel von zwei unabhängigen Lebenden. Das Münster hat eines, die Fischerzunft das andere. Dann wieder zu mir. Ohne Nummer, Sie sind jetzt ein laufender Vorgang.“",
+    "text": "„Zweihundert auf einem Blatt. Mengenrabatt.“ Er zieht den Schein aus einer Schublade, neben der eine andere Schublade steht, in der etwas Langes liegt. „Zum Widerrufen brauche ich zwei Zeugen, die atmen. Ich prüfe das mit einem Spiegel. Das Münster hat ein Siegel, die Fischerzunft auch. Und dann bringen Sie mir die Toten bitte lebend.“",
     "do": ["item:antrag:1", "quest:nummer:done", "xp:60", "place:fischer"],
-    "options": [{"text": "Ich bin ein laufender Vorgang."}]
+    "options": [{"text": "Das wird schon."}]
   },
   "antrag": {
-    "text": "„Ah, der laufende Vorgang. Es fehlen noch Siegel. Zwei. Von Lebenden. Ich betone das, weil es schon versucht wurde.“",
+    "text": "„Ah, die Wilhelmsburg. Es fehlen noch zwei Zeugen. Lebende. Ich betone das. Letztes Jahr hat jemand seinen Onkel hereingetragen und ihm die Hand geführt.“",
     "options": [{"text": "Ich bin unterwegs."}, {"text": "Haben Sie eigentlich nie frei?", "to": "frei"}]
   },
   "frei": {
-    "text": "„Doch. Von zwölf bis dreizehn Uhr.“ Er schaut auf die Uhr. Sie zeigt zwei Minuten vor zwölf. Sie zeigt es schon lange.",
+    "text": "„Doch. Von zwölf bis dreizehn Uhr.“ Er schaut auf die Uhr. Sie zeigt zwei Minuten vor zwölf. Sie zeigt es schon lange. „Tote haben keine Eile. Ich dachte, das färbt irgendwann ab.“",
     "options": [
       {
         "text": "Man müsste die Uhr reparieren.",
@@ -72,12 +76,12 @@
     ]
   },
   "uhr": {
-    "text": "Du steigst auf die Bank und gibst dem Zeiger einen Schubs. Zwölf Uhr. Brösele erstarrt. Dann öffnet er eine Schublade und nimmt ein Brot heraus, das nur noch aus Erinnerung besteht. Er schaut es eine volle, glückliche Minute lang an.",
+    "text": "Du steigst auf den Sarg und gibst dem Zeiger einen Schubs. Zwölf Uhr. Brösele erstarrt. Dann öffnet er eine Schublade und nimmt ein Brot heraus, das inzwischen selbst eine Leiche ist. Er schaut es eine volle, glückliche Minute lang an.",
     "do": ["flag:uhr_ok", "xp:60", "karma:3", "time:30"],
     "options": [{"text": "Mahlzeit."}]
   },
   "siegel": {
-    "text": "Brösele prüft beide Siegel mit der Lupe. Er riecht am zweiten. „Donau. Echt.“ Dann hebt er den großen Stempel, den mit dem Griff aus Buche, und der Saal wird still. Er stempelt.\n\n„Zweihundert Lebende“, sagt er. „Es ist mein erster positiver Bescheid. Darf ich ihn kurz behalten?“",
+    "text": "Brösele prüft beide Siegel mit der Lupe. Er riecht am zweiten. „Donau. Mit einem Hauch Vogt. Echt.“ Dann nimmt er einen Stift und streicht durch. Einen Namen nach dem anderen. Der Saal wird still, auch der Teil, der noch geredet hat.\n\n„Zweihundert Lebende“, sagt er. „Mir ist noch nie jemand auferstanden. Darf ich Sie kurz anfassen?“",
     "do": [
       "item:siegel_muenster:-1",
       "item:siegel_zunft:-1",
@@ -92,15 +96,15 @@
     ]
   },
   "einreichen": {
-    "text": "„Einzureichen am Bürgerfenster, Stadthaus, Münsterplatz. Und richten Sie SPATZ aus, dass ich noch hier bin. Falls er fragt. Er fragt nie.“",
+    "text": "„Bringen Sie das ins Stadthaus am Münsterplatz. Und richten Sie SPATZ aus, dass ich noch hier bin. Falls er fragt. Er schickt mir nur immer Leute.“",
     "options": [{"text": "Richte ich aus.", "do": ["flag:broesele_gruss"]}, {"text": "Mach ich nicht."}]
   },
   "fertig": {
-    "text": "„Der Nächste bitte.“ Er sagt es fröhlicher als sonst.",
-    "options": [{"text": "Auf Wiedersehen, Herr Brösele."}]
+    "text": "„Der Nächste bitte. Kopf hier, Füße da.“ Er sagt es fröhlicher als sonst.",
+    "options": [{"text": "Auf Wiedersehen, Herr Brösele. Möglichst spät."}]
   },
   "streit": {
-    "text": "Der Stempelarm fährt aus. Auf dem Stempel steht ABGELEHNT, in Spiegelschrift, damit du es später auf der Stirn lesen kannst. „Das ist hier kein Selbstbedienungsladen.“",
+    "text": "Der Stempelarm fährt aus. Auf dem Stempel steht VERSTORBEN, in Spiegelschrift, damit man es später auf deiner Stirn lesen kann. „Das Datum trage ich gleich nach.“",
     "options": [{"text": "Kämpfen.", "do": ["fight:broesele", "karma:-2"]}, {"text": "Verzeihung."}]
   }
 }

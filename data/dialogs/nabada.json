@@ -1,6 +1,6 @@
 {
   "start": {
-    "text": "Mitten auf der Neuen Straße sitzen dreißig Leute in Schlauchbooten und paddeln. Es gibt kein Wasser. „Nabada!“, ruft einer. „Schwörmontag! Man muss die Donau hinunter! Tradition!“",
+    "text": "Mitten auf der Neuen Straße sitzen dreißig Leute in Schlauchbooten und paddeln. Es gibt kein Wasser. „Nabada!“, ruft einer. „Schwörmontag! Man muss die Donau hinunter! Tradition!“ In den hinteren Booten paddelt man nicht mehr mit. Man hat sie angeschnallt.",
     "options": [
       {"text": "Die Donau ist da unten.", "to": "donau"},
       {"text": "Mitpaddeln.", "do": ["time:60", "xp:40", "karma:1"], "to": "mit"},
@@ -8,11 +8,11 @@
     ]
   },
   "donau": {
-    "text": "„Da unten ist es nass!“, ruft er, ehrlich entsetzt.",
+    "text": "„Da unten ertrinkt man doch!“, ruft er, ehrlich entsetzt.",
     "options": [{"text": "Verstehe."}, {"text": "Mitpaddeln.", "do": ["time:60", "xp:40", "karma:1"], "to": "mit"}]
   },
   "mit": {
-    "text": "Ihr paddelt eine Stunde lang auf dem Asphalt. Ihr kommt vier Meter weit. Jemand spritzt dich nass, mit Most. Es ist der schönste Nachmittag seit Langem.",
+    "text": "Ihr paddelt eine Stunde lang auf dem Asphalt. Ihr kommt vier Meter weit. Neben dir sitzt Opa Wieland, der ist seit 2140 dabei und seit 2143 tot. Er hat den besten Platz. Jemand spritzt euch beide nass, mit Most. Es ist der schönste Nachmittag seit Langem.",
     "options": [{"text": "Aussteigen.", "do": ["heal:15", "item:most:1"]}]
   }
 }

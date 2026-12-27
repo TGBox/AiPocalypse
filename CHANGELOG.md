@@ -1,8 +1,156 @@
 # Changelog
 
+## SemVer v0.82.1
+
+- 2026-12-27 (5f1657e): fix(data): Abholdienst lauert Unerfahrenen seltener auf
+
+## SemVer v0.82.0
+
+- 2026-12-27 (c17d835): docs(readme): neue Vorgeschichte, Steuerung und GerÃ¤usche
+- 2026-12-27 (5dced5c): feat(world): Blut und Ã–l bleiben auf dem Boden liegen, KÃ¶rper auch in Teilen
+
+## SemVer v0.81.0
+
+- 2026-12-27 (e0297ed): feat(ui): Mauszeiger, Kampfanzeige, Hilfe und Alt-Taste im Spiel verbinden
+
+## SemVer v0.80.0
+
+- 2026-12-27 (18eff9d): feat(ui): Stadtplan nennt die Dauer jedes Weges
+
+## SemVer v0.79.0
+
+- 2026-12-27 (f1b46b6): feat(ui): LautstÃ¤rke fÃ¼r GerÃ¤usche und Musik einstellen
+
+## SemVer v0.78.0
+
+- 2026-12-27 (7293f4a): feat(ui): Steuerung auf einer Seite
+
+## SemVer v0.77.0
+
+- 2026-12-27 (8093375): feat(ui): Notizbuch trennt Offenes von Erledigtem
+
+## SemVer v0.76.0
+
+- 2026-12-27 (1a645f0): feat(ui): Handel erklÃ¤rt Waren und zeigt Unbezahlbares
+
+## SemVer v0.75.0
+
+- 2026-12-27 (0b6a768): feat(ui): Rucksack mit AusrÃ¼stung, Sortierung und Vergleich
+
+## SemVer v0.74.0
+
+- 2026-12-27 (b435592): feat(ui): GesprÃ¤che grÃ¶ÃŸer und mit Meldungen Ã¼ber Erhaltenes
+
+## SemVer v0.73.0
+
+- 2026-12-27 (f1876b4): feat(ui): Kampfanzeige mit Gegnerliste, Trefferchance und Richtungspfeilen
+
+## SemVer v0.72.0
+
+- 2026-12-27 (40291ed): feat(ui): Namen aller Dinge und Lebensbalken Ã¼ber den KÃ¶pfen
+
+## SemVer v0.71.0
+
+- 2026-12-27 (843a6f2): feat(ui): Leiste mit Leben, Wasser, Stufe, TastenkÃ¼rzeln und ganzen Zeilen
+
+## SemVer v0.70.0
+
+- 2026-12-27 (6cd6535): feat(ui): Anzeigebalken, TastenknÃ¶pfe und Regler im Blechlook
+
+## SemVer v0.69.0
+
+- 2026-12-27 (8506556): test(audio): KlÃ¤nge auf weiche Enden und Ãœbersteuerung prÃ¼fen
+- 2026-12-27 (5604f65): feat(audio): Schritte je Boden, Treffer auf Fleisch und Blech hÃ¶rbar machen
+
+## SemVer v0.68.0
+
+- 2026-12-27 (68220ca): refactor(map): Bodenart gehÃ¶rt zur Karte
+- 2026-12-27 (01d6a26): feat(audio): Hall je Ort, LautstÃ¤rken und weiche Musikwechsel
+
+## SemVer v0.67.0
+
+- 2026-12-27 (73a518c): feat(audio): Rezepte fÃ¼r Schritte, Waffen, Treffer und Musik mit Varianten
+
+## SemVer v0.66.0
+
+- 2026-12-27 (e61ce12): feat(audio): weiche KlÃ¤nge aus gefiltertem Rauschen und ObertÃ¶nen mischen
+
+## SemVer v0.65.0
+
+- 2026-12-27 (3197cb7): feat(ui): Beschriftungen und Hinweise ohne BehÃ¶rdenton
+
+## SemVer v0.64.0
+
+- 2026-12-27 (5dc080d): feat(rules): Amtsdeutsch wird zu Hochstapeln
+
+## SemVer v0.63.0
+
+- 2026-12-27 (fc5ea35): feat(story): Enden mit SÃ¤rgen, KrÃ¤nzen und Schnittlauch
+
+## SemVer v0.62.0
+
+- 2026-12-27 (74e8034): feat(combat): makabre Treffer- und Todestexte
+
+## SemVer v0.61.0
+
+- 2026-12-27 (d84cdab): feat(story): Vorspann erzÃ¤hlt vom schmerzfreien Weltuntergang
+
+## SemVer v0.60.0
+
+- 2026-12-27 (746f39d): feat(maps): Leichen mit Geschichten und neue Ortstexte
+
+## SemVer v0.59.0
+
+- 2026-12-27 (a4a69b4): feat(quests): Tagebuch ohne Amtsdeutsch
+
+## SemVer v0.58.0
+
+- 2026-12-27 (2f59cde): feat(perks): Marotten, Eigenheiten und Figuren dÃ¼sterer beschrieben
+
+## SemVer v0.57.0
+
+- 2026-12-27 (44167cf): feat(units): neue Gegnernamen und SprÃ¼che rund ums Sterben
+
+## SemVer v0.56.0
+
+- 2026-12-27 (9c1668a): feat(items): GegenstÃ¤nde erzÃ¤hlen vom Vorbesitzer
+
+## SemVer v0.55.0
+
+- 2026-12-27 (fb0c0b2): feat(city): Leichenschmaus, Gurkenglas und Probeliegen als neue Begegnungen
+
+## SemVer v0.54.0
+
+- 2026-12-27 (5c8a39c): feat(dialog): Begegnungen unterwegs makaber neu geschrieben
+
+## SemVer v0.53.0
+
+- 2026-12-27 (eeaced8): feat(dialog): SPATZ will Leid verringern statt Kosten
+
+## SemVer v0.52.0
+
+- 2026-12-27 (833534e): feat(dialog): Fischerviertel mit SÃ¤rgen in der Wurst
+
+## SemVer v0.51.0
+
+- 2026-12-27 (931e88f): feat(dialog): MÃ¼nster und Stadthaus mit schwarzem Humor
+
+## SemVer v0.50.0
+
+- 2026-12-27 (8d04aa1): feat(dialog): Rathaus als Wartesaal fÃ¼rs eigene Grab
+
+## SemVer v0.49.0
+
+- 2026-12-27 (5cb86a9): feat(dialog): MÃ¼nsterplatz-GesprÃ¤che makaber neu geschrieben
+
+## SemVer v0.48.0
+
+- 2026-12-27 (d3c4e4c): feat(dialog): Wilhelmsburg-GesprÃ¤che makaber neu geschrieben
+
 ## SemVer v0.47.0
 
-- 2026-12-27 (09cc8b8): feat: add ulm
+- 2026-12-27 (4874857): Merge pull request #2 from TGBox/feature/ulmer-innenstadt
+- 2026-12-27 (3e902f6): feat: add ulm
 
 ## SemVer v0.46.0
 
@@ -189,6 +337,7 @@
 ## SemVer v0.1.0
 
 - 2026-12-27 (794e73b): refactor(project): Bewegungsdemo der Vorlage entfernen
+- 2026-12-27 (90cbd59): Merge pull request #1 from TGBox/develop
 - 2026-12-27 (8e72626): initial commit
 
 ## Unreleased

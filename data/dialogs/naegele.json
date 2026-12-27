@@ -6,17 +6,17 @@
     {"if": [], "to": "vorher"}
   ],
   "vorher": {
-    "text": "Ein alter Mann sitzt sehr gerade und hält einen Zettel sehr fest. „Achtzehn“, sagt er. „Ich bin gleich dran.“",
+    "text": "Ein alter Mann sitzt sehr gerade und hält einen Zettel sehr fest. „Achtzehn“, sagt er. „Ich bin gleich unter der Erde.“",
     "options": [{"text": "Viel Glück."}, {"text": "Wie lange warten Sie schon?", "to": "lang"}]
   },
   "start": {
-    "text": "Herr Nägele zeigt dir seinen Zettel, lässt ihn aber nicht los. „Achtzehn. Gezogen 2098. Mein Vater hatte die Siebzehn.“ Er nickt zum Schalter. „Er wurde aufgerufen. Er war nur gerade draußen, eine rauchen. Das war 2099.“",
+    "text": "Herr Nägele zeigt dir seinen Zettel, lässt ihn aber nicht los. „Achtzehn. Südseite, mit Blick auf die Kastanie. Mein Vater hatte die Siebzehn.“ Er nickt zum Schalter. „Er wurde aufgerufen. Er war nur gerade draußen, eine rauchen. Das war 2099.“",
     "options": [
       {"text": "Wie lange warten Sie schon?", "to": "lang"},
       {"text": "Ich gebe Ihnen vierzig Bons für die Nummer.", "price": 40, "to": "verkauft"},
       {"text": "Sie haben Hunger, oder?", "if": ["item:maultasche"], "to": "hunger"},
       {
-        "text": "Sie warten nicht auf einen Termin. Sie warten auf Ihren Vater.",
+        "text": "Sie warten nicht auf ein Grab. Sie warten auf Ihren Vater.",
         "skill": "speech",
         "min": 55,
         "to": "vater"
@@ -35,33 +35,33 @@
     ]
   },
   "lang": {
-    "text": "„Fünfzig Jahre im Herbst. Man gewöhnt sich. Die Bank kennt mich. Ich habe hier geheiratet, die Nummer 2.004.511. Sie ist jetzt drüben am Fenster, da zieht es weniger.“",
+    "text": "„Fünfzig Jahre im Herbst. Ich habe hier geheiratet, die Nummer 2.004.511. Sie sitzt drüben am Fenster.“ Er winkt. Drüben am Fenster sitzt jemand und winkt nicht zurück, schon länger nicht. „Sie ist sauer, weil ich die bessere Nummer habe. Seit 2127 sagt sie kein Wort.“",
     "options": [{"text": "Weshalb warten Sie?", "to": "weshalb"}, {"text": "Alles Gute."}]
   },
   "weshalb": {
-    "text": "„Ein Parkausweis.“ Er denkt nach. „Das Auto ist inzwischen ein Baum.“",
+    "text": "„Man will doch versorgt sein. Ein Doppelgrab. Sie links, ich rechts.“ Er senkt die Stimme. „Rechts ist es wärmer, da liegt der Bäcker.“",
     "options": [{"text": "Alles Gute."}]
   },
   "verkauft": {
-    "text": "Er zählt die Bons zweimal. Dann steht er auf. Seine Knie klingen wie zwei Türen. „Und was mache ich jetzt?“",
+    "text": "Er zählt die Bons zweimal. Dann steht er auf. Seine Knie klingen wie zwei Sargdeckel. „Und was mache ich jetzt, bis ich sterbe?“",
     "do": ["item:wartenummer:1", "flag:naegele_tausch", "quest:nummer:active", "xp:40"],
     "options": [
-      {"text": "Gehen Sie an die Sonne.", "do": ["karma:2"]},
+      {"text": "Leben. Gehen Sie an die Sonne.", "do": ["karma:2"]},
       {"text": "Ziehen Sie eine neue.", "do": ["karma:-1"]}
     ]
   },
   "hunger": {
-    "text": "Er isst die Maultasche mit geschlossenen Augen. Lange. „Neunzehn Jahre keine mehr“, sagt er dann. „Man verlässt ja seinen Platz nicht.“ Er legt dir den Zettel in die Hand. „Ich glaub, ich hol mir noch eine.“",
+    "text": "Er isst die Maultasche mit geschlossenen Augen. Lange. „Neunzehn Jahre nur Tapete“, sagt er dann. „Und einmal den Herrn neben mir. Aber der hatte es angeboten.“ Er legt dir den Zettel in die Hand. „Ich glaub, ich will doch noch nicht.“",
     "do": ["item:maultasche:-1", "item:wartenummer:1", "flag:naegele_tausch", "xp:70", "karma:3"],
     "options": [{"text": "Guten Appetit, Herr Nägele."}]
   },
   "vater": {
-    "text": "Er schweigt so lange, dass die Tafel zweimal flackert. „Er raucht ja nicht mal“, sagt er schließlich. Er steht auf, faltet den Zettel auseinander und gibt ihn dir. „Ich geh mal schauen, wo er bleibt.“",
+    "text": "Er schweigt so lange, dass die Tafel zweimal flackert. „Er raucht ja nicht mal“, sagt er schließlich. Er steht auf, faltet den Zettel auseinander und gibt ihn dir. „Ich geh mal schauen, wo er liegt.“",
     "do": ["item:wartenummer:1", "flag:naegele_tausch", "xp:90", "karma:3"],
     "options": [{"text": "Grüßen Sie ihn."}]
   },
   "frei": {
-    "text": "„Wissen Sie, dass es draußen Wetter gibt?“ Er sitzt noch, aber anders. Schräg. Fast verwegen.",
+    "text": "„Wissen Sie, dass es draußen Wetter gibt?“ Er sitzt noch, aber anders. Schräg. Fast verwegen. Seine Frau lehnt jetzt an ihm. Sie sieht zufrieden aus, soweit noch etwas da ist, das so aussehen kann.",
     "options": [{"text": "Genießen Sie es."}]
   }
 }

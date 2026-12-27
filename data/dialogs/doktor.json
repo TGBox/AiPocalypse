@@ -1,19 +1,16 @@
 {
   "start": {
-    "text": "Doktor Schupf desinfiziert sich die Hände, dann das Skalpell und dann, nach kurzem Nachdenken, dich. „Wo tut es weh? Falsche Antwort: überall. Das sagen alle.“",
+    "text": "Doktor Schupf desinfiziert sich die Hände, dann das Skalpell und dann, nach kurzem Nachdenken, dich. „Wo tut es weh? Nein, warten Sie. Wo tut es nicht weh? Das ist der Teil, den ich kaufen würde.“",
     "options": [
       {"text": "Flicken Sie mich zusammen.", "price": 15, "do": ["heal:full", "time:60"], "to": "geflickt"},
       {"text": "Was haben Sie auf Lager?", "do": ["trade:doktor"]},
-      {"text": "Können Sie bestätigen, dass ich lebe?", "to": "leben"},
+      {"text": "Können Sie bezeugen, dass ich lebe?", "to": "leben"},
       {"text": "Schon wieder gut."}
     ]
   },
-  "geflickt": {
-    "text": "„So. Alles dran, das meiste davon an der ursprünglichen Stelle.“",
-    "options": [{"text": "Danke."}]
-  },
+  "geflickt": {"text": "„So. Alles wieder dran, das meiste davon sogar von Ihnen.“", "options": [{"text": "Danke."}]},
   "leben": {
-    "text": "„Medizinisch? Sofort. Amtlich? Ich bitte Sie. Ich bin nur Arzt.“",
+    "text": "„Im Moment? Ja. Aber ich unterschreibe so etwas nicht mehr. Die Quote war verheerend.“ Er zeigt auf eine Wand voller Dankeskarten. Sie sind alle vom Friedhofsgärtner.",
     "options": [{"text": "Schade.", "to": "start"}]
   }
 }

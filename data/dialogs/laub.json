@@ -1,15 +1,20 @@
 {
   "_start": [{"if": ["quest:kehrwoche:active"], "to": "kehren"}, {"if": [], "to": "start"}],
   "start": {
-    "text": "Ein Haufen aus Laub, Federn und Bescheiden der Stufen eins bis drei. Er wartet auf jemanden mit Pflichtgefühl.",
+    "text": "Ein Haufen aus Laub, Federn und jemandem. Oben schaut ein Hut heraus. Er sitzt noch erstaunlich gerade.",
     "options": [{"text": "Liegen lassen."}]
   },
   "kehren": {
-    "text": "Ein Haufen aus Laub, Federn und Bescheiden. Dein Besen wird unruhig.",
+    "text": "Ein Haufen aus Laub, Federn und jemandem. Dein Besen wird unruhig. Der Hut auch.",
     "options": [
       {
         "text": "Zusammenkehren.",
-        "do": ["removeobj:self", "time:20", "xp:5", "say:Du kehrst. Es ist erschreckend befriedigend."]
+        "do": [
+          "removeobj:self",
+          "time:20",
+          "xp:5",
+          "say:Du kehrst. Es klappert mehr, als Laub klappern sollte. Trotzdem ist es erschreckend befriedigend."
+        ]
       },
       {"text": "Später."}
     ]

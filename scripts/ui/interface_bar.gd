@@ -1,26 +1,38 @@
 class_name InterfaceBar
 extends Control
 
-## The metal bar at the bottom: message monitor, weapon slot, counters, action lights.
+## The metal bar at the bottom: messages, windows, weapon, life, water and turn buttons.
 
 signal action(name: String)
 
-const BAR_HEIGHT: float = 140.0
+const BAR_HEIGHT: float = 150.0
 const LOG_LINES: int = 60
+const VISIBLE_LINES: int = 5
+const LOG_SIZE: int = 21
 
 var _log: RichTextLabel = RichTextLabel.new()
+var _buttons: Dictionary = {}
 var _hp: Label = null
-var _ac: Label = null
+var _hp_meter: Meter = null
+var _evasion: Label = null
 var _weapon_name: Label = null
 var _weapon_mode: Label = null
 var _weapon_icon: ItemIcon = null
 var _weapon_button: Button = null
+var _reload: Button = null
 var _clock: Label = null
-var _combat_box: HBoxContainer = null
+var _water: Label = null
+var _water_meter: Meter = null
+var _level_box: VBoxContainer = null
+var _level: Label = null
+var _level_meter: Meter = null
+var _combat_box: VBoxContainer = null
+var _end_turn: Button = null
 var _ap: int = 0
 var _max_ap: int = 0
 var _in_combat: bool = false
 var _hero_turn: bool = false
+var _points_free: bool = false
 var _lines: Array[String] = []
 
 
@@ -31,99 +43,119 @@ func _init() -> void:
 	_build_log()
 	_build_buttons()
 	_build_weapon()
-	_build_counters()
+	_build_life()
+	_build_clock()
 
 
+## The monitor is exactly as high as its lines, so none of them is ever cut in half.
 func _build_log() -> void:
+	var line_height: float = UiKit.body_font().get_height(LOG_SIZE)
 	var screen: PanelContainer = UiKit.panel(UiKit.screen_box(8))
-	screen.position = Vector2(24, 14)
-	screen.size = Vector2(416, 114)
+	screen.position = Vector2(22, 12)
+	screen.size = Vector2(414, line_height * VISIBLE_LINES + 16)
 	add_child(screen)
 	_log.scroll_following = true
 	_log.bbcode_enabled = true
-	_log.add_theme_font_size_override("normal_font_size", 19)
-	_log.add_theme_constant_override("line_separation", -2)
+	_log.add_theme_font_size_override("normal_font_size", LOG_SIZE)
+	_log.add_theme_constant_override("line_separation", 0)
 	screen.add_child(_log)
 
 
 func _build_buttons() -> void:
 	var grid: GridContainer = GridContainer.new()
 	grid.columns = 2
-	grid.position = Vector2(454, 14)
-	grid.add_theme_constant_override("h_separation", 6)
+	grid.position = Vector2(446, 12)
+	grid.add_theme_constant_override("h_separation", 5)
 	grid.add_theme_constant_override("v_separation", 5)
 	for entry: Array in [
-		["Rucksack", "inventory", "Rucksack öffnen (I)"], ["Akte", "character", "Werte und Fertigkeiten (C)"],
-		["Register", "registry", "Aufgaben, Uhr und Rast (R)"], ["Schleichen", "sneak", "Schleichen an oder aus (S)"],
-		["Kampf", "combat", "Kampf beginnen (A)"], ["Menü", "menu", "Speichern, Laden, Beenden (Esc)"],
+		["Rucksack", "I", "inventory", "Ansehen, anlegen, benutzen"], ["Werte", "C", "character", "Werte und Fertigkeiten"],
+		["Notizen", "R", "registry", "Aufgaben, Uhr und Rast"], ["Schleichen", "S", "sneak", "Langsamer, leiser, schwerer zu sehen"],
+		["Kampf", "A", "combat", "Jemanden angreifen, der noch nichts ahnt"], ["Menü", "Esc", "menu", "Speichern, Laden, Lautstärke, Hilfe"],
 	]:
-		var id: String = entry[1]
-		var button: Button = UiKit.button(entry[0], func() -> void: action.emit(id), entry[2])
-		button.custom_minimum_size = Vector2(104, 34)
-		button.add_theme_font_size_override("font_size", 18)
+		var id: String = entry[2]
+		var button: Button = UiKit.key_button(entry[0], entry[1], func() -> void: action.emit(id), entry[3])
+		button.custom_minimum_size = Vector2(112, 38)
 		grid.add_child(button)
+		_buttons[id] = button
 	add_child(grid)
 
 
 func _build_weapon() -> void:
-	_weapon_button = UiKit.button("", func() -> void: action.emit("weapon"), "Linksklick: Angriff wählen und zielen (Leertaste)\nRechtsklick: Angriffsart wechseln (F)")
-	_weapon_button.position = Vector2(684, 30)
-	_weapon_button.size = Vector2(250, 98)
+	_weapon_button = UiKit.button("", func() -> void: action.emit("weapon"), "Linksklick: zielen (Leertaste)\nRechtsklick: Angriffsart wechseln (F)")
+	_weapon_button.position = Vector2(686, 32)
+	_weapon_button.size = Vector2(228, 104)
 	_weapon_button.gui_input.connect(func(event: InputEvent) -> void:
 		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT:
 			action.emit("mode"))
 	add_child(_weapon_button)
-	_weapon_name = UiKit.label("", 19, Color(1.0, 0.92, 0.72))
+	_weapon_name = UiKit.label("", 20, Color(1.0, 0.92, 0.72))
 	_weapon_name.position = Vector2(10, 4)
-	_weapon_name.size = Vector2(230, 22)
+	_weapon_name.size = Vector2(210, 24)
 	_weapon_name.clip_text = true
 	_weapon_button.add_child(_weapon_name)
-	_weapon_icon = ItemIcon.create("fists", Vector2(130, 56))
-	_weapon_icon.position = Vector2(60, 22)
-	_weapon_icon.size = Vector2(130, 56)
+	_weapon_icon = ItemIcon.create("fists", Vector2(130, 54))
+	_weapon_icon.position = Vector2(49, 25)
+	_weapon_icon.size = Vector2(130, 54)
 	_weapon_button.add_child(_weapon_icon)
-	_weapon_mode = UiKit.label("", 19, UiKit.AMBER)
-	_weapon_mode.position = Vector2(10, 74)
+	_weapon_mode = UiKit.label("", 20, UiKit.AMBER)
+	_weapon_mode.position = Vector2(10, 79)
 	_weapon_button.add_child(_weapon_mode)
-	var swap: Button = UiKit.button("↔", func() -> void: action.emit("swap"), "Zweitwaffe nehmen (Q)")
-	swap.position = Vector2(940, 30)
-	swap.size = Vector2(38, 46)
+	var swap: Button = UiKit.key_button("Tauschen", "Q", func() -> void: action.emit("swap"), "Zweitwaffe aus dem Gürtel nehmen")
+	swap.position = Vector2(920, 32)
+	swap.size = Vector2(92, 50)
 	add_child(swap)
-	var reload: Button = UiKit.button("R", func() -> void: action.emit("reload"), "Nachladen (L)")
-	reload.position = Vector2(940, 82)
-	reload.size = Vector2(38, 46)
-	add_child(reload)
+	_reload = UiKit.key_button("Laden", "L", func() -> void: action.emit("reload"), "Magazin nachladen")
+	_reload.position = Vector2(920, 86)
+	_reload.size = Vector2(92, 50)
+	add_child(_reload)
 
 
-func _build_counters() -> void:
-	_hp = _counter(Vector2(992, 14), "TP")
-	_ac = _counter(Vector2(992, 73), "AW")
-	_clock = UiKit.label("", 21, UiKit.AMBER)
-	_clock.position = Vector2(1120, 16)
-	add_child(_clock)
-	_combat_box = UiKit.row(6)
-	_combat_box.position = Vector2(1116, 74)
-	for entry: Array in [["Zug\nbeenden", "end_turn", "Zug beenden (Eingabe)"], ["Kampf\nbeenden", "end_combat", "Kampf verlassen, wenn niemand in der Nähe ist"]]:
-		var id: String = entry[1]
-		var button: Button = UiKit.button(entry[0], func() -> void: action.emit(id), entry[2])
-		button.add_theme_font_size_override("font_size", 16)
-		button.custom_minimum_size = Vector2(70, 54)
-		_combat_box.add_child(button)
-	add_child(_combat_box)
-
-
-func _counter(at: Vector2, caption: String) -> Label:
-	var plate: PanelContainer = UiKit.panel(UiKit.screen_box(4))
-	plate.position = at
-	plate.size = Vector2(112, 54)
+func _build_life() -> void:
+	var plate: PanelContainer = UiKit.panel(UiKit.screen_box(8))
+	plate.position = Vector2(1020, 12)
+	plate.size = Vector2(112, 124)
 	add_child(plate)
-	var line: HBoxContainer = UiKit.row(6)
-	line.alignment = BoxContainer.ALIGNMENT_CENTER
-	line.add_child(UiKit.label(caption, 18, UiKit.GREEN_DIM))
-	var number: Label = UiKit.label("", 40, UiKit.AMBER)
-	line.add_child(number)
-	plate.add_child(line)
-	return number
+	var column: VBoxContainer = UiKit.column(1)
+	plate.add_child(column)
+	column.add_child(UiKit.label("Leben", 19, UiKit.GREEN))
+	_hp = UiKit.label("", 27, UiKit.AMBER)
+	column.add_child(_hp)
+	_hp_meter = Meter.create(Vector2(90, 12), 1, 1, UiKit.GREEN)
+	column.add_child(_hp_meter)
+	_evasion = UiKit.label("", 19, UiKit.GREEN)
+	_evasion.tooltip_text = "Zieht Gegnern so viele Prozent vom Treffen ab."
+	_evasion.mouse_filter = Control.MOUSE_FILTER_STOP
+	column.add_child(_evasion)
+
+
+func _build_clock() -> void:
+	var column: VBoxContainer = UiKit.column(2)
+	column.position = Vector2(1140, 10)
+	column.size.x = 122
+	add_child(column)
+	_clock = UiKit.label("", 21, UiKit.AMBER)
+	column.add_child(_clock)
+	_water = UiKit.label("", 19, UiKit.PAPER)
+	column.add_child(_water)
+	_water_meter = Meter.create(Vector2(122, 10), 1, 1, UiKit.WATER)
+	column.add_child(_water_meter)
+	_level_box = UiKit.column(2)
+	_level_box.position = Vector2(1140, 82)
+	_level = UiKit.label("", 19, UiKit.PAPER)
+	_level_box.add_child(_level)
+	_level_meter = Meter.create(Vector2(122, 10), 1, 1, UiKit.AMBER)
+	_level_box.add_child(_level_meter)
+	add_child(_level_box)
+	_combat_box = UiKit.column(4)
+	_combat_box.position = Vector2(1140, 67)
+	_end_turn = UiKit.key_button("Zug beenden", "", func() -> void: action.emit("end_turn"), "Eingabetaste")
+	_end_turn.custom_minimum_size = Vector2(122, 36)
+	_combat_box.add_child(_end_turn)
+	var leave: Button = UiKit.key_button("Aufhören", "", func() -> void: action.emit("end_combat"), "Kampf verlassen, wenn niemand in der Nähe ist")
+	leave.custom_minimum_size = Vector2(122, 30)
+	leave.add_theme_font_size_override("font_size", 15)
+	_combat_box.add_child(leave)
+	add_child(_combat_box)
 
 
 func say(text: String, color: Color = UiKit.GREEN) -> void:
@@ -139,37 +171,67 @@ func last_lines() -> Array[String]:
 	return _lines
 
 
-func refresh(hero: Unit, state: GameState, mode_text: String, combat: bool, hero_turn: bool, armed: bool) -> void:
-	_hp.text = str(hero.hp)
-	_hp.add_theme_color_override("font_color", UiKit.RED if hero.hp * 3 < hero.max_hp else UiKit.AMBER)
-	_ac.text = str(hero.evasion)
-	_clock.text = "%s\nWasser: %d Tage" % [state.clock_text(), state.water_days_left()]
-	if state.flags.has("wasser_fliesst"):
-		_clock.text = "%s\nWasser: fließt" % state.clock_text()
-	var name: String = str(hero.weapon.get("name", ""))
-	_weapon_name.text = name
+func refresh(hero: Unit, state: GameState, mode_text: String, combat: bool, hero_turn: bool, armed: bool, sneaking: bool) -> void:
+	var share: float = float(hero.hp) / hero.max_hp
+	var life: Color = UiKit.RED if share < 0.34 else UiKit.AMBER if share < 0.67 else UiKit.GREEN
+	_hp.text = "%d/%d" % [hero.hp, hero.max_hp]
+	_hp.add_theme_color_override("font_color", life)
+	_hp_meter.set_value(hero.hp, hero.max_hp, life)
+	_evasion.text = "Ausweich. %d" % hero.evasion
+	_refresh_clock(state)
+	_weapon_name.text = str(hero.weapon.get("name", ""))
 	_weapon_icon.show_item(hero.weapon_id)
 	var ammo: String = ""
+	var empty: bool = false
 	if hero.weapon.has("ammo"):
-		ammo = "   %d/%d (%d)" % [hero.loaded, int(hero.weapon["magazine"]), state.ammo_for(hero.weapon_id)]
+		ammo = "  %d/%d (%d)" % [hero.loaded, int(hero.weapon["magazine"]), state.ammo_for(hero.weapon_id)]
+		empty = hero.loaded <= 0
 	_weapon_mode.text = mode_text + ammo
-	_weapon_button.modulate = Color(1.25, 1.1, 0.85) if armed else Color.WHITE
+	_weapon_mode.add_theme_color_override("font_color", UiKit.RED.lightened(0.25) if empty else UiKit.AMBER)
+	_reload.disabled = not hero.weapon.has("ammo") or hero.loaded >= int(hero.weapon["magazine"])
+	UiKit.light_up(_weapon_button, armed)
+	UiKit.light_up(_buttons["sneak"], sneaking)
+	UiKit.light_up(_end_turn, hero_turn)
+	_end_turn.disabled = not hero_turn
+	_points_free = int(state.hero["points"]) > 0 or int(state.hero["perk_picks"]) > 0
 	_ap = hero.ap
 	_max_ap = hero.max_ap
 	_in_combat = combat
 	_hero_turn = hero_turn
 	_combat_box.visible = combat
+	_level_box.visible = not combat
 	queue_redraw()
+
+
+func _refresh_clock(state: GameState) -> void:
+	var days: int = state.water_days_left()
+	var flowing: bool = state.flags.has("wasser_fliesst")
+	_clock.text = state.clock_text()
+	_water.text = "Wasser: fließt" if flowing else "Wasser: %d %s" % [days, "Tag" if days == 1 else "Tage"]
+	_water.add_theme_color_override("font_color", UiKit.RED if days <= 3 and not flowing else UiKit.PAPER)
+	_water_meter.set_value(1.0 if flowing else float(days), 1.0 if flowing else 20.0, UiKit.WATER if days > 3 or flowing else UiKit.RED)
+	var level: int = state.level()
+	var from: int = Rules.xp_for_level(level)
+	_level.text = "Stufe %d" % level
+	_level_meter.set_value(int(state.hero["xp"]) - from, Rules.xp_for_level(level + 1) - from, UiKit.AMBER)
+
+
+## Free points make their button glow until they are spent.
+func _process(_delta: float) -> void:
+	var button: Button = _buttons["character"]
+	var glow: float = 0.5 + 0.5 * sin(Time.get_ticks_msec() / 260.0) if _points_free else 0.0
+	button.modulate = Color.WHITE.lerp(Color(1.6, 1.3, 0.6), glow)
 
 
 func _draw() -> void:
 	UiKit.draw_metal(self, Rect2(Vector2.ZERO, size))
-	for i: int in 14:
-		var at: Vector2 = Vector2(694 + i * 17.5, 17)
-		draw_rect(Rect2(at - Vector2(6, 5), Vector2(12, 10)), UiKit.METAL_DARK)
-		var color: Color = Color(0.10, 0.16, 0.10)
-		if _in_combat and i < _max_ap:
-			color = Color(0.35, 1.0, 0.35) if _hero_turn else Color(0.75, 0.15, 0.10)
-			if _hero_turn and i >= _ap:
-				color = Color(0.10, 0.28, 0.12)
-		draw_rect(Rect2(at - Vector2(4, 3), Vector2(8, 6)), color)
+	draw_string(UiKit.body_font(), Vector2(686, 25), "AP", HORIZONTAL_ALIGNMENT_LEFT, -1, 19, UiKit.PAPER)
+	for i: int in maxi(_max_ap, 5):
+		var at: Vector2 = Vector2(716 + i * 18.0, 19)
+		draw_rect(Rect2(at - Vector2(7, 6), Vector2(14, 12)), UiKit.METAL_DARK)
+		var color: Color = Color(0.10, 0.28, 0.12)
+		if not _in_combat or _hero_turn and i < _ap:
+			color = Color(0.35, 1.0, 0.35)
+		elif not _hero_turn:
+			color = Color(0.75, 0.15, 0.10)
+		draw_rect(Rect2(at - Vector2(5, 4), Vector2(10, 8)), color)

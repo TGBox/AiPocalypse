@@ -12,7 +12,7 @@
       "at": [13, 4],
       "prop": "altar",
       "name": "Hochaltar der Steckerzieher",
-      "text": "Ein Altar aus Serverschränken, alle Kabel sauber abgeschnitten und zu Zöpfen geflochten. Auf dem Tuch liegt der Stecker.",
+      "text": "Serverschränke, alle Kabel sauber abgeschnitten und mit Menschenhaar zu Zöpfen geflochten. Es wurde gespendet, sagen sie. Auf dem Tuch liegt der Stecker.",
       "dialog": "altar"
     },
     {
@@ -20,7 +20,7 @@
       "at": [24, 38],
       "prop": "stairs",
       "name": "Turmtreppe",
-      "text": "768 Stufen. Auf der ersten steht: „Es sind nur noch 767.“",
+      "text": "768 Stufen. Auf der ersten steht: „Hinauf nur für Geübte. Hinunter kann jeder.“",
       "dialog": "turm"
     },
     {
@@ -28,9 +28,9 @@
       "at": [3, 38],
       "prop": "chest",
       "name": "Opferstock",
-      "text": "Für Batterien. Sie werden hier abgegeben, nicht benutzt.",
+      "text": "„Batterien, Goldzähne, Kleingeld.“ Es klappert. Das meiste sind keine Batterien.",
       "loot": {"akku": 5, "pfandbon": 14},
-      "lock": {"skill": "mechanics", "min": 55, "text": "Drei Schlösser und ein strafender Blick aus dem Fenster."},
+      "lock": {"skill": "mechanics", "min": 55, "text": "Drei Schlösser und ein strafender Schädel obendrauf."},
       "karma": -3
     },
     {
@@ -38,16 +38,16 @@
       "at": [4, 5],
       "prop": "shelf",
       "name": "Chorgestühl",
-      "text": "Geschnitzte Köpfe von Philosophen. Einer schaut, als hätte er es kommen sehen.",
+      "text": "Geschnitzte Köpfe von Philosophen. Einer ist nicht geschnitzt. Er fällt nur auf, weil er am gesündesten aussieht.",
       "once": ["xp:15"],
-      "once_text": "Hinter Cicero klemmt ein alter Schaltplan der Innenstadt. Unter dem Stadthaus ist ein Raum eingezeichnet, den es laut Legende nicht gibt."
+      "once_text": "Der echte Kopf hat einen alten Schaltplan der Innenstadt im Mund. Unter dem Stadthaus ist ein Raum eingezeichnet, neben dem ein Totenkopf lacht."
     },
     {
       "id": "spatzfigur",
       "at": [21, 9],
       "prop": "plinth",
       "name": "Leerer Sockel",
-      "text": "„Der Ulmer Spatz.“ Die Figur fehlt. Im Staub liegen Schraubenspuren und eine Quittung der Längsdenker AG."
+      "text": "„Der Ulmer Spatz.“ Die Figur fehlt. Auf dem Boden Kratzspuren von Krallen, rückwärts. Er wollte wohl nicht mit."
     },
     {
       "id": "portal_innen",
@@ -56,6 +56,15 @@
       "name": "Hauptportal",
       "text": "Nach draußen, zu den Ungläubigen und den Bratkartoffeln.",
       "exit": {"map": "platz", "entry": "muenster"}
+    },
+    {
+      "id": "ampere",
+      "at": [22, 36],
+      "prop": "corpse",
+      "name": "Bruder Ampere",
+      "text": "Er kam gerade erst vom Turm. Auf direktem Weg. Man hat ein Tuch über ihn gelegt. Es ist sehr flach.",
+      "solid": false,
+      "loot": {"akku": 1}
     }
   ],
   "units": [

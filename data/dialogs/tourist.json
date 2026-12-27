@@ -1,6 +1,6 @@
 {
   "start": {
-    "text": "Ein Bot mit Fähnchen führt eine Reisegruppe. Die Gruppe besteht aus vier leeren Regenjacken an einer Schnur. „Und hier sehen Sie: noch jemanden! Winken Sie bitte!“ Die Jacken wehen.",
+    "text": "Ein Bot mit Fähnchen führt eine Reisegruppe. Die Gruppe besteht aus vier Skeletten in Regenjacken an einer Schnur. „Und hier sehen Sie: noch jemanden! Er hat sogar noch Haut! Winken Sie bitte!“ Die Skelette klappern.",
     "options": [
       {"text": "Winken.", "do": ["karma:1", "xp:20"]},
       {"text": "Wohin geht die Tour?", "to": "tour"},
@@ -8,7 +8,7 @@
     ]
   },
   "tour": {
-    "text": "„Münster, Fischerviertel, Zusammenbruch, Kaffeepause! Trinkgeld ist im Preis nicht enthalten! Der Preis auch nicht!“",
+    "text": "„Münster, Fischerviertel, Massengrab, Kaffeepause! Drei Teilnehmer haben seit 2071 nichts getrunken, ich mache mir langsam Sorgen!“",
     "options": [
       {
         "text": "Hier, fünf Bons für die Gruppe.",
@@ -17,7 +17,7 @@
           "karma:2",
           "xp:30",
           "item:wundspray:2",
-          "say:Der Bot drückt dir ein Andenken in die Hand: zwei Dosen Wundspray mit Münstermotiv."
+          "say:Der Bot drückt dir ein Andenken in die Hand: zwei Dosen Wundspray mit Münstermotiv. „Es hat bei der Gruppe leider nicht mehr gewirkt.“"
         ]
       },
       {"text": "Weitergehen."}

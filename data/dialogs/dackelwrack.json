@@ -5,7 +5,7 @@
     {"if": [], "to": "start"}
   ],
   "start": {
-    "text": "Ein Wackeldackel, hüfthoch, Kunstfell, Panzerung aus Hutablage. Der Kopf hängt schlaff. Du tippst ihn an. Er nickt nicht. Es ist das Traurigste, was du heute gesehen hast, und du warst schon im Rathaus.",
+    "text": "Ein Wackeldackel, hüfthoch, Kunstfell, Panzerung aus Hutablage. Der Kopf hängt schlaff. Er liegt auf einem Skelett in Hausschuhen, seit siebenundsiebzig Jahren. Du tippst ihn an. Er nickt nicht. Das ist das Traurigste, was du heute gesehen hast, und du bist heute über den Münsterplatz gegangen.",
     "options": [
       {"text": "Genauer untersuchen.", "do": ["quest:dackel:active"], "to": "befund"},
       {"text": "Selbst eine Feder biegen.", "skill": "mechanics", "min": 70, "to": "wach"},
@@ -13,11 +13,11 @@
     ]
   },
   "befund": {
-    "text": "Im Nacken fehlt eine Feder, Typ Schwanenhals. Alles andere ist gut geölt. Auf dem Halsband steht „WD-40“, und auf der Rückseite: „Wer mich findet, gehört mir.“",
+    "text": "Im Nacken fehlt eine Feder, Typ Schwanenhals. Auf dem Halsband steht „WD-40“, und auf der Rückseite: „Wer mich findet, gehört mir.“ In der Hand des Skeletts steckt ein Leckerli. Es sind Zahnspuren daran. Es sind menschliche.",
     "options": [{"text": "Ich besorge dir eine Feder."}]
   },
   "warten": {
-    "text": "Er wartet. Er kann nicht anders, aber er tut es mit Haltung.",
+    "text": "Er wartet. Sein Herrchen auch. Einer von beiden hat noch Aussichten.",
     "options": [
       {"text": "Selbst eine Feder biegen.", "skill": "mechanics", "min": 70, "to": "wach"},
       {"text": "Bald, Kleiner."}
@@ -28,7 +28,7 @@
     "options": [{"text": "Einsetzen.", "do": ["item:dackelherz:-1"], "to": "wach"}]
   },
   "wach": {
-    "text": "Klick. Ein Zittern. Dann nickt er. Einmal, würdevoll. Zweimal. Dann hört er nicht mehr auf. Hinter den Lefzen klappt ein Gebiss aus Stanzblech auf. Er ist sehr glücklich.",
+    "text": "Klick. Ein Zittern. Dann nickt er. Einmal, würdevoll. Zweimal. Dann hört er nicht mehr auf. Hinter den Lefzen klappt ein Gebiss aus Stanzblech auf. Er zieht seinem Herrchen einen Oberschenkelknochen heraus, sehr vorsichtig, und legt ihn dir vor die Füße. Wirf ihn.",
     "do": ["quest:dackel:done", "xp:80", "karma:2"],
     "options": [{"text": "Komm, WD-40.", "do": ["removeobj:self", "join:wackeldackel"]}]
   }

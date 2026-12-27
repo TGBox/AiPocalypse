@@ -1,7 +1,7 @@
 {
   "_start": [{"if": ["item:spitze"], "to": "weg"}, {"if": ["mast_ab"], "to": "weg"}, {"if": [], "to": "start"}],
   "start": {
-    "text": "Auf dem Dach steht ein Fahnenmast und klappert im Wind. Dreizehn Meter Teleskoprohr, vier Schrauben, keine Zeugen außer der Wand.",
+    "text": "Auf dem Dach steht ein Fahnenmast und klappert im Wind. Dreizehn Meter Teleskoprohr, vier Schrauben. Daneben ein Liegestuhl mit einem Skelett darin. Sonnencreme, Sonnenbrille, 2071. Es hat den Weltuntergang mit Lichtschutzfaktor fünfzig verbracht.",
     "options": [
       {"text": "Abschrauben.", "skill": "mechanics", "min": 35, "to": "ab"},
       {"text": "Umwerfen und dann schrauben.", "if": ["attribute:strength:6"], "to": "ab"},
@@ -9,12 +9,12 @@
     ]
   },
   "ab": {
-    "text": "Vier Schrauben später gehört dir der hässlichste Mast der Stadt. Unten meldet eine Stimme freundlich: „Dachschaden erfasst. Bitte warten.“",
+    "text": "Vier Schrauben später gehört dir der hässlichste Mast der Stadt. Das Skelett hat dir die ganze Zeit zugesehen. Du rückst ihm zum Dank die Sonnenbrille gerade. Dabei fällt der Kopf ab. Du setzt ihn wieder auf. Falsch herum, aber jetzt hat er die Alpen.",
     "do": ["item:spitze:1", "flag:mast_ab", "xp:50", "time:40"],
     "options": [{"text": "Schnell weg."}]
   },
   "weg": {
-    "text": "Vier Löcher im Dach. Es regnet hinein, wenn es regnet.",
+    "text": "Vier Löcher im Dach und ein Skelett mit neuer Aussicht.",
     "options": [{"text": "Wieder hinunter."}]
   }
 }

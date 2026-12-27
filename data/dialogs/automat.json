@@ -1,6 +1,6 @@
 {
   "start": {
-    "text": "Der Automat spuckt dir einen Zettel vor die Füße: „IHRE NUMMER: 4.117.203. ES IST NUR EINER VOR IHNEN.“ Darunter kleiner: „(jeweils).“",
+    "text": "Der Automat spuckt dir einen Zettel vor die Füße: „IHR GRAB: NUMMER 4.117.203. ES LIEGT NUR EINER VOR IHNEN.“ Darunter kleiner: „(jeweils).“",
     "options": [
       {"text": "Wie lange dauert das?", "do": ["quest:nummer:active"], "to": "dauer"},
       {
@@ -10,14 +10,14 @@
           "flag:tritt",
           "item:pfandbon:9",
           "karma:-1",
-          "say:Es klimpert. Offenbar haben andere vor dir Bons in den Schlitz gesteckt, um sich Hoffnung zu kaufen."
+          "say:Es klimpert. Offenbar haben andere vor dir Bons in den Schlitz gesteckt, um früher dranzukommen. Für ein Grab. Es war wohl ein langer Winter."
         ]
       },
       {"text": "Einstecken.", "do": ["quest:nummer:active"]}
     ]
   },
   "dauer": {
-    "text": "Der Automat rechnet. Auf dem Display dreht sich ein Kreis, dann ein zweiter Kreis, der auf den ersten wartet. „BITTE BRINGEN SIE ETWAS ZU LESEN MIT.“",
+    "text": "Der Automat mustert dich von oben bis unten. „VORAUSSICHTLICH VIERZIG JAHRE. BEI IHREM LEBENSWANDEL: ACHT TAGE. BITTE SETZEN. WER UMFÄLLT, BEHÄLT SEINEN PLATZ.“",
     "options": [{"text": "Verstehe."}]
   }
 }

@@ -1,7 +1,7 @@
 {
   "_start": [{"if": ["!wahrheit"], "to": "start"}, {"if": ["dry:1"], "to": "trocken"}, {"if": [], "to": "wieder"}],
   "start": {
-    "text": "Maier klopft gegen die Pumpe, und sie klopft zurück. „Sie sind das Los, oder? Glückwunsch. Beileid.“",
+    "text": "Maier klopft gegen die Pumpe, und sie klopft zurück. „Sie sind das Los, oder? Glückwunsch. Beileid. Darf ich Ihre Stiefel haben, wenn es schiefgeht? Der Letzte hatte achtunddreißig, das drückt.“",
     "options": [
       {"text": "Wie lange reicht das Wasser wirklich?", "to": "wasser"},
       {"text": "Was ist mit der Pumpe?", "to": "pumpe"},
@@ -10,14 +10,14 @@
     ]
   },
   "pumpe": {
-    "text": "„Der geht es gut. Sie hat nur nichts zu tun. SPATZ dreht oben am Schieber, und hier unten pumpen wir Luft und gute Vorsätze.“",
+    "text": "„Der geht es gut. In Pumpe eins hat’s den Huber gezogen, in Pumpe zwei den Huber, der den Huber rausholen wollte. Die drei hat noch keinen. Ich glaub, sie ist einsam.“",
     "options": [
       {"text": "Wie lange reicht das Wasser?", "to": "wasser"},
       {"text": "Haben Sie einen Rat für draußen?", "to": "rat"}
     ]
   },
   "rat": {
-    "text": "„Schießen Sie auf die Beine, wenn etwas schnell ist. Auf den Kopf, wenn es zielt. Und auf das Netzteil, wenn es Ihnen Broschüren anbietet.“ Er drückt dir etwas in die Hand. „Und essen Sie was.“",
+    "text": "„Schießen Sie auf die Beine, wenn etwas schnell ist. Auf den Kopf, wenn es zielt. Und wenn Ihnen einer Wurst schenkt, zählen Sie vorher seine Familie.“ Er drückt dir etwas in die Hand. „Das hier ist Schwein. Glaub ich. Es hat gegrunzt.“",
     "options": [
       {"text": "Danke.", "if": ["!maier_vesper"], "do": ["flag:maier_vesper", "item:vesper:1"]},
       {"text": "Danke, schon gegessen.", "if": ["maier_vesper"]},
@@ -32,20 +32,20 @@
     ]
   },
   "acht": {
-    "text": "„Acht.“ Er zeigt dir den Messstab. Er hat ihn abgesägt, damit es nach mehr aussieht. „Danach fängt es bei denen an, die am wenigsten klagen. Bei mir, zum Beispiel.“\n\n„Ich sag das nicht, damit Sie sich schlecht fühlen. Ich sag es, damit Sie zügig gehen.“",
+    "text": "„Acht.“ Er zeigt dir den Messstab. Er hat ihn abgesägt, damit es nach mehr aussieht. „Danach fängt es bei den Alten an. Die trocknen am schnellsten, die sind schon halb fertig. Bei mir, zum Beispiel.“\n\n„Ich sag das nicht, damit Sie sich schlecht fühlen. Ich sag es, damit Sie zügig gehen.“",
     "do": ["flag:wahrheit", "quest:wahrheit:active", "xp:25"],
     "options": [{"text": "Ich beeile mich."}, {"text": "Warum sagen Sie es niemandem?", "to": "niemand"}]
   },
   "niemand": {
-    "text": "„Hab ich. Dem Praktikum. Es hat mitgeschrieben und dann gefragt, wie man ‚Panik‘ schreibt.“",
+    "text": "„Hab ich. Dem Doktor. Der hat genickt und angefangen, die Kinder zu wiegen.“ Er schüttelt den Kopf. „Für die Ration, sagt er. Ich hoff’s.“",
     "options": [{"text": "Bis dann, Maier."}]
   },
   "wieder": {
-    "text": "„Der Pegel fällt. Ich fall auch, aber langsamer.“ Er grinst. „Laufen Sie. Aber laufen Sie gescheit.“",
+    "text": "„Der Pegel fällt. Ich fall auch, aber langsamer.“ Er grinst. „Laufen Sie. Aber laufen Sie gescheit. Leichen haben wir selber.“",
     "options": [{"text": "Haben Sie noch einen Rat?", "to": "rat"}, {"text": "Bis dann."}]
   },
   "trocken": {
-    "text": "Maiers Lippen sind weiß. „Seit gestern kommt nichts mehr. Ich hab meine Ration dem Kind vom Bett sieben gegeben. Sagen Sie es nicht der Schäuffele, das gibt eine Umbuchung.“",
+    "text": "Maiers Lippen sind weiß. „Seit gestern kommt nichts mehr. Ich hab meine Ration dem Kind vom Bett sieben gegeben. Und ich hab mir einen Sarg ausgesucht. Den mit der Wäsche drauf. Der riecht frisch.“",
     "options": [
       {
         "text": "Trinken Sie das.",

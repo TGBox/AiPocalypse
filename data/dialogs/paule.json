@@ -1,50 +1,50 @@
 {
   "_start": [{"if": ["!paule_kennt"], "to": "start"}, {"if": [], "to": "wieder"}],
   "start": {
-    "text": "„Pfand-Paule, angenehm! Alles hier hatte schon einen Besitzer, und keiner hat sich beschwert. Suchst du was Bestimmtes oder was Verbotenes?“",
+    "text": "„Pfand-Paule, angenehm! Alles hier hatte schon einen Besitzer, und keiner hat sich beschwert! Suchst du was Bestimmtes, oder probierst du an, was gerade noch warm ist?“",
     "do": ["flag:paule_kennt"],
     "options": [
       {"text": "Zeig mir deine Ware.", "do": ["trade:paule"]},
-      {"text": "Ich brauche eine Lebensbescheinigung.", "to": "leben"},
+      {"text": "Ich brauche einen Totenschein. Unseren.", "to": "leben"},
       {"text": "Wer hat hier das Sagen?", "to": "sagen"},
       {"text": "Später."}
     ]
   },
   "wieder": {
-    "text": "„Da ist ja mein Lieblingsgesicht mit Geldbeutel!“",
+    "text": "„Da ist ja mein Lieblingsgesicht! Und noch alles dran! Falls sich das ändert: Ich zahl für Ohren einen Bon das Stück.“",
     "options": [
       {"text": "Zeig mir deine Ware.", "do": ["trade:paule"]},
-      {"text": "Ich brauche eine Lebensbescheinigung.", "if": ["!item:antrag"], "to": "leben"},
+      {"text": "Ich brauche einen Totenschein. Unseren.", "if": ["!item:antrag"], "to": "leben"},
       {"text": "Hast du eine Schwanenhalsfeder?", "if": ["quest:dackel:active"], "to": "feder"},
       {"text": "Hast du Neuigkeiten?", "to": "neu"},
       {"text": "Später."}
     ]
   },
   "leben": {
-    "text": "„Rathaus, da rüber. Zieh eine Nummer. Setz dich nicht neben den mit dem Pilz.“ Er beugt sich vor. „Unter uns: Keiner wartet auf seine Nummer. Man wartet, bis man jemanden findet, der eine bessere hat.“",
+    "text": "„Rathaus, da rüber. Da sitzen sie und warten auf ein Grab. Zieh eine Nummer und setz dich neben einen, der noch schwitzt.“ Er beugt sich vor. „Unter uns: Die Hälfte da drin ist längst durch. Aber sag’s denen nicht, sonst wird die Schlange kürzer, und dann gibt’s Streit.“",
     "options": [{"text": "Merk ich mir.", "do": ["place:rathaus"]}, {"text": "Und wer hat das Sagen?", "to": "sagen"}]
   },
   "sagen": {
-    "text": "„Kommt drauf an, wen du fragst. Das Münster gehört den Steckerziehern, das Wasser und die Wurst gehören unten im Fischerviertel zwei Leuten, die sich hassen, und das Stadthaus da drüben gehört SPATZ. Der Rest gehört dem Kehrwart. Also dem Laub.“",
+    "text": "„Kommt drauf an, wen du fragst. Das Münster gehört den Steckerziehern, das Fischerviertel gehört zwei Leuten, die sich hassen, und einer davon macht Wurst. Das Stadthaus da drüben gehört SPATZ. Der Platz gehört dem Kehrwart. Und alles, was liegen bleibt, gehört mir.“",
     "options": [
       {"text": "Wo ist das Fischerviertel?", "do": ["place:fischer"], "to": "sagen2"},
       {"text": "Zeig mir deine Ware.", "do": ["trade:paule"]}
     ]
   },
   "sagen2": {
-    "text": "„Immer bergab, bis die Füße nass sind. Dann einen Schritt zurück.“",
+    "text": "„Immer bergab, bis die Füße nass sind. Wenn dich dann was am Knöchel packt, das ist nur der alte Vogt. Tritt drauf, das kennt er.“",
     "options": [{"text": "Zeig mir deine Ware.", "do": ["trade:paule"]}, {"text": "Danke."}]
   },
   "feder": {
-    "text": "„Eine Schwanenhalsfeder! Letzte Woche hab ich noch gesagt, dafür gibt es keinen Markt. Und heute bist du ein Markt.“",
+    "text": "„Eine Schwanenhalsfeder! Letzte Woche lag die noch in einem Dackel, und der Dackel lag in einem Herrn. Lange Geschichte. Kurzer Herr.“",
     "options": [{"text": "Dann zeig her.", "do": ["trade:paule"]}]
   },
   "neu": {
-    "text": "„Barcelona schuldet uns zwölf Meter. Steht so in der Bibel, jedenfalls in der vom Münster. Und bei der Metzgerinnung staubt neuerdings die Wurst. Mehr kostet extra.“",
+    "text": "„Beim Metzger Bläse fehlen seit dem Winter Särge vom Alten Friedhof. Die Särge, wohlgemerkt. Die Leute hat er dagelassen, ordentlich gestapelt. Mehr kostet extra.“",
     "options": [{"text": "Hier sind fünf Bons.", "price": 5, "to": "neu2"}, {"text": "Reicht mir."}]
   },
   "neu2": {
-    "text": "„In dem weißen Haus sitzt eine Empfangsdame mit einem Bildschirm als Gesicht. Wenn du da durchwillst: Der Ausweis öffnet die Schleuse. Der Wachmann hat keinen. Sie hat einen. In der Schublade. Von mir hast du das nicht.“",
-    "options": [{"text": "Von wem denn sonst?", "do": ["xp:10"]}]
+    "text": "„In dem weißen Haus sitzt eine Empfangsdame mit einem Bildschirm als Gesicht. Sie fragt dich, ob du offen oder geschlossen aufgebahrt werden willst. Sag nichts. Der Letzte hat ‚weiß nicht‘ gesagt, da haben sie halb und halb gemacht. In ihrer Schublade liegt der Ausweis für unten.“",
+    "options": [{"text": "Halb und halb?", "do": ["xp:10"]}]
   }
 }
