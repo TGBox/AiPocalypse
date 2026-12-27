@@ -21,6 +21,8 @@ const LIGHTS: Dictionary = {
 	"display": Color(1.0, 0.4, 0.25), "lift": Color(0.8, 0.9, 1.0), "vending": Color(0.9, 0.5, 0.4),
 }
 
+static var windows_lit: bool = false
+
 var kind: String = ""
 var cell: Vector2i = Vector2i.ZERO
 var object: Dictionary = {}
@@ -290,7 +292,9 @@ func _draw_house(tone: float) -> void:
 		for floor_height: float in [33.0, 54.0]:
 			if along % 2 == 0:
 				var roll: float = Painter.noise(cell, int(floor_height) + side)
-				var glass: Color = Color(0.93, 0.70, 0.32) if roll > 0.86 else Color(0.09, 0.11, 0.13)
+				var glass: Color = Color(0.09, 0.11, 0.13)
+				if roll > 0.86 or windows_lit and roll > 0.62:
+					glass = Color(2.6, 1.7, 0.75) if windows_lit else Color(0.93, 0.70, 0.32)
 				Painter.panel(self, Vector2.ZERO, on_left, 0.18, 0.82, floor_height - 1, floor_height + 16, trim)
 				Painter.panel(self, Vector2.ZERO, on_left, 0.25, 0.75, floor_height + 1, floor_height + 14, glass.darkened(shade * 0.6))
 				draw_line(Painter.face(Vector2.ZERO, on_left, 0.5, floor_height), Painter.face(Vector2.ZERO, on_left, 0.5, floor_height + 14), trim, 1.0)

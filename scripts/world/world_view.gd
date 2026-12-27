@@ -7,6 +7,13 @@ extends SubViewportContainer
 const PIXEL_SIZE: int = 2
 const FADE_ALPHA: float = 0.28
 const MAX_STAINS: int = 80
+const NIGHT: Color = Color(0.34, 0.42, 0.72)
+const SUNSET: Color = Color(1.08, 0.70, 0.48)
+## What the weather does to the light.
+const SKY_COLORS: Dictionary = {
+	"regen": Color(0.80, 0.86, 0.92), "gewitter": Color(0.62, 0.69, 0.80), "nebel": Color(0.90, 0.93, 0.92),
+	"asche": Color(0.88, 0.80, 0.74), "klar": Color(1.06, 1.04, 0.98),
+}
 const HOVER_LIGHT: Color = Color(1.5, 1.4, 1.15)
 
 var map: HexMap = null
@@ -28,13 +35,17 @@ var _ground: Ground = Ground.new()
 var _marks: Node2D = Node2D.new()
 var _actors: Node2D = Node2D.new()
 var _effects: EffectLayer = EffectLayer.new()
+var _weather: WeatherLayer = WeatherLayer.new()
 var _camera: Camera2D = Camera2D.new()
 var _tint: CanvasModulate = CanvasModulate.new()
 var _hero_light: PointLight2D = PointLight2D.new()
 var _props: Dictionary = {}
 var _views: Dictionary = {}
+var _fresh: bool = true
 var _glow: GradientTexture2D = GradientTexture2D.new()
 var _shake: float = 0.0
+## Lamps of the town, they only burn when it gets dark.
+var _lamps: Array[PointLight2D] = []
 
 
 func _init() -> void:
@@ -48,12 +59,13 @@ func _init() -> void:
 	add_child(_viewport)
 	_viewport.add_child(_root)
 	_actors.y_sort_enabled = true
-	for node: Node in [_ground, _marks, _actors, _effects, _camera, _tint, _hero_light]:
+	for node: Node in [_ground, _marks, _actors, _effects, _weather, _camera, _tint, _hero_light]:
 		_root.add_child(node)
 	_ground.z_index = -10
 	_marks.z_index = -5
 	_effects.z_index = 50
 	_marks.draw.connect(_draw_marks)
+	_weather.thundered.connect(func() -> void: AudioManager.play("thunder", -5.0))
 	var fade: Gradient = Gradient.new()
 	fade.set_color(0, Color.WHITE)
 	fade.set_color(1, Color(1, 1, 1, 0))
@@ -77,6 +89,8 @@ func show_map(new_map: HexMap, units: Array[Unit]) -> void:
 		child.queue_free()
 	_props.clear()
 	_views.clear()
+	_lamps.clear()
+	_fresh = true
 	route.clear()
 	threats.clear()
 	stains.clear()
@@ -107,6 +121,8 @@ func _add_prop(kind: String, cell: Vector2i, object: Dictionary) -> void:
 		light.texture_scale = 1.3 if kind == "lamp" else 0.7
 		light.position = Vector2(0, -20)
 		prop.add_child(light)
+		if kind == "lamp":
+			_lamps.append(light)
 
 
 func add_unit(unit: Unit) -> void:
@@ -151,21 +167,39 @@ func view_of(unit: Unit) -> UnitView:
 	return _views.get(unit)
 
 
-func set_ambience(hour: int) -> void:
+## Colors the picture. Outside it follows the sun and the weather, inside only the lamps of the map count.
+func set_ambience(minutes: int, weather: String) -> void:
 	var tint: Color = Color(str(map.def.get("tint", "#c9b48c")))
-	var strength: float = 0.75
+	var daylight: float = Atmosphere.daylight(minutes)
 	if map.def.get("dark", false):
-		strength = 0.58
-	elif map.def.get("music", "") == "stadt" or map.id == "burg":
-		if hour < 6 or hour >= 21:
-			tint = tint.lerp(Color(0.45, 0.52, 0.85), 0.6)
-			strength = 0.42
-		elif hour < 8 or hour >= 18:
-			tint = tint.lerp(Color(1.0, 0.62, 0.38), 0.45)
-			strength = 0.62
-	_tint.color = Color(tint.r, tint.g, tint.b) * (strength + 0.25)
-	_tint.color.a = 1.0
-	_hero_light.energy = clampf(1.05 - strength, 0.2, 0.7)
+		tint *= 0.83
+		_hero_light.energy = 0.47
+	elif map.is_outside():
+		tint = (tint * NIGHT * 1.15).lerp(tint, daylight)
+		tint *= Color.WHITE.lerp(SUNSET, Atmosphere.twilight(minutes)) * (SKY_COLORS.get(weather, Color.WHITE) as Color)
+		_hero_light.energy = lerpf(0.75, 0.25, daylight)
+	else:
+		_hero_light.energy = 0.3
+	tint.a = 1.0
+	_tint.color = tint
+	for lamp: PointLight2D in _lamps:
+		lamp.energy = lerpf(1.25, 0.15, daylight) if map.is_outside() else 0.8
+	if _fresh:
+		_weather.jump_to(weather, map.is_outside())
+		_fresh = false
+	_weather.weather = weather
+	_weather.outside = map.is_outside()
+	_light_windows(map.is_outside() and Atmosphere.is_dark(minutes))
+
+
+## Somebody or some timer still turns the lights on in the evening.
+func _light_windows(lit: bool) -> void:
+	if lit == Prop.windows_lit:
+		return
+	Prop.windows_lit = lit
+	for prop: Prop in _props.values():
+		if prop.kind == "house":
+			prop.queue_redraw()
 
 
 # --- Camera and picking -------------------------------------------------------
@@ -256,6 +290,12 @@ func add_impact(unit: Unit, damage: int) -> void:
 	_effects.burst(at, clampi(damage, 3, 16), 70.0, Color(1.0, 0.85, 0.45) if unit.is_machine else Color(0.55, 0.06, 0.04), 0.4, 1.3)
 	if unit.is_machine and not unit.alive():
 		_effects.smoke(at, 8)
+
+
+func add_lightning(unit: Unit) -> void:
+	var at: Vector2 = view_of(unit).position + Vector2(0, -20)
+	_weather.strike(at)
+	_effects.burst(at, 14, 90.0, Color(0.75, 0.88, 1.0), 0.5, 1.6)
 
 
 func add_blast(unit: Unit) -> void:

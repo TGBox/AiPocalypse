@@ -82,6 +82,11 @@
       "{t} sinkt in Zeitlupe zu Boden. Irgendwo setzt eine Geige ein. Der Kopf kommt erst zum zweiten Satz."
     ],
     "start": "Kampf!",
+    "lightning": [
+      "Der Blitz schlägt in {t} ein: {d} Schaden. Es riecht nach Lötzinn und Speck.",
+      "Ein Blitz trifft {t}: {d} Schaden. Die Haare stehen, wo noch welche sind.",
+      "{t} hat die beste Erdung im Umkreis: {d} Schaden vom Himmel."
+    ],
     "your_turn": "Du bist dran.",
     "win": "Es ist still. Nur etwas tropft. {x} Erfahrungspunkte.",
     "leave": "Du verlässt den Kampf.",

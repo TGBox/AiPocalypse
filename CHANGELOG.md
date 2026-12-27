@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.141.0
+
+- 2026-12-27 (3f5db43): feat(world): Tag und Nacht, Wetter und erleuchtete Fenster zeigen
+
 ## SemVer v0.140.0
 
-- 2026-12-27 (f0d5bb6): feat(audio): Regen, Wind und Donner erzeugen
+- 2026-12-27 (fcc9494): feat(audio): Regen, Wind und Donner erzeugen
 
 ## SemVer v0.139.0
 

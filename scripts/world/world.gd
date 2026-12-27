@@ -25,6 +25,8 @@ const RUMOR_CHANCE: float = 0.4
 ## A rest this long mends broken bones. People are practical about it.
 const HEALING_REST: int = 6
 ## Footsteps stay in the background.
+## Walking makes the clock move, one minute after this many cells.
+const CELLS_PER_MINUTE: int = 6
 const STEP_LOUDNESS: float = -13.0
 const TEARING_DAMAGE: int = 14
 const STEP_SOUNDS: Dictionary = {"wood": "step_wood", "dirt": "step_dirt", "metal": "step_metal"}
@@ -56,6 +58,10 @@ var _city_target: String = ""
 var _watched: int = -1
 var _idle_time: float = 0.0
 var _steps: int = 0
+## Cells the hero has walked since the clock last moved.
+var _cells: int = 0
+## The weather that has been announced last.
+var _weather: String = ""
 var _talk: Dictionary = {}
 var _talk_pause: float = 0.0
 var _told: Array[Dictionary] = []
@@ -124,7 +130,6 @@ func enter_map(map_id: String, cell: Vector2i) -> void:
 	view.reveal_around(hero)
 	floats.clear()
 	bar.show()
-	AudioManager.play_music(str(map.def.get("music", "stadt")))
 	mode = Mode.EXPLORE
 	say(str(map.def["name"]) + ".", UiKit.AMBER)
 	refresh()
@@ -269,6 +274,7 @@ func _set_plan_position(plan: String, at: Vector2) -> void:
 func _show_plan(plan: String) -> void:
 	mode = Mode.CITY
 	AudioManager.play_music("stadt" if plan == "city" else "umland")
+	AudioManager.play_weather("", false)
 	_city = CityMap.new(state, state.city_position) if plan == "city" else RegionMap.new(state, state.region_position)
 	_city.arrived.connect(_on_city_arrived)
 	_city.interrupted.connect(_on_encounter)
@@ -392,7 +398,7 @@ func refresh() -> void:
 		return
 	var hero_turn: bool = battle != null and mode == Mode.COMBAT
 	bar.refresh(hero, state, attack_label(), battle != null, hero_turn, armed, sneaking)
-	view.set_ambience(state.hour())
+	_refresh_sky()
 	view.threats = battle.enemies_of(hero) if battle != null else ([] as Array[Unit])
 	floats.wounded = battle.fighters.filter(func(unit: Unit) -> bool: return unit.alive()) if battle != null else ([] as Array[Unit])
 	combat_hud.refresh(battle, hero, hero_turn, attack_mode == "burst")
@@ -402,6 +408,26 @@ func refresh() -> void:
 		var unit_view: UnitView = view.view_of(unit)
 		if unit_view != null:
 			unit_view.selected = battle != null and not battle.finished() and battle.active() == unit
+
+
+## Light, weather, their sounds, and the tune that fits the hour and the danger.
+func _refresh_sky() -> void:
+	var weather: String = Atmosphere.weather(state)
+	view.set_ambience(state.minutes, weather)
+	if mode == Mode.CITY:
+		return
+	var tune: String = str(map.def.get("music", "stadt"))
+	if battle != null:
+		tune = "kampf"
+	elif Atmosphere.is_dark(state.minutes):
+		tune = AudioManager.at_night(tune)
+	AudioManager.play_music(tune)
+	AudioManager.play_weather(weather, map.is_outside())
+	if map.is_outside() and weather != _weather:
+		if _weather != "" or weather != "wolken":
+			var lines: Array = Atmosphere.data(weather)["start"]
+			say(str(lines[_rng.randi_range(0, lines.size() - 1)]))
+		_weather = weather
 
 
 ## Points the tracker at the next step, or at the exit that leads there.
@@ -612,7 +638,7 @@ func _look_for_trouble() -> bool:
 	for unit: Unit in units:
 		if unit.side != Unit.Team.HOSTILE or not unit.alive():
 			continue
-		var reach: int = Rules.spot_distance(unit.perception, sneaking, state.skill("sneak"))
+		var reach: int = Rules.spot_distance(unit.perception, sneaking, state.skill("sneak"), Atmosphere.sight_loss(state) if map.is_outside() else 0)
 		if HexGrid.distance(unit.cell, hero.cell) <= reach and map.sees(unit.cell, hero.cell):
 			spotted = unit
 			break
@@ -826,6 +852,9 @@ func walk(route: Array[Vector2i], run: bool) -> bool:
 		state.cell = hero.cell
 		view.center_on(Vector2(hero.cell))
 		_companions_follow()
+		_cells += 1
+		if _cells % CELLS_PER_MINUTE == 0:
+			advance_time(1)
 		mode = Mode.EXPLORE
 		if _look_for_trouble():
 			return false
@@ -1356,11 +1385,23 @@ func start_battle(group: String, first: Unit) -> void:
 	_alarmed.clear()
 	battle = Battle.new(map, hero, fighting, watching)
 	battle.difficulty = state.difficulty
+	_apply_sky_to_battle()
 	battle.start(first if first != null else hero)
 	armed = false
 	AudioManager.play("alarm")
 	say(_texts["combat"]["start"], UiKit.RED)
 	_next_turn()
+
+
+func _apply_sky_to_battle() -> void:
+	if not map.is_outside():
+		return
+	var weather: Dictionary = Atmosphere.data(Atmosphere.weather(state))
+	battle.haze = int(weather["aim"])
+	battle.darkness = Atmosphere.DARK_PENALTY if Atmosphere.is_dark(state.minutes) else 0
+	battle.lightning = int(weather.get("lightning", 0))
+	if battle.haze + battle.darkness > 0:
+		say("%s: Schüsse über %d Felder treffen um %d Prozent schlechter.%s" % [Atmosphere.describe(state), Battle.CLEAR_DISTANCE, battle.haze + battle.darkness, " Neben einer Laterne nur um %d." % battle.haze if battle.darkness > 0 else ""], UiKit.AMBER)
 
 
 func _attack_from_peace(target: Unit) -> void:
@@ -1486,6 +1527,9 @@ func _show_events() -> void:
 	var words: Dictionary = Content.load_file("wounds")
 	for event: Dictionary in battle.events:
 		var unit: Unit = event["unit"]
+		if event["kind"] == "lightning":
+			_show_lightning(unit, event["amount"])
+			continue
 		if event["kind"] == "stand":
 			say(str(words["stand_up"]).format({"t": unit.name}))
 			continue
@@ -1496,6 +1540,16 @@ func _show_events() -> void:
 		if not unit.alive():
 			_kill(unit, unit if unit.side == Unit.Team.PARTY else hero, false)
 	battle.events.clear()
+
+
+func _show_lightning(unit: Unit, damage: int) -> void:
+	var lines: Array = _texts["combat"]["lightning"]
+	say(str(lines[_rng.randi_range(0, lines.size() - 1)]).format({"t": unit.name, "d": damage}), UiKit.AMBER)
+	view.add_lightning(unit)
+	AudioManager.play("thunder")
+	floats.add(unit, "−%d" % damage, UiKit.RED, 1.3)
+	if not unit.alive():
+		_kill(unit, unit if unit.side == Unit.Team.PARTY else hero, false)
 
 
 func _computer_turn(unit: Unit) -> void:
