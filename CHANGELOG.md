@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.73.0
+
+- 2026-12-27 (f4c9b19): feat(ui): Kampfanzeige mit Gegnerliste, Trefferchance und Richtungspfeilen
+
 ## SemVer v0.72.0
 
-- 2026-12-27 (4573df4): feat(ui): Namen aller Dinge und Lebensbalken Ã¼ber den KÃ¶pfen
+- 2026-12-27 (40291ed): feat(ui): Namen aller Dinge und Lebensbalken Ã¼ber den KÃ¶pfen
 
 ## SemVer v0.71.0
 
