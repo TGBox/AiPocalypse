@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.80.0
+
+- 2026-12-27 (bb8f978): feat(ui): Stadtplan nennt die Dauer jedes Weges
+
 ## SemVer v0.79.0
 
-- 2026-12-27 (5b49976): feat(ui): LautstÃ¤rke fÃ¼r GerÃ¤usche und Musik einstellen
+- 2026-12-27 (f1b46b6): feat(ui): LautstÃ¤rke fÃ¼r GerÃ¤usche und Musik einstellen
 
 ## SemVer v0.78.0
 
