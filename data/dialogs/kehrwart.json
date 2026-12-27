@@ -6,12 +6,12 @@
     {"if": [], "to": "start"}
   ],
   "start": {
-    "text": "Ein Turm aus orangefarbenem Blech dreht sich zu dir. Die Bürsten stehen still. Das ist schlimmer. „BÜRGER. DIE KEHRWOCHE DIESER HAUSGEMEINSCHAFT IST ÜBERFÄLLIG SEIT VIERTAUSENDUNDVIER WOCHEN.“",
+    "text": "Ein Turm aus orangefarbenem Blech dreht sich zu dir. In den Bürsten hängt ein Hosenträger. „BÜRGER. DIESER PLATZ IST SEIT VIERTAUSENDUNDVIER WOCHEN UNGEKEHRT. ES LIEGEN ÜBERALL LEUTE HERUM.“",
     "options": [
       {"text": "Ich wohne hier nicht.", "to": "egal"},
-      {"text": "Ich hole sie nach.", "do": ["quest:kehrwoche:active"], "to": "auftrag"},
+      {"text": "Ich räume auf.", "do": ["quest:kehrwoche:active"], "to": "auftrag"},
       {
-        "text": "Laut Hausordnung ist die Kehrwoche bei Weltuntergang ausgesetzt.",
+        "text": "Es herrscht Weltuntergang. Bei höherer Gewalt ruht die Kehrwoche.",
         "skill": "office",
         "min": 45,
         "to": "amt"
@@ -21,7 +21,7 @@
     ]
   },
   "egal": {
-    "text": "„WOHNEN IST EIN ZUSTAND. SCHMUTZ IST EINE TATSACHE.“",
+    "text": "„DAS SAGTE DER MIT DEN HOSENTRÄGERN AUCH.“",
     "options": [
       {"text": "Dann kehre ich.", "do": ["quest:kehrwoche:active"], "to": "auftrag"},
       {"text": "Nein.", "to": "streit"},
@@ -29,15 +29,15 @@
     ]
   },
   "auftrag": {
-    "text": "„FÜNF LAUBHAUFEN. ZWISCHEN DEN PLATTEN AUCH. ICH SEHE ALLES. ICH HABE NICHTS ANDERES.“",
+    "text": "„FÜNF HAUFEN. LAUB OBEN. FRAGEN SIE NICHT, WAS UNTEN IST. ICH HABE GEFRAGT. ICH SCHLAFE SEITDEM SCHLECHT. ICH SCHLAFE GAR NICHT. ICH BIN EINE KEHRMASCHINE.“",
     "options": [{"text": "Ich fange an."}]
   },
   "warten": {
-    "text": "„NOCH NICHT SAUBER. ICH HABE EIN BILD VON FRÜHER. SO SOLL ES WERDEN.“ Auf dem Bild ist ein leerer Platz. Man erkennt nicht, ob vor oder nach der Katastrophe.",
+    "text": "„NOCH NICHT SAUBER. EIN HAUFEN HAT GEWINKT. ICH SEHE ALLES. ICH HABE NICHTS ANDERES.“",
     "options": [
       {"text": "Ich mache weiter."},
       {
-        "text": "Laut Hausordnung ist die Kehrwoche bei Weltuntergang ausgesetzt.",
+        "text": "Es herrscht Weltuntergang. Bei höherer Gewalt ruht die Kehrwoche.",
         "skill": "office",
         "min": 45,
         "to": "amt"
@@ -46,23 +46,23 @@
     ]
   },
   "amt": {
-    "text": "Lange surrt es im Innern. „PARAGRAF ELF, ABSATZ DREI. HÖHERE GEWALT.“ Die Bürsten sinken. „DANN WAR ICH DIE GANZE ZEIT. IM RECHT. AUF URLAUB.“\n\n„WAS MACHT MAN DA.“",
+    "text": "Lange surrt es im Innern. „HÖHERE GEWALT.“ Die Bürsten sinken. „DANN HÄTTE ICH SIE LIEGEN LASSEN DÜRFEN. DIE GANZE ZEIT. ICH HABE SIE ALLE NACH GRÖSSE SORTIERT.“\n\n„WAS MACHT MAN. WENN MAN NICHT AUFRÄUMT.“",
     "do": ["quest:kehrwoche:done", "xp:60", "flag:kehrwart_frei"],
     "options": [
       {
-        "text": "Man schaut sich etwas an, das man nicht putzen muss.",
+        "text": "Man schaut sich etwas an, das noch lebt.",
         "do": [
           "karma:4",
           "item:laubblaeser:1",
           "item:akku:3",
-          "say:Der Kehrwart rollt an den Rand des Platzes und betrachtet die Wolken. Seinen Laubbläser hat er dir dagelassen."
+          "say:Der Kehrwart rollt an den Rand des Platzes und betrachtet eine Schnecke. Seinen Laubbläser hat er dir dagelassen."
         ]
       },
       {"text": "Das findest du heraus.", "do": ["item:laubblaeser:1", "item:akku:3"]}
     ]
   },
   "sauber": {
-    "text": "Der Kehrwart fährt den ganzen Platz ab. Zweimal. Dann hält er vor dir an und schweigt. Eine Klappe geht auf. „ES IST. SAUBER.“ Etwas in ihm knackt. „ES WAR NOCH NIE SAUBER.“",
+    "text": "Der Kehrwart fährt den ganzen Platz ab. Zweimal. Dann hält er vor dir an und schweigt. Eine Klappe geht auf. „ES IST. SAUBER.“ Etwas in ihm knackt. „KEINER LIEGT MEHR. NICHT MAL IN TEILEN.“",
     "options": [
       {
         "text": "Gern geschehen.",
@@ -80,18 +80,18 @@
     ]
   },
   "fertig": {
-    "text": "„ICH SCHAUE DEN BODEN AN. DER BODEN SCHAUT ZURÜCK. WIR SIND ZUFRIEDEN.“",
-    "options": [{"text": "Schön für euch."}]
+    "text": "„ICH SCHAUE DEN BODEN AN. DER BODEN SCHAUT NICHT MEHR ZURÜCK. DAS IST GUT.“",
+    "options": [{"text": "Schön für dich."}]
   },
   "streit": {
-    "text": "„BELEIDIGUNG EINER REINIGUNGSKRAFT.“ Die Bürsten laufen an. „SIE SIND JETZT. EIN FLECK.“",
+    "text": "„BELEIDIGUNG.“ Die Bürsten laufen an. Der Hosenträger schnalzt. „SIE SIND JETZT. EIN FLECK.“",
     "options": [
       {"text": "Kämpfen.", "do": ["fight:kehrwart"]},
       {"text": "War nicht so gemeint!", "skill": "speech", "min": 40, "to": "warten2"}
     ]
   },
   "warten2": {
-    "text": "Die Bürsten werden langsamer. „DANN BEWEISEN SIE ES. FÜNF HAUFEN.“",
+    "text": "Die Bürsten werden langsamer. „DANN BEWEISEN SIE ES. FÜNF HAUFEN. ODER SIE WERDEN DER SECHSTE.“",
     "do": ["quest:kehrwoche:active"],
     "options": [{"text": "Fünf Haufen. Verstanden."}]
   }

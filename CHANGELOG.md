@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.49.0
+
+- 2026-12-27 (63f1403): feat(dialog): MÃ¼nsterplatz-GesprÃ¤che makaber neu geschrieben
+
 ## SemVer v0.48.0
 
-- 2026-12-27 (32dee32): feat(dialog): Wilhelmsburg-GesprÃ¤che makaber neu geschrieben
+- 2026-12-27 (d3c4e4c): feat(dialog): Wilhelmsburg-GesprÃ¤che makaber neu geschrieben
 
 ## SemVer v0.47.0
 
