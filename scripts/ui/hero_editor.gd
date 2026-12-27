@@ -12,6 +12,7 @@ const HAIRS: Array[String] = ["#1f1813", "#4a3826", "#6b2f1c", "#c99a4a", "#c9c6
 
 var _choice: Dictionary = {}
 var _page: Control = null
+var _difficulty: String = Rules.DEFAULT_DIFFICULTY
 
 
 func _init() -> void:
@@ -48,7 +49,18 @@ func _show_prepared() -> void:
 	var footer: HBoxContainer = UiKit.row(12)
 	footer.add_child(UiKit.button("Zurück", func() -> void: cancelled.emit()))
 	footer.add_child(UiKit.button("Eigene Figur anlegen", _show_custom))
+	column.add_child(_difficulty_row())
 	column.add_child(footer)
+
+
+func _difficulty_row() -> DifficultyPicker:
+	return DifficultyPicker.new(_difficulty, func(id: String) -> void: _difficulty = id)
+
+
+func _send(hero: Dictionary) -> void:
+	var choice: Dictionary = hero.duplicate()
+	choice["difficulty"] = _difficulty
+	hero_ready.emit(choice)
 
 
 func _card(hero: Dictionary) -> Control:
@@ -76,7 +88,7 @@ func _card(hero: Dictionary) -> Control:
 	var gap: Control = Control.new()
 	gap.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	column.add_child(gap)
-	column.add_child(UiKit.button("Losschicken", func() -> void: hero_ready.emit(hero)))
+	column.add_child(UiKit.button("Losschicken", _send.bind(hero)))
 	return screen
 
 
@@ -93,9 +105,10 @@ func _show_custom() -> void:
 	_fill_identity(GameWindow.add_monitor(columns, 1.05))
 	_fill_tags(GameWindow.add_monitor(columns, 0.95))
 	_fill_traits(GameWindow.add_monitor(columns, 1.15))
+	column.add_child(_difficulty_row())
 	var footer: HBoxContainer = UiKit.row(12)
 	footer.add_child(UiKit.button("Zurück", _show_prepared))
-	var start: Button = UiKit.button("Losschicken", func() -> void: hero_ready.emit(_choice))
+	var start: Button = UiKit.button("Losschicken", _send.bind(_choice))
 	start.disabled = _points_left() != 0 or (_choice["tags"] as Array).size() != Rules.TAG_COUNT
 	footer.add_child(start)
 	if start.disabled:

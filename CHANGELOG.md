@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.133.0
+
+- 2026-12-27 (50276d8): feat(ui): Schwierigkeitsgrad beim Start und im MenÃ¼ wÃ¤hlen
+
 ## SemVer v0.132.0
 
-- 2026-12-27 (6a69bc8): feat(core): Makabre Wunden, Blutungen und bleibende Verletzungen
+- 2026-12-27 (e347391): feat(core): Makabre Wunden, Blutungen und bleibende Verletzungen
 
 ## SemVer v0.131.0
 

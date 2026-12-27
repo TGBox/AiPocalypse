@@ -1087,7 +1087,7 @@ func _open_inventory() -> void:
 
 func _open_menu() -> void:
 	var may_save: bool = battle == null and not in_encounter()
-	var window: SystemWindow = SystemWindow.new(may_save, true)
+	var window: SystemWindow = SystemWindow.new(may_save, true, state)
 	window.save_requested.connect(func(slot: int) -> void:
 		save_game(slot)
 		window.refresh())

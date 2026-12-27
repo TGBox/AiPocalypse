@@ -1,7 +1,7 @@
 class_name SystemWindow
 extends GameWindow
 
-## Game menu: save slots, volume, full screen and help.
+## Game menu: save slots, volume, difficulty, full screen and help.
 
 signal save_requested(slot: int)
 signal load_requested(slot: int)
@@ -12,12 +12,14 @@ var _list: VBoxContainer = null
 var _mute: Button = null
 
 
-func _init(can_save: bool, in_game: bool) -> void:
-	super("Menü" if in_game else "Spielstand laden", Vector2(960, 600))
+func _init(can_save: bool, in_game: bool, state: GameState = null) -> void:
+	super("Menü" if in_game else "Spielstand laden", Vector2(960, 640))
 	_can_save = can_save
 	_list = add_monitor(content)
 	refresh()
 	content.add_child(_volume_row())
+	if state != null:
+		content.add_child(DifficultyPicker.new(state.difficulty, func(id: String) -> void: state.difficulty = id))
 	var footer: HBoxContainer = UiKit.row()
 	content.add_child(footer)
 	footer.add_child(UiKit.button("Vollbild (F11)", func() -> void: ScreenModeController.toggle_fullscreen()))
