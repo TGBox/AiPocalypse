@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.26.0
+
+- 2026-12-27 (bdcaef5): feat(ui): GesprÃ¤che mit sprechenden PortrÃ¤ts fÃ¼hren
+
 ## SemVer v0.25.0
 
-- 2026-12-27 (e918edf): feat(ui): RechtsklickmenÃ¼ ergÃ¤nzen
+- 2026-12-27 (1f8356c): feat(ui): RechtsklickmenÃ¼ ergÃ¤nzen
 
 ## SemVer v0.24.0
 
