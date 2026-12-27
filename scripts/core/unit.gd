@@ -10,9 +10,12 @@ var type: String = ""
 var name: String = ""
 var side: Team = Team.NEUTRAL
 var group: String = ""
+var faction: String = ""
 var dialog: String = ""
 var is_hero: bool = false
 var is_machine: bool = false
+## Fights on the side of the hero for once, but does not come along.
+var is_guest: bool = false
 var cell: Vector2i = Vector2i.ZERO
 var home: Vector2i = Vector2i.ZERO
 var facing: int = 0
@@ -38,6 +41,8 @@ var loaded: int = 0
 var reload_cost: int = Rules.RELOAD_COST
 var wanders: bool = false
 var flees: bool = false
+## Share of life below which somebody who flees starts running.
+var flee_share: float = 0.25
 var xp: int = 0
 var loot: Dictionary = {}
 
@@ -45,6 +50,15 @@ var arms_crippled: bool = false
 var legs_crippled: bool = false
 var blinded: bool = false
 var turns_lost: int = 0
+## Turns that still cost life because something drips.
+var bleeding: int = 0
+## Lying on the ground, has to get up first.
+var down: bool = false
+## Action points missing at the start of the next turn.
+var stunned_ap: int = 0
+var lost_weapon: String = ""
+## Damage to everybody next to this unit when it breaks.
+var explodes: int = 0
 
 
 static func from_type(unit_type: String) -> Unit:
@@ -53,6 +67,7 @@ static func from_type(unit_type: String) -> Unit:
 	unit.type = unit_type
 	unit.name = data.get("name", unit_type)
 	unit.dialog = data.get("dialog", "")
+	unit.faction = data.get("faction", "")
 	unit.is_machine = data.get("machine", false)
 	unit.look = data.get("look", {})
 	unit.barks = data.get("barks", [])
@@ -70,6 +85,7 @@ static func from_type(unit_type: String) -> Unit:
 	unit.flees = data.get("flees", false)
 	unit.xp = int(data.get("xp", 0))
 	unit.loot = data.get("loot", {})
+	unit.explodes = int(data.get("explodes", 0))
 	unit.equip(data.get("weapon", "fists"))
 	unit.loaded = int(unit.weapon.get("magazine", 0))
 	return unit
@@ -105,6 +121,12 @@ func reset_conditions() -> void:
 	legs_crippled = false
 	blinded = false
 	turns_lost = 0
+	bleeding = 0
+	down = false
+	stunned_ap = 0
+	if lost_weapon != "":
+		equip(lost_weapon)
+		lost_weapon = ""
 
 
 func face(target: Vector2i) -> void:

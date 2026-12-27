@@ -36,6 +36,14 @@
   },
   "danach": {
     "text": "Krämer hat die Krawatte abgenommen. Er sitzt auf der Aktentasche und schaut den Gleisen nach. „Ich habe einen Einwand“, sagt er. „Ich wollte nur, dass es einmal einer gesagt hat.“",
-    "options": [{"text": "Ich habe es gehört."}]
+    "options": [
+      {"text": "Ich habe es gehört."},
+      {"text": "Wo hat der Vorstand getagt?", "if": ["!quest:null:active", "!quest:null:done"], "to": "wo"}
+    ]
+  },
+  "wo": {
+    "text": "„Im Donautal, ganz oben. Mein Großvater hat immer gesagt, sie seien noch in der Sitzung.“ Er überlegt. „Wenn Sie dort sind, sagen Sie bitte, dass Krämer einen Einwand hatte. Er kommt nur etwas spät.“",
+    "do": ["place:donautal", "quest:null:active"],
+    "options": [{"text": "Das sage ich ihnen."}]
   }
 }

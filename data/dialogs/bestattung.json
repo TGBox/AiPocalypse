@@ -1,0 +1,24 @@
+{
+  "start": {
+    "text": "Am Straßenrand sitzt ein Skelett in einem Liegestuhl. Daneben steckt ein Schild: „Bin gleich dran.“ Es wartet auf eine Pannenhilfe. In seinem Schoß liegt ein Handy, das noch vierzehn Prozent hat und in der Leitung ist.",
+    "options": [
+      {"text": "Das Handy nehmen und zuhören.", "to": "hoeren"},
+      {
+        "text": "Den Kofferraum durchsuchen.",
+        "do": ["item:schrott:2", "item:wundspray:1", "item:akku:2", "time:20"]
+      },
+      {"text": "Weitergehen."}
+    ]
+  },
+  "hoeren": {
+    "text": "„Sie sind auf Platz: zwei“, sagt eine freundliche Stimme. „Bitte legen Sie nicht auf.“ Es klickt. „Sie sind auf Platz: eins.“ Du siehst das Skelett an. Es grinst. Es hat es gewusst.",
+    "options": [
+      {"text": "Mit ihm warten.", "do": ["time:60", "karma:2", "xp:45"], "to": "dran"},
+      {"text": "Auflegen.", "do": ["karma:-1"]}
+    ]
+  },
+  "dran": {
+    "text": "„Pannenhilfe, guten Tag, wie kann ich helfen?“ Du hältst ihm das Handy ans Ohr. Es sagt nichts. „Gern geschehen“, sagt die Stimme nach einer Weile. „Bewerten Sie uns doch.“ Fünf Sterne. Dann geht der Akku aus.",
+    "options": [{"text": "Weitergehen."}]
+  }
+}

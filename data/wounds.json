@@ -1,0 +1,143 @@
+{
+  "parts": {
+    "torso": [
+      {
+        "upto": 50,
+        "factor": 1.5,
+        "do": [],
+        "person": "{t} hört ein Knacken und hofft, dass es das Butterbrot war.",
+        "machine": "In {t} löst sich eine Schraube. Man hört sie noch lange fallen."
+      },
+      {
+        "upto": 80,
+        "factor": 1.8,
+        "do": ["bleed:2"],
+        "person": "{t} hat jetzt ein Loch, durch das es zieht. Und tropft.",
+        "machine": "{t} verliert Öl. Und etwas, das kein Öl ist."
+      },
+      {
+        "upto": 105,
+        "factor": 2.2,
+        "do": ["fall", "bleed:3"],
+        "person": "{t} setzt sich hin, um kurz die eigenen Rippen zu sortieren. Es bleiben zwei übrig.",
+        "machine": "{t} kippt um und druckt im Liegen seine eigene Todesanzeige."
+      },
+      {
+        "upto": 999,
+        "factor": 2.6,
+        "do": ["kill"],
+        "person": "Man kann durch {t} hindurch die Aussicht genießen. {t} genießt sie nicht mehr.",
+        "machine": "{t} öffnet alle Klappen gleichzeitig, wie ein Adventskalender. Hinter der letzten brennt es."
+      }
+    ],
+    "head": [
+      {
+        "upto": 35,
+        "factor": 1.5,
+        "do": ["lose:1"],
+        "person": "{t} sieht drei von dir und grüßt den mittleren.",
+        "machine": "{t} startet neu. Bitte schalten Sie die Leiche nicht aus."
+      },
+      {
+        "upto": 65,
+        "factor": 1.8,
+        "do": ["blind"],
+        "person": "{t} sucht das linke Auge. Es liegt rechts.",
+        "machine": "{t} zeigt ein Testbild. Es ist ein Friedhof."
+      },
+      {
+        "upto": 95,
+        "factor": 2.2,
+        "do": ["blind", "fall", "lose:1"],
+        "person": "{t} vergisst den eigenen Namen, die Adresse und wie man steht.",
+        "machine": "{t} hält sich für einen Toaster und legt sich hin."
+      },
+      {
+        "upto": 999,
+        "factor": 3.0,
+        "do": ["kill"],
+        "person": "Der Kopf von {t} verabschiedet sich. Der Rest winkt ihm noch nach.",
+        "machine": "Der Kopf von {t} fliegt sehr weit. Er meldet unterwegs die Höhe."
+      }
+    ],
+    "arms": [
+      {
+        "upto": 45,
+        "factor": 1.3,
+        "do": ["arms"],
+        "person": "{t} winkt mit dem Arm. Er ist nicht mehr überall befestigt.",
+        "machine": "Der Greifarm von {t} greift nur noch zu Ausreden."
+      },
+      {
+        "upto": 80,
+        "factor": 1.5,
+        "do": ["disarm"],
+        "person": "Die Waffe von {t} fällt zu Boden. Drei Finger halten sie noch fest.",
+        "machine": "{t} lässt die Waffe fallen und hebt stattdessen einen Kranz auf."
+      },
+      {
+        "upto": 999,
+        "factor": 1.8,
+        "do": ["arms", "disarm", "bleed:3"],
+        "person": "{t} hebt den eigenen Arm auf und weiß nicht, in welche Hand damit.",
+        "machine": "Der Arm von {t} arbeitet weiter, aber jetzt freiberuflich."
+      }
+    ],
+    "legs": [
+      {
+        "upto": 35,
+        "factor": 1.3,
+        "do": ["fall"],
+        "person": "{t} stolpert über das eigene Bein. Es lag im Weg.",
+        "machine": "{t} fällt um. Aus dem Beutel rollt jemand."
+      },
+      {
+        "upto": 75,
+        "factor": 1.5,
+        "do": ["legs"],
+        "person": "{t} kommt nur noch halb so schnell voran. Die andere Hälfte liegt dort drüben.",
+        "machine": "Das Fahrwerk von {t} fährt jetzt in zwei Richtungen."
+      },
+      {
+        "upto": 999,
+        "factor": 1.8,
+        "do": ["legs", "fall", "bleed:3"],
+        "person": "{t} ist ab heute eins vierzig. Es war einmal mehr.",
+        "machine": "{t} verliert ein Rad. Das Rad gewinnt."
+      }
+    ],
+    "groin": [
+      {
+        "upto": 45,
+        "factor": 1.4,
+        "do": ["lose:1"],
+        "person": "{t} setzt einen Zug aus. Die Familienplanung auch.",
+        "machine": "Das Netzteil von {t} brummt eine Oktave höher."
+      },
+      {
+        "upto": 80,
+        "factor": 1.6,
+        "do": ["lose:1", "fall"],
+        "person": "{t} geht in die Knie und singt dabei Sopran.",
+        "machine": "{t} schaltet auf Sparbetrieb und liegt dabei."
+      },
+      {
+        "upto": 999,
+        "factor": 2.0,
+        "do": ["lose:2", "bleed:2"],
+        "person": "{t} wird keine Enkel haben. {t} hatte schon zwei. Es ist kompliziert.",
+        "machine": "{t} hat einen Kurzschluss an einer Stelle, über die man nicht spricht."
+      }
+    ]
+  },
+  "names": {"arms": "Arm gebrochen", "legs": "Bein gebrochen", "head": "Sicht getrübt"},
+  "bleeding": [
+    "{t} tropft. {d} Schaden.",
+    "{t} verliert {d} Lebenspunkte und hinterlässt eine deutliche Spur.",
+    "{t} wird blasser. {d} Schaden."
+  ],
+  "bled_out": ["{t} hat alles gegeben. Es liegt auf dem Boden.", "{t} läuft leer. Die Tauben bringen Strohhalme."],
+  "stand_up": "{t} steht wieder auf. Es fehlt nichts Wichtiges.",
+  "injured": "Du bist verletzt: {n}. Rasten, ein Wundspray oder Doktor Schupf helfen.",
+  "blast": "{t} explodiert. Es regnet Klingen, Gras und eine einzelne Socke."
+}

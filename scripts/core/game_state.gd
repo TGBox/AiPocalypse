@@ -14,6 +14,12 @@ const CLAIMED_WATER_DAYS: int = 20
 const DEATHS_PER_DAY: int = 12
 const RESIDENTS: int = 200
 const MIN_RESIDENTS: int = 23
+const REPUTATION_LIMIT: int = 100
+## Standing with a group: below the first they shoot on sight, above the last you belong to them.
+const HATED: int = -30
+const DISLIKED: int = -10
+const LIKED: int = 15
+const FRIEND: int = 35
 
 var hero: Dictionary = {}
 var items: Dictionary = {}
@@ -27,12 +33,35 @@ var map_id: String = START_MAP
 var cell: Vector2i = Vector2i.ZERO
 var place: String = "burg"
 var city_position: Vector2 = Vector2(395, 70)
+var region_position: Vector2 = Vector2(470, 330)
+## Squares of the country that somebody has walked through, as "x,y".
+var explored: Dictionary = {}
 var minutes: int = START_MINUTE
 var residents: int = RESIDENTS
 var dry_days: int = 0
 var karma: int = 0
 var kills: Dictionary = {}
+## Standing with every group of data/factions.json.
+var reputation: Dictionary = {}
+## Things that are simply counted, such as how often somebody has laughed.
+var counters: Dictionary = {}
+## Extra days of water found outside the fortress.
+var water_bonus: int = 0
+## Trust of every companion met so far, 0 to 100.
+var bonds: Dictionary = {}
+## How companions fight: "attack" or "careful".
+var orders: Dictionary = {}
+## Companions who left in anger and the day they did.
+var offended: Dictionary = {}
+## Group that runs the shop currently open. Not saved.
+var trading_with: String = ""
+## Lasting injuries of the hero: "arms", "legs", "head".
+var injuries: Array = []
+## One of Rules.DIFFICULTIES, can be changed at any time.
+var difficulty: String = Rules.DEFAULT_DIFFICULTY
 var finished: bool = false
+## Decides which weather this game gets.
+var weather_seed: int = 0
 ## The quest whose next step is shown on screen.
 var tracked: String = MAIN_QUEST
 ## Everything written down so far: people met and documents read, ids from data/lore.json.
@@ -41,6 +70,7 @@ var lore: Array = []
 
 static func create(choice: Dictionary) -> GameState:
 	var state: GameState = GameState.new()
+	state.difficulty = choice.get("difficulty", Rules.DEFAULT_DIFFICULTY)
 	state.hero = {
 		"name": choice["name"],
 		"attributes": (choice["attributes"] as Dictionary).duplicate(),
@@ -61,6 +91,7 @@ static func create(choice: Dictionary) -> GameState:
 		"dienstpistole": 1, "besen": 1, "warnweste": 1, "muni_klammern": 24,
 		"wundspray": 3, "pfandbon": 25, "vesper": 1,
 	}
+	state.weather_seed = randi()
 	state.hero["hp"] = state.max_hp()
 	state.set_quest("wasser", "active")
 	return state
@@ -206,11 +237,15 @@ func update_hero_unit(unit: Unit) -> void:
 	unit.reload_cost = maxi(1, Rules.RELOAD_COST - bonus("fast_reload"))
 	unit.equip(str(hero["weapon"]) if str(hero["weapon"]) != "" else "fists")
 	unit.loaded = int(hero["loaded"].get(unit.weapon_id, 0))
+	unit.arms_crippled = "arms" in injuries
+	unit.legs_crippled = "legs" in injuries
+	unit.blinded = "head" in injuries
 
 
 ## Writes what combat changed back into the state.
 func store_hero_unit(unit: Unit) -> void:
 	hero["hp"] = unit.hp
+	injuries = Wounds.lasting(unit)
 	if unit.uses_gun():
 		hero["loaded"][unit.weapon_id] = unit.loaded
 	cell = unit.cell
@@ -284,10 +319,12 @@ func consume(id: String) -> String:
 		return ""
 	var parts: PackedStringArray = PackedStringArray([str(data.get("used", ""))])
 	if data.has("heal"):
-		if int(hero["hp"]) >= max_hp() and not data.has("effect"):
+		if int(hero["hp"]) >= max_hp() and injuries.is_empty() and not data.has("effect"):
 			return "Du bist kerngesund. Den Doktor wird das traurig machen."
 		var amount: int = heal(healing(id))
 		parts.append("+%d TP." % amount)
+		if not data.get("food", false) and not injuries.is_empty():
+			parts.append("%s ist wieder zu gebrauchen." % {"arms": "Der Arm", "legs": "Das Bein", "head": "Die Sicht"}[injuries.pop_back()])
 	add_item(id, -1)
 	if data.has("effect"):
 		var message: String = apply(str(data["effect"]))
@@ -300,7 +337,7 @@ func consume(id: String) -> String:
 
 ## Conditions are short texts such as "flag", "!flag", "item:id:2",
 ## "attribute:presence:7", "skill:office:50", "quest:id:done", "karma:20", "with:kerstin",
-## "known:document", "lore:8". Several joined by "|" need only one of them to be true.
+## "known:document", "lore:8", "rep:zunft:15", "num:lachen:5", "bond:hilde:60". Several joined by "|" need only one of them to be true.
 func check(condition: String) -> bool:
 	if "|" in condition:
 		for part_condition: String in condition.split("|"):
@@ -329,6 +366,12 @@ func check(condition: String) -> bool:
 			return part[1] in lore
 		"lore":
 			return documents_known() >= int(part[1])
+		"rep":
+			return standing(part[1]) >= int(part[2])
+		"num":
+			return int(counters.get(part[1], 0)) >= int(part[2])
+		"bond":
+			return Company.trust(self, part[1]) >= int(part[2])
 		"trait":
 			return part[1] in hero["traits"]
 		"day":
@@ -384,6 +427,15 @@ func apply(effect: String) -> String:
 		"karma":
 			karma += int(part[1])
 			return "Dein Leumund %s." % ("steigt" if int(part[1]) > 0 else "sinkt")
+		"rep":
+			return change_standing(part[1], int(part[2]))
+		"add":
+			counters[part[1]] = int(counters.get(part[1], 0)) + int(part[2])
+		"bond":
+			Company.shift(self, part[1], int(part[2]))
+		"water":
+			water_bonus += int(part[1])
+			return "Das Wasser der Burg reicht %s Tage länger." % part[1]
 		"quest":
 			return set_quest(part[1], part[2])
 		"lore":
@@ -392,9 +444,11 @@ func apply(effect: String) -> String:
 		"place":
 			if not part[1] in known_places:
 				known_places.append(part[1])
-				return "Neuer Ort im Stadtplan: %s." % Content.load_file("city")["places"][part[1]]["name"]
+				return "Neuer Ort auf der Karte: %s." % Content.place(part[1])["name"]
 		"heal":
 			heal(max_hp() if part[1] == "full" else int(part[1]))
+			if part[1] == "full":
+				injuries.clear()
 			return "Du fühlst dich besser."
 		"hurt":
 			hero["hp"] = maxi(1, int(hero["hp"]) - int(part[1]))
@@ -468,6 +522,39 @@ func latest_note(notes: Array) -> String:
 	return note
 
 
+# --- Groups -------------------------------------------------------------------
+
+func standing(faction: String) -> int:
+	return int(reputation.get(faction, 0))
+
+
+func standing_title(faction: String) -> String:
+	var title: String = ""
+	for level_data: Dictionary in Content.load_file("factions")["levels"]:
+		if standing(faction) >= int(level_data["from"]):
+			title = level_data["title"]
+	return title
+
+
+func hated_by(faction: String) -> bool:
+	return faction != "" and standing(faction) <= HATED
+
+
+## Whoever helps a group annoys its rival half as much, and the other way round.
+func change_standing(faction: String, amount: int) -> String:
+	var rival: String = Content.faction(faction)["rival"]
+	_shift(faction, amount)
+	_shift(rival, -roundi(amount / 2.0))
+	return "%s: %s (%s). %s: %s." % [
+		Content.faction(faction)["short"], "Ansehen steigt" if amount > 0 else "Ansehen sinkt", standing_title(faction).to_lower(),
+		Content.faction(rival)["short"], "verärgert" if amount > 0 else "schadenfroh",
+	]
+
+
+func _shift(faction: String, amount: int) -> void:
+	reputation[faction] = clampi(standing(faction) + amount, -REPUTATION_LIMIT, REPUTATION_LIMIT)
+
+
 # --- Notebook -----------------------------------------------------------------
 
 ## Writes something down. Returns false if it was known already or does not exist.
@@ -486,7 +573,15 @@ func documents_known() -> int:
 # --- Trading ------------------------------------------------------------------
 
 func buy_price(id: String) -> int:
-	return Rules.buy_price(int(Content.item(id).get("value", 1)), skill("barter"), bonus("discount"))
+	return Rules.buy_price(int(Content.item(id).get("value", 1)), skill("barter"), bonus("discount") + friend_discount())
+
+
+## Friends pay less, people nobody likes pay more.
+func friend_discount() -> int:
+	if trading_with == "":
+		return 0
+	var points: int = standing(trading_with)
+	return 20 if points >= FRIEND else 10 if points >= LIKED else -25 if points <= DISLIKED else 0
 
 
 func sell_price(id: String) -> int:
@@ -514,8 +609,12 @@ func hour() -> int:
 	return floori((minutes % MINUTES_PER_DAY) / 60.0)
 
 
+func is_night() -> bool:
+	return Atmosphere.is_dark(minutes)
+
+
 func water_days_left() -> int:
-	var known: int = REAL_WATER_DAYS if flags.has("wahrheit") or dry_days > 0 else CLAIMED_WATER_DAYS
+	var known: int = water_bonus + REAL_WATER_DAYS if flags.has("wahrheit") or dry_days > 0 else water_bonus + CLAIMED_WATER_DAYS
 	return maxi(0, known - (day() - 1))
 
 
@@ -524,7 +623,7 @@ func pass_time(amount: int) -> int:
 	minutes += amount
 	if flags.has("wasser_fliesst"):
 		return 0
-	var dry_now: int = maxi(0, day() - 1 - REAL_WATER_DAYS)
+	var dry_now: int = maxi(0, day() - 1 - REAL_WATER_DAYS - water_bonus)
 	var before: int = residents
 	while dry_days < dry_now:
 		dry_days += 1
@@ -565,8 +664,12 @@ func to_dict() -> Dictionary:
 		"maps": maps, "shops": shops, "known_places": known_places, "companions": companions,
 		"map_id": map_id, "cell": [cell.x, cell.y], "place": place,
 		"city_position": [city_position.x, city_position.y], "minutes": minutes,
+		"region_position": [region_position.x, region_position.y], "explored": explored,
 		"residents": residents, "dry_days": dry_days, "karma": karma, "kills": kills,
 		"finished": finished, "tracked": tracked, "lore": lore,
+		"reputation": reputation, "counters": counters, "water_bonus": water_bonus,
+		"bonds": bonds, "orders": orders, "offended": offended, "injuries": injuries, "difficulty": difficulty,
+		"weather_seed": weather_seed,
 	}
 
 
@@ -595,4 +698,16 @@ static func from_dict(data: Dictionary) -> GameState:
 	state.finished = data["finished"]
 	state.tracked = data.get("tracked", MAIN_QUEST)
 	state.lore = data.get("lore", [])
+	state.explored = data.get("explored", {})
+	state.reputation = data.get("reputation", {})
+	state.counters = data.get("counters", {})
+	state.bonds = data.get("bonds", {})
+	state.weather_seed = int(data.get("weather_seed", 0))
+	state.orders = data.get("orders", {})
+	state.offended = data.get("offended", {})
+	state.injuries = data.get("injuries", [])
+	state.difficulty = data.get("difficulty", Rules.DEFAULT_DIFFICULTY)
+	state.water_bonus = int(data.get("water_bonus", 0))
+	if data.has("region_position"):
+		state.region_position = Vector2(float(data["region_position"][0]), float(data["region_position"][1]))
 	return state

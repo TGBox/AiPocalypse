@@ -1,0 +1,199 @@
+{
+  "name": "Freistaat Neu-Ulm",
+  "floor": "cobble",
+  "tint": "#b9bfa6",
+  "music": "freistaat",
+  "place": "neu_ulm",
+  "sky": true,
+  "floors": [
+    {"rect": [17, 14, 18, 12], "kind": "grass"},
+    {"rect": [38, 24, 16, 14], "kind": "dirt"},
+    {"rect": [3, 11, 9, 6], "kind": "wood"}
+  ],
+  "entries": {"region": [14, 3], "sued": [28, 37]},
+  "exits": [
+    {"rect": [12, 0, 5, 1], "to": "region"},
+    {"rect": [18, 39, 20, 1], "to": "region"},
+    {"rect": [55, 18, 1, 6], "to": "region"}
+  ],
+  "objects": [
+    {
+      "id": "zollhaustuer",
+      "at": [12, 14],
+      "prop": "door",
+      "name": "Zollhaus",
+      "text": "Eine Tür. Sie weiß, was sie will."
+    },
+    {
+      "id": "aushang_zoll",
+      "at": [14, 10],
+      "prop": "board",
+      "name": "Bekanntmachung des Freistaats",
+      "text": "Mit Wappen, Stempel und einem Fettfleck in Form von Bayern.",
+      "lore": "zoll"
+    },
+    {
+      "id": "zolltresor",
+      "at": [9, 11],
+      "prop": "locker",
+      "name": "Asservatenschrank des Zolls",
+      "text": "Beschlagnahmt: ein Gebiss, neun Urnen (unverzollt), ein Onkel (geringfügig).",
+      "loot": {"zollstempel": 1, "pfandbon": 18, "muni_klammern": 20},
+      "lock": {
+        "skill": "mechanics",
+        "min": 45,
+        "text": "Bayerisches Sicherheitsschloss. Es jodelt, wenn man es falsch dreht."
+      },
+      "karma": -2
+    },
+    {
+      "id": "stamm1",
+      "at": [22, 17],
+      "prop": "corpse",
+      "name": "Der Huber",
+      "text": "Stammtisch, erster Vorsitzender. Tot seit 2098. Der Krug in seiner Hand ist voll, der Rest von ihm leer.",
+      "solid": false,
+      "loot": {"most": 1}
+    },
+    {
+      "id": "stamm2",
+      "at": [22, 19],
+      "prop": "corpse",
+      "name": "Der Meier",
+      "text": "Nur noch ein Schädel mit Hut. Hat drei Schafkopfkarten vor sich. Es wäre ein gutes Blatt gewesen.",
+      "solid": false
+    },
+    {
+      "id": "stamm3",
+      "at": [30, 17],
+      "prop": "corpse",
+      "name": "Die Vroni vom Stammtisch",
+      "text": "Sitzt aufrecht und lächelt. Sie hat aufgehört zu zahlen, aber nie aufgehört zu bestellen.",
+      "solid": false,
+      "loot": {"pfandbon": 4}
+    },
+    {
+      "id": "stamm4",
+      "at": [30, 19],
+      "prop": "corpse",
+      "name": "Der Neue",
+      "text": "Seit 2131 dabei. Man nennt ihn immer noch den Neuen.",
+      "solid": false,
+      "loot": {"kaffee": 1}
+    },
+    {
+      "id": "maibaum",
+      "at": [26, 21],
+      "prop": "plinth",
+      "name": "Maibaum",
+      "text": "Ein Maibaum mit Zunftzeichen: Bäcker, Metzger, Bestatter, Bestatter, Bestatter."
+    },
+    {
+      "id": "hildestuhl",
+      "at": [37, 11],
+      "prop": "sign",
+      "name": "Schild am Klappstuhl",
+      "text": "„Vorsicht, bissige Rentnerin.“ Darunter drei Strichlisten: Tauben, Maschinen, Zeugen Jehovas."
+    },
+    {
+      "id": "ngrab0",
+      "at": [41, 28],
+      "prop": "plinth",
+      "name": "Grabstein mit Zollmarke",
+      "text": "„Franz Lechner. Verzollt am 3. 4. 2140. Bitte Quittung aufbewahren.“ Die Quittung liegt unter einem Stein. Er hat sie aufbewahrt."
+    },
+    {
+      "id": "ngrab1",
+      "at": [44, 28],
+      "prop": "plinth",
+      "name": "Grabstein mit Mahnung",
+      "text": "„Zweite Mahnung.“ Jemand hat ein Kuvert ins Grab gesteckt. Jemand hat zurückgeschrieben: „Kommen Sie es doch holen.“"
+    },
+    {
+      "id": "ngrab2",
+      "at": [50, 28],
+      "prop": "plinth",
+      "name": "Grabstein ohne Namen",
+      "text": "„Ungeklärte Ware.“"
+    },
+    {
+      "id": "ngrab3",
+      "at": [41, 33],
+      "prop": "plinth",
+      "name": "Doppelgrab Gruber",
+      "text": "„Alois Gruber, 2131“ und daneben ein zweiter Hügel ohne Stein. Die Blumen darauf sind frisch und mit Donauwasser gegossen."
+    },
+    {
+      "id": "ngrab4",
+      "at": [47, 33],
+      "prop": "plinth",
+      "name": "Grabstein mit Klingel",
+      "text": "Eine Klingel für Scheintote. Darunter ein Zettel: „Bitte nicht nach 20 Uhr.“"
+    },
+    {
+      "id": "opferkasten",
+      "at": [50, 35],
+      "prop": "chest",
+      "name": "Opferstock",
+      "text": "„Für die Beerdigung derer, die sich keine leisten können.“ Er ist voll. Das spricht für die Leute. Er ist nur mit einem Haken zu. Das spricht für die Leute noch mehr.",
+      "loot": {"pfandbon": 26},
+      "karma": -4
+    },
+    {
+      "id": "schild_ulm",
+      "at": [19, 6],
+      "prop": "sign",
+      "name": "Wegweiser",
+      "text": "„Ulm: 200 Meter. Zivilisation: 200 Meter in die andere Richtung.“ Beide Pfeile zeigen auf denselben Baum."
+    }
+  ],
+  "units": [
+    {"id": "gruber0", "type": "gruber", "at": [7, 12], "group": "freistaat", "facing": 1},
+    {"id": "zoellner0", "type": "zoellner", "at": [14, 7], "group": "freistaat"},
+    {"id": "zoellnerin0", "type": "zoellnerin", "at": [20, 11], "group": "freistaat"},
+    {"id": "resi0", "type": "resi", "at": [26, 18]},
+    {"id": "hilde0", "type": "hilde", "at": [36, 12], "facing": 3}
+  ],
+  "rows": [
+    "~~~~~~~~~~~~=====~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~=====~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~=====~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~=====~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~=====~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "............=====.......................................",
+    "...............................................w........",
+    "........................................................",
+    ".fffffffffxx.....xxfffffffffff..................44444444",
+    "................................................44444444",
+    "..WWWWWWWWWWW...................................44444444",
+    "..Wkk.......W...................................44444444",
+    "..W.........W...................................44444444",
+    "..W..s......W...................................44444444",
+    "..W.nnn...............L.......L.................44444444",
+    "..W.........W.....T.......T.......T.............44444444",
+    "..W.........W.......................333333333...44444444",
+    "..WWWWWWWWWWW..........s.......s....333333333...44444444",
+    ".....................ttt.....ttt....333333333...........",
+    ".....................s.......s......333333333...........",
+    "................L...................333333333...........",
+    "...............w.....s........s.....333333333...........",
+    "..555555555555.......ttt.....tt.....333333333...........",
+    "..555555555555..........................................",
+    "..555555555555........................fffffff..fffffff..",
+    "..555555555555....T.......T.......T...f..............f..",
+    "..555555555555........................f..............f..",
+    "..555555555555........................f..............f..",
+    "..555555555555.....cc.................f..............f..",
+    "..555555555555........................f..............f..",
+    "....................mm...........ccL..f..............f..",
+    "......................................f..............f..",
+    "..1111111111111111....................f..............f..",
+    "..1111111111111111......mm............f..............f..",
+    "..1111111111111111............w.......f..............f..",
+    "..1111111111111111.............w......f..............f..",
+    "..1111111111111111....................f..............f..",
+    "..1111111111111111....................f..............f..",
+    "..1111111111111111......................................",
+    "........................................................"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "start": {
+    "text": "Auf der Autobahn steht ein Stau. Er steht seit siebenundsiebzig Jahren. In jedem Wagen sitzt jemand mit beiden Händen am Lenkrad und schaut nach vorn. Im dritten Wagen läuft noch das Radio: „Auf der A 8 geht es leider nicht weiter.“",
+    "options": [
+      {
+        "text": "Die Autos durchsuchen.",
+        "do": ["item:pfandbon:9", "item:muni_schrot:3", "item:vesper:1", "xp:20", "time:30"],
+        "to": "suchen"
+      },
+      {
+        "text": "Eine Rettungsgasse bilden.",
+        "skill": "mechanics",
+        "min": 45,
+        "do": ["xp:60", "karma:2", "time:90"],
+        "to": "gasse"
+      },
+      {"text": "Weitergehen."}
+    ]
+  },
+  "suchen": {
+    "text": "Im Handschuhfach eines Kombis liegen Patronen, ein Vesper und ein Strafzettel wegen Drängelns. Auf der Rückbank fragt eine Kinderkassette zum elften Mal, ob wir bald da sind.",
+    "options": [{"text": "Ja. Bald."}]
+  },
+  "gasse": {
+    "text": "Du schiebst neun Wagen zur Seite. Es entsteht eine perfekte Rettungsgasse, die erste in der Geschichte dieser Autobahn. Ganz hinten geht nach siebenundsiebzig Jahren ein Blaulicht an, fährt an dir vorbei und verschwindet Richtung Stuttgart. Am Steuer saß niemand, der noch etwas davon hat.",
+    "options": [{"text": "Hinterherwinken.", "do": ["item:wundspray:2"]}]
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "name": "Blautopf im Blautal",
+  "floor": "grass",
+  "tint": "#8fb3a8",
+  "music": "umland",
+  "place": "blautal",
+  "water": "#1f6f9a",
+  "sky": true,
+  "floors": [
+    {"rect": [0, 24, 58, 2], "kind": "dirt"},
+    {"rect": [40, 6, 6, 10], "kind": "slab"},
+    {"rect": [7, 29, 12, 7], "kind": "wood"}
+  ],
+  "entries": {"region": [54, 24]},
+  "exits": [{"rect": [57, 22, 1, 6], "to": "region"}, {"rect": [0, 22, 1, 6], "to": "region"}],
+  "objects": [
+    {
+      "id": "schieber",
+      "at": [43, 10],
+      "prop": "pump",
+      "name": "Schieber der Stadtwerke",
+      "text": "Ein Handrad, groß wie ein Wagenrad. Daran hängt ein Schild: „Nur für LAU. Wirklich. Beim letzten Mal war es ein Bein.“"
+    },
+    {
+      "id": "legende",
+      "at": [46, 15],
+      "prop": "board",
+      "name": "Schautafel am Blautopf",
+      "text": "Eine Sage, für Touristen in vier Sprachen. Drei davon sind ausgestorben, die Sprecher auch.",
+      "lore": "legende"
+    },
+    {
+      "id": "bank",
+      "at": [19, 18],
+      "prop": "desk",
+      "name": "Bank mit Aussicht",
+      "text": "Auf der Bank sitzt ein Skelett mit Wanderhut und schaut aufs Wasser. Links neben ihm ist noch Platz. Er hat sogar abgewischt.",
+      "dialog": "bank"
+    },
+    {
+      "id": "taucherkiste",
+      "at": [36, 18],
+      "prop": "chest",
+      "name": "Taucherkiste",
+      "text": "Flossen, eine Lampe und ein Block, auf dem man unter Wasser schreiben kann. Auf jeder Seite steht „Lina?“.",
+      "loot": {"muni_naegel": 30, "akku": 3, "wundspray": 1},
+      "karma": -2
+    },
+    {
+      "id": "muehltuer",
+      "at": [13, 28],
+      "prop": "door",
+      "name": "Blankmühle",
+      "text": "Eine Tür. Sie weiß, was sie will."
+    },
+    {
+      "id": "mahlwerk",
+      "at": [17, 30],
+      "prop": "crate",
+      "name": "Mahlwerk",
+      "text": "Zwei Steine, die sich seit dreihundert Jahren aneinander reiben. Hanna sagt, das sei das Geheimnis jeder guten Ehe."
+    },
+    {
+      "id": "mehlkiste",
+      "at": [8, 35],
+      "prop": "chest",
+      "name": "Mehlkiste",
+      "text": "Das Mehl ist etwas zu weiß. Es ist zum Glück nur Kreide. Und ein Zeh.",
+      "loot": {"vesper": 2, "maultasche": 1}
+    },
+    {
+      "id": "wanderer",
+      "at": [52, 30],
+      "prop": "corpse",
+      "name": "Pilzsammler",
+      "text": "Im Korb neunzehn Pilze. Achtzehn davon waren in Ordnung.",
+      "solid": false,
+      "loot": {"wundspray": 1, "muni_schrot": 3}
+    },
+    {
+      "id": "jaeger",
+      "at": [9, 14],
+      "prop": "corpse",
+      "name": "Jäger",
+      "text": "Er hat einen Keiler erlegt. Der Keiler hat es ihm nicht übel genommen, sondern gründlich.",
+      "solid": false,
+      "loot": {"muni_schrot": 4, "pfandbon": 7}
+    }
+  ],
+  "units": [
+    {"id": "lau0", "type": "lau", "at": [40, 11], "facing": 3},
+    {"id": "linus0", "type": "linus", "at": [34, 18]},
+    {"id": "hanna0", "type": "hanna", "at": [11, 31]},
+    {"id": "eberhard0", "type": "eberhard", "at": [48, 32], "group": "keiler"},
+    {"id": "keiler0", "type": "keiler", "at": [51, 35], "group": "keiler"},
+    {"id": "keiler1", "type": "keiler", "at": [45, 36], "group": "keiler"}
+  ],
+  "rows": [
+    "..........................................................",
+    "...T......u.......................................TT......",
+    "........T.........................................u.T.....",
+    "...........T..T..................................T........",
+    "..........T.............~~~~~~~~~~~~~~..................T.",
+    ".TT....T.....T.........~~~~~~~~~~~~~~~~..qqqqq.........TT.",
+    "..T..T......T.........~~~~~~~~~~~~~~~~~~.q...q............",
+    "...T..................~~~~~~~~~~~~~~~~~~.q...q...T........",
+    "....wT................~~~~~~~~~~~~~~~~~~.q...q...u.T......",
+    "..............T.......~~~~~~~~~~~~~~~~~~.qqqqq...T...T....",
+    "..T..T...T...T........~~~~~~~~~~~~~~~~~~.........u.T...T..",
+    ".......TT.w..u........~~~~~~~~~~~~~~~~~~..................",
+    ".....T.TT.TT........L.~~~~~~~~~~~~~~====......L...........",
+    ".....T.T....w.........~~~~~~~~~~~~~~~~~~.........T........",
+    "..T...........u........~~~~~~~~~~~~~~~~...................",
+    "..w.........T.T.........~~~~~~~~~~~~~~.............T......",
+    "...T..T......T................~~..........................",
+    "....T.u.......................~..................T......T.",
+    ".w........T...................~...........................",
+    "....T.........................~...........................",
+    ".......T.TT..T................~~....................T.....",
+    "..............................~~..........................",
+    "..............................~~...L......................",
+    "..............................~~..........................",
+    "..........................========........................",
+    "..........................========........................",
+    ".............................~~...........................",
+    ".............................~~...........................",
+    "......HHHHHHH.HHHHHH........~~............................",
+    "......Hcc..........H........~~........TTTT................",
+    "......Hc...........H........~~........................TT..",
+    "......H............H........~~...........u.............T..",
+    ".T....H.....s......H.......~~.........T.T.................",
+    "......H.....tt.....H.......~~..........T..w...............",
+    "......H..........BBH.......~~..........T..T...............",
+    "......H............H.......~~..........TT.................",
+    "......HHHHHHHHHHHHHH......~~..............................",
+    "..........................~~..............................",
+    "..........................~~...............T....T.T.T.....",
+    "..........................~~...............T.....w........",
+    ".......T....T..T...TT....~~......................T........",
+    "...u....u......TT........~~..............T................",
+    "..T......T....T...TT.T...~~.............Tw................",
+    ".........................~~..............................."
+  ]
+}

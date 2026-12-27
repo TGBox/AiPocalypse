@@ -1,0 +1,23 @@
+{
+  "start": {
+    "text": "Die Leiter ist rostig, aber sie hat bisher jeden getragen, bis auf einen. Er hängt auf halber Höhe und hält ein Klemmbrett. Es ist die Revision.",
+    "options": [
+      {
+        "text": "Leise hinaufsteigen.",
+        "skill": "sneak",
+        "min": 30,
+        "do": ["xp:30", "time:10", "goto:hq:leiter"]
+      },
+      {
+        "text": "Einfach klettern.",
+        "do": [
+          "hurt:7",
+          "time:15",
+          "say:Eine Sprosse gibt nach. Die Revision hält dich fest. Es ist das Netteste, was sie je getan hat.",
+          "goto:hq:leiter"
+        ]
+      },
+      {"text": "Unten bleiben."}
+    ]
+  }
+}

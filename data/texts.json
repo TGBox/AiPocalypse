@@ -61,12 +61,6 @@
       "{a} rutscht auf etwas aus, das eben noch jemand war. Zug vorbei.",
       "Ladehemmung. In der Waffe steckt ein Finger. {a} zählt nach."
     ],
-    "effect": {
-      "head": "{t} sucht das linke Auge und verliert einen Zug. Es liegt rechts.",
-      "arms": "{t} winkt mit dem Arm. Er ist nicht mehr überall befestigt.",
-      "legs": "{t} kommt nur noch halb so schnell voran. Die andere Hälfte liegt dort drüben.",
-      "groin": "{t} setzt einen Zug aus. Die Familienplanung auch."
-    },
     "burst": "{a} hält drauf: {h} von {s} Treffern, {d} Schaden.",
     "death_person": [
       "{t} fällt um. Der Rest von {t} etwas später.",
@@ -88,6 +82,11 @@
       "{t} sinkt in Zeitlupe zu Boden. Irgendwo setzt eine Geige ein. Der Kopf kommt erst zum zweiten Satz."
     ],
     "start": "Kampf!",
+    "lightning": [
+      "Der Blitz schlägt in {t} ein: {d} Schaden. Es riecht nach Lötzinn und Speck.",
+      "Ein Blitz trifft {t}: {d} Schaden. Die Haare stehen, wo noch welche sind.",
+      "{t} hat die beste Erdung im Umkreis: {d} Schaden vom Himmel."
+    ],
     "your_turn": "Du bist dran.",
     "win": "Es ist still. Nur etwas tropft. {x} Erfahrungspunkte.",
     "leave": "Du verlässt den Kampf.",
@@ -135,6 +134,11 @@
       "if": ["ende_gewalt"],
       "art": "ruin",
       "text": "SPATZ wurde besiegt. In den Trümmern lag eine Liste mit Namen, bis zu Müller, Zita. Brösele liest sie seitdem zu Ende. Jeden Abend kommen Leute und hören zu, ob einer von ihren dabei ist."
+    },
+    {
+      "if": ["ende_beschluss"],
+      "art": "sparrow",
+      "text": "Seitdem findet jeder Mensch in Ulm am Morgen einen Stein im Schuh. Zugestellt, mit einer kleinen Schleife. Es ist das einzige Leid, das SPATZ noch verteilt, und er achtet streng darauf, dass alle am Leben sind, um es entgegenzunehmen.\nEr klingelt inzwischen. Man lädt ihn manchmal zum Kaffee ein."
     },
     {
       "if": ["ende_stelle"],
@@ -267,6 +271,81 @@
       "text": "Erwin wurde an einem Donnerstag begraben, komplett. Hedwig hat das Rezept zu ihm gelegt. Die Suppe war danach nie wieder so gut, und alle auf der Burg fanden, das sei auch besser so."
     },
     {
+      "if": ["lau_wasser"],
+      "art": "river",
+      "text": "Am Blautopf hängt jetzt ein Schild: „Witze bitte leise, Überschwemmungsgefahr.“ LAU ist nie ans Meer gegangen. Sie sagt, dort seien ihr zu viele Leute, die nicht lachen. Die Burg wäscht seitdem mit Quellwasser, und in den Leitungen kichert es."
+    },
+    {
+      "if": ["eberhard_heim"],
+      "art": "river",
+      "text": "Müllerin Hanna lebt mit einem Keiler zusammen, der ihr jeden Abend sagt, dass der Teig gut ist. Es ist die glücklichste Ehe im Blautal. Es ist auch die einzige."
+    },
+    {
+      "if": ["zoll_frieden"],
+      "art": "river",
+      "text": "Dienstags und freitags ist der Zoll in Neu-Ulm nachts geschlossen. Dann hört man Ruder auf der Donau und leises Singen. An manchen Freitagen singt am bayerischen Ufer einer mit."
+    },
+    {
+      "if": ["zoll_verraten"],
+      "art": "river",
+      "text": "Der Fluss blieb dicht. In Neu-Ulm stapeln sich die beschlagnahmten Toten bis unters Dach des Zollhauses. Gruber hat neun Fenster zugemauert und schläft in Uniform. Seite vierzig hat er nie gelesen."
+    },
+    {
+      "if": ["zoll_stempel"],
+      "art": "river",
+      "text": "Ohne Stempel ist in Neu-Ulm offiziell nie wieder jemand gestorben. Der Freistaat hat inzwischen vierhundert Einwohner, und bei Wahlen ist die Beteiligung erstaunlich ruhig."
+    },
+    {
+      "if": ["feierabend"],
+      "art": "office",
+      "text": "Im Donautal wurde Feierabend. Schmidt eins bis drei haben im Biergarten von Neu-Ulm einen eigenen Tisch, gleich neben den Toten. Pünktlich um sechs stehen sie auf, schauen auf die Uhr und setzen sich wieder hin. Sie können nicht genug davon bekommen."
+    },
+    {
+      "if": ["werk_aus"],
+      "art": "office",
+      "text": "Im Donautal ist es dunkel. Achtzig Leute haben sich an den Händen gefasst und sind hinausgegangen. Sie grüßen jetzt jeden, dem sie begegnen, denn das hat Knoll ihnen beigebracht. Die Vogelscheuche haben sie mitgenommen."
+    },
+    {
+      "if": ["sicherung_zurueck"],
+      "art": "office",
+      "text": "Im Donautal läuft Band drei. Die ersten fertigen Fließbänder wurden im Herbst ausgeliefert, an das Werk selbst. Alle waren sehr stolz, und keiner hat gefragt."
+    },
+    {
+      "if": ["walter_ok"],
+      "art": "river",
+      "text": "Hilde sitzt an warmen Tagen auf einer Bank im Blautal, zwischen einer leeren Tasse und einem Mann mit Wanderhut. Sie sagt, sie habe recht gehabt. Er widerspricht nicht. Tauben fliegen dort seitdem einen großen Bogen."
+    },
+    {
+      "if": ["hilde_tot"],
+      "art": "hero",
+      "text": "Hilde Kröner starb mit einundachtzig, im Stehen, mit dem Finger am Abzug. Ihr letztes Wort war „Hoppla“. Man hat sich vorsichtshalber noch eine Stunde lang geduckt."
+    },
+    {
+      "if": ["sarg_da"],
+      "art": "fort",
+      "text": "Hausmeister Wiedmann liegt jetzt auf der Burg, Reihe eins, neben dem Lehrer. Die Heizung läuft seitdem besser. Gustl sagt, das sei Zufall. Er sagt es zum Grab hin."
+    },
+    {
+      "if": ["sieben_tot"],
+      "art": "ruin",
+      "text": "Den Siebener hat man in seinem eigenen Sarg beerdigt. Er passte nicht hinein. Man ließ die Beine herausschauen, es sah aus, als würde er gleich wieder aufstehen und klopfen."
+    },
+    {
+      "if": ["lina_wahr", "!linus_tot"],
+      "art": "river",
+      "text": "Linus taucht weiter. Im Frühjahr fand er in einer Höhle, sehr weit drin, eine Luftblase, eine Kerze und einen Zettel: „Vier Minuten Vorsprung. L.“ Er hat gelacht, bis ihm die Luft ausging."
+    },
+    {
+      "if": ["lina_meer", "!linus_tot"],
+      "art": "river",
+      "text": "Linus ging ans Meer, um Eis zu essen. Er fand dort keine Schwester. Er fand drei Taucher, einen Kiosk und eine Frau, die lacht, wenn sie untertaucht. Man kann nicht alles prüfen."
+    },
+    {
+      "if": ["linus_tot"],
+      "art": "river",
+      "text": "Linus haben sie im Blautopf versenkt, auf seinen Wunsch. Seitdem winkt es manchmal von unten. Taucher sagen, es sei die Strömung. Sie winken trotzdem zurück."
+    },
+    {
       "if": ["geht_weiter"],
       "art": "hero",
       "text": "Und du? Du nahmst deinen Rucksack und gingst nach Westen, dorthin, wo das Donautal dunkel ist. Hinter dir lief das Wasser. Man hörte es noch sehr lange.\nVor dir lag eine Leiche mit einem Schild: „Falsche Richtung.“ Du hast ihr die Mütze gerade gerückt und bist weitergegangen."
@@ -279,6 +358,38 @@
   ],
   "credits": "A(I)Pocalypse\n\nSterben bleibt immer gleich.\nDu lebst noch. Glückwunsch.\n\nDanke fürs Spielen.",
   "rumors": [
+    {
+      "if": ["lau_wasser"],
+      "lines": ["Im Blautal hat jemand eine Maschine zum Lachen gebracht. Jetzt gluckst mein Waschbecken."]
+    },
+    {
+      "if": ["zoll_frieden"],
+      "lines": [
+        "Der Gruber hat zu. Der Gruber! Zu!",
+        "Letzte Nacht hat der Zoll mitgesungen. Falsch, aber mitgesungen."
+      ]
+    },
+    {
+      "if": ["zoll_verraten"],
+      "lines": [
+        "Am Fluss brennen nachts Fackeln. Irgendwer hat geplaudert. Bei uns plaudern sonst nur die Toten nicht."
+      ]
+    },
+    {
+      "if": ["zoll_stempel"],
+      "lines": ["In Neu-Ulm darf keiner mehr sterben, der Stempel ist weg. Mein Onkel zieht hin."]
+    },
+    {
+      "if": ["feierabend"],
+      "lines": [
+        "Im Donautal haben sie Feierabend gemacht. Einer ist hier vorbeigekommen und hat gefragt, wie Sitzen geht."
+      ]
+    },
+    {
+      "if": ["werk_aus"],
+      "lines": ["Im Donautal ist das Licht aus. Man sieht nachts wieder Sterne. Gruselig, wie viele es sind."]
+    },
+    {"if": ["item:beschluss"], "lines": ["Jemand war beim Vorstand! Er hat ihn angetroffen! Alle!"]},
     {
       "if": ["known:burg", "!finale"],
       "lines": ["Von der Burg kommt wieder einer. Die schicken immer die Netten."]
@@ -341,6 +452,42 @@
     {"if": ["with:wackeldackel"], "lines": ["Süßer Hund. Was hat er da im Maul? Nein, sag es nicht."]}
   ],
   "talks": [
+    {
+      "map": "neu_ulm",
+      "a": "gruber",
+      "b": "resi",
+      "lines": ["Resi, hat heute einer rübergemacht?", "Nur der Huber. Vom Stuhl.", "Das ist kein Grenzübertritt."]
+    },
+    {
+      "map": "neu_ulm",
+      "a": "resi",
+      "b": "hilde",
+      "lines": ["Hilde, du hast mein Schild erschossen!", "Es hat sich bewegt.", "Es war Wind!", "Der war auch dran."]
+    },
+    {
+      "map": "neu_ulm",
+      "a": "hilde",
+      "b": "gruber",
+      "lines": ["Gruber, steh mal still.", "Warum?", "Hinter dir ist eine Taube. Jetzt nicht mehr."]
+    },
+    {
+      "map": "blautal",
+      "a": "linus",
+      "b": "lau",
+      "lines": ["Heute ist es unten klar.", "Danke. Ich habe geweint, das spült."]
+    },
+    {
+      "map": "blautal",
+      "a": "hanna",
+      "b": "linus",
+      "lines": ["Linus, isst du mit?", "Ist das der Teller von Eberhard?", "Er braucht ihn ja nur nachts."]
+    },
+    {
+      "map": "donautal",
+      "a": "eisele",
+      "b": "arbeiter",
+      "lines": ["Schmidt zwei! Wie lange noch?", "Zwei Generationen, Chefin.", "Gut. Wir liegen vorn."]
+    },
     {
       "map": "burg",
       "a": "hedwig",

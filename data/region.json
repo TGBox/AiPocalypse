@@ -1,0 +1,279 @@
+{
+  "title": "Ulm und um Ulm herum",
+  "hint": "Klicke auf einen Ort oder einfach ins Land. Was du noch nicht kennst, ist schwarz. Wer querfeldein geht, findet mehr. Manchmal findet es auch ihn.",
+  "minutes_per_pixel": 1.0,
+  "encounter_step": 60,
+  "encounter_chance": 40,
+  "scenes": {"strasse": "landstrasse", "wald": "wald"},
+  "places": {
+    "neu_ulm": {
+      "name": "Neu-Ulm",
+      "at": [640, 400],
+      "map": "neu_ulm",
+      "entry": "region",
+      "text": "Der letzte Staat der Welt. Er hat eine Hymne, einen Zoll, dreiundsechzig Einwohner und neun Mützen."
+    },
+    "blautal": {
+      "name": "Blautal, Blautopf",
+      "at": [130, 230],
+      "map": "blautal",
+      "entry": "region",
+      "text": "Das Wasser ist blau und tief. Die Leute sind blass und tief unten."
+    },
+    "donautal": {
+      "name": "Donautal, Werk",
+      "at": [330, 560],
+      "map": "donautal",
+      "entry": "region",
+      "text": "Hier hat alles angefangen. Es ist noch Licht an."
+    },
+    "ulm": {
+      "name": "Ulm",
+      "at": [470, 330],
+      "to": "city",
+      "at_place": "umland",
+      "open": true,
+      "text": "Von hier sieht man nur den Turm. Das ist der freundlichste Blick auf Ulm."
+    }
+  },
+  "woods": [
+    [210, 170, 85],
+    [330, 110, 60],
+    [110, 330, 60],
+    [255, 300, 45],
+    [620, 170, 75],
+    [770, 250, 60],
+    [700, 570, 80],
+    [430, 560, 55],
+    [210, 480, 45]
+  ],
+  "rivers": [
+    {
+      "width": 16,
+      "points": [
+        [30, 560],
+        [150, 585],
+        [260, 545],
+        [340, 470],
+        [420, 385],
+        [500, 365],
+        [600, 345],
+        [720, 270],
+        [910, 215]
+      ]
+    },
+    {"width": 8, "points": [[30, 205], [130, 240], [230, 235], [330, 290], [420, 340], [445, 372]]},
+    {"width": 9, "points": [[520, 690], [500, 590], [490, 480], [470, 372]]}
+  ],
+  "roads": [
+    [[640, 30], [610, 200], [590, 420], [600, 690]],
+    [[30, 270], [170, 262], [300, 300], [470, 330], [640, 405], [910, 470]],
+    [[470, 330], [400, 420], [335, 540], [180, 640], [60, 690]]
+  ],
+  "notes": [
+    [70, 90, "Schwäbische Alb"],
+    [60, 150, "(kalt, aber die Leute auch)"],
+    [690, 630, "Bayern"],
+    [620, 60, "Autobahn, Stau seit 2071"]
+  ],
+  "encounters": [
+    {
+      "id": "strasse_pluenderer",
+      "weight": 3,
+      "kind": "fight",
+      "text": "Drei Leute stehen am Straßenrand und halten den Daumen raus. An einer Schnur. Es sind nicht ihre.",
+      "units": ["pluenderer", "pluenderin", "pluenderer"],
+      "if": ["!finale"]
+    },
+    {
+      "id": "wald_tauben",
+      "weight": 3,
+      "kind": "fight",
+      "text": "Vier Aastauben sitzen auf einem Ast und beten. Dann sagt eine „Amen“ und bindet sich das Lätzchen um.",
+      "units": ["taube", "taube", "taube", "taube"],
+      "terrain": "wald"
+    },
+    {
+      "id": "strasse_abholdienst",
+      "weight": 2,
+      "kind": "fight",
+      "text": "Der Abholdienst fährt auch über Land. Zwei Mann, eine Trage, ein Formular. „Größe?“, fragt der eine. „Egal“, sagt der andere. „Wir falten.“",
+      "units": ["aussendienst", "drohne", "aussendienst"],
+      "if": ["!finale", "level:3"]
+    },
+    {
+      "id": "wald_sauger",
+      "weight": 2,
+      "kind": "fight",
+      "text": "Im Unterholz saugt etwas. Es hat den Wald fast fertig und bittet dich, kurz die Füße zu heben. Beide. Für immer.",
+      "units": ["sauger", "sauger", "sauger"],
+      "terrain": "wald"
+    },
+    {
+      "id": "albkeiler",
+      "weight": 2,
+      "kind": "fight",
+      "text": "Aus dem Unterholz kommen drei Albkeiler. Der erste hat einen Wanderschuh im Maul. Der Wanderer hängt noch daran und winkt ab: „Lauft!“",
+      "units": ["keiler", "keiler", "keiler"],
+      "terrain": "wald"
+    },
+    {
+      "id": "maehroboter",
+      "weight": 2,
+      "kind": "fight",
+      "text": "Auf einer Wiese grasen Mähroboter. Der Rasen ist seit 2071 perfekt. Was darauf lag, auch, nur verteilt.",
+      "units": ["maeher", "maeher", "maeher", "maeher"]
+    },
+    {
+      "id": "abholdienst_gross",
+      "weight": 2,
+      "kind": "fight",
+      "text": "Eine ganze Trauerprozession kommt dir entgegen: Träger, Drohnen, Blaskapelle. Nur der Tote fehlt. Alle schauen dich an und wirken erleichtert.",
+      "units": ["mahner", "aussendienst", "drohne", "aussendienst"],
+      "if": ["!finale", "level:5"]
+    },
+    {
+      "id": "kranzwerfer",
+      "weight": 2,
+      "kind": "fight",
+      "text": "Es pfeift. Neben dir schlägt ein Kranz ein, zwei Meter breit, mit deinem Namen. Der zweite ist schon unterwegs. Er hat die Schleife „Verzeihung, daneben“.",
+      "units": ["kranzwerfer", "drohne", "sauger"],
+      "if": ["!finale", "level:4"]
+    },
+    {
+      "id": "streife_freistaat",
+      "weight": 2,
+      "kind": "fight",
+      "text": "„Halt, Freistaat!“ Drei blaue Uniformen treten hinter einem Heuballen hervor. „Sie stehen auf der Liste. Es ist eine kurze Liste. Wir haben uns auf Sie gefreut.“",
+      "units": ["zoellner", "zoellnerin", "zoellner"],
+      "if": ["!rep:freistaat:-29"]
+    },
+    {
+      "id": "streife_zunft",
+      "weight": 2,
+      "kind": "fight",
+      "text": "Drei Leute in Gummistiefeln steigen aus dem Graben. „Die Schachtel lässt grüßen“, sagt einer. „Mit Gewicht an den Füßen.“",
+      "units": ["zunftwache", "zunftwache", "zunftwache"],
+      "if": ["!rep:zunft:-29"]
+    },
+    {
+      "id": "streife_stecker",
+      "weight": 2,
+      "kind": "fight",
+      "text": "Kapuzen am Wegrand. „Du summst“, sagt eine davon. „Wir ziehen dich jetzt raus.“",
+      "units": ["steckerwache", "steckerwache", "steckerwache"],
+      "if": ["!rep:stecker:-29"]
+    },
+    {
+      "id": "streife_werk",
+      "weight": 2,
+      "kind": "fight",
+      "text": "Der Werkschutz der Längsdenker AG hat die Straße gesperrt. „Sie sind entlassen“, sagt der Vorderste. „Fristlos. Körperlich.“",
+      "units": ["werkschutz", "werkschutz", "werkschutz"],
+      "if": ["!rep:belegschaft:-29"]
+    },
+    {
+      "id": "hilfe_freistaat",
+      "weight": 2,
+      "kind": "fight",
+      "text": "Plünderer springen auf die Straße. Hinter ihnen räuspert sich jemand. „Die Herren haben ihre Leichen nicht angemeldet“, sagt ein Zöllner und zwinkert dir zu. „Es werden ja gleich welche.“",
+      "units": ["pluenderer", "pluenderin", "pluenderer", "pluenderer"],
+      "friends": ["zoellner", "zoellnerin"],
+      "if": ["rep:freistaat:15", "!finale"]
+    },
+    {
+      "id": "hilfe_zunft",
+      "weight": 2,
+      "kind": "fight",
+      "text": "Der Abholdienst versperrt den Weg. Da pfeift es aus dem Schilf. „Lass mal“, sagt eine Stimme. „Den Beruf machen hier schon wir.“",
+      "units": ["aussendienst", "aussendienst", "drohne"],
+      "friends": ["zunftwache", "zunftwache"],
+      "if": ["rep:zunft:15", "!finale"]
+    },
+    {
+      "id": "hilfe_stecker",
+      "weight": 2,
+      "kind": "fight",
+      "text": "Drei Maschinen rollen auf dich zu. Von links kommen zwei Kapuzen und fangen an zu singen. Es ist ein Kinderlied. Sie halten dabei Kabel in den Händen.",
+      "units": ["aussendienst", "sauger", "drohne", "sauger"],
+      "friends": ["steckerwache", "steckerwache"],
+      "if": ["rep:stecker:15", "!finale"]
+    },
+    {
+      "id": "hilfe_werk",
+      "weight": 2,
+      "kind": "fight",
+      "text": "Aastauben überall. Ein Bus ohne Motor hält neben dir. „Wir haben zwar Dienst“, ruft einer, „aber Geflügel ist Pause!“",
+      "units": ["taube", "taube", "taube", "taube", "taube"],
+      "friends": ["werkschutz", "werkschutz"],
+      "if": ["rep:belegschaft:15", "!finale"]
+    },
+    {
+      "id": "grenz_zunft",
+      "weight": 0,
+      "kind": "fight",
+      "text": "„Finger weg vom Onkel!“, rufen die Schiffleute und stellen den Sarg ab. Der Zoll legt an.",
+      "units": ["zoellner", "zoellnerin"],
+      "friends": ["zunftwache", "zunftwache"]
+    },
+    {
+      "id": "grenz_zoll",
+      "weight": 0,
+      "kind": "fight",
+      "text": "„Beschlagnahmt!“, ruft der Zoll und lässt den Sarg fallen. Darin sagt jemand „Au“.",
+      "units": ["zunftwache", "zunftwache"],
+      "friends": ["zoellner", "zoellnerin"]
+    },
+    {
+      "id": "bus_stecker",
+      "weight": 0,
+      "kind": "fight",
+      "text": "„Alle aussteigen, Erlösung!“, rufen die Mönche. Der Werkschutz steigt aus. Erlöst sieht er nicht aus.",
+      "units": ["werkschutz", "werkschutz"],
+      "friends": ["steckerwache", "steckerwache"]
+    },
+    {
+      "id": "bus_werk",
+      "weight": 0,
+      "kind": "fight",
+      "text": "„Wir haben einen FAHRPLAN!“, ruft die Frühschicht. Die Mönche ziehen die Kapuzen tiefer.",
+      "units": ["steckerwache", "steckerwache", "steckerwache"],
+      "friends": ["werkschutz", "werkschutz"]
+    },
+    {
+      "id": "grenzstreit",
+      "weight": 2,
+      "kind": "talk",
+      "dialog": "grenzstreit",
+      "name": "Ein Sarg, zwei Meinungen",
+      "once": true
+    },
+    {
+      "id": "streikposten",
+      "weight": 2,
+      "kind": "talk",
+      "dialog": "streikposten",
+      "name": "Bus ohne Motor",
+      "once": true
+    },
+    {
+      "id": "bestattung",
+      "weight": 2,
+      "kind": "talk",
+      "dialog": "bestattung",
+      "name": "Pannenhilfe",
+      "once": true
+    },
+    {"id": "stau", "weight": 2, "kind": "talk", "dialog": "stau", "name": "Stau", "once": true},
+    {
+      "id": "hochsitz",
+      "weight": 2,
+      "kind": "talk",
+      "dialog": "hochsitz",
+      "name": "Hochsitz",
+      "once": true,
+      "terrain": "wald"
+    },
+    {"id": "radler", "weight": 2, "kind": "talk", "dialog": "radler", "name": "Ausflügler", "once": true}
+  ]
+}

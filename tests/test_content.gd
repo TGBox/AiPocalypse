@@ -3,14 +3,13 @@ extends RefCounted
 ## Checks the data files against each other, so that a typo in a dialog
 ## does not wait for a player to find it.
 
-const MAPS: Array[String] = ["burg", "stollen", "platz", "muenster", "rathaus", "stadthaus", "fischer", "knoten", "gasse", "bahnhof"]
-const WORLD_EFFECTS: Array[String] = ["say", "bark", "time", "rest", "fight", "trade", "join", "leave", "remove", "removeobj", "goto", "ending", "slides"]
-const STATE_EFFECTS: Array[String] = ["flag", "unflag", "xp", "item", "karma", "quest", "place", "heal", "hurt", "rewind", "skillup", "lore"]
+const WORLD_EFFECTS: Array[String] = ["say", "bark", "time", "rest", "fight", "trade", "join", "leave", "remove", "removeobj", "goto", "ending", "slides", "ambush"]
+const STATE_EFFECTS: Array[String] = ["flag", "unflag", "xp", "item", "karma", "quest", "place", "heal", "hurt", "rewind", "skillup", "lore", "rep", "add", "water", "bond"]
 
 
-func _dialog_ids() -> Array[String]:
+func _ids(folder: String) -> Array[String]:
 	var out: Array[String] = []
-	for file: String in DirAccess.get_files_at("res://data/dialogs"):
+	for file: String in DirAccess.get_files_at("res://data/" + folder):
 		out.append(file.get_basename())
 	return out
 
@@ -23,7 +22,7 @@ func _complain(problems: PackedStringArray) -> bool:
 
 func test_dialog_links_and_effects_exist() -> bool:
 	var problems: PackedStringArray = PackedStringArray()
-	for id: String in _dialog_ids():
+	for id: String in _ids("dialogs"):
 		var dialog: Dictionary = Content.dialog(id)
 		for node_id: String in dialog:
 			if node_id == "_start":
@@ -56,7 +55,7 @@ func _check_effects(effects: Array, where: String, problems: PackedStringArray) 
 ## A hero without any skill, money or item must never be stuck in a conversation.
 func test_nobody_gets_trapped_in_a_dialog() -> bool:
 	var problems: PackedStringArray = PackedStringArray()
-	for id: String in _dialog_ids():
+	for id: String in _ids("dialogs"):
 		var dialog: Dictionary = Content.dialog(id)
 		for node_id: String in dialog:
 			if node_id == "_start":
@@ -70,8 +69,8 @@ func test_nobody_gets_trapped_in_a_dialog() -> bool:
 
 func test_maps_only_use_known_things() -> bool:
 	var problems: PackedStringArray = PackedStringArray()
-	var dialogs: Array[String] = _dialog_ids()
-	for id: String in MAPS:
+	var dialogs: Array[String] = _ids("dialogs")
+	for id: String in _ids("maps"):
 		var map: HexMap = HexMap.new(id, Content.map(id))
 		for entry: String in map.def["entries"]:
 			if map.blocked(HexMap.to_cell(map.def["entries"][entry])):
@@ -116,7 +115,7 @@ func test_shops_and_units_carry_known_items() -> bool:
 
 func test_everybody_you_can_talk_to_is_in_the_notebook() -> bool:
 	var problems: PackedStringArray = PackedStringArray()
-	for id: String in MAPS:
+	for id: String in _ids("maps"):
 		for spec: Dictionary in Content.map(id).get("units", []):
 			var dialog: String = str(Content.unit(spec["type"]).get("dialog", ""))
 			if dialog != "" and Content.lore("p_" + dialog).is_empty():
@@ -127,11 +126,11 @@ func test_everybody_you_can_talk_to_is_in_the_notebook() -> bool:
 ## A document nobody can find would keep the chronicle incomplete forever.
 func test_every_document_can_be_found() -> bool:
 	var sources: PackedStringArray = PackedStringArray()
-	for id: String in _dialog_ids():
+	for id: String in _ids("dialogs"):
 		sources.append(JSON.stringify(Content.dialog(id)))
 	var text: String = "\n".join(sources)
 	var placed: Array = []
-	for id: String in MAPS:
+	for id: String in _ids("maps"):
 		for object: Dictionary in Content.map(id)["objects"]:
 			placed.append(object.get("lore", ""))
 	var problems: PackedStringArray = PackedStringArray()
@@ -151,7 +150,7 @@ func test_talks_happen_between_people_on_the_same_map() -> bool:
 
 
 func test_every_ending_has_its_slide() -> bool:
-	for ending: String in ["amt", "afa", "urlaub", "stecker", "gewalt", "stelle"]:
+	for ending: String in ["amt", "afa", "urlaub", "stecker", "gewalt", "stelle", "beschluss"]:
 		var state: GameState = GameState.create(Content.load_file("heroes")["heroes"][0])
 		state.flags["ende_" + ending] = true
 		var known: bool = false
@@ -159,4 +158,20 @@ func test_every_ending_has_its_slide() -> bool:
 			known = known or ("ende_" + ending) in entry["if"] and state.check_all(entry["if"])
 		if not known:
 			return false
+	return true
+
+
+func test_every_person_wears_something_that_can_be_drawn() -> bool:
+	var known: Dictionary = {
+		"hairdo": ["long", "braid", "bun", "bald", "curls", "mohawk", "tail"],
+		"hatkind": ["cap", "brim", "helmet", "cook", "kerchief"],
+		"wear": ["skirt", "coat", "uniform", "suspenders", "tie", "scarf", "rags"],
+	}
+	var units: Dictionary = Content.load_file("units")
+	for id: String in units:
+		var look: Dictionary = units[id]["look"]
+		for key: String in known:
+			if look.has(key) and not look[key] in known[key]:
+				push_error("%s: unknown %s %s" % [id, key, look[key]])
+				return false
 	return true

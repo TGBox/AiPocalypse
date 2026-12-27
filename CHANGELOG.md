@@ -1,8 +1,188 @@
 # Changelog
 
+## SemVer v0.146.4
+
+- 2026-12-27 (72cc4bd): docs: Umland, Gruppen, Begleitung, Wetter und Musik beschreiben
+- 2026-12-27 (97ca5a8): fix(world): Hinweis auf Laternen verstÃ¤ndlich formulieren
+
+## SemVer v0.146.3
+
+- 2026-12-27 (5eff2c3): fix(ui): Ziel zuerst und Ortsnamen nachts lesbar auf den Karten zeigen
+
+## SemVer v0.146.2
+
+- 2026-12-27 (363b4ab): fix(core): Normale Schwierigkeit fÃ¼r die ersten Stufen entschÃ¤rfen
+
+## SemVer v0.146.1
+
+- 2026-12-27 (dcca1ad): fix(ui): Auswahl der Figur passt mit Schwierigkeitsgrad wieder auf den Bildschirm
+
+## SemVer v0.146.0
+
+- 2026-12-27 (65e2316): feat(ui): Frisur und Kleidung der eigenen Figur wÃ¤hlen
+
+## SemVer v0.145.0
+
+- 2026-12-27 (11605c9): feat(ui): PortrÃ¤ts mit Frisuren, HÃ¼ten und Kleidung, dazu Keiler, Dackel und Wasserfrau
+
+## SemVer v0.144.0
+
+- 2026-12-27 (5f3cea7): feat(data): Aussehen fÃ¼r alle 61 Leute und die drei Helden
+
+## SemVer v0.143.0
+
+- 2026-12-27 (46da35a): feat(world): Leute mit Gesichtern, Frisuren, Kleidung und KÃ¶rperbau zeichnen
+
+## SemVer v0.142.0
+
+- 2026-12-27 (d674d10): test(core): Tageslicht, Wetter, Sicht und Blitze prÃ¼fen
+- 2026-12-27 (d517192): feat(ui): Wetter neben der Uhr und auf den Karten anzeigen
+
+## SemVer v0.141.0
+
+- 2026-12-27 (8a3fbf2): feat(world): Tag und Nacht, Wetter und erleuchtete Fenster zeigen
+
+## SemVer v0.140.0
+
+- 2026-12-27 (fcc9494): feat(audio): Regen, Wind und Donner erzeugen
+
+## SemVer v0.139.0
+
+- 2026-12-27 (ad1467d): feat(core): Dunkelheit, Nebel und Blitze im Kampf berÃ¼cksichtigen
+
+## SemVer v0.138.0
+
+- 2026-12-27 (d179bf6): feat(core): Tageslicht und Wetter aus der Uhr berechnen
+
+## SemVer v0.137.0
+
+- 2026-12-27 (398fc65): test(audio): Noten, TaktlÃ¤ngen und nahtlose Schleifen prÃ¼fen
+- 2026-12-27 (4151315): feat(audio): Musik aus Noten mit Zither, Akkordeon und Tuba spielen
+
+## SemVer v0.136.0
+
+- 2026-12-27 (f5bda73): test(core): Wunden, Explosionen und Schwierigkeitsgrade prÃ¼fen
+- 2026-12-27 (c0c69cd): feat(maps): Kranzwerfer bewachen den Vorstand und die LandstraÃŸe
+
+## SemVer v0.135.0
+
+- 2026-12-27 (65e9258): feat(data): Kranzwerfer, platzende MÃ¤hroboter und ein fairer SPATZ
+
+## SemVer v0.134.0
+
+- 2026-12-27 (391ff9c): feat(ui): Verletzungen neben den Lebenspunkten zeigen
+
+## SemVer v0.133.0
+
+- 2026-12-27 (8f0936a): feat(ui): Schwierigkeitsgrad beim Start und im MenÃ¼ wÃ¤hlen
+
+## SemVer v0.132.0
+
+- 2026-12-27 (e347391): feat(core): Makabre Wunden, Blutungen und bleibende Verletzungen
+
+## SemVer v0.131.0
+
+- 2026-12-27 (e2cf988): feat(world): Funken, Blut, Rauch und Explosionen
+
+## SemVer v0.130.0
+
+- 2026-12-27 (0ef1294): feat(core): Werte und Auswahl fÃ¼r drei Schwierigkeitsgrade
+
+## SemVer v0.129.0
+
+- 2026-12-27 (01e628a): test(core): Begleiter, Vertrauen und Verarzten prÃ¼fen
+- 2026-12-27 (43239ac): feat(ui): Notizbuchseite fÃ¼r Begleiter mit Vertrauen und Befehl
+
+## SemVer v0.128.0
+
+- 2026-12-27 (0b3a54a): feat(world): Begleiter reden mit, warnen, gehen und lassen sich verarzten
+
+## SemVer v0.127.0
+
+- 2026-12-27 (94fe80f): feat(core): Vertrauen, Meinungen und Befehle fÃ¼r Begleiter
+
+## SemVer v0.126.0
+
+- 2026-12-27 (1135c58): feat(texts): Abspann, GerÃ¼chte und GesprÃ¤che zum Umland
+
+## SemVer v0.125.0
+
+- 2026-12-27 (917b658): feat(data): Streifen, VerbÃ¼ndete und StreitfÃ¤lle auf der LandstraÃŸe
+
+## SemVer v0.124.0
+
+- 2026-12-27 (33870a0): feat(dialog): Ohm und Schachtel haben Feinde, Preise und Geschenke
+
+## SemVer v0.123.0
+
+- 2026-12-27 (f859f17): feat(dialog): Gustl bekommt Post nach siebenundsiebzig Jahren
+
+## SemVer v0.122.0
+
+- 2026-12-27 (3b94d4a): feat(dialog): Siebtes Ende, der Vorstand stimmt noch einmal ab
+
+## SemVer v0.121.0
+
+- 2026-12-27 (d474a63): feat(dialog): Maier, KrÃ¤mer und SPATZ kennen Wege ins Umland
+
+## SemVer v0.120.0
+
+- 2026-12-27 (6d4813a): feat(data): Keiler, MÃ¤hroboter und eine Pannenhilfe als Begegnungen
+
+## SemVer v0.119.0
+
+- 2026-12-27 (ccac40d): feat(maps): Neu-Ulm mit Zoll, Biergarten und Friedhof
+
+## SemVer v0.118.0
+
+- 2026-12-27 (09073df): feat(maps): Blautal mit Blautopf, MÃ¼hle und einer traurigen Maschine
+
+## SemVer v0.117.0
+
+- 2026-12-27 (189a8a2): feat(maps): Werk Donautal mit Belegschaft und Vorstandsetage
+
+## SemVer v0.116.0
+
+- 2026-12-27 (fdfcddd): feat(data): Leute, Maschinen und LÃ¤den im Umland
+
+## SemVer v0.115.0
+
+- 2026-12-27 (61ffa76): feat(world): Keiler, MÃ¤hroboter, Tauchroboter und Wasserfrau zeichnen
+
+## SemVer v0.114.0
+
+- 2026-12-27 (c83de45): feat(data): Waffen und FundstÃ¼cke aus dem Umland
+
+## SemVer v0.113.0
+
+- 2026-12-27 (06645fb): test(core): Ansehen, Preise und Zusatzwasser prÃ¼fen
+- 2026-12-27 (83ce3a0): feat(ui): Notizbuchseite fÃ¼r Gruppen und ihr Ansehen
+
+## SemVer v0.112.0
+
+- 2026-12-27 (9d1d72f): feat(world): Gruppen schieÃŸen, helfen und handeln je nach Ansehen
+
+## SemVer v0.111.0
+
+- 2026-12-27 (b0c6981): feat(core): Ansehen bei vier Gruppen, die sich gegenseitig hassen
+
+## SemVer v0.110.0
+
+- 2026-12-27 (4772ecb): test(core): Reisekarten, Begegnungen und Nebel prÃ¼fen
+- 2026-12-27 (9b0295d): feat(ui): Reisekarte fÃ¼r das Land um Ulm
+
+## SemVer v0.109.0
+
+- 2026-12-27 (b35cab8): feat(core): Umland mit Nebel und zweiter Reisekarte im Spielstand
+
+## SemVer v0.108.0
+
+- 2026-12-27 (3dd1b2d): feat(maps): LandstraÃŸe und Wald als Orte fÃ¼r Begegnungen
+
 ## SemVer v0.107.0
 
-- 2026-12-27 (61399a2): docs(readme): Aufgabenverfolgung beschreiben
+- 2026-12-27 (51b453d): Merge pull request #4 from TGBox/feature/lebendiges-ulm
+- 2026-12-27 (20492ff): docs(readme): Aufgabenverfolgung beschreiben
 - 2026-12-27 (b3da253): test(core): Wegweiser, Chronik und Steckbriefe prÃ¼fen
 - 2026-12-27 (2cdd32b): feat(ui): Lebenspunkte und Heilvorschau im Rucksack
 

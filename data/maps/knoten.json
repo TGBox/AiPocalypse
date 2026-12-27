@@ -4,6 +4,7 @@
   "tint": "#7fa5b8",
   "music": "tief",
   "dark": true,
+  "place": "platz",
   "floors": [],
   "entries": {"aufzug": [4, 6]},
   "exits": [],

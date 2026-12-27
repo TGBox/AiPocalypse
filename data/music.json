@@ -1,0 +1,205 @@
+{
+  "titel": {
+    "bpm": 63,
+    "beats": 4,
+    "chords": ["Am", "Am", "Dm", "E", "Am", "C", "Dm", "E", "Am", "F", "Dm", "Am", "F", "G", "E", "Am"],
+    "parts": [
+      {
+        "voice": "zither",
+        "notes": "- 4 - 4 - 4 - 4 E4 .5 A4 1.5 E4 .5 A4 1.5 E4 .5 E4 .5 A4 1 B4 .5 C5 .5 B4 1 A4 .5 E4 .5 F4 1 E4 .5 D4 .5 C4 1 B3 .5 D4 .5 C4 .5 B3 .5 A3 2 E4 .5 A4 1.5 G4 .5 C5 1.5 B4 .5 C5 .5 D5 1 C5 .5 B4 .5 A4 1 F4 .5 A4 .5 D5 1 C5 .5 B4 .5 G#4 1 A4 3 - 1 E4 .5 A4 1.5 E4 .5 A4 1.5 E4 .5 E4 .5 A4 1 B4 .5 C5 .5 B4 1 A4 .5 E4 .5 F4 1 E4 .5 D4 .5 C4 1 B3 .5 D4 .5 C4 .5 B3 .5 A3 2",
+        "gain": 0.16
+      },
+      {
+        "voice": "akkordeon",
+        "notes": "- 16 - 16 A4 2 G4 2 F4 2 E4 2 D4 2 E4 2 A3 4 C4 2 A4 2 B4 2 G4 2 G#4 4 A4 4",
+        "gain": 0.05
+      }
+    ],
+    "bass": "1 - 5 -",
+    "pad": 0.05,
+    "pauke": "1 - - -",
+    "wind": 0.05
+  },
+  "burg": {
+    "bpm": 58,
+    "beats": 4,
+    "chords": ["F", "C", "Dm", "Am", "Bb", "F", "Gm", "C", "F", "C", "Dm", "Bb", "Gm", "C", "F", "F"],
+    "parts": [
+      {
+        "voice": "box",
+        "notes": "C5 1 A4 1 F4 2 G4 1 E4 1 C4 2 D4 1 F4 1 A4 1 G4 1 E4 3 - 1 D5 1 Bb4 1 F4 2 C5 1 A4 1 F4 2 G4 1 A4 1 Bb4 1 D5 1 C5 3 - 1 - 32",
+        "gain": 0.1
+      },
+      {
+        "voice": "zither",
+        "notes": "- 32 F4 .5 A4 .5 C5 1 A4 1 F4 1 E4 .5 G4 .5 C5 1 G4 2 D4 .5 F4 .5 A4 1 D5 1 C5 1 Bb4 3 - 1 G4 .5 Bb4 .5 D5 1 Bb4 1 G4 1 E4 .5 G4 .5 C5 1 Bb4 2 A4 1 G4 1 F4 2 F4 3 - 1",
+        "gain": 0.13
+      }
+    ],
+    "bass": "1 - - 5",
+    "pad": 0.055,
+    "wind": 0.05
+  },
+  "stadt": {
+    "bpm": 72,
+    "beats": 3,
+    "chords": ["Am", "Am", "E", "E", "Am", "Dm", "E", "Am", "F", "C", "Dm", "Am", "Dm", "Am", "E", "Am"],
+    "parts": [
+      {
+        "voice": "zither",
+        "notes": "E4 .5 A4 1.5 E4 1 A4 2 E4 1 G#4 .5 B4 1.5 E4 1 B4 2 - 1 C5 .5 B4 .5 A4 1 E4 1 F4 1 A4 1 D5 1 C5 .5 B4 .5 G#4 1 B4 1 A4 2 - 1 - 24",
+        "gain": 0.15
+      },
+      {
+        "voice": "akkordeon",
+        "notes": "- 24 A4 2 C5 1 G4 2 E4 1 F4 1 A4 1 D5 1 C5 2 - 1 F4 1 D4 1 A4 1 E4 1 C4 1 A4 1 G#4 1 B4 1 D5 1 A4 3",
+        "gain": 0.06
+      }
+    ],
+    "bass": "1 5 5",
+    "pad": 0.03,
+    "wind": 0.06,
+    "extra": [["crow", 6.2], ["crow", 31.0], ["bell", 20.0]]
+  },
+  "stadt_nacht": {
+    "bpm": 50,
+    "beats": 4,
+    "chords": ["Am", "F", "Dm", "E", "Am", "C", "Dm", "E"],
+    "parts": [
+      {
+        "voice": "box",
+        "notes": "E5 1 - 1 A4 1 - 1 C5 1 - 3 D5 1 - 1 A4 1 - 1 B4 2 - 2 E5 1 C5 1 A4 2 G4 2 - 2 F4 1 A4 1 D5 2 B4 1 G#4 1 E4 2",
+        "gain": 0.09
+      }
+    ],
+    "bass": "1 - - -",
+    "pad": 0.06,
+    "wind": 0.09,
+    "extra": [["owl", 9.0], ["owl", 27.5], ["bell", 20.0]]
+  },
+  "umland": {
+    "bpm": 76,
+    "beats": 4,
+    "chords": ["Dm", "C", "Dm", "Am", "F", "C", "Gm", "Dm", "Bb", "F", "C", "Dm", "Gm", "Dm", "A", "Dm"],
+    "parts": [
+      {
+        "voice": "zither",
+        "notes": "D4 1 F4 .5 G4 .5 A4 2 G4 1 E4 1 C4 2 D4 .5 E4 .5 F4 1 A4 1 D5 1 C5 1 A4 3 A4 1 C5 .5 A4 .5 F4 2 G4 1 E4 .5 F4 .5 G4 2 Bb4 1 A4 .5 G4 .5 F4 1 G4 1 D4 3 - 1 - 32",
+        "gain": 0.15
+      },
+      {
+        "voice": "floete",
+        "notes": "- 32 D5 1.5 C5 .5 Bb4 2 A4 1.5 G4 .5 F4 2 E4 1 G4 1 C5 2 A4 3 - 1 G4 1 Bb4 1 D5 1 C5 1 A4 2 F4 2 E4 1 C#4 1 E4 1 G4 1 D4 3 - 1",
+        "gain": 0.09
+      }
+    ],
+    "bass": "1 - 5 1",
+    "pad": 0.035,
+    "wind": 0.11,
+    "extra": [["crow", 14.0]]
+  },
+  "umland_nacht": {
+    "bpm": 46,
+    "beats": 4,
+    "chords": ["Dm", "Bb", "Gm", "A", "Dm", "F", "Gm", "A"],
+    "parts": [
+      {
+        "voice": "floete",
+        "notes": "- 4 D5 2 C5 2 Bb4 3 - 1 A4 1 G4 1 E4 2 - 4 F4 2 A4 2 G4 3 - 1 C#4 2 E4 2",
+        "gain": 0.05
+      }
+    ],
+    "bass": "1 - - -",
+    "pad": 0.05,
+    "wind": 0.14,
+    "extra": [["owl", 6.0], ["owl", 31.0]]
+  },
+  "tief": {
+    "bpm": 54,
+    "beats": 4,
+    "chords": ["Em", "Em", "C", "B", "Em", "Em", "F", "B"],
+    "parts": [
+      {
+        "voice": "box",
+        "notes": "- 4 B4 1 - 1 E5 1 - 1 - 4 D#5 1 - 3 - 2 G4 1 - 1 B4 1 - 3 C5 1 - 1 A4 1 - 1 D#4 2 - 2",
+        "gain": 0.07
+      }
+    ],
+    "bass": "1 - 1 -",
+    "pad": 0.08,
+    "wind": 0.05,
+    "extra": [["drip", 3.0], ["drip", 9.4], ["drip", 16.8], ["drip", 24.1], ["groan", 12.0], ["groan", 29.0]]
+  },
+  "orgel": {
+    "bpm": 52,
+    "beats": 4,
+    "chords": ["Cm", "Ab", "Fm", "G", "Cm", "Eb", "Fm", "G", "Ab", "Eb", "Fm", "Cm", "Fm", "Cm", "G", "Cm"],
+    "parts": [
+      {
+        "voice": "orgel",
+        "notes": "G4 2 Ab4 1 G4 1 Eb4 2 C4 2 F4 1 Ab4 1 C5 2 B4 3 - 1 C5 2 D5 1 Eb5 1 Bb4 2 G4 2 Ab4 1 G4 1 F4 2 G4 3 - 1 C5 1 Bb4 1 Ab4 2 G4 2 Eb4 2 F4 1 G4 1 Ab4 1 F4 1 G4 2 Eb4 2 F4 2 D4 2 Eb4 2 C4 2 D4 1 F4 1 B3 2 C4 4",
+        "gain": 0.07
+      }
+    ],
+    "bass": "1 - - -",
+    "bassvoice": "orgel",
+    "pad": 0.07,
+    "extra": [["bell", 0.5], ["bell", 37.0]]
+  },
+  "amt": {
+    "bpm": 96,
+    "beats": 4,
+    "chords": ["Am", "E", "Am", "E", "F", "C", "E", "Am"],
+    "parts": [
+      {
+        "voice": "box",
+        "notes": "A4 .5 - .5 C5 .5 - .5 E5 .5 - .5 C5 .5 - .5 B4 .5 - .5 G#4 .5 - .5 E4 .5 - 1.5 A4 .5 - .5 C5 .5 - .5 E5 .5 - .5 A5 .5 - .5 G#5 1 - 3 F5 .5 - .5 C5 .5 - .5 A4 .5 - .5 F4 .5 - .5 G4 .5 - .5 E4 .5 - .5 C4 .5 - 1.5 E4 .5 F4 .5 G#4 .5 B4 .5 D5 1 B4 1 A4 1 - 3",
+        "gain": 0.09
+      }
+    ],
+    "bass": "1 - 5 -",
+    "pad": 0.03,
+    "extra": [["tick", 0]]
+  },
+  "freistaat": {
+    "bpm": 104,
+    "beats": 3,
+    "chords": ["F", "F", "C", "C", "C", "C", "F", "F", "Bb", "Bb", "F", "F", "C", "C", "F", "F"],
+    "parts": [
+      {
+        "voice": "tuba",
+        "notes": "A3 1 C4 1 F4 1 A4 2 F4 1 G4 1.5 A4 .5 G4 1 E4 2 - 1 G4 1 E4 1 C4 1 Bb4 2 G4 1 A4 1.5 G4 .5 A4 1 F4 2 - 1 D4 1 F4 1 Bb4 1 D5 2 Bb4 1 C5 1.5 Bb4 .5 A4 1 F4 2 - 1 E4 1 G4 1 Bb4 1 A4 1 G4 1 E4 1 F4 2 C4 1 F4 2 - 1",
+        "gain": 0.1
+      },
+      {
+        "voice": "akkordeon",
+        "notes": "- 1 F4 .5 - .5 F4 .5 - .5 - 1 F4 .5 - .5 F4 .5 - .5 - 1 E4 .5 - .5 E4 .5 - .5 - 1 E4 .5 - .5 E4 .5 - .5 - 1 E4 .5 - .5 E4 .5 - .5 - 1 E4 .5 - .5 E4 .5 - .5 - 1 F4 .5 - .5 F4 .5 - .5 - 1 F4 .5 - .5 F4 .5 - .5 - 1 F4 .5 - .5 F4 .5 - .5 - 1 F4 .5 - .5 F4 .5 - .5 - 1 F4 .5 - .5 F4 .5 - .5 - 1 F4 .5 - .5 F4 .5 - .5 - 1 E4 .5 - .5 E4 .5 - .5 - 1 E4 .5 - .5 E4 .5 - .5 - 1 F4 .5 - .5 F4 .5 - .5 F4 1 - 2",
+        "gain": 0.05
+      }
+    ],
+    "bass": "1 - -",
+    "bassvoice": "tuba",
+    "wobble": 0.012
+  },
+  "kampf": {
+    "bpm": 126,
+    "beats": 4,
+    "chords": ["Am", "Am", "F", "E", "Am", "Am", "Dm", "E", "Am", "C", "Dm", "E", "F", "G", "E", "E"],
+    "parts": [
+      {
+        "voice": "geige",
+        "notes": "A3 .5 A3 .5 C4 .5 A3 .5 E4 .5 D4 .5 C4 .5 B3 .5 A3 .5 A3 .5 C4 .5 E4 .5 A4 1 G4 1 F4 .5 F4 .5 A4 .5 F4 .5 C5 .5 A4 .5 F4 1 E4 .5 G#4 .5 B4 .5 G#4 .5 E4 2 A3 .5 A3 .5 C4 .5 A3 .5 E4 .5 D4 .5 C4 .5 B3 .5 A3 .5 C4 .5 E4 .5 A4 .5 C5 1 B4 1 D5 .5 C5 .5 A4 .5 F4 .5 D4 1 F4 1 E4 .5 G#4 .5 B4 .5 D5 .5 B4 2 - 32",
+        "gain": 0.07
+      },
+      {
+        "voice": "tuba",
+        "notes": "- 32 E4 .5 A4 1.5 E4 .5 A4 1.5 E4 .5 E4 .5 G4 1 C5 .5 B4 .5 G4 1 F4 .5 F4 .5 A4 1 D5 1 A4 1 G#4 2 B4 2 A4 .5 A4 .5 C5 1 A4 1 F4 1 B4 .5 B4 .5 D5 1 B4 1 G4 1 G#4 1 B4 1 D5 1 B4 1 E4 3 - 1",
+        "gain": 0.1
+      }
+    ],
+    "bass": "1 1 5 1",
+    "pad": 0,
+    "pauke": "1 - 1 -",
+    "trommel": "- 1 - 1"
+  }
+}

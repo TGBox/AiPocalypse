@@ -1,5 +1,6 @@
 {
   "_start": [
+    {"if": ["zoll_verraten", "!schachtel_boese"], "to": "boese"},
     {"if": ["schachtel_siegel"], "to": "danach"},
     {"if": ["innung_erledigt"], "to": "erledigt"},
     {"if": ["quest:innung:active"], "to": "warten"},
@@ -44,7 +45,14 @@
   },
   "erledigt": {
     "text": "„Hört ihr das?“, fragt sie. Draußen ist es still. „Kein Beil. Man hört wieder den Fluss.“ Sie wirft dir etwas zu. Es riecht nach Donau und ein wenig nach Schwager. „Das Siegel. Und ab jetzt handeln wir.“",
-    "do": ["item:siegel_zunft:1", "item:pfandbon:80", "flag:schachtel_siegel", "quest:innung:done", "xp:120"],
+    "do": [
+      "rep:zunft:15",
+      "item:siegel_zunft:1",
+      "item:pfandbon:80",
+      "flag:schachtel_siegel",
+      "quest:innung:done",
+      "xp:120"
+    ],
     "options": [{"text": "Zeigen Sie mir Ihre Ware.", "do": ["trade:schachtel"]}, {"text": "Danke."}]
   },
   "danach": {
@@ -52,8 +60,49 @@
     "options": [
       {"text": "Zeigen Sie mir Ihre Ware.", "do": ["trade:schachtel"]},
       {"text": "Fahren Sie wirklich bis Wien?", "to": "wien"},
+      {
+        "text": "Was ist mit denen drüben, in Neu-Ulm?",
+        "if": ["!quest:zoll:done", "!item:zollstempel"],
+        "to": "zoll"
+      },
+      {"text": "Hier ist Grubers Stempel.", "if": ["item:zollstempel", "quest:zoll:active"], "to": "stempel"},
+      {"text": "Ich hätte gern etwas gegen Welse.", "if": ["rep:zunft:35", "!harpune_da"], "to": "harpune"},
+      {
+        "text": "Ich möchte mich mit der Zunft vertragen.",
+        "if": ["!rep:zunft:-9"],
+        "price": 60,
+        "do": ["rep:zunft:20"]
+      },
       {"text": "Bis dann."}
     ]
+  },
+  "zoll": {
+    "text": "„Ein Staat“, sagt sie, und es klingt wie eine Krankheit. „Vier Bons pro Leiche! Meine Schwester hat ihr Leben lang nichts gekostet, und dann das. Wir fahren nachts. Wir singen leise. Aber der Gruber mit seinem Stempel gräbt sie wieder aus und verlangt nach.“\n\n„Bring mir den Stempel. Er liegt in seinem Zollhaus, im Schrank. Ohne den Stempel ist er nur ein Mann mit einer Kelle.“",
+    "do": ["quest:zoll:active", "place:neu_ulm"],
+    "options": [{"text": "Ich hole ihn."}, {"text": "Ich denke darüber nach."}]
+  },
+  "stempel": {
+    "text": "Sie drückt ihn sich auf den Handrücken. „Tot, verzollt“, liest sie und lacht, bis das Holzbein klappert. Dann wirft sie ihn aus dem Fenster in die Donau. Ein Wels verschluckt ihn. Irgendwo flussabwärts ist jetzt sehr viel amtlich.",
+    "do": [
+      "item:zollstempel:-1",
+      "quest:zoll:done",
+      "flag:zoll_stempel",
+      "rep:zunft:25",
+      "item:pfandbon:90",
+      "item:muni_schrot:8",
+      "xp:140"
+    ],
+    "options": [{"text": "Auf freie Fahrt."}]
+  },
+  "harpune": {
+    "text": "„Die war von meinem Schwager. Er hat damit einen Wels getroffen, und der Wels war stärker.“ Sie wischt sie ab. „Leine gut festhalten. Oder eben nicht. Kommt darauf an, wie sehr man an seinem Schwager hängt.“",
+    "do": ["flag:harpune_da", "item:harpune:1", "item:muni_schrot:4"],
+    "options": [{"text": "Danke, Schachtel."}]
+  },
+  "boese": {
+    "text": "„Drei Boote“, sagt sie. „Drei Boote, und die Leute darin haben sich nicht einmal wehren können. Sie waren ja schon tot.“ Sie nimmt die Füße vom Tisch. Das hat sie noch nie getan. „Ich weiß, wer lesen kann in dieser Stadt. Es sind nicht viele.“",
+    "do": ["flag:schachtel_boese"],
+    "options": [{"text": "Es war nichts Persönliches."}, {"text": "Es tut mir leid."}]
   },
   "wien": {
     "text": "„Zwei sind hingefahren. Einer hat geschrieben, es gebe dort Friedhöfe mit Straßenbahnanschluss, und alle seien unfreundlich, auch die Lebenden. Also ist alles noch da.“",

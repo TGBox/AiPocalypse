@@ -3,6 +3,7 @@
   "floor": "cobble",
   "tint": "#c4a878",
   "music": "stadt",
+  "sky": true,
   "floors": [
     {"rect": [0, 28, 54, 6], "kind": "dirt"},
     {"rect": [4, 5, 14, 11], "kind": "wood"},
@@ -112,7 +113,8 @@
       "at": [15, 33],
       "prop": "boat",
       "name": "Ulmer Schachtel",
-      "text": "Ein flaches Holzboot. „Bis Wien, einfache Fahrt.“ Es hat sechs Griffe an den Seiten und einen Deckel. Man hat früher praktischer gedacht."
+      "text": "Ein flaches Holzboot. „Bis Wien, einfache Fahrt.“ Es hat sechs Griffe an den Seiten und einen Deckel. Man hat früher praktischer gedacht.",
+      "dialog": "boot"
     },
     {
       "id": "angelkiste",

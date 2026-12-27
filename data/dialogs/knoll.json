@@ -1,0 +1,45 @@
+{
+  "_start": [{"if": ["traf_knoll"], "to": "wieder"}, {"if": [], "to": "start"}],
+  "start": {
+    "text": "Ein alter Pförtner zieht die Mütze. „Guten Morgen! Knoll. Sie sind spät dran, aber die anderen sind es auch, manche seit dreißig Jahren. Haben Sie einen Termin?“",
+    "do": ["flag:traf_knoll", "place:donautal"],
+    "options": [
+      {"text": "Ich suche den Vorstand.", "to": "vorstand"},
+      {"text": "Was wird hier gearbeitet?", "to": "arbeit"},
+      {"text": "Knoll, die Firma hat die Welt umgebracht.", "to": "welt"},
+      {"text": "Nur schauen."}
+    ]
+  },
+  "arbeit": {
+    "text": "„Schichtbetrieb. Früh, Spät und Nacht. Die Nachtschicht ist er.“ Er deutet auf eine Vogelscheuche im Sakko und winkt ihr. „Was gebaut wird, weiß ich nicht. Ich bin Pforte. Ich weiß nur, dass noch nie etwas hinausgegangen ist.“",
+    "options": [{"text": "Wer hat hier das Sagen?", "to": "vorstand"}, {"text": "Danke."}]
+  },
+  "welt": {
+    "text": "„Das hat mein Großvater auch gehört.“ Er überlegt, wie man es höflich sagt. „Aber sehen Sie, sie hat ihm nie gekündigt. Und wenn man geht, bevor gekündigt ist, war alles umsonst. Also grüßt man. Irgendwer muss doch grüßen.“",
+    "options": [
+      {"text": "Guten Morgen, Knoll.", "do": ["karma:1", "rep:belegschaft:4"], "to": "gruss"},
+      {"text": "Wer hat hier das Sagen?", "to": "vorstand"}
+    ]
+  },
+  "gruss": {
+    "text": "Seine Unterlippe wackelt. „Wissen Sie, dass das heute der erste ist, der zurückkommt?“",
+    "options": [{"text": "Ich suche den Vorstand.", "to": "vorstand"}, {"text": "Bis morgen."}]
+  },
+  "vorstand": {
+    "text": "„Oben, vierzehnte Etage. Wir haben drei, aber der Vorstand bestand darauf. Die tagen noch. Seit dem 2. Februar 2071, ohne Pause.“ Er flüstert. „Man hört sie manchmal schweigen. Der Aufzug geht nur mit Ausweis. Fundsachen sind im Depot. An der Rückseite wäre auch die Feuerleiter, aber da hängt noch die Revision.“",
+    "do": ["quest:null:active"],
+    "options": [{"text": "Wer hat ‚null‘ gesagt, damals?", "to": "null"}, {"text": "Danke, Knoll."}]
+  },
+  "null": {
+    "text": "„Das stand nie im Protokoll. Es heißt, sie haben alle genickt. Einer ist noch hinausgelaufen und wollte es dem Spatz erklären. Der hat mich gegrüßt. Also, meinen Großvater. Er hat gesagt: ‚Ich bin gleich zurück.‘“",
+    "options": [{"text": "Danke, Knoll."}]
+  },
+  "wieder": {
+    "text": "„Guten Morgen!“, sagt Knoll. Es ist egal, wie spät es ist.",
+    "options": [
+      {"text": "Guten Morgen, Knoll."},
+      {"text": "Was wird hier gearbeitet?", "to": "arbeit"},
+      {"text": "Wie komme ich zum Vorstand?", "to": "vorstand"}
+    ]
+  }
+}

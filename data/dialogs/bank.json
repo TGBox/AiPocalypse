@@ -1,0 +1,34 @@
+{
+  "_start": [
+    {"if": ["walter_ok"], "to": "danach"},
+    {"if": ["with:hilde", "item:kaffee"], "to": "kaffee"},
+    {"if": ["with:hilde"], "to": "hilde"},
+    {"if": [], "to": "start"}
+  ],
+  "start": {
+    "text": "Auf der Bank am Wasser sitzt ein Skelett mit Wanderhut. In der Brusttasche steckt ein Foto von einer Frau mit Gewehr. Hinten steht drauf: „Sie wird gleich hier sein.“ Der Platz neben ihm ist abgewischt.",
+    "options": [{"text": "Das Foto ansehen.", "do": ["lore:walter"], "to": "foto"}, {"text": "Den Hut geraderücken."}]
+  },
+  "foto": {
+    "text": "Die Frau schaut nicht in die Kamera, sondern ins Zielfernrohr. Sie trägt eine Brille, dick wie Flaschenboden. Unten in der Ecke, mit Bleistift: „Hilde, Neu-Ulm.“ Dahinter ein Fragezeichen, dahinter ein Ausrufezeichen.",
+    "options": [{"text": "Neu-Ulm also.", "do": ["place:neu_ulm"]}]
+  },
+  "hilde": {
+    "text": "Hilde ist stehen geblieben. Sie putzt ihre Brille, setzt sie auf und putzt sie noch einmal. „Der Depp“, sagt sie. „Er sitzt auf meiner Seite.“ Dann: „Ohne Kaffee setze ich mich da nicht hin. Das haben wir immer so gemacht.“",
+    "options": [{"text": "Ich besorge einen Kaffee."}]
+  },
+  "kaffee": {
+    "text": "Hilde setzt sich neben Walter. Du stellst den Kaffee zwischen sie. Lange redet nur das Wasser. „Rechts war richtig“, sagt sie irgendwann. „Ich wollte es dir vierzig Jahre lang sagen.“ Sie trinkt. „Aber es ist schön hier. Das hättest du auch gleich sagen können.“\n\nWalter sagt nichts. Sein Unterkiefer rutscht ein Stück, und es sieht genau aus wie ein Grinsen.",
+    "do": ["item:kaffee:-1", "flag:walter_ok", "quest:walter:done", "xp:180", "karma:4"],
+    "options": [
+      {
+        "text": "Wir haben Zeit.",
+        "do": ["time:60", "bark:hilde:Er hat mich ausreden lassen. Zum ersten Mal."]
+      }
+    ]
+  },
+  "danach": {
+    "text": "Walter sitzt auf der Bank. Neben ihm steht eine leere Tasse mit Lippenstift. Er wirkt zufrieden, soweit man das bei Knochen sagen kann.",
+    "options": [{"text": "Weitergehen."}]
+  }
+}

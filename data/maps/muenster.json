@@ -3,6 +3,7 @@
   "floor": "stone",
   "tint": "#a58fc0",
   "music": "orgel",
+  "place": "platz",
   "floors": [],
   "entries": {"portal": [14, 39]},
   "exits": [],

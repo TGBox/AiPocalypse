@@ -30,8 +30,7 @@ static func describe(slot: int) -> String:
 	var state: GameState = read(slot)
 	if state == null:
 		return ""
-	var places: Dictionary = Content.load_file("city")["places"]
-	var place_name: String = str((places.get(state.place, {}) as Dictionary).get("name", "Unterwegs"))
+	var place_name: String = str(Content.place(state.place).get("name", "Unterwegs"))
 	return "%s, Stufe %d, %s, %s" % [state.hero["name"], state.level(), place_name, state.clock_text()]
 
 

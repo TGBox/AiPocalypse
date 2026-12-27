@@ -7,6 +7,7 @@ const COLORS: Dictionary = {
 	"slab": Color(0.36, 0.33, 0.28), "wood": Color(0.36, 0.25, 0.16), "dirt": Color(0.31, 0.25, 0.18),
 	"cobble": Color(0.37, 0.34, 0.30), "tile": Color(0.42, 0.42, 0.36), "marble": Color(0.52, 0.53, 0.51),
 	"stone": Color(0.33, 0.31, 0.33), "metal": Color(0.25, 0.28, 0.31), "asphalt": Color(0.24, 0.23, 0.22),
+	"grass": Color(0.27, 0.29, 0.16),
 }
 
 var map: HexMap = null
@@ -78,6 +79,10 @@ func _draw_cell(cell: Vector2i) -> void:
 			for i: int in 5:
 				var spot: Vector2 = Vector2(Painter.noise(cell, i) * 22.0 - 11.0, Painter.noise(cell, i + 9) * 12.0 - 6.0)
 				draw_rect(Rect2(center + spot, Vector2(1, 1)), light if i % 2 == 0 else dark)
+		"grass":
+			for i: int in 6:
+				var root: Vector2 = center + Vector2(Painter.noise(cell, i) * 26.0 - 13.0, Painter.noise(cell, i + 9) * 14.0 - 7.0)
+				draw_line(root, root + Vector2(i % 3 - 1, -3 - i % 3), light.lightened(0.12) if i % 2 == 0 else dark, 1.0)
 	if map.symbol(cell) == "=":
 		draw_colored_polygon(Painter.diamond(center, 1.0), Color(0.40, 0.30, 0.20))
 		for i: int in 4:
@@ -101,7 +106,7 @@ func _draw_dirt(cell: Vector2i, center: Vector2, kind: String) -> void:
 
 func _draw_water(cell: Vector2i, center: Vector2) -> void:
 	var tone: float = Painter.noise(cell, 1) * 0.06
-	draw_colored_polygon(Painter.diamond(center, 1.03), Color(0.10 + tone, 0.17 + tone, 0.17 + tone))
+	draw_colored_polygon(Painter.diamond(center, 1.03), Color(str(map.def.get("water", "#1a2b2b"))).lightened(tone))
 	if tone > 0.03:
 		draw_line(center + Vector2(-8, 0), center + Vector2(2, 0), Color(0.28, 0.38, 0.36, 0.6), 1.0)
 

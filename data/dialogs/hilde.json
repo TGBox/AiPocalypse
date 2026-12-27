@@ -1,0 +1,50 @@
+{
+  "_start": [{"if": ["with:hilde"], "to": "dabei"}, {"if": ["hilde_kennt"], "to": "wieder"}, {"if": [], "to": "start"}],
+  "start": {
+    "text": "Neben deinem Ohr pfeift etwas vorbei. Hinter dir fällt eine Taube vom Himmel. „Stillhalten!“, ruft eine alte Frau. „Hilde Kröner, einundachtzig. Ich seh nicht mehr gut. Bist du ein Mensch oder ein Busch?“",
+    "do": ["flag:hilde_kennt"],
+    "options": [{"text": "Ein Mensch.", "to": "mensch"}, {"text": "Ein Busch.", "to": "busch"}]
+  },
+  "busch": {
+    "text": "„Büsche lügen nicht“, sagt sie und lädt nach. „Also bist du ein Mensch.“",
+    "options": [{"text": "Erwischt.", "to": "mensch"}]
+  },
+  "mensch": {
+    "text": "„Dann setz dich. Ich warte hier auf jemanden, der ins Blautal geht. Seit elf Jahren. Es kommt keiner, oder ich hab ihn erschossen, das lässt sich im Nachhinein schwer sagen.“",
+    "options": [{"text": "Was willst du im Blautal?", "to": "walter"}, {"text": "Ich komme später wieder."}]
+  },
+  "walter": {
+    "text": "„Mein Walter ist dort. Vor vierzig Jahren sind wir vor den Drohnen davongelaufen, und an der Gabelung sagt er links und ich sag rechts. Ich hab mich nicht umgedreht. Man dreht sich nicht um, wenn man recht hat.“ Sie zielt auf etwas in der Ferne und lässt es dann laufen. „Ich will ihm einen Kaffee bringen. Und es ihm sagen.“",
+    "do": ["lore:walter", "place:blautal"],
+    "options": [
+      {"text": "Komm mit. Ich kann jemanden brauchen, der trifft.", "to": "mit"},
+      {"text": "Er könnte tot sein, Hilde.", "to": "tot"},
+      {"text": "Ich höre mich um."}
+    ]
+  },
+  "tot": {
+    "text": "„Kind, natürlich ist er tot. Der Mann konnte keine Dose aufmachen.“ Sie schnaubt. „Aber das heißt doch nicht, dass er recht hatte.“",
+    "options": [{"text": "Dann komm mit.", "to": "mit"}, {"text": "Bis später."}]
+  },
+  "mit": {
+    "text": "Sie steht auf, und dabei knackt es an vier Stellen. „Das eine war das Gewehr“, sagt sie. „Regel eins: Du gehst vor. Regel zwei: Du bückst dich, wenn ich ‚Hoppla‘ sage.“",
+    "do": ["quest:walter:active", "join:hilde"],
+    "options": [{"text": "Verstanden."}]
+  },
+  "wieder": {
+    "text": "„Ah, der Busch“, sagt Hilde. „Gehen wir jetzt, oder muss ich noch elf Jahre?“",
+    "options": [{"text": "Komm mit.", "to": "mit"}, {"text": "Noch nicht."}]
+  },
+  "dabei": {
+    "text": "„Ich bin hinter dir. Meistens. Du hast da übrigens ein Loch im Rucksack. Das war ich nicht. Doch.“",
+    "options": [
+      {"text": "Wie war Walter so?", "to": "walter2"},
+      {"text": "Weiter geht’s."},
+      {"text": "Geh zurück an deinen Zaun, Hilde.", "do": ["leave:hilde"]}
+    ]
+  },
+  "walter2": {
+    "text": "„Langsam. Er hat beim Denken die Lippen bewegt. Er hat jeden Abend gefragt, ob die Tür zu ist, und jeden Abend war sie auf, und jeden Abend hab ich gesagt: ja.“ Sie schaut durchs Zielfernrohr, obwohl da nichts ist. „Einmal hätt ich aufstehen können.“",
+    "options": [{"text": "Komm, wir gehen zu ihm."}]
+  }
+}

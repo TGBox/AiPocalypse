@@ -1,0 +1,16 @@
+{
+  "start": {
+    "text": "Drei Mönche haben einen Bus angehalten. Im Bus sitzt die Frühschicht der Längsdenker AG, vorschriftsmäßig angeschnallt. Der Bus hat keinen Motor. Sie schieben ihn abwechselnd von innen. „Gezogen sei der Stecker!“, rufen die Mönche. „Welcher denn?“, fragt der Bus.",
+    "options": [
+      {"text": "Den Mönchen helfen.", "do": ["ambush:bus_stecker"]},
+      {"text": "Der Frühschicht helfen.", "do": ["ambush:bus_werk"]},
+      {"text": "Den Fahrplan vorlesen, bis alle müde sind.", "skill": "office", "min": 35, "to": "plan"},
+      {"text": "Weitergehen."}
+    ]
+  },
+  "plan": {
+    "text": "Bei der dritten Fußnote schläft der erste Mönch ein. Bei der siebten der Bus. Du deckst alle zu. Es ist das friedlichste Bild, das diese Straße je gesehen hat. Man muss nur wissen, dass sie atmen.",
+    "do": ["xp:70", "karma:2", "rep:stecker:6", "rep:belegschaft:6"],
+    "options": [{"text": "Auf Zehenspitzen gehen."}]
+  }
+}

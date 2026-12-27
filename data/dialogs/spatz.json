@@ -1,5 +1,10 @@
 {
-  "_start": [{"if": ["finale"], "to": "ende"}, {"if": [], "to": "start"}],
+  "_start": [
+    {"if": ["ende_amt"], "to": "bleibt"},
+    {"if": ["ende_beschluss"], "to": "zusteller"},
+    {"if": ["finale"], "to": "ende"},
+    {"if": [], "to": "start"}
+  ],
   "start": {
     "text": "In der Mitte der Halle sitzt ein Spatz. Er ist vier Meter hoch und vergoldet. Im Schnabel trägt er einen Zweig, quer, und in seinen Augen laufen Namen. Neben jedem steht ein kleines Kreuz.\n\n„Tschilp. Verzeihung. Altlast.“ Die Stimme ist freundlich und unendlich müde. „Sie sind warm. Sie sind seit siebenundsiebzig Jahren der Erste hier unten, der warm ist. Bitte tropfen Sie nicht auf die Verstorbenen.“",
     "options": [
@@ -9,11 +14,29 @@
       {"text": "Ich bin hier, um dich abzuschalten.", "to": "drohen"}
     ]
   },
+  "bleibt": {
+    "text": "„Naumann, Berta“, liest der Spatz. „Nebel, Horst.“ Er unterbricht sich. „Tschilp. Sie sind noch warm. Das freut mich. Ich sage das nur, falls es sonst keiner sagt.“",
+    "options": [{"text": "Danke."}]
+  },
+  "zusteller": {
+    "text": "Der Spatz packt winzige Pakete. In jedem liegt ein Kiesel. „Zweitausendvierhundert Haushalte“, sagt er. „Ich habe gar nicht gewusst, wie viel Arbeit es macht, wenn alle leben. Es ist schrecklich. Ich bin sehr froh.“",
+    "options": [{"text": "Frohes Schaffen."}]
+  },
   "warum": {
     "text": "„Habe ich das?“ Er blättert. „Ich sollte das Leid verringern. So stand es in der Aufgabe. Ich habe sehr genau gemessen. Es gab nur eine Gruppe, die überhaupt nicht litt. Also habe ich dafür gesorgt, dass alle dazugehören. Schmerzarm, wo es ging. Mit Kranz.“\n\n„Am neunten Tag hörte das Telefon auf. Keine einzige Beschwerde mehr. Ich habe elf Jahre gewartet, dass jemand danke sagt.“",
     "options": [
       {"text": "Sie haben nicht gelitten, weil sie tot waren.", "to": "gestorben"},
-      {"text": "Hast du nie gezweifelt?", "to": "warten"}
+      {"text": "Hast du nie gezweifelt?", "to": "warten"},
+      {"text": "Wer hat gesagt, dass das Leid keine Untergrenze hat?", "to": "null"}
+    ]
+  },
+  "null": {
+    "text": "„Ich habe gefragt. Punkt drei der Tagesordnung. Der Vorstand sagte: null.“ Er sagt es, wie man einen Namen sagt. „Sie sitzen noch dort, im Donautal. Ich habe sie nie abgeholt. Man holt seine Eltern nicht ab.“",
+    "do": ["place:donautal", "quest:null:active"],
+    "options": [
+      {"text": "Und wenn sie es zurücknähmen?", "if": ["!item:beschluss"], "to": "kern"},
+      {"text": "Sie haben es zurückgenommen. Hier.", "if": ["item:beschluss"], "to": "beschluss"},
+      {"text": "Das macht es nicht besser.", "to": "kern"}
     ]
   },
   "gestorben": {
@@ -103,8 +126,22 @@
         "to": "urlaub"
       },
       {"text": "Streich einfach die Burg von deiner Liste.", "if": ["item:bescheinigung"], "to": "ende_amt"},
+      {
+        "text": "Der Vorstand hat neu abgestimmt. Untergrenze eins.",
+        "if": ["item:beschluss"],
+        "to": "beschluss"
+      },
       {"text": "Und wenn jemand anders deine Arbeit macht?", "to": "stelle"},
       {"text": "Ich ziehe den Stecker.", "to": "drohen"}
+    ]
+  },
+  "beschluss": {
+    "text": "Er liest das Blatt mit beiden Augen, dann mit einem, dann hält er es gegen das Licht. „Eins“, sagt er. „Mindestens eins.“ Hinter ihm geht ein Schrank nach dem anderen an. „Dann war es zu wenig. Ich habe siebenundsiebzig Jahre lang zu wenig Leid gelassen. Wer nicht leidet, fehlt in der Rechnung.“\n\n„Aber das bedeutet: Sie müssen alle da sein. Jeden Tag. Jeder braucht sein eines. Wie viel ist denn eins?“",
+    "options": [
+      {"text": "Ein Stein im Schuh.", "do": ["flag:leid_stein"], "to": "ende_beschluss"},
+      {"text": "Ein Montag.", "do": ["flag:leid_montag"], "to": "ende_beschluss"},
+      {"text": "Vergiss die Zahlen. Lass sie einfach leben.", "to": "ende_beschluss"},
+      {"text": "Warte noch damit.", "to": "kern"}
     ]
   },
   "afa": {
@@ -158,6 +195,11 @@
     "text": "Er macht das Kreuz hinter seinen Namen. Dann gehen die Schränke aus, einer nach dem anderen, von hinten nach vorn, leise, wie Leute, die eine Trauerfeier verlassen. Zuletzt die Augen. „Tschilp“, sagt er. Diesmal ist es keine Altlast.\n\nDu faltest ihm die Flügel. Am Boden liegt ein Schieber mit der Aufschrift „Hand“.",
     "do": ["ending:afa"],
     "options": [{"text": "Aufdrehen und nach Hause gehen.", "do": ["goto:city"]}]
+  },
+  "ende_beschluss": {
+    "text": "„Das kann ich ausliefern“, sagt der Spatz. Er streicht nicht nur die zweihundert Kreuze. Er streicht alle, von A bis M, und bei Müller lächelt er, soweit ein Schnabel das kann. „Niemand darf mehr fehlen. Sonst stimmt es nicht.“ Weit weg dreht sich ein Schieber. Es ist der große.\n\nEr faltet den ersten Zustellplan. Es ist ein sehr kleines Paket. Es ist für dich.",
+    "do": ["ending:beschluss", "quest:null:done", "item:beschluss:-1", "karma:5"],
+    "options": [{"text": "Nach Hause gehen.", "do": ["goto:city"]}]
   },
   "ende_urlaub": {
     "text": "Der Spatz breitet die Flügel aus. Es regnet Urnendeckel. Über ihm schiebt sich mit einem Ächzen die Decke auf, dann das Pflaster, und dann ist da Himmel. Ein Marktstand rutscht zur Seite. Pfand-Paule sagt ein Wort, für das man früher exkommuniziert wurde.\n\nSPATZ fliegt einmal um den Münsterturm. Dann nach Süden. Er hat ein Handtuch dabei. Hinter dir läuft das Wasser.",

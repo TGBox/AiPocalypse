@@ -43,7 +43,7 @@ func _init(battle: Battle, attacker: Unit, target: Unit) -> void:
 		button.disabled = battle.why_not(attacker, target, part) != ""
 		(left if index % 2 == 0 else right).add_child(button)
 		index += 1
-	content.add_child(UiKit.label("%d von %d TP. Kosten: %d AP. Kopf blendet, Arme stören beim Zielen, Beine bremsen." % [target.hp, target.max_hp, Battle.attack_cost(attacker, "torso", false)], 20, UiKit.PAPER))
+	content.add_child(UiKit.label("%d von %d TP. Kosten: %d AP. Kopf: blind oder ab. Arme: Waffe weg. Beine: liegt. Weichteile: singt." % [target.hp, target.max_hp, Battle.attack_cost(attacker, "torso", false)], 20, UiKit.PAPER))
 
 
 func _process(_delta: float) -> void:

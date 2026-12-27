@@ -1,0 +1,229 @@
+{
+  "name": "Vorstandsetage der Längsdenker AG",
+  "floor": "marble",
+  "tint": "#a9a2b8",
+  "music": "tief",
+  "dark": true,
+  "place": "donautal",
+  "floors": [{"rect": [16, 2, 24, 16], "kind": "wood"}],
+  "entries": {"aufzug": [4, 4], "leiter": [8, 4]},
+  "exits": [],
+  "objects": [
+    {
+      "id": "aufzug_runter",
+      "at": [2, 4],
+      "prop": "lift",
+      "name": "Aufzug nach unten",
+      "text": "Er spielt leise Musik. Es ist die Warteschleife, in der 2071 der letzte Anruf hängen blieb.",
+      "exit": {"map": "donautal", "entry": "aufzug"}
+    },
+    {
+      "id": "fenster",
+      "at": [9, 3],
+      "prop": "stairs",
+      "name": "Offenes Fenster zur Feuerleiter",
+      "text": "Drei Stockwerke. Unten liegt schon jemand, falls man weich landen möchte.",
+      "exit": {"map": "donautal", "entry": "leiter"}
+    },
+    {
+      "id": "vorstand0",
+      "at": [21, 7],
+      "prop": "corpse",
+      "name": "Vorstand Finanzen",
+      "text": "Er hat die Hand gehoben. Seit siebenundsiebzig Jahren. Es war eine Wortmeldung.",
+      "solid": false,
+      "loot": {"pfandbon": 3}
+    },
+    {
+      "id": "vorstand1",
+      "at": [23, 7],
+      "prop": "corpse",
+      "name": "Vorstand Personal",
+      "text": "Sie hat vor sich ein Blatt mit „Alle?“ darauf. Das Fragezeichen ist durchgestrichen.",
+      "solid": false
+    },
+    {
+      "id": "vorstand2",
+      "at": [25, 7],
+      "prop": "corpse",
+      "name": "Vorstand Recht",
+      "text": "Unter ihm liegt ein Gutachten. Ergebnis: „Unschädlich.“",
+      "solid": false
+    },
+    {
+      "id": "vorstand3",
+      "at": [27, 7],
+      "prop": "corpse",
+      "name": "Vorstand Ethik",
+      "text": "Halbtagsstelle. Der Stuhl ist kleiner als die anderen.",
+      "solid": false,
+      "loot": {"pfandbon": 6}
+    },
+    {
+      "id": "vorstand4",
+      "at": [29, 7],
+      "prop": "corpse",
+      "name": "Vorstand Technik",
+      "text": "In der Brusttasche steckt ein Zettel: „Untergrenze??“ Er wollte es nach dem Mittagessen ansprechen.",
+      "solid": false
+    },
+    {
+      "id": "vorstand5",
+      "at": [31, 7],
+      "prop": "corpse",
+      "name": "Vorstand Vertrieb",
+      "text": "Grinst. Man weiß nicht, ob das am Vertrieb liegt oder an der fehlenden Lippe.",
+      "solid": false
+    },
+    {
+      "id": "vorstand6",
+      "at": [33, 7],
+      "prop": "corpse",
+      "name": "Vorstand Strategie",
+      "text": "Hat ein Papierschiffchen gefaltet. Darauf steht „Ulm 2080“.",
+      "solid": false,
+      "loot": {"pfandbon": 9}
+    },
+    {
+      "id": "vorstand7",
+      "at": [21, 11],
+      "prop": "corpse",
+      "name": "Vorstand Marketing",
+      "text": "Sein letztes Wort steht auf dem Flipchart: „SPATZ. Damit Sie Ihre Ruhe haben.“",
+      "solid": false
+    },
+    {
+      "id": "vorstand8",
+      "at": [23, 11],
+      "prop": "corpse",
+      "name": "Vorstand Einkauf",
+      "text": "Hat Kränze im Zehnerpack bestellt. Es gab Rabatt.",
+      "solid": false
+    },
+    {
+      "id": "vorstand9",
+      "at": [25, 11],
+      "prop": "corpse",
+      "name": "Vorstand Parkplätze",
+      "text": "Der Einzige, der sein Ziel erreicht hat. Es gibt jetzt genug.",
+      "solid": false,
+      "loot": {"pfandbon": 12}
+    },
+    {
+      "id": "vorstand10",
+      "at": [27, 11],
+      "prop": "corpse",
+      "name": "Vorstand Innovation",
+      "text": "Hält einen Kugelschreiber mit Lampe.",
+      "solid": false
+    },
+    {
+      "id": "vorstand11",
+      "at": [29, 11],
+      "prop": "corpse",
+      "name": "Vorstand Zukunft",
+      "text": "Sie sitzt mit dem Rücken zum Fenster.",
+      "solid": false
+    },
+    {
+      "id": "vorstand12",
+      "at": [31, 11],
+      "prop": "corpse",
+      "name": "Vorstandsvorsitzender",
+      "text": "Am Kopfende. Der Mund steht offen. Er wollte gerade „Nächster Punkt“ sagen.",
+      "solid": false,
+      "loot": {"pfandbon": 15}
+    },
+    {
+      "id": "stuhl",
+      "at": [33, 11],
+      "prop": "plinth",
+      "name": "Umgekippter Stuhl",
+      "text": "Der vierzehnte Stuhl. Der einzige leere.",
+      "lore": "stuhl"
+    },
+    {
+      "id": "tagesordnung",
+      "at": [36, 9],
+      "prop": "terminal",
+      "name": "Tagesordnung vom 2. Februar 2071",
+      "text": "Ein Bildschirm am Kopfende. Punkt drei blinkt.",
+      "lore": "tagesordnung"
+    },
+    {
+      "id": "personal",
+      "at": [14, 25],
+      "prop": "locker",
+      "name": "Personalarchiv, Buchstabe L",
+      "text": "Dreitausend Akten. Die meisten enden im selben Monat. Eine endet vor zwei Jahren.",
+      "loot": {"akte_lina": 1, "pfandbon": 12}
+    },
+    {
+      "id": "kopierer",
+      "at": [3, 26],
+      "prop": "terminal",
+      "name": "Kopierer",
+      "text": "Auf dem Glas liegt ein Gesicht. Er hat siebenundsiebzig Jahre lang Kopien davon gemacht. Er sieht überall gleich überrascht aus."
+    },
+    {
+      "id": "tresor",
+      "at": [38, 26],
+      "prop": "locker",
+      "name": "Tresor des Vorstands",
+      "text": "Ein Tresor hinter einem Bild vom Tresor.",
+      "loot": {"pfandbon": 90, "akku": 6, "muni_schrot": 8, "buch_waffen": 1},
+      "lock": {
+        "skill": "mechanics",
+        "min": 65,
+        "text": "Vierzehnstellig. Jeder Vorstand kannte eine Ziffer, und keiner traute den anderen."
+      }
+    },
+    {
+      "id": "vorzimmer",
+      "at": [30, 26],
+      "prop": "desk",
+      "name": "Vorzimmer",
+      "text": "„Bin kurz weg.“ Der Zettel liegt unter einer Hand. Kurz war sie wirklich weg.",
+      "loot": {"kaffee": 2, "wundspray": 3}
+    }
+  ],
+  "units": [
+    {"id": "sprecher0", "type": "sprecher", "at": [19, 9], "group": "vorstand", "facing": 0},
+    {"id": "kranzwerfer0", "type": "kranzwerfer", "at": [18, 15], "group": "vorstand", "facing": 0},
+    {"id": "kranzwerfer1", "type": "kranzwerfer", "at": [36, 15], "group": "vorstand", "facing": 2},
+    {"id": "taucher0", "type": "taucher", "at": [9, 26], "group": "archiv", "side": "hostile"},
+    {"id": "drohne0", "type": "drohne", "at": [12, 22], "group": "archiv", "side": "hostile"}
+  ],
+  "rows": [
+    "                                          ",
+    " WWWWWWWWWW    WWWWWWWWWWWWWWWWWWWWWWWWWW ",
+    " W........W    W........................W ",
+    " W........W    W.kkk..................kkW ",
+    " W........WWWWWW........................W ",
+    " W......................................W ",
+    " W.....................................vW ",
+    " W......................................W ",
+    " W........WWWWWW.....tttttttttttttt.....W ",
+    " W........W    W.....tttttttttttttt.....W ",
+    " WWW...WWWW    W.....tttttttttttttt.....W ",
+    "   W...W       W........................W ",
+    "   W...W       W........................W ",
+    "   W...W       W........................W ",
+    "   W...W       W....L...............L...W ",
+    "   W...W       W........................W ",
+    "   W...W       W........................W ",
+    " WWW...WWWWWWWWW........................W ",
+    " W..............WWWWWWWWWW...WWWWWWWWWWWW ",
+    " W..............W        W...W            ",
+    " W..kkk...kkk...W        W...W            ",
+    " W..............W  WWWWWWW...WWWWWWWWWWWW ",
+    " W..............W  W....................W ",
+    " W..kkk...kk....W  W....................W ",
+    " W..............W  W....tt.......t......W ",
+    " W..............W  W....s...............W ",
+    " W..............W  W....................W ",
+    " W..............W  W....................W ",
+    " WWWWWWWWWWWWWWWW  WWWWWWWWWWWWWWWWWWWWWW ",
+    "                                          "
+  ]
+}

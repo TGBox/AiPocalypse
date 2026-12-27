@@ -14,15 +14,19 @@ enum Mode { EXPLORE, WALKING, BUSY, COMBAT, WINDOW, CITY }
 const WALK_TIME: float = 0.29
 const RUN_TIME: float = 0.17
 const FIGHT_STEP_TIME: float = 0.2
-const ENCOUNTER_MAP: String = "gasse"
 const NAMED_VICTIM_KARMA: int = -5
+const VICTIM_STANDING: int = -12
 ## Killing these is no loss to anybody.
-const OUTLAWS: Array[String] = ["blaese", "rosi"]
+const OUTLAWS: Array[String] = ["blaese", "rosi", "eberhard"]
 const EDGE: float = 5.0
 const EARSHOT: int = 12
 const TALK_PAUSE: float = 3.0
 const RUMOR_CHANCE: float = 0.4
+## A rest this long mends broken bones. People are practical about it.
+const HEALING_REST: int = 6
 ## Footsteps stay in the background.
+## Walking makes the clock move, one minute after this many cells.
+const CELLS_PER_MINUTE: int = 6
 const STEP_LOUDNESS: float = -13.0
 const TEARING_DAMAGE: int = 14
 const STEP_SOUNDS: Dictionary = {"wood": "step_wood", "dirt": "step_dirt", "metal": "step_metal"}
@@ -49,14 +53,20 @@ var _speaker_look: Dictionary = {}
 var _dialog_object: Dictionary = {}
 var _redirect: Vector2i = Vector2i(-1, -1)
 var _hover: Vector2i = Vector2i(-1, -1)
-var _city: CityMap = null
+var _city: TravelMap = null
 var _city_target: String = ""
 var _watched: int = -1
 var _idle_time: float = 0.0
 var _steps: int = 0
+## Cells the hero has walked since the clock last moved.
+var _cells: int = 0
+## The weather that has been announced last.
+var _weather: String = ""
 var _talk: Dictionary = {}
 var _talk_pause: float = 0.0
 var _told: Array[Dictionary] = []
+## Companions who have already called for help in this fight.
+var _alarmed: Array[Unit] = []
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 @onready var view: WorldView = $View
@@ -120,12 +130,13 @@ func enter_map(map_id: String, cell: Vector2i) -> void:
 	view.reveal_around(hero)
 	floats.clear()
 	bar.show()
-	AudioManager.play_music(str(map.def.get("music", "stadt")))
 	mode = Mode.EXPLORE
 	say(str(map.def["name"]) + ".", UiKit.AMBER)
 	refresh()
 	if map_id == GameState.START_MAP and state.flags.has("finale"):
 		_come_home()
+	elif not in_encounter():
+		_comment_on_place()
 
 
 func _restore_objects() -> void:
@@ -150,8 +161,10 @@ func _spawn(spec: Dictionary) -> void:
 	unit.facing = int(spec.get("facing", 1))
 	unit.group = spec.get("group", type)
 	var calm: bool = spec.has("calm_if") and state.check_all(spec["calm_if"])
-	if spec.get("side", "") == "hostile" and not calm or unit.group in saved["hostile"]:
+	var angry: bool = unit.dialog == "" and state.hated_by(unit.faction)
+	if spec.get("side", "") == "hostile" and not calm or unit.group in saved["hostile"] or angry:
 		unit.side = Unit.Team.HOSTILE
+	Rules.toughen(unit, state.difficulty)
 	if (saved["dead"] as Dictionary).has(unit.id):
 		unit.hp = 0
 		unit.cell = HexMap.to_cell(saved["dead"][unit.id])
@@ -167,11 +180,8 @@ func _make_companion(id: String) -> Unit:
 	var unit: Unit = Unit.from_type(id)
 	unit.id = id
 	unit.side = Unit.Team.PARTY
-	unit.max_hp += 6 * (state.level() - 1)
-	unit.guns += 3 * (state.level() - 1)
-	unit.melee = unit.guns
+	Company.prepare(state, unit)
 	unit.hp = clampi(int(state.companions[id]), 1, unit.max_hp)
-	unit.wanders = false
 	unit.cell = map.free_cell_near(hero.cell, occupied())
 	return unit
 
@@ -213,8 +223,8 @@ func leave_through(target: Dictionary) -> void:
 		_gain("place:%s" % target["place"])
 	if target.has("minutes"):
 		advance_time(int(target["minutes"]))
-	if target.get("to", "") == "city":
-		open_city()
+	if target.has("to"):
+		open_plan(target["to"])
 	else:
 		_travel_to(target["map"], target["entry"])
 
@@ -225,45 +235,62 @@ func _travel_to(map_id: String, entry: String) -> void:
 
 
 func _autosave() -> void:
-	if map.id != ENCOUNTER_MAP:
+	if not in_encounter():
 		SaveStore.write(0, state)
 
 
 func _store_party() -> void:
 	state.store_hero_unit(hero)
 	for unit: Unit in units:
-		if unit.side == Unit.Team.PARTY and not unit.is_hero and unit.alive():
+		if _is_companion(unit) and unit.alive():
 			state.companions[unit.id] = unit.hp
 
 
 # --- City ---------------------------------------------------------------------
 
-func open_city() -> void:
+func in_encounter() -> bool:
+	return map.def.get("encounter", false)
+
+
+## Opens one of the plans: "city" or "region".
+func open_plan(plan: String) -> void:
 	mode = Mode.CITY
 	floats.clear()
 	floats.hint = ""
 	bar.hide()
-	if map.id != ENCOUNTER_MAP and map.id != "stollen":
-		for place: String in Content.load_file("city")["places"]:
-			if _place_of(map.id) == place:
-				state.city_position = CityMap.place_position(place)
-	AudioManager.play_music("stadt")
-	_city = CityMap.new(state, state.city_position)
+	var here: String = _place_of(map.id)
+	if (Content.load_file(plan)["places"] as Dictionary).has(here):
+		_set_plan_position(plan, TravelMap.place_position(here))
+	_show_plan(plan)
+
+
+func _set_plan_position(plan: String, at: Vector2) -> void:
+	if plan == "city":
+		state.city_position = at
+	else:
+		state.region_position = at
+
+
+func _show_plan(plan: String) -> void:
+	mode = Mode.CITY
+	AudioManager.play_music("stadt" if plan == "city" else "umland")
+	AudioManager.play_weather("", false)
+	_city = CityMap.new(state, state.city_position) if plan == "city" else RegionMap.new(state, state.region_position)
 	_city.arrived.connect(_on_city_arrived)
 	_city.interrupted.connect(_on_encounter)
 	windows.add_child(_city)
-	if _city_target != "" and map.id == ENCOUNTER_MAP:
+	if _city_target != "" and in_encounter():
 		_city.go_to(_city_target)
 	_city_target = ""
 
 
 func _place_of(map_id: String) -> String:
-	return {"muenster": "platz", "stadthaus": "platz", "knoten": "platz"}.get(map_id, map_id)
+	return str(Content.map(map_id).get("place", map_id))
 
 
 func _close_city() -> void:
 	if _city != null:
-		state.city_position = _city.marker()
+		_set_plan_position(_city.area, _city.marker())
 		_city_target = _city.target()
 		_city.queue_free()
 		_city = null
@@ -273,8 +300,12 @@ func _close_city() -> void:
 func _on_city_arrived(place: String) -> void:
 	_close_city()
 	_city_target = ""
+	var data: Dictionary = Content.place(place)
+	if data.has("to"):
+		_set_plan_position(data["to"], TravelMap.place_position(data["at_place"]))
+		_show_plan(data["to"])
+		return
 	state.place = place
-	var data: Dictionary = Content.load_file("city")["places"][place]
 	_travel_to(data["map"], data["entry"])
 
 
@@ -284,24 +315,42 @@ func _on_encounter(encounter: Dictionary) -> void:
 		var look: Dictionary = Content.unit(str(encounter["dialog"])).get("look", {})
 		start_dialog(encounter["dialog"], encounter["name"], look, {})
 		return
+	var plan: String = _city.area
+	var scene: String = str(Content.load_file(plan)["scenes"][_city.terrain()])
 	_close_city()
-	state.maps.erase(ENCOUNTER_MAP)
-	enter_map(ENCOUNTER_MAP, entry_cell(ENCOUNTER_MAP, "city"))
-	var middle: Vector2i = entry_cell(ENCOUNTER_MAP, "feind")
-	var index: int = 0
-	for type: Variant in encounter["units"]:
-		var unit: Unit = Unit.from_type(str(type))
-		unit.id = "begegnung%d" % index
-		unit.group = "begegnung"
-		unit.side = Unit.Team.HOSTILE
+	state.maps.erase(scene)
+	enter_map(scene, entry_cell(scene, "city"))
+	_place_strangers(encounter["units"], entry_cell(scene, "feind"), false)
+	_place_strangers(encounter.get("friends", []), entry_cell(scene, "city") + Vector2i(4, 0), true)
+	say(encounter["text"], UiKit.AMBER)
+	_show_note("Unterwegs", encounter["text"], [{"text": "Kämpfen", "do": ["fight:begegnung"]}, {"text": "Weglaufen", "skill": "survival", "min": 45, "do": ["goto:" + plan]}])
+
+
+## Starts an encounter by name, for example after taking sides in a conversation.
+func _start_encounter(id: String) -> void:
+	for entry: Dictionary in Content.load_file(_city.area)["encounters"]:
+		if entry["id"] == id:
+			_on_encounter(entry)
+			return
+
+
+func _place_strangers(types: Array, middle: Vector2i, friendly: bool) -> void:
+	for index: int in types.size():
+		var unit: Unit = Unit.from_type(str(types[index]))
+		unit.id = "%s%d" % ["hilfe" if friendly else "begegnung", index]
+		unit.group = "hilfe" if friendly else "begegnung"
+		unit.side = Unit.Team.PARTY if friendly else Unit.Team.HOSTILE
+		unit.is_guest = friendly
+		Rules.toughen(unit, state.difficulty)
 		var spread: Vector2i = Vector2i(_rng.randi_range(-3, 2), _rng.randi_range(-4, 4))
 		unit.cell = map.free_cell_near(middle + spread, occupied())
 		unit.home = unit.cell
 		units.append(unit)
 		view.add_unit(unit)
-		index += 1
-	say(encounter["text"], UiKit.AMBER)
-	_show_note("Unterwegs", encounter["text"], [{"text": "Kämpfen", "do": ["fight:begegnung"]}, {"text": "Weglaufen", "skill": "survival", "min": 45, "do": ["goto:city"]}])
+
+
+func _is_companion(unit: Unit) -> bool:
+	return unit.side == Unit.Team.PARTY and not unit.is_hero and not unit.is_guest
 
 
 # --- Time ---------------------------------------------------------------------
@@ -320,7 +369,7 @@ func settle_time() -> void:
 		say(str(lines[mini(state.dry_days - 1, 1)]).format({"n": dead, "r": state.residents}), UiKit.RED)
 		if maier_was_alive and state.flags.has("maier_tot"):
 			say(_texts["maier_dead"], UiKit.RED)
-	elif state.day() - 1 == GameState.REAL_WATER_DAYS and not state.flags.has("wasser_fliesst") and not state.flags.has("trocken_gewarnt"):
+	elif state.day() - 1 == GameState.REAL_WATER_DAYS + state.water_bonus and not state.flags.has("wasser_fliesst") and not state.flags.has("trocken_gewarnt"):
 		state.flags["trocken_gewarnt"] = true
 		say(_texts["dry_warning"], UiKit.RED)
 	refresh()
@@ -330,10 +379,12 @@ func rest(hours: int) -> void:
 	_store_party()
 	advance_time(hours * 60)
 	state.heal(ceili(state.max_hp() * minf(1.0, hours / 8.0)))
+	if hours >= HEALING_REST:
+		state.injuries.clear()
 	for id: String in state.companions:
 		state.companions[id] = 999
 	for unit: Unit in units:
-		if unit.side == Unit.Team.PARTY and not unit.is_hero:
+		if _is_companion(unit):
 			unit.hp = unit.max_hp
 	state.update_hero_unit(hero)
 	say("Du rastest %d %s. Es ist %s." % [hours, "Stunde" if hours == 1 else "Stunden", state.clock_text()])
@@ -347,7 +398,7 @@ func refresh() -> void:
 		return
 	var hero_turn: bool = battle != null and mode == Mode.COMBAT
 	bar.refresh(hero, state, attack_label(), battle != null, hero_turn, armed, sneaking)
-	view.set_ambience(state.hour())
+	_refresh_sky()
 	view.threats = battle.enemies_of(hero) if battle != null else ([] as Array[Unit])
 	floats.wounded = battle.fighters.filter(func(unit: Unit) -> bool: return unit.alive()) if battle != null else ([] as Array[Unit])
 	combat_hud.refresh(battle, hero, hero_turn, attack_mode == "burst")
@@ -357,6 +408,26 @@ func refresh() -> void:
 		var unit_view: UnitView = view.view_of(unit)
 		if unit_view != null:
 			unit_view.selected = battle != null and not battle.finished() and battle.active() == unit
+
+
+## Light, weather, their sounds, and the tune that fits the hour and the danger.
+func _refresh_sky() -> void:
+	var weather: String = Atmosphere.weather(state)
+	view.set_ambience(state.minutes, weather)
+	if mode == Mode.CITY:
+		return
+	var tune: String = str(map.def.get("music", "stadt"))
+	if battle != null:
+		tune = "kampf"
+	elif Atmosphere.is_dark(state.minutes):
+		tune = AudioManager.at_night(tune)
+	AudioManager.play_music(tune)
+	AudioManager.play_weather(weather, map.is_outside())
+	if map.is_outside() and weather != _weather:
+		if _weather != "" or weather != "wolken":
+			var lines: Array = Atmosphere.data(weather)["start"]
+			say(str(lines[_rng.randi_range(0, lines.size() - 1)]))
+		_weather = weather
 
 
 ## Points the tracker at the next step, or at the exit that leads there.
@@ -461,7 +532,7 @@ func hint_for(cell: Vector2i) -> String:
 	if not object.is_empty():
 		return str(object.get("name", ""))
 	if not map.exit_at(cell).is_empty():
-		return "Zum Stadtplan"
+		return "Nach draußen"
 	if mode == Mode.COMBAT and not armed and not view.route.is_empty():
 		return "%d AP" % (view.route.size() * hero.step_cost())
 	return ""
@@ -567,7 +638,7 @@ func _look_for_trouble() -> bool:
 	for unit: Unit in units:
 		if unit.side != Unit.Team.HOSTILE or not unit.alive():
 			continue
-		var reach: int = Rules.spot_distance(unit.perception, sneaking, state.skill("sneak"))
+		var reach: int = Rules.spot_distance(unit.perception, sneaking, state.skill("sneak"), Atmosphere.sight_loss(state) if map.is_outside() else 0)
 		if HexGrid.distance(unit.cell, hero.cell) <= reach and map.sees(unit.cell, hero.cell):
 			spotted = unit
 			break
@@ -638,6 +709,8 @@ func _right_click(cell: Vector2i, at: Vector2) -> void:
 				actions.append({"id": "use", "text": "Reden"})
 			if unit.side != Unit.Team.PARTY:
 				actions.append({"id": "attack", "text": "Angreifen"})
+			elif _is_companion(unit):
+				actions.append_array(_companion_actions(unit))
 	elif not object.is_empty():
 		title = object.get("name", "")
 		actions.append({"id": "look", "text": "Ansehen"})
@@ -668,6 +741,42 @@ func _menu_action(id: String, cell: Vector2i) -> void:
 				_attack_from_peace(unit)
 			else:
 				_combat_attack(unit)
+		"treat":
+			_treat(unit)
+		"order":
+			Company.toggle_order(state, unit.type)
+			Company.prepare(state, unit)
+			floats.add(unit, "Ich halte mich zurück." if unit.flees else "Ich geh ran.")
+
+
+func _companion_actions(unit: Unit) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	if unit.hp < unit.max_hp:
+		var remedy: String = Company.remedy(unit)
+		out.append({"id": "treat", "text": "%s: +%d (%d × %s)" % ["Reparieren" if unit.is_machine else "Verarzten", Company.healing(state, unit), state.count(remedy), Content.item(remedy)["name"]]})
+	out.append({"id": "order", "text": "Befehl: Greif an" if unit.flees else "Befehl: Halt dich zurück"})
+	return out
+
+
+## The hero patches up a companion, in a fight for action points.
+func _treat(unit: Unit) -> void:
+	var remedy: String = Company.remedy(unit)
+	if state.count(remedy) <= 0:
+		say("Dafür brauchst du: %s." % Content.item(remedy)["name"])
+		return
+	if battle != null:
+		if HexGrid.distance(hero.cell, unit.cell) > 1:
+			say("Dafür musst du danebenstehen.")
+			return
+		if hero.ap < Rules.ITEM_COST:
+			say("Zu wenig Aktionspunkte.")
+			return
+		hero.ap -= Rules.ITEM_COST
+	var amount: int = Company.treat(state, unit)
+	AudioManager.play("reload" if unit.is_machine else "spray")
+	floats.add(unit, "+%d" % amount, UiKit.GREEN, 1.6)
+	say("%s: %d von %d Lebenspunkten." % [unit.name, unit.hp, unit.max_hp])
+	_state_changed()
 
 
 func _weapon_note(unit: Unit) -> String:
@@ -743,6 +852,9 @@ func walk(route: Array[Vector2i], run: bool) -> bool:
 		state.cell = hero.cell
 		view.center_on(Vector2(hero.cell))
 		_companions_follow()
+		_cells += 1
+		if _cells % CELLS_PER_MINUTE == 0:
+			advance_time(1)
 		mode = Mode.EXPLORE
 		if _look_for_trouble():
 			return false
@@ -1003,8 +1115,8 @@ func _open_inventory() -> void:
 
 
 func _open_menu() -> void:
-	var may_save: bool = battle == null and map.id != ENCOUNTER_MAP
-	var window: SystemWindow = SystemWindow.new(may_save, true)
+	var may_save: bool = battle == null and not in_encounter()
+	var window: SystemWindow = SystemWindow.new(may_save, true, state)
 	window.save_requested.connect(func(slot: int) -> void:
 		save_game(slot)
 		window.refresh())
@@ -1016,7 +1128,7 @@ func _open_menu() -> void:
 
 
 func save_game(slot: int) -> void:
-	if battle != null or map.id == ENCOUNTER_MAP:
+	if battle != null or in_encounter():
 		say("Hier kannst du nicht speichern.")
 		return
 	_store_party()
@@ -1126,6 +1238,8 @@ func _run_effect(effect: String) -> void:
 			_join(part[1])
 		"leave":
 			_send_home(part[1])
+		"ambush":
+			_start_encounter(part[1])
 		"remove":
 			_remove_units(part[1])
 		"removeobj":
@@ -1135,9 +1249,9 @@ func _run_effect(effect: String) -> void:
 				if object["id"] == part[1]:
 					use_object(object)
 		"goto":
-			if part[1] == "city":
+			if part[1] in QuestGuide.PLANS:
 				_store_party()
-				open_city()
+				open_plan(part[1])
 			else:
 				_travel_to(part[1], part[2])
 		"ending":
@@ -1148,12 +1262,43 @@ func _run_effect(effect: String) -> void:
 			_gain(effect)
 
 
+## Companions say what they think. Whoever has had enough goes home.
+func _hear_opinions(effect: String) -> void:
+	for opinion: Dictionary in Company.react(state, effect):
+		var id: String = opinion["id"]
+		var unit: Unit = find_unit(id)
+		var words: Dictionary = Company.data(id)
+		var line: String = str(words[opinion["mood"]]) if opinion["mood"] != "" else str(opinion["line"])
+		if line != "" and unit != null:
+			floats.add(unit, line)
+			say("%s: „%s“" % [unit.name, line], UiKit.PAPER)
+		if absi(int(opinion["change"])) >= 5 and unit != null:
+			tracker.tell("%s %s" % [unit.name, "vertraut dir mehr" if int(opinion["change"]) > 0 else "vertraut dir weniger"])
+		if opinion["mood"] == "leave" and unit != null:
+			Company.offend(state, id)
+			_send_home(id)
+		elif unit != null:
+			Company.prepare(state, unit)
+
+
+## The first time in a new place somebody has something to say about it.
+func _comment_on_place() -> void:
+	for id: String in state.companions:
+		var key: String = "sagt_%s_%s" % [id, map.id]
+		var line: String = str((Company.data(id).get("places", {}) as Dictionary).get(map.id, ""))
+		if line != "" and not state.flags.has(key):
+			state.flags[key] = true
+			floats.add(find_unit(id), line, Color(0.95, 0.90, 0.72), 7.0)
+			return
+
+
 func _gain(effect: String) -> void:
 	var before: int = state.level()
 	var message: String = state.apply(effect)
 	say(message, UiKit.AMBER if effect.begins_with("quest") else UiKit.GREEN)
-	if message != "" and effect.get_slice(":", 0) in ["quest", "lore"]:
+	if message != "" and effect.get_slice(":", 0) in ["quest", "lore", "rep"]:
 		tracker.tell(message)
+	_hear_opinions(effect)
 	if state.level() > before:
 		AudioManager.play("level")
 		say("Neue Stufe! Klick oben rechts oder drück C.", UiKit.AMBER)
@@ -1162,6 +1307,10 @@ func _gain(effect: String) -> void:
 
 func _open_trade(shop: String) -> void:
 	var data: Dictionary = Content.load_file("shops")[shop]
+	state.trading_with = data.get("faction", "")
+	if state.hated_by(state.trading_with):
+		say("Mit dir handelt man hier nicht mehr. Man handelt höchstens noch um dich.", UiKit.RED)
+		return
 	var window: ExchangeWindow = ExchangeWindow.new(data["name"], state, state.shop_stock(shop), true)
 	window.changed.connect(_state_changed)
 	open_window(window)
@@ -1169,14 +1318,18 @@ func _open_trade(shop: String) -> void:
 
 func _join(id: String) -> void:
 	if state.companions.size() >= Rules.companion_limit(state.attribute("presence")):
-		say("Mehr Begleitung verträgt dein Auftreten nicht.")
+		say("Mehr Begleitung verträgt dein Auftreten nicht. Schick erst jemanden heim.", UiKit.RED)
+		return
+	if not Company.will_come(state, id):
+		say("%s ist noch beleidigt. Versuch es morgen wieder." % Content.unit(id)["name"], UiKit.RED)
 		return
 	state.companions[id] = 999
 	var present: Unit = find_unit(id)
 	if present != null:
 		present.side = Unit.Team.PARTY
-		present.wanders = false
 		present.id = id
+		Company.prepare(state, present)
+		present.hp = present.max_hp
 	else:
 		present = _make_companion(id)
 		units.append(present)
@@ -1229,12 +1382,26 @@ func start_battle(group: String, first: Unit) -> void:
 			watching.append(unit)
 	if not group in state.map_state()["hostile"]:
 		state.map_state()["hostile"].append(group)
+	_alarmed.clear()
 	battle = Battle.new(map, hero, fighting, watching)
+	battle.difficulty = state.difficulty
+	_apply_sky_to_battle()
 	battle.start(first if first != null else hero)
 	armed = false
 	AudioManager.play("alarm")
 	say(_texts["combat"]["start"], UiKit.RED)
 	_next_turn()
+
+
+func _apply_sky_to_battle() -> void:
+	if not map.is_outside():
+		return
+	var weather: Dictionary = Atmosphere.data(Atmosphere.weather(state))
+	battle.haze = int(weather["aim"])
+	battle.darkness = Atmosphere.DARK_PENALTY if Atmosphere.is_dark(state.minutes) else 0
+	battle.lightning = int(weather.get("lightning", 0))
+	if battle.haze + battle.darkness > 0:
+		say("%s: Schüsse über %d Felder treffen um %d Prozent schlechter.%s" % [Atmosphere.describe(state), Battle.CLEAR_DISTANCE, battle.haze + battle.darkness, "" if battle.darkness == 0 else " Neben einer Laterne nur um %d." % battle.haze if battle.haze > 0 else " Neben einer Laterne nicht."], UiKit.AMBER)
 
 
 func _attack_from_peace(target: Unit) -> void:
@@ -1276,8 +1443,8 @@ func _escape(zone: Dictionary) -> void:
 	say(_texts["combat"]["escape"], UiKit.AMBER)
 	battle = null
 	view.threats.clear()
-	hero.reset_conditions()
 	state.store_hero_unit(hero)
+	hero.reset_conditions()
 	leave_through(zone)
 
 
@@ -1331,6 +1498,7 @@ func _end_hero_turn() -> void:
 	armed = false
 	mode = Mode.BUSY
 	battle.end_turn()
+	_show_events()
 	_next_turn()
 
 
@@ -1343,6 +1511,7 @@ func _next_turn() -> void:
 		if battle == null:
 			return
 		battle.end_turn()
+		_show_events()
 	if battle == null:
 		return
 	if battle.finished():
@@ -1351,6 +1520,36 @@ func _next_turn() -> void:
 	mode = Mode.COMBAT
 	view.center_on(Vector2(hero.cell))
 	refresh()
+
+
+## Bleeding and getting up happen between the turns.
+func _show_events() -> void:
+	var words: Dictionary = Content.load_file("wounds")
+	for event: Dictionary in battle.events:
+		var unit: Unit = event["unit"]
+		if event["kind"] == "lightning":
+			_show_lightning(unit, event["amount"])
+			continue
+		if event["kind"] == "stand":
+			say(str(words["stand_up"]).format({"t": unit.name}))
+			continue
+		var lines: Array = words["bleeding"] if unit.alive() else words["bled_out"]
+		say(str(lines[_rng.randi_range(0, lines.size() - 1)]).format({"t": unit.name, "d": event["amount"]}), UiKit.RED if unit.side == Unit.Team.PARTY else UiKit.GREEN)
+		floats.add(unit, "−%d" % event["amount"], UiKit.RED, 1.3)
+		view.add_stain(unit, 6)
+		if not unit.alive():
+			_kill(unit, unit if unit.side == Unit.Team.PARTY else hero, false)
+	battle.events.clear()
+
+
+func _show_lightning(unit: Unit, damage: int) -> void:
+	var lines: Array = _texts["combat"]["lightning"]
+	say(str(lines[_rng.randi_range(0, lines.size() - 1)]).format({"t": unit.name, "d": damage}), UiKit.AMBER)
+	view.add_lightning(unit)
+	AudioManager.play("thunder")
+	floats.add(unit, "−%d" % damage, UiKit.RED, 1.3)
+	if not unit.alive():
+		_kill(unit, unit if unit.side == Unit.Team.PARTY else hero, false)
 
 
 func _computer_turn(unit: Unit) -> void:
@@ -1369,7 +1568,7 @@ func _computer_turn(unit: Unit) -> void:
 					return
 				await _glide(unit, target, FIGHT_STEP_TIME)
 			"attack":
-				await _strike(unit, next["target"], "", next["burst"])
+				await _strike(unit, next["target"], next["part"], next["burst"])
 			"reload":
 				battle.reload(unit, 99)
 				say("%s lädt nach." % unit.name)
@@ -1410,9 +1609,14 @@ func _strike(attacker: Unit, target: Unit, part: String, burst: bool) -> void:
 		floats.add(target, str(damage) if damage > 0 else "prallt ab", UiKit.RED if result["critical"] else UiKit.AMBER, 1.3)
 		if damage > 0:
 			view.add_stain(target, damage)
+			view.add_impact(target, damage)
 		if result["critical"] or damage > 14:
 			view.shake(3.0)
 	_report(attacker, target, result, burst)
+	if _is_companion(target) and target.alive() and not target in _alarmed and target.hp < target.max_hp * Company.WOUNDED_SHARE:
+		_alarmed.append(target)
+		floats.add(target, str(Company.data(target.type)["wounded"]), UiKit.RED)
+		say("%s ist schwer verletzt und kann sterben! Rechtsklick zum Verarzten." % target.name, UiKit.RED)
 	if not target.alive():
 		_kill(target, attacker, result["critical"] or int(result["damage"]) >= TEARING_DAMAGE)
 	refresh()
@@ -1441,8 +1645,8 @@ func _report(attacker: Unit, target: Unit, result: Dictionary, burst: bool) -> v
 	if result["critical"]:
 		line = _pick_line("critical") + " " + line
 	say(line.format(words), UiKit.RED if target.side == Unit.Team.PARTY and int(result["damage"]) > 0 else UiKit.GREEN)
-	if result["effect"] != "":
-		say(str(_texts["combat"]["effect"][result["effect"]]).format(words), UiKit.AMBER)
+	if not (result["wound"] as Dictionary).is_empty():
+		say(str(result["wound"]["machine" if target.is_machine else "person"]).format(words), UiKit.AMBER)
 	if result["fumble"]:
 		say(_pick_line("fumble").format(words), UiKit.AMBER)
 
@@ -1462,17 +1666,39 @@ func _kill(unit: Unit, killer: Unit, brutal: bool) -> void:
 		view.view_of(unit).torn = true
 		AudioManager.play("splat")
 	say(_pick_line(key).format({"t": unit.name}), UiKit.AMBER)
+	if unit.explodes > 0 and battle != null:
+		_blow_up(unit, killer)
+	if unit.is_guest:
+		return
 	if unit.side == Unit.Team.PARTY:
 		state.companions.erase(unit.id)
 		state.flags[unit.type + "_tot"] = true
+		say("%s ist tot. %s wartet vergeblich." % [unit.name, Company.data(unit.type).get("home", "Zuhause")], UiKit.RED)
+		_hear_opinions("death")
 	else:
 		state.map_state()["dead"][unit.id] = [unit.cell.x, unit.cell.y]
 		if killer.side == Unit.Team.PARTY:
 			state.count_kill(unit.type)
+			if unit.faction != "":
+				_gain("rep:%s:%d" % [unit.faction, VICTIM_STANDING])
 		if unit.dialog != "":
 			state.flags[unit.type + "_tot"] = true
 		if unit.dialog != "" and not unit.is_machine and not unit.type in OUTLAWS:
 			_gain("karma:%d" % NAMED_VICTIM_KARMA)
+
+
+func _blow_up(center: Unit, killer: Unit) -> void:
+	say(str(Content.load_file("wounds")["blast"]).format({"t": center.name}), UiKit.RED)
+	AudioManager.play("boom")
+	view.shake(6.0)
+	view.add_blast(center)
+	for hit: Dictionary in battle.blast(center):
+		var unit: Unit = hit["unit"]
+		floats.add(unit, str(hit["damage"]), UiKit.RED, 1.4)
+		view.view_of(unit).flash = 1.0
+		view.add_stain(unit, int(hit["damage"]))
+		if not unit.alive():
+			_kill(unit, killer, true)
 
 
 func _finish_battle() -> void:
@@ -1488,9 +1714,14 @@ func _finish_battle() -> void:
 	for unit: Unit in fought.fighters:
 		if unit.side == Unit.Team.HOSTILE and not unit.alive():
 			reward += unit.xp
+		if unit.is_hero:
+			state.store_hero_unit(hero)
 		unit.reset_conditions()
 		unit.ap = unit.max_ap
-	state.store_hero_unit(hero)
+	state.update_hero_unit(hero)
+	hero.ap = hero.max_ap
+	if not state.injuries.is_empty():
+		say(str(Content.load_file("wounds")["injured"]).format({"n": Wounds.describe(state.injuries)}), UiKit.RED)
 	mode = Mode.EXPLORE
 	if reward > 0:
 		say(str(_texts["combat"]["win"]).format({"x": reward}), UiKit.AMBER)
@@ -1517,7 +1748,7 @@ func _decide_ending(id: String) -> void:
 	settle_time()
 	state.flags["wasser_fliesst"] = true
 	_gain("xp:300")
-	if not id in ["amt", "gewalt"]:
+	if not id in ["amt", "gewalt", "beschluss"]:
 		_remove_units("spatz")
 
 

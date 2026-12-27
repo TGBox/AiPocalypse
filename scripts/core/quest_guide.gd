@@ -5,6 +5,8 @@ extends RefCounted
 ## The steps come from data/quests.json, the ways from the exits of the maps.
 
 const CITY: String = "city"
+## The two plans to travel on. Both contain places, and each one leads to the other.
+const PLANS: Array[String] = [CITY, "region"]
 
 
 ## The steps finished so far and the next one, as {"text", "done", "at"}.
@@ -55,24 +57,34 @@ static func next_leg(state: GameState, from: String, target_map: String) -> Dict
 	return {}
 
 
-## The place to walk to on the city plan, or an empty text.
-static func next_place(state: GameState, target_map: String) -> String:
-	return next_leg(state, CITY, target_map).get("place", "")
+## The place to walk to on a plan, or an empty text.
+static func next_place(state: GameState, target_map: String, plan: String = CITY) -> String:
+	return next_leg(state, plan, target_map).get("place", "")
+
+
+## Places of a plan the hero knows about.
+static func places_on(state: GameState, plan: String) -> Array[String]:
+	var out: Array[String] = []
+	var places: Dictionary = Content.load_file(plan)["places"]
+	for place: String in places:
+		if place in state.known_places or places[place].get("open", false):
+			out.append(place)
+	return out
 
 
 static func _legs(state: GameState, here: String) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
-	if here == CITY:
-		var places: Dictionary = Content.load_file("city")["places"]
-		for place: String in state.known_places:
-			out.append({"to": places[place]["map"], "place": place})
+	if here in PLANS:
+		for place: String in places_on(state, here):
+			var data: Dictionary = Content.place(place)
+			out.append({"to": data.get("map", data.get("to", "")), "place": place})
 		return out
 	var def: Dictionary = Content.map(here)
 	for zone: Dictionary in def.get("exits", []):
 		var area: Array = zone["rect"]
-		out.append({"to": zone.get("map", CITY), "rect": Rect2i(int(area[0]), int(area[1]), int(area[2]), int(area[3]))})
+		out.append({"to": zone.get("map", zone.get("to", CITY)), "rect": Rect2i(int(area[0]), int(area[1]), int(area[2]), int(area[3]))})
 	for object: Dictionary in def.get("objects", []):
 		var way: Dictionary = object.get("exit", object.get("way", {}))
 		if not way.is_empty() and state.check_all(way.get("if", [])):
-			out.append({"to": way.get("map", CITY), "rect": Rect2i(HexMap.to_cell(object["at"]), Vector2i.ONE)})
+			out.append({"to": way.get("map", way.get("to", CITY)), "rect": Rect2i(HexMap.to_cell(object["at"]), Vector2i.ONE)})
 	return out

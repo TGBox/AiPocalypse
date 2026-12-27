@@ -1,0 +1,43 @@
+{
+  "levels": [
+    {"from": -100, "title": "Zum Abschuss frei"},
+    {"from": -29, "title": "Unerwünscht"},
+    {"from": -9, "title": "Unbekannt"},
+    {"from": 15, "title": "Gern gesehen"},
+    {"from": 35, "title": "Eine von uns, einer von uns, egal"}
+  ],
+  "factions": {
+    "stecker": {
+      "name": "Orden der Steckerzieher",
+      "short": "Steckerzieher",
+      "rival": "belegschaft",
+      "place": "Münster",
+      "color": "#8a78c8",
+      "text": "Wollen alles ausschalten, was noch summt. Halten Strom für eine Sünde und Kerzen für einen Kompromiss. Hassen die Belegschaft, weil die immer noch zur Arbeit geht."
+    },
+    "belegschaft": {
+      "name": "Belegschaft der Längsdenker AG",
+      "short": "Belegschaft",
+      "rival": "stecker",
+      "place": "Donautal",
+      "color": "#d08a3a",
+      "text": "Geht seit drei Generationen zur Schicht. Niemand hat ihnen gekündigt, und jetzt ist keiner mehr da, der es könnte. Hassen die Steckerzieher, wegen der vielen Überstunden nach jedem Besuch."
+    },
+    "zunft": {
+      "name": "Zunft der Schiffleute",
+      "short": "Zunft",
+      "rival": "freistaat",
+      "place": "Fischerviertel",
+      "color": "#4f9ab0",
+      "text": "Fischt, schmuggelt und bestattet, meistens in dieser Reihenfolge. Hasst den Freistaat, weil der für Leichen Zoll verlangt."
+    },
+    "freistaat": {
+      "name": "Freistaat Neu-Ulm",
+      "short": "Freistaat",
+      "rival": "zunft",
+      "place": "Neu-Ulm",
+      "color": "#6f9be0",
+      "text": "Dreiundsechzig Leute, neun Uniformen, eine Hymne. Hält sich für den letzten funktionierenden Staat der Welt und hat vermutlich recht. Hasst die Zunft, weil die nie anhält."
+    }
+  }
+}

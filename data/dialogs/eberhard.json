@@ -1,0 +1,35 @@
+{
+  "_start": [{"if": [], "to": "start"}],
+  "start": {
+    "text": "Der Keiler ist so groß wie ein Kleinwagen und schaut auch so. Dann macht er das Maul auf. „Schatz?“, fragt eine Männerstimme. „Grunz. Bist du es? Ich hab Hunger. Hast du abgenommen?“",
+    "do": ["flag:traf_eberhard"],
+    "options": [
+      {"text": "Eberhard? Hanna schickt mich.", "if": ["quest:eberhard:active"], "to": "hanna"},
+      {"text": "Ich bin nicht dein Schatz.", "to": "nicht"},
+      {"text": "Schießen.", "do": ["fight:keiler"]}
+    ]
+  },
+  "nicht": {
+    "text": "„Grunz. Schade.“ Er scharrt. Ein Schuh kommt zum Vorschein, Größe vierundvierzig, mit Inhalt. „Das ist meiner“, sagt der Keiler und ist kurz verwirrt.",
+    "options": [{"text": "Rückwärts gehen. Langsam."}, {"text": "Schießen.", "do": ["fight:keiler"]}]
+  },
+  "hanna": {
+    "text": "Die kleinen Augen werden feucht, oder es ist Schlamm. „Hanna. Grunz. Sag ihr, der Teig ist gut. Ich trau mich nicht heim. Ich hab gegessen, was ich war.“",
+    "options": [
+      {"text": "Sie hat dir ein Brot ans Fenster gestellt.", "skill": "speech", "min": 40, "to": "heim"},
+      {
+        "text": "Hier riecht es nach daheim. Komm mit.",
+        "if": ["item:vesper"],
+        "do": ["item:vesper:-1"],
+        "to": "heim"
+      },
+      {"text": "Es ist besser, wenn das hier endet, Eberhard.", "do": ["fight:keiler"]},
+      {"text": "Ich richte es aus."}
+    ]
+  },
+  "heim": {
+    "text": "Er schnüffelt. Er dreht sich nach den beiden anderen Keilern um. „Das sind nur Kolleginnen“, sagt die Stimme. Dann trabt er los, Richtung Mühle, und fängt schon unterwegs an, sich zu entschuldigen.",
+    "do": ["flag:eberhard_heim", "xp:80"],
+    "options": [{"text": "Hinterhersehen.", "do": ["remove:eberhard"]}]
+  }
+}

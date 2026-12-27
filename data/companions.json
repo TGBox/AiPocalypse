@@ -1,0 +1,189 @@
+{
+  "kerstin": {
+    "home": "Wilhelmsburg",
+    "start": 45,
+    "about": "Vierzehn Jahre am Tor. Schießt gut, traut keinem, zählt mit.",
+    "likes": "Wer Leute rettet und die Wahrheit sagt.",
+    "hates": "Wer Zivilisten erschießt oder die Burg vergisst.",
+    "opinions": [
+      {"on": "karma+", "bond": 2, "line": ""},
+      {"on": "karma-", "bond": -6, "line": "Schau mich nicht so an. Du weißt genau, was das war."},
+      {"on": "flag:zahl_wahr", "bond": 15, "line": "Acht Tage. Endlich sagt es jemand laut."},
+      {
+        "on": "flag:lau_wasser",
+        "bond": 15,
+        "line": "Vier Tage mehr. Das sind vier Tage, in denen ich nicht graben muss."
+      },
+      {
+        "on": "flag:zoll_verraten",
+        "bond": -15,
+        "line": "Die haben ihre Toten gerudert, und du hast sie verkauft. Bei uns am Tor hätte ich dich nicht reingelassen."
+      },
+      {"on": "flag:zoll_frieden", "bond": 10, "line": "Er hat eine Gießkanne. Ich muss was im Auge haben."},
+      {"on": "quest:rosi:done", "bond": 8, "line": "Eine weniger, die uns nach Gewicht verkauft."},
+      {"on": "flag:turm_gewalt", "bond": -10, "line": "Der hat nur gemessen. Gemessen!"},
+      {"on": "death", "bond": -15, "line": "Noch einer für die zweite Reihe. Ich such einen schönen Platz."}
+    ],
+    "places": {
+      "platz": "So viel Platz. Und nichts, wo man ein Tor hinmachen könnte.",
+      "neu_ulm": "Ein Zaun, eine Kelle, ein Hauptmann. Ich fühl mich wie daheim.",
+      "hq": "Dreizehn Leute an einem Tisch, und keiner hat was gesagt. Kenn ich von uns.",
+      "blautal": "Wenn ich da reinfalle, sagst du am Tor, es war im Kampf."
+    },
+    "warn": "Ich sag’s einmal: So geh ich nicht mehr lang mit.",
+    "leave": "Ich geh zurück an mein Tor. Da weiß ich wenigstens, vor wem ich zusperre.",
+    "close": "Vierzehn Jahre hab ich keinen verloren. Mit dir fang ich nicht an.",
+    "wounded": "Es tropft. Und es ist nicht das Dach."
+  },
+  "wackeldackel": {
+    "home": "Fischerviertel",
+    "start": 100,
+    "about": "Hüfthoch, Kunstfell, Schwanenhalsfeder. Mit allem einverstanden.",
+    "likes": "Alles.",
+    "hates": "Nichts. Er nickt auch hierzu.",
+    "opinions": [
+      {"on": "karma+", "bond": 0, "line": "*nickt*"},
+      {"on": "karma-", "bond": 0, "line": "*nickt*"},
+      {"on": "death", "bond": 0, "line": "*nickt langsamer*"}
+    ],
+    "places": {"blautal": "*nickt dem Wasser zu*", "hq": "*nickt den Vorständen zu. Einer nickt zurück.*"},
+    "warn": "*nickt*",
+    "leave": "*nickt*",
+    "close": "*nickt begeistert*",
+    "wounded": "*nickt schief*"
+  },
+  "hilde": {
+    "home": "Neu-Ulm",
+    "start": 40,
+    "about": "Einundachtzig, Brille wie Flaschenboden, trifft auf achtzehn Felder. Meistens das Richtige.",
+    "likes": "Wer Recht behält, Kaffee kocht und nicht lange fackelt.",
+    "hates": "Wer Leute verpfeift. Und Tauben.",
+    "opinions": [
+      {"on": "karma+", "bond": 1, "line": ""},
+      {"on": "karma-", "bond": -2, "line": "Na ja. Ich hab auch schon mal einen Briefträger erwischt."},
+      {
+        "on": "quest:walter:done",
+        "bond": 35,
+        "line": "So. Jetzt hab ich es ihm gesagt. Jetzt kann ich alt werden."
+      },
+      {
+        "on": "flag:zoll_verraten",
+        "bond": -20,
+        "line": "Ich hab mein Leben lang geschossen, aber gepetzt hab ich nie."
+      },
+      {
+        "on": "flag:zoll_frieden",
+        "bond": 12,
+        "line": "Der Gruber hat geweint. Ich hab weggeschaut. Das kann ich gut."
+      },
+      {"on": "flag:eberhard_heim", "bond": 10, "line": "Ein Mann, der heimkommt. Von mir aus mit Borsten."},
+      {
+        "on": "flag:innung_friedlich",
+        "bond": -6,
+        "line": "Fünf Metzger, und du redest. Ich hatte sie schon alle im Visier."
+      },
+      {"on": "flag:feierabend", "bond": 8, "line": "Feierabend! Dass ich das noch erlebe."},
+      {"on": "death", "bond": -8, "line": "Der war doch noch jung. Alle sind sie jung."}
+    ],
+    "places": {
+      "platz": "Ist das der Turm, oder hab ich was auf der Brille?",
+      "fischer": "Hier riecht es nach Walters Socken.",
+      "blautal": "Links. Er ist wirklich links gegangen.",
+      "donautal": "Da arbeitet noch wer? Freiwillig? Das ist ja krankhaft.",
+      "muenster": "Leise, sonst schieß ich. Ach so, ist nur eine Orgel.",
+      "wald": "Bäume. Die halten wenigstens still."
+    },
+    "warn": "Kind, ich bin zu alt, um mich zu ärgern. Also ärger mich nicht.",
+    "leave": "Ich hab schon mal einen stehen lassen. Das geht ganz leicht. Man dreht sich nur nicht um.",
+    "close": "Du erinnerst mich an meinen Walter. Aber du hörst wenigstens zu.",
+    "wounded": "Ich blute. Gib’s zu, das warst du mit deinem Gewackel."
+  },
+  "sieben": {
+    "home": "Donautal, Depot",
+    "start": 50,
+    "about": "Vierbeiniger Sargträger a. D. Hält viel aus, teilt mit dem Deckel aus.",
+    "likes": "Wer Tote ordentlich behandelt und Türen aufhält.",
+    "hates": "Wer Leichen herstellt, ohne sie wegzuräumen.",
+    "opinions": [
+      {"on": "karma+", "bond": 2, "line": ""},
+      {
+        "on": "karma-",
+        "bond": -5,
+        "line": "Diesen hätte ich früher tragen müssen. Bitte machen Sie nicht noch mehr davon."
+      },
+      {
+        "on": "quest:retoure:done",
+        "bond": 35,
+        "line": "Zugestellt. Beim zweihundertzwölften Versuch. Ich habe ihn quittiert bekommen."
+      },
+      {"on": "quest:hand:done", "bond": 12, "line": "Eine vollständige Lieferung. So muss das sein."},
+      {
+        "on": "item:beschluss:1",
+        "bond": 12,
+        "line": "Eins. Dann war ich also immer im Recht. Ich hatte auch immer eins."
+      },
+      {"on": "flag:werk_aus", "bond": -6, "line": "Es ist so still. Ich höre meine Gelenke denken."},
+      {
+        "on": "quest:chronik:done",
+        "bond": 6,
+        "line": "Jetzt weiß man wenigstens, wen ich alles getragen habe."
+      },
+      {"on": "death", "bond": -10, "line": "Den trage ich. Bitte. Das kann ich."}
+    ],
+    "places": {
+      "burg": "An dieses Tor habe ich zweihundertelfmal geklopft. Hier ist die Delle.",
+      "platz": "Vierhundertzwölf von hier. Die meisten waren leicht.",
+      "knoten": "Der Chef ist da unten. Verstecken Sie mich bitte. Ich bin vier Meter breit.",
+      "hq": "Die hier hat niemand abgeholt. Das war kein Versehen."
+    },
+    "warn": "Ich habe schon einmal gekündigt. Es war gar nicht so schwer.",
+    "leave": "Hiermit kündige ich. Erneut. Man bekommt Übung.",
+    "close": "Wenn Sie fallen, trage ich Sie. Vorsichtig. Mit Aussicht.",
+    "wounded": "Warnung: Eiche gesplittert. Es ist nur der Deckel. Glaube ich."
+  },
+  "linus": {
+    "home": "Blautal",
+    "start": 40,
+    "about": "Taucher mit Nagelgewehr und langem Atem. Redet am liebsten mit Leuten, die nicht antworten.",
+    "likes": "Ruhe, Wasser und wer ihn zum Lachen bringt.",
+    "hates": "Wer Leute einsperrt, verrät oder im Stich lässt.",
+    "opinions": [
+      {"on": "karma+", "bond": 2, "line": ""},
+      {
+        "on": "karma-",
+        "bond": -5,
+        "line": "Unter Wasser hätte ich das nicht gesehen. Ich vermisse unter Wasser."
+      },
+      {"on": "flag:lina_wahr", "bond": 35, "line": "Sechs Minuten kann sie. SECHS."},
+      {"on": "flag:lina_meer", "bond": 10, "line": "Danke. Du lügst schlecht. Das ist mir viel wert."},
+      {
+        "on": "flag:lau_wasser",
+        "bond": 15,
+        "line": "Sie hat gelacht! Weißt du, wie das da unten klingt? Wie Kirchenglocken mit Schluckauf."
+      },
+      {
+        "on": "flag:zoll_verraten",
+        "bond": -15,
+        "line": "Die Boote sind nachts über mir weggefahren. Ich habe immer mitgesummt."
+      },
+      {
+        "on": "flag:zoll_frieden",
+        "bond": 12,
+        "line": "Freitags singen sie jetzt laut. Man hört es bis in vier Meter Tiefe."
+      },
+      {"on": "flag:feierabend", "bond": 8, "line": "Lina hätte dazu einen Witz gewusst."},
+      {"on": "death", "bond": -10, "line": "Ich kenne einen ruhigen Platz. Da sitzen schon ein paar."}
+    ],
+    "places": {
+      "platz": "So viel Luft auf einmal. Wer atmet die denn alle?",
+      "fischer": "Donau. Trüb, schnell, unhöflich. Nett.",
+      "donautal": "Hier hat sie gerufen.",
+      "hq": "Buchstabe L. Geh du. Bitte.",
+      "stollen": "Eng, dunkel, nass. Endlich ein schöner Ort."
+    },
+    "warn": "Mir wird hier oben die Luft knapp. Es liegt nicht an der Luft.",
+    "leave": "Ich geh wieder runter. Da ist es wenigstens ehrlich kalt.",
+    "close": "Oben ist es gar nicht so schlecht. Sag das keinem von unten.",
+    "wounded": "Ich laufe aus. Das ist sonst nur mein Anzug."
+  }
+}

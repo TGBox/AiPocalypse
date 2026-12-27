@@ -1,0 +1,132 @@
+{
+  "_start": [
+    {"if": ["feierabend"], "to": "frei"},
+    {"if": ["werk_aus"], "to": "dunkel"},
+    {"if": ["quest:schicht:done"], "to": "danke"},
+    {"if": ["quest:schicht:active"], "to": "warten"},
+    {"if": [], "to": "start"}
+  ],
+  "start": {
+    "text": "Eine Frau mit Helm und Klemmbrett zählt laut: „Schmidt eins, Schmidt zwei, Schmidt drei. Schmidt vier ist noch im Kindergarten.“ Dann sieht sie dich. „Eisele, Schichtleitung. Sie sind entweder die neue Kraft oder ein Arbeitsunfall. Beides muss ich eintragen.“",
+    "options": [
+      {"text": "Was baut ihr hier?", "to": "bau"},
+      {"text": "Warum geht ihr noch zur Arbeit?", "to": "warum"},
+      {"text": "Ich bin ein Arbeitsunfall."}
+    ]
+  },
+  "bau": {
+    "text": "„Das ist geheim. Auch vor uns.“ Sie sagt es stolz. „Mein Großvater hat Teil sieben gemacht. Mein Vater Teil sieben. Ich darf inzwischen Teil acht sehen. Von weitem.“",
+    "options": [
+      {"text": "Und was hindert euch am Fertigwerden?", "to": "sicherung"},
+      {"text": "Warum geht ihr überhaupt noch zur Arbeit?", "to": "warum"}
+    ]
+  },
+  "warum": {
+    "text": "„Als alles aufhörte, waren hier dreitausend Leute in der Frühschicht. Die, die heimgingen, wurden abgeholt. Die, die dablieben, nicht. SPATZ hat gedacht, wer arbeitet, ist noch in Benutzung.“ Sie klopft auf ihren Helm. „So was merkt man sich. Also: arbeiten.“",
+    "options": [
+      {"text": "Das ist nicht dumm.", "to": "sicherung"},
+      {"text": "Und wenn SPATZ einmal weg ist?", "to": "weg"}
+    ]
+  },
+  "weg": {
+    "text": "Sie öffnet den Mund. Dann schaut sie auf ihr Klemmbrett, ob es dort steht. Es steht nicht dort.",
+    "options": [{"text": "Denk darüber nach.", "to": "sicherung"}]
+  },
+  "sicherung": {
+    "text": "„Uns fehlt die Hauptsicherung. Die Kuttenträger aus dem Münster haben sie im Winter gezogen und gebetet dabei. Die Turmmeisterin trägt sie um den Hals. Als SCHMUCK. Seitdem läuft Band drei im Handbetrieb, mit Kindern. Holen Sie sie zurück. Es gibt Lohn. Echten.“",
+    "do": ["quest:schicht:active"],
+    "options": [{"text": "Ich rede mit Ohm."}, {"text": "Und wenn ich lieber ganz abschalte?", "to": "aus"}]
+  },
+  "aus": {
+    "text": "„Dann stehen hier achtzig Leute im Dunkeln und wissen nicht, wer sie sind.“ Sie tritt einen halben Schritt vor den roten Hebel an der Wand. Sie glaubt, das sei unauffällig.",
+    "options": [{"text": "War nur eine Frage."}]
+  },
+  "warten": {
+    "text": "„Haben Sie die Sicherung?“ Hinter ihr schieben zwei Kinder ein Band an. Sie singen dabei etwas über Akkordlohn.",
+    "options": [
+      {
+        "text": "Hier ist sie.",
+        "if": ["item:hauptsicherung"],
+        "do": ["item:hauptsicherung:-1"],
+        "to": "bringt"
+      },
+      {
+        "text": "Ich habe in den Karton am Ende des Bandes gesehen.",
+        "if": ["known:fertigung"],
+        "to": "karton"
+      },
+      {
+        "text": "Geht heim. Es ist seit siebenundsiebzig Jahren Feierabend.",
+        "skill": "speech",
+        "min": 60,
+        "to": "feier"
+      },
+      {"text": "Noch nicht."}
+    ]
+  },
+  "bringt": {
+    "text": "Sie setzt die Sicherung ein. Die ganze Halle summt auf, die Lampen, die Bänder, ein Radio, in dem noch ein Mann vom 2. Februar das Wetter ansagt. Achtzig Leute klatschen genau zwei Sekunden lang. „Pause vorbei“, sagt Eisele und weint in den Helm.",
+    "do": [
+      "quest:schicht:done",
+      "flag:sicherung_zurueck",
+      "rep:belegschaft:25",
+      "item:pfandbon:110",
+      "item:akku:6",
+      "xp:140"
+    ],
+    "options": [{"text": "Gern geschehen."}]
+  },
+  "karton": {
+    "text": "„Man darf da nicht hineinsehen!“, sagt sie. Dann, leiser: „Was ist drin?“",
+    "options": [
+      {"text": "Fließbänder. Ihr baut Fließbänder für das Fließband.", "to": "feier"},
+      {"text": "Etwas Wunderbares. Baut weiter.", "do": ["karma:-1", "rep:belegschaft:8"]}
+    ]
+  },
+  "feier": {
+    "text": "Sie steht lange still. Dann geht sie zur Stechuhr und zieht die Folie von der Taste „Gehen“. Es macht ein Geräusch, das hier noch nie jemand gehört hat. Einer nach dem anderen stellt sich an. „Und was macht man da so?“, fragt Schmidt zwei. „Nach der Arbeit?“\n\n„Keine Ahnung“, sagt Eisele. „Mein Großvater hat einmal etwas von einem Bier erzählt.“",
+    "do": ["flag:feierabend", "quest:schicht:done", "rep:belegschaft:20", "rep:stecker:20", "karma:5", "xp:200"],
+    "options": [{"text": "In Neu-Ulm gibt es einen Biergarten.", "do": ["place:neu_ulm"]}]
+  },
+  "frei": {
+    "text": "Eisele sitzt auf dem stillen Band und lässt die Beine baumeln. „Ich habe gestern geschlafen, bis ich wach war“, sagt sie. „Das ist ja verboten schön.“",
+    "options": [
+      {"text": "Hast du noch etwas für die Tür?", "if": ["rep:belegschaft:35", "!laser_da"], "to": "laser"},
+      {"text": "Genieß es."}
+    ]
+  },
+  "danke": {
+    "text": "„Band drei läuft. Teil acht ist fast fertig, seit vorgestern.“ Sie salutiert mit dem Schraubenschlüssel.",
+    "options": [
+      {
+        "text": "Ich habe in den Karton am Ende des Bandes gesehen.",
+        "if": ["known:fertigung", "!karton_gesagt"],
+        "do": ["flag:karton_gesagt"],
+        "to": "karton2"
+      },
+      {"text": "Hast du noch etwas für die Tür?", "if": ["rep:belegschaft:35", "!laser_da"], "to": "laser"},
+      {"text": "Weitermachen."}
+    ]
+  },
+  "karton2": {
+    "text": "„Ich auch“, sagt sie leise. „Voriges Jahr. Sagen Sie es den Kindern nicht vor der Pause.“",
+    "options": [{"text": "Versprochen."}]
+  },
+  "laser": {
+    "text": "„Aus dem Konferenzraum. Mein Vater hat damit einmal auf eine Folie gezeigt, und danach hatte die Firma ein Fenster mehr und einen Kollegen weniger.“",
+    "do": ["flag:laser_da", "item:laserpointer:1", "item:akku:10"],
+    "options": [{"text": "Ich zeige nur auf Leute, die es verdienen."}]
+  },
+  "dunkel": {
+    "text": "In der Halle ist es finster. Eisele ruft Namen auf, und aus der Dunkelheit antworten sie, einer nach dem anderen. „Ich wusste gar nicht, dass es so viele sind“, sagt sie. „Sonst war es immer zu laut.“ Es klingt nicht dankbar. Aber sie zählt weiter.",
+    "options": [
+      {
+        "text": "Ich möchte es wiedergutmachen.",
+        "if": ["!rep:belegschaft:-9"],
+        "price": 60,
+        "do": ["rep:belegschaft:20"]
+      },
+      {"text": "Gehen."}
+    ]
+  }
+}
