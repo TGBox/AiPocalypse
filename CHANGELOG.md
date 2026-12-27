@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.115.0
+
+- 2026-12-27 (6bba592): feat(world): Keiler, MÃ¤hroboter, Tauchroboter und Wasserfrau zeichnen
+
 ## SemVer v0.114.0
 
-- 2026-12-27 (93873be): feat(data): Waffen und FundstÃ¼cke aus dem Umland
+- 2026-12-27 (c83de45): feat(data): Waffen und FundstÃ¼cke aus dem Umland
 
 ## SemVer v0.113.0
 
