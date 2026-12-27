@@ -245,7 +245,7 @@ func reveal_around(hero: Unit) -> void:
 		if not prop.is_tall():
 			continue
 		var offset: Vector2 = prop.position - view.position
-		var hides: bool = offset.y > 2.0 and offset.y < 92.0 and absf(offset.x) < 58.0
+		var hides: bool = offset.y > 2.0 and offset.y < (138.0 if prop.kind == "house" else 92.0) and absf(offset.x) < 58.0
 		prop.modulate.a = FADE_ALPHA if hides else 1.0
 
 

@@ -412,6 +412,44 @@
     "heal": 30,
     "used": "Dein Herz schlägt so schnell, dass es sich anhört wie nur einmal, aber lang."
   },
+  "rotewurst": {
+    "name": "Rote Wurst von Geydam Gnann",
+    "text": "Echtes Schwein. Es ist die ehrlichste Wurst der Stadt, und deshalb traut ihr niemand.",
+    "type": "aid",
+    "value": 18,
+    "grams": 220,
+    "icon": "food",
+    "heal": 26,
+    "food": true,
+    "used": "Du isst. Es schmeckt nach Schwein, Rauch und einer Zeit, in der das selbstverständlich war."
+  },
+  "kelle": {
+    "name": "Rote Kelle",
+    "text": "Wer sie hebt, darf einen ganzen Zug voller Menschen losschicken. Wohin, stand nie drauf.",
+    "type": "misc",
+    "value": 0,
+    "grams": 150,
+    "icon": "badge",
+    "keep": true
+  },
+  "ohr": {
+    "name": "Rosis Ohr",
+    "text": "Sie sagt, es sei ihres. Sie hat aber noch zwei.",
+    "type": "misc",
+    "value": 0,
+    "grams": 20,
+    "icon": "receipt",
+    "keep": true
+  },
+  "erwins_hand": {
+    "name": "Erwins linke Hand",
+    "text": "Mit Ehering. Sie ist kalt, gepflegt und sieht aus, als wollte sie sich entschuldigen.",
+    "type": "misc",
+    "value": 0,
+    "grams": 400,
+    "icon": "hand",
+    "keep": true
+  },
   "pfandbon": {
     "name": "Pfandbon",
     "text": "Ein Zettel über acht Cent, ausgestellt vor siebenundsiebzig Jahren. Man legt ihn Toten auf die Augen und nimmt ihn danach wieder mit.",

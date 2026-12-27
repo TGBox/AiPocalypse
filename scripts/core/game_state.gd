@@ -5,6 +5,7 @@ extends RefCounted
 ## Decoupled from scene nodes.
 
 const VERSION: int = 2
+const MAIN_QUEST: String = "wasser"
 const START_MAP: String = "burg"
 const MINUTES_PER_DAY: int = 1440
 const START_MINUTE: int = 8 * 60
@@ -32,6 +33,10 @@ var dry_days: int = 0
 var karma: int = 0
 var kills: Dictionary = {}
 var finished: bool = false
+## The quest whose next step is shown on screen.
+var tracked: String = MAIN_QUEST
+## Everything written down so far: people met and documents read, ids from data/lore.json.
+var lore: Array = []
 
 
 static func create(choice: Dictionary) -> GameState:
@@ -263,6 +268,15 @@ func ammo_for(weapon_id: String) -> int:
 	return count(str(Content.item(weapon_id).get("ammo", "")))
 
 
+## Hit points a remedy brings to this hero.
+func healing(id: String) -> int:
+	var data: Dictionary = Content.item(id)
+	var base: int = int(data.get("heal", 0))
+	if data.get("food", false) and bonus("food") > 0:
+		base *= 2
+	return Rules.heal_amount(base, skill("medicine"))
+
+
 ## Uses up a consumable. Returns the log line or an empty text if nothing happened.
 func consume(id: String) -> String:
 	var data: Dictionary = Content.item(id)
@@ -272,10 +286,7 @@ func consume(id: String) -> String:
 	if data.has("heal"):
 		if int(hero["hp"]) >= max_hp() and not data.has("effect"):
 			return "Du bist kerngesund. Den Doktor wird das traurig machen."
-		var base: int = int(data["heal"])
-		if data.get("food", false) and bonus("food") > 0:
-			base *= 2
-		var amount: int = heal(Rules.heal_amount(base, skill("medicine")))
+		var amount: int = heal(healing(id))
 		parts.append("+%d TP." % amount)
 	add_item(id, -1)
 	if data.has("effect"):
@@ -288,8 +299,14 @@ func consume(id: String) -> String:
 # --- Conditions and effects ---------------------------------------------------
 
 ## Conditions are short texts such as "flag", "!flag", "item:id:2",
-## "attribute:presence:7", "skill:office:50", "quest:id:done", "karma:20", "with:kerstin".
+## "attribute:presence:7", "skill:office:50", "quest:id:done", "karma:20", "with:kerstin",
+## "known:document", "lore:8". Several joined by "|" need only one of them to be true.
 func check(condition: String) -> bool:
+	if "|" in condition:
+		for part_condition: String in condition.split("|"):
+			if check(part_condition):
+				return true
+		return false
 	if condition.begins_with("!"):
 		return not check(condition.substr(1))
 	var part: PackedStringArray = condition.split(":")
@@ -308,6 +325,10 @@ func check(condition: String) -> bool:
 			return level() >= int(part[1])
 		"with":
 			return companions.has(part[1])
+		"known":
+			return part[1] in lore
+		"lore":
+			return documents_known() >= int(part[1])
 		"trait":
 			return part[1] in hero["traits"]
 		"day":
@@ -365,6 +386,9 @@ func apply(effect: String) -> String:
 			return "Dein Leumund %s." % ("steigt" if int(part[1]) > 0 else "sinkt")
 		"quest":
 			return set_quest(part[1], part[2])
+		"lore":
+			if learn(part[1]):
+				return "Neu in der Chronik: %s." % Content.lore(part[1])["title"]
 		"place":
 			if not part[1] in known_places:
 				known_places.append(part[1])
@@ -401,6 +425,8 @@ func set_quest(id: String, new_state: String) -> String:
 	if quest_state(id) == new_state or quest_state(id) in ["done", "failed"]:
 		return ""
 	quests[id] = new_state
+	if id == tracked and new_state != "active":
+		tracked = MAIN_QUEST
 	var title: String = str(Content.quest(id).get("title", id))
 	match new_state:
 		"done":
@@ -414,12 +440,47 @@ func set_quest(id: String, new_state: String) -> String:
 
 ## Latest matching note of a quest, chosen by its conditions.
 func quest_note(id: String) -> String:
+	return latest_note(Content.quest(id).get("notes", []))
+
+
+## Quests still open, the main quest first.
+func active_quests() -> Array[String]:
+	var out: Array[String] = []
+	for id: String in quests:
+		if quest_state(id) == "active":
+			out.append(id)
+	out.sort_custom(func(a: String, b: String) -> bool: return a == MAIN_QUEST and b != MAIN_QUEST)
+	return out
+
+
+func track_next_quest() -> void:
+	var open: Array[String] = active_quests()
+	if not open.is_empty():
+		tracked = open[(open.find(tracked) + 1) % open.size()]
+
+
+func latest_note(notes: Array) -> String:
 	var note: String = ""
-	for raw: Variant in Content.quest(id).get("notes", []):
+	for raw: Variant in notes:
 		var entry: Dictionary = raw as Dictionary
 		if check_all(entry.get("if", [])):
 			note = entry["text"]
 	return note
+
+
+# --- Notebook -----------------------------------------------------------------
+
+## Writes something down. Returns false if it was known already or does not exist.
+func learn(id: String) -> bool:
+	if id in lore or Content.lore(id).is_empty():
+		return false
+	lore.append(id)
+	return true
+
+
+## Documents and stories, not counting people.
+func documents_known() -> int:
+	return lore.filter(func(id: String) -> bool: return Content.lore(id).get("group", "") != "leute").size()
 
 
 # --- Trading ------------------------------------------------------------------
@@ -505,7 +566,7 @@ func to_dict() -> Dictionary:
 		"map_id": map_id, "cell": [cell.x, cell.y], "place": place,
 		"city_position": [city_position.x, city_position.y], "minutes": minutes,
 		"residents": residents, "dry_days": dry_days, "karma": karma, "kills": kills,
-		"finished": finished,
+		"finished": finished, "tracked": tracked, "lore": lore,
 	}
 
 
@@ -532,4 +593,6 @@ static func from_dict(data: Dictionary) -> GameState:
 	state.karma = int(data["karma"])
 	state.kills = data["kills"]
 	state.finished = data["finished"]
+	state.tracked = data.get("tracked", MAIN_QUEST)
+	state.lore = data.get("lore", [])
 	return state

@@ -1,0 +1,55 @@
+{
+  "_start": [
+    {"if": ["finale"], "to": "heim"},
+    {"if": ["item:bescheinigung"], "to": "stolz"},
+    {"if": ["kurt_kennt"], "to": "wieder"},
+    {"if": [], "to": "start"}
+  ],
+  "start": {
+    "text": "Ein dünner Mann schaut auf deine Füße. „Einundvierzig“, sagt er. „Kurt Abele, Schuster. Die da habe ich gemacht. Vier Paar für vier Lose. Sie sind das vierte.“",
+    "do": ["flag:kurt_kennt"],
+    "options": [
+      {"text": "Und die drei anderen Paare?", "to": "paare"},
+      {"text": "Alle sagen, du wartest nur auf Schuhe von Toten.", "to": "schuhe"},
+      {"text": "Gute Arbeit, sie drücken kaum."}
+    ]
+  },
+  "paare": {
+    "text": "„Eines kam als Brief zurück. Eines als Schuh. Beim dritten war der Fuß noch drin, den habe ich beerdigt, den Schuh habe ich neu besohlt.“ Er kratzt sich am Hals. „Ich mache die Nähte jedes Mal fester. Als läge es daran.“",
+    "do": ["lore:vorgaenger"],
+    "options": [
+      {"text": "Es lag nicht an den Schuhen.", "do": ["karma:1"], "to": "nicht"},
+      {"text": "Alle sagen, du wartest nur auf Schuhe von Toten.", "to": "schuhe"}
+    ]
+  },
+  "schuhe": {
+    "text": "„Tu ich.“ Er zeigt auf ein Regal, in dem sehr kleine Schuhe stehen. „Leder wächst hier nicht. Wenn einer stirbt, laufen drei Leute trocken. Man muss halt schneller sein als die Suppe.“ Er seufzt. „Mich grüßt keiner mehr, seit Erwin hustet. Gehustet hat.“",
+    "options": [{"text": "Danke, Kurt."}, {"text": "Und die drei Paare vor mir?", "to": "paare"}]
+  },
+  "nicht": {
+    "text": "Er schaut zum ersten Mal höher als bis zu deinen Knien. „Kommen Sie zurück“, sagt er. „Ich will einmal wissen, wie die Sohle nach einem Monat aussieht.“",
+    "options": [{"text": "Ich gebe mir Mühe."}]
+  },
+  "wieder": {
+    "text": "„Links laufen Sie schief“, sagt Kurt. „Das ist gut. Wer schief läuft, läuft noch.“",
+    "options": [
+      {"text": "Was war mit den anderen drei?", "if": ["!known:vorgaenger"], "to": "paare"},
+      {"text": "Bis bald, Kurt."}
+    ]
+  },
+  "stolz": {
+    "text": "Kurt kniet sich hin, ohne zu fragen, und sieht sich deine Sohlen an. „Kies“, sagt er. „Asche. Donauschlamm. Und jemand, den ich nicht kenne.“ Er steht auf. „So weit ist noch keiner von meinen Schuhen gekommen.“",
+    "options": [
+      {
+        "text": "Sie halten gut.",
+        "if": ["!kurt_sohle"],
+        "do": ["flag:kurt_sohle", "xp:30", "karma:1", "say:Kurt lächelt. Es ist etwas eingerostet, aber es passt."]
+      },
+      {"text": "Weiter geht’s."}
+    ]
+  },
+  "heim": {
+    "text": "„Einundvierzig“, sagt Kurt und schaut dir ins Gesicht. „Willkommen daheim, Einundvierzig.“",
+    "options": [{"text": "Hallo, Kurt."}]
+  }
+}

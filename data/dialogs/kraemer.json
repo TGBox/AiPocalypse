@@ -1,0 +1,41 @@
+{
+  "_start": [{"if": ["kraemer_akte"], "to": "danach"}, {"if": [], "to": "start"}],
+  "start": {
+    "text": "Ein Herr mit Aktentasche schaut auf eine Uhr ohne Zeiger. „Krämer, Längsdenker AG. Ich habe um neun einen Termin im Donautal. Es ist wichtig. Es war schon für meinen Großvater wichtig.“",
+    "options": [
+      {"text": "Die Firma gibt es nicht mehr.", "to": "weg"},
+      {"text": "Was ist in der Tasche?", "to": "tasche"},
+      {"text": "Viel Erfolg."}
+    ]
+  },
+  "weg": {
+    "text": "„Das hat mein Vater auch gehört. Er hat gesagt: Gerade dann muss man pünktlich sein.“ Er zieht die Krawatte fest. Sie ist aus drei Krawatten genäht. „Wir haben den Anzug, wir haben die Tasche, wir haben den Termin. Uns fehlt nur der Zug.“",
+    "options": [{"text": "Was ist in der Tasche?", "to": "tasche"}, {"text": "Verstehe."}]
+  },
+  "tasche": {
+    "text": "„Vertraulich. Seit drei Generationen hat keiner hineingesehen.“ Er drückt sie an sich. Etwas darin raschelt. „Manchmal glaube ich, dass darin steht, wozu ich da bin.“",
+    "options": [
+      {"text": "Dann sieh nach.", "skill": "speech", "min": 35, "to": "oeffnen"},
+      {
+        "text": "Ich bin vom Vorstand. Ich nehme das Protokoll entgegen.",
+        "skill": "office",
+        "min": 30,
+        "to": "oeffnen"
+      },
+      {"text": "Zwanzig Bons für einen Blick.", "price": 20, "to": "oeffnen"},
+      {"text": "Dann lass sie zu."}
+    ]
+  },
+  "oeffnen": {
+    "text": "Das Schloss ist festgerostet und gibt dann doch nach. Darin liegt ein einziges Blatt. Krämer liest es. Dann liest er es dir vor. Es ist das Protokoll der Sitzung, in der jemand „null“ gesagt hat. Unten steht: „Anwesend: Krämer. Einwände: keine.“",
+    "do": ["flag:kraemer_akte", "lore:vorstand", "xp:60"],
+    "options": [
+      {"text": "Du warst das nicht.", "do": ["karma:2"], "to": "danach"},
+      {"text": "Jetzt weißt du es.", "to": "danach"}
+    ]
+  },
+  "danach": {
+    "text": "Krämer hat die Krawatte abgenommen. Er sitzt auf der Aktentasche und schaut den Gleisen nach. „Ich habe einen Einwand“, sagt er. „Ich wollte nur, dass es einmal einer gesagt hat.“",
+    "options": [{"text": "Ich habe es gehört."}]
+  }
+}

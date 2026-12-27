@@ -91,6 +91,13 @@ func _draw() -> void:
 			draw_rect(Rect2(-7, -10, 14, 20) if icon != "badge" else Rect2(-11, -6, 22, 13), UiKit.PAPER)
 			for i: int in 3:
 				draw_line(Vector2(-4, -5 + i * 4), Vector2(4 - i, -5 + i * 4), Color(0.35, 0.32, 0.28), 1.0)
+		"hand":
+			draw_rect(Rect2(-6, -3, 12, 13), Color(0.80, 0.66, 0.55))
+			for i: int in 4:
+				draw_rect(Rect2(-6 + i * 3, -11 + absi(i - 1), 2, 9), Color(0.80, 0.66, 0.55))
+			draw_line(Vector2(6, 4), Vector2(11, -2), Color(0.80, 0.66, 0.55), 3.0)
+			draw_rect(Rect2(0, -6, 2, 2), Color(0.95, 0.78, 0.25))
+			draw_rect(Rect2(-6, 9, 12, 2), Color(0.55, 0.10, 0.08))
 		"seal":
 			draw_circle(Vector2.ZERO, 9, Color(0.62, 0.14, 0.12))
 			draw_circle(Vector2.ZERO, 5, Color(0.80, 0.26, 0.20))

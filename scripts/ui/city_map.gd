@@ -18,6 +18,8 @@ var _trail: PackedVector2Array = PackedVector2Array()
 var _info: Label = null
 var _hover: String = ""
 var _durations: Dictionary = {}
+var _step: Dictionary = {}
+var _goal: String = ""
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 
@@ -25,6 +27,9 @@ func _init(state: GameState, start: Vector2) -> void:
 	_state = state
 	_city = Content.load_file("city")
 	_position = start
+	_step = QuestGuide.next_step(state, state.tracked)
+	if _step.get("at", {}).has("map"):
+		_goal = QuestGuide.next_place(state, _step["at"]["map"])
 	_rng.randomize()
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
@@ -88,6 +93,8 @@ func _process(delta: float) -> void:
 		text += "Unterwegs nach: %s" % _city["places"][_target]["name"]
 	else:
 		text += "Klicke auf einen Ort, um hinzugehen. Jeder Weg kostet Stunden, man muss um so viele herumsteigen. Unterwegs bist du nie allein. Manche davon bewegen sich."
+	if not _step.is_empty():
+		text += "\n\nDein Ziel:\n%s" % _step["text"]
 	_info.text = text
 	if _target != "":
 		_walk(delta)
@@ -180,10 +187,21 @@ func _draw() -> void:
 		_draw_landmark(place, at, ink)
 		draw_string_outline(UiKit.head_font(), at + Vector2(-90, 46), str(_city["places"][place]["name"]), HORIZONTAL_ALIGNMENT_CENTER, 180, 21, 6, Color(0.60, 0.51, 0.35))
 		draw_string(UiKit.head_font(), at + Vector2(-90, 46), str(_city["places"][place]["name"]), HORIZONTAL_ALIGNMENT_CENTER, 180, 21, ink)
+	if _goal != "":
+		_draw_goal(place_position(_goal))
 	var beat: float = 7.0 + sin(Time.get_ticks_msec() / 160.0) * 2.0
 	draw_circle(_position, beat, Color(0.80, 0.12, 0.06))
 	draw_line(_position - Vector2(12, 0), _position + Vector2(12, 0), Color(0.80, 0.12, 0.06), 2.0)
 	draw_line(_position - Vector2(0, 12), _position + Vector2(0, 12), Color(0.80, 0.12, 0.06), 2.0)
+
+
+## Bobbing arrow above the place where the followed quest goes on.
+func _draw_goal(at: Vector2) -> void:
+	var tip: Vector2 = at + Vector2(0, -32.0 + sin(Time.get_ticks_msec() / 220.0) * 5.0)
+	var shape: PackedVector2Array = PackedVector2Array([tip, tip + Vector2(-15, -24), tip + Vector2(0, -17), tip + Vector2(15, -24), tip])
+	draw_colored_polygon(shape.slice(0, 4), Color(0.86, 0.36, 0.08))
+	draw_polyline(shape, Color(0.20, 0.08, 0.02), 2.5)
+	draw_arc(at, 30.0, 0, TAU, 28, Color(0.86, 0.36, 0.08), 3.0)
 
 
 func _draw_landmark(place: String, at: Vector2, ink: Color) -> void:
@@ -197,5 +215,10 @@ func _draw_landmark(place: String, at: Vector2, ink: Color) -> void:
 		"rathaus":
 			draw_colored_polygon(PackedVector2Array([at + Vector2(-13, 12), at + Vector2(-13, -4), at + Vector2(0, -17), at + Vector2(13, -4), at + Vector2(13, 12)]), ink)
 			draw_circle(at + Vector2(0, -1), 5, Color(0.85, 0.72, 0.40))
+		"bahnhof":
+			draw_rect(Rect2(at + Vector2(-17, -4), Vector2(34, 15)), ink)
+			draw_circle(at + Vector2(0, -6), 9, ink)
+			draw_circle(at + Vector2(0, -6), 6, Color(0.85, 0.72, 0.40))
+			draw_line(at + Vector2(0, -6), at + Vector2(0, -11), ink, 2.0)
 		"fischer":
 			draw_colored_polygon(PackedVector2Array([at + Vector2(-9, 13), at + Vector2(-5, -10), at + Vector2(4, -18), at + Vector2(11, -7), at + Vector2(9, 13)]), ink)

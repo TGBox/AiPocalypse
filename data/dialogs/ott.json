@@ -1,0 +1,34 @@
+{
+  "_start": [{"if": ["quest:zug:active"], "to": "hoffen"}, {"if": [], "to": "start"}],
+  "start": {
+    "text": "Eine winzige alte Frau sitzt auf einem Koffer, der größer ist als sie. „Ott, Elfriede. Dreiundneunzig. Ich fahre heute.“",
+    "options": [
+      {"text": "Wohin?", "to": "wohin"},
+      {"text": "Seit wann warten Sie?", "to": "wann"},
+      {"text": "Gute Reise."}
+    ]
+  },
+  "wohin": {
+    "text": "„Weg.“ Sie strahlt. „Ich bin hier geboren, auf Gleis 2. Ich war noch nie weg. Meine Mutter hat immer gesagt: Friedel, lauf nicht so weit, wir fahren gleich.“",
+    "options": [{"text": "Was ist im Koffer?", "to": "koffer"}, {"text": "Warum fährt der Zug nicht?", "to": "fahrt"}]
+  },
+  "wann": {
+    "text": "„Seit ich denken kann. Vorher haben andere für mich gewartet.“",
+    "options": [{"text": "Was ist im Koffer?", "to": "koffer"}, {"text": "Wohin soll es gehen?", "to": "wohin"}]
+  },
+  "koffer": {
+    "text": "Sie klappt ihn auf. Er ist leer. „Für das, was ich mitbringe“, sagt sie.",
+    "options": [
+      {"text": "Warum fährt der Zug nicht?", "to": "fahrt"},
+      {"text": "Das ist ein guter Plan.", "do": ["karma:1"]}
+    ]
+  },
+  "fahrt": {
+    "text": "„Fragen Sie den Bimmel, der sagt es Ihnen. Mir sagt er immer ‚in Kürze‘. Er ist ein guter Junge, aber er lügt wie sein Großvater.“",
+    "options": [{"text": "Ich frage ihn."}]
+  },
+  "hoffen": {
+    "text": "„Der Bimmel sagt, Sie holen die Kelle.“ Sie nimmt deine Hand. Ihre wiegt nichts. „Lassen Sie sich Zeit. Aber nicht zu viel. Ich habe mir für heute die gute Bluse angezogen, und die bleibt nicht ewig sauber.“",
+    "options": [{"text": "Ich beeile mich, Frau Ott."}]
+  }
+}

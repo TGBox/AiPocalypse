@@ -44,7 +44,14 @@
   },
   "hinaus": {
     "text": "„Das Tor klemmt. Davor liegt etwas Schweres. Gestern hat es noch geklopft. Nehmen Sie den Fluchtstollen, die Eisentür unten im Hof. Darin saugt etwas. Es hat meinen Bruder gesaugt. Der Gang ist seitdem sehr sauber.“\n\n„Hier ist Ihr Marschbefehl. Pistole, Besen und Warnweste haben Sie schon. Die Weste hat hinten ein Loch, das war Ihr Vorgänger. Beziehungsweise das war er dann nicht mehr. Dazu vierzig Pfandbons.“",
-    "do": ["flag:auftrag", "item:dienstanweisung:1", "item:pfandbon:40", "quest:stollen:active"],
+    "do": [
+      "flag:auftrag",
+      "item:dienstanweisung:1",
+      "item:pfandbon:40",
+      "quest:stollen:active",
+      "place:rathaus",
+      "lore:los"
+    ],
     "options": [{"text": "Wie viele Vorgänger hatte ich?", "to": "drei"}, {"text": "Ich hole unseren Totenschein."}]
   },
   "drei": {
@@ -61,7 +68,7 @@
   },
   "rede": {
     "text": "Sie legt das Lineal hin. Zum ersten Mal, wie du vermutest. „Bei acht fangen die Leute an, ihre Nachbarn anzusehen. Mit so einem Blick. Ich habe das 2119 erlebt. Es gab Gulasch, und danach fehlte der Postbote.“\n\n„Falls Sie das für falsch halten, haben Sie recht. Sie können es trotzdem niemandem sagen.“",
-    "do": ["flag:zur_rede", "xp:40"],
+    "do": ["flag:zur_rede", "xp:40", "quest:wahrheit:done", "lore:gulasch"],
     "options": [
       {
         "text": "Ich hänge die richtige Zahl aus.",

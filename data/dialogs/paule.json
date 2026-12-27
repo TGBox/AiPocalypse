@@ -16,6 +16,11 @@
       {"text": "Zeig mir deine Ware.", "do": ["trade:paule"]},
       {"text": "Ich brauche einen Totenschein. Unseren.", "if": ["!item:antrag"], "to": "leben"},
       {"text": "Hast du eine Schwanenhalsfeder?", "if": ["quest:dackel:active"], "to": "feder"},
+      {
+        "text": "Ich suche eine linke Hand mit Ehering.",
+        "if": ["quest:hand:active", "!item:erwins_hand"],
+        "to": "hand"
+      },
       {"text": "Hast du Neuigkeiten?", "to": "neu"},
       {"text": "Später."}
     ]
@@ -32,8 +37,27 @@
     ]
   },
   "sagen2": {
-    "text": "„Immer bergab, bis die Füße nass sind. Wenn dich dann was am Knöchel packt, das ist nur der alte Vogt. Tritt drauf, das kennt er.“",
+    "text": "„Am Polizeirevier vorbei, immer bergab, bis die Füße nass sind. Wenn dich dann was am Knöchel packt, das ist nur der alte Vogt. Tritt drauf, das kennt er.“",
     "options": [{"text": "Zeig mir deine Ware.", "do": ["trade:paule"]}, {"text": "Danke."}]
+  },
+  "hand": {
+    "text": "„Die da?“ Paule hebt eine Hand vom Tisch. Darunter liegt kein einziger Brief. „Die hat mir einer im Herbst gebracht. Er hat sie selbst abgemacht, beim Doktor drüben. Ob ich echten Kaffee dafür hätte, seine Frau werde siebzig.“ Er räuspert sich. „Ich hab ihm zwei Pfund gegeben. Und gesagt, ich hebe sie auf, falls er sie zurückwill.“",
+    "options": [
+      {"text": "Seine Frau hätte sie gern wieder.", "skill": "speech", "min": 35, "to": "hand_geschenkt"},
+      {"text": "Ich gebe dir fünfzehn Bons.", "price": 15, "to": "hand_geschenkt"},
+      {"text": "Er kann sie nicht mehr abholen. Er ist in der Suppe.", "to": "hand_suppe"},
+      {"text": "Behalte sie noch."}
+    ]
+  },
+  "hand_suppe": {
+    "text": "Paule nimmt den Hut ab. Er überlegt, wohin damit, und setzt ihn dann der Hand auf. „Nimm sie mit“, sagt er. „Aber sag keinem, dass ich was verschenkt hab. Ich hab einen Ruf.“",
+    "do": ["karma:1"],
+    "options": [{"text": "Kein Wort.", "to": "hand_geschenkt"}]
+  },
+  "hand_geschenkt": {
+    "text": "Die Hand ist kalt und sehr gepflegt. Unter dem Ehering steckt ein Zettel: „Für Hedwig. Falls ich es nicht mehr selber sagen kann: Der Kaffee war geschenkt.“",
+    "do": ["item:erwins_hand:1", "flag:hand_geschichte", "xp:30"],
+    "options": [{"text": "Ich bringe sie ihr."}]
   },
   "feder": {
     "text": "„Eine Schwanenhalsfeder! Letzte Woche lag die noch in einem Dackel, und der Dackel lag in einem Herrn. Lange Geschichte. Kurzer Herr.“",

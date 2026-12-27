@@ -1,0 +1,46 @@
+{
+  "_start": [
+    {"if": ["maier_tot"], "to": "trauer"},
+    {"if": ["wasser_fliesst"], "to": "laeuft"},
+    {"if": ["zur_rede"], "to": "danke"},
+    {"if": ["vroni_kennt"], "to": "wieder"},
+    {"if": [], "to": "start"}
+  ],
+  "start": {
+    "text": "Eine junge Frau trägt zwei Eimer, in denen kaum etwas ist, so vorsichtig, als wären sie voll. „Vroni Maier. Ich verteile das Wasser. Drei Becher am Tag für jeden, zwei für die, die lügen, und einen für mich.“",
+    "do": ["flag:vroni_kennt"],
+    "options": [
+      {"text": "Maier? Wie der an der Pumpe?", "to": "vater"},
+      {"text": "Woran erkennt man die, die lügen?", "to": "luegen"},
+      {"text": "Ich halte dich nicht auf."}
+    ]
+  },
+  "vater": {
+    "text": "„Mein Papa. Er sagt mir jeden Morgen, er hätte schon getrunken.“ Sie stellt die Eimer ab. „Er hat Lippen wie ein altes Fensterbrett. Ich sage ihm jeden Morgen, dass ich ihm glaube. So sind wir halt. Wir verdursten beide aus Höflichkeit.“",
+    "options": [{"text": "Hat er dir gesagt, wie lange das Wasser reicht?", "to": "acht"}, {"text": "Ich beeile mich."}]
+  },
+  "acht": {
+    "text": "„Ich trage es, ich weiß, was es wiegt.“ Sie hebt den linken Eimer an. „Der hier war letzte Woche schwerer. Zwanzig Tage.“ Sie lacht kurz. „Reden Sie mit Papa. Laut sagt es keiner. Beim letzten Mal, als es jemand laut gesagt hat, gab es Gulasch.“",
+    "options": [{"text": "Danke, Vroni."}]
+  },
+  "luegen": {
+    "text": "„Sie bedanken sich. Wer wirklich Durst hat, hat dafür keine Spucke.“",
+    "options": [{"text": "Maier? Wie der an der Pumpe?", "to": "vater"}, {"text": "Danke."}]
+  },
+  "wieder": {
+    "text": "„Ein Becher ist noch da. Es ist meiner. Sie dürfen ihn anschauen.“",
+    "options": [{"text": "Trink ihn selbst."}, {"text": "Wie geht es deinem Vater?", "to": "vater"}]
+  },
+  "danke": {
+    "text": "„Sie haben mit der Direktorin geredet. Sie hat heute früh zum ersten Mal selbst Eimer getragen.“ Vroni senkt die Stimme. „Einen halben. Dann hat sie geweint und behauptet, das sei Schweiß. Papa hat gesagt, das wäre Verschwendung.“",
+    "options": [{"text": "Halte durch."}]
+  },
+  "trauer": {
+    "text": "Sie trägt immer noch zwei Eimer. Sie sind leer. „Er hat gesagt, er hätte schon getrunken“, sagt sie. „Und ich habe gesagt, ich glaube ihm.“",
+    "options": [{"text": "Es tut mir leid, Vroni.", "do": ["karma:1"]}]
+  },
+  "laeuft": {
+    "text": "Vroni steht unter dem Rohr, mit allen Kleidern, und lässt sich vollregnen. „Es wiegt was!“, schreit sie. „Es WIEGT was!“",
+    "options": [{"text": "Genieß es."}]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "_start": [{"if": ["gustl_kennt"], "to": "wieder"}, {"if": [], "to": "start"}],
+  "start": {
+    "text": "Ein Mann mit Spaten misst dich mit den Augen, von oben nach unten. „Eins achtundsiebzig. Gustl Wiedmann, Totengräber. Nicht erschrecken, das ist Berufskrankheit. Ich habe auch bei meiner Hochzeit gemessen.“",
+    "do": ["flag:gustl_kennt"],
+    "options": [
+      {"text": "Wie viele liegen hier?", "to": "viele"},
+      {"text": "Wie hat das mit der Burg angefangen?", "to": "anfang"},
+      {"text": "Miss jemand anderen."}
+    ]
+  },
+  "viele": {
+    "text": "„Dreihundertelf auf dem Hof, zweihundert drüber. Wir sind in der Minderheit.“ Er stützt sich auf den Spaten. „Abends lese ich ihnen vor, wer Geburtstag hat. Die Lebenden kommen auch. Es ist die einzige Feier, bei der nie einer geht.“",
+    "options": [{"text": "Wie hat das mit der Burg angefangen?", "to": "anfang"}, {"text": "Klingt nett."}]
+  },
+  "anfang": {
+    "text": "„Mit einem Schulausflug. Klasse 7b, Oktober 2071, Festungsführung. Als unten die Kränze kamen, war der Lehrer gerade beim Thema Belagerung.“ Er schmunzelt. „Er hat das Tor zugemacht, um etwas zu zeigen. Und dann hat er es nicht mehr aufgemacht. Siebenundzwanzig Kinder, ein Lehrer, ein Hausmeister. Von denen stammen wir alle ab.“",
+    "do": ["lore:burg"],
+    "options": [{"text": "Und der Lehrer?", "to": "lehrer"}, {"text": "Das erklärt einiges."}]
+  },
+  "lehrer": {
+    "text": "„Liegt in Reihe eins, ganz vorn. Jeden Montag stellt ihm jemand einen Apfel hin. Montags ist er abends weg.“ Gustl räuspert sich. „Ich frage nicht. Ich habe das Loch selbst gegraben, ich weiß, wie tief es ist.“",
+    "options": [{"text": "Und wie viele liegen hier insgesamt?", "to": "viele"}, {"text": "Gute Nacht, Gustl."}]
+  },
+  "wieder": {
+    "text": "„Immer noch eins achtundsiebzig. Freut mich. Die meisten werden nach dem Tor länger.“",
+    "options": [
+      {"text": "Wie hat das mit der Burg angefangen?", "to": "anfang"},
+      {"text": "Wie viele liegen hier?", "to": "viele"},
+      {"text": "Bis später. Senkrecht."}
+    ]
+  }
+}

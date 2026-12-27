@@ -30,7 +30,8 @@
       "name": "Astronomische Uhr",
       "text": "Zeigt Sonne, Mond, Tierkreis und wie lange du noch hast. Der Zeiger dafür ist gerade an dir vorbeigegangen. Du beschließt, dass sie falsch geht.",
       "once": ["xp:10"],
-      "once_text": "Du ziehst sie auf. Der letzte Zeiger springt vierzig Jahre vor. Du bedankst dich."
+      "once_text": "Du ziehst sie auf. Der letzte Zeiger springt vierzig Jahre vor. Du bedankst dich.",
+      "lore": "uhr"
     },
     {
       "id": "tuer_archiv",
@@ -85,9 +86,9 @@
   "units": [
     {"id": "broesele0", "type": "broesele", "at": [10, 8], "facing": 1},
     {"id": "naegele0", "type": "naegele", "at": [6, 16]},
-    {"id": "wartende0", "type": "wartende", "at": [13, 19]},
-    {"id": "wartende1", "type": "wartende", "at": [8, 22]},
-    {"id": "wartende2", "type": "wartende", "at": [15, 16]}
+    {"id": "frau_lang0", "type": "frau_lang", "at": [13, 19]},
+    {"id": "pfisterer0", "type": "pfisterer", "at": [8, 22]},
+    {"id": "leon0", "type": "leon", "at": [15, 16]}
   ],
   "rows": [
     "####################################",

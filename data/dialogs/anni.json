@@ -1,0 +1,37 @@
+{
+  "_start": [
+    {"if": ["innung_erledigt"], "to": "frei"},
+    {"if": ["anni_kennt"], "to": "wieder"},
+    {"if": [], "to": "start"}
+  ],
+  "start": {
+    "text": "Eine Frau sitzt schräg am schrägen Tisch und dreht einen Messinggriff zwischen den Fingern. „Anni. Ich bin die Tante vom Wirt. Das hier war in meiner Bratwurst. Ich trage es als Brosche, dann war es wenigstens nicht umsonst.“",
+    "do": ["flag:anni_kennt"],
+    "options": [
+      {"text": "Warum zahlt das Viertel an die Innung?", "to": "warum"},
+      {"text": "Kennst du Bläse?", "to": "blaese"},
+      {"text": "Steht dir."}
+    ]
+  },
+  "warum": {
+    "text": "„Weil sie Beile haben und wir Besen.“ Sie dreht den Griff. „Und weil man irgendwann anfängt, sich zu schämen, dass man es so lange gegessen hat. Wer sich schämt, der zahlt.“",
+    "options": [{"text": "Kennst du Bläse?", "to": "blaese"}, {"text": "Danke, Anni."}]
+  },
+  "blaese": {
+    "text": "„Den Hans? Ich habe ihn gewickelt. Er war so ein zartes Kind. Er hat geweint, wenn man eine Karotte geschält hat.“ Sie lacht nicht. „Sein Vater hat ihn gezwungen, Metzger zu werden, und dann gab es kein Vieh mehr. Er hat sich nie getraut zu sagen, dass er kein Blut sehen kann. Darum Holz. Er dachte, das tut keinem weh.“",
+    "do": ["lore:blaese"],
+    "options": [{"text": "Weiß das sonst jemand?", "to": "wissen"}, {"text": "Armer Kerl.", "do": ["karma:1"]}]
+  },
+  "wissen": {
+    "text": "„Nur ich und jetzt du. Er hat Angst, dass man es merkt. Mit einem Beil in der Hand schauen die Leute nicht so auf die Augen.“",
+    "options": [{"text": "Danke, Anni."}]
+  },
+  "wieder": {
+    "text": "„Heute gibt es Eintopf. Er steht im Teller wie der Turm. Also gar nicht.“",
+    "options": [{"text": "Kennst du Bläse?", "to": "blaese"}, {"text": "Mahlzeit."}]
+  },
+  "frei": {
+    "text": "Anni hat den Messinggriff abgelegt. „Es riecht nach nichts“, sagt sie und atmet tief ein. „Ich hatte ganz vergessen, wie gut nichts riecht.“",
+    "options": [{"text": "Tief durchatmen, Anni."}]
+  }
+}

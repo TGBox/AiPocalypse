@@ -1,0 +1,30 @@
+{
+  "_start": [{"if": ["kolja_kennt"], "to": "wieder"}, {"if": [], "to": "start"}],
+  "start": {
+    "text": "Ein Mann mit Erde in den Haaren rutscht tiefer in seine Ecke. An seinem großen Zeh hängt ein Zettel. „Nicht so laut. Offiziell bin ich begraben. Kolja Renz, Reihe neun. Ich bin nur kurz hier, um etwas zu essen.“",
+    "do": ["flag:kolja_kennt"],
+    "options": [
+      {"text": "Der Abholdienst hat dich mitgenommen?", "to": "dienst"},
+      {"text": "Wie bist du herausgekommen?", "to": "heraus"},
+      {"text": "Ich habe niemanden gesehen."}
+    ]
+  },
+  "dienst": {
+    "text": "„Ich habe auf einer Bank ein Nickerchen gemacht. Zehn Minuten! Die sehen einen liegen, und zack, ist man ein Vorgang mit Trage.“ Er zieht den Schal hoch. „Sie sind höflich. Sie fragen dreimal, ob du tot bist. Aber wenn du ‚nein‘ sagst, schreiben sie: verwirrt.“",
+    "do": ["lore:abholdienst"],
+    "options": [{"text": "Wie bist du herausgekommen?", "to": "heraus"}, {"text": "Wie wird man sie los?", "to": "los"}]
+  },
+  "heraus": {
+    "text": "„Mit einem Löffel. Mama hat mir immer gesagt, geh nie ohne Löffel aus dem Haus.“ Er zeigt ihn dir. Er ist sehr kurz geworden. „Ich habe im Nachbargrab geklopft, um nach dem Weg zu fragen. Es hat jemand geantwortet. Er wollte aber nicht mit.“",
+    "options": [{"text": "Wie wird man den Abholdienst los?", "to": "los"}, {"text": "Guten Appetit."}]
+  },
+  "los": {
+    "text": "„Beine. Sie haben schlechte Knie, die tragen den ganzen Tag. Schieß auf die Beine, dann müssen sie sich selbst abholen. Und bleib nie in der Sonne liegen.“",
+    "do": ["xp:20"],
+    "options": [{"text": "Guter Rat."}]
+  },
+  "wieder": {
+    "text": "„Bin ich immer noch in den Akten? Gut. Dann zahle ich hier auch nichts.“",
+    "options": [{"text": "Wie wird man den Abholdienst los?", "to": "los"}, {"text": "Bleib in Deckung."}]
+  }
+}

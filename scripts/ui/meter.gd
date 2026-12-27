@@ -5,6 +5,8 @@ extends Control
 
 var share: float = 0.0
 var color: Color = UiKit.GREEN
+## Share that would be reached, drawn dimmer behind the real one.
+var preview: float = 0.0
 
 
 static func create(bar_size: Vector2, value: float, maximum: float, bar_color: Color) -> Meter:
@@ -26,6 +28,8 @@ func _draw() -> void:
 	var inner: Rect2 = Rect2(Vector2(2, 2), size - Vector2(4, 4))
 	draw_rect(inner, UiKit.SCREEN)
 	var filled: Vector2 = Vector2(roundf(inner.size.x * share), inner.size.y)
+	if preview > share:
+		draw_rect(Rect2(inner.position, Vector2(roundf(inner.size.x * minf(preview, 1.0)), inner.size.y)), Color(color, 0.38))
 	if share > 0.0:
 		filled.x = maxf(filled.x, 2.0)
 	draw_rect(Rect2(inner.position, filled), color.darkened(0.15))

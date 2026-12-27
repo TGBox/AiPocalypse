@@ -3,9 +3,9 @@ extends RefCounted
 ## Checks the data files against each other, so that a typo in a dialog
 ## does not wait for a player to find it.
 
-const MAPS: Array[String] = ["burg", "stollen", "platz", "muenster", "rathaus", "stadthaus", "fischer", "knoten", "gasse"]
+const MAPS: Array[String] = ["burg", "stollen", "platz", "muenster", "rathaus", "stadthaus", "fischer", "knoten", "gasse", "bahnhof"]
 const WORLD_EFFECTS: Array[String] = ["say", "bark", "time", "rest", "fight", "trade", "join", "leave", "remove", "removeobj", "goto", "ending", "slides"]
-const STATE_EFFECTS: Array[String] = ["flag", "unflag", "xp", "item", "karma", "quest", "place", "heal", "hurt", "rewind", "skillup"]
+const STATE_EFFECTS: Array[String] = ["flag", "unflag", "xp", "item", "karma", "quest", "place", "heal", "hurt", "rewind", "skillup", "lore"]
 
 
 func _dialog_ids() -> Array[String]:
@@ -49,7 +49,7 @@ func _check_effects(effects: Array, where: String, problems: PackedStringArray) 
 		var part: PackedStringArray = str(raw).split(":")
 		if not part[0] in WORLD_EFFECTS and not part[0] in STATE_EFFECTS:
 			problems.append("%s: effect %s" % [where, raw])
-		elif part[0] == "item" and Content.item(part[1]).is_empty() or part[0] == "quest" and Content.quest(part[1]).is_empty():
+		elif part[0] == "item" and Content.item(part[1]).is_empty() or part[0] == "quest" and Content.quest(part[1]).is_empty() or part[0] == "lore" and Content.lore(part[1]).is_empty():
 			problems.append("%s: unknown %s" % [where, raw])
 
 
@@ -81,7 +81,12 @@ func test_maps_only_use_known_things() -> bool:
 				problems.append("%s: unit %s" % [id, spec["type"]])
 			elif map.blocked(HexMap.to_cell(spec["at"])):
 				problems.append("%s: %s stands in a wall" % [id, spec["type"]])
+		for zone: Variant in map.def.get("exits", []):
+			if zone.has("map") and not (Content.map(zone["map"])["entries"] as Dictionary).has(zone["entry"]):
+				problems.append("%s: way to %s" % [id, zone["map"]])
 		for object: Dictionary in map.objects:
+			if object.has("lore") and Content.lore(object["lore"]).is_empty():
+				problems.append("%s: lore %s" % [id, object["lore"]])
 			if object.has("dialog") and not object["dialog"] in dialogs:
 				problems.append("%s: dialog %s" % [id, object["dialog"]])
 			for item: String in object.get("loot", {}):
@@ -106,6 +111,42 @@ func test_shops_and_units_carry_known_items() -> bool:
 		for item: String in stock:
 			if Content.item(item).is_empty():
 				problems.append("item %s" % item)
+	return _complain(problems)
+
+
+func test_everybody_you_can_talk_to_is_in_the_notebook() -> bool:
+	var problems: PackedStringArray = PackedStringArray()
+	for id: String in MAPS:
+		for spec: Dictionary in Content.map(id).get("units", []):
+			var dialog: String = str(Content.unit(spec["type"]).get("dialog", ""))
+			if dialog != "" and Content.lore("p_" + dialog).is_empty():
+				problems.append("%s: %s" % [id, dialog])
+	return _complain(problems)
+
+
+## A document nobody can find would keep the chronicle incomplete forever.
+func test_every_document_can_be_found() -> bool:
+	var sources: PackedStringArray = PackedStringArray()
+	for id: String in _dialog_ids():
+		sources.append(JSON.stringify(Content.dialog(id)))
+	var text: String = "\n".join(sources)
+	var placed: Array = []
+	for id: String in MAPS:
+		for object: Dictionary in Content.map(id)["objects"]:
+			placed.append(object.get("lore", ""))
+	var problems: PackedStringArray = PackedStringArray()
+	for id: String in Content.load_file("lore"):
+		if Content.lore(id)["group"] != "leute" and not id in placed and not ("\"lore:%s\"" % id) in text:
+			problems.append(id)
+	return _complain(problems)
+
+
+func test_talks_happen_between_people_on_the_same_map() -> bool:
+	var problems: PackedStringArray = PackedStringArray()
+	for talk: Dictionary in Content.texts()["talks"]:
+		var present: Array = (Content.map(talk["map"])["units"] as Array).map(func(spec: Dictionary) -> String: return spec["type"])
+		if not talk["a"] in present or not talk["b"] in present:
+			problems.append("%s: %s, %s" % [talk["map"], talk["a"], talk["b"]])
 	return _complain(problems)
 
 

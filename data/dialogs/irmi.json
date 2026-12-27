@@ -1,0 +1,50 @@
+{
+  "_start": [
+    {"if": ["rosi_deal", "!rosi_tot"], "to": "betrug"},
+    {"if": ["rosi_tot"], "to": "rache"},
+    {"if": ["irmi_kennt"], "to": "wieder"},
+    {"if": [], "to": "start"}
+  ],
+  "start": {
+    "text": "Eine Frau trägt drei verschieden große Pakete unter dem Arm. „Irmi Dietrich. Und das ist mein Mann. S, M und L.“",
+    "do": ["flag:irmi_kennt"],
+    "options": [
+      {"text": "Was ist passiert?", "to": "passiert"},
+      {"text": "Mein herzliches Beileid. Dreimal.", "do": ["karma:1"]},
+      {"text": "Ich gehe weiter."}
+    ]
+  },
+  "passiert": {
+    "text": "„Er wollte nur einen Schal umtauschen. Im Kaufhaus, in der Hirschstraße. Diese Rosi hat gesagt, Umtausch gebe es nicht, aber sie könne ihn auf mehrere Größen verteilen.“ Sie rückt M zurecht. „Er hat immer gesagt, er passe nirgends richtig hinein. Jetzt passt er in alles.“",
+    "options": [{"text": "Weiß die Polizei davon?", "to": "polizei"}, {"text": "Das tut mir leid."}]
+  },
+  "polizei": {
+    "text": "„Die Rau hat einen Umriss gezeichnet. Drei. Sie sucht jemanden, der hingeht. Bisher sind alle nur bis zur Tür gekommen, da hängen sie jetzt.“ Sie sieht dich an. „Bringen Sie mir den Schal mit, wenn Sie gehen. Er hatte ja recht. Er war wirklich zu kurz.“",
+    "options": [{"text": "Ich rede mit Rau."}]
+  },
+  "wieder": {
+    "text": "„S ist heute etwas unruhig“, sagt Irmi und streicht über das kleinste Paket. „Es sind die Tauben. Er war nie gern an der Luft.“",
+    "options": [{"text": "Alles Gute euch vieren."}]
+  },
+  "rache": {
+    "text": "Irmi hat die drei Pakete nebeneinander auf den Brunnenrand gesetzt. „Ich habe es ihm erzählt“, sagt sie. „Allen dreien. L hat nichts gesagt, aber L war immer der Stille.“",
+    "options": [
+      {
+        "text": "Jetzt ist Ruhe.",
+        "if": ["!irmi_dank"],
+        "do": [
+          "flag:irmi_dank",
+          "karma:1",
+          "xp:40",
+          "item:wundspray:1",
+          "say:Irmi gibt dir das Wundspray, das ihr Mann immer dabeihatte. „Gegen Schnitte“, sagt sie. „Er war Optimist.“"
+        ]
+      },
+      {"text": "Alles Gute."}
+    ]
+  },
+  "betrug": {
+    "text": "„Die Rau sagt, Rosi ist tot.“ Irmi schaut dich ruhig an. „Gestern habe ich ihr Lachen gehört. Über drei Straßen. Ich kenne dieses Lachen, es war das Letzte, was mein Mann in einem Stück gehört hat.“ Sie nimmt ihre Pakete. „Ich hoffe, sie haben gut bezahlt.“",
+    "options": [{"text": "Ich mache das wieder gut."}, {"text": "Es war kompliziert.", "do": ["karma:-1"]}]
+  }
+}

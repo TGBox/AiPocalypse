@@ -1,0 +1,35 @@
+{
+  "_start": [{"if": ["anzeige_hack"], "to": "dran"}, {"if": [], "to": "start"}],
+  "start": {
+    "text": "„Zwei Millionen einhundertvierzehntausendundacht“, sagt eine Frau und hält ihren Zettel hoch. „Lang, Beate. Ich bin guter Dinge. Vor vierzig Jahren war ich noch zwei Millionen einhundertvierzehntausendundacht.“",
+    "options": [
+      {"text": "Es geht nicht voran.", "to": "voran"},
+      {"text": "Warum gehen Sie nicht nach Hause?", "to": "hause"},
+      {"text": "Viel Glück."}
+    ]
+  },
+  "voran": {
+    "text": "„Aber es geht auch nicht zurück! Wissen Sie, wie viele Leute da draußen jeden Tag zurückgehen?“",
+    "options": [{"text": "Warum gehen Sie nicht nach Hause?", "to": "hause"}, {"text": "Da ist etwas dran."}]
+  },
+  "hause": {
+    "text": "„Zu Hause stirbt man einfach so. Hier wird man aufgerufen.“ Sie glättet den Zettel. „Mit Namen, junger Mensch. Mein ganzes Leben hat mich noch nie jemand laut mit vollem Namen aufgerufen.“",
+    "options": [
+      {
+        "text": "Beate Lang. Beate Lang, bitte.",
+        "if": ["!lang_ruf"],
+        "do": ["flag:lang_ruf", "karma:2", "xp:30"],
+        "to": "gerufen"
+      },
+      {"text": "Verstehe."}
+    ]
+  },
+  "gerufen": {
+    "text": "Sie steht auf. Sie streicht den Rock glatt. „Ja“, sagt sie. „Hier.“ Dann setzt sie sich wieder und schaut lange geradeaus. „Danke. Jetzt kann ich auch noch ein bisschen warten.“",
+    "options": [{"text": "Gern geschehen."}]
+  },
+  "dran": {
+    "text": "„Sie ist VORBEIGEFLOGEN!“, sagt Beate Lang selig. „Ich habe sie gesehen! Meine Nummer! Auf der Tafel! Ich war dran, eine Zehntelsekunde lang. So schnell bin ich noch nie gestorben.“",
+    "options": [{"text": "Glückwunsch."}]
+  }
+}

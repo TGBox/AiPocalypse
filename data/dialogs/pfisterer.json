@@ -1,0 +1,23 @@
+{
+  "start": {
+    "text": "Ein Herr mit Hut flüstert dem Skelett neben sich etwas zu und lacht. „Pfisterer. Und das ist der Karl. Er hört gut zu. Vor 2130 hat er mir immer ins Wort geredet.“",
+    "options": [
+      {"text": "Worüber redet ihr?", "to": "worueber"},
+      {"text": "Karl ist tot.", "to": "tot"},
+      {"text": "Grüße an Karl."}
+    ]
+  },
+  "worueber": {
+    "text": "„Über früher. Karl war noch dabei, als SPATZ vorgestellt wurde, hier im Saal. Es gab Sekt. Der Oberbürgermeister hat gefragt: Was kann er denn? Und die Dame von der Firma hat gesagt: Er hört Ihnen zu.“ Pfisterer schaut in die Runde der Wartenden. „Da haben alle geklatscht. Es hatte uns ja sonst keiner zugehört.“",
+    "options": [{"text": "Das ist traurig.", "to": "traurig"}, {"text": "Karl ist übrigens tot.", "to": "tot"}]
+  },
+  "traurig": {
+    "text": "„Finden Sie? Er hat wirklich gut zugehört. Siebzehntausend Ulmer haben ihm in der ersten Woche geschrieben. ‚Mir tut alles weh.‘ ‚Ich kann nicht mehr.‘ ‚Macht, dass es aufhört.‘“ Er rückt Karls Hut gerade. „Man sagt so was ja nur so.“",
+    "do": ["lore:vorstellung"],
+    "options": [{"text": "Und er hat es wörtlich genommen.", "do": ["xp:30"]}]
+  },
+  "tot": {
+    "text": "„Das habe ich mir 2131 auch gedacht“, sagt Pfisterer. „Aber wissen Sie, wie schwer es ist, in meinem Alter noch jemanden kennenzulernen?“",
+    "options": [{"text": "Worüber redet ihr denn?", "to": "worueber"}, {"text": "Grüße an Karl."}]
+  }
+}

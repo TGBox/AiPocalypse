@@ -30,6 +30,67 @@
         "text": "HEIDRUN hat dich in den Knoten 12 geschickt, tief unter das Stadthaus. SPATZ will nachsehen, ob du wirklich noch warm bist."
       },
       {"if": ["finale"], "text": "Es ist entschieden. Geh nach Hause, auf die Wilhelmsburg."}
+    ],
+    "steps": [
+      {
+        "text": "Sprich mit Direktorin Schäuffele in der Direktion.",
+        "done": "auftrag",
+        "at": {"map": "burg", "unit": "schaeuffele"}
+      },
+      {
+        "text": "Steig im Burghof durch die Eisentür und geh durch den Fluchtstollen hinaus in die Stadt.",
+        "done": "stollen_frei",
+        "at": {"map": "stollen", "object": "ausgang"}
+      },
+      {
+        "text": "Hol im Rathaus beim Leichenbeschauer Brösele den Totenschein der Burg.",
+        "done": "item:antrag|item:bescheinigung|heidrun_ok|finale",
+        "at": {"map": "rathaus", "unit": "broesele"},
+        "sub": "nummer"
+      },
+      {
+        "text": "Besorg das Siegel des Münsters bei Turmmeisterin Ohm.",
+        "done": "item:siegel_muenster|item:bescheinigung|heidrun_ok|finale",
+        "at": {"map": "muenster", "unit": "ohm"},
+        "sub": "turm"
+      },
+      {
+        "text": "Besorg das Zunftsiegel bei Zunftmeisterin Schachtel im Fischerviertel.",
+        "done": "item:siegel_zunft|item:bescheinigung|heidrun_ok|finale",
+        "at": {"map": "fischer", "unit": "schachtel"},
+        "sub": "innung"
+      },
+      {
+        "text": "Drück am Stempelkarussell im Rathaus selbst den Stempel „Lebt noch“.",
+        "done": "item:bescheinigung|item:bescheinigung|heidrun_ok|finale",
+        "at": {"map": "rathaus", "object": "stempelkissen"},
+        "if": ["broesele_tot"]
+      },
+      {
+        "text": "Bring Totenschein und beide Siegel zu Brösele ins Rathaus.",
+        "done": "item:bescheinigung|item:bescheinigung|heidrun_ok|finale",
+        "at": {"map": "rathaus", "unit": "broesele"}
+      },
+      {
+        "text": "Zeig den widerrufenen Totenschein HEIDRUN am Empfang im Stadthaus.",
+        "done": "heidrun_ok|finale",
+        "at": {"map": "stadthaus", "unit": "heidrun"}
+      },
+      {
+        "text": "Fahr mit dem Aufzug hinter HEIDRUN zum Knoten 12 und stell SPATZ zur Rede.",
+        "done": "finale|spatz_tot",
+        "at": {"map": "knoten", "unit": "spatz"}
+      },
+      {
+        "text": "Zieh das Kabel und dreh das Wasser auf.",
+        "done": "finale",
+        "at": {"map": "knoten", "object": "steckdose"}
+      },
+      {
+        "text": "Geh nach Hause auf die Wilhelmsburg.",
+        "done": "nie",
+        "at": {"map": "burg", "unit": "schaeuffele"}
+      }
     ]
   },
   "stollen": {
@@ -42,6 +103,13 @@
         "if": ["stollen_frei"],
         "text": "Der Stollen ist frei. Kerstin kann das Tor jetzt von beiden Seiten öffnen."
       }
+    ],
+    "steps": [
+      {
+        "text": "Steig im Burghof durch die Eisentür und geh durch den Stollen bis zum Ausstieg am Michelsberg.",
+        "done": "stollen_frei",
+        "at": {"map": "stollen", "object": "ausgang"}
+      }
     ]
   },
   "wahrheit": {
@@ -49,6 +117,13 @@
     "notes": [
       {
         "text": "Maier an der Pumpe sagt, das Wasser reicht nur acht Tage, nicht zwanzig. Danach reichen die elf Särge nicht."
+      }
+    ],
+    "steps": [
+      {
+        "text": "Stell Direktorin Schäuffele wegen der falschen Zahl zur Rede. Oder beeil dich einfach.",
+        "done": "zur_rede",
+        "at": {"map": "burg", "unit": "schaeuffele"}
       }
     ]
   },
@@ -63,6 +138,18 @@
         "text": "Du hast die Nummer 18. Geh zu Brösele. Leg dich nicht hin, egal, wie nett er fragt."
       },
       {"if": ["item:antrag"], "text": "Du bist drangekommen und trotzdem noch da."}
+    ],
+    "steps": [
+      {
+        "text": "Bring Herrn Nägele im Wartesaal dazu, dir die Nummer 18 zu geben. Wer Elektronik kann, dreht die Anzeigetafel hoch.",
+        "done": "item:wartenummer|anzeige_hack|item:antrag",
+        "at": {"map": "rathaus", "unit": "naegele"}
+      },
+      {
+        "text": "Geh zu Brösele an den Schalter und verlang den Totenschein.",
+        "done": "item:antrag",
+        "at": {"map": "rathaus", "unit": "broesele"}
+      }
     ]
   },
   "turm": {
@@ -80,6 +167,35 @@
         "text": "Du weißt, dass der Turm in Barcelona gefallen ist, und auf wen. Jordi weiß es nicht."
       },
       {"if": ["turm_fertig"], "text": "Der Rekord ist zurück in Ulm. Ohm schuldet dir ein Siegel."}
+    ],
+    "steps": [
+      {
+        "text": "Hol den Fahnenmast vom Dach des Stadthauses. Oder überzeug Delegat Jordi im Münster, dass Barcelona verloren hat.",
+        "done": "item:spitze|item:funkspruch|jordi_weiss|jordi_tot|turm_fertig",
+        "at": {"map": "stadthaus", "object": "dachleiter"}
+      },
+      {
+        "text": "Trag den Mast über die Turmtreppe im Münster nach oben.",
+        "done": "turm_fertig",
+        "at": {"map": "muenster", "object": "treppe"},
+        "if": ["item:spitze"]
+      },
+      {
+        "text": "Zeig Delegat Jordi den Funkspruch aus Barcelona.",
+        "done": "jordi_weiss|turm_fertig|jordi_tot",
+        "at": {"map": "muenster", "unit": "jordi"},
+        "if": ["item:funkspruch"]
+      },
+      {
+        "text": "Rede noch einmal mit Delegat Jordi.",
+        "done": "turm_fertig|jordi_tot",
+        "at": {"map": "muenster", "unit": "jordi"}
+      },
+      {
+        "text": "Hol dir das Siegel bei Turmmeisterin Ohm ab.",
+        "done": "ohm_siegel",
+        "at": {"map": "muenster", "unit": "ohm"}
+      }
     ]
   },
   "innung": {
@@ -94,6 +210,23 @@
       },
       {"if": ["item:kassenbuch"], "text": "Du hast das Kassenbuch. Es nennt jeden Sarg beim Namen."},
       {"if": ["innung_erledigt"], "text": "Der Metzgerturm ist geräumt. Sag der Zunftmeisterin Bescheid."}
+    ],
+    "steps": [
+      {
+        "text": "Schau im Metzgerturm im Fischerviertel ins Wurstfass. Es steht hinten in der Ecke.",
+        "done": "saegemehl|item:kassenbuch|innung_erledigt",
+        "at": {"map": "fischer", "object": "wurstfass"}
+      },
+      {
+        "text": "Stell Metzgermeister Bläse zur Rede, bis die Innung auszieht. Oder wirf sie hinaus.",
+        "done": "innung_erledigt",
+        "at": {"map": "fischer", "unit": "blaese"}
+      },
+      {
+        "text": "Sag Zunftmeisterin Schachtel, dass der Turm leer ist.",
+        "done": "schachtel_siegel",
+        "at": {"map": "fischer", "unit": "schachtel"}
+      }
     ]
   },
   "kehrwoche": {
@@ -105,6 +238,38 @@
       {
         "if": ["laub0", "laub1", "laub2", "laub3", "laub4"],
         "text": "Alle fünf Haufen sind weg. Melde dich beim Kehrwart."
+      }
+    ],
+    "steps": [
+      {
+        "text": "Kehr die fünf Laubhaufen auf dem Münsterplatz zusammen.",
+        "done": "laub3",
+        "at": {"map": "platz", "object": "laub3"}
+      },
+      {
+        "text": "Kehr die fünf Laubhaufen auf dem Münsterplatz zusammen.",
+        "done": "laub2",
+        "at": {"map": "platz", "object": "laub2"}
+      },
+      {
+        "text": "Kehr die fünf Laubhaufen auf dem Münsterplatz zusammen.",
+        "done": "laub1",
+        "at": {"map": "platz", "object": "laub1"}
+      },
+      {
+        "text": "Kehr die fünf Laubhaufen auf dem Münsterplatz zusammen.",
+        "done": "laub0",
+        "at": {"map": "platz", "object": "laub0"}
+      },
+      {
+        "text": "Kehr die fünf Laubhaufen auf dem Münsterplatz zusammen.",
+        "done": "laub4",
+        "at": {"map": "platz", "object": "laub4"}
+      },
+      {
+        "text": "Melde dich beim Kehrwart.",
+        "done": "kehrwart_frei",
+        "at": {"map": "platz", "unit": "kehrwart"}
       }
     ]
   },
@@ -118,6 +283,18 @@
         "if": ["item:namensurkunde"],
         "text": "Du hast eine unbenutzte Geburtsurkunde. Bring sie auf die Burg."
       }
+    ],
+    "steps": [
+      {
+        "text": "Such im Archiv des Rathauses nach einem Namen, den nie jemand benutzt hat. Die Tür klemmt.",
+        "done": "item:namensurkunde",
+        "at": {"map": "rathaus", "object": "registratur"}
+      },
+      {
+        "text": "Bring die Geburtsurkunde zu Praktikum auf die Burg.",
+        "done": "nie",
+        "at": {"map": "burg", "unit": "praktikum"}
+      }
     ]
   },
   "flug": {
@@ -127,6 +304,18 @@
         "text": "Alba Berblinger will von der Adlerbastei über die Donau fliegen. Sechs aus ihrer Familie sind dabei gestorben. Leichentücher tragen nicht, Regenschirme schon. Die liegen im Fundbüro im Rathaus, ihre Besitzer woanders."
       },
       {"if": ["item:regenschirme"], "text": "Neunzehn Schirme. Alba wird sich freuen, bevor sie springt."}
+    ],
+    "steps": [
+      {
+        "text": "Hol die Regenschirme aus dem Fundbüro im Archiv des Rathauses.",
+        "done": "item:regenschirme",
+        "at": {"map": "rathaus", "object": "fundbuero"}
+      },
+      {
+        "text": "Bring Alba Berblinger die Schirme auf die Adlerbastei im Fischerviertel.",
+        "done": "nie",
+        "at": {"map": "fischer", "unit": "berblinger"}
+      }
     ]
   },
   "dackel": {
@@ -136,6 +325,111 @@
         "text": "Am Schrottplatz im Fischerviertel liegt ein kaputter Wackeldackel auf seinem toten Herrchen. Dem Dackel fehlt eine Schwanenhalsfeder, dem Herrchen mehr. Pfand-Paule handelt mit solchen Dingen."
       },
       {"if": ["item:dackelherz"], "text": "Du hast die Feder. Der Dackel wartet."}
+    ],
+    "steps": [
+      {
+        "text": "Kauf bei Pfand-Paule auf dem Münsterplatz eine Schwanenhalsfeder.",
+        "done": "item:dackelherz",
+        "at": {"map": "platz", "unit": "paule"}
+      },
+      {
+        "text": "Setz dem Wackeldackel im Fischerviertel die Feder ein.",
+        "done": "nie",
+        "at": {"map": "fischer", "object": "dackelwrack"}
+      }
+    ]
+  },
+  "rosi": {
+    "title": "Alles muss raus",
+    "notes": [
+      {
+        "text": "Hauptwachtmeisterin Rau vom Revier am Münsterplatz will Rabatt-Rosi loswerden. Rosi sitzt mit zwei Leuten im Kaufhaus in der Hirschstraße. Tot oder toter, ein handlicher Beweis genügt."
+      },
+      {"if": ["rosi_tot"], "text": "Rosi ist abverkauft. Rau wartet auf dem Revier mit der Belohnung."},
+      {
+        "if": ["item:ohr"],
+        "text": "Rosi hat dir ein Ohr mitgegeben. Damit ist sie offiziell tot. Zeig es Rau."
+      }
+    ],
+    "steps": [
+      {
+        "text": "Geh ins Kaufhaus in der Hirschstraße und kümmere dich um Rabatt-Rosi.",
+        "done": "rosi_tot|item:ohr",
+        "at": {"map": "bahnhof", "unit": "rosi"}
+      },
+      {
+        "text": "Hol dir die Belohnung bei Hauptwachtmeisterin Rau im Polizeirevier.",
+        "done": "nie",
+        "at": {"map": "platz", "unit": "rau"}
+      }
+    ]
+  },
+  "zug": {
+    "title": "Personen im Gleis",
+    "notes": [
+      {
+        "text": "Am Bahnhof warten seit 77 Jahren Leute auf den Zug nach München. Zugchef Bimmel lässt ihn erst abfahren, wenn er seine rote Kelle wiederhat. Rabatt-Rosi im Kaufhaus Hirschstraße hat sie mitgenommen."
+      },
+      {
+        "if": ["item:kelle"],
+        "text": "Du hast die Kelle. Bring sie Bimmel an Gleis 1, solange noch jemand mitfahren kann."
+      }
+    ],
+    "steps": [
+      {
+        "text": "Hol die rote Kelle bei Rabatt-Rosi im Kaufhaus in der Hirschstraße.",
+        "done": "item:kelle",
+        "at": {"map": "bahnhof", "unit": "rosi"}
+      },
+      {
+        "text": "Bring Zugchef Bimmel die Kelle an Gleis 1.",
+        "done": "nie",
+        "at": {"map": "bahnhof", "unit": "zugchef"}
+      }
+    ]
+  },
+  "hand": {
+    "title": "Um seine Hand anhalten",
+    "notes": [
+      {
+        "text": "Hedwig Kolb auf der Burg fehlt von ihrem Mann Erwin die linke Hand, mit Ehering. Er hat sie im Herbst irgendwo in der Stadt gelassen und sehr verdächtig dazu gelächelt."
+      },
+      {
+        "if": ["hand_tipp"],
+        "text": "Gerda vom Markt sagt, Pfand-Paule benutzt Erwins Hand als Briefbeschwerer."
+      },
+      {"if": ["item:erwins_hand"], "text": "Du hast Erwins Hand. Hedwig wartet auf der Burg, neben dem Rest."}
+    ],
+    "steps": [
+      {
+        "text": "Frag Pfand-Paule auf dem Münsterplatz nach Erwins linker Hand.",
+        "done": "item:erwins_hand",
+        "at": {"map": "platz", "unit": "paule"}
+      },
+      {"text": "Bring Hedwig die Hand auf die Burg.", "done": "nie", "at": {"map": "burg", "unit": "hedwig"}}
+    ]
+  },
+  "chronik": {
+    "title": "Wie es angefangen hat",
+    "notes": [
+      {
+        "text": "Adele Stetter schreibt Nachrufe für ganz Ulm, aber keiner weiß mehr, was passiert ist. Sie braucht acht Schriftstücke oder Geschichten. Tafeln, Protokolle, Plakate lesen und die Leute nach früher fragen. Alles steht dann im Notizbuch unter Chronik."
+      },
+      {
+        "if": ["lore:8"],
+        "text": "Du hast genug Zipfel der Geschichte. Adele wartet mit der Schreibmaschine auf dem Münsterplatz."
+      }
+    ],
+    "steps": [
+      {
+        "text": "Lies Tafeln und Protokolle und frag die Leute nach früher: {lore} von 8 Geschichten.",
+        "done": "lore:8"
+      },
+      {
+        "text": "Bring Adele Stetter auf dem Münsterplatz, was du herausgefunden hast.",
+        "done": "nie",
+        "at": {"map": "platz", "unit": "adele"}
+      }
     ]
   }
 }

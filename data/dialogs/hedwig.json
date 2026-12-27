@@ -1,0 +1,59 @@
+{
+  "_start": [
+    {"if": ["quest:hand:done"], "to": "danach"},
+    {"if": ["item:erwins_hand"], "to": "hand"},
+    {"if": ["quest:hand:active"], "to": "warten"},
+    {"if": [], "to": "start"}
+  ],
+  "start": {
+    "text": "Eine Frau rührt im Stehen in einem kleinen Topf. Vor ihr liegt Erwin. „Hedwig Kolb. Und das ist mein Mann, soweit er da ist. Mögen Sie probieren? Er hat immer gesagt: Wenn ich mal nicht mehr bin, sollen wenigstens alle satt werden.“",
+    "options": [
+      {"text": "Das hat er wirklich gesagt?", "to": "gesagt"},
+      {"text": "Was fehlt denn von ihm?", "to": "fehlt"},
+      {"text": "Ich habe schon gegessen. Hoffentlich niemanden."}
+    ]
+  },
+  "gesagt": {
+    "text": "„Schriftlich! Mit Rezept!“ Sie zeigt dir einen Zettel. Da steht wirklich „Lorbeer nicht vergessen“. „Vierzig Jahre lang hat er am Essen herumgemeckert. Jetzt kann er nichts mehr sagen, und es fehlt mir so, dass ich extra zu viel Salz nehme.“",
+    "options": [{"text": "Was fehlt von ihm?", "to": "fehlt"}, {"text": "Mein Beileid.", "do": ["karma:1"]}]
+  },
+  "fehlt": {
+    "text": "„Die linke Hand. Die hatte er schon vorher nicht mehr. Im Herbst kam er ohne sie aus der Stadt, hat gelächelt und gesagt, er habe sie verlegt. Verlegt!“ Der Löffel hält still. „Der Ehering ist dran. Mich stört es nicht, dass er tot ist. Mich stört, dass seine Hand irgendwo ohne mich herumliegt.“",
+    "options": [
+      {"text": "Ich höre mich um.", "do": ["quest:hand:active", "karma:1"], "to": "auftrag"},
+      {"text": "Vielleicht kommt sie ja von allein."}
+    ]
+  },
+  "auftrag": {
+    "text": "„In der Stadt gibt es einen, der mit Schuhen handelt, in denen noch jemand steckt. Fragen Sie den zuerst. Sie erkennen die Hand sofort. Sie sieht aus, als wollte sie sich entschuldigen.“",
+    "options": [{"text": "Bis bald, Frau Kolb."}]
+  },
+  "warten": {
+    "text": "„Noch nichts? Ich lasse Platz.“ Neben Erwin liegt ein Taschentuch, sauber gefaltet, in Handgröße.",
+    "options": [{"text": "Ich suche weiter."}]
+  },
+  "hand": {
+    "text": "Sie wischt sich die Finger an der Schürze ab, bevor sie die Hand nimmt. Dann hält sie sie einfach. Eine ganze Weile.",
+    "options": [
+      {
+        "text": "Er hat sie verpfändet. Für Kaffee, zu deinem Geburtstag.",
+        "if": ["hand_geschichte"],
+        "to": "kaffee"
+      },
+      {
+        "text": "Hier ist sie.",
+        "do": ["item:erwins_hand:-1", "quest:hand:done", "xp:100", "karma:4"],
+        "to": "danach"
+      }
+    ]
+  },
+  "kaffee": {
+    "text": "„Echter Kaffee“, sagt sie. „Er hat behauptet, er hätte ihn gefunden.“ Sie lacht, und dann lacht sie nicht mehr, und dann beides. „Der Kaffee war übrigens fürchterlich. Sagen Sie ihm das nicht.“",
+    "do": ["item:erwins_hand:-1", "quest:hand:done", "xp:140", "karma:5"],
+    "options": [{"text": "Ehrenwort.", "do": ["item:maultasche:1", "heal:20"], "to": "danach"}]
+  },
+  "danach": {
+    "text": "Hedwig sitzt neben Erwin und hält Händchen. „Jetzt ist er komplett“, sagt sie. „Bis auf Mittwoch und Donnerstag.“",
+    "options": [{"text": "Guten Appetit, Frau Kolb."}]
+  }
+}

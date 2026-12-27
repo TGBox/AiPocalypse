@@ -15,7 +15,7 @@
   },
   "barca": {
     "text": "Rauschen. Dann eine müde Stimme, aufgezeichnet 2094: „Torre a terra. Der Turm liegt. Auf fast allen. Wer hat gewonnen?“ Danach siebenundzwanzig Sekunden lang jemand, der offensichtlich auf eine Antwort hofft. Dann ein Stein. Dann nichts.",
-    "do": ["item:funkspruch:1", "xp:50"],
+    "do": ["item:funkspruch:1", "xp:50", "lore:barcelona"],
     "options": [{"text": "Mitschreiben."}]
   },
   "leer": {

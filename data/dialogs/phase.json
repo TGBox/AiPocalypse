@@ -1,0 +1,30 @@
+{
+  "_start": [{"if": ["phase_kennt"], "to": "wieder"}, {"if": [], "to": "start"}],
+  "start": {
+    "text": "Ein Mönch dirigiert einen Chor, der zur Hälfte liegt. „Bruder Phase, Chorleitung. Die Tenöre haben wir im Winter verloren. Sie halten aber den Ton.“",
+    "do": ["flag:phase_kennt"],
+    "options": [
+      {"text": "Was singt ihr?", "to": "singen"},
+      {"text": "Wie hat das mit den Steckerziehern angefangen?", "to": "anfang"},
+      {"text": "Schöner Chor."}
+    ]
+  },
+  "singen": {
+    "text": "„Das Freizeichen. Ein einziger Ton, ein langes A. So klang es, als am neunten Tag keiner mehr anrief.“ Er hebt die Hand, und die eine Hälfte singt. Es ist schrecklich schön. „Wir singen es, damit sich keiner daran gewöhnt.“",
+    "options": [{"text": "Wie hat das alles angefangen?", "to": "anfang"}, {"text": "Danke."}]
+  },
+  "anfang": {
+    "text": "„Mit Schwester Nadja, der Putzfrau. Sie stand vor dem Stecker, mit dem Staubsauger in der Hand. Sie hätte nur die Dose gebraucht. Aber da hing ein Schild.“ Phase senkt die Stimme. „Sie hat sich nie verziehen, dass sie ordentlich war. Sie hat das Kloster gegründet und als erste Regel aufgeschrieben: Misstraue jedem Schild.“",
+    "do": ["lore:steckerzieher"],
+    "options": [{"text": "Und die zweite Regel?", "to": "zweite"}, {"text": "Danke, Bruder."}]
+  },
+  "zweite": {
+    "text": "„‚Schuhe abputzen.‘ Sie war und blieb Putzfrau.“",
+    "do": ["xp:20"],
+    "options": [{"text": "Danke, Bruder."}]
+  },
+  "wieder": {
+    "text": "„Der Bass ist gestern umgefallen“, sagt Phase. „Mitten im Ton. Wir haben es erst nach zwanzig Minuten gemerkt.“",
+    "options": [{"text": "Wie hat das alles angefangen?", "to": "anfang"}, {"text": "Singt weiter."}]
+  }
+}

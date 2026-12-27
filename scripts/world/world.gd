@@ -16,7 +16,14 @@ const RUN_TIME: float = 0.17
 const FIGHT_STEP_TIME: float = 0.2
 const ENCOUNTER_MAP: String = "gasse"
 const NAMED_VICTIM_KARMA: int = -5
+## Killing these is no loss to anybody.
+const OUTLAWS: Array[String] = ["blaese", "rosi"]
 const EDGE: float = 5.0
+const EARSHOT: int = 12
+const TALK_PAUSE: float = 3.0
+const RUMOR_CHANCE: float = 0.4
+## Footsteps stay in the background.
+const STEP_LOUDNESS: float = -13.0
 const TEARING_DAMAGE: int = 14
 const STEP_SOUNDS: Dictionary = {"wood": "step_wood", "dirt": "step_dirt", "metal": "step_metal"}
 const SILENT_KINDS: Array[String] = ["drone", "pigeon", "vacuum"]
@@ -32,6 +39,8 @@ var attack_mode: String = "single"
 var sneaking: bool = false
 var floats: FloatLayer = null
 var combat_hud: CombatHud = null
+var level_notice: LevelNotice = LevelNotice.new()
+var tracker: QuestTracker = null
 
 var _texts: Dictionary = Content.texts()
 var _dialog: Dictionary = {}
@@ -45,6 +54,9 @@ var _city_target: String = ""
 var _watched: int = -1
 var _idle_time: float = 0.0
 var _steps: int = 0
+var _talk: Dictionary = {}
+var _talk_pause: float = 0.0
+var _told: Array[Dictionary] = []
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 @onready var view: WorldView = $View
@@ -60,6 +72,12 @@ func _ready() -> void:
 	combat_hud = CombatHud.new(view)
 	combat_hud.focused.connect(func(unit: Unit) -> void: view.center_on(Vector2(unit.cell)))
 	floats.add_sibling(combat_hud)
+	combat_hud.add_sibling(level_notice)
+	tracker = QuestTracker.new(view)
+	tracker.opened.connect(_on_action.bind("registry"))
+	tracker.switched.connect(_on_action.bind("track"))
+	combat_hud.add_sibling(tracker)
+	level_notice.opened.connect(_on_action.bind("character"))
 	bar.action.connect(_on_action)
 	dialog_panel.chosen.connect(_on_option)
 	dialog_panel.hide()
@@ -90,6 +108,7 @@ func enter_map(map_id: String, cell: Vector2i) -> void:
 	map = HexMap.new(map_id, Content.map(map_id).duplicate(true))
 	state.cell = cell
 	units.clear()
+	_talk = {}
 	_restore_objects()
 	hero = state.make_hero_unit()
 	units.append(hero)
@@ -190,6 +209,10 @@ func leave_through(target: Dictionary) -> void:
 		_gain("xp:60")
 		var start: Array = Content.load_file("city")["stollen_exit"]
 		state.city_position = Vector2(float(start[0]), float(start[1]))
+	if target.has("place") and not target["place"] in state.known_places:
+		_gain("place:%s" % target["place"])
+	if target.has("minutes"):
+		advance_time(int(target["minutes"]))
 	if target.get("to", "") == "city":
 		open_city()
 	else:
@@ -328,10 +351,34 @@ func refresh() -> void:
 	view.threats = battle.enemies_of(hero) if battle != null else ([] as Array[Unit])
 	floats.wounded = battle.fighters.filter(func(unit: Unit) -> bool: return unit.alive()) if battle != null else ([] as Array[Unit])
 	combat_hud.refresh(battle, hero, hero_turn, attack_mode == "burst")
+	level_notice.refresh(state, battle != null, mode in [Mode.WINDOW, Mode.CITY])
+	_refresh_tracker()
 	for unit: Unit in units:
 		var unit_view: UnitView = view.view_of(unit)
 		if unit_view != null:
 			unit_view.selected = battle != null and not battle.finished() and battle.active() == unit
+
+
+## Points the tracker at the next step, or at the exit that leads there.
+func _refresh_tracker() -> void:
+	tracker.visible = battle == null and mode != Mode.CITY
+	tracker.refresh(state)
+	tracker.goal = Vector2i(-1, -1)
+	tracker.goal_unit = null
+	var at: Dictionary = QuestGuide.next_step(state, state.tracked).get("at", {})
+	if at.is_empty():
+		return
+	if at["map"] != map.id:
+		var leg: Dictionary = QuestGuide.next_leg(state, map.id, at["map"])
+		if leg.has("rect"):
+			var way_out: Rect2i = leg["rect"]
+			tracker.goal = way_out.position + (way_out.size - Vector2i.ONE) / 2
+	elif at.has("unit"):
+		tracker.goal_unit = find_unit(at["unit"])
+	else:
+		for object: Dictionary in map.objects:
+			if object["id"] == at["object"]:
+				tracker.goal = HexMap.to_cell(object["at"])
 
 
 func attack_label() -> String:
@@ -352,6 +399,8 @@ func _process(delta: float) -> void:
 	floats.names = Input.is_key_pressed(KEY_ALT)
 	_scroll(delta)
 	_update_hover()
+	if mode in [Mode.EXPLORE, Mode.WALKING]:
+		_continue_talk(delta)
 	if mode == Mode.EXPLORE:
 		_idle_time += delta
 		if _idle_time > 1.1:
@@ -446,12 +495,14 @@ func _condition(unit: Unit) -> String:
 func _idle() -> void:
 	if _look_for_trouble():
 		return
+	if _talk.is_empty() and _rng.randf() < 0.12:
+		_start_talk()
 	for unit: Unit in units:
 		if not unit.alive() or unit.is_hero or unit.side == Unit.Team.HOSTILE:
 			continue
 		var distance: int = HexGrid.distance(unit.cell, hero.cell)
-		if not unit.barks.is_empty() and distance < 12 and _rng.randf() < 0.035:
-			floats.add(unit, str(unit.barks[_rng.randi_range(0, unit.barks.size() - 1)]))
+		if not unit.barks.is_empty() and distance < EARSHOT and _rng.randf() < 0.035 and not unit in _talk.values():
+			floats.add(unit, _remark(unit))
 		if unit.side == Unit.Team.PARTY:
 			if distance > 3:
 				_step_towards(unit, hero.cell)
@@ -459,6 +510,50 @@ func _idle() -> void:
 			var goal: Vector2i = unit.cell + HexGrid.DIRECTIONS[_rng.randi_range(0, 5)]
 			if HexGrid.distance(goal, unit.home) <= 4 and not map.blocked(goal) and not goal in occupied() and map.object_at(goal).is_empty():
 				_glide(unit, goal, WALK_TIME * 1.4)
+
+
+## Something from the person's own life, or gossip about what the hero has done.
+func _remark(unit: Unit) -> String:
+	var lines: Array = unit.barks
+	if not unit.is_machine and unit.side == Unit.Team.NEUTRAL and map.id != GameState.START_MAP and _rng.randf() < RUMOR_CHANCE:
+		var fitting: Array = (_texts["rumors"] as Array).filter(func(entry: Dictionary) -> bool: return state.check_all(entry["if"]))
+		if not fitting.is_empty():
+			lines = fitting[_rng.randi_range(0, fitting.size() - 1)]["lines"]
+	return str(lines[_rng.randi_range(0, lines.size() - 1)])
+
+
+## Two people nearby start a conversation. Each one is heard once per visit to the game.
+func _start_talk() -> void:
+	for talk: Dictionary in _texts["talks"]:
+		if talk["map"] != map.id or talk in _told or not state.check_all(talk.get("if", [])):
+			continue
+		var first: Unit = find_unit(talk["a"])
+		var second: Unit = find_unit(talk["b"])
+		if _can_chat(first) and _can_chat(second):
+			_told.append(talk)
+			_talk = {"a": first, "b": second, "lines": talk["lines"], "next": 0}
+			_talk_pause = 0.0
+			return
+
+
+func _can_chat(unit: Unit) -> bool:
+	return unit != null and unit.alive() and unit.side != Unit.Team.HOSTILE and HexGrid.distance(unit.cell, hero.cell) < EARSHOT
+
+
+func _continue_talk(delta: float) -> void:
+	if _talk.is_empty():
+		return
+	_talk_pause -= delta
+	if _talk_pause > 0.0:
+		return
+	var index: int = _talk["next"]
+	var speaker: Unit = _talk["a"] if index % 2 == 0 else _talk["b"]
+	if index >= (_talk["lines"] as Array).size() or not speaker.alive():
+		_talk = {}
+		return
+	floats.add(speaker, str(_talk["lines"][index]))
+	_talk["next"] = index + 1
+	_talk_pause = TALK_PAUSE
 
 
 func _step_towards(unit: Unit, goal: Vector2i) -> void:
@@ -506,7 +601,7 @@ func _key(code: Key) -> void:
 		KEY_I: "inventory", KEY_C: "character", KEY_R: "registry", KEY_S: "sneak", KEY_A: "combat",
 		KEY_ESCAPE: "menu", KEY_SPACE: "weapon", KEY_F: "mode", KEY_Q: "swap", KEY_L: "reload",
 		KEY_ENTER: "end_turn", KEY_KP_ENTER: "end_turn", KEY_F6: "quicksave", KEY_F7: "quickload", KEY_HOME: "center",
-		KEY_TAB: "next_enemy", KEY_F1: "help",
+		KEY_TAB: "next_enemy", KEY_F1: "help", KEY_T: "track",
 	}
 	if actions.has(code):
 		_on_action(actions[code])
@@ -618,7 +713,7 @@ func _meet(unit: Unit) -> void:
 		unit.face(hero.cell)
 		start_dialog(unit.dialog, unit.name, unit.look, {})
 	elif not unit.barks.is_empty():
-		floats.add(unit, str(unit.barks[_rng.randi_range(0, unit.barks.size() - 1)]))
+		floats.add(unit, _remark(unit))
 
 
 func walk_beside(cell: Vector2i, run: bool) -> bool:
@@ -709,7 +804,7 @@ func _play_step(unit: Unit, duration: float) -> void:
 		_steps += 1
 		if duration <= RUN_TIME and _steps % 2 == 0:
 			return
-	var loudness: float = -10.0 if unit.is_hero and sneaking else -distance * 1.2
+	var loudness: float = STEP_LOUDNESS - (8.0 if unit.is_hero and sneaking else distance * 1.2)
 	AudioManager.play("step_metal" if unit.is_machine else str(STEP_SOUNDS.get(map.floor_kind(unit.cell), "step_stone")), loudness)
 
 
@@ -722,7 +817,9 @@ func use_object(object: Dictionary) -> void:
 			return
 		if map.is_door(object):
 			return
-	if object.has("exit"):
+	if object.has("lore") and state.learn(object["lore"]):
+		_read(object)
+	elif object.has("exit"):
 		leave_through(object["exit"])
 	elif object.has("dialog"):
 		start_dialog(object["dialog"], object["name"], {}, object)
@@ -740,6 +837,13 @@ func use_object(object: Dictionary) -> void:
 		_open_if_door(HexMap.to_cell(object["at"]))
 	else:
 		say(str(object["text"]))
+
+
+## Shows a document right away. Afterwards the thing it was on is used as usual.
+func _read(object: Dictionary) -> void:
+	var page: Dictionary = Content.lore(object["lore"])
+	tracker.tell("Neu in der Chronik: %s" % page["title"])
+	_show_note(page["title"], page["text"], [{"text": "Ins Notizbuch damit.", "do": ["search:" + str(object["id"])]}])
 
 
 func lock_chance(lock: Dictionary) -> int:
@@ -825,7 +929,12 @@ func _on_action(action: String) -> void:
 			var may_rest: bool = battle == null and not units.any(func(unit: Unit) -> bool: return unit.alive() and unit.side == Unit.Team.HOSTILE)
 			var registry: RegistryWindow = RegistryWindow.new(state, may_rest)
 			registry.rest.connect(rest)
+			registry.tracked.connect(refresh)
 			open_window(registry)
+		"track":
+			state.track_next_quest()
+			AudioManager.play("click")
+			refresh()
 		"menu":
 			_open_menu()
 		"sneak":
@@ -954,6 +1063,7 @@ func _reload() -> void:
 func start_dialog(id: String, speaker: String, look: Dictionary, object: Dictionary) -> void:
 	state.store_hero_unit(hero)
 	_dialog = Content.dialog(id)
+	state.learn("p_" + id)
 	_speaker = speaker
 	_speaker_look = look
 	_dialog_object = object
@@ -1020,6 +1130,10 @@ func _run_effect(effect: String) -> void:
 			_remove_units(part[1])
 		"removeobj":
 			_remove_object()
+		"search":
+			for object: Dictionary in map.objects.duplicate():
+				if object["id"] == part[1]:
+					use_object(object)
 		"goto":
 			if part[1] == "city":
 				_store_party()
@@ -1038,9 +1152,11 @@ func _gain(effect: String) -> void:
 	var before: int = state.level()
 	var message: String = state.apply(effect)
 	say(message, UiKit.AMBER if effect.begins_with("quest") else UiKit.GREEN)
+	if message != "" and effect.get_slice(":", 0) in ["quest", "lore"]:
+		tracker.tell(message)
 	if state.level() > before:
 		AudioManager.play("level")
-		say("Neue Stufe! Öffne deine Werte (C) und verteile Punkte.", UiKit.AMBER)
+		say("Neue Stufe! Klick oben rechts oder drück C.", UiKit.AMBER)
 	_state_changed()
 
 
@@ -1355,7 +1471,7 @@ func _kill(unit: Unit, killer: Unit, brutal: bool) -> void:
 			state.count_kill(unit.type)
 		if unit.dialog != "":
 			state.flags[unit.type + "_tot"] = true
-		if unit.dialog != "" and not unit.is_machine and unit.type != "blaese" or unit.type.begins_with("bewohner") or unit.type.begins_with("passant"):
+		if unit.dialog != "" and not unit.is_machine and not unit.type in OUTLAWS:
 			_gain("karma:%d" % NAMED_VICTIM_KARMA)
 
 

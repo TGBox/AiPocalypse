@@ -23,12 +23,12 @@
   },
   "einfach": {
     "text": "„Richtig! Aber er hat weniger davon!“ Er spuckt drei Bons aus. „Rückgeld! Relativ!“",
-    "do": ["flag:einstein_fertig", "xp:20"],
+    "do": ["flag:einstein_fertig", "xp:20", "lore:gehirn"],
     "options": [{"text": "Danke, Albert.", "do": ["item:pfandbon:3"]}]
   },
   "genial": {
     "text": "Der Automat verstummt. Rauch steigt aus der Frisur. „Ein Fliehkraftproblem“, sagt er leise. „Und dann ein Familiengrab. Ich hätte das gern gewusst, als ich noch ein Gehirn hatte.“\n\nEr streckt die Zunge ganz heraus. Die Uhren auf dem Platz zucken und laufen einen Augenblick rückwärts. Irgendwo hustet jemand, der seit gestern tot war.",
-    "do": ["flag:einstein_fertig", "xp:60"],
+    "do": ["flag:einstein_fertig", "xp:60", "lore:gehirn"],
     "options": [{"text": "Was hast du getan?", "do": ["rewind:20"]}]
   },
   "fertig": {"text": "„Ich denke nach! Womit, ist mir auch nicht klar!“", "options": [{"text": "Weiterdenken."}]}

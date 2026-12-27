@@ -1,8 +1,117 @@
 # Changelog
 
+## SemVer v0.107.0
+
+- 2026-12-27 (61399a2): docs(readme): Aufgabenverfolgung beschreiben
+- 2026-12-27 (b3da253): test(core): Wegweiser, Chronik und Steckbriefe prÃ¼fen
+- 2026-12-27 (2cdd32b): feat(ui): Lebenspunkte und Heilvorschau im Rucksack
+
+## SemVer v0.106.0
+
+- 2026-12-27 (2023bc6): feat(ui): Ziel der Aufgabe im Stadtplan markieren
+
+## SemVer v0.105.0
+
+- 2026-12-27 (64e740b): feat(ui): Verfolgte Aufgabe mit Pfeil zum nÃ¤chsten Ziel
+
+## SemVer v0.104.0
+
+- 2026-12-27 (04b84e0): feat(ui): Notizbuch mit Aufgaben, Leuten und Chronik
+
+## SemVer v0.103.0
+
+- 2026-12-27 (52be91d): feat(world): Tafeln und Protokolle lesen und Leute kennenlernen
+
+## SemVer v0.102.0
+
+- 2026-12-27 (9057a72): feat(maps): Namenlose Passanten durch Bekannte ersetzen, die miteinander reden
+
+## SemVer v0.101.0
+
+- 2026-12-27 (38530c8): feat(dialog): Leute in MÃ¼nster und Rathaus
+
+## SemVer v0.100.0
+
+- 2026-12-27 (93c8c60): feat(dialog): Leute im Fischerviertel
+
+## SemVer v0.99.0
+
+- 2026-12-27 (8996ba8): feat(dialog): Leute in HirschstraÃŸe und Bahnhof
+
+## SemVer v0.98.0
+
+- 2026-12-27 (f7d6764): feat(dialog): Leute auf dem MÃ¼nsterplatz erzÃ¤hlen ihre Geschichten
+
+## SemVer v0.97.0
+
+- 2026-12-27 (48b3ac8): feat(dialog): Leute auf der Burg und die Suche nach Erwins Hand
+
+## SemVer v0.96.0
+
+- 2026-12-27 (12776a8): feat(core): NÃ¤chsten Schritt und Weg zum Ziel berechnen
+
+## SemVer v0.95.0
+
+- 2026-12-27 (5963fbc): feat(data): Aufgaben in klare Schritte mit Zielort zerlegen
+
+## SemVer v0.94.0
+
+- 2026-12-27 (65166a1): feat(core): Spielstand merkt sich Bekannte und FundstÃ¼cke
+
+## SemVer v0.93.0
+
+- 2026-12-27 (53d7fcb): feat(data): FundstÃ¼cke und Steckbriefe fÃ¼r das Notizbuch
+
+## SemVer v0.92.0
+
+- 2026-12-27 (671f453): docs(readme): Wege zwischen den StraÃŸen beschreiben
+- 2026-12-27 (d8e42e9): test(ui): Sortierung, Filter und offene Punkte prÃ¼fen
+- 2026-12-27 (2c6ad5c): feat(ui): Banner und Knopf fÃ¼r neue Stufen
+
+## SemVer v0.91.0
+
+- 2026-12-27 (161ac7a): feat(ui): Eigenheiten als Karten auswÃ¤hlen
+
+## SemVer v0.90.0
+
+- 2026-12-27 (7856908): feat(ui): Rucksack und Handel nutzen Filter und Wertekacheln
+
+## SemVer v0.89.0
+
+- 2026-12-27 (73b2eba): feat(ui): Werte von Waffen und Kleidung als Kacheln mit Vergleich
+
+## SemVer v0.88.0
+
+- 2026-12-27 (8b42979): feat(ui): GegenstÃ¤nde filtern und sortieren
+
+## SemVer v0.87.0
+
+- 2026-12-27 (54c6cc1): feat(maps): HirschstraÃŸe mit Kaufhaus, Apotheke und Bahnhof anlegen
+
+## SemVer v0.86.0
+
+- 2026-12-27 (b93ce90): feat(dialog): Polizei, Metzgerin, Rabatt-Rosi und Zugchef sprechen
+
+## SemVer v0.85.0
+
+- 2026-12-27 (b0f73e2): feat(world): StraÃŸen verbinden Gebiete direkt und kosten Zeit
+
+## SemVer v0.84.0
+
+- 2026-12-27 (a37cce4): feat(data): Wurst, Kelle, Ohr und zwei Aufgaben fÃ¼r die Innenstadt
+
+## SemVer v0.83.0
+
+- 2026-12-27 (8d10256): feat(world): StadthÃ¤user, Backstein und Zugwaggons zeichnen
+
+## SemVer v0.82.2
+
+- 2026-12-27 (eb88fe4): fix(audio): Schritte treten in den Hintergrund
+
 ## SemVer v0.82.1
 
-- 2026-12-27 (5f1657e): fix(data): Abholdienst lauert Unerfahrenen seltener auf
+- 2026-12-27 (d9521bb): Merge pull request #3 from TGBox/feature/makabres-ulm
+- 2026-12-27 (4c7237d): fix(data): Abholdienst lauert Unerfahrenen seltener auf
 
 ## SemVer v0.82.0
 

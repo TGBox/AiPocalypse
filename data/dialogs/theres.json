@@ -1,0 +1,35 @@
+{
+  "_start": [{"if": ["theres_kennt"], "to": "wieder"}, {"if": [], "to": "start"}],
+  "start": {
+    "text": "Eine Frau in einem Schaufenster bindet einem Toten eine Krawatte. „Etwas mehr Haltung, Herr Direktor“, murmelt sie. Dann sieht sie dich. „Theres Vogel, Dekorateurin. Nicht bewegen! Dieses Licht!“",
+    "do": ["flag:theres_kennt"],
+    "options": [
+      {"text": "Was machen Sie da?", "to": "machen"},
+      {"text": "Ich lebe noch.", "to": "lebe"},
+      {"text": "Ich bewege mich jetzt."}
+    ]
+  },
+  "machen": {
+    "text": "„Herbstkollektion.“ Hinter ihr sitzen sechs Tote an einem gedeckten Tisch und lachen, weil sie es ihnen so hingerichtet hat. „Die Leute lagen einfach herum. Mit dem Gesicht nach unten! In diesen Farben! Ich setze sie wieder hin. Ich gebe ihnen etwas zu tun.“",
+    "options": [
+      {"text": "Das ist fast schön.", "do": ["karma:1"], "to": "schoen"},
+      {"text": "Das ist entsetzlich.", "to": "entsetzlich"}
+    ]
+  },
+  "schoen": {
+    "text": "„Der Dritte von links ist mein Verlobter“, sagt sie leise. „Er hat nie gelacht. Es hat drei Tage gedauert, bis ich es hinbekommen habe. Jetzt hört er gar nicht mehr auf.“",
+    "options": [{"text": "Er sieht glücklich aus.", "do": ["xp:20"]}]
+  },
+  "entsetzlich": {
+    "text": "„Danke. Entsetzlich ist wenigstens eine Meinung. Früher sind die Leute einfach vorbeigelaufen.“",
+    "options": [{"text": "Auf Wiedersehen."}]
+  },
+  "lebe": {
+    "text": "„Schade“, sagt sie, ganz ohne Bosheit. „Sie hätten ein wunderbares Kinn für Weihnachten.“",
+    "options": [{"text": "Was machen Sie da?", "to": "machen"}, {"text": "Vielleicht nächstes Jahr."}]
+  },
+  "wieder": {
+    "text": "„Ich brauche noch jemanden für ‚Sommer am See‘. Liegend. Es ist nicht anstrengend.“",
+    "options": [{"text": "Was machen Sie da genau?", "to": "machen"}, {"text": "Frag mich im Sommer."}]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "_start": [
+    {"if": ["quest:chronik:done"], "to": "danach"},
+    {"if": ["quest:chronik:active", "lore:8"], "to": "genug"},
+    {"if": ["quest:chronik:active"], "to": "warten"},
+    {"if": [], "to": "start"}
+  ],
+  "start": {
+    "text": "Eine Dame mit Schreibmaschine vor dem Bauch tippt im Gehen. „Adele Stetter, Südwest-Kurier, Nachrufe. Die letzte Ausgabe erschien 2071. Ich habe seitdem ein wenig Rückstand.“ Sie sieht dich an und tippt weiter. „Lebte. Schrägstrich. Trug eine Warnweste.“",
+    "options": [
+      {"text": "Sie schreiben meinen Nachruf?", "to": "nachruf"},
+      {"text": "Wen haben Sie schon alles?", "to": "alle"},
+      {"text": "Ich brauche noch keinen."}
+    ]
+  },
+  "nachruf": {
+    "text": "„Ich bereite nur vor. Wenn es so weit ist, haben die Leute immer keine Zeit mehr, etwas Nettes zu sagen.“ Sie reißt das Blatt ab. „Bei Ihnen fehlt mir noch der Mittelteil. Machen Sie etwas daraus.“",
+    "options": [{"text": "Wen haben Sie schon alles?", "to": "alle"}, {"text": "Ich gebe mir Mühe."}]
+  },
+  "alle": {
+    "text": "„Einundzwanzigtausend. Ulm hatte hundertdreißigtausend.“ Die Maschine klingelt am Zeilenende. „Ich kenne die Namen, aber keiner weiß mehr, was passiert ist. Jeder hat nur seinen Zipfel. Einer den Brief, einer das Protokoll, einer die Lüge. Bringen Sie mir acht Zipfel. Ich nähe sie zusammen.“",
+    "options": [
+      {"text": "Ich halte die Augen offen.", "do": ["quest:chronik:active", "karma:1"], "to": "auftrag"},
+      {"text": "Ich habe es gerade eilig."}
+    ]
+  },
+  "auftrag": {
+    "text": "„Tafeln, Protokolle, Plakate. Und reden Sie mit den Leuten! Fragen Sie nicht, was los ist. Fragen Sie, wie es angefangen hat. Alle erzählen lieber vom Anfang.“",
+    "options": [{"text": "Verstanden."}]
+  },
+  "warten": {
+    "text": "„Noch keine acht. Lesen Sie, was an den Wänden steht. Da hing früher Werbung, heute hängt da die Wahrheit. Sie ist nur schlechter gestaltet.“",
+    "options": [{"text": "Ich suche weiter."}]
+  },
+  "genug": {
+    "text": "Adele liest alles. Sie liest es im Stehen, zweimal, und beim zweiten Mal bewegt sie die Lippen. „Er hat gefragt“, sagt sie. „Er hat gefragt, ob er aufhören soll. Und wir haben es für Werbung gehalten.“",
+    "options": [
+      {
+        "text": "Schreiben Sie es auf.",
+        "do": ["quest:chronik:done", "xp:160", "karma:4", "item:pfandbon:70", "flag:chronik"],
+        "to": "danach"
+      }
+    ]
+  },
+  "danach": {
+    "text": "„Sonderausgabe“, sagt Adele und drückt dir ein Blatt in die Hand. Die Farbe ist noch feucht. „Auflage: eins. Leser: einer. Das ist die beste Quote seit siebenundsiebzig Jahren.“",
+    "options": [{"text": "Ich hebe es auf."}]
+  }
+}

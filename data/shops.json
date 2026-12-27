@@ -40,5 +40,9 @@
     "name": "Zum Schiefen Haus",
     "stock": {"pfandbon": 70, "most": 8, "maultasche": 6, "vesper": 6, "kaffee": 2, "buch_amt": 1}
   },
+  "metzgerei": {
+    "name": "Metzgerei Geydam Gnann",
+    "stock": {"pfandbon": 90, "rotewurst": 8, "vesper": 8, "maultasche": 5, "hackbeil": 1}
+  },
   "lager": {"name": "Lager der Burg", "stock": {"pfandbon": 30, "wundspray": 3, "muni_klammern": 40, "vesper": 3}}
 }
