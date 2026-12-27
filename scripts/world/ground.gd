@@ -1,0 +1,127 @@
+class_name Ground
+extends Node2D
+
+## Draws the floor of a map once. The renderer keeps the result until the map changes.
+
+const COLORS: Dictionary = {
+	"slab": Color(0.36, 0.33, 0.28), "wood": Color(0.36, 0.25, 0.16), "dirt": Color(0.31, 0.25, 0.18),
+	"cobble": Color(0.37, 0.34, 0.30), "tile": Color(0.42, 0.42, 0.36), "marble": Color(0.52, 0.53, 0.51),
+	"stone": Color(0.33, 0.31, 0.33), "metal": Color(0.25, 0.28, 0.31), "asphalt": Color(0.24, 0.23, 0.22),
+}
+
+var map: HexMap = null
+var _stains: FastNoiseLite = FastNoiseLite.new()
+
+
+func _init() -> void:
+	_stains.seed = 2071
+	_stains.frequency = 0.012
+	_stains.fractal_octaves = 5
+
+
+func show_map(new_map: HexMap) -> void:
+	map = new_map
+	queue_redraw()
+
+
+func _draw() -> void:
+	if map == null:
+		return
+	for y: int in map.size.y:
+		for x: int in map.size.x:
+			var cell: Vector2i = Vector2i(x, y)
+			if map.symbol(cell) != " ":
+				_draw_cell(cell)
+	for raw: Variant in map.def.get("exits", []):
+		_draw_exit(raw as Dictionary)
+
+
+func kind_at(cell: Vector2i) -> String:
+	var kind: String = map.def.get("floor", "slab")
+	for raw: Variant in map.def.get("floors", []):
+		var area: Array = raw["rect"]
+		if Rect2i(int(area[0]), int(area[1]), int(area[2]), int(area[3])).has_point(cell):
+			kind = raw["kind"]
+	return kind
+
+
+func _draw_cell(cell: Vector2i) -> void:
+	var center: Vector2 = HexGrid.to_pixel(Vector2(cell))
+	if map.symbol(cell) == "~":
+		_draw_water(cell, center)
+		return
+	var kind: String = kind_at(cell)
+	var base: Color = COLORS[kind]
+	base = base.darkened(clampf(0.12 + _stains.get_noise_2d(center.x, center.y * 1.3) * 0.7, 0.0, 0.5))
+	base = base.lightened(Painter.noise(cell) * 0.05)
+	draw_colored_polygon(Painter.diamond(center, 1.03), base)
+	var dark: Color = base.darkened(0.3)
+	var light: Color = base.lightened(0.1)
+	match kind:
+		"cobble":
+			for i: int in 4:
+				for j: int in 4:
+					var stone: Vector2 = center + Vector2((i - j) * 4.0, (i + j - 3) * 3.0)
+					var tone: float = Painter.noise(cell * 4 + Vector2i(i, j), 3)
+					draw_colored_polygon(Painter.diamond(stone, 0.21), base.lightened(tone * 0.13) if tone > 0.35 else dark)
+		"slab", "stone", "marble", "tile":
+			draw_line(center + Vector2(-16, 0), center + Vector2(0, 12), dark, 1.0)
+			draw_line(center + Vector2(0, 12), center + Vector2(16, 0), dark, 1.0)
+			draw_line(center + Vector2(-15, 0), center + Vector2(0, -11), light, 1.0)
+			if kind == "tile" and (cell.x + cell.y) % 2 == 0:
+				draw_colored_polygon(Painter.diamond(center, 0.92), Color(0.30, 0.33, 0.29, 0.5))
+			if kind == "marble" and Painter.noise(cell, 5) > 0.6:
+				draw_line(center + Vector2(-8, -2), center + Vector2(6, 4), light, 1.0)
+		"wood":
+			for i: int in 3:
+				var shift: Vector2 = Vector2(-16, 12) * (i / 3.0 - 0.5)
+				draw_line(center + shift - Vector2(8, 6), center + shift + Vector2(8, 6), dark, 1.0)
+			if Painter.noise(cell, 2) > 0.6:
+				draw_rect(Rect2(center + Vector2(-2, -1), Vector2(1, 1)), dark.darkened(0.4))
+		"metal":
+			draw_line(center + Vector2(-16, 0), center + Vector2(0, 12), dark, 1.0)
+			draw_line(center + Vector2(0, 12), center + Vector2(16, 0), light, 1.0)
+			for corner: Vector2 in [Vector2(0, -9), Vector2(12, 0), Vector2(0, 9), Vector2(-12, 0)]:
+				draw_rect(Rect2(center + corner, Vector2(1, 1)), light)
+		"asphalt", "dirt":
+			for i: int in 5:
+				var spot: Vector2 = Vector2(Painter.noise(cell, i) * 22.0 - 11.0, Painter.noise(cell, i + 9) * 12.0 - 6.0)
+				draw_rect(Rect2(center + spot, Vector2(1, 1)), light if i % 2 == 0 else dark)
+	if map.symbol(cell) == "=":
+		draw_colored_polygon(Painter.diamond(center, 1.0), Color(0.40, 0.30, 0.20))
+		for i: int in 4:
+			var offset: Vector2 = Vector2(16, 12) * (i / 4.0 - 0.4)
+			draw_line(center + offset + Vector2(8, -6), center + offset - Vector2(8, -6), Color(0.24, 0.17, 0.11), 1.0)
+	_draw_dirt(cell, center, kind)
+
+
+func _draw_dirt(cell: Vector2i, center: Vector2, kind: String) -> void:
+	var roll: float = Painter.noise(cell, 21)
+	if roll > 0.93:
+		var crack: Color = Color(0, 0, 0, 0.45)
+		draw_polyline(PackedVector2Array([center + Vector2(-10, -3), center + Vector2(-3, 0), center + Vector2(1, 5), center + Vector2(9, 3)]), crack, 1.0)
+	elif roll < 0.05 and kind in ["cobble", "slab", "dirt", "asphalt"]:
+		for i: int in 5:
+			var foot: Vector2 = center + Vector2(i * 3.0 - 6.0, float(i % 2) * 2.0)
+			draw_line(foot, foot + Vector2(i - 2, -5 - i % 3), Color(0.36, 0.38, 0.20), 1.0)
+	elif roll > 0.88:
+		draw_rect(Rect2(center + Vector2(-3, -1), Vector2(4, 2)), Color(0.72, 0.70, 0.62, 0.7))
+
+
+func _draw_water(cell: Vector2i, center: Vector2) -> void:
+	var tone: float = Painter.noise(cell, 1) * 0.06
+	draw_colored_polygon(Painter.diamond(center, 1.03), Color(0.10 + tone, 0.17 + tone, 0.17 + tone))
+	if tone > 0.03:
+		draw_line(center + Vector2(-8, 0), center + Vector2(2, 0), Color(0.28, 0.38, 0.36, 0.6), 1.0)
+
+
+func _draw_exit(zone: Dictionary) -> void:
+	var area: Array = zone["rect"]
+	for y: int in range(int(area[1]), int(area[1]) + int(area[3])):
+		for x: int in range(int(area[0]), int(area[0]) + int(area[2])):
+			var cell: Vector2i = Vector2i(x, y)
+			if not map.blocked(cell):
+				var ring: PackedVector2Array = HexGrid.ring_polygon(cell, 0.8)
+				draw_colored_polygon(ring, Color(0.25, 0.75, 0.30, 0.25))
+				ring.append(ring[0])
+				draw_polyline(ring, Color(0.45, 0.95, 0.45, 0.8), 1.0)

@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.17.0
+
+- 2026-12-27 (92d6d39): feat(world): BÃ¶den der Innenstadt zeichnen
+
 ## SemVer v0.16.0
 
-- 2026-12-27 (c190739): feat(assets): Schriften VT323 und Staatliches hinzufÃ¼gen
+- 2026-12-27 (f1828f9): feat(assets): Schriften VT323 und Staatliches hinzufÃ¼gen
 
 ## SemVer v0.15.0
 
