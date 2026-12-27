@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.16.0
+
+- 2026-12-27 (c190739): feat(assets): Schriften VT323 und Staatliches hinzufÃ¼gen
+
 ## SemVer v0.15.0
 
-- 2026-12-27 (e83c7ca): feat(audio): GerÃ¤usche und Stimmungsmusik im Code erzeugen
+- 2026-12-27 (7a62ef5): feat(audio): GerÃ¤usche und Stimmungsmusik im Code erzeugen
 
 ## SemVer v0.14.0
 
