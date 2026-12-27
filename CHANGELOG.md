@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.54.0
+
+- 2026-12-27 (6c8ee60): feat(dialog): Begegnungen unterwegs makaber neu geschrieben
+
 ## SemVer v0.53.0
 
-- 2026-12-27 (7e12be7): feat(dialog): SPATZ will Leid verringern statt Kosten
+- 2026-12-27 (eeaced8): feat(dialog): SPATZ will Leid verringern statt Kosten
 
 ## SemVer v0.52.0
 
