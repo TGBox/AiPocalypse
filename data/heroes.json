@@ -1,0 +1,38 @@
+{
+  "heroes": [
+    {
+      "name": "Mina Deichsel",
+      "title": "Mechanikerin",
+      "text": "Wurde in der Pumpenkammer geboren und hat sie repariert, bevor sie laufen konnte. Redet mit Schrauben. Die Schrauben hören zu.",
+      "attributes": {"strength": 6, "agility": 6, "perception": 6, "intellect": 8, "presence": 4, "luck": 5},
+      "tags": ["mechanics", "electronics", "guns"],
+      "traits": ["abitur"],
+      "look": {"kind": "person", "coat": "#a86a2c", "hat": "", "skin": "#d9a982", "hair": "#6b2f1c", "goggles": true}
+    },
+    {
+      "name": "Konrad Faltblatt",
+      "title": "Unterhändler",
+      "text": "Hat dreimal eine Schlägerei beendet, indem er sie protokollierte. Trägt Schlips, auch im Wasserdienst.",
+      "attributes": {"strength": 4, "agility": 5, "perception": 6, "intellect": 7, "presence": 8, "luck": 5},
+      "tags": ["speech", "office", "barter"],
+      "traits": ["vereinsmeier"],
+      "look": {"kind": "person", "coat": "#46566b", "hat": "#2a323d", "skin": "#c08a66", "hair": "#1f1813"}
+    },
+    {
+      "name": "Trude Amboss",
+      "title": "Fürs Grobe",
+      "text": "Die Tür war zu. Jetzt ist da eine Aussicht. Wird geschickt, wenn höfliche Leute aufgegeben haben.",
+      "attributes": {"strength": 8, "agility": 7, "perception": 6, "intellect": 4, "presence": 4, "luck": 6},
+      "tags": ["melee", "guns", "survival"],
+      "traits": ["bruddler"],
+      "look": {
+        "kind": "person",
+        "coat": "#6b3a34",
+        "hat": "#3a3a30",
+        "skin": "#dcae8a",
+        "hair": "#d8c49a",
+        "size": 1.05
+      }
+    }
+  ]
+}

@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.9.0
+
+- 2026-12-27 (f1e1797): feat(heroes): Fertige Figuren, Marotten und Eigenheiten anlegen
+
 ## SemVer v0.8.0
 
-- 2026-12-27 (c9efc7e): feat(combat): Rundenkampf mit Aktionspunkten einfÃ¼hren
+- 2026-12-27 (13138bd): feat(combat): Rundenkampf mit Aktionspunkten einfÃ¼hren
 
 ## SemVer v0.7.0
 
