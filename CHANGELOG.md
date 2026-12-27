@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.123.0
+
+- 2026-12-27 (0a25755): feat(dialog): Gustl bekommt Post nach siebenundsiebzig Jahren
+
 ## SemVer v0.122.0
 
-- 2026-12-27 (4a3d785): feat(dialog): Siebtes Ende, der Vorstand stimmt noch einmal ab
+- 2026-12-27 (3b94d4a): feat(dialog): Siebtes Ende, der Vorstand stimmt noch einmal ab
 
 ## SemVer v0.121.0
 

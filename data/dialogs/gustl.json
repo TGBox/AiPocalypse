@@ -1,5 +1,9 @@
 {
-  "_start": [{"if": ["gustl_kennt"], "to": "wieder"}, {"if": [], "to": "start"}],
+  "_start": [
+    {"if": ["with:sieben", "quest:retoure:active"], "to": "sarg"},
+    {"if": ["gustl_kennt"], "to": "wieder"},
+    {"if": [], "to": "start"}
+  ],
   "start": {
     "text": "Ein Mann mit Spaten misst dich mit den Augen, von oben nach unten. „Eins achtundsiebzig. Gustl Wiedmann, Totengräber. Nicht erschrecken, das ist Berufskrankheit. Ich habe auch bei meiner Hochzeit gemessen.“",
     "do": ["flag:gustl_kennt"],
@@ -8,6 +12,18 @@
       {"text": "Wie hat das mit der Burg angefangen?", "to": "anfang"},
       {"text": "Miss jemand anderen."}
     ]
+  },
+  "sarg": {
+    "text": "Der Siebener stellt den Sarg ab. Es ist ein kleines Geräusch für siebenundsiebzig Jahre. „Familie Wiedmann?“, fragt er. „Ich habe eine Zustellung. Ich habe es mehrmals versucht.“",
+    "options": [
+      {"text": "Gustl, das ist dein Urgroßvater.", "to": "sarg2"},
+      {"text": "Er hat nie aufgehört, ihn zu tragen.", "do": ["karma:1"], "to": "sarg2"}
+    ]
+  },
+  "sarg2": {
+    "text": "Gustl misst den Sarg mit den Augen. Dann misst er noch einmal, weil sie nass sind. „Eins einundachtzig“, sagt er. „Der Hausmeister. Wir haben immer gesagt, er sei nur kurz raus, die Heizung prüfen.“ Er sieht die Maschine an. „Haben Sie geklopft? Wir haben gedacht, es sei der Wind.“\n\n„Bitte hier quittieren“, sagt der Siebener. Und dann, als Gustl unterschrieben hat: „Was mache ich jetzt mit den Armen?“",
+    "do": ["quest:retoure:done", "flag:sarg_da", "xp:180", "karma:4", "lore:burg"],
+    "options": [{"text": "Mitkommen."}, {"text": "Er kann dir beim Graben helfen, Gustl.", "do": ["leave:sieben"]}]
   },
   "viele": {
     "text": "„Dreihundertelf auf dem Hof, zweihundert drüber. Wir sind in der Minderheit.“ Er stützt sich auf den Spaten. „Abends lese ich ihnen vor, wer Geburtstag hat. Die Lebenden kommen auch. Es ist die einzige Feier, bei der nie einer geht.“",
