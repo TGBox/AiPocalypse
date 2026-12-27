@@ -1,0 +1,60 @@
+{
+  "_start": [
+    {"if": ["frieder_lebt"], "to": "lebt"},
+    {"if": ["frieder_kennt"], "to": "wieder"},
+    {"if": [], "to": "start"}
+  ],
+  "start": {
+    "text": "Ein Mann liegt nicht auf dem Boden, aber er steht so da, als wäre das nur Zufall. „Frieder Häge. Ich bin seit Dienstag tot.“",
+    "do": ["flag:frieder_kennt"],
+    "options": [
+      {"text": "Du stehst.", "to": "stehst"},
+      {"text": "Wie ist das passiert?", "to": "passiert"},
+      {"text": "Mein Beileid.", "to": "beileid"}
+    ]
+  },
+  "stehst": {
+    "text": "„Das sagen alle. Es ist sehr verletzend. Man gibt sich Mühe, und dann wird man auf Äußerlichkeiten reduziert.“",
+    "options": [
+      {"text": "Wie ist das passiert?", "to": "passiert"},
+      {"text": "Ich fühle dir mal den Puls.", "skill": "medicine", "min": 35, "to": "puls"},
+      {"text": "Ruhe in Frieden."}
+    ]
+  },
+  "passiert": {
+    "text": "„Der Doktor hat mir auf die Schulter geklopft und gesagt: Das wird nichts mehr.“ Er schaut zu dem Stand mit den roten Flecken hinüber. „Er hat vielleicht mit dem Kollegen neben mir geredet. Aber da hatte ich schon alles verschenkt.“",
+    "options": [
+      {"text": "Ich fühle dir mal den Puls.", "skill": "medicine", "min": 35, "to": "puls"},
+      {"text": "Tote trinken nichts. Aber du riechst nach Most.", "skill": "speech", "min": 40, "to": "puls"},
+      {"text": "Dann lasse ich dich ruhen."}
+    ]
+  },
+  "beileid": {
+    "text": "„Danke. Sie sind der Erste. Meine Frau hat nur gefragt, ob ich trotzdem noch den Müll mit hinunternehme.“",
+    "options": [
+      {"text": "Ich fühle dir mal den Puls.", "skill": "medicine", "min": 35, "to": "puls"},
+      {"text": "Alles Gute dabei."}
+    ]
+  },
+  "puls": {
+    "text": "Du hältst sein Handgelenk. Es klopft. Er spürt es auch, und sein Gesicht wird lang. „Oh nein“, sagt er. „Ich habe meinem Chef die Wahrheit gesagt.“",
+    "do": ["flag:frieder_lebt", "xp:60", "karma:2"],
+    "options": [{"text": "Und? Wie war das?", "to": "wahrheit"}, {"text": "Willkommen zurück."}]
+  },
+  "wahrheit": {
+    "text": "„Herrlich“, sagt Frieder langsam. „Er hat geweint. Meiner Frau habe ich gesagt, dass ich ihre Mutter nie mochte. Sie auch nicht, hat sie gesagt. Wir haben gelacht wie seit Jahren nicht.“ Er denkt nach. „Vielleicht bleibe ich doch lieber noch ein bisschen tot.“",
+    "options": [{"text": "Montags bis freitags reicht.", "do": ["item:most:1"]}]
+  },
+  "lebt": {
+    "text": "„Ich bin jetzt halbtags tot“, sagt Frieder. „Vormittags. Man glaubt gar nicht, was man alles nicht muss.“",
+    "options": [{"text": "Genieß es."}]
+  },
+  "wieder": {
+    "text": "„Immer noch tot. Es wird aber besser.“",
+    "options": [
+      {"text": "Ich fühle dir mal den Puls.", "skill": "medicine", "min": 35, "to": "puls"},
+      {"text": "Wie ist das noch mal passiert?", "to": "passiert"},
+      {"text": "Ruhe sanft."}
+    ]
+  }
+}

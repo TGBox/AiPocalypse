@@ -1,0 +1,42 @@
+{
+  "_start": [
+    {"if": ["quest:hand:active", "!hand_tipp"], "to": "hand"},
+    {"if": ["gerda_kennt"], "to": "wieder"},
+    {"if": [], "to": "start"}
+  ],
+  "start": {
+    "text": "„Rüben!“, ruft eine Frau hinter einer Kiste. „Garantiert auf dem Friedhof gewachsen! Da ist der Boden am besten!“ Sie mustert dich. „Gerda Nusser. Wenn Sie zu dem mit den Schuhen wollen: Ich war mit ihm verheiratet. Mein Beileid an mich.“",
+    "do": ["flag:gerda_kennt"],
+    "options": [
+      {"text": "Mit Pfand-Paule?", "to": "paule"},
+      {"text": "Friedhofsrüben?", "to": "rueben"},
+      {"text": "Nein danke."}
+    ]
+  },
+  "paule": {
+    "text": "„Zwölf Jahre. Er hat alles verkauft, was herumlag. Als ich einmal zu lange im Bett geblieben bin, hatte ich ein Preisschild am Zeh.“ Sie dreht eine Rübe um. „Wissen Sie, warum er das mit den Schuhen macht?“",
+    "options": [{"text": "Warum?", "to": "bruder"}, {"text": "Gier?", "to": "bruder"}]
+  },
+  "bruder": {
+    "text": "„Sein Bruder ist im Winter erfroren. Barfuß. Drei Straßen weiter lag einer mit guten Stiefeln, und keiner hat sich getraut, sie ihm auszuziehen. Aus Anstand.“ Sie wirft die Rübe in die Kiste. „Seitdem zieht Paule jedem die Schuhe aus. Er verschenkt mehr, als er verkauft. Sagen Sie ihm nicht, dass ich das weiß.“",
+    "do": ["lore:paule_bruder"],
+    "options": [
+      {"text": "Ich schweige.", "do": ["karma:1"]},
+      {"text": "Warum sind Sie dann geschieden?", "to": "geschieden"}
+    ]
+  },
+  "geschieden": {"text": "„Er schnarcht.“", "options": [{"text": "Verstehe."}]},
+  "rueben": {
+    "text": "„Reihe sieben, Familie Hägele. Kräftige Leute, das schmeckt man.“ Sie hält dir eine hin. Sie hat ungefähr ein Gesicht. „Die da schaut wie der Opa. Die verkaufe ich nicht.“",
+    "options": [{"text": "Du warst mit Pfand-Paule verheiratet?", "to": "paule"}, {"text": "Ich überlege es mir."}]
+  },
+  "hand": {
+    "text": "„Eine Hand mit Ehering? Links?“ Gerda verdreht die Augen. „Die benutzt Paule als Briefbeschwerer. Er hat nie einen Brief bekommen, aber wenn, dann läge er sehr fest.“",
+    "do": ["flag:hand_tipp"],
+    "options": [{"text": "Danke, Gerda."}]
+  },
+  "wieder": {
+    "text": "„Heute im Angebot: Rüben. Morgen: dieselben Rüben, aber nachdenklicher.“",
+    "options": [{"text": "Du warst mit Pfand-Paule verheiratet?", "to": "paule"}, {"text": "Bis morgen."}]
+  }
+}

@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.98.0
+
+- 2026-12-27 (53621e0): feat(dialog): Leute auf dem MÃ¼nsterplatz erzÃ¤hlen ihre Geschichten
+
 ## SemVer v0.97.0
 
-- 2026-12-27 (fa126f6): feat(dialog): Leute auf der Burg und die Suche nach Erwins Hand
+- 2026-12-27 (48b3ac8): feat(dialog): Leute auf der Burg und die Suche nach Erwins Hand
 
 ## SemVer v0.96.0
 

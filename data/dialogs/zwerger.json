@@ -27,7 +27,7 @@
   },
   "woher": {
     "text": "„Aus dem Keller. Es heißt Ludwig.“ Unter dem Boden grunzt etwas sehr Großes. „Er lässt nach. Aber er wächst immer wieder nach. Ich frage nicht, was SPATZ damals ins Futter getan hat, und Ludwig fragt nicht, wo sein Hintern ist.“",
-    "do": ["xp:20"],
+    "do": ["xp:20", "lore:ludwig"],
     "options": [{"text": "Ich nehme trotzdem etwas.", "do": ["trade:metzgerei"]}, {"text": "Grüße an Ludwig."}]
   },
   "innung": {

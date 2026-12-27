@@ -1,0 +1,35 @@
+{
+  "_start": [
+    {"if": ["traf_strassenbahn", "!zoran_froh"], "to": "gesehen"},
+    {"if": ["zoran_froh"], "to": "froh"},
+    {"if": [], "to": "start"}
+  ],
+  "start": {
+    "text": "Ein alter Mann poliert ein Stück Schiene. Es ist drei Meter lang, führt nirgendwohin und glänzt wie ein Löffel. „Zoran Petrović. Mein Großvater ist die Linie 1 gefahren. Söflingen, Hauptbahnhof, Donautal. Er ist an dem Tag losgefahren und nicht wiedergekommen.“",
+    "options": [
+      {"text": "An welchem Tag?", "to": "tag"},
+      {"text": "Warum polierst du dann die Schiene?", "to": "schiene"},
+      {"text": "Schöne Schiene."}
+    ]
+  },
+  "tag": {
+    "text": "„Am Tag der Kränze. Der letzte Funkspruch war: Komme etwas später, es sitzen heute alle so still.“ Er haucht auf das Metall. „Er war ein gewissenhafter Fahrer. Er wäre nie ohne Fahrgäste zurückgefahren. Und die wollten ja nicht aussteigen.“",
+    "do": ["lore:linie1"],
+    "options": [{"text": "Warum polierst du dann die Schiene?", "to": "schiene"}, {"text": "Mein Beileid."}]
+  },
+  "schiene": {
+    "text": "„Falls sie doch noch kommt. Eine Straßenbahn merkt, ob man sie erwartet.“ Er schaut nach Westen. „Manche sagen, nachts klingelt es in der Stadt. Wenn Sie sie sehen: Fragen Sie, ob er warm genug angezogen ist.“",
+    "options": [{"text": "Mache ich."}]
+  },
+  "gesehen": {
+    "text": "„Sie riechen nach Bremssand“, sagt Zoran und lässt den Lappen fallen. „Sie haben sie gesehen. Sagen Sie es mir. Fährt sie?“",
+    "options": [
+      {"text": "Sie fährt noch.", "do": ["flag:zoran_froh", "xp:50", "karma:3"], "to": "froh"},
+      {"text": "Ich habe keine Bahn gesehen.", "do": ["karma:-1"]}
+    ]
+  },
+  "froh": {
+    "text": "Zoran poliert jetzt schneller, und er pfeift. „Siebenundsiebzig Jahre Verspätung“, sagt er stolz. „Aber sie FÄHRT.“",
+    "options": [{"text": "Bis bald, Zoran."}]
+  }
+}
