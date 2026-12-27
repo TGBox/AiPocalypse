@@ -114,6 +114,42 @@ func test_shops_and_units_carry_known_items() -> bool:
 	return _complain(problems)
 
 
+func test_everybody_you_can_talk_to_is_in_the_notebook() -> bool:
+	var problems: PackedStringArray = PackedStringArray()
+	for id: String in MAPS:
+		for spec: Dictionary in Content.map(id).get("units", []):
+			var dialog: String = str(Content.unit(spec["type"]).get("dialog", ""))
+			if dialog != "" and Content.lore("p_" + dialog).is_empty():
+				problems.append("%s: %s" % [id, dialog])
+	return _complain(problems)
+
+
+## A document nobody can find would keep the chronicle incomplete forever.
+func test_every_document_can_be_found() -> bool:
+	var sources: PackedStringArray = PackedStringArray()
+	for id: String in _dialog_ids():
+		sources.append(JSON.stringify(Content.dialog(id)))
+	var text: String = "\n".join(sources)
+	var placed: Array = []
+	for id: String in MAPS:
+		for object: Dictionary in Content.map(id)["objects"]:
+			placed.append(object.get("lore", ""))
+	var problems: PackedStringArray = PackedStringArray()
+	for id: String in Content.load_file("lore"):
+		if Content.lore(id)["group"] != "leute" and not id in placed and not ("\"lore:%s\"" % id) in text:
+			problems.append(id)
+	return _complain(problems)
+
+
+func test_talks_happen_between_people_on_the_same_map() -> bool:
+	var problems: PackedStringArray = PackedStringArray()
+	for talk: Dictionary in Content.texts()["talks"]:
+		var present: Array = (Content.map(talk["map"])["units"] as Array).map(func(spec: Dictionary) -> String: return spec["type"])
+		if not talk["a"] in present or not talk["b"] in present:
+			problems.append("%s: %s, %s" % [talk["map"], talk["a"], talk["b"]])
+	return _complain(problems)
+
+
 func test_every_ending_has_its_slide() -> bool:
 	for ending: String in ["amt", "afa", "urlaub", "stecker", "gewalt", "stelle"]:
 		var state: GameState = GameState.create(Content.load_file("heroes")["heroes"][0])
