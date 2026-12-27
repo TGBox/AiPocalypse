@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.33.0
+
+- 2026-12-27 (02d7f72): feat(ui): Vorspann und Abspann als Bildfolge erzÃ¤hlen
+
 ## SemVer v0.32.0
 
-- 2026-12-27 (146683a): feat(ui): SpeicherplÃ¤tze und Einstellungen Ã¶ffnen
+- 2026-12-27 (4c90c9e): feat(ui): SpeicherplÃ¤tze und Einstellungen Ã¶ffnen
 
 ## SemVer v0.31.0
 
