@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.88.0
+
+- 2026-12-27 (be1fc80): feat(ui): GegenstÃ¤nde filtern und sortieren
+
 ## SemVer v0.87.0
 
-- 2026-12-27 (4f6a487): feat(maps): HirschstraÃŸe mit Kaufhaus, Apotheke und Bahnhof anlegen
+- 2026-12-27 (54c6cc1): feat(maps): HirschstraÃŸe mit Kaufhaus, Apotheke und Bahnhof anlegen
 
 ## SemVer v0.86.0
 
