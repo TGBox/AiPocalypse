@@ -12,15 +12,15 @@
       "at": [25, 4],
       "prop": "portal",
       "name": "Hauptportal des Münsters",
-      "text": "Darüber steht in Neonröhren, ausgeschaltet: „WIR HABEN GESCHLOSSEN“. Das ist hier ein Glaubensbekenntnis.",
+      "text": "Über der Tür: „Lasst jede Hoffnung fahren.“ Darunter: „Und die Taschenlampe aus.“ Der Pförtner sitzt noch da. Er riecht nach Weihrauch, zum Glück.",
       "exit": {"map": "muenster", "entry": "portal"}
     },
     {
       "id": "stadthaustuer",
       "at": [10, 28],
       "prop": "portal",
-      "name": "Stadthaus, Bürgerfenster",
-      "text": "Weiß, rund, unversöhnlich modern. „Ihr Anliegen ist uns wichtig. Bitte bringen Sie es woanders hin.“",
+      "name": "Stadthaus",
+      "text": "Weiß, rund, unversöhnlich modern. „Herzlich willkommen im Haus der Abschiede. Bitte Schuhe abputzen und Angehörige draußen anbinden.“",
       "exit": {"map": "stadthaus", "entry": "tuer"}
     },
     {
@@ -28,16 +28,16 @@
       "at": [33, 12],
       "prop": "fountain",
       "name": "Marktbrunnen",
-      "text": "Das Becken ist voll. Mit Kronkorken, Laub und einer sehr zufriedenen Gummiente.",
+      "text": "Im Becken sitzt ein Skelett mit Badekappe, bis zur Brust im Laub. Auf seinem Knie eine sehr zufriedene Gummiente.",
       "once": ["xp:10"],
-      "once_text": "Du setzt die Gummiente wieder aufrecht. Niemand hat es gesehen. Du weißt es."
+      "once_text": "Du setzt die Gummiente wieder aufrecht. Das Skelett sagt nichts. Aber es sagt es freundlich."
     },
     {
       "id": "laub0",
       "at": [16, 31],
       "prop": "litter",
       "name": "Laubhaufen",
-      "text": "Laub, Federn, Bescheide.",
+      "text": "Laub, Federn und ein Ohr. Nur eins.",
       "solid": false,
       "dialog": "laub"
     },
@@ -46,7 +46,7 @@
       "at": [20, 35],
       "prop": "litter",
       "name": "Laubhaufen",
-      "text": "Laub, Federn, Bescheide.",
+      "text": "Laub, Federn und ein Hut mit Kopf.",
       "solid": false,
       "dialog": "laub"
     },
@@ -55,7 +55,7 @@
       "at": [27, 33],
       "prop": "litter",
       "name": "Laubhaufen",
-      "text": "Laub, Federn, Bescheide.",
+      "text": "Laub, Federn und Herr Mayer. Er hatte es im Rücken. Jetzt hat er es daneben.",
       "solid": false,
       "dialog": "laub"
     },
@@ -64,7 +64,7 @@
       "at": [31, 27],
       "prop": "litter",
       "name": "Laubhaufen",
-      "text": "Laub, Federn, Bescheide.",
+      "text": "Laub, Federn, zwei linke Füße. Vermutlich ein Tanzpaar.",
       "solid": false,
       "dialog": "laub"
     },
@@ -73,7 +73,7 @@
       "at": [17, 20],
       "prop": "litter",
       "name": "Laubhaufen",
-      "text": "Laub, Federn, Bescheide.",
+      "text": "Laub, Federn und eine Taube, die auch nicht gedacht hätte, dass es so endet.",
       "solid": false,
       "dialog": "laub"
     },
@@ -82,21 +82,21 @@
       "at": [40, 23],
       "prop": "plinth",
       "name": "Sockel",
-      "text": "„Albert Einstein, geboren am 14. März 1879 in Ulm, Bahnhofstraße 20. Umgezogen 1880.“ Darunter eingekratzt: „Wir auch gern.“"
+      "text": "„Albert Einstein, geboren am 14. März 1879 in Ulm. Weggezogen 1880.“ Darunter eingekratzt: „Einziger Überlebender.“"
     },
     {
       "id": "arztschild",
       "at": [40, 36],
       "prop": "sign",
       "name": "Schild",
-      "text": "„Dr. Schupf. Kassenpatienten bitte ausbluten lassen, dann sind Sie gleich dran.“"
+      "text": "„Dr. Schupf. Bitte ausbluten lassen, bevor Sie eintreten, dann geht das Wischen schneller.“"
     },
     {
       "id": "stand_leer",
       "at": [37, 30],
       "prop": "chest",
       "name": "Verlassener Marktstand",
-      "text": "„Bio-Eier, freilaufend.“ Sie sind weit gekommen.",
+      "text": "„Bio-Eier, freilaufend.“ Der Händler ist noch da, unter der Theke. Die Hühner auch, in ihm drin. Sie brüten.",
       "loot": {"maultasche": 1, "pfandbon": 11, "muni_schrot": 2}
     },
     {
@@ -104,16 +104,34 @@
       "at": [35, 9],
       "prop": "mailbox",
       "name": "Briefkasten",
-      "text": "Nächste Leerung: 14.10.2071.",
+      "text": "Nächste Leerung: 14.10.2071. Der Schlitz ist mit einer Hand verstopft. Sie hält einen Liebesbrief. Man hat ihn nicht losgelassen.",
       "loot": {"pfandbon": 5, "muni_klammern": 10},
-      "lock": {"skill": "mechanics", "min": 45, "text": "Postgeheimnis, mit Riegel."}
+      "lock": {"skill": "mechanics", "min": 45, "text": "Die Hand hält von innen fest."}
     },
     {
       "id": "gedenktafel",
       "at": [30, 7],
       "prop": "board",
       "name": "Tafel am Münster",
-      "text": "„Höchster Kirchturm der Welt (1890 bis 2025).“ Die Jahreszahl wurde mehrfach weggekratzt und jedes Mal ordentlich nachgemalt."
+      "text": "„Höchster Kirchturm der Welt (1890 bis 2025).“ Darunter Kerben für jeden, der gesprungen ist. Die Tafel wurde zweimal verlängert."
+    },
+    {
+      "id": "leser",
+      "at": [19, 29],
+      "prop": "corpse",
+      "name": "Leiche mit Zeitung",
+      "text": "Er hat bis zuletzt den Sportteil gelesen. Ulm hat verloren. Man sieht es ihm an.",
+      "solid": false,
+      "loot": {"pfandbon": 4}
+    },
+    {
+      "id": "paar",
+      "at": [33, 16],
+      "prop": "corpse",
+      "name": "Zwei Leichen, Hand in Hand",
+      "text": "Rührend. Bis man sieht, dass die eine der anderen die Uhr abziehen wollte. Es ist fünf vor zwölf.",
+      "solid": false,
+      "loot": {"pfandbon": 7, "wundspray": 1}
     }
   ],
   "units": [

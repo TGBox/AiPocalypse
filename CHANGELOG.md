@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.60.0
+
+- 2026-12-27 (393a384): feat(maps): Leichen mit Geschichten und neue Ortstexte
+
 ## SemVer v0.59.0
 
-- 2026-12-27 (10df596): feat(quests): Tagebuch ohne Amtsdeutsch
+- 2026-12-27 (a4a69b4): feat(quests): Tagebuch ohne Amtsdeutsch
 
 ## SemVer v0.58.0
 

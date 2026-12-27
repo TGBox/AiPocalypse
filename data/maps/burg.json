@@ -12,21 +12,21 @@
       "at": [11, 5],
       "prop": "door",
       "name": "Tür zur Direktion",
-      "text": "„Bitte anklopfen. Bitte nicht zu oft.“"
+      "text": "„Bitte anklopfen. Falls Sie nicht mehr klopfen können, bitte hinten beim Totengräber.“"
     },
     {
       "id": "aushang",
       "at": [8, 8],
       "prop": "board",
       "name": "Aushang",
-      "text": "„Wasserstand: ausreichend. Nachfragen: nicht ausreichend begründet.“ Jemand hat ein Fragezeichen dahinter geritzt. Mit einem Messer."
+      "text": "„Wasser: reicht.“ Jemand hat ein Fragezeichen dahinter geritzt. Mit einem Messer. Es steckt noch, und an ihm hängt ein Zettel: „Suche Mitesser. Bin auch Mitesser.“"
     },
     {
       "id": "aktenschrank",
       "at": [2, 2],
       "prop": "locker",
       "name": "Aktenschrank",
-      "text": "Ordner von 2071 bis heute. Der von heute ist dünner.",
+      "text": "Das Totenbuch der Burg, 2071 bis heute. Der Band von heute ist schon aufgeschlagen.",
       "loot": {"pfandbon": 12, "kaffee": 1}
     },
     {
@@ -34,14 +34,14 @@
       "at": [12, 16],
       "prop": "door",
       "name": "Tür zur Pumpenkammer",
-      "text": "Dahinter hustet etwas. Beide."
+      "text": "Dahinter hustet etwas. Zwei Stimmen. Drin ist nur einer."
     },
     {
       "id": "pumpe",
       "at": [4, 16],
       "prop": "pump",
       "name": "Pumpe Nummer drei",
-      "text": "Nummer eins und zwei sind jetzt Ersatzteile. Das Manometer zeigt auf ein handgemaltes Feld: „Abwarten“.",
+      "text": "Nummer eins und zwei sind jetzt Ersatzteile. Die beiden Huber auch. Das Manometer zeigt auf ein handgemaltes Totenköpfchen.",
       "dialog": "pumpe"
     },
     {
@@ -56,7 +56,7 @@
       "at": [29, 5],
       "prop": "bed",
       "name": "Dein Bett",
-      "text": "Strohsack, Wolldecke, eine Delle in deiner Form. Der einzige Ort, der dich vermisst.",
+      "text": "Strohsack, Wolldecke, eine Delle in deiner Form. An der Wand vier Striche, einer je Vorbesitzer. Für den fünften ist Platz gelassen.",
       "dialog": "bett"
     },
     {
@@ -64,7 +64,7 @@
       "at": [31, 6],
       "prop": "locker",
       "name": "Dein Spind",
-      "text": "Innen klebt eine Postkarte: „Grüße aus Barcelona“. Du kennst niemanden in Barcelona.",
+      "text": "Innen klebt eine Postkarte: „Grüße aus Barcelona“. Du kennst niemanden in Barcelona. Darunter klebt ein Zahn. Den kennst du.",
       "loot": {"vesper": 1, "wundspray": 1, "pfandbon": 6}
     },
     {
@@ -72,7 +72,7 @@
       "at": [21, 15],
       "prop": "fountain",
       "name": "Brunnen",
-      "text": "Trocken. Am Grund liegen Münzen und ein Wunsch in Druckbuchstaben: „WASSER“."
+      "text": "Trocken. Am Grund liegen Münzen, ein Wunsch in Druckbuchstaben, „WASSER“, und jemand, der nachsehen wollte, ob es geholfen hat."
     },
     {
       "id": "tuer_lager",
@@ -86,7 +86,7 @@
       "at": [31, 17],
       "prop": "chest",
       "name": "Lagerausgabe",
-      "text": "Selbstbedienung mit Unterschrift. Die letzte Unterschrift ist ein Kreuz und ein Fettfleck.",
+      "text": "Selbstbedienung. Was der Herr im Regal in der Hand hält, bitte lassen. Er hält es schon lange.",
       "dialog": "lager"
     },
     {
@@ -94,7 +94,7 @@
       "at": [30, 22],
       "prop": "hatch",
       "name": "Einstieg in den Fluchtstollen",
-      "text": "Eine Eisentür im Boden. „Nur im Fluchtfall. Flucht bitte vorher anmelden.“",
+      "text": "Eine Eisentür im Boden. Auf der Innenseite sind Kratzer. Auf der Außenseite steht: „Nicht öffnen, sie beruhigen sich.“",
       "exit": {"map": "stollen", "entry": "burg"}
     },
     {
@@ -106,6 +106,14 @@
       "dialog": "tor",
       "solid": true,
       "opaque": false
+    },
+    {
+      "id": "erwin",
+      "at": [14, 20],
+      "prop": "corpse",
+      "name": "Erwin",
+      "text": "Er liegt hier, bis der Boden weich genug ist. Der Rest von ihm wird noch gesucht. Den Suppentopf will niemand fragen.",
+      "solid": false
     }
   ],
   "units": [

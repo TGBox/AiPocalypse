@@ -13,7 +13,7 @@
       "at": [2, 3],
       "prop": "hatch",
       "name": "Leiter zur Burg",
-      "text": "Dreißig Sprossen nach oben, zurück zu Suppe und Verantwortung.",
+      "text": "Dreißig Sprossen nach oben, zurück zu Suppe und Verantwortung. An der vierten hängt noch eine Hand. Man kann sich gut daran festhalten.",
       "exit": {"map": "burg", "entry": "stollen"}
     },
     {
@@ -21,7 +21,7 @@
       "at": [6, 6],
       "prop": "corpse",
       "name": "Dein Vorgänger",
-      "text": "Er trägt eine Warnweste und hält eine Dienstanweisung vom Jahr 2139. Der Weg war nicht das Ziel.",
+      "text": "Er trägt deine Warnweste, nur mit Bauch. Der Marschbefehl ist von 2139, unten hat er ergänzt: „Bin gleich da. Sehe schon Licht.“ Es war ein Saugroboter.",
       "solid": false,
       "loot": {"wundspray": 2, "muni_klammern": 12, "pfandbon": 9}
     },
@@ -30,14 +30,14 @@
       "at": [11, 4],
       "prop": "sign",
       "name": "Hinweisschild",
-      "text": "„Fluchtweg. Rennen verboten.“"
+      "text": "„Fluchtweg.“ Darunter mit Kreide: „Haha.“ Darunter ein Skelett mit Kreide."
     },
     {
       "id": "kiste_stollen",
       "at": [20, 19],
       "prop": "chest",
       "name": "Notfallkiste",
-      "text": "Plombe von 2070. Der Notfall war pünktlich.",
+      "text": "Plombe von 2070. Der Notfall war pünktlich, der Schlüssel nicht. Er hängt am Skelett daneben, um den Hals. Falscher Schlüssel.",
       "loot": {"besen": 1, "muni_klammern": 16, "vesper": 2, "muni_naegel": 12},
       "lock": {"skill": "mechanics", "min": 35, "text": "Das Schloss klemmt, aus Prinzip."}
     },

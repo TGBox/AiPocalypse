@@ -6,7 +6,17 @@
   "floors": [],
   "entries": {"city": [3, 16], "feind": [23, 15]},
   "exits": [{"rect": [0, 3, 1, 24], "to": "city"}, {"rect": [33, 3, 1, 24], "to": "city"}],
-  "objects": [],
+  "objects": [
+    {
+      "id": "opfer",
+      "at": [15, 12],
+      "prop": "corpse",
+      "name": "Leiche mit Einkaufstasche",
+      "text": "Auf dem Zettel steht: „Milch, Brot, NICHT durch die Hirschstraße.“",
+      "solid": false,
+      "loot": {"pfandbon": 3}
+    }
+  ],
   "units": [],
   "rows": [
     "##################################",
