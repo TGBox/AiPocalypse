@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.24.0
+
+- 2026-12-27 (2ee37af): feat(ui): SprÃ¼che und Schadenszahlen Ã¼ber KÃ¶pfen zeigen
+
 ## SemVer v0.23.0
 
-- 2026-12-27 (643605d): feat(ui): Bedienleiste mit Meldungen und Aktionspunkten bauen
+- 2026-12-27 (12e693f): feat(ui): Bedienleiste mit Meldungen und Aktionspunkten bauen
 
 ## SemVer v0.22.0
 
