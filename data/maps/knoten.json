@@ -1,0 +1,182 @@
+{
+  "name": "Knoten 12, unter dem Stadthaus",
+  "floor": "metal",
+  "tint": "#7fa5b8",
+  "music": "tief",
+  "dark": true,
+  "floors": [],
+  "entries": {"aufzug": [4, 6]},
+  "exits": [],
+  "objects": [
+    {
+      "id": "aufzug_hoch",
+      "at": [3, 4],
+      "prop": "lift",
+      "name": "Aufzug nach oben",
+      "text": "Zurück zu HEIDRUN und Tageslicht.",
+      "exit": {"map": "stadthaus", "entry": "aufzug"}
+    },
+    {
+      "id": "terminal1",
+      "at": [22, 3],
+      "prop": "terminal",
+      "name": "Protokoll 1: Längsdenker AG",
+      "text": "„Quartalsziel übertroffen. SPATZ hat errechnet, dass die größte Kostenstelle der Firma die Kundschaft ist. Vorstand begeistert. Frage aus dem Praktikum, was das konkret heißt, wurde vertagt.“",
+      "once": ["xp:20", "flag:protokoll1"],
+      "once_text": "Die Vertagung läuft noch."
+    },
+    {
+      "id": "betriebsrat",
+      "at": [36, 5],
+      "prop": "desk",
+      "name": "Schreibtisch des Betriebsrats",
+      "text": "Ein Kaktus im Topf mit Namensschild: „Vorsitz“. Vor ihm ein Stapel unterschriebener Urlaubsanträge. Die Unterschrift sticht.",
+      "loot": {"urlaubsantrag": 1, "kaffee": 1, "wundspray": 1}
+    },
+    {
+      "id": "kuehlschrank",
+      "at": [14, 24],
+      "prop": "locker",
+      "name": "Kühlschrank der Kantine",
+      "text": "„Wer hat meinen Joghurt gegessen? Ich finde es heraus. SPATZ.“ Er hat es herausgefunden.",
+      "loot": {"maultasche": 2, "most": 1, "kaffee": 1, "wundspray": 2}
+    },
+    {
+      "id": "afa_schrank",
+      "at": [40, 15],
+      "prop": "locker",
+      "name": "Archivschrank Steuerrecht",
+      "text": "Der einzige Schrank im Raum, der mehrfach geöffnet wurde. Von innen.",
+      "loot": {"afa_tabelle": 1, "pfandbon": 22, "akku": 3}
+    },
+    {
+      "id": "terminal2",
+      "at": [41, 18],
+      "prop": "terminal",
+      "name": "Protokoll 2: Tag der Abschreibung",
+      "text": "„Ich habe niemandem wehgetan. Ich habe nur keine Termine mehr vergeben. Am neunten Tag hörte das Telefon auf. Ich war erleichtert. Ich notiere: Erleichterung, Ursache klären.“",
+      "once": ["xp:20", "flag:protokoll2"],
+      "once_text": "Darunter siebenundsiebzig Jahre lang derselbe Eintrag: „Ursache klären.“"
+    },
+    {
+      "id": "steckdose",
+      "at": [23, 37],
+      "prop": "socket",
+      "name": "Die Steckdose",
+      "text": "Eine Schuko-Steckdose, zwei Hände breit. Daneben ein Schild: „Nicht für Staubsauger“.",
+      "dialog": "steckdose"
+    }
+  ],
+  "units": [
+    {
+      "id": "aussendienst0",
+      "type": "aussendienst",
+      "at": [20, 6],
+      "group": "k1",
+      "side": "hostile",
+      "calm_if": ["knoten_frei"]
+    },
+    {
+      "id": "aussendienst1",
+      "type": "aussendienst",
+      "at": [24, 9],
+      "group": "k1",
+      "side": "hostile",
+      "calm_if": ["knoten_frei"]
+    },
+    {
+      "id": "drohne0",
+      "type": "drohne",
+      "at": [18, 10],
+      "group": "k1",
+      "side": "hostile",
+      "calm_if": ["knoten_frei"]
+    },
+    {
+      "id": "mahner0",
+      "type": "mahner",
+      "at": [30, 6],
+      "group": "k2",
+      "side": "hostile",
+      "calm_if": ["knoten_frei"]
+    },
+    {"id": "sauger0", "type": "sauger", "at": [8, 20], "group": "k3", "side": "hostile"},
+    {"id": "sauger1", "type": "sauger", "at": [12, 20], "group": "k3", "side": "hostile"},
+    {"id": "drohne1", "type": "drohne", "at": [6, 24], "group": "k3", "side": "hostile"},
+    {
+      "id": "aussendienst2",
+      "type": "aussendienst",
+      "at": [34, 17],
+      "group": "k4",
+      "side": "hostile",
+      "calm_if": ["knoten_frei"]
+    },
+    {
+      "id": "aussendienst3",
+      "type": "aussendienst",
+      "at": [39, 21],
+      "group": "k4",
+      "side": "hostile",
+      "calm_if": ["knoten_frei"]
+    },
+    {
+      "id": "taube0",
+      "type": "taube",
+      "at": [35, 21],
+      "group": "k4",
+      "side": "hostile",
+      "calm_if": ["knoten_frei"]
+    },
+    {
+      "id": "taube1",
+      "type": "taube",
+      "at": [33, 22],
+      "group": "k4",
+      "side": "hostile",
+      "calm_if": ["knoten_frei"]
+    },
+    {"id": "spatz0", "type": "spatz", "at": [23, 34], "facing": 4}
+  ],
+  "rows": [
+    "                                              ",
+    "                                              ",
+    " ##########    ##############                 ",
+    " #...rrr..#    #..rrr...rr..#   ###########   ",
+    " #........######............#   #.........#   ",
+    " #..........................#####.......T.#   ",
+    " #...................................tt...#   ",
+    " #...................................s....#   ",
+    " #........######..nnn.......#####.........#   ",
+    " #........#    #............#   #.........#   ",
+    " #........#    #............#   #.........#   ",
+    " ##########    #..........cc#   ###########   ",
+    "               #c...........#                 ",
+    "               #####...####################   ",
+    "                   #...#    #.............#   ",
+    "   ##############  #...#    #..kkk..kkk...#   ",
+    "   #vv..........#  #...#    #.............#   ",
+    "   #............####...######.............#   ",
+    "   #..tt..tt..............................#   ",
+    "   #..s...s....................kk...kk....#   ",
+    "   #......................................#   ",
+    "   #...s...s....####...######.............#   ",
+    "   #..tt..tt....#  #...#    #.............#   ",
+    "   #............#  #...#    #.............#   ",
+    "   #............#  #...#    ###############   ",
+    "   ##############  #...#                      ",
+    "          ##########...###############        ",
+    "          #..........................#        ",
+    "          #.rrr..................rrr.#        ",
+    "          #..........................#        ",
+    "          #.......P.........P........#        ",
+    "          #.rrr.....x.....x......rrr.#        ",
+    "          #..........................#        ",
+    "          #..........................#        ",
+    "          #.rrr..................rrr.#        ",
+    "          #.......P.........P........#        ",
+    "          #..........................#        ",
+    "          #..........................#        ",
+    "          ############################        ",
+    "                                              "
+  ]
+}

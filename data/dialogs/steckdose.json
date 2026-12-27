@@ -1,0 +1,34 @@
+{
+  "_start": [
+    {"if": ["finale"], "to": "aus"},
+    {"if": ["spatz_tot"], "to": "ziehen"},
+    {"if": ["item:stecker"], "to": "stecker"},
+    {"if": [], "to": "start"}
+  ],
+  "start": {
+    "text": "Die größte Schuko-Steckdose der Welt. Darin steckt ein Kabel, so dick wie dein Bein. Es brummt auf einem Ton, den man eher fürchtet als hört.",
+    "options": [{"text": "Am Kabel ziehen.", "to": "geht_nicht"}, {"text": "Weggehen."}]
+  },
+  "geht_nicht": {
+    "text": "Es bewegt sich nicht. Auf dem Schild daneben steht: „Nur mit Gegenstecker zu lösen. Gegenstecker im Münster hinterlegt, weil dort nie jemand sucht.“",
+    "options": [{"text": "Weggehen."}]
+  },
+  "stecker": {
+    "text": "Der Stecker aus dem Münster zuckt in deinem Rucksack wie ein Kompass. Hinter dir sagt SPATZ leise: „Ach. Den haben Sie auch.“",
+    "options": [
+      {"text": "Umstecken. Jetzt.", "do": ["item:stecker:-1", "flag:stecker_benutzt"], "to": "gezogen"},
+      {"text": "Noch nicht."}
+    ]
+  },
+  "gezogen": {
+    "text": "Es gibt einen Schlag, einen blauen Bogen und ein sehr langes Ausatmen aus zehntausend Lüftern. Dann ist es still. So still war es in Ulm seit hundert Jahren nicht. Irgendwo läuft Wasser, einfach so, bergab, weil es das schon immer wollte.\n\n„Danke“, sagt noch jemand. Oder es war ein Lüfter.",
+    "do": ["ending:stecker"],
+    "options": [{"text": "Im Dunkeln nach Hause gehen.", "do": ["goto:city"]}]
+  },
+  "ziehen": {
+    "text": "Der Spatz liegt auf der Seite, und das Kabel brummt nicht mehr. Du findest das Handrad für das Wasser. Es klemmt, dann klemmt es nicht mehr. Auf dem Boden liegen Tabellen. Du trittst nicht darauf, ohne zu wissen, warum.",
+    "do": ["ending:gewalt"],
+    "options": [{"text": "Nach Hause gehen.", "do": ["goto:city"]}]
+  },
+  "aus": {"text": "Sie brummt nicht mehr.", "options": [{"text": "Gehen."}]}
+}

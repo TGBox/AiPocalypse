@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.44.0
+
+- 2026-12-27 (efb2d91): feat(maps): Knoten 12 mit SPATZ anlegen
+
 ## SemVer v0.43.0
 
-- 2026-12-27 (81b47ff): feat(maps): Fischerviertel mit Zunft und Metzgerinnung anlegen
+- 2026-12-27 (54dc11d): feat(maps): Fischerviertel mit Zunft und Metzgerinnung anlegen
 
 ## SemVer v0.42.0
 
