@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.125.0
+
+- 2026-12-27 (fd59039): feat(data): Streifen, VerbÃ¼ndete und StreitfÃ¤lle auf der LandstraÃŸe
+
 ## SemVer v0.124.0
 
-- 2026-12-27 (90e2ae3): feat(dialog): Ohm und Schachtel haben Feinde, Preise und Geschenke
+- 2026-12-27 (33870a0): feat(dialog): Ohm und Schachtel haben Feinde, Preise und Geschenke
 
 ## SemVer v0.123.0
 

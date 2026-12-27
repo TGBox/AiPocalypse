@@ -1,0 +1,16 @@
+{
+  "start": {
+    "text": "Mitten auf der Straße stehen sich vier Leute gegenüber. Zwei tragen Uniform, zwei tragen Gummistiefel, und alle zusammen tragen einen Sarg. Jede Seite zieht an einem Ende. „Verzollt!“, ruft die eine. „Verwandt!“, ruft die andere.",
+    "options": [
+      {"text": "Der Zunft helfen.", "do": ["ambush:grenz_zunft"]},
+      {"text": "Dem Zoll helfen.", "do": ["ambush:grenz_zoll"]},
+      {"text": "Den Sarg aufmachen.", "skill": "speech", "min": 35, "to": "auf"},
+      {"text": "Leise vorbeigehen."}
+    ]
+  },
+  "auf": {
+    "text": "Darin liegt ein alter Mann und schläft. „Endlich“, sagt er. „Ich wollte nur nach Neu-Ulm und hatte keine Lust zu laufen.“ Alle vier sehen sich an. Dann tragen sie ihn hinüber, gemeinsam, weil es jetzt ums Prinzip geht.",
+    "do": ["xp:70", "karma:2", "rep:zunft:6", "rep:freistaat:6"],
+    "options": [{"text": "Gute Reise."}]
+  }
+}

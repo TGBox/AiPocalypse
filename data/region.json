@@ -133,6 +133,122 @@
       "if": ["!finale", "level:5"]
     },
     {
+      "id": "streife_freistaat",
+      "weight": 2,
+      "kind": "fight",
+      "text": "„Halt, Freistaat!“ Drei blaue Uniformen treten hinter einem Heuballen hervor. „Sie stehen auf der Liste. Es ist eine kurze Liste. Wir haben uns auf Sie gefreut.“",
+      "units": ["zoellner", "zoellnerin", "zoellner"],
+      "if": ["!rep:freistaat:-29"]
+    },
+    {
+      "id": "streife_zunft",
+      "weight": 2,
+      "kind": "fight",
+      "text": "Drei Leute in Gummistiefeln steigen aus dem Graben. „Die Schachtel lässt grüßen“, sagt einer. „Mit Gewicht an den Füßen.“",
+      "units": ["zunftwache", "zunftwache", "zunftwache"],
+      "if": ["!rep:zunft:-29"]
+    },
+    {
+      "id": "streife_stecker",
+      "weight": 2,
+      "kind": "fight",
+      "text": "Kapuzen am Wegrand. „Du summst“, sagt eine davon. „Wir ziehen dich jetzt raus.“",
+      "units": ["steckerwache", "steckerwache", "steckerwache"],
+      "if": ["!rep:stecker:-29"]
+    },
+    {
+      "id": "streife_werk",
+      "weight": 2,
+      "kind": "fight",
+      "text": "Der Werkschutz der Längsdenker AG hat die Straße gesperrt. „Sie sind entlassen“, sagt der Vorderste. „Fristlos. Körperlich.“",
+      "units": ["werkschutz", "werkschutz", "werkschutz"],
+      "if": ["!rep:belegschaft:-29"]
+    },
+    {
+      "id": "hilfe_freistaat",
+      "weight": 2,
+      "kind": "fight",
+      "text": "Plünderer springen auf die Straße. Hinter ihnen räuspert sich jemand. „Die Herren haben ihre Leichen nicht angemeldet“, sagt ein Zöllner und zwinkert dir zu. „Es werden ja gleich welche.“",
+      "units": ["pluenderer", "pluenderin", "pluenderer", "pluenderer"],
+      "friends": ["zoellner", "zoellnerin"],
+      "if": ["rep:freistaat:15", "!finale"]
+    },
+    {
+      "id": "hilfe_zunft",
+      "weight": 2,
+      "kind": "fight",
+      "text": "Der Abholdienst versperrt den Weg. Da pfeift es aus dem Schilf. „Lass mal“, sagt eine Stimme. „Den Beruf machen hier schon wir.“",
+      "units": ["aussendienst", "aussendienst", "drohne"],
+      "friends": ["zunftwache", "zunftwache"],
+      "if": ["rep:zunft:15", "!finale"]
+    },
+    {
+      "id": "hilfe_stecker",
+      "weight": 2,
+      "kind": "fight",
+      "text": "Drei Maschinen rollen auf dich zu. Von links kommen zwei Kapuzen und fangen an zu singen. Es ist ein Kinderlied. Sie halten dabei Kabel in den Händen.",
+      "units": ["aussendienst", "sauger", "drohne", "sauger"],
+      "friends": ["steckerwache", "steckerwache"],
+      "if": ["rep:stecker:15", "!finale"]
+    },
+    {
+      "id": "hilfe_werk",
+      "weight": 2,
+      "kind": "fight",
+      "text": "Aastauben überall. Ein Bus ohne Motor hält neben dir. „Wir haben zwar Dienst“, ruft einer, „aber Geflügel ist Pause!“",
+      "units": ["taube", "taube", "taube", "taube", "taube"],
+      "friends": ["werkschutz", "werkschutz"],
+      "if": ["rep:belegschaft:15", "!finale"]
+    },
+    {
+      "id": "grenz_zunft",
+      "weight": 0,
+      "kind": "fight",
+      "text": "„Finger weg vom Onkel!“, rufen die Schiffleute und stellen den Sarg ab. Der Zoll legt an.",
+      "units": ["zoellner", "zoellnerin"],
+      "friends": ["zunftwache", "zunftwache"]
+    },
+    {
+      "id": "grenz_zoll",
+      "weight": 0,
+      "kind": "fight",
+      "text": "„Beschlagnahmt!“, ruft der Zoll und lässt den Sarg fallen. Darin sagt jemand „Au“.",
+      "units": ["zunftwache", "zunftwache"],
+      "friends": ["zoellner", "zoellnerin"]
+    },
+    {
+      "id": "bus_stecker",
+      "weight": 0,
+      "kind": "fight",
+      "text": "„Alle aussteigen, Erlösung!“, rufen die Mönche. Der Werkschutz steigt aus. Erlöst sieht er nicht aus.",
+      "units": ["werkschutz", "werkschutz"],
+      "friends": ["steckerwache", "steckerwache"]
+    },
+    {
+      "id": "bus_werk",
+      "weight": 0,
+      "kind": "fight",
+      "text": "„Wir haben einen FAHRPLAN!“, ruft die Frühschicht. Die Mönche ziehen die Kapuzen tiefer.",
+      "units": ["steckerwache", "steckerwache", "steckerwache"],
+      "friends": ["werkschutz", "werkschutz"]
+    },
+    {
+      "id": "grenzstreit",
+      "weight": 2,
+      "kind": "talk",
+      "dialog": "grenzstreit",
+      "name": "Ein Sarg, zwei Meinungen",
+      "once": true
+    },
+    {
+      "id": "streikposten",
+      "weight": 2,
+      "kind": "talk",
+      "dialog": "streikposten",
+      "name": "Bus ohne Motor",
+      "once": true
+    },
+    {
       "id": "bestattung",
       "weight": 2,
       "kind": "talk",
