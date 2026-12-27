@@ -5,7 +5,15 @@ extends Node2D
 ## apart from the few kinds that blink.
 
 const WALL_HEIGHT: float = 50.0
-const TALL: Array[String] = ["wall", "timber", "white", "gothic", "pillar", "shelf", "server", "vending", "tree", "door", "gate", "portal", "stall", "lift"]
+const HOUSE_HEIGHT: float = 78.0
+const ROOF_STEP: float = 9.0
+## Plaster and roof of the town houses, by map symbol.
+const PLASTER: Dictionary = {
+	"1": [Color(0.70, 0.58, 0.36), Color(0.45, 0.20, 0.13)], "2": [Color(0.58, 0.40, 0.34), Color(0.34, 0.17, 0.13)],
+	"3": [Color(0.50, 0.56, 0.46), Color(0.42, 0.22, 0.14)], "4": [Color(0.46, 0.53, 0.58), Color(0.27, 0.24, 0.25)],
+	"5": [Color(0.72, 0.67, 0.57), Color(0.49, 0.25, 0.15)],
+}
+const TALL: Array[String] = ["house", "brick", "train", "wall", "timber", "white", "gothic", "pillar", "shelf", "server", "vending", "tree", "door", "gate", "portal", "stall", "lift"]
 const ANIMATED: Array[String] = ["candles", "server", "terminal", "socket", "altar", "lamp", "clock", "display", "radio", "ticket"]
 const LIGHTS: Dictionary = {
 	"lamp": Color(1.0, 0.82, 0.5), "candles": Color(1.0, 0.7, 0.35), "terminal": Color(0.4, 1.0, 0.5),
@@ -56,6 +64,9 @@ func _draw() -> void:
 		"wall": _draw_wall(tone)
 		"timber": _draw_timber(tone)
 		"white": _draw_white()
+		"house": _draw_house(tone)
+		"brick": _draw_brick(tone)
+		"train": _draw_train()
 		"gothic": _draw_gothic(tone)
 		"pillar":
 			Painter.box(self, base, Vector2(0.9, 0.9), 5, Color(0.42, 0.40, 0.40))
@@ -165,9 +176,7 @@ func _draw() -> void:
 			draw_rect(Rect2(-18, -52, 36, 22), Painter.OUTLINE)
 			draw_rect(Rect2(-16, -50, 32, 18), Color(0.12, 0.05, 0.04))
 			var red: Color = Color(1.0, 0.25, 0.12, 0.75 + 0.25 * sin(_time * 5.0))
-			draw_rect(Rect2(-7, -47, 2, 12), red)
-			draw_rect(Rect2(0, -47, 8, 2), red)
-			draw_line(Vector2(7, -46), Vector2(3, -35), red, 2.0)
+			draw_string(UiKit.head_font(), Vector2(-16, -34), str(object.get("shows", "17")), HORIZONTAL_ALIGNMENT_CENTER, 32, 18, red)
 		"clock":
 			Painter.box(self, base, Vector2(0.9, 0.5), 60, Color(0.38, 0.26, 0.20))
 			draw_circle(Vector2(-5, -44), 11, Color(0.70, 0.55, 0.20))
@@ -239,6 +248,94 @@ func _draw_timber(tone: float) -> void:
 			draw_line(Painter.face(Vector2.ZERO, on_left, 0.52, 29), Painter.face(Vector2.ZERO, on_left, 0.52, 43), beam, 1.0)
 		else:
 			draw_line(Painter.face(Vector2.ZERO, on_left, 0.0, 3), Painter.face(Vector2.ZERO, on_left, 1.0, 25), beam, 2.0)
+
+
+## Rows of cells between this one and the edge of the house, up to three.
+func _depth() -> int:
+	for ring: int in range(1, 4):
+		for offset: Vector2i in [Vector2i(ring, 0), Vector2i(-ring, 0), Vector2i(0, ring), Vector2i(0, -ring)]:
+			if map.symbol(cell + offset) != map.symbol(cell):
+				return ring - 1
+	return 3
+
+
+func _open_side(on_left: bool) -> bool:
+	return not map.tile(cell + (Vector2i(0, 1) if on_left else Vector2i(1, 0))).get("opaque", false)
+
+
+## Town house: shop windows below, two rows of windows above, a tiled roof in steps.
+func _draw_house(tone: float) -> void:
+	var colors: Array = PLASTER[map.symbol(cell)]
+	var plaster: Color = colors[0]
+	var roof: Color = (colors[1] as Color).darkened(tone * 0.18)
+	var depth: int = _depth()
+	if depth > 0:
+		Painter.box(self, Vector2.ZERO, Vector2.ONE, HOUSE_HEIGHT + depth * ROOF_STEP, roof)
+		for i: int in 2:
+			var top: Vector2 = Vector2(0, -HOUSE_HEIGHT - depth * ROOF_STEP)
+			draw_line(top + Vector2(-12 + i * 8, 3 + i * 6), top + Vector2(4 + i * 8, -9 + i * 6), roof.darkened(0.25), 1.0)
+		if depth == 2 and tone > 0.86:
+			Painter.box(self, Vector2(0, -HOUSE_HEIGHT - depth * ROOF_STEP), Vector2(0.4, 0.4), 16, Color(0.36, 0.22, 0.17))
+		return
+	Painter.box(self, Vector2.ZERO, Vector2.ONE, HOUSE_HEIGHT, plaster.darkened(tone * 0.07))
+	for side: int in 2:
+		var on_left: bool = side == 0
+		if not _open_side(on_left):
+			continue
+		var shade: float = 0.0 if on_left else 0.3
+		var trim: Color = plaster.darkened(0.45 + shade * 0.5)
+		var along: int = cell.x if on_left else cell.y
+		draw_line(Painter.face(Vector2.ZERO, on_left, 0, 27), Painter.face(Vector2.ZERO, on_left, 1, 27), trim, 2.0)
+		draw_line(Painter.face(Vector2.ZERO, on_left, 0, HOUSE_HEIGHT - 2), Painter.face(Vector2.ZERO, on_left, 1, HOUSE_HEIGHT - 2), roof.darkened(shade), 3.0)
+		for floor_height: float in [33.0, 54.0]:
+			if along % 2 == 0:
+				var roll: float = Painter.noise(cell, int(floor_height) + side)
+				var glass: Color = Color(0.93, 0.70, 0.32) if roll > 0.86 else Color(0.09, 0.11, 0.13)
+				Painter.panel(self, Vector2.ZERO, on_left, 0.18, 0.82, floor_height - 1, floor_height + 16, trim)
+				Painter.panel(self, Vector2.ZERO, on_left, 0.25, 0.75, floor_height + 1, floor_height + 14, glass.darkened(shade * 0.6))
+				draw_line(Painter.face(Vector2.ZERO, on_left, 0.5, floor_height), Painter.face(Vector2.ZERO, on_left, 0.5, floor_height + 14), trim, 1.0)
+				if roll < 0.25:
+					draw_line(Painter.face(Vector2.ZERO, on_left, 0.2, floor_height + 3), Painter.face(Vector2.ZERO, on_left, 0.8, floor_height + 12), Color(0.42, 0.31, 0.19).darkened(shade), 3.0)
+		if along % 3 != 0:
+			Painter.panel(self, Vector2.ZERO, on_left, 0.06, 0.94, 4, 21, Color(0.10, 0.12, 0.13))
+			draw_line(Painter.face(Vector2.ZERO, on_left, 0.2, 7), Painter.face(Vector2.ZERO, on_left, 0.6, 18), Color(0.30, 0.35, 0.36), 1.0)
+			var awning: Color = (Color(0.55, 0.20, 0.16) if along % 4 < 2 else Color(0.68, 0.60, 0.42)).darkened(shade)
+			Painter.panel(self, Vector2.ZERO, on_left, 0.0, 1.0, 21, 26, awning)
+		if tone > 0.7:
+			Painter.panel(self, Vector2.ZERO, on_left, 0.1, 0.45, 26, 31, Color(0.46, 0.27, 0.20).darkened(shade))
+
+
+func _draw_brick(tone: float) -> void:
+	var color: Color = Color(0.50, 0.25, 0.18).darkened(tone * 0.1)
+	Painter.box(self, Vector2.ZERO, Vector2.ONE, WALL_HEIGHT + 8, color)
+	for side: int in 2:
+		var on_left: bool = side == 0
+		for row: int in 9:
+			var h: float = 4.0 + row * 6.0
+			draw_line(Painter.face(Vector2.ZERO, on_left, 0, h), Painter.face(Vector2.ZERO, on_left, 1, h), color.darkened(0.36 if on_left else 0.56), 1.0)
+		if (cell.x + cell.y) % 3 == 0:
+			Painter.panel(self, Vector2.ZERO, on_left, 0.25, 0.75, 20, 42, Color(0.62, 0.56, 0.45).darkened(0.0 if on_left else 0.3))
+			Painter.panel(self, Vector2.ZERO, on_left, 0.32, 0.68, 22, 39, Color(0.13, 0.17, 0.20))
+			for t: float in [0.44, 0.56]:
+				draw_line(Painter.face(Vector2.ZERO, on_left, t, 22), Painter.face(Vector2.ZERO, on_left, t, 39), Color(0.35, 0.35, 0.34), 1.0)
+		Painter.panel(self, Vector2.ZERO, on_left, 0.0, 1.0, 51, 55, Color(0.20, 0.36, 0.55).darkened(0.0 if on_left else 0.3))
+
+
+func _draw_train() -> void:
+	var red: Color = Color(0.55, 0.14, 0.11)
+	Painter.box(self, Vector2.ZERO, Vector2.ONE, 8, Color(0.15, 0.14, 0.14))
+	Painter.box(self, Vector2(0, -8), Vector2.ONE, 40, red)
+	Painter.box(self, Vector2(0, -48), Vector2(0.96, 0.96), 4, Color(0.42, 0.42, 0.42))
+	for side: int in 2:
+		var on_left: bool = side == 0
+		if _open_side(on_left):
+			Painter.panel(self, Vector2.ZERO, on_left, 0.0, 1.0, 17, 19, Color(0.80, 0.76, 0.68).darkened(0.0 if on_left else 0.3))
+			if (cell.x + cell.y) % 5 != 0:
+				Painter.panel(self, Vector2.ZERO, on_left, 0.1, 0.9, 25, 41, Color(0.10, 0.12, 0.13))
+			else:
+				Painter.panel(self, Vector2.ZERO, on_left, 0.15, 0.85, 9, 42, Color(0.40, 0.10, 0.08))
+			if Painter.noise(cell, 8) > 0.6:
+				draw_circle(Painter.face(Vector2.ZERO, on_left, 0.5, 30), 3.0, Color(0.78, 0.75, 0.65))
 
 
 func _draw_white() -> void:

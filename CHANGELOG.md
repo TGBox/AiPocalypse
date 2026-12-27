@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.83.0
+
+- 2026-12-27 (e422f9c): feat(world): StadthÃ¤user, Backstein und Zugwaggons zeichnen
+
 ## SemVer v0.82.2
 
-- 2026-12-27 (fe4b995): fix(audio): Schritte treten in den Hintergrund
+- 2026-12-27 (eb88fe4): fix(audio): Schritte treten in den Hintergrund
 
 ## SemVer v0.82.1
 

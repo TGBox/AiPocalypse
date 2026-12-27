@@ -34,6 +34,13 @@ const TILES: Dictionary = {
 	"g": {"solid": true, "prop": "candles"},
 	"v": {"solid": true, "opaque": true, "prop": "vending"},
 	"o": {"solid": true, "cover": 20, "prop": "fountain"},
+	"1": {"solid": true, "opaque": true, "prop": "house"},
+	"2": {"solid": true, "opaque": true, "prop": "house"},
+	"3": {"solid": true, "opaque": true, "prop": "house"},
+	"4": {"solid": true, "opaque": true, "prop": "house"},
+	"5": {"solid": true, "opaque": true, "prop": "house"},
+	"q": {"solid": true, "opaque": true, "prop": "brick"},
+	"z": {"solid": true, "opaque": true, "prop": "train"},
 	"B": {"solid": true, "cover": 20, "prop": "bed"},
 }
 
