@@ -1,0 +1,10 @@
+{
+  "start": {
+    "text": "Der Dackel sieht dich an und nickt. Er wäre mit allem einverstanden.",
+    "options": [
+      {"text": "Guter Hund.", "do": ["bark:wackeldackel:*nickt sehr*"]},
+      {"text": "Bleib hier und pass auf.", "do": ["leave:wackeldackel"]},
+      {"text": "Weiter geht’s."}
+    ]
+  }
+}

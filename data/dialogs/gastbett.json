@@ -1,0 +1,6 @@
+{
+  "start": {
+    "text": "Das Bett ist an den unteren Beinen mit drei Bibeln und einem Telefonbuch unterlegt.",
+    "options": [{"text": "Acht Stunden schlafen.", "price": 6, "do": ["rest:8"]}, {"text": "Lieber nicht."}]
+  }
+}

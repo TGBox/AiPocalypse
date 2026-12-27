@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.43.0
+
+- 2026-12-27 (81b47ff): feat(maps): Fischerviertel mit Zunft und Metzgerinnung anlegen
+
 ## SemVer v0.42.0
 
-- 2026-12-27 (1f0ca6d): feat(maps): Stadthaus mit Empfangsdame HEIDRUN anlegen
+- 2026-12-27 (20215f5): feat(maps): Stadthaus mit Empfangsdame HEIDRUN anlegen
 
 ## SemVer v0.41.0
 

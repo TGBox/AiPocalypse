@@ -1,0 +1,34 @@
+{
+  "_start": [{"if": ["!wirt_kennt"], "to": "start"}, {"if": [], "to": "wieder"}],
+  "start": {
+    "text": "„Willkommen im Schiefen Haus. Wenn du das Gefühl hast umzufallen, dann stehst du richtig.“ Der Wirt lehnt in einem Winkel, den man lernen muss.",
+    "do": ["flag:wirt_kennt"],
+    "options": [
+      {"text": "Was gibt es zu essen?", "do": ["trade:wirt"]},
+      {"text": "Ich suche die Fischerzunft.", "to": "zunft"},
+      {"text": "Was hört man so?", "to": "hoert"},
+      {"text": "Nur kurz festhalten."}
+    ]
+  },
+  "wieder": {
+    "text": "„Dein Teller ist schon mal vorgerutscht.“",
+    "options": [
+      {"text": "Was gibt es zu essen?", "do": ["trade:wirt"]},
+      {"text": "Ein Bett für die Nacht.", "price": 6, "do": ["rest:8"]},
+      {"text": "Was hört man so?", "to": "hoert"},
+      {"text": "Später."}
+    ]
+  },
+  "zunft": {
+    "text": "„Nebenan, das Haus mit dem Fisch und dem Kabel. Frag nach der Schachtel. Sag nicht ‚alte‘ davor. Der Letzte, der das gesagt hat, ist jetzt eine Boje.“",
+    "options": [{"text": "Danke für den Hinweis."}]
+  },
+  "hoert": {
+    "text": "„Die Innung im Metzgerturm nimmt Schutzgeld. In Wurst. Man muss sie essen, während sie zuschauen.“ Er schüttelt sich. „Und oben auf der Bastei will wieder eine fliegen. Alle zweihundert Jahre dasselbe.“",
+    "options": [{"text": "Wer will fliegen?", "to": "fliegen"}, {"text": "Danke."}]
+  },
+  "fliegen": {
+    "text": "„Alba Berblinger. Der Urahn ist 1811 vor dem König in die Donau geplumpst. Die Familie redet seither von ‚Landung‘.“",
+    "options": [{"text": "Das sehe ich mir an."}]
+  }
+}

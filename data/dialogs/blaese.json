@@ -1,0 +1,93 @@
+{
+  "_start": [{"if": ["innung_erledigt"], "to": "weg"}, {"if": [], "to": "start"}],
+  "start": {
+    "text": "Metzgermeister Bläse wischt sein Beil an einer Schürze ab, die davon nicht sauberer wird und das Beil auch nicht. „Kundschaft! Einmal Aufschnitt oder einmal Aufgeschnittenwerden?“",
+    "options": [
+      {"text": "Die Zunft will, dass ihr geht.", "to": "gehen"},
+      {"text": "Was ist in der Wurst?", "to": "wurst"},
+      {"text": "Eine Scheibe, bitte.", "to": "probieren"},
+      {"text": "Ich nehme Sie jetzt auseinander.", "to": "kampf"},
+      {"text": "Ich schau nur."}
+    ]
+  },
+  "probieren": {
+    "text": "Du kaust. Du kaust weiter. Es splittert.\n\n„Nussig, oder?“, fragt Bläse.",
+    "do": ["hurt:4"],
+    "options": [{"text": "Das ist ein Tisch.", "do": ["flag:saegemehl", "xp:20"], "to": "wurst"}, {"text": "Mhm."}]
+  },
+  "wurst": {
+    "text": "„Fleisch!“ Er sagt es zu schnell. Hinter ihm hören vier Gesellen auf zu atmen.",
+    "options": [
+      {"text": "Sägemehl. Ich habe ins Fass geschaut.", "if": ["saegemehl"], "to": "saege"},
+      {"text": "Ich habe Ihr Kassenbuch gelesen.", "if": ["item:kassenbuch"], "to": "buch"},
+      {"text": "Schon gut."}
+    ]
+  },
+  "gehen": {
+    "text": "„Wir gehen nirgends hin. Dieser Turm neigt sich seit siebenhundert Jahren und steht. Wir machen das genauso.“",
+    "options": [
+      {"text": "Sägemehl. Ich habe ins Fass geschaut.", "if": ["saegemehl"], "to": "saege"},
+      {"text": "Ich habe Ihr Kassenbuch gelesen.", "if": ["item:kassenbuch"], "to": "buch"},
+      {
+        "text": "Der Turm fällt heute noch um. Ich bin von der Bauaufsicht.",
+        "skill": "office",
+        "min": 55,
+        "to": "bau"
+      },
+      {"text": "Zweihundert Bons, und ihr zieht um.", "price": 200, "to": "geld"},
+      {"text": "Dann anders.", "to": "kampf"},
+      {"text": "Ich komme wieder."}
+    ]
+  },
+  "saege": {
+    "text": "Bläse wird so weiß wie sein Produkt. „Leiser“, zischt er. Die Gesellen schauen ihre Brote an. Einer hat Tränen in den Augen, vielleicht ein Splitter.",
+    "options": [
+      {
+        "text": "Ihr geht heute, oder ich lese die Rezeptur auf dem Münsterplatz vor.",
+        "skill": "speech",
+        "min": 45,
+        "to": "sieg"
+      },
+      {"text": "Leute, ihr esst seit Jahren Möbel!", "to": "aufstand"},
+      {"text": "Ich behalte es für mich. Für den Moment."}
+    ]
+  },
+  "buch": {
+    "text": "Du liest laut vor. „März: Fleisch, null Kilo. Sägemehl, vierzig. Buche, geräuchert.“ Die Gesellin mit dem Nagelgewehr nimmt langsam die Hand vom Abzug und legt sie auf ihren Bauch.",
+    "options": [{"text": "Der Turm gehört wieder dem Viertel.", "to": "sieg"}]
+  },
+  "aufstand": {
+    "text": "Es dauert einen Moment. Dann legt der erste Geselle sein Beil hin. „Ich hab daraus ein Frühstücksbrettchen gemacht“, sagt er. „Es hat nach Frühstück geschmeckt.“ Die anderen kommen einen Schritt näher zu Bläse. Er kommt einen Schritt näher zur Tür.",
+    "do": ["flag:aufstand", "xp:60"],
+    "options": [{"text": "Ihr wisst, wo der Ausgang ist.", "to": "sieg"}]
+  },
+  "bau": {
+    "text": "Du klopfst gegen die Wand, lauschst und schüttelst den Kopf. Lange. „Drei Komma drei Grad“, sagst du dann. „Zugelassen sind drei Komma zwei.“ Oben fällt ein Steinchen herunter. Der Turm hat Sinn für Dramaturgie.",
+    "options": [{"text": "Sie haben eine Stunde.", "to": "sieg"}]
+  },
+  "geld": {
+    "text": "Er zählt die Bons, beißt hinein und zählt noch einmal. „Damit mach ich in Neu-Ulm eine Schreinerei auf. Ehrliche Arbeit. Die Zutaten hab ich ja.“",
+    "options": [{"text": "Gute Reise.", "to": "sieg"}]
+  },
+  "sieg": {
+    "text": "Sie packen ein: Beile, Fässer und die Schürzen. Beim Hinausgehen streicht Bläse über die Wand. „Der steht nicht wegen uns schief“, sagt er. „Das wollte ich nur mal gesagt haben.“",
+    "do": [
+      "flag:innung_erledigt",
+      "flag:innung_friedlich",
+      "remove:blaese",
+      "remove:metzger",
+      "remove:metzger_gewehr",
+      "xp:120",
+      "karma:4"
+    ],
+    "options": [{"text": "Und weg sind sie."}]
+  },
+  "kampf": {
+    "text": "„Gesellen“, sagt Bläse, „heute gibt es endlich Fleisch.“",
+    "options": [
+      {"text": "Kämpfen.", "do": ["fight:metzger"]},
+      {"text": "Das war ein Scherz unter Kollegen.", "skill": "speech", "min": 50}
+    ]
+  },
+  "weg": {"text": "Hier ist niemand mehr.", "options": [{"text": "Gehen."}]}
+}

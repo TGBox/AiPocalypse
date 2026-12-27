@@ -1,0 +1,36 @@
+{
+  "_start": [{"if": ["grenze_bezahlt"], "to": "offen"}, {"if": [], "to": "start"}],
+  "start": {
+    "text": "„GRENZKONTROLLE“, sagt ein Lautsprecher mit blauweißer Girlande. „Freistaat Bayern. Haben Sie etwas zu verzollen? Meinungen? Käsespätzle?“",
+    "options": [
+      {"text": "Nur mich.", "to": "mich"},
+      {"text": "Ist das nicht alles dasselbe Land?", "to": "dasselbe"},
+      {"text": "Umdrehen."}
+    ]
+  },
+  "dasselbe": {
+    "text": "Die Girlande richtet sich auf. „SAGEN SIE DAS NICHT NOCH EINMAL.“ Irgendwo im Gebüsch klickt etwas.",
+    "options": [{"text": "Umdrehen."}]
+  },
+  "mich": {
+    "text": "„Zweck der Reise?“",
+    "options": [{"text": "Ich möchte Ulm von außen sehen.", "to": "aussen"}, {"text": "Umdrehen."}]
+  },
+  "aussen": {
+    "text": "Lange Pause. „Das ist der häufigste Grund“, sagt der Lautsprecher, viel leiser. „Von hier aus ist es am schönsten. Bleiben Sie, so lange Sie möchten. Aber nicht länger als drei Minuten.“",
+    "do": ["flag:grenze_bezahlt", "xp:30"],
+    "options": [
+      {
+        "text": "Drei Minuten schauen.",
+        "do": [
+          "karma:1",
+          "say:Der Turm, der Fluss, das Licht. Es sieht aus, als wäre nie etwas gewesen. Dann blinkt die Girlande."
+        ]
+      }
+    ]
+  },
+  "offen": {
+    "text": "„Drei Minuten sind um. Kommen Sie gern wieder. Mit Voranmeldung.“",
+    "options": [{"text": "Umdrehen."}]
+  }
+}

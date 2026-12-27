@@ -1,0 +1,189 @@
+{
+  "name": "Fischerviertel",
+  "floor": "cobble",
+  "tint": "#c4a878",
+  "music": "stadt",
+  "floors": [
+    {"rect": [0, 28, 54, 6], "kind": "dirt"},
+    {"rect": [4, 5, 14, 11], "kind": "wood"},
+    {"rect": [23, 5, 14, 12], "kind": "wood"},
+    {"rect": [38, 24, 13, 8], "kind": "stone"}
+  ],
+  "entries": {"city": [4, 21]},
+  "exits": [{"rect": [1, 18, 1, 5], "to": "city"}, {"rect": [53, 18, 1, 8], "to": "city"}],
+  "objects": [
+    {
+      "id": "tuer_wirt",
+      "at": [12, 15],
+      "prop": "door",
+      "name": "Zum Schiefen Haus",
+      "text": "Im Schild steht „Hotel“. Es hängt gerade, das fällt hier auf."
+    },
+    {
+      "id": "gaestebett",
+      "at": [16, 6],
+      "prop": "bed",
+      "name": "Gästebett",
+      "text": "Mit Holzkeilen unter den Beinen, damit man nicht nach Neu-Ulm rollt.",
+      "dialog": "gastbett"
+    },
+    {
+      "id": "tuer_zunft",
+      "at": [29, 16],
+      "prop": "door",
+      "name": "Zunfthaus der Schiffleute",
+      "text": "Über der Tür ein Fisch, darunter ein Kabel. Beides getrocknet."
+    },
+    {
+      "id": "funkgeraet",
+      "at": [34, 7],
+      "prop": "radio",
+      "name": "Funkgerät",
+      "text": "Kurzwelle, Röhren, warm. Es rauscht in mehreren Sprachen.",
+      "dialog": "funk"
+    },
+    {
+      "id": "zunftkiste",
+      "at": [24, 14],
+      "prop": "chest",
+      "name": "Zunfttruhe",
+      "text": "Mit Seilen gesichert und mit Blicken.",
+      "loot": {"muni_schrot": 4, "akku": 3, "pfandbon": 18},
+      "lock": {"skill": "mechanics", "min": 60, "text": "Seemannsknoten aus Stahl."},
+      "karma": -3
+    },
+    {
+      "id": "tuer_turm",
+      "at": [42, 12],
+      "prop": "door",
+      "name": "Metzgerturm",
+      "text": "Der Turm neigt sich um drei Grad. Der Sage nach haben sich darin die Metzger vor Scham in eine Ecke gedrückt. Diese hier schämen sich nicht."
+    },
+    {
+      "id": "wurstfass",
+      "at": [50, 5],
+      "prop": "barrel",
+      "name": "Wurstfass",
+      "text": "Obenauf Wurst. Darunter Sägemehl. Darunter mehr Sägemehl. Ganz unten ein Zettel: „Es tut mir leid.“",
+      "once": ["flag:saegemehl", "xp:25"],
+      "once_text": "Jetzt weißt du, warum die Wurst hier so staubt."
+    },
+    {
+      "id": "buero_blaese",
+      "at": [51, 6],
+      "prop": "locker",
+      "name": "Geldschrank der Innung",
+      "text": "Riecht nach Pökelsalz und Steuerhinterziehung.",
+      "loot": {"pfandbon": 45, "kassenbuch": 1, "fristlose": 1, "muni_schrot": 8},
+      "lock": {"skill": "mechanics", "min": 60, "text": "Zahlenschloss. Die Zahl ist vermutlich ein Gewicht."}
+    },
+    {
+      "id": "flugapparat",
+      "at": [46, 29],
+      "prop": "glider",
+      "name": "Flugapparat Nummer sieben",
+      "text": "Weidenruten, Fahrradketten, Zuversicht. An der Stelle der Tragflächen steckt ein Zettel: „Stoff fehlt“."
+    },
+    {
+      "id": "gedenkstein",
+      "at": [40, 26],
+      "prop": "plinth",
+      "name": "Gedenktafel",
+      "text": "„Hier flog am 31. Mai 1811 der Schneider Albrecht Berblinger, bis zur Donau.“ Jemand hat „bis zur“ unterstrichen."
+    },
+    {
+      "id": "dackelwrack",
+      "at": [8, 25],
+      "prop": "dogwreck",
+      "name": "Wackeldackel, außer Betrieb",
+      "text": "Ein Dackel, hüfthoch, Baujahr 2069, Kunstfell. Der Kopf hängt. Auf dem Halsband steht „WD-40“.",
+      "dialog": "dackelwrack"
+    },
+    {
+      "id": "boot",
+      "at": [15, 33],
+      "prop": "boat",
+      "name": "Ulmer Schachtel",
+      "text": "Ein flaches Holzboot mit Solarzellen aus Joghurtdeckeln. „Bis Wien, einfache Fahrt.“ Niemand hat je nach der Rückfahrt gefragt."
+    },
+    {
+      "id": "angelkiste",
+      "at": [31, 32],
+      "prop": "chest",
+      "name": "Kiste am Steg",
+      "text": "Gefangen heute: drei Meter Kupferkabel, ein Stiefel, noch ein Stiefel. Verschiedene Größen.",
+      "loot": {"muni_klammern": 14, "maultasche": 1, "schrott": 2}
+    },
+    {
+      "id": "grenze",
+      "at": [21, 42],
+      "prop": "sign",
+      "name": "Grenzschild",
+      "text": "„Freistaat Bayern. Sie verlassen jetzt den funktionierenden Teil.“ Beide Seiten der Brücke haben dasselbe Schild.",
+      "dialog": "grenze"
+    }
+  ],
+  "units": [
+    {"id": "wirt0", "type": "wirt", "at": [7, 7]},
+    {"id": "passant0", "type": "passant", "at": [12, 10]},
+    {"id": "passantin0", "type": "passantin", "at": [9, 11]},
+    {"id": "schachtel0", "type": "schachtel", "at": [29, 8]},
+    {"id": "fischer0", "type": "fischer", "at": [26, 12]},
+    {"id": "fischer1", "type": "fischer", "at": [34, 13]},
+    {"id": "blaese0", "type": "blaese", "at": [49, 7], "group": "metzger"},
+    {"id": "metzger0", "type": "metzger", "at": [46, 10], "group": "metzger"},
+    {"id": "metzger1", "type": "metzger", "at": [48, 13], "group": "metzger"},
+    {"id": "metzger_gewehr0", "type": "metzger_gewehr", "at": [51, 10], "group": "metzger"},
+    {"id": "berblinger0", "type": "berblinger", "at": [44, 28]},
+    {"id": "fischer2", "type": "fischer", "at": [22, 31]},
+    {"id": "passant1", "type": "passant", "at": [30, 22]}
+  ],
+  "rows": [
+    "######################################################",
+    "######################################################",
+    "#.....................................................",
+    "#.....................................................",
+    "#.........................................############",
+    "#...HHHHHHHHHHHHHH.....HHHHHHHHHHHHHH.....#.cc......##",
+    "#...Hb...........H.....Hkk.........kH.....#.........##",
+    "#...Hb...........H.....H............H.....#.........##",
+    "#...H.nnnn..sts..H.....H............H.....#...tt....##",
+    "#...H............H.....H............H.....#.........##",
+    "#...H............H.....H....ttt.....H.....#.........##",
+    "#...H.......sts..H.....H............H.....#..x......##",
+    "#...H..sts.......H.....H............H........x......##",
+    "#...H............H.....H............H.....#.........##",
+    "#...H............H.....H............H.....#........c##",
+    "#...HHHHHHHH.HHHHH.....H............H.....#.........##",
+    "#......................HHHHHH.HHHHHHH.....############",
+    "#..................L..................................",
+    "#.....................................L...............",
+    "#.....................................................",
+    "#..T................T.................................",
+    "#...................................T.................",
+    "#...............u.....................................",
+    "#.........aa..........................................",
+    "#.....ww...................u..........xx..........x...",
+    "#....w............................................x...",
+    "#........w............................................",
+    "#....w...........................u....................",
+    "#...........u.........................................",
+    "#.....................................................",
+    "#.................L...........L.......................",
+    "#...........bc..........bb............................",
+    "#.........................c...........................",
+    "#.....................................................",
+    "~~~~~~~~~~~~~~~~~~~~===~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~===~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~===~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~===~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~===~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~===~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~===~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~===~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~f.f~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~===~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~===~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~===~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+  ]
+}

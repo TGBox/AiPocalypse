@@ -1,0 +1,35 @@
+{
+  "_start": [
+    {"if": ["item:dackelherz"], "to": "feder"},
+    {"if": ["quest:dackel:active"], "to": "warten"},
+    {"if": [], "to": "start"}
+  ],
+  "start": {
+    "text": "Ein Wackeldackel, hüfthoch, Kunstfell, Panzerung aus Hutablage. Der Kopf hängt schlaff. Du tippst ihn an. Er nickt nicht. Es ist das Traurigste, was du heute gesehen hast, und du warst schon im Rathaus.",
+    "options": [
+      {"text": "Genauer untersuchen.", "do": ["quest:dackel:active"], "to": "befund"},
+      {"text": "Selbst eine Feder biegen.", "skill": "mechanics", "min": 70, "to": "wach"},
+      {"text": "Weitergehen."}
+    ]
+  },
+  "befund": {
+    "text": "Im Nacken fehlt eine Feder, Typ Schwanenhals. Alles andere ist gut geölt. Auf dem Halsband steht „WD-40“, und auf der Rückseite: „Wer mich findet, gehört mir.“",
+    "options": [{"text": "Ich besorge dir eine Feder."}]
+  },
+  "warten": {
+    "text": "Er wartet. Er kann nicht anders, aber er tut es mit Haltung.",
+    "options": [
+      {"text": "Selbst eine Feder biegen.", "skill": "mechanics", "min": 70, "to": "wach"},
+      {"text": "Bald, Kleiner."}
+    ]
+  },
+  "feder": {
+    "text": "Du hältst die Feder an den Nacken. Sie passt, als hätte sie auf dich gewartet.",
+    "options": [{"text": "Einsetzen.", "do": ["item:dackelherz:-1"], "to": "wach"}]
+  },
+  "wach": {
+    "text": "Klick. Ein Zittern. Dann nickt er. Einmal, würdevoll. Zweimal. Dann hört er nicht mehr auf. Hinter den Lefzen klappt ein Gebiss aus Stanzblech auf. Er ist sehr glücklich.",
+    "do": ["quest:dackel:done", "xp:80", "karma:2"],
+    "options": [{"text": "Komm, WD-40.", "do": ["removeobj:self", "join:wackeldackel"]}]
+  }
+}
