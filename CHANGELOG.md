@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.129.0
+
+- 2026-12-27 (13d21e8): feat(ui): Notizbuchseite fÃ¼r Begleiter mit Vertrauen und Befehl
+
 ## SemVer v0.128.0
 
-- 2026-12-27 (f81a83e): feat(world): Begleiter reden mit, warnen, gehen und lassen sich verarzten
+- 2026-12-27 (0b3a54a): feat(world): Begleiter reden mit, warnen, gehen und lassen sich verarzten
 
 ## SemVer v0.127.0
 

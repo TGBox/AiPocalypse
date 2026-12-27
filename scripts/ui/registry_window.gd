@@ -1,12 +1,12 @@
 class_name RegistryWindow
 extends GameWindow
 
-## Notebook: quests, people met, groups and their opinion, and the chronicle of what happened.
+## Notebook: quests, companions, people met, groups and their opinion, and the chronicle of what happened.
 
 signal rest(hours: int)
 signal tracked
 
-const PAGES: Dictionary = {"quests": "Aufgaben", "people": "Leute", "groups": "Gruppen", "chronicle": "Chronik"}
+const PAGES: Dictionary = {"quests": "Aufgaben", "company": "Begleitung", "people": "Leute", "groups": "Gruppen", "chronicle": "Chronik"}
 const GROUPS: Dictionary = {
 	"davor": "Die Zeit davor", "ende": "Neun Tage", "danach": "Siebenundsiebzig Jahre", "heute": "Ulm heute",
 }
@@ -42,7 +42,7 @@ func show_page(page: String) -> void:
 	UiKit.clear(_tabs)
 	for id: String in PAGES:
 		var tab: Button = UiKit.button(_tab_title(id), show_page.bind(id))
-		tab.custom_minimum_size.x = 170
+		tab.custom_minimum_size.x = 150
 		UiKit.light_up(tab, id == page)
 		_tabs.add_child(tab)
 	(_side.get_parent().get_parent() as Control).visible = page == "quests"
@@ -54,6 +54,8 @@ func _tab_title(page: String) -> String:
 		return "%s (%d)" % [PAGES[page], _state.active_quests().size()]
 	if page == "groups":
 		return PAGES[page]
+	if page == "company":
+		return "%s (%d von %d)" % [PAGES[page], _state.companions.size(), Rules.companion_limit(_state.attribute("presence"))]
 	var people: bool = page == "people"
 	return "%s (%d von %d)" % [PAGES[page], _known(people).size(), _all(people).size()]
 
@@ -80,6 +82,8 @@ func _refresh() -> void:
 			_show_quest(str(_selected.get("quests", "")))
 		"people":
 			_list_people()
+		"company":
+			_list_company()
 		"groups":
 			_list_groups()
 		"chronicle":
@@ -173,6 +177,53 @@ func _show_person(id: String) -> void:
 		words.add_child(UiKit.label("Verstorben.", 22, UiKit.RED))
 	top.add_child(words)
 	_detail.add_child(top)
+
+
+func _list_company() -> void:
+	var present: Array = _state.companions.keys()
+	if present.is_empty():
+		_detail.add_child(_headline("Du gehst allein"))
+		_detail.add_child(UiKit.wrapped("Niemand hält dir den Rücken frei, und niemand sagt dir, was du falsch machst. In Ulm und um Ulm herum gibt es ein paar, die mitkämen. Manche nur, wenn man fragt.", 23))
+		return
+	if not _selected.get("company", "") in present:
+		_selected["company"] = present[0]
+	for id: String in present:
+		_add_line(id, str(Content.unit(id)["name"]), UiKit.GREEN)
+		_list.add_child(Meter.create(Vector2(0, 12), Company.trust(_state, id), Company.TRUST_LIMIT, _trust_color(id)))
+	_show_companion(_selected["company"])
+
+
+func _trust_color(id: String) -> Color:
+	var points: int = Company.trust(_state, id)
+	return UiKit.RED if points <= Company.UNHAPPY else UiKit.GREEN if points >= Company.CLOSE else UiKit.AMBER
+
+
+func _show_companion(id: String) -> void:
+	var words: Dictionary = Company.data(id)
+	var unit: Unit = Unit.from_type(id)
+	Company.prepare(_state, unit)
+	var top: HBoxContainer = UiKit.row(14)
+	var portrait: Portrait = Portrait.new()
+	portrait.custom_minimum_size = Vector2(190, 220)
+	portrait.show_look(unit.look)
+	top.add_child(portrait)
+	var facts: VBoxContainer = UiKit.column(4)
+	facts.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	facts.add_child(_headline(unit.name))
+	facts.add_child(UiKit.wrapped(str(words["about"]), 22))
+	facts.add_child(UiKit.wrapped("Leben %d von %d · Treffsicherheit %d · AP %d" % [mini(int(_state.companions[id]), unit.max_hp), unit.max_hp, unit.skill(), unit.max_ap], 21, UiKit.PAPER))
+	facts.add_child(UiKit.wrapped("Vertrauen %d: %s" % [Company.trust(_state, id), Company.trust_title(_state, id)], 21, _trust_color(id)))
+	top.add_child(facts)
+	_detail.add_child(top)
+	_detail.add_child(UiKit.wrapped("Mag: %s" % words["likes"], 21))
+	_detail.add_child(UiKit.wrapped("Hasst: %s" % words["hates"], 21))
+	_detail.add_child(UiKit.wrapped("Ab %d Vertrauen: +%d Treffsicherheit und +%d AP. Bei 0 ist Schluss." % [Company.CLOSE, Company.CLOSE_SKILL, Company.CLOSE_AP], 20, UiKit.PAPER))
+	var order: Button = UiKit.button("Befehl: %s" % ("Halt dich zurück" if Company.careful(_state, id) else "Greif an"), func() -> void:
+		Company.toggle_order(_state, id)
+		_refresh())
+	order.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	_detail.add_child(order)
+	_detail.add_child(UiKit.wrapped("Wer sich zurückhalten soll, flieht bei weniger als %d %% Leben." % roundi(Company.WOUNDED_SHARE * 100), 20, UiKit.GREEN_DIM))
 
 
 ## Every group with its bar. The middle of the bar means that nobody knows you.
