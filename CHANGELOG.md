@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.5.0
+
+- 2026-12-27 (4059101): feat(map): Karten mit TÃ¼ren, Wegen, Sicht und Deckung lesen
+
 ## SemVer v0.4.0
 
-- 2026-12-27 (8fe1396): feat(map): Hexraster mit Abstand und Umrechnung ergÃ¤nzen
+- 2026-12-27 (a7ec544): feat(map): Hexraster mit Abstand und Umrechnung ergÃ¤nzen
 
 ## SemVer v0.3.0
 
