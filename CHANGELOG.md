@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.112.0
+
+- 2026-12-27 (abe1753): feat(world): Gruppen schieÃŸen, helfen und handeln je nach Ansehen
+
 ## SemVer v0.111.0
 
-- 2026-12-27 (b6f6dd9): feat(core): Ansehen bei vier Gruppen, die sich gegenseitig hassen
+- 2026-12-27 (b0c6981): feat(core): Ansehen bei vier Gruppen, die sich gegenseitig hassen
 
 ## SemVer v0.110.0
 

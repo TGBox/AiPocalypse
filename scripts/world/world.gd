@@ -15,6 +15,7 @@ const WALK_TIME: float = 0.29
 const RUN_TIME: float = 0.17
 const FIGHT_STEP_TIME: float = 0.2
 const NAMED_VICTIM_KARMA: int = -5
+const VICTIM_STANDING: int = -12
 ## Killing these is no loss to anybody.
 const OUTLAWS: Array[String] = ["blaese", "rosi"]
 const EDGE: float = 5.0
@@ -149,7 +150,8 @@ func _spawn(spec: Dictionary) -> void:
 	unit.facing = int(spec.get("facing", 1))
 	unit.group = spec.get("group", type)
 	var calm: bool = spec.has("calm_if") and state.check_all(spec["calm_if"])
-	if spec.get("side", "") == "hostile" and not calm or unit.group in saved["hostile"]:
+	var angry: bool = unit.dialog == "" and state.hated_by(unit.faction)
+	if spec.get("side", "") == "hostile" and not calm or unit.group in saved["hostile"] or angry:
 		unit.side = Unit.Team.HOSTILE
 	if (saved["dead"] as Dictionary).has(unit.id):
 		unit.hp = 0
@@ -314,6 +316,14 @@ func _on_encounter(encounter: Dictionary) -> void:
 	_show_note("Unterwegs", encounter["text"], [{"text": "Kämpfen", "do": ["fight:begegnung"]}, {"text": "Weglaufen", "skill": "survival", "min": 45, "do": ["goto:" + plan]}])
 
 
+## Starts an encounter by name, for example after taking sides in a conversation.
+func _start_encounter(id: String) -> void:
+	for entry: Dictionary in Content.load_file(_city.area)["encounters"]:
+		if entry["id"] == id:
+			_on_encounter(entry)
+			return
+
+
 func _place_strangers(types: Array, middle: Vector2i, friendly: bool) -> void:
 	for index: int in types.size():
 		var unit: Unit = Unit.from_type(str(types[index]))
@@ -348,7 +358,7 @@ func settle_time() -> void:
 		say(str(lines[mini(state.dry_days - 1, 1)]).format({"n": dead, "r": state.residents}), UiKit.RED)
 		if maier_was_alive and state.flags.has("maier_tot"):
 			say(_texts["maier_dead"], UiKit.RED)
-	elif state.day() - 1 == GameState.REAL_WATER_DAYS and not state.flags.has("wasser_fliesst") and not state.flags.has("trocken_gewarnt"):
+	elif state.day() - 1 == GameState.REAL_WATER_DAYS + state.water_bonus and not state.flags.has("wasser_fliesst") and not state.flags.has("trocken_gewarnt"):
 		state.flags["trocken_gewarnt"] = true
 		say(_texts["dry_warning"], UiKit.RED)
 	refresh()
@@ -1154,6 +1164,8 @@ func _run_effect(effect: String) -> void:
 			_join(part[1])
 		"leave":
 			_send_home(part[1])
+		"ambush":
+			_start_encounter(part[1])
 		"remove":
 			_remove_units(part[1])
 		"removeobj":
@@ -1180,7 +1192,7 @@ func _gain(effect: String) -> void:
 	var before: int = state.level()
 	var message: String = state.apply(effect)
 	say(message, UiKit.AMBER if effect.begins_with("quest") else UiKit.GREEN)
-	if message != "" and effect.get_slice(":", 0) in ["quest", "lore"]:
+	if message != "" and effect.get_slice(":", 0) in ["quest", "lore", "rep"]:
 		tracker.tell(message)
 	if state.level() > before:
 		AudioManager.play("level")
@@ -1190,6 +1202,10 @@ func _gain(effect: String) -> void:
 
 func _open_trade(shop: String) -> void:
 	var data: Dictionary = Content.load_file("shops")[shop]
+	state.trading_with = data.get("faction", "")
+	if state.hated_by(state.trading_with):
+		say("Mit dir handelt man hier nicht mehr. Man handelt höchstens noch um dich.", UiKit.RED)
+		return
 	var window: ExchangeWindow = ExchangeWindow.new(data["name"], state, state.shop_stock(shop), true)
 	window.changed.connect(_state_changed)
 	open_window(window)
@@ -1499,6 +1515,8 @@ func _kill(unit: Unit, killer: Unit, brutal: bool) -> void:
 		state.map_state()["dead"][unit.id] = [unit.cell.x, unit.cell.y]
 		if killer.side == Unit.Team.PARTY:
 			state.count_kill(unit.type)
+			if unit.faction != "":
+				_gain("rep:%s:%d" % [unit.faction, VICTIM_STANDING])
 		if unit.dialog != "":
 			state.flags[unit.type + "_tot"] = true
 		if unit.dialog != "" and not unit.is_machine and not unit.type in OUTLAWS:
