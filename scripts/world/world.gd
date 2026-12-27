@@ -1,0 +1,1366 @@
+class_name World
+extends Control
+
+## Runs one game: exploring, talking, fighting, travelling. Connects the plain
+## simulation in scripts/core with picture and panels.
+
+signal ended(slides: Array)
+signal died(title: String, text: String)
+signal menu_requested
+signal reload_requested
+
+enum Mode { EXPLORE, WALKING, BUSY, COMBAT, WINDOW, CITY }
+
+const WALK_TIME: float = 0.29
+const RUN_TIME: float = 0.17
+const FIGHT_STEP_TIME: float = 0.2
+const ENCOUNTER_MAP: String = "gasse"
+const NAMED_VICTIM_KARMA: int = -5
+const EDGE: float = 5.0
+
+var state: GameState = null
+var map: HexMap = null
+var hero: Unit = null
+var units: Array[Unit] = []
+var battle: Battle = null
+var mode: Mode = Mode.BUSY
+var armed: bool = false
+var attack_mode: String = "single"
+var sneaking: bool = false
+var floats: FloatLayer = null
+
+var _texts: Dictionary = Content.texts()
+var _dialog: Dictionary = {}
+var _speaker: String = ""
+var _speaker_look: Dictionary = {}
+var _dialog_object: Dictionary = {}
+var _redirect: Vector2i = Vector2i(-1, -1)
+var _hover: Vector2i = Vector2i(-1, -1)
+var _city: CityMap = null
+var _city_target: String = ""
+var _watched: int = -1
+var _idle_time: float = 0.0
+var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
+
+@onready var view: WorldView = $View
+@onready var windows: Control = $Windows
+@onready var bar: InterfaceBar = $Bar
+@onready var dialog_panel: DialogPanel = $Dialog
+
+
+func _ready() -> void:
+	_rng.randomize()
+	floats = FloatLayer.new(view)
+	view.add_sibling(floats)
+	bar.action.connect(_on_action)
+	dialog_panel.chosen.connect(_on_option)
+	dialog_panel.hide()
+
+
+func begin(new_state: GameState) -> void:
+	state = new_state
+	enter_map(state.map_id, state.cell)
+	say("Rechtsklick auf Personen und Dinge zeigt, was du mit ihnen tun kannst.", UiKit.AMBER)
+
+
+func say(text: String, color: Color = UiKit.GREEN) -> void:
+	bar.say(text, color)
+
+
+# --- Maps ---------------------------------------------------------------------
+
+func entry_cell(map_id: String, entry: String) -> Vector2i:
+	return HexMap.to_cell(Content.map(map_id)["entries"][entry])
+
+
+func enter_map(map_id: String, cell: Vector2i) -> void:
+	battle = null
+	armed = false
+	state.map_id = map_id
+	map = HexMap.new(map_id, Content.map(map_id).duplicate(true))
+	state.cell = cell
+	units.clear()
+	_restore_objects()
+	hero = state.make_hero_unit()
+	units.append(hero)
+	for raw: Variant in map.def.get("units", []):
+		_spawn(raw as Dictionary)
+	_place_companions()
+	view.show_map(map, units)
+	view.center_on(Vector2(cell), true)
+	view.reveal_around(hero)
+	floats.clear()
+	bar.show()
+	AudioManager.play_music(str(map.def.get("music", "stadt")))
+	mode = Mode.EXPLORE
+	say(str(map.def["name"]) + ".", UiKit.AMBER)
+	refresh()
+	if map_id == GameState.START_MAP and state.flags.has("finale"):
+		_come_home()
+
+
+func _restore_objects() -> void:
+	var saved: Dictionary = state.map_state()
+	for object: Dictionary in map.objects.duplicate():
+		var id: String = object["id"]
+		if id in saved["gone"]:
+			map.remove_object(object)
+		elif id in saved["open"]:
+			map.set_open(object, true)
+
+
+func _spawn(spec: Dictionary) -> void:
+	var type: String = spec["type"]
+	var saved: Dictionary = state.map_state()
+	if spec["id"] in saved["gone"] or state.companions.has(type) or state.flags.has(type + "_tot") and not (saved["dead"] as Dictionary).has(spec["id"]):
+		return
+	var unit: Unit = Unit.from_type(type)
+	unit.id = spec["id"]
+	unit.cell = HexMap.to_cell(spec["at"])
+	unit.home = unit.cell
+	unit.facing = int(spec.get("facing", 1))
+	unit.group = spec.get("group", type)
+	var calm: bool = spec.has("calm_if") and state.check_all(spec["calm_if"])
+	if spec.get("side", "") == "hostile" and not calm or unit.group in saved["hostile"]:
+		unit.side = Unit.Team.HOSTILE
+	if (saved["dead"] as Dictionary).has(unit.id):
+		unit.hp = 0
+		unit.cell = HexMap.to_cell(saved["dead"][unit.id])
+	units.append(unit)
+
+
+func _place_companions() -> void:
+	for id: String in state.companions:
+		units.append(_make_companion(id))
+
+
+func _make_companion(id: String) -> Unit:
+	var unit: Unit = Unit.from_type(id)
+	unit.id = id
+	unit.side = Unit.Team.PARTY
+	unit.max_hp += 6 * (state.level() - 1)
+	unit.guns += 3 * (state.level() - 1)
+	unit.melee = unit.guns
+	unit.hp = clampi(int(state.companions[id]), 1, unit.max_hp)
+	unit.wanders = false
+	unit.cell = map.free_cell_near(hero.cell, occupied())
+	return unit
+
+
+func occupied() -> Array[Vector2i]:
+	var out: Array[Vector2i] = []
+	for unit: Unit in units:
+		if unit.alive():
+			out.append(unit.cell)
+	return out
+
+
+func unit_at(cell: Vector2i) -> Unit:
+	var body: Unit = null
+	for unit: Unit in units:
+		if unit.cell == cell:
+			if unit.alive():
+				return unit
+			body = unit
+	return body
+
+
+func find_unit(type: String) -> Unit:
+	for unit: Unit in units:
+		if unit.type == type:
+			return unit
+	return null
+
+
+func leave_through(target: Dictionary) -> void:
+	_store_party()
+	if target.has("flag") and not state.flags.has(target["flag"]):
+		state.flags[target["flag"]] = true
+		say(state.apply("quest:stollen:done"))
+		_gain("xp:60")
+		var start: Array = Content.load_file("city")["stollen_exit"]
+		state.city_position = Vector2(float(start[0]), float(start[1]))
+	if target.get("to", "") == "city":
+		open_city()
+	else:
+		_travel_to(target["map"], target["entry"])
+
+
+func _travel_to(map_id: String, entry: String) -> void:
+	enter_map(map_id, entry_cell(map_id, entry))
+	_autosave()
+
+
+func _autosave() -> void:
+	if map.id != ENCOUNTER_MAP:
+		SaveStore.write(0, state)
+
+
+func _store_party() -> void:
+	state.store_hero_unit(hero)
+	for unit: Unit in units:
+		if unit.side == Unit.Team.PARTY and not unit.is_hero and unit.alive():
+			state.companions[unit.id] = unit.hp
+
+
+# --- City ---------------------------------------------------------------------
+
+func open_city() -> void:
+	mode = Mode.CITY
+	floats.clear()
+	floats.hint = ""
+	bar.hide()
+	if map.id != ENCOUNTER_MAP and map.id != "stollen":
+		for place: String in Content.load_file("city")["places"]:
+			if _place_of(map.id) == place:
+				state.city_position = CityMap.place_position(place)
+	AudioManager.play_music("stadt")
+	_city = CityMap.new(state, state.city_position)
+	_city.arrived.connect(_on_city_arrived)
+	_city.interrupted.connect(_on_encounter)
+	windows.add_child(_city)
+	if _city_target != "" and map.id == ENCOUNTER_MAP:
+		_city.go_to(_city_target)
+	_city_target = ""
+
+
+func _place_of(map_id: String) -> String:
+	return {"muenster": "platz", "stadthaus": "platz", "knoten": "platz"}.get(map_id, map_id)
+
+
+func _close_city() -> void:
+	if _city != null:
+		state.city_position = _city.marker()
+		_city_target = _city.target()
+		_city.queue_free()
+		_city = null
+	settle_time()
+
+
+func _on_city_arrived(place: String) -> void:
+	_close_city()
+	_city_target = ""
+	state.place = place
+	var data: Dictionary = Content.load_file("city")["places"][place]
+	_travel_to(data["map"], data["entry"])
+
+
+func _on_encounter(encounter: Dictionary) -> void:
+	if encounter["kind"] == "talk":
+		state.flags["traf_" + str(encounter["id"])] = true
+		var look: Dictionary = Content.unit(str(encounter["dialog"])).get("look", {})
+		start_dialog(encounter["dialog"], encounter["name"], look, {})
+		return
+	_close_city()
+	state.maps.erase(ENCOUNTER_MAP)
+	enter_map(ENCOUNTER_MAP, entry_cell(ENCOUNTER_MAP, "city"))
+	var middle: Vector2i = entry_cell(ENCOUNTER_MAP, "feind")
+	var index: int = 0
+	for type: Variant in encounter["units"]:
+		var unit: Unit = Unit.from_type(str(type))
+		unit.id = "begegnung%d" % index
+		unit.group = "begegnung"
+		unit.side = Unit.Team.HOSTILE
+		var spread: Vector2i = Vector2i(_rng.randi_range(-3, 2), _rng.randi_range(-4, 4))
+		unit.cell = map.free_cell_near(middle + spread, occupied())
+		unit.home = unit.cell
+		units.append(unit)
+		view.add_unit(unit)
+		index += 1
+	say(encounter["text"], UiKit.AMBER)
+	_show_note("Unterwegs", encounter["text"], [{"text": "Kämpfen", "do": ["fight:begegnung"]}, {"text": "Weglaufen", "skill": "survival", "min": 45, "do": ["goto:city"]}])
+
+
+# --- Time ---------------------------------------------------------------------
+
+func advance_time(minutes: int) -> void:
+	state.minutes += minutes
+	settle_time()
+
+
+## Collects what the passing time has done to the people in the fortress.
+func settle_time() -> void:
+	var maier_was_alive: bool = not state.flags.has("maier_tot")
+	var dead: int = state.pass_time(0)
+	if dead > 0:
+		var lines: Array = _texts["dry"]
+		say(str(lines[mini(state.dry_days - 1, 1)]).format({"n": dead, "r": state.residents}), UiKit.RED)
+		if maier_was_alive and state.flags.has("maier_tot"):
+			say(_texts["maier_dead"], UiKit.RED)
+	elif state.day() - 1 == GameState.REAL_WATER_DAYS and not state.flags.has("wasser_fliesst") and not state.flags.has("trocken_gewarnt"):
+		state.flags["trocken_gewarnt"] = true
+		say(_texts["dry_warning"], UiKit.RED)
+	refresh()
+
+
+func rest(hours: int) -> void:
+	_store_party()
+	advance_time(hours * 60)
+	state.heal(ceili(state.max_hp() * minf(1.0, hours / 8.0)))
+	for id: String in state.companions:
+		state.companions[id] = 999
+	for unit: Unit in units:
+		if unit.side == Unit.Team.PARTY and not unit.is_hero:
+			unit.hp = unit.max_hp
+	state.update_hero_unit(hero)
+	say("Du rastest %d %s. Es ist %s." % [hours, "Stunde" if hours == 1 else "Stunden", state.clock_text()])
+	refresh()
+
+
+# --- Every frame --------------------------------------------------------------
+
+func refresh() -> void:
+	if hero == null or state == null:
+		return
+	var hero_turn: bool = battle != null and mode == Mode.COMBAT
+	bar.refresh(hero, state, attack_label(), battle != null, hero_turn, armed)
+	view.set_ambience(state.hour())
+	view.threats = battle.enemies_of(hero) if battle != null else ([] as Array[Unit])
+	for unit: Unit in units:
+		var unit_view: UnitView = view.view_of(unit)
+		if unit_view != null:
+			unit_view.selected = battle != null and not battle.finished() and battle.active() == unit
+
+
+func attack_label() -> String:
+	match attack_mode:
+		"aimed":
+			return "Gezielt  AP %d" % Battle.attack_cost(hero, "torso", false)
+		"burst":
+			return "Dauerfeuer  AP %d" % Battle.attack_cost(hero, "", true)
+	return "Einzeln  AP %d" % Battle.attack_cost(hero, "", false)
+
+
+func _process(delta: float) -> void:
+	if state == null or map == null or mode in [Mode.CITY, Mode.WINDOW]:
+		floats.hint = ""
+		return
+	_scroll(delta)
+	_update_hover()
+	if mode == Mode.EXPLORE:
+		_idle_time += delta
+		if _idle_time > 1.1:
+			_idle_time = 0.0
+			_idle()
+
+
+func _scroll(delta: float) -> void:
+	var direction: Vector2 = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+	var mouse: Vector2 = get_viewport().get_mouse_position()
+	if DisplayServer.window_is_focused() and Rect2(Vector2.ZERO, size).has_point(mouse):
+		if mouse.x < EDGE:
+			direction.x -= 1.0
+		elif mouse.x > size.x - EDGE:
+			direction.x += 1.0
+		if mouse.y < EDGE:
+			direction.y -= 1.0
+		elif mouse.y > size.y - EDGE:
+			direction.y += 1.0
+	if not direction.is_zero_approx():
+		view.scroll(direction * 620.0 * delta)
+
+
+func _update_hover() -> void:
+	var mouse: Vector2 = view.get_local_mouse_position()
+	if not Rect2(Vector2.ZERO, view.size).has_point(mouse):
+		floats.hint = ""
+		view.hover = Vector2i(-1, -1)
+		return
+	var cell: Vector2i = view.pick(mouse)
+	floats.hint = hint_for(cell)
+	if cell == _hover and mode != Mode.COMBAT:
+		return
+	_hover = cell
+	view.hover = cell
+	view.route.clear()
+	if mode == Mode.COMBAT and unit_at(cell) == null and not armed:
+		view.route = map.path(hero.cell, cell, occupied())
+		view.route_affordable = floori(float(hero.ap) / hero.step_cost())
+
+
+func hint_for(cell: Vector2i) -> String:
+	var unit: Unit = unit_at(cell)
+	if unit != null and unit.alive() and not unit.is_hero:
+		var condition: String = _condition(unit)
+		if battle != null and (unit.side == Unit.Team.HOSTILE or armed) and mode == Mode.COMBAT:
+			var burst: bool = attack_mode == "burst"
+			var reason: String = battle.why_not(hero, unit, "", burst)
+			if reason != "":
+				return "%s, %s: %s" % [unit.name, condition, reason]
+			return "%s, %s: %d %%" % [unit.name, condition, battle.chance(hero, unit, "", burst)]
+		return unit.name if unit.side != Unit.Team.HOSTILE else "%s, %s" % [unit.name, condition]
+	if unit != null and not unit.is_hero:
+		return unit.name + " (tot)" if not unit.is_machine else unit.name + " (Schrott)"
+	var object: Dictionary = map.object_at(cell)
+	if not object.is_empty():
+		return str(object.get("name", ""))
+	if not map.exit_at(cell).is_empty():
+		return "Zum Stadtplan"
+	if mode == Mode.COMBAT and not armed and not view.route.is_empty():
+		return "%d AP" % (view.route.size() * hero.step_cost())
+	return ""
+
+
+func _condition(unit: Unit) -> String:
+	var share: float = float(unit.hp) / unit.max_hp
+	if share >= 0.99:
+		return "unverletzt"
+	if share > 0.6:
+		return "angekratzt" if not unit.is_machine else "verbeult"
+	return "verwundet" if share > 0.3 else "am Ende"
+
+
+## People mumble and wander. Hostile ones look out for the hero.
+func _idle() -> void:
+	if _look_for_trouble():
+		return
+	for unit: Unit in units:
+		if not unit.alive() or unit.is_hero or unit.side == Unit.Team.HOSTILE:
+			continue
+		var distance: int = HexGrid.distance(unit.cell, hero.cell)
+		if not unit.barks.is_empty() and distance < 12 and _rng.randf() < 0.035:
+			floats.add(unit, str(unit.barks[_rng.randi_range(0, unit.barks.size() - 1)]))
+		if unit.side == Unit.Team.PARTY:
+			if distance > 3:
+				_step_towards(unit, hero.cell)
+		elif unit.wanders and _rng.randf() < 0.22:
+			var goal: Vector2i = unit.cell + HexGrid.DIRECTIONS[_rng.randi_range(0, 5)]
+			if HexGrid.distance(goal, unit.home) <= 4 and not map.blocked(goal) and not goal in occupied() and map.object_at(goal).is_empty():
+				_glide(unit, goal, WALK_TIME * 1.4)
+
+
+func _step_towards(unit: Unit, goal: Vector2i) -> void:
+	var route: Array[Vector2i] = map.path_beside(unit.cell, goal, occupied())
+	if not route.is_empty() and not route[0] in occupied():
+		_glide(unit, route[0], WALK_TIME)
+
+
+func _look_for_trouble() -> bool:
+	var spotted: Unit = null
+	for unit: Unit in units:
+		if unit.side != Unit.Team.HOSTILE or not unit.alive():
+			continue
+		var reach: int = Rules.spot_distance(unit.perception, sneaking, state.skill("sneak"))
+		if HexGrid.distance(unit.cell, hero.cell) <= reach and map.sees(unit.cell, hero.cell):
+			spotted = unit
+			break
+	if spotted == null:
+		return false
+	if not spotted.barks.is_empty():
+		floats.add(spotted, str(spotted.barks[0]), UiKit.RED)
+	start_battle(spotted.group, null if sneaking else spotted)
+	return true
+
+
+# --- Input --------------------------------------------------------------------
+
+func _unhandled_input(event: InputEvent) -> void:
+	if state == null or mode in [Mode.CITY, Mode.WINDOW]:
+		return
+	if event is InputEventMouseButton and event.pressed:
+		if event.position.y > view.size.y:
+			return
+		var cell: Vector2i = view.pick(event.position)
+		if event.button_index == MOUSE_BUTTON_LEFT:
+			click(cell, event.double_click or event.shift_pressed)
+		elif event.button_index == MOUSE_BUTTON_RIGHT:
+			_right_click(cell, event.position)
+	elif event is InputEventKey and event.pressed and not event.echo:
+		_key((event as InputEventKey).keycode)
+
+
+func _key(code: Key) -> void:
+	var actions: Dictionary = {
+		KEY_I: "inventory", KEY_C: "character", KEY_R: "registry", KEY_S: "sneak", KEY_A: "combat",
+		KEY_ESCAPE: "menu", KEY_SPACE: "weapon", KEY_F: "mode", KEY_Q: "swap", KEY_L: "reload",
+		KEY_ENTER: "end_turn", KEY_KP_ENTER: "end_turn", KEY_F6: "quicksave", KEY_F7: "quickload", KEY_HOME: "center",
+		KEY_TAB: "next_enemy",
+	}
+	if actions.has(code):
+		_on_action(actions[code])
+
+
+func click(cell: Vector2i, run: bool = false) -> void:
+	match mode:
+		Mode.WALKING:
+			_redirect = cell
+		Mode.EXPLORE:
+			_explore_click(cell, run)
+		Mode.COMBAT:
+			_combat_click(cell)
+
+
+func _right_click(cell: Vector2i, at: Vector2) -> void:
+	if armed:
+		armed = false
+		refresh()
+		return
+	if not mode in [Mode.EXPLORE, Mode.COMBAT]:
+		return
+	var actions: Array[Dictionary] = []
+	var unit: Unit = unit_at(cell)
+	var object: Dictionary = map.object_at(cell)
+	var title: String = ""
+	if unit != null and not unit.is_hero:
+		title = unit.name
+		actions.append({"id": "look", "text": "Ansehen"})
+		if not unit.alive():
+			actions.append({"id": "use", "text": "Durchsuchen"})
+		else:
+			if unit.dialog != "" and mode == Mode.EXPLORE and unit.side != Unit.Team.HOSTILE:
+				actions.append({"id": "use", "text": "Reden"})
+			if unit.side != Unit.Team.PARTY:
+				actions.append({"id": "attack", "text": "Angreifen"})
+	elif not object.is_empty():
+		title = object.get("name", "")
+		actions.append({"id": "look", "text": "Ansehen"})
+		if mode == Mode.EXPLORE:
+			actions.append({"id": "use", "text": "Benutzen"})
+	if actions.is_empty():
+		if battle != null:
+			armed = true
+			refresh()
+		return
+	var menu: ActionMenu = ActionMenu.new(title, actions, at)
+	menu.picked.connect(func(id: String) -> void: _menu_action(id, cell))
+	windows.add_child(menu)
+
+
+func _menu_action(id: String, cell: Vector2i) -> void:
+	var unit: Unit = unit_at(cell)
+	match id:
+		"look":
+			if unit != null and not unit.is_hero:
+				say("%s, %s. %s" % [unit.name, _condition(unit) if unit.alive() else "erledigt", _weapon_note(unit)])
+			else:
+				say(str(map.object_at(cell).get("text", "")))
+		"use":
+			click(cell)
+		"attack":
+			if mode == Mode.EXPLORE:
+				_attack_from_peace(unit)
+			else:
+				_combat_attack(unit)
+
+
+func _weapon_note(unit: Unit) -> String:
+	if not unit.alive() or unit.weapon.get("natural", false):
+		return ""
+	return "Trägt: %s." % unit.weapon["name"]
+
+
+# --- Exploring ----------------------------------------------------------------
+
+func _explore_click(cell: Vector2i, run: bool) -> void:
+	var target: Vector2i = cell
+	while target.x >= 0:
+		_redirect = Vector2i(-1, -1)
+		await _go_and_use(target, run)
+		target = _redirect if mode == Mode.EXPLORE else Vector2i(-1, -1)
+	_redirect = Vector2i(-1, -1)
+
+
+func _go_and_use(cell: Vector2i, run: bool) -> void:
+	var unit: Unit = unit_at(cell)
+	var object: Dictionary = map.object_at(cell)
+	if unit != null and not unit.is_hero:
+		if armed and unit.alive() and unit.side != Unit.Team.PARTY:
+			_attack_from_peace(unit)
+		elif await walk_beside(cell, run):
+			hero.face(cell)
+			_meet(unit)
+	elif not object.is_empty() and (map.blocked(cell) or not map.is_door(object)):
+		if await walk_beside(cell, run):
+			hero.face(cell)
+			use_object(object)
+	else:
+		await walk(map.path(hero.cell, cell, occupied()), run)
+
+
+func _meet(unit: Unit) -> void:
+	if not unit.alive():
+		_search_body(unit)
+	elif unit.side == Unit.Team.HOSTILE:
+		_attack_from_peace(unit)
+	elif unit.dialog != "":
+		unit.face(hero.cell)
+		start_dialog(unit.dialog, unit.name, unit.look, {})
+	elif not unit.barks.is_empty():
+		floats.add(unit, str(unit.barks[_rng.randi_range(0, unit.barks.size() - 1)]))
+
+
+func walk_beside(cell: Vector2i, run: bool) -> bool:
+	if HexGrid.distance(hero.cell, cell) <= 1:
+		return true
+	var route: Array[Vector2i] = map.path_beside(hero.cell, cell, occupied())
+	if route.is_empty():
+		say("Da kommst du nicht hin.")
+		return false
+	return await walk(route, run)
+
+
+## True if the end was reached. A new click, an exit or a fight stops the walk.
+func walk(route: Array[Vector2i], run: bool) -> bool:
+	if route.is_empty():
+		return false
+	if state.overloaded():
+		say("Du trägst zu viel. Jeder Schritt wird zur Beschwerde.", UiKit.RED)
+		run = false
+	mode = Mode.WALKING
+	var duration: float = RUN_TIME if run and not sneaking else WALK_TIME
+	for cell: Vector2i in route:
+		if cell in occupied():
+			break
+		_open_if_door(cell)
+		await _glide(hero, cell, duration)
+		state.cell = hero.cell
+		view.center_on(Vector2(hero.cell))
+		_companions_follow()
+		mode = Mode.EXPLORE
+		if _look_for_trouble():
+			return false
+		var zone: Dictionary = map.exit_at(cell)
+		if not zone.is_empty():
+			leave_through(zone)
+			return false
+		if _redirect.x >= 0:
+			return false
+		mode = Mode.WALKING
+	mode = Mode.EXPLORE
+	return hero.cell == route[route.size() - 1]
+
+
+func _companions_follow() -> void:
+	for unit: Unit in units:
+		if unit.side == Unit.Team.PARTY and not unit.is_hero and unit.alive() and HexGrid.distance(unit.cell, hero.cell) > 2:
+			_step_towards(unit, hero.cell)
+
+
+func _open_if_door(cell: Vector2i) -> void:
+	var object: Dictionary = map.object_at(cell)
+	if map.is_door(object) and not object.get("open", false):
+		_open_object(object)
+
+
+func _open_object(object: Dictionary) -> void:
+	map.set_open(object, true)
+	state.map_state()["open"].append(object["id"])
+	view.refresh_prop(HexMap.to_cell(object["at"]))
+	AudioManager.play("open")
+
+
+func _glide(unit: Unit, cell: Vector2i, duration: float) -> void:
+	unit.face(cell)
+	unit.cell = cell
+	var unit_view: UnitView = view.view_of(unit)
+	if unit_view == null:
+		return
+	unit_view.walking = true
+	var tween: Tween = unit_view.create_tween()
+	tween.tween_property(unit_view, "position", HexGrid.to_pixel(Vector2(cell)), duration)
+	if unit.is_hero:
+		AudioManager.play("step")
+		tween.parallel().tween_callback(view.reveal_around.bind(unit)).set_delay(duration * 0.5)
+	await tween.finished
+	if is_instance_valid(unit_view):
+		unit_view.walking = false
+	if unit.is_hero:
+		view.reveal_around(unit)
+
+
+# --- Objects ------------------------------------------------------------------
+
+func use_object(object: Dictionary) -> void:
+	var saved: Dictionary = state.map_state()
+	if object.has("lock") and not object["id"] in saved["open"]:
+		if not _try_lock(object):
+			return
+		if map.is_door(object):
+			return
+	if object.has("exit"):
+		leave_through(object["exit"])
+	elif object.has("dialog"):
+		start_dialog(object["dialog"], object["name"], {}, object)
+	elif object.has("loot"):
+		say(str(object["text"]))
+		_open_loot(object["id"], object["name"], object["loot"], int(object.get("karma", 0)))
+	elif object.has("once") and not object["id"] in saved["used"]:
+		saved["used"].append(object["id"])
+		say(str(object["text"]))
+		say(str(object["once_text"]), UiKit.AMBER)
+		for effect: Variant in object["once"]:
+			_gain(str(effect))
+	elif map.is_door(object):
+		say(str(object["text"]))
+		_open_if_door(HexMap.to_cell(object["at"]))
+	else:
+		say(str(object["text"]))
+
+
+func lock_chance(lock: Dictionary) -> int:
+	return clampi(50 + (state.skill(lock["skill"]) - int(lock["min"])) * 2, 0, 95)
+
+
+func _try_lock(object: Dictionary) -> bool:
+	var lock: Dictionary = object["lock"]
+	var skill_name: String = Rules.SKILLS[lock["skill"]]["name"]
+	if lock.has("key") and state.count(lock["key"]) > 0:
+		say("%s: Es piept freundlich. Offen." % object["name"])
+		_open_object(object)
+		return true
+	var chance: int = lock_chance(lock)
+	if chance <= 5:
+		say("%s Mit %d %% %s hast du hier keine Chance." % [lock["text"], state.skill(lock["skill"]), skill_name])
+		return false
+	advance_time(10)
+	if _rng.randi_range(1, 100) > chance:
+		AudioManager.play("click")
+		say("%s Fehlschlag (%s, %d %% Chance). Zehn Minuten vergehen." % [lock["text"], skill_name, chance])
+		return false
+	say("Offen (%s, %d %% Chance)." % [skill_name, chance])
+	_open_object(object)
+	_gain("xp:25")
+	return true
+
+
+func _open_loot(id: String, title: String, original: Dictionary, karma: int = 0) -> void:
+	var stores: Dictionary = state.map_state()["loot"]
+	if not stores.has(id):
+		stores[id] = original.duplicate()
+		if karma != 0:
+			_gain("karma:%d" % karma)
+	var window: ExchangeWindow = ExchangeWindow.new(title, state, stores[id], false)
+	window.changed.connect(_state_changed)
+	open_window(window)
+
+
+func _search_body(unit: Unit) -> void:
+	_open_loot("unit_" + unit.id, unit.name, unit.loot)
+
+
+# --- Windows ------------------------------------------------------------------
+
+func open_window(window: GameWindow) -> void:
+	var before: Mode = mode
+	mode = Mode.WINDOW
+	floats.hint = ""
+	window.theme = theme
+	window.closed.connect(func() -> void:
+		mode = before if before != Mode.WALKING else Mode.EXPLORE
+		_state_changed())
+	windows.add_child(window)
+
+
+func _state_changed() -> void:
+	if battle == null:
+		state.update_hero_unit(hero)
+	else:
+		var ap: int = hero.ap
+		state.update_hero_unit(hero)
+		hero.ap = ap
+	if attack_mode == "burst" and not hero.weapon.has("burst"):
+		attack_mode = "single"
+	refresh()
+
+
+func _on_action(action: String) -> void:
+	if not mode in [Mode.EXPLORE, Mode.COMBAT]:
+		return
+	if battle != null:
+		state.store_hero_unit(hero)
+	match action:
+		"inventory":
+			_open_inventory()
+		"character":
+			var file: CharacterWindow = CharacterWindow.new(state)
+			file.changed.connect(_state_changed)
+			open_window(file)
+		"registry":
+			var may_rest: bool = battle == null and not units.any(func(unit: Unit) -> bool: return unit.alive() and unit.side == Unit.Team.HOSTILE)
+			var registry: RegistryWindow = RegistryWindow.new(state, may_rest)
+			registry.rest.connect(rest)
+			open_window(registry)
+		"menu":
+			_open_menu()
+		"sneak":
+			sneaking = not sneaking
+			_show_sneaking()
+			say("Du schleichst." if sneaking else "Du gehst wieder wie ein normaler Mensch.")
+		"weapon":
+			armed = not armed
+			refresh()
+		"mode":
+			_next_attack_mode()
+		"swap":
+			_swap_weapons()
+		"reload":
+			_reload()
+		"combat":
+			if battle == null:
+				armed = true
+				say("Du bist kampfbereit. Klicke auf ein Ziel oder rechts zum Abbrechen.", UiKit.AMBER)
+				refresh()
+		"end_turn":
+			if mode == Mode.COMBAT:
+				_end_hero_turn()
+		"end_combat":
+			if battle != null and battle.can_disengage():
+				say(_texts["combat"]["leave"])
+				_finish_battle()
+			elif battle != null:
+				say(_texts["combat"]["cannot_leave"])
+		"quicksave":
+			save_game(1)
+		"quickload":
+			if SaveStore.read(1) != null:
+				GameManager.load_slot(1)
+				reload_requested.emit()
+		"next_enemy":
+			if battle != null and not battle.enemies_of(hero).is_empty():
+				var enemies: Array[Unit] = battle.enemies_of(hero)
+				_watched = (_watched + 1) % enemies.size()
+				view.center_on(Vector2(enemies[_watched].cell))
+		"center":
+			view.center_on(Vector2(hero.cell))
+
+
+func _show_sneaking() -> void:
+	view.view_of(hero).modulate.a = 0.6 if sneaking else 1.0
+
+
+func _open_inventory() -> void:
+	var window: InventoryWindow = InventoryWindow.new(state)
+	window.changed.connect(_state_changed)
+	window.used.connect(func(id: String) -> void:
+		if battle != null:
+			if hero.ap < Rules.ITEM_COST:
+				say("Zu wenig Aktionspunkte.")
+				return
+			hero.ap -= Rules.ITEM_COST
+		say(state.consume(id))
+		_state_changed()
+		window.refresh())
+	open_window(window)
+
+
+func _open_menu() -> void:
+	var may_save: bool = battle == null and map.id != ENCOUNTER_MAP
+	var window: SystemWindow = SystemWindow.new(may_save, true)
+	window.save_requested.connect(func(slot: int) -> void:
+		save_game(slot)
+		window.refresh())
+	window.load_requested.connect(func(slot: int) -> void:
+		if GameManager.load_slot(slot):
+			reload_requested.emit())
+	window.quit_requested.connect(func() -> void: menu_requested.emit())
+	open_window(window)
+
+
+func save_game(slot: int) -> void:
+	if battle != null or map.id == ENCOUNTER_MAP:
+		say("Hier kannst du nicht speichern.")
+		return
+	_store_party()
+	say("Gespeichert." if GameManager.save(slot) else "Speichern hat nicht geklappt. Ist die Festplatte voll?")
+
+
+func _next_attack_mode() -> void:
+	var modes: Array[String] = ["single", "aimed"]
+	if hero.weapon.has("burst"):
+		modes.append("burst")
+	attack_mode = modes[(modes.find(attack_mode) + 1) % modes.size()]
+	AudioManager.play("click")
+	refresh()
+
+
+func _swap_weapons() -> void:
+	state.store_hero_unit(hero)
+	state.swap_weapons()
+	attack_mode = "single"
+	_state_changed()
+
+
+func _reload() -> void:
+	if not hero.weapon.has("ammo"):
+		say("Daran gibt es nichts zu laden.")
+		return
+	if battle == null:
+		hero.ap = hero.max_ap
+	var taken: int = battle.reload(hero, state.ammo_for(hero.weapon_id)) if battle != null else mini(int(hero.weapon["magazine"]) - hero.loaded, state.ammo_for(hero.weapon_id))
+	if battle == null:
+		hero.loaded += taken
+	if taken <= 0:
+		say("Nachladen geht gerade nicht.")
+		return
+	state.add_item(str(hero.weapon["ammo"]), -taken)
+	state.store_hero_unit(hero)
+	AudioManager.play("open")
+	say("Nachgeladen: %d Schuss." % taken)
+	refresh()
+
+
+# --- Dialogs ------------------------------------------------------------------
+
+func start_dialog(id: String, speaker: String, look: Dictionary, object: Dictionary) -> void:
+	state.store_hero_unit(hero)
+	_dialog = Content.dialog(id)
+	_speaker = speaker
+	_speaker_look = look
+	_dialog_object = object
+	mode = Mode.WINDOW
+	_show_node(state.start_node(_dialog))
+
+
+func _show_node(id: String) -> void:
+	var node: Dictionary = _dialog[id]
+	for effect: Variant in node.get("do", []):
+		_run_effect(str(effect))
+	dialog_panel.show_node(_speaker, _speaker_look, node, state)
+
+
+func _show_note(title: String, text: String, options: Array) -> void:
+	_dialog = {"start": {"text": text, "options": options}}
+	_speaker = title
+	_speaker_look = {}
+	_dialog_object = {}
+	mode = Mode.WINDOW
+	_show_node("start")
+
+
+func _on_option(option: Dictionary) -> void:
+	AudioManager.play("click")
+	var price: int = state.option_price(option)
+	if price > 0:
+		state.add_item("pfandbon", -price)
+	if option.has("skill"):
+		say("%s hat geholfen." % Rules.SKILLS[option["skill"]]["name"])
+	if not option.has("to"):
+		dialog_panel.hide()
+		mode = Mode.EXPLORE if _city == null else Mode.CITY
+	for effect: Variant in option.get("do", []):
+		_run_effect(str(effect))
+	if option.has("to"):
+		_show_node(option["to"])
+	elif _city != null and mode == Mode.CITY:
+		_city.set_process(true)
+	_state_changed()
+
+
+## Effects that need the map or the screen. Everything else is up to the state.
+func _run_effect(effect: String) -> void:
+	var part: PackedStringArray = effect.split(":")
+	match part[0]:
+		"say":
+			say(effect.substr(4), UiKit.AMBER)
+		"bark":
+			floats.add(find_unit(part[1]), part[2])
+		"time":
+			advance_time(int(part[1]))
+		"rest":
+			rest(int(part[1]))
+		"fight":
+			start_battle(part[1], hero)
+		"trade":
+			_open_trade(part[1])
+		"join":
+			_join(part[1])
+		"leave":
+			_send_home(part[1])
+		"remove":
+			_remove_units(part[1])
+		"removeobj":
+			_remove_object()
+		"goto":
+			if part[1] == "city":
+				_store_party()
+				open_city()
+			else:
+				_travel_to(part[1], part[2])
+		"ending":
+			_decide_ending(part[1])
+		"slides":
+			finish_game()
+		_:
+			_gain(effect)
+
+
+func _gain(effect: String) -> void:
+	var before: int = state.level()
+	var message: String = state.apply(effect)
+	say(message, UiKit.AMBER if effect.begins_with("quest") else UiKit.GREEN)
+	if state.level() > before:
+		AudioManager.play("level")
+		say("Neue Stufe! Öffne deine Akte (C) und verteile Punkte.", UiKit.AMBER)
+	_state_changed()
+
+
+func _open_trade(shop: String) -> void:
+	var data: Dictionary = Content.load_file("shops")[shop]
+	var window: ExchangeWindow = ExchangeWindow.new(data["name"], state, state.shop_stock(shop), true)
+	window.changed.connect(_state_changed)
+	open_window(window)
+
+
+func _join(id: String) -> void:
+	if state.companions.size() >= Rules.companion_limit(state.attribute("presence")):
+		say("Mehr Begleitung verträgt dein Auftreten nicht.")
+		return
+	state.companions[id] = 999
+	var present: Unit = find_unit(id)
+	if present != null:
+		present.side = Unit.Team.PARTY
+		present.wanders = false
+		present.id = id
+	else:
+		present = _make_companion(id)
+		units.append(present)
+		view.add_unit(present)
+	say("%s begleitet dich jetzt." % present.name, UiKit.AMBER)
+
+
+func _send_home(id: String) -> void:
+	state.companions.erase(id)
+	var unit: Unit = find_unit(id)
+	units.erase(unit)
+	view.remove_unit(unit)
+	say("%s geht zurück und wartet." % unit.name)
+	if id == "wackeldackel":
+		state.map_state("fischer")["gone"].erase("dackelwrack")
+		state.quests.erase("dackel")
+
+
+func _remove_units(type: String) -> void:
+	for unit: Unit in units.duplicate():
+		if unit.type == type and unit.alive():
+			state.map_state()["gone"].append(unit.id)
+			units.erase(unit)
+			view.remove_unit(unit)
+
+
+func _remove_object() -> void:
+	state.flags[_dialog_object["id"]] = true
+	state.map_state()["gone"].append(_dialog_object["id"])
+	view.remove_prop(HexMap.to_cell(_dialog_object["at"]))
+	map.remove_object(_dialog_object)
+
+
+# --- Combat -------------------------------------------------------------------
+
+func start_battle(group: String, first: Unit) -> void:
+	if battle != null:
+		return
+	var fighting: Array[Unit] = []
+	var watching: Array[Unit] = []
+	for unit: Unit in units:
+		if not unit.alive():
+			continue
+		if unit.group == group and unit.side != Unit.Team.PARTY:
+			unit.side = Unit.Team.HOSTILE
+		var close_by: bool = HexGrid.distance(unit.cell, hero.cell) <= 9 and map.sees(unit.cell, hero.cell)
+		if unit.side == Unit.Team.PARTY or unit.group == group or unit.side == Unit.Team.HOSTILE and close_by:
+			fighting.append(unit)
+		else:
+			watching.append(unit)
+	if not group in state.map_state()["hostile"]:
+		state.map_state()["hostile"].append(group)
+	battle = Battle.new(map, hero, fighting, watching)
+	battle.start(first if first != null else hero)
+	armed = false
+	AudioManager.play("bell")
+	say(_texts["combat"]["start"], UiKit.RED)
+	_next_turn()
+
+
+func _attack_from_peace(target: Unit) -> void:
+	if target == null or target.side == Unit.Team.PARTY:
+		return
+	start_battle(target.group, hero)
+	if mode == Mode.COMBAT:
+		_combat_attack(target)
+
+
+func _combat_click(cell: Vector2i) -> void:
+	var target: Unit = unit_at(cell)
+	if target != null and target.alive() and not target.is_hero:
+		if target.side == Unit.Team.HOSTILE or armed and target.side == Unit.Team.NEUTRAL:
+			_combat_attack(target)
+		return
+	if armed:
+		return
+	var route: Array[Vector2i] = map.path(hero.cell, cell, battle.occupied())
+	mode = Mode.BUSY
+	for next: Vector2i in route:
+		if hero.ap < hero.step_cost():
+			break
+		var from_cost: int = hero.ap - hero.step_cost()
+		_open_if_door(next)
+		await _glide(hero, next, FIGHT_STEP_TIME)
+		hero.ap = from_cost
+		view.center_on(Vector2(hero.cell))
+	state.cell = hero.cell
+	var zone: Dictionary = map.exit_at(hero.cell)
+	if not zone.is_empty():
+		_escape(zone)
+		return
+	_after_hero_action()
+
+
+## Running off the edge of the map is a perfectly good way to survive.
+func _escape(zone: Dictionary) -> void:
+	say(_texts["combat"]["escape"], UiKit.AMBER)
+	battle = null
+	view.threats.clear()
+	hero.reset_conditions()
+	state.store_hero_unit(hero)
+	leave_through(zone)
+
+
+func _combat_attack(target: Unit) -> void:
+	if attack_mode == "aimed":
+		var reason: String = battle.why_not(hero, target, "torso")
+		if reason != "":
+			say(reason + ".")
+			return
+		var window: TargetWindow = TargetWindow.new(battle, hero, target)
+		window.part_chosen.connect(func(part: String) -> void: _hero_strike(target, part, false))
+		open_window(window)
+		return
+	_hero_strike(target, "", attack_mode == "burst")
+
+
+func _hero_strike(target: Unit, part: String, burst: bool) -> void:
+	var reason: String = battle.why_not(hero, target, part, burst)
+	if reason != "":
+		say(reason + ".")
+		return
+	mode = Mode.BUSY
+	if target.side == Unit.Team.NEUTRAL or target in battle.bystanders:
+		_provoke_group(target)
+	await _strike(hero, target, part, burst)
+	_after_hero_action()
+
+
+func _provoke_group(target: Unit) -> void:
+	if not target.group in state.map_state()["hostile"]:
+		state.map_state()["hostile"].append(target.group)
+	for unit: Unit in units:
+		if unit.group == target.group:
+			battle.provoke(unit)
+
+
+func _after_hero_action() -> void:
+	state.store_hero_unit(hero)
+	if battle == null:
+		return
+	if battle.finished():
+		_finish_battle()
+		return
+	mode = Mode.COMBAT
+	refresh()
+	if hero.ap <= 0:
+		_end_hero_turn()
+
+
+func _end_hero_turn() -> void:
+	armed = false
+	mode = Mode.BUSY
+	battle.end_turn()
+	_next_turn()
+
+
+## Plays all computer turns until it is the hero's turn again.
+func _next_turn() -> void:
+	mode = Mode.BUSY
+	refresh()
+	while battle != null and not battle.finished() and not battle.active().is_hero:
+		await _computer_turn(battle.active())
+		if battle == null:
+			return
+		battle.end_turn()
+	if battle == null:
+		return
+	if battle.finished():
+		_finish_battle()
+		return
+	mode = Mode.COMBAT
+	view.center_on(Vector2(hero.cell))
+	refresh()
+
+
+func _computer_turn(unit: Unit) -> void:
+	refresh()
+	if HexGrid.distance(unit.cell, hero.cell) < 16:
+		view.center_on(Vector2(unit.cell + hero.cell) / 2.0)
+	for i: int in 24:
+		if battle.finished() or not unit.alive():
+			return
+		var next: Dictionary = battle.decide(unit)
+		match next["do"]:
+			"move":
+				var target: Vector2i = next["to"]
+				_open_if_door(target)
+				if not battle.step(unit, target):
+					return
+				await _glide(unit, target, FIGHT_STEP_TIME)
+			"attack":
+				await _strike(unit, next["target"], "", next["burst"])
+			"reload":
+				battle.reload(unit, 99)
+				say("%s lädt nach." % unit.name)
+				await _pause(0.3)
+			_:
+				return
+
+
+func _pause(seconds: float) -> void:
+	await get_tree().create_timer(seconds).timeout
+
+
+func _strike(attacker: Unit, target: Unit, part: String, burst: bool) -> void:
+	var result: Dictionary = battle.attack(attacker, target, part, burst)
+	if result.is_empty():
+		return
+	var attacker_view: UnitView = view.view_of(attacker)
+	var target_view: UnitView = view.view_of(target)
+	var shots: int = int(result["shots"])
+	var hits: int = int(result["hits"])
+	for i: int in shots:
+		attacker_view.strike = 1.0
+		if i == 0 or not burst:
+			AudioManager.play(str(attacker.weapon.get("sound", "punch")))
+		if attacker.uses_gun():
+			view.add_beam(attacker, target, i < hits, Color(0.55, 0.85, 1.0) if attacker.weapon.get("sound", "") == "zap" else Color(1.0, 0.75, 0.35))
+		await _pause(0.07 if burst else 0.16)
+	if hits > 0:
+		target_view.flash = 1.0
+		AudioManager.play("hurt")
+		var damage: int = int(result["damage"])
+		floats.add(target, str(damage) if damage > 0 else "prallt ab", UiKit.RED if result["critical"] else UiKit.AMBER, 1.3)
+		if result["critical"] or damage > 14:
+			view.shake(3.0)
+	_report(attacker, target, result, burst)
+	if not target.alive():
+		_kill(target, attacker)
+	refresh()
+	await _pause(0.28)
+
+
+func _pick_line(key: String) -> String:
+	var lines: Array = _texts["combat"][key]
+	return lines[_rng.randi_range(0, lines.size() - 1)]
+
+
+func _report(attacker: Unit, target: Unit, result: Dictionary, burst: bool) -> void:
+	var part: String = result["part"]
+	var words: Dictionary = {"a": attacker.name, "t": target.name, "w": attacker.weapon["name"], "d": result["damage"], "h": result["hits"], "s": result["shots"], "p": ""}
+	if part != "":
+		words["p"] = Rules.BODY_PARTS[part]["machine" if target.is_machine else "person"]
+	var line: String = ""
+	if int(result["hits"]) == 0:
+		line = _pick_line("miss" if attacker.uses_gun() else "miss_melee")
+	elif int(result["damage"]) == 0:
+		line = _pick_line("no_damage")
+	elif burst:
+		line = _texts["combat"]["burst"]
+	else:
+		line = _pick_line("hit_part" if part != "" else "hit")
+	if result["critical"]:
+		line = _pick_line("critical") + " " + line
+	say(line.format(words), UiKit.RED if target.side == Unit.Team.PARTY and int(result["damage"]) > 0 else UiKit.GREEN)
+	if result["effect"] != "":
+		say(str(_texts["combat"]["effect"][result["effect"]]).format(words), UiKit.AMBER)
+	if result["fumble"]:
+		say(_pick_line("fumble").format(words), UiKit.AMBER)
+
+
+func _kill(unit: Unit, killer: Unit) -> void:
+	AudioManager.play("fall")
+	if unit.is_hero:
+		return
+	var key: String = "death_machine" if unit.is_machine else "death_person"
+	if state.bonus("drama") > 0:
+		key = "death_drama"
+		view.shake(5.0)
+	say(_pick_line(key).format({"t": unit.name}), UiKit.AMBER)
+	if unit.side == Unit.Team.PARTY:
+		state.companions.erase(unit.id)
+		state.flags[unit.type + "_tot"] = true
+	else:
+		state.map_state()["dead"][unit.id] = [unit.cell.x, unit.cell.y]
+		if killer.side == Unit.Team.PARTY:
+			state.count_kill(unit.type)
+		if unit.dialog != "":
+			state.flags[unit.type + "_tot"] = true
+		if unit.dialog != "" and not unit.is_machine and unit.type != "blaese" or unit.type.begins_with("bewohner") or unit.type.begins_with("passant"):
+			_gain("karma:%d" % NAMED_VICTIM_KARMA)
+
+
+func _finish_battle() -> void:
+	var fought: Battle = battle
+	battle = null
+	armed = false
+	if not hero.alive():
+		var lines: Array = _texts["death"]["texts"]
+		await _pause(1.2)
+		died.emit(_texts["death"]["title"], lines[_rng.randi_range(0, lines.size() - 1)])
+		return
+	var reward: int = 0
+	for unit: Unit in fought.fighters:
+		if unit.side == Unit.Team.HOSTILE and not unit.alive():
+			reward += unit.xp
+		unit.reset_conditions()
+		unit.ap = unit.max_ap
+	state.store_hero_unit(hero)
+	mode = Mode.EXPLORE
+	if reward > 0:
+		say(str(_texts["combat"]["win"]).format({"x": reward}), UiKit.AMBER)
+		_gain("xp:%d" % reward)
+	_check_battle_goals()
+	_store_party()
+	refresh()
+
+
+func _check_battle_goals() -> void:
+	var gang_left: bool = units.any(func(unit: Unit) -> bool: return unit.group == "metzger" and unit.alive())
+	if map.id == "fischer" and not gang_left and not state.flags.has("innung_erledigt"):
+		state.flags["innung_erledigt"] = true
+		say("Der Metzgerturm ist still. Sehr still.", UiKit.AMBER)
+	if state.flags.has("spatz_tot") and not state.flags.has("finale"):
+		say("Der Spatz liegt still. Hinter ihm steckt noch das Kabel in der Steckdose, und daneben ist ein Handrad.", UiKit.AMBER)
+
+
+# --- Endings ------------------------------------------------------------------
+
+func _decide_ending(id: String) -> void:
+	state.flags["ende_" + id] = true
+	state.flags["finale"] = true
+	settle_time()
+	state.flags["wasser_fliesst"] = true
+	_gain("xp:300")
+	if not id in ["amt", "gewalt"]:
+		_remove_units("spatz")
+
+
+func _come_home() -> void:
+	var director: Unit = find_unit("schaeuffele")
+	if director == null or not director.alive():
+		finish_game()
+		return
+	start_dialog(director.dialog, director.name, director.look, {})
+
+
+func finish_game() -> void:
+	state.apply("quest:wasser:done")
+	state.finished = true
+	ended.emit(ending_slides(state))
+
+
+static func ending_slides(state: GameState) -> Array:
+	var out: Array = []
+	for raw: Variant in Content.texts()["endings"]:
+		var entry: Dictionary = raw as Dictionary
+		if state.check_all(entry["if"]):
+			var words: Dictionary = {"tote": GameState.RESIDENTS - state.residents, "lebende": state.residents}
+			out.append({"art": entry["art"], "text": str(entry["text"]).format(words)})
+	out.append({"art": "tower", "text": Content.texts()["credits"]})
+	return out

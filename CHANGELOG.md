@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.46.0
+
+- 2026-12-27 (2e82200): feat(game): Erkunden, Reden und KÃ¤mpfen zum Spiel verbinden
+
 ## SemVer v0.45.0
 
-- 2026-12-27 (b857af6): test(content): Verweise in GesprÃ¤chen und Karten prÃ¼fen
+- 2026-12-27 (01c4a47): test(content): Verweise in GesprÃ¤chen und Karten prÃ¼fen
 - 2026-12-27 (f0a1c60): feat(maps): Begegnungen auf dem Weg durch die Stadt schreiben
 
 ## SemVer v0.44.0
