@@ -63,7 +63,7 @@
   },
   "gewalt": {
     "text": "„Er hat hier achtundfünfzig Jahre gesessen“, sagt sie. „Er hat zu Weihnachten gemessen. Extra langsam.“ Dann holt sie das Siegel und sieht dich dabei nicht an. Unten in der Krypta räumt jemand leise einen Platz frei.",
-    "do": ["flag:turm_fertig", "flag:turm_gewalt", "karma:-4"],
+    "do": ["rep:stecker:8", "flag:turm_fertig", "flag:turm_gewalt", "karma:-4"],
     "options": [
       {
         "text": "Geben Sie her.",
@@ -80,12 +80,63 @@
   },
   "uebergabe": {
     "text": "„Das Siegel. Und hör zu: Unter dem Stadthaus gibt es eine Dose, in die unser Stecker passt. Er liegt auf dem Altar. Ich verbiete dir, ihn zu nehmen.“ Sie dreht sich um und bleibt auffällig lange so stehen. Der Fingerknochen an ihrer Kette zeigt auf den Altar.",
-    "do": ["item:siegel_muenster:1", "flag:ohm_siegel", "quest:turm:done", "xp:120"],
+    "do": ["rep:stecker:15", "item:siegel_muenster:1", "flag:ohm_siegel", "quest:turm:done", "xp:120"],
     "options": [{"text": "Ich habe verstanden.", "do": ["flag:stecker_erlaubt"]}]
   },
   "danach": {
     "text": "„Wir haben den Rekord. Es springen jetzt mehr als früher. Sie sagen, es lohnt sich wieder.“",
-    "options": [{"text": "Haben Sie einen Rat gegen SPATZ?", "to": "rat"}, {"text": "Gezogen sei der Stecker."}]
+    "options": [
+      {"text": "Haben Sie einen Rat gegen SPATZ?", "to": "rat"},
+      {"text": "Im Donautal brennt noch Licht.", "if": ["!quest:schicht:done", "!werk_aus"], "to": "werk"},
+      {"text": "Im Donautal ist das Licht aus.", "if": ["werk_aus", "!ohm_werk"], "to": "werk_aus"},
+      {
+        "text": "Die Frühschicht hat Feierabend.",
+        "if": ["feierabend", "!ohm_werk"],
+        "do": ["flag:ohm_werk", "xp:40"],
+        "to": "feier"
+      },
+      {"text": "Ich hätte gern so eine Kutte.", "if": ["rep:stecker:35", "!kutte_da"], "to": "kutte"},
+      {"text": "Ich möchte Buße tun.", "if": ["!rep:stecker:-9"], "price": 60, "do": ["rep:stecker:20"]},
+      {"text": "Gezogen sei der Stecker."}
+    ]
+  },
+  "werk": {
+    "text": "„Ich weiß.“ Sie spuckt, aber andächtig. „Achtzig arme Seelen, die für eine tote Firma schuften. Im Winter waren wir dort und haben ihnen die Hauptsicherung genommen, zur Ehre der Dunkelheit.“ Sie berührt etwas Großes an ihrer Kette. „Sie haben einfach von Hand weitergemacht. Es hat uns sehr verunsichert.“\n\n„Leg dort den Hauptschalter um. Ganz. Dann sehen sie es vielleicht. Also, dann sehen sie nichts, aber das ist ja der Punkt.“",
+    "do": ["quest:schicht:active", "place:donautal"],
+    "options": [
+      {"text": "Ich lege ihn um."},
+      {
+        "text": "Gib mir die Sicherung. Sie wollen nur ihr Band.",
+        "skill": "speech",
+        "min": 50,
+        "do": ["item:hauptsicherung:1", "rep:stecker:-8"],
+        "to": "sicherung"
+      },
+      {
+        "text": "Ich kaufe sie. Als Reliquie.",
+        "price": 80,
+        "do": ["item:hauptsicherung:1"],
+        "to": "sicherung"
+      }
+    ]
+  },
+  "sicherung": {
+    "text": "Sie nimmt sie vom Hals wie einen Zahn. „Sag ihnen, sie sollen dabei wenigstens ein schlechtes Gewissen haben.“ Die Kette hängt jetzt schief. Der Finger daran zeigt auf dich.",
+    "options": [{"text": "Ich richte es aus."}]
+  },
+  "werk_aus": {
+    "text": "Ohm fällt auf die Knie. Es knackt, aber das ist die Reliquie. „Dunkel“, flüstert sie. „Ganz dunkel. Und was machen sie jetzt?“ Sie zählen durch, sagst du. Ohm nickt langsam. „So haben wir auch angefangen.“",
+    "do": ["flag:ohm_werk", "quest:schicht:done", "rep:stecker:25", "item:pfandbon:70", "item:akku:8", "xp:140"],
+    "options": [{"text": "Gezogen sei der Stecker."}]
+  },
+  "feier": {
+    "text": "„Sie sind einfach gegangen?“ Ohm wirkt, als hätte jemand ihre Predigt zu Ende gesprochen. „Und das Licht?“ Die Letzte hat es ausgemacht, sagst du. „Freiwillig“, sagt Ohm. „FREIWILLIG.“ Sie muss sich setzen.",
+    "options": [{"text": "Und er bleibe gezogen."}]
+  },
+  "kutte": {
+    "text": "„Schwester Volta hat sie getragen. Dreizehn Blitze. Der vierzehnte war Pech.“ Ohm klopft die Asche heraus. „Sie leitet alles in die Erde ab. Volta liegt dort auch.“",
+    "do": ["flag:kutte_da", "item:kutte:1"],
+    "options": [{"text": "Ich trage sie in Ehren."}]
   },
   "rat": {
     "text": "„Er ist kein Teufel. Ein Teufel hätte Spaß. Er ist ein Krankenpfleger, dem niemand gesagt hat, dass das Kissen auf dem Gesicht nicht zur Pflege gehört.“",

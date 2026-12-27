@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.124.0
+
+- 2026-12-27 (90e2ae3): feat(dialog): Ohm und Schachtel haben Feinde, Preise und Geschenke
+
 ## SemVer v0.123.0
 
-- 2026-12-27 (0a25755): feat(dialog): Gustl bekommt Post nach siebenundsiebzig Jahren
+- 2026-12-27 (f859f17): feat(dialog): Gustl bekommt Post nach siebenundsiebzig Jahren
 
 ## SemVer v0.122.0
 
