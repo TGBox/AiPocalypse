@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.114.0
+
+- 2026-12-27 (93873be): feat(data): Waffen und FundstÃ¼cke aus dem Umland
+
 ## SemVer v0.113.0
 
-- 2026-12-27 (d56913e): test(core): Ansehen, Preise und Zusatzwasser prÃ¼fen
+- 2026-12-27 (06645fb): test(core): Ansehen, Preise und Zusatzwasser prÃ¼fen
 - 2026-12-27 (83ce3a0): feat(ui): Notizbuchseite fÃ¼r Gruppen und ihr Ansehen
 
 ## SemVer v0.112.0
