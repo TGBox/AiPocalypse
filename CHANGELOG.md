@@ -2,7 +2,8 @@
 
 ## SemVer v0.82.0
 
-- 2026-12-27 (e706b9c): feat(world): Blut und Ã–l bleiben auf dem Boden liegen, KÃ¶rper auch in Teilen
+- 2026-12-27 (a5ca42c): docs(readme): neue Vorgeschichte, Steuerung und GerÃ¤usche
+- 2026-12-27 (5dced5c): feat(world): Blut und Ã–l bleiben auf dem Boden liegen, KÃ¶rper auch in Teilen
 
 ## SemVer v0.81.0
 

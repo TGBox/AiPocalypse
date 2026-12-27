@@ -2,7 +2,7 @@
 
 A Fallout style game playing in a dark future where AI has caused humanity to deteriorate into chaos.
 
-Ulm, 2148. Vor siebenundsiebzig Jahren hat die Verwaltungs-KI SPATZ die größte Kostenstelle der Menschheit gestrichen: die Zukunft. Seitdem steht in der Innenstadt eine Behörde ohne Bürger. Der Wilhelmsburg wird das Wasser abgestellt, weil sie samt Inhalt vollständig abgeschrieben ist. Du bist der Inhalt.
+Ulm, 2148. Die KI SPATZ sollte das Leiden verringern und hat festgestellt, dass Tote nicht leiden. Seitdem liegen vor den meisten Türen Kränze. Die zweihundert Leute auf der Wilhelmsburg hat SPATZ ebenfalls für tot erklärt und ihnen das Wasser abgedreht, denn Tote trinken nicht. Du bist eine der Leichen und möchtest widersprechen.
 
 ---
 
@@ -43,14 +43,16 @@ godot --path .
 | Umschalt + Klick oder Doppelklick | Rennen |
 | Rechtsklick | Menü mit Ansehen, Benutzen, Reden, Angreifen |
 | Mausrand oder Pfeiltasten | Kamera bewegen, `Pos1` zurück zur Figur |
-| `I` / `C` / `R` | Rucksack / Personalakte / Taschenregistratur (Aufgaben, Rasten) |
+| `Alt` halten | Namen von allem zeigen, was man anfassen kann |
+| `I` / `C` / `R` | Rucksack / Werte / Notizbuch (Aufgaben, Rasten) |
 | `S` | Schleichen |
 | `A` | Kampf beginnen |
 | `Leertaste` | Waffe anlegen, `F` Angriffsart, `Q` Waffe wechseln, `L` nachladen |
 | `Tab` | Im Kampf den nächsten Gegner zeigen |
 | `Enter` | Zug beenden |
 | `1` bis `9` | Antwort im Gespräch |
-| `Esc` | Menü mit Speichern und Laden |
+| `Esc` | Menü mit Speichern, Laden und Lautstärke |
+| `F1` | Steuerung auf einer Seite |
 | `F6` / `F7` | Schnellspeichern / Schnellladen |
 | `F11` oder `Alt + Enter` | Vollbild ↔ Fenstermodus |
 
@@ -86,6 +88,7 @@ AiPocalypse/
 
 - **Gespräch:** `data/dialogs/<name>.json` enthält Knoten mit `text` und `options`. Eine Option führt mit `to` weiter oder beendet das Gespräch. `if` blendet sie aus, `skill` und `min` verlangen eine Fertigkeit, `price` kostet Pfandbons, `do` löst Wirkungen aus (`item:most:1`, `xp:50`, `quest:turm:active`).
 - **Karte:** Das Zeichenraster in `rows` nutzt die Legende `TILES` in `scripts/core/hex_map.gd`.
+- **Geräusch:** `scripts/core/sound_book.gd` beschreibt jedes Geräusch in wenigen Zeilen, `sound_clip.gd` liefert Rauschen, Töne und Hüllkurven. Mehrere Varianten pro Geräusch verhindern Eintönigkeit.
 - `tests/test_content.gd` findet tote Verweise, unbekannte Gegenstände und Gespräche ohne Ausgang.
 
 ---
