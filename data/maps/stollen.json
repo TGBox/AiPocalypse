@@ -1,0 +1,84 @@
+{
+  "name": "Fluchtstollen",
+  "floor": "dirt",
+  "tint": "#8f9a7a",
+  "music": "tief",
+  "dark": true,
+  "floors": [],
+  "entries": {"burg": [2, 5], "city": [30, 13]},
+  "exits": [],
+  "objects": [
+    {
+      "id": "leiter",
+      "at": [2, 3],
+      "prop": "hatch",
+      "name": "Leiter zur Burg",
+      "text": "Dreißig Sprossen nach oben, zurück zu Suppe und Verantwortung.",
+      "exit": {"map": "burg", "entry": "stollen"}
+    },
+    {
+      "id": "skelett",
+      "at": [6, 6],
+      "prop": "corpse",
+      "name": "Dein Vorgänger",
+      "text": "Er trägt eine Warnweste und hält eine Dienstanweisung vom Jahr 2139. Der Weg war nicht das Ziel.",
+      "solid": false,
+      "loot": {"wundspray": 2, "muni_klammern": 12, "pfandbon": 9}
+    },
+    {
+      "id": "schild",
+      "at": [11, 4],
+      "prop": "sign",
+      "name": "Hinweisschild",
+      "text": "„Fluchtweg. Rennen verboten.“"
+    },
+    {
+      "id": "kiste_stollen",
+      "at": [20, 19],
+      "prop": "chest",
+      "name": "Notfallkiste",
+      "text": "Plombe von 2070. Der Notfall war pünktlich.",
+      "loot": {"besen": 1, "muni_klammern": 16, "vesper": 2, "muni_naegel": 12},
+      "lock": {"skill": "mechanics", "min": 35, "text": "Das Schloss klemmt, aus Prinzip."}
+    },
+    {
+      "id": "ausgang",
+      "at": [31, 12],
+      "prop": "hatch",
+      "name": "Ausstieg am Michelsberg",
+      "text": "Frische Luft. Beziehungsweise Luft.",
+      "exit": {"to": "city", "flag": "stollen_frei"}
+    }
+  ],
+  "units": [
+    {"id": "sauger0", "type": "sauger", "at": [16, 6], "group": "sauger1", "side": "hostile"},
+    {"id": "sauger1", "type": "sauger", "at": [18, 8], "group": "sauger1", "side": "hostile"},
+    {"id": "sauger2", "type": "sauger", "at": [11, 17], "group": "sauger2", "side": "hostile"},
+    {"id": "sauger3", "type": "sauger", "at": [14, 16], "group": "sauger2", "side": "hostile"},
+    {"id": "drohne0", "type": "drohne", "at": [28, 14], "group": "sauger3", "side": "hostile"}
+  ],
+  "rows": [
+    "                                  ",
+    "########### ##########            ",
+    "#...w.....# #..bb....#            ",
+    "#.........###.......w#            ",
+    "#....................#            ",
+    "#....................#            ",
+    "#....................#            ",
+    "#.......w.###........#            ",
+    "#.........# #........#            ",
+    "########### #......cc#  ##########",
+    "            #.w......#  #........#",
+    "            #........#  #.....b..#",
+    "            ####...###  #........#",
+    "       #########...#### #........#",
+    "       #.c............###........#",
+    "       #.........................#",
+    "       #.........................#",
+    "       #..................w....c.#",
+    "       #..w...........###........#",
+    "       #..............# ##########",
+    "       ################           ",
+    "                                  "
+  ]
+}

@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.38.0
+
+- 2026-12-27 (91d6833): feat(maps): Fluchtstollen mit Saugrobotern anlegen
+
 ## SemVer v0.37.0
 
-- 2026-12-27 (cc9db8d): feat(maps): Wilhelmsburg mit Bewohnern einrichten
+- 2026-12-27 (804d549): feat(maps): Wilhelmsburg mit Bewohnern einrichten
 
 ## SemVer v0.36.0
 
