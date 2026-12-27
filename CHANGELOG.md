@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.19.0
+
+- 2026-12-27 (92e3158): feat(ui): GegenstÃ¤nde als Symbole zeichnen
+
 ## SemVer v0.18.0
 
-- 2026-12-27 (e121388): feat(ui): Bausteine fÃ¼r Blech, Monitor und KnÃ¶pfe anlegen
+- 2026-12-27 (280decd): feat(ui): Bausteine fÃ¼r Blech, Monitor und KnÃ¶pfe anlegen
 
 ## SemVer v0.17.0
 
