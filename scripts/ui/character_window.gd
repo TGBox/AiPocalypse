@@ -67,7 +67,10 @@ func _fill_attributes() -> void:
 
 func _fill_skills() -> void:
 	var points: int = int(_state.hero["points"])
-	_middle.add_child(UiKit.label("Fertigkeiten, freie Punkte: %d" % points, 22, UiKit.AMBER if points > 0 else UiKit.GREEN_DIM))
+	if points > 0:
+		_middle.add_child(UiKit.headline("▲ %d Punkte zu verteilen" % points, 25))
+	else:
+		_middle.add_child(UiKit.label("Fertigkeiten, keine freien Punkte", 22, UiKit.GREEN_DIM))
 	for id: String in Rules.SKILLS:
 		var data: Dictionary = Rules.SKILLS[id]
 		var tagged: bool = id in _state.hero["tags"]
@@ -94,6 +97,8 @@ func _train_button(text: String, id: String, times: int) -> Button:
 
 func _fill_perks() -> void:
 	var catalog: Dictionary = Content.load_file("perks")
+	if int(_state.hero["perk_picks"]) > 0:
+		_offer_perks(catalog["perks"])
 	for id: Variant in _state.hero["traits"]:
 		var data: Dictionary = catalog["traits"][id]
 		_right.add_child(_with_hint(UiKit.label("Marotte: %s" % data["name"], 21), data["text"]))
@@ -102,13 +107,34 @@ func _fill_perks() -> void:
 		_right.add_child(_with_hint(UiKit.label("Eigenheit: %s" % data["name"], 21), data["text"]))
 	if int(_state.hero["perk_picks"]) <= 0:
 		_right.add_child(UiKit.wrapped("Eigenheiten wählst du auf den Stufen 2, 4, 6 und so weiter.", 20, UiKit.GREEN_DIM))
-		return
-	_right.add_child(UiKit.headline("Wähle eine Eigenheit", 22))
+
+
+## One card per perk. A click takes it.
+func _offer_perks(perks: Dictionary) -> void:
+	_right.add_child(UiKit.headline("▲ Wähle eine neue Eigenheit", 25))
 	for id: String in _state.available_perks():
-		var data: Dictionary = catalog["perks"][id]
-		var button: Button = UiKit.screen_button("%s: %s" % [data["name"], data["text"]], func() -> void:
-			_state.take_perk(id)
-			AudioManager.play("level")
-			changed.emit()
-			refresh(), UiKit.GREEN, 20)
-		_right.add_child(button)
+		var data: Dictionary = perks[id]
+		var card: PanelContainer = UiKit.panel(UiKit.box(Color(0.15, 0.12, 0.04), UiKit.AMBER, 1, 6))
+		var column: VBoxContainer = UiKit.column(0)
+		card.add_child(column)
+		var title: Label = UiKit.headline(str(data["name"]), 21)
+		column.add_child(title)
+		column.add_child(UiKit.wrapped(str(data["text"]), 20, UiKit.PAPER))
+		for part: Control in [column, title, column.get_child(1)]:
+			part.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		card.mouse_filter = Control.MOUSE_FILTER_PASS
+		card.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		card.mouse_entered.connect(func() -> void: card.modulate = Color(1.4, 1.3, 1.1))
+		card.mouse_exited.connect(func() -> void: card.modulate = Color.WHITE)
+		card.gui_input.connect(func(event: InputEvent) -> void:
+			if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+				_take(id))
+		_right.add_child(card)
+	_right.add_child(UiKit.label("", 10))
+
+
+func _take(id: String) -> void:
+	_state.take_perk(id)
+	AudioManager.play("level")
+	changed.emit()
+	refresh.call_deferred()

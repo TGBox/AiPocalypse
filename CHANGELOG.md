@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.91.0
+
+- 2026-12-27 (3ae8484): feat(ui): Eigenheiten als Karten auswÃ¤hlen
+
 ## SemVer v0.90.0
 
-- 2026-12-27 (1d69f76): feat(ui): Rucksack und Handel nutzen Filter und Wertekacheln
+- 2026-12-27 (7856908): feat(ui): Rucksack und Handel nutzen Filter und Wertekacheln
 
 ## SemVer v0.89.0
 
