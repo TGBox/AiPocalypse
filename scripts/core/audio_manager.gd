@@ -1,147 +1,196 @@
 extends Node
 
-## Autoload that synthesizes all sounds and the ambient music at start-up.
-## No recordings are needed, everything is a few lines of arithmetic.
+## Autoload that plays all sounds and the ambient music. SoundBook computes them in the
+## background at start-up, no recordings are needed.
 
-const RATE: int = 22050
-const MUSIC_RATE: int = 11025
-const VOICES: int = 8
+signal volume_changed
 
+const VOICES: int = 14
+const TRACKS: Array[String] = ["titel", "burg", "stadt", "tief", "orgel", "amt"]
+const SETTINGS_FILE: String = "user://settings.cfg"
+const DEFAULT_VOLUMES: Dictionary = {"Effects": 0.8, "Music": 0.6}
+const DRY_SOUNDS: Array[String] = ["click", "type", "bag", "bons", "level", "knell", "alarm"]
+## Size and share of the echo for every kind of place.
+const ROOMS: Dictionary = {
+	"burg": [0.45, 0.14], "stadt": [0.55, 0.12], "tief": [0.72, 0.26], "orgel": [0.92, 0.34], "amt": [0.55, 0.18], "titel": [0.5, 0.1],
+}
+const MUSIC_FADE: float = 1.6
+
+var volumes: Dictionary = DEFAULT_VOLUMES.duplicate()
 var muted: bool = false
 
 var _sounds: Dictionary = {}
 var _tracks: Dictionary = {}
+var _last: Dictionary = {}
 var _players: Array[AudioStreamPlayer] = []
 var _music: AudioStreamPlayer = AudioStreamPlayer.new()
+var _old_music: AudioStreamPlayer = AudioStreamPlayer.new()
 var _current: String = ""
-var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
+var _echo: AudioEffectReverb = AudioEffectReverb.new()
+var _lock: Mutex = Mutex.new()
+var _tasks: Array[int] = []
+var _cancelled: bool = false
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	_rng.seed = 2071
+	_build_buses()
 	for i: int in VOICES:
 		var player: AudioStreamPlayer = AudioStreamPlayer.new()
-		player.volume_db = -8.0
 		add_child(player)
 		_players.append(player)
-	_music.volume_db = -14.0
-	add_child(_music)
+	for player: AudioStreamPlayer in [_music, _old_music]:
+		player.bus = "Music"
+		add_child(player)
+	_load_settings()
+	if DisplayServer.get_name() != "headless":
+		_tasks.append(WorkerThreadPool.add_task(_prepare_sounds))
+		_tasks.append(WorkerThreadPool.add_task(_prepare_tracks))
 
 
-func play(sound: String) -> void:
-	if muted or DisplayServer.get_name() == "headless":
+func _exit_tree() -> void:
+	_cancelled = true
+	for task: int in _tasks:
+		WorkerThreadPool.wait_for_task_completion(task)
+
+
+## A random variant, never the same one twice in a row. Pitch and loudness wander a little.
+func play(sound: String, loudness_db: float = 0.0) -> void:
+	_lock.lock()
+	var variants: Array = (_sounds.get(sound, []) as Array).duplicate()
+	_lock.unlock()
+	if muted or variants.is_empty():
 		return
-	if not _sounds.has(sound):
-		_sounds[sound] = _wave(_effect(sound), RATE, false)
+	var choice: int = randi_range(0, variants.size() - 1)
+	if variants.size() > 1 and choice == int(_last.get(sound, -1)):
+		choice = (choice + 1) % variants.size()
+	_last[sound] = choice
 	for player: AudioStreamPlayer in _players:
 		if not player.playing:
-			player.stream = _sounds[sound]
-			player.pitch_scale = randf_range(0.94, 1.06)
+			player.stream = variants[choice]
+			player.bus = "Interface" if sound in DRY_SOUNDS else "Effects"
+			player.pitch_scale = randf_range(0.96, 1.05)
+			player.volume_db = loudness_db + randf_range(-1.5, 0.5)
 			player.play()
 			return
 
 
 func play_music(track: String) -> void:
-	if track == _current or DisplayServer.get_name() == "headless":
+	if track == _current:
 		return
 	_current = track
-	if track == "":
-		_music.stop()
-		return
-	if not _tracks.has(track):
-		_tracks[track] = _wave(_ambience(track), MUSIC_RATE, true)
-	_music.stream = _tracks[track]
-	if not muted:
-		_music.play()
+	if ROOMS.has(track):
+		_echo.room_size = ROOMS[track][0]
+		_echo.wet = ROOMS[track][1]
+	_start_track()
+
+
+func set_volume(bus: String, share: float) -> void:
+	volumes[bus] = clampf(share, 0.0, 1.0)
+	_apply_volumes()
 
 
 func toggle_mute() -> bool:
 	muted = not muted
-	if muted:
-		_music.stop()
-	elif _music.stream != null:
-		_music.play()
+	_apply_volumes()
+	save_settings()
 	return muted
 
 
-func _wave(samples: PackedFloat32Array, rate: int, looped: bool) -> AudioStreamWAV:
-	var bytes: PackedByteArray = PackedByteArray()
-	bytes.resize(samples.size() * 2)
-	for i: int in samples.size():
-		bytes.encode_s16(i * 2, int(clampf(samples[i], -1.0, 1.0) * 32000.0))
-	var stream: AudioStreamWAV = AudioStreamWAV.new()
-	stream.format = AudioStreamWAV.FORMAT_16_BITS
-	stream.mix_rate = rate
-	stream.data = bytes
-	if looped:
-		stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
-		stream.loop_end = samples.size()
-	return stream
+func save_settings() -> void:
+	var file: ConfigFile = ConfigFile.new()
+	for bus: String in volumes:
+		file.set_value("audio", bus, volumes[bus])
+	file.set_value("audio", "muted", muted)
+	file.save(SETTINGS_FILE)
 
 
-## Settings: length, start and end pitch, share of noise, fading speed.
-func _effect(sound: String) -> PackedFloat32Array:
-	match sound:
-		"shot": return _burst(0.28, 420.0, 60.0, 0.85, 14.0)
-		"boom": return _burst(0.55, 190.0, 35.0, 0.9, 8.0)
-		"nail": return _burst(0.42, 900.0, 200.0, 0.6, 6.0, 5)
-		"zap": return _burst(0.30, 1500.0, 160.0, 0.35, 9.0)
-		"punch": return _burst(0.16, 160.0, 55.0, 0.5, 22.0)
-		"blower": return _burst(0.70, 230.0, 150.0, 0.7, 3.0)
-		"paper": return _burst(0.18, 2400.0, 1200.0, 0.95, 18.0)
-		"hurt": return _burst(0.22, 240.0, 120.0, 0.3, 12.0)
-		"fall": return _burst(0.45, 130.0, 40.0, 0.6, 9.0)
-		"open": return _burst(0.30, 330.0, 110.0, 0.35, 9.0)
-		"step": return _burst(0.05, 140.0, 90.0, 0.8, 60.0)
-		"bell": return _burst(1.40, 523.0, 521.0, 0.0, 3.0)
-		"level": return _burst(0.80, 392.0, 784.0, 0.0, 3.0)
-		"type": return _burst(0.03, 1200.0, 900.0, 0.4, 90.0)
-	return _burst(0.05, 700.0, 420.0, 0.3, 60.0)
+func _load_settings() -> void:
+	var file: ConfigFile = ConfigFile.new()
+	if file.load(SETTINGS_FILE) == OK:
+		for bus: String in volumes:
+			volumes[bus] = clampf(float(file.get_value("audio", bus, volumes[bus])), 0.0, 1.0)
+		muted = bool(file.get_value("audio", "muted", false))
+	_apply_volumes()
 
 
-func _burst(length: float, from: float, to: float, noise: float, fade: float, repeats: int = 1) -> PackedFloat32Array:
-	var out: PackedFloat32Array = PackedFloat32Array()
-	var total: int = int(length * RATE)
-	out.resize(total)
-	var phase: float = 0.0
-	var smooth: float = 0.0
-	for i: int in total:
-		var share: float = float(i) / total
-		var local: float = fmod(share * repeats, 1.0) * length / repeats
-		phase += TAU * lerpf(from, to, share) / RATE
-		smooth = lerpf(smooth, _rng.randf_range(-1.0, 1.0), 0.55)
-		out[i] = (sin(phase) * (1.0 - noise) + smooth * noise) * exp(-local * fade) * 0.8
-	return out
+## Effects run through an echo and a gentle low-pass, interface sounds stay dry.
+func _build_buses() -> void:
+	for bus: String in ["Effects", "Interface", "Music"]:
+		if AudioServer.get_bus_index(bus) < 0:
+			AudioServer.add_bus()
+			AudioServer.set_bus_name(AudioServer.bus_count - 1, bus)
+	var effects: int = AudioServer.get_bus_index("Effects")
+	var soft: AudioEffectLowPassFilter = AudioEffectLowPassFilter.new()
+	soft.cutoff_hz = 7500.0
+	soft.resonance = 0.4
+	_echo.damping = 0.7
+	_echo.predelay_msec = 24.0
+	_echo.predelay_feedback = 0.15
+	_echo.hipass = 0.1
+	_echo.dry = 1.0
+	AudioServer.add_bus_effect(effects, soft)
+	AudioServer.add_bus_effect(effects, _echo)
 
 
-## Slow drones with wind. Each place gets its own chord and its own small noises.
-func _ambience(track: String) -> PackedFloat32Array:
-	var chords: Dictionary = {
-		"burg": [55.0, 82.5, 110.0], "tief": [41.0, 43.5, 61.5], "stadt": [49.0, 73.5, 98.2],
-		"orgel": [65.4, 98.0, 155.6], "amt": [58.0, 87.0, 116.3], "titel": [43.6, 65.4, 87.6],
-	}
-	var chord: Array = chords.get(track, chords["stadt"])
-	var length: int = MUSIC_RATE * 12
-	var out: PackedFloat32Array = PackedFloat32Array()
-	out.resize(length)
-	var wind: float = 0.0
-	var slow: float = 0.0
-	for i: int in length:
-		var time: float = float(i) / MUSIC_RATE
-		var turn: float = TAU * time / 12.0
-		var value: float = 0.0
-		for j: int in chord.size():
-			var pitch: float = roundf(float(chord[j]) * 12.0) / 12.0
-			value += sin(TAU * pitch * time + sin(turn * (j + 1)) * 1.5) * (0.20 - j * 0.04) * (0.7 + 0.3 * sin(turn * (j + 2)))
-		wind = lerpf(wind, _rng.randf_range(-1.0, 1.0), 0.06)
-		slow = lerpf(slow, wind, 0.2)
-		value += slow * (0.5 + 0.4 * sin(turn * 2.0)) * (0.25 if track == "orgel" else 0.7)
-		if track == "amt":
-			var tick: float = fmod(time, 1.0)
-			value += sin(TAU * 1800.0 * tick) * exp(-tick * 220.0) * 0.18
-		elif track == "tief":
-			var drop: float = fmod(time, 4.0)
-			value += sin(TAU * (900.0 + drop * 300.0) * drop) * exp(-drop * 18.0) * 0.16
-		out[i] = value * 0.7
-	return out
+func _apply_volumes() -> void:
+	for entry: Array in [["Effects", "Effects"], ["Interface", "Effects"], ["Music", "Music"]]:
+		var index: int = AudioServer.get_bus_index(entry[0])
+		var share: float = volumes[entry[1]]
+		AudioServer.set_bus_volume_db(index, linear_to_db(maxf(0.0001, share * share)))
+		AudioServer.set_bus_mute(index, muted or share <= 0.0)
+	volume_changed.emit()
+
+
+func _start_track() -> void:
+	_lock.lock()
+	var stream: AudioStream = _tracks.get(_current)
+	_lock.unlock()
+	if _current != "" and stream == null:
+		return
+	var swap: AudioStreamPlayer = _old_music
+	_old_music = _music
+	_music = swap
+	var fade: Tween = create_tween().set_parallel()
+	fade.tween_property(_old_music, "volume_db", -50.0, MUSIC_FADE)
+	if stream != null:
+		_music.stream = stream
+		_music.volume_db = -30.0
+		_music.play()
+		fade.tween_property(_music, "volume_db", 0.0, MUSIC_FADE)
+	fade.chain().tween_callback(_old_music.stop)
+
+
+func _prepare_sounds() -> void:
+	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	rng.seed = 2071
+	var book: SoundBook = SoundBook.new(rng)
+	for id: String in SoundBook.VARIANTS:
+		for i: int in int(SoundBook.VARIANTS[id]):
+			if _cancelled:
+				return
+			var stream: AudioStreamWAV = book.sound(id).stream()
+			_lock.lock()
+			if not _sounds.has(id):
+				_sounds[id] = []
+			_sounds[id].append(stream)
+			_lock.unlock()
+
+
+func _prepare_tracks() -> void:
+	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	rng.seed = 1890
+	var book: SoundBook = SoundBook.new(rng)
+	for track: String in TRACKS:
+		if _cancelled:
+			return
+		var stream: AudioStreamWAV = book.music(track).stream()
+		_lock.lock()
+		_tracks[track] = stream
+		_lock.unlock()
+		_on_track_ready.call_deferred(track)
+
+
+func _on_track_ready(track: String) -> void:
+	if track == _current:
+		_start_track()

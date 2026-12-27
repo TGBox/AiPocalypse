@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.68.0
+
+- 2026-12-27 (8fd7984): feat(audio): Hall je Ort, LautstÃ¤rken und weiche Musikwechsel
+
 ## SemVer v0.67.0
 
-- 2026-12-27 (17cb91d): feat(audio): Rezepte fÃ¼r Schritte, Waffen, Treffer und Musik mit Varianten
+- 2026-12-27 (73a518c): feat(audio): Rezepte fÃ¼r Schritte, Waffen, Treffer und Musik mit Varianten
 
 ## SemVer v0.66.0
 
