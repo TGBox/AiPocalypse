@@ -11,25 +11,25 @@
     ]
   },
   "probieren": {
-    "text": "Du kaust. Du kaust weiter. Es splittert.\n\n„Nussig, oder?“, fragt Bläse.",
+    "text": "Du kaust. Du kaust weiter. Es splittert. Dann beißt du auf etwas aus Messing.\n\n„Nussig, oder?“, fragt Bläse.",
     "do": ["hurt:4"],
-    "options": [{"text": "Das ist ein Tisch.", "do": ["flag:saegemehl", "xp:20"], "to": "wurst"}, {"text": "Mhm."}]
+    "options": [{"text": "Das ist ein Sarggriff.", "do": ["flag:saegemehl", "xp:20"], "to": "wurst"}, {"text": "Mhm."}]
   },
   "wurst": {
-    "text": "„Fleisch!“ Er sagt es zu schnell. Hinter ihm hören vier Gesellen auf zu atmen.",
+    "text": "„Fleisch!“ Er sagt es zu schnell. „Glückliches Fleisch! Es hat nichts gemerkt!“ Hinter ihm hören vier Gesellen auf zu atmen.",
     "options": [
-      {"text": "Sägemehl. Ich habe ins Fass geschaut.", "if": ["saegemehl"], "to": "saege"},
+      {"text": "Sägemehl. Von Särgen. Ich habe ins Fass geschaut.", "if": ["saegemehl"], "to": "saege"},
       {"text": "Ich habe Ihr Kassenbuch gelesen.", "if": ["item:kassenbuch"], "to": "buch"},
       {"text": "Schon gut."}
     ]
   },
   "gehen": {
-    "text": "„Wir gehen nirgends hin. Dieser Turm neigt sich seit siebenhundert Jahren und steht. Wir machen das genauso.“",
+    "text": "„Wir gehen nirgends hin. In diesem Turm haben sich 1500 die Metzger vor Angst in eine Ecke gedrückt, darum steht er schief. Wir drücken zurück.“",
     "options": [
-      {"text": "Sägemehl. Ich habe ins Fass geschaut.", "if": ["saegemehl"], "to": "saege"},
+      {"text": "Sägemehl. Von Särgen. Ich habe ins Fass geschaut.", "if": ["saegemehl"], "to": "saege"},
       {"text": "Ich habe Ihr Kassenbuch gelesen.", "if": ["item:kassenbuch"], "to": "buch"},
       {
-        "text": "Der Turm fällt heute noch um. Ich bin von der Bauaufsicht.",
+        "text": "Seuchenarzt. Einer von euch hat den Schwarzen Tod. Ihr riecht ihn doch auch.",
         "skill": "office",
         "min": 55,
         "to": "bau"
@@ -40,7 +40,7 @@
     ]
   },
   "saege": {
-    "text": "Bläse wird so weiß wie sein Produkt. „Leiser“, zischt er. Die Gesellen schauen ihre Brote an. Einer hat Tränen in den Augen, vielleicht ein Splitter.",
+    "text": "Bläse wird so weiß wie sein Produkt. „Leiser“, zischt er. „Wir sind doch keine Kannibalen! Wir nehmen nur das Holz! Eiche, gut abgehangen!“ Er schluckt. „Ein bisschen Onkel ist immer dran, das kriegt man nicht raus.“",
     "options": [
       {
         "text": "Ihr geht heute, oder ich lese die Rezeptur auf dem Münsterplatz vor.",
@@ -48,29 +48,29 @@
         "min": 45,
         "to": "sieg"
       },
-      {"text": "Leute, ihr esst seit Jahren Möbel!", "to": "aufstand"},
+      {"text": "Leute, ihr esst seit Jahren Särge!", "to": "aufstand"},
       {"text": "Ich behalte es für mich. Für den Moment."}
     ]
   },
   "buch": {
-    "text": "Du liest laut vor. „März: Fleisch, null Kilo. Sägemehl, vierzig. Buche, geräuchert.“ Die Gesellin mit dem Nagelgewehr nimmt langsam die Hand vom Abzug und legt sie auf ihren Bauch.",
+    "text": "Du liest laut vor. „März: Fleisch, null Kilo. Sarg Hägele, Eiche, vierzig Kilo. Sarg Moser, Fichte, zwölf. Sarg Abele, Kiefer, zum Nachtisch.“ Die Gesellin mit dem Nagelgewehr nimmt langsam die Hand vom Abzug. „Moser war mein Opa“, sagt sie. „Ich hatte Nachschlag.“",
     "options": [{"text": "Der Turm gehört wieder dem Viertel.", "to": "sieg"}]
   },
   "aufstand": {
-    "text": "Es dauert einen Moment. Dann legt der erste Geselle sein Beil hin. „Ich hab daraus ein Frühstücksbrettchen gemacht“, sagt er. „Es hat nach Frühstück geschmeckt.“ Die anderen kommen einen Schritt näher zu Bläse. Er kommt einen Schritt näher zur Tür.",
+    "text": "Es dauert einen Moment. Dann legt der erste Geselle sein Beil hin. „Ich dachte, wir machen Menschen“, sagt er. „Ich hatte mich damit abgefunden. Und jetzt ist es MÖBEL?“ Die anderen kommen einen Schritt näher zu Bläse. Er kommt einen Schritt näher zur Tür.",
     "do": ["flag:aufstand", "xp:60"],
     "options": [{"text": "Ihr wisst, wo der Ausgang ist.", "to": "sieg"}]
   },
   "bau": {
-    "text": "Du klopfst gegen die Wand, lauschst und schüttelst den Kopf. Lange. „Drei Komma drei Grad“, sagst du dann. „Zugelassen sind drei Komma zwei.“ Oben fällt ein Steinchen herunter. Der Turm hat Sinn für Dramaturgie.",
-    "options": [{"text": "Sie haben eine Stunde.", "to": "sieg"}]
+    "text": "Du fühlst dem Jüngsten die Stirn, siehst ihm unter die Lider und nimmst die Mütze ab. „Wie lange noch?“, flüstert er. „Haben Sie schon gefrühstückt?“, fragst du. Er nickt. „Dann war das das Letzte.“ Alle weichen vor ihm zurück. Er weicht auch vor sich zurück.",
+    "options": [{"text": "Sie haben eine Stunde. Er etwas weniger.", "to": "sieg"}]
   },
   "geld": {
-    "text": "Er zählt die Bons, beißt hinein und zählt noch einmal. „Damit mach ich in Neu-Ulm eine Schreinerei auf. Ehrliche Arbeit. Die Zutaten hab ich ja.“",
+    "text": "Er zählt die Bons, beißt hinein und zählt noch einmal. „Damit mach ich in Neu-Ulm eine Schreinerei auf. Särge. Diesmal andersherum: erst die Kundschaft hinein.“",
     "options": [{"text": "Gute Reise.", "to": "sieg"}]
   },
   "sieg": {
-    "text": "Sie packen ein: Beile, Fässer und die Schürzen. Beim Hinausgehen streicht Bläse über die Wand. „Der steht nicht wegen uns schief“, sagt er. „Das wollte ich nur mal gesagt haben.“",
+    "text": "Sie packen ein: Beile, Fässer und einen halben Sarg als Proviant. Beim Hinausgehen streicht Bläse über die Wand. „Der steht nicht wegen uns schief“, sagt er. „Unter der Ecke liegt mein Vorgänger. Er hat etwas nachgegeben.“",
     "do": [
       "flag:innung_erledigt",
       "flag:innung_friedlich",
@@ -83,11 +83,14 @@
     "options": [{"text": "Und weg sind sie."}]
   },
   "kampf": {
-    "text": "„Gesellen“, sagt Bläse, „heute gibt es endlich Fleisch.“",
+    "text": "„Gesellen“, sagt Bläse und leckt sich das erste Mal seit Jahren die Lippen, „heute gibt es endlich Fleisch.“",
     "options": [
       {"text": "Kämpfen.", "do": ["fight:metzger"]},
-      {"text": "Das war ein Scherz unter Kollegen.", "skill": "speech", "min": 50}
+      {"text": "Ich bin sehr zäh. Und ich war krank. Überall.", "skill": "speech", "min": 50}
     ]
   },
-  "weg": {"text": "Hier ist niemand mehr.", "options": [{"text": "Gehen."}]}
+  "weg": {
+    "text": "Hier ist niemand mehr. Nur der Geruch, und der hat es nicht eilig.",
+    "options": [{"text": "Gehen."}]
+  }
 }

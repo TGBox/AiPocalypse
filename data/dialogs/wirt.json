@@ -1,7 +1,7 @@
 {
   "_start": [{"if": ["!wirt_kennt"], "to": "start"}, {"if": [], "to": "wieder"}],
   "start": {
-    "text": "„Willkommen im Schiefen Haus. Wenn du das Gefühl hast umzufallen, dann stehst du richtig.“ Der Wirt lehnt in einem Winkel, den man lernen muss.",
+    "text": "„Willkommen im Schiefen Haus. Wenn du das Gefühl hast umzufallen, dann stehst du richtig. Wenn nicht, bist du vielleicht schon umgefallen. Passiert hier vielen, die liegen dann alle links.“",
     "do": ["flag:wirt_kennt"],
     "options": [
       {"text": "Was gibt es zu essen?", "do": ["trade:wirt"]},
@@ -11,7 +11,7 @@
     ]
   },
   "wieder": {
-    "text": "„Dein Teller ist schon mal vorgerutscht.“",
+    "text": "„Dein Teller ist schon mal vorgerutscht. Der Gast davor auch, aber der steht nicht mehr auf.“",
     "options": [
       {"text": "Was gibt es zu essen?", "do": ["trade:wirt"]},
       {"text": "Ein Bett für die Nacht.", "price": 6, "do": ["rest:8"]},
@@ -20,15 +20,15 @@
     ]
   },
   "zunft": {
-    "text": "„Nebenan, das Haus mit dem Fisch und dem Kabel. Frag nach der Schachtel. Sag nicht ‚alte‘ davor. Der Letzte, der das gesagt hat, ist jetzt eine Boje.“",
+    "text": "„Nebenan, das Haus mit dem Fisch und dem Kabel. Frag nach der Schachtel. Sag nicht ‚alte‘ davor. Der Letzte, der das gesagt hat, ist jetzt eine Boje. Eine gute. Er nickt, wenn Schiffe kommen.“",
     "options": [{"text": "Danke für den Hinweis."}]
   },
   "hoert": {
-    "text": "„Die Innung im Metzgerturm nimmt Schutzgeld. In Wurst. Man muss sie essen, während sie zuschauen.“ Er schüttelt sich. „Und oben auf der Bastei will wieder eine fliegen. Alle zweihundert Jahre dasselbe.“",
+    "text": "„Die Innung im Metzgerturm nimmt Schutzgeld. Dafür kriegst du Wurst. Man muss sie essen, während sie zuschauen.“ Er schüttelt sich. „Meine Tante schwört, sie hat in ihrer einen Sarggriff gefunden. Und oben auf der Bastei will wieder eine fliegen. Die Fischer haben den Haken schon geölt.“",
     "options": [{"text": "Wer will fliegen?", "to": "fliegen"}, {"text": "Danke."}]
   },
   "fliegen": {
-    "text": "„Alba Berblinger. Der Urahn ist 1811 vor dem König in die Donau geplumpst. Die Familie redet seither von ‚Landung‘.“",
+    "text": "„Alba Berblinger. Der Urahn ist 1811 vor dem König in die Donau geplumpst, und seither stürzt aus der Familie jede Generation einer ab. Auf dem Friedhof haben sie Rabatt. Die Gräber sind kürzer, es kommt ja nie einer ganz an.“",
     "options": [{"text": "Das sehe ich mir an."}]
   }
 }

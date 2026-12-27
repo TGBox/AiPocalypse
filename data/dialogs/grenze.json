@@ -1,7 +1,7 @@
 {
   "_start": [{"if": ["grenze_bezahlt"], "to": "offen"}, {"if": [], "to": "start"}],
   "start": {
-    "text": "„GRENZKONTROLLE“, sagt ein Lautsprecher mit blauweißer Girlande. „Freistaat Bayern. Haben Sie etwas zu verzollen? Meinungen? Käsespätzle?“",
+    "text": "„GRENZE“, sagt ein Lautsprecher mit blauweißer Girlande. „Freistaat Bayern. Haben Sie etwas dabei? Waffen? Seuchen? Käsespätzle?“ Hinter dem Schild liegen drei Leute, sehr ordentlich. Der mittlere hält noch eine Schüssel.",
     "options": [
       {"text": "Nur mich.", "to": "mich"},
       {"text": "Ist das nicht alles dasselbe Land?", "to": "dasselbe"},
@@ -9,28 +9,28 @@
     ]
   },
   "dasselbe": {
-    "text": "Die Girlande richtet sich auf. „SAGEN SIE DAS NICHT NOCH EINMAL.“ Irgendwo im Gebüsch klickt etwas.",
+    "text": "Die Girlande richtet sich auf. „DAS HAT DER MIT DER SCHÜSSEL AUCH GEFRAGT.“ Irgendwo im Gebüsch klickt etwas.",
     "options": [{"text": "Umdrehen."}]
   },
   "mich": {
-    "text": "„Zweck der Reise?“",
+    "text": "„Was wollen Sie hier?“",
     "options": [{"text": "Ich möchte Ulm von außen sehen.", "to": "aussen"}, {"text": "Umdrehen."}]
   },
   "aussen": {
-    "text": "Lange Pause. „Das ist der häufigste Grund“, sagt der Lautsprecher, viel leiser. „Von hier aus ist es am schönsten. Bleiben Sie, so lange Sie möchten. Aber nicht länger als drei Minuten.“",
+    "text": "Lange Pause. „Das wollen die meisten, bevor sie sterben“, sagt der Lautsprecher, viel leiser. „Von hier aus sieht man die Leichen nicht. Bleiben Sie, so lange Sie möchten. Aber nicht länger als drei Minuten.“",
     "do": ["flag:grenze_bezahlt", "xp:30"],
     "options": [
       {
         "text": "Drei Minuten schauen.",
         "do": [
           "karma:1",
-          "say:Der Turm, der Fluss, das Licht. Es sieht aus, als wäre nie etwas gewesen. Dann blinkt die Girlande."
+          "say:Der Turm, der Fluss, das Licht. Es sieht aus, als wäre nie jemand gestorben. Dann blinkt die Girlande."
         ]
       }
     ]
   },
   "offen": {
-    "text": "„Drei Minuten sind um. Kommen Sie gern wieder. Mit Voranmeldung.“",
+    "text": "„Drei Minuten sind um. Kommen Sie gern wieder. Lebend, wenn es sich einrichten lässt, wir haben keinen Platz mehr hinterm Schild.“",
     "options": [{"text": "Umdrehen."}]
   }
 }

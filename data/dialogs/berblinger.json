@@ -7,7 +7,7 @@
     {"if": [], "to": "start"}
   ],
   "start": {
-    "text": "Eine Person mit Fliegerbrille steht am Abgrund und hält einen nassen Finger in die Luft. „Halt mal.“ Du hältst den Finger. „Wind von Südwest. Berblinger, Alba. Ja, die Berblingers. Ja, der Schneider. Ja, die Donau. Hast du noch Fragen, die ich seit meiner Geburt höre?“",
+    "text": "Eine Person mit Fliegerbrille steht am Abgrund und hält einen nassen Finger in die Luft. „Halt mal.“ Es ist ein einzelner Finger. „Der ist von Onkel Max, der hatte immer das beste Gespür für Wind. Berblinger, Alba. Ja, der Schneider. Ja, die Donau. Noch Fragen, die ich seit meiner Geburt höre?“",
     "options": [
       {"text": "Warum willst du fliegen?", "to": "warum"},
       {"text": "Warum ist er damals abgestürzt?", "to": "damals"},
@@ -15,19 +15,19 @@
     ]
   },
   "damals": {
-    "text": "„Abwinde über dem kalten Fluss! Auf jedem anderen Hügel wäre er geflogen! Er hat an einem anderen Hügel geübt, und da FLOG er! Aber dann kam der König, und der König wollte es hier sehen.“ Sie atmet durch. „Seitdem lachen sie. Die Welt ist untergegangen, und sie lachen immer noch.“",
+    "text": "„Abwinde über dem kalten Fluss! Er hat an einem anderen Hügel geübt, und da FLOG er! Aber dann kam der König, und der König wollte es hier sehen.“ Sie zählt an Onkel Max’ Finger ab, kommt aber nicht weit. „Nach ihm fünf weitere. Tante Ida hatte es fast. Sie hatte dann den Brückenpfeiler. Und sie lachen immer noch, da unten.“",
     "options": [{"text": "Warum willst du es dann hier versuchen?", "to": "warum"}]
   },
   "warum": {
-    "text": "„Weil es hier zählt.“ Sie zeigt nach drüben. „Mir fehlt nur Stoff für die Flächen. Leicht, reißfest, wasserdicht. Regenschirme wären ideal. Im Rathaus gibt es ein Fundbüro, aber ich habe Nummer vier Millionen und irgendwas.“",
+    "text": "„Weil es hier zählt.“ Sie zeigt nach drüben. „Mir fehlt nur Stoff für die Flächen. Leicht, reißfest, wasserdicht. Leichentücher tragen nicht, das wissen wir jetzt. Regenschirme wären ideal. Im Rathaus gibt es ein Fundbüro. Da liegt, was die Toten nicht mehr abgeholt haben.“",
     "options": [{"text": "Ich bringe dir welche.", "do": ["quest:flug:active"]}, {"text": "Bleib lieber am Boden."}]
   },
   "warten": {
-    "text": "„Kein Stoff, kein Flug. Ich hab es mit Bescheiden versucht. Die fallen wie Steine.“",
+    "text": "„Kein Stoff, kein Flug. Ich hab schon mal mein Testament gemacht. Ich vermache alles der Schwerkraft, sie holt es sich ja sowieso.“",
     "options": [{"text": "Ich suche weiter."}]
   },
   "schirme": {
-    "text": "„NEUNZEHN!“ Sie küsst jeden Schirm einzeln. Eine Stunde später hängt an der Bastei etwas, das wie eine sehr entschlossene Fledermaus aussieht. „Fertig. Schau noch mal drüber, ja? Ich bin nicht objektiv, ich bin eine Berblinger.“",
+    "text": "„NEUNZEHN!“ Sie küsst jeden Schirm einzeln. Eine Stunde später hängt an der Bastei etwas, das wie eine sehr entschlossene Fledermaus aussieht. Unten öffnen die Fischer das Wettbuch und den Sarg. „Schau noch mal drüber, ja? Ich bin nicht objektiv, ich bin eine Berblinger.“",
     "do": ["item:regenschirme:-1"],
     "options": [
       {"text": "Der Schwerpunkt liegt zu weit hinten.", "skill": "mechanics", "min": 50, "to": "perfekt"},
@@ -37,26 +37,26 @@
     ]
   },
   "perfekt": {
-    "text": "Sie rennt. Sie springt. Einen Augenblick lang gehört sie dem Fluss, wie alle vor ihr. Dann knallen neunzehn Schirme auf, und sie steigt.\n\nUnten hören die Fischer auf zu fischen. Am anderen Ufer, in Bayern, steht ein Kind mit offenem Mund. Zweihundertsiebenunddreißig Jahre und ein halber Kilometer. Sie landet. Nicht „landet“. Landet.",
+    "text": "Sie rennt. Sie springt. Einen Augenblick lang gehört sie dem Fluss, wie alle vor ihr. Dann knallen neunzehn Schirme auf, und sie steigt.\n\nUnten hören die Fischer auf zu grinsen. Einer klappt langsam den Sarg zu. Am anderen Ufer, in Bayern, steht ein Kind mit offenem Mund. Zweihundertsiebenunddreißig Jahre, sechs Tote und ein halber Kilometer. Sie landet. Auf den Füßen. Auf beiden.",
     "do": ["flag:flug_ok", "quest:flug:done", "xp:150", "karma:4", "time:120"],
     "options": [{"text": "Winken."}]
   },
   "platsch": {
-    "text": "Sie rennt. Sie springt. Die Schirme klappen um, einer nach dem anderen, mit einem Geräusch wie höflicher Applaus. Platsch.\n\nDie Fischer ziehen sie heraus. Sie haben dafür seit 1811 einen eigenen Haken.",
+    "text": "Sie rennt. Sie springt. Die Schirme klappen um, einer nach dem anderen, mit einem Geräusch wie höflicher Applaus. Platsch.\n\nDie Fischer ziehen sie heraus. Sie haben dafür seit 1811 einen eigenen Haken. Am Haken hängt auch Tante Ida.",
     "do": ["flag:flug_nass", "quest:flug:done", "xp:60", "time:60"],
     "options": [{"text": "Alles in Ordnung?!", "to": "nass"}]
   },
   "vernunft": {
-    "text": "Sie setzt sich auf die Mauer und lässt die Beine baumeln. „Weißt du, was das Schlimmste ist? Ich hab nur Angst, dass es klappt. Dann hätte ich ja nichts mehr vor.“",
+    "text": "Sie setzt sich auf die Mauer und lässt die Beine baumeln. „Weißt du, was das Schlimmste ist? Vor dem Tod hab ich keine Angst, da kenn ich ja alle. Ich hab nur Angst, dass es klappt. Dann muss ich mir was für die Rente überlegen.“",
     "do": ["flag:flug_nass", "flag:flug_vernunft", "quest:flug:done", "xp:80", "karma:1"],
     "options": [{"text": "Dann bau erst mal Nummer acht."}]
   },
   "nass": {
-    "text": "„Nummer acht wird besser“, sagt Alba. „Die Berblingers haben es nicht eilig.“",
+    "text": "„Nummer acht wird besser“, sagt Alba und wringt sich aus. „Nur vier Knochen diesmal, und einer davon war von Tante Ida.“",
     "options": [{"text": "Bestimmt."}]
   },
   "danach": {
-    "text": "Alba hat Schlamm aus Bayern am Schuh und putzt ihn nicht ab. „Sie lachen nicht mehr“, sagt sie. „Es ist total ruhig. Ich weiß gar nicht, wohin mit mir.“",
+    "text": "Alba hat Schlamm aus Bayern am Schuh und putzt ihn nicht ab. „Ich bin die erste Berblinger, die auf dem Friedhof nur zu Besuch ist“, sagt sie. „Es ist total ruhig. Ich weiß gar nicht, wohin mit mir.“",
     "options": [{"text": "Nach Wien?"}]
   }
 }

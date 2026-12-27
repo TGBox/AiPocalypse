@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.52.0
+
+- 2026-12-27 (2022870): feat(dialog): Fischerviertel mit SÃ¤rgen in der Wurst
+
 ## SemVer v0.51.0
 
-- 2026-12-27 (299fce6): feat(dialog): MÃ¼nster und Stadthaus mit schwarzem Humor
+- 2026-12-27 (931e88f): feat(dialog): MÃ¼nster und Stadthaus mit schwarzem Humor
 
 ## SemVer v0.50.0
 
