@@ -4,12 +4,15 @@ extends RefCounted
 ## Recipes for all sounds of the game. Every sound has several variants,
 ## so that nothing repeats exactly, least of all footsteps.
 
+## Weather that can be heard. Fog and ash fall silently.
+const LOOPS: Array[String] = ["regen", "gewitter", "asche"]
+const LOOP_SECONDS: float = 8.0
 const VARIANTS: Dictionary = {
 	"step_stone": 5, "step_wood": 5, "step_dirt": 5, "step_metal": 5,
 	"shot": 3, "boom": 2, "rifle": 2, "nail": 4, "zap": 3, "swing": 3, "punch": 3, "slice": 3,
 	"blower": 2, "wreath": 2, "flesh": 4, "clank": 4, "fall": 2, "scrap": 2, "splat": 2,
 	"open": 2, "bag": 2, "reload": 2, "bons": 2, "eat": 2, "spray": 1, "miss": 3,
-	"click": 3, "type": 4, "alarm": 1, "level": 1, "knell": 1,
+	"click": 3, "type": 4, "alarm": 1, "thunder": 3, "level": 1, "knell": 1,
 }
 
 var _rng: RandomNumberGenerator = null
@@ -79,6 +82,9 @@ func sound(id: String) -> SoundClip:
 			return _clip(0.62).grains(0.0, 0.10, 9, 500.0, 1500.0, 0.6, 0.008).grains(0.22, 0.10, 8, 450.0, 1300.0, 0.5, 0.008).grains(0.42, 0.10, 6, 400.0, 1100.0, 0.4, 0.009).finish(0.32)
 		"spray":
 			return _clip(0.65).noise(0.0, 0.55, 3000.0, 3800.0, 0.5, 0.050, 0.30, SoundClip.Pass.BAND, 0.7).finish(0.20)
+		"thunder":
+			return _clip(3.4).noise(0.0, 0.5, _near(900.0), 160.0, 0.5, 0.015, 0.10).noise(0.08, 3.2, _near(190.0), 60.0, 1.0, 0.10, 0.75).noise(_near(0.7), 2.2, 130.0, 55.0, 0.8, 0.25, 0.55) \
+				.tone(0.05, 2.0, 62.0, 34.0, 0.4, 0.06, 0.5).finish(0.60)
 		"alarm":
 			return _clip(1.9).ring(0.0, _bell(98.0, 0.55), 0.42, 0.020).noise(0.0, 0.5, 300.0, 90.0, 0.5, 0.03, 0.12).finish(0.46)
 		"knell":
@@ -88,6 +94,18 @@ func sound(id: String) -> SoundClip:
 		"type":
 			return _clip(0.05).noise(0.0, 0.03, _near(1500.0), 700.0, 0.4, 0.002, 0.006, SoundClip.Pass.BAND, 0.9).tone(0.0, 0.03, _near(210.0), 160.0, 0.3, 0.002, 0.008).finish(0.13)
 	return _clip(0.09).ring(0.0, [[_near(330.0), 0.5, 0.012], [_near(560.0), 0.18, 0.007]], 1.0, 0.003).noise(0.0, 0.02, 1400.0, 800.0, 0.15, 0.002, 0.005).finish(0.24)
+
+
+## Endless rain or wind.
+func loop(id: String) -> SoundClip:
+	var clip: SoundClip = SoundClip.new(LOOP_SECONDS, _rng, true, SoundClip.RATE / 2)
+	var storm: bool = id == "gewitter"
+	for i: int in int(LOOP_SECONDS):
+		if id in ["regen", "gewitter"]:
+			clip.noise(i, 2.6, _near(1500.0), 1700.0, 0.30, 1.0, 0.9, SoundClip.Pass.BAND, 0.6)
+			clip.grains(i, 1.2, 26 if storm else 16, 500.0, 1700.0, 0.20, 0.007)
+		clip.noise(i, 3.2, _near(300.0), _near(420.0), 0.5 if storm else 0.22, 1.3, 1.0, SoundClip.Pass.BAND, 1.2)
+	return clip.finish(0.42 if storm else 0.30)
 
 
 func _clip(seconds: float) -> SoundClip:

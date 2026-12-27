@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.140.0
+
+- 2026-12-27 (f0d5bb6): feat(audio): Regen, Wind und Donner erzeugen
+
 ## SemVer v0.139.0
 
-- 2026-12-27 (81bc043): feat(core): Dunkelheit, Nebel und Blitze im Kampf berÃ¼cksichtigen
+- 2026-12-27 (ad1467d): feat(core): Dunkelheit, Nebel und Blitze im Kampf berÃ¼cksichtigen
 
 ## SemVer v0.138.0
 

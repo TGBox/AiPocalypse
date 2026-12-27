@@ -16,6 +16,7 @@ const ROOMS: Dictionary = {
 	"umland": [0.3, 0.06], "umland_nacht": [0.35, 0.1], "stadt_nacht": [0.65, 0.18], "freistaat": [0.4, 0.1],
 }
 const MUSIC_FADE: float = 1.6
+const WEATHER_FADE: float = 2.5
 
 var volumes: Dictionary = DEFAULT_VOLUMES.duplicate()
 var muted: bool = false
@@ -27,6 +28,10 @@ var _players: Array[AudioStreamPlayer] = []
 var _music: AudioStreamPlayer = AudioStreamPlayer.new()
 var _old_music: AudioStreamPlayer = AudioStreamPlayer.new()
 var _current: String = ""
+var _outside: AudioStreamPlayer = AudioStreamPlayer.new()
+var _loops: Dictionary = {}
+var _weather: String = ""
+var _weather_fade: Tween = null
 var _echo: AudioEffectReverb = AudioEffectReverb.new()
 var _lock: Mutex = Mutex.new()
 var _tasks: Array[int] = []
@@ -43,6 +48,8 @@ func _ready() -> void:
 	for player: AudioStreamPlayer in [_music, _old_music]:
 		player.bus = "Music"
 		add_child(player)
+	_outside.bus = "Interface"
+	add_child(_outside)
 	_load_settings()
 	if DisplayServer.get_name() != "headless":
 		_tasks.append(WorkerThreadPool.add_task(_prepare_sounds))
@@ -84,6 +91,35 @@ func play_music(track: String) -> void:
 		_echo.room_size = ROOMS[track][0]
 		_echo.wet = ROOMS[track][1]
 	_start_track()
+
+
+## Rain and wind. Indoors they are only heard through the walls.
+func play_weather(weather: String, is_outside: bool) -> void:
+	var sound: String = weather if weather in SoundBook.LOOPS else ""
+	var loudness: float = -10.0 if is_outside else -26.0
+	if sound == _weather and is_equal_approx(loudness, _outside.get_meta("loudness", 0.0)):
+		return
+	_weather = sound
+	_outside.set_meta("loudness", loudness)
+	_start_weather()
+
+
+func _start_weather() -> void:
+	_lock.lock()
+	var stream: AudioStream = _loops.get(_weather)
+	_lock.unlock()
+	if _weather_fade != null:
+		_weather_fade.kill()
+	_weather_fade = create_tween()
+	if stream == null:
+		_weather_fade.tween_property(_outside, "volume_db", -60.0, WEATHER_FADE)
+		_weather_fade.tween_callback(_outside.stop)
+		return
+	if _outside.stream != stream or not _outside.playing:
+		_outside.stream = stream
+		_outside.volume_db = -50.0
+		_outside.play()
+	_weather_fade.tween_property(_outside, "volume_db", _outside.get_meta("loudness"), WEATHER_FADE)
 
 
 ## The same place sounds different at night, if somebody wrote a tune for it.
@@ -181,6 +217,21 @@ func _prepare_sounds() -> void:
 				_sounds[id] = []
 			_sounds[id].append(stream)
 			_lock.unlock()
+
+
+	for id: String in SoundBook.LOOPS:
+		if _cancelled:
+			return
+		var stream: AudioStreamWAV = book.loop(id).stream()
+		_lock.lock()
+		_loops[id] = stream
+		_lock.unlock()
+		_on_loop_ready.call_deferred(id)
+
+
+func _on_loop_ready(id: String) -> void:
+	if id == _weather:
+		_start_weather()
 
 
 func _prepare_tracks() -> void:
