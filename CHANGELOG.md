@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.20.0
+
+- 2026-12-27 (ad466b1): feat(world): Mauern, Fachwerk und Kulissen zeichnen
+
 ## SemVer v0.19.0
 
-- 2026-12-27 (92e3158): feat(ui): GegenstÃ¤nde als Symbole zeichnen
+- 2026-12-27 (b9d2e82): feat(ui): GegenstÃ¤nde als Symbole zeichnen
 
 ## SemVer v0.18.0
 
