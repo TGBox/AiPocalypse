@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.76.0
+
+- 2026-12-27 (45e0535): feat(ui): Handel erklÃ¤rt Waren und zeigt Unbezahlbares
+
 ## SemVer v0.75.0
 
-- 2026-12-27 (287700d): feat(ui): Rucksack mit AusrÃ¼stung, Sortierung und Vergleich
+- 2026-12-27 (0b6a768): feat(ui): Rucksack mit AusrÃ¼stung, Sortierung und Vergleich
 
 ## SemVer v0.74.0
 
