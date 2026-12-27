@@ -72,7 +72,7 @@ func _card(hero: Dictionary) -> Control:
 	var column: VBoxContainer = UiKit.column(5)
 	screen.add_child(column)
 	var portrait: Portrait = Portrait.new()
-	portrait.custom_minimum_size = Vector2(200, 190)
+	portrait.custom_minimum_size = Vector2(200, 145)
 	portrait.show_look(hero["look"])
 	column.add_child(portrait)
 	column.add_child(UiKit.headline(str(hero["name"]), 28))

@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.146.1
+
+- 2026-12-27 (1875242): fix(ui): Auswahl der Figur passt mit Schwierigkeitsgrad wieder auf den Bildschirm
+
 ## SemVer v0.146.0
 
-- 2026-12-27 (a3d0a99): feat(ui): Frisur und Kleidung der eigenen Figur wÃ¤hlen
+- 2026-12-27 (65e2316): feat(ui): Frisur und Kleidung der eigenen Figur wÃ¤hlen
 
 ## SemVer v0.145.0
 
