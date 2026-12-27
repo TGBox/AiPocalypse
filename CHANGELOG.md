@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.6.0
+
+- 2026-12-27 (2434af2): feat(items): Waffen, RÃ¼stungen und FundstÃ¼cke beschreiben
+
 ## SemVer v0.5.0
 
-- 2026-12-27 (4059101): feat(map): Karten mit TÃ¼ren, Wegen, Sicht und Deckung lesen
+- 2026-12-27 (c1f09cd): feat(map): Karten mit TÃ¼ren, Wegen, Sicht und Deckung lesen
 
 ## SemVer v0.4.0
 
