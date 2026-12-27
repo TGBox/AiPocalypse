@@ -6,9 +6,15 @@ extends SubViewportContainer
 
 const PIXEL_SIZE: int = 2
 const FADE_ALPHA: float = 0.28
+const HOVER_LIGHT: Color = Color(1.5, 1.4, 1.15)
 
 var map: HexMap = null
-var hover: Vector2i = Vector2i(-1, -1)
+var hover: Vector2i = Vector2i(-1, -1):
+	set(value):
+		if value != hover:
+			_highlight(hover, Color.WHITE)
+			hover = value
+			_highlight(hover, HOVER_LIGHT)
 var route: Array[Vector2i] = []
 var route_affordable: int = -1
 var threats: Array[Unit] = []
@@ -121,6 +127,21 @@ func remove_prop(cell: Vector2i) -> void:
 func refresh_prop(cell: Vector2i) -> void:
 	if _props.has(cell):
 		(_props[cell] as Prop).queue_redraw()
+
+
+## Things and people below the mouse light up, plain walls do not.
+func _highlight(cell: Vector2i, light: Color) -> void:
+	if _props.has(cell) and (light == Color.WHITE or map != null and not map.object_at(cell).is_empty()):
+		(_props[cell] as Prop).self_modulate = light
+	for unit: Unit in _views:
+		if unit.cell == cell and not unit.is_hero:
+			(_views[unit] as UnitView).self_modulate = light
+		elif light == Color.WHITE:
+			(_views[unit] as UnitView).self_modulate = Color.WHITE
+
+
+func units() -> Array:
+	return _views.keys()
 
 
 func view_of(unit: Unit) -> UnitView:

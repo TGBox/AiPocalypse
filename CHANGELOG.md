@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.72.0
+
+- 2026-12-27 (4573df4): feat(ui): Namen aller Dinge und Lebensbalken Ã¼ber den KÃ¶pfen
+
 ## SemVer v0.71.0
 
-- 2026-12-27 (b798da1): feat(ui): Leiste mit Leben, Wasser, Stufe, TastenkÃ¼rzeln und ganzen Zeilen
+- 2026-12-27 (843a6f2): feat(ui): Leiste mit Leben, Wasser, Stufe, TastenkÃ¼rzeln und ganzen Zeilen
 
 ## SemVer v0.70.0
 

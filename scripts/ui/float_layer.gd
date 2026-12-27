@@ -1,13 +1,18 @@
 class_name FloatLayer
 extends Control
 
-## Words above heads: barks, damage numbers and the hint at the mouse.
+## Words above heads: barks, damage numbers, life in fights, names of things and the hint at the mouse.
 
 const LIFE: float = 3.6
 
 var view: WorldView = null
 var hint: String = ""
 var hint_color: Color = UiKit.AMBER
+
+## Everyone whose life is shown above the head.
+var wounded: Array[Unit] = []
+## True while the player holds the key that names everything in sight.
+var names: bool = false
 
 var _texts: Array[Dictionary] = []
 
@@ -37,8 +42,46 @@ func _process(delta: float) -> void:
 	queue_redraw()
 
 
+func _draw_life(unit: Unit) -> void:
+	var unit_view: UnitView = view.view_of(unit)
+	if unit_view == null or not unit.alive():
+		return
+	var top: Vector2 = view.to_screen(unit_view.position + Vector2(0, -unit_view.click_area().size.y)) + Vector2(-23, -4)
+	var share: float = clampf(float(unit.hp) / unit.max_hp, 0.0, 1.0)
+	draw_rect(Rect2(top, Vector2(46, 7)), Color(0, 0, 0, 0.8))
+	draw_rect(Rect2(top + Vector2(1, 1), Vector2(maxf(1.0, 44.0 * share), 5)), UiKit.RED if unit.side == Unit.Team.HOSTILE else UiKit.GREEN)
+
+
+## Labels for all things and people in the picture. Lower ones move down if they would overlap.
+func _draw_names(font: Font) -> void:
+	var entries: Array[Dictionary] = []
+	for object: Dictionary in view.map.objects:
+		entries.append({"text": str(object.get("name", "")), "at": HexGrid.to_pixel(Vector2(HexMap.to_cell(object["at"]))) + Vector2(0, -14), "color": UiKit.AMBER})
+	for unit: Unit in view.units():
+		if not unit.is_hero:
+			entries.append({"text": unit.name, "at": view.view_of(unit).position + Vector2(0, -24), "color": UiKit.PAPER if unit.alive() else Color(0.75, 0.45, 0.38)})
+	entries.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a["at"].y < b["at"].y)
+	var used: Array[Rect2] = []
+	for entry: Dictionary in entries:
+		var at: Vector2 = view.to_screen(entry["at"])
+		if entry["text"] == "" or not Rect2(Vector2.ZERO, view.size).has_point(at):
+			continue
+		var width: float = font.get_string_size(entry["text"], HORIZONTAL_ALIGNMENT_LEFT, -1, 19).x + 10.0
+		var plate: Rect2 = Rect2(at - Vector2(width / 2.0, 11), Vector2(width, 21))
+		for other: Rect2 in used:
+			if plate.intersects(other):
+				plate.position.y = other.end.y + 1.0
+		used.append(plate)
+		draw_rect(plate, Color(0.03, 0.03, 0.02, 0.82))
+		draw_string(font, plate.position + Vector2(5, 16), entry["text"], HORIZONTAL_ALIGNMENT_LEFT, -1, 19, entry["color"])
+
+
 func _draw() -> void:
 	var font: Font = UiKit.body_font()
+	for unit: Unit in wounded:
+		_draw_life(unit)
+	if names and view.map != null:
+		_draw_names(font)
 	var used: Array[Rect2] = []
 	for entry: Dictionary in _texts:
 		var unit_view: UnitView = view.view_of(entry["unit"])
