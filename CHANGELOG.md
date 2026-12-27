@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.122.0
+
+- 2026-12-27 (4a3d785): feat(dialog): Siebtes Ende, der Vorstand stimmt noch einmal ab
+
 ## SemVer v0.121.0
 
-- 2026-12-27 (654e600): feat(dialog): Maier, KrÃ¤mer und SPATZ kennen Wege ins Umland
+- 2026-12-27 (d474a63): feat(dialog): Maier, KrÃ¤mer und SPATZ kennen Wege ins Umland
 
 ## SemVer v0.120.0
 

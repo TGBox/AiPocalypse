@@ -17,7 +17,7 @@ const FIGHT_STEP_TIME: float = 0.2
 const NAMED_VICTIM_KARMA: int = -5
 const VICTIM_STANDING: int = -12
 ## Killing these is no loss to anybody.
-const OUTLAWS: Array[String] = ["blaese", "rosi"]
+const OUTLAWS: Array[String] = ["blaese", "rosi", "eberhard"]
 const EDGE: float = 5.0
 const EARSHOT: int = 12
 const TALK_PAUSE: float = 3.0
@@ -1565,7 +1565,7 @@ func _decide_ending(id: String) -> void:
 	settle_time()
 	state.flags["wasser_fliesst"] = true
 	_gain("xp:300")
-	if not id in ["amt", "gewalt"]:
+	if not id in ["amt", "gewalt", "beschluss"]:
 		_remove_units("spatz")
 
 
