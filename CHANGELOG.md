@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.94.0
+
+- 2026-12-27 (d573de4): feat(core): Spielstand merkt sich Bekannte und FundstÃ¼cke
+
 ## SemVer v0.93.0
 
-- 2026-12-27 (844539f): feat(data): FundstÃ¼cke und Steckbriefe fÃ¼r das Notizbuch
+- 2026-12-27 (53d7fcb): feat(data): FundstÃ¼cke und Steckbriefe fÃ¼r das Notizbuch
 
 ## SemVer v0.92.0
 

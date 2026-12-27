@@ -5,7 +5,7 @@ extends RefCounted
 
 const MAPS: Array[String] = ["burg", "stollen", "platz", "muenster", "rathaus", "stadthaus", "fischer", "knoten", "gasse", "bahnhof"]
 const WORLD_EFFECTS: Array[String] = ["say", "bark", "time", "rest", "fight", "trade", "join", "leave", "remove", "removeobj", "goto", "ending", "slides"]
-const STATE_EFFECTS: Array[String] = ["flag", "unflag", "xp", "item", "karma", "quest", "place", "heal", "hurt", "rewind", "skillup"]
+const STATE_EFFECTS: Array[String] = ["flag", "unflag", "xp", "item", "karma", "quest", "place", "heal", "hurt", "rewind", "skillup", "lore"]
 
 
 func _dialog_ids() -> Array[String]:
@@ -49,7 +49,7 @@ func _check_effects(effects: Array, where: String, problems: PackedStringArray) 
 		var part: PackedStringArray = str(raw).split(":")
 		if not part[0] in WORLD_EFFECTS and not part[0] in STATE_EFFECTS:
 			problems.append("%s: effect %s" % [where, raw])
-		elif part[0] == "item" and Content.item(part[1]).is_empty() or part[0] == "quest" and Content.quest(part[1]).is_empty():
+		elif part[0] == "item" and Content.item(part[1]).is_empty() or part[0] == "quest" and Content.quest(part[1]).is_empty() or part[0] == "lore" and Content.lore(part[1]).is_empty():
 			problems.append("%s: unknown %s" % [where, raw])
 
 
@@ -85,6 +85,8 @@ func test_maps_only_use_known_things() -> bool:
 			if zone.has("map") and not (Content.map(zone["map"])["entries"] as Dictionary).has(zone["entry"]):
 				problems.append("%s: way to %s" % [id, zone["map"]])
 		for object: Dictionary in map.objects:
+			if object.has("lore") and Content.lore(object["lore"]).is_empty():
+				problems.append("%s: lore %s" % [id, object["lore"]])
 			if object.has("dialog") and not object["dialog"] in dialogs:
 				problems.append("%s: dialog %s" % [id, object["dialog"]])
 			for item: String in object.get("loot", {}):

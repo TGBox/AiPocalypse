@@ -48,7 +48,7 @@ func _build(id: String) -> void:
 			tiles.add_child(_tile("Ausweichen", "+%d" % int(data["evasion"]), _change(data, ["evasion"], 1.0)))
 		"aid":
 			if data.has("heal"):
-				tiles.add_child(_tile("Heilt", "%d TP" % Rules.heal_amount(int(data["heal"]), _state.skill("medicine")), 0.0, UiKit.AMBER))
+				tiles.add_child(_tile("Heilt", "%d TP" % _state.healing(id), 0.0, UiKit.AMBER))
 		"ammo":
 			tiles.add_child(_tile("Dabei", str(_state.count(id)), 0.0, UiKit.AMBER))
 			add_child(_note("Passt in", ", ".join(_weapons_for(id))))

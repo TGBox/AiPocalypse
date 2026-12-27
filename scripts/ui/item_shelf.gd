@@ -87,5 +87,5 @@ static func headline_value(id: String, state: GameState) -> String:
 		"armor":
 			return "Schutz %d" % int(data["block"])
 		"aid":
-			return "+%d TP" % Rules.heal_amount(int(data["heal"]), state.skill("medicine")) if data.has("heal") else ""
+			return "+%d TP" % state.healing(id) if data.has("heal") else ""
 	return ""

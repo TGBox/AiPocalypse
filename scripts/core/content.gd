@@ -42,5 +42,9 @@ static func dialog(id: String) -> Dictionary:
 	return load_file("dialogs/" + id)
 
 
+static func lore(id: String) -> Dictionary:
+	return load_file("lore").get(id, {})
+
+
 static func quest(id: String) -> Dictionary:
 	return load_file("quests").get(id, {})
