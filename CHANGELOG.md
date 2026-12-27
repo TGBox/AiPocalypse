@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.113.0
+
+- 2026-12-27 (61250f4): feat(ui): Notizbuchseite fÃ¼r Gruppen und ihr Ansehen
+
 ## SemVer v0.112.0
 
-- 2026-12-27 (abe1753): feat(world): Gruppen schieÃŸen, helfen und handeln je nach Ansehen
+- 2026-12-27 (9d1d72f): feat(world): Gruppen schieÃŸen, helfen und handeln je nach Ansehen
 
 ## SemVer v0.111.0
 

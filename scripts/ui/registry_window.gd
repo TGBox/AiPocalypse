@@ -1,12 +1,12 @@
 class_name RegistryWindow
 extends GameWindow
 
-## Notebook with three pages: quests, people met, and the chronicle of what happened.
+## Notebook: quests, people met, groups and their opinion, and the chronicle of what happened.
 
 signal rest(hours: int)
 signal tracked
 
-const PAGES: Dictionary = {"quests": "Aufgaben", "people": "Leute", "chronicle": "Chronik"}
+const PAGES: Dictionary = {"quests": "Aufgaben", "people": "Leute", "groups": "Gruppen", "chronicle": "Chronik"}
 const GROUPS: Dictionary = {
 	"davor": "Die Zeit davor", "ende": "Neun Tage", "danach": "Siebenundsiebzig Jahre", "heute": "Ulm heute",
 }
@@ -42,7 +42,7 @@ func show_page(page: String) -> void:
 	UiKit.clear(_tabs)
 	for id: String in PAGES:
 		var tab: Button = UiKit.button(_tab_title(id), show_page.bind(id))
-		tab.custom_minimum_size.x = 190
+		tab.custom_minimum_size.x = 170
 		UiKit.light_up(tab, id == page)
 		_tabs.add_child(tab)
 	(_side.get_parent().get_parent() as Control).visible = page == "quests"
@@ -52,6 +52,8 @@ func show_page(page: String) -> void:
 func _tab_title(page: String) -> String:
 	if page == "quests":
 		return "%s (%d)" % [PAGES[page], _state.active_quests().size()]
+	if page == "groups":
+		return PAGES[page]
 	var people: bool = page == "people"
 	return "%s (%d von %d)" % [PAGES[page], _known(people).size(), _all(people).size()]
 
@@ -78,6 +80,8 @@ func _refresh() -> void:
 			_show_quest(str(_selected.get("quests", "")))
 		"people":
 			_list_people()
+		"groups":
+			_list_groups()
 		"chronicle":
 			_list_chronicle()
 
@@ -169,6 +173,42 @@ func _show_person(id: String) -> void:
 		words.add_child(UiKit.label("Verstorben.", 22, UiKit.RED))
 	top.add_child(words)
 	_detail.add_child(top)
+
+
+## Every group with its bar. The middle of the bar means that nobody knows you.
+func _list_groups() -> void:
+	var groups: Dictionary = Content.load_file("factions")["factions"]
+	if not groups.has(_selected.get("groups", "")):
+		_selected["groups"] = groups.keys()[0]
+	for id: String in groups:
+		_add_line(id, str(groups[id]["name"]), Color(str(groups[id]["color"])).lightened(0.25))
+		_list.add_child(Meter.create(Vector2(0, 12), _state.standing(id) + GameState.REPUTATION_LIMIT, 2.0 * GameState.REPUTATION_LIMIT, _standing_color(id)))
+		_list.add_child(UiKit.wrapped(_state.standing_title(id), 20, _standing_color(id)))
+	var shown: Dictionary = groups[_selected["groups"]]
+	_detail.add_child(_headline(str(shown["name"])))
+	_detail.add_child(UiKit.label("Sitz: %s" % shown["place"], 21, UiKit.PAPER))
+	_detail.add_child(UiKit.wrapped(str(shown["text"]), 23))
+	_detail.add_child(UiKit.label("", 6))
+	_detail.add_child(UiKit.wrapped("Ansehen: %d. %s" % [_state.standing(_selected["groups"]), _standing_meaning(_selected["groups"])], 22, UiKit.PAPER))
+	_detail.add_child(UiKit.wrapped("Verfeindet mit: %s. Wer dem einen hilft, verärgert den anderen." % groups[shown["rival"]]["name"], 21, UiKit.RED))
+
+
+func _standing_color(id: String) -> Color:
+	var points: int = _state.standing(id)
+	return UiKit.RED if points <= GameState.DISLIKED else UiKit.GREEN if points >= GameState.LIKED else UiKit.PAPER
+
+
+func _standing_meaning(id: String) -> String:
+	var points: int = _state.standing(id)
+	if points <= GameState.HATED:
+		return "Ihre Leute schießen auf dich, sobald sie dich sehen."
+	if points <= GameState.DISLIKED:
+		return "Sie verlangen höhere Preise und reden schlecht über dich."
+	if points >= GameState.FRIEND:
+		return "Große Rabatte, Hilfe unterwegs und Dinge, die sonst niemand bekommt."
+	if points >= GameState.LIKED:
+		return "Sie geben Rabatt und helfen dir manchmal unterwegs."
+	return "Sie haben noch keine Meinung. Das ändert sich meistens schnell."
 
 
 func _list_chronicle() -> void:
