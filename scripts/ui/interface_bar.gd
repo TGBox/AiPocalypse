@@ -34,6 +34,8 @@ var _in_combat: bool = false
 var _hero_turn: bool = false
 var _points_free: bool = false
 var _lines: Array[String] = []
+var _weather: String = "klar"
+var _dark: bool = false
 
 
 func _init() -> void:
@@ -134,6 +136,7 @@ func _build_clock() -> void:
 	column.size.x = 122
 	add_child(column)
 	_clock = UiKit.label("", 21, UiKit.AMBER)
+	_clock.mouse_filter = Control.MOUSE_FILTER_STOP
 	column.add_child(_clock)
 	_water = UiKit.label("", 19, UiKit.PAPER)
 	column.add_child(_water)
@@ -210,6 +213,9 @@ func _refresh_clock(state: GameState) -> void:
 	var days: int = state.water_days_left()
 	var flowing: bool = state.flags.has("wasser_fliesst")
 	_clock.text = state.clock_text()
+	_clock.tooltip_text = "Wetter: %s" % Atmosphere.describe(state)
+	_weather = Atmosphere.weather(state)
+	_dark = Atmosphere.is_dark(state.minutes)
 	_water.text = "Wasser: fließt" if flowing else "Wasser: %d %s" % [days, "Tag" if days == 1 else "Tage"]
 	_water.add_theme_color_override("font_color", UiKit.RED if days <= 3 and not flowing else UiKit.PAPER)
 	_water_meter.set_value(1.0 if flowing else float(days), 1.0 if flowing else 20.0, UiKit.WATER if days > 3 or flowing else UiKit.RED)
@@ -226,8 +232,35 @@ func _process(_delta: float) -> void:
 	button.modulate = Color.WHITE.lerp(Color(1.6, 1.3, 0.6), glow)
 
 
+## Small picture of the sky next to the clock.
+func _draw_weather(at: Vector2) -> void:
+	if _weather in ["klar", "werbung"] or _dark and _weather == "wolken":
+		draw_circle(at, 6.0, Color(0.75, 0.80, 0.95) if _dark else Color(1.0, 0.80, 0.30))
+		if _dark:
+			draw_circle(at + Vector2(3, -2), 5.0, UiKit.METAL_DARK)
+	else:
+		var cloud: Color = Color(0.45, 0.47, 0.52) if _dark or _weather == "gewitter" else Color(0.75, 0.76, 0.76)
+		for puff: Vector3 in [Vector3(-5, 1, 4), Vector3(0, -2, 5.5), Vector3(5, 1, 4)]:
+			draw_circle(at + Vector2(puff.x, puff.y), puff.z, cloud)
+	match _weather:
+		"regen":
+			for i: int in 3:
+				draw_line(at + Vector2(-4 + i * 4, 6), at + Vector2(-6 + i * 4, 10), UiKit.WATER, 1.5)
+		"gewitter":
+			draw_polyline(PackedVector2Array([at + Vector2(1, 3), at + Vector2(-3, 8), at + Vector2(1, 8), at + Vector2(-2, 13)]), Color(1.0, 0.85, 0.3), 2.0)
+		"nebel":
+			for i: int in 2:
+				draw_line(at + Vector2(-8, 7 + i * 4), at + Vector2(8, 7 + i * 4), Color(0.75, 0.76, 0.76), 1.5)
+		"asche":
+			for i: int in 3:
+				draw_circle(at + Vector2(-5 + i * 5, 8 + (i % 2) * 3), 1.3, Color(0.62, 0.58, 0.55))
+		"werbung":
+			draw_rect(Rect2(at + Vector2(2, 4), Vector2(6, 7)), Color(0.92, 0.86, 0.68))
+
+
 func _draw() -> void:
 	UiKit.draw_metal(self, Rect2(Vector2.ZERO, size))
+	_draw_weather(Vector2(1258, 22))
 	draw_string(UiKit.body_font(), Vector2(686, 25), "AP", HORIZONTAL_ALIGNMENT_LEFT, -1, 19, UiKit.PAPER)
 	for i: int in maxi(_max_ap, 5):
 		var at: Vector2 = Vector2(716 + i * 18.0, 19)

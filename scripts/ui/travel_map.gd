@@ -113,7 +113,7 @@ func _pace() -> float:
 func _process(delta: float) -> void:
 	for place: String in _durations:
 		(_durations[place] as Label).text = duration_text(place)
-	var text: String = "%s\nWasser: %s\n\n" % [_state.clock_text(), "fließt" if _state.flags.has("wasser_fliesst") else "%d Tage" % _state.water_days_left()]
+	var text: String = "%s\n%s\nWasser: %s\n\n" % [_state.clock_text(), Atmosphere.describe(_state), "fließt" if _state.flags.has("wasser_fliesst") else "%d Tage" % _state.water_days_left()]
 	if _hover != "":
 		text += "%s\n%s\n\nWeg: %s" % [_plan["places"][_hover]["name"], _plan["places"][_hover]["text"], duration_text(_hover)]
 	elif _target != "":
@@ -166,7 +166,7 @@ func terrain() -> String:
 ## Survival skill makes trouble less likely, darkness more likely.
 func encounter_chance() -> int:
 	var night: int = NIGHT_CHANCE if _state.is_night() else 0
-	return maxi(8, int(_plan["encounter_chance"]) + night - floori(_state.skill("survival") / 6.0))
+	return maxi(8, int(_plan["encounter_chance"]) + night + int(Atmosphere.data(Atmosphere.weather(_state))["encounter"]) - floori(_state.skill("survival") / 6.0))
 
 
 func roll_encounter() -> Dictionary:
@@ -224,6 +224,8 @@ func _draw() -> void:
 		_draw_landmark(place, at)
 		draw_string_outline(UiKit.head_font(), at + Vector2(-90, 46), str(_plan["places"][place]["name"]), HORIZONTAL_ALIGNMENT_CENTER, 180, 21, 6, Color(0.60, 0.51, 0.35))
 		draw_string(UiKit.head_font(), at + Vector2(-90, 46), str(_plan["places"][place]["name"]), HORIZONTAL_ALIGNMENT_CENTER, 180, 21, INK)
+	var gloom: float = 1.0 - Atmosphere.daylight(_state.minutes)
+	draw_rect(PAPER, Color(0.05, 0.07, 0.20, 0.45 * gloom))
 	if _goal != "":
 		_draw_goal(place_position(_goal))
 	if _point != NOWHERE and _target == "":

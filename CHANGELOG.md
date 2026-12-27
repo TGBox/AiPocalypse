@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.142.0
+
+- 2026-12-27 (c72cd9f): feat(ui): Wetter neben der Uhr und auf den Karten anzeigen
+
 ## SemVer v0.141.0
 
-- 2026-12-27 (3f5db43): feat(world): Tag und Nacht, Wetter und erleuchtete Fenster zeigen
+- 2026-12-27 (8a3fbf2): feat(world): Tag und Nacht, Wetter und erleuchtete Fenster zeigen
 
 ## SemVer v0.140.0
 
