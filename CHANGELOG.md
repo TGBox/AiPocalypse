@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.8.0
+
+- 2026-12-27 (c9efc7e): feat(combat): Rundenkampf mit Aktionspunkten einfÃ¼hren
+
 ## SemVer v0.7.0
 
-- 2026-12-27 (ad1c799): feat(units): Bewohner, Maschinen und Gegner beschreiben
+- 2026-12-27 (723dca7): feat(units): Bewohner, Maschinen und Gegner beschreiben
 
 ## SemVer v0.6.0
 
