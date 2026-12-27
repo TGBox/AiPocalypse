@@ -17,6 +17,8 @@ const FIGHT_STEP_TIME: float = 0.2
 const ENCOUNTER_MAP: String = "gasse"
 const NAMED_VICTIM_KARMA: int = -5
 const EDGE: float = 5.0
+## Footsteps stay in the background.
+const STEP_LOUDNESS: float = -13.0
 const TEARING_DAMAGE: int = 14
 const STEP_SOUNDS: Dictionary = {"wood": "step_wood", "dirt": "step_dirt", "metal": "step_metal"}
 const SILENT_KINDS: Array[String] = ["drone", "pigeon", "vacuum"]
@@ -709,7 +711,7 @@ func _play_step(unit: Unit, duration: float) -> void:
 		_steps += 1
 		if duration <= RUN_TIME and _steps % 2 == 0:
 			return
-	var loudness: float = -10.0 if unit.is_hero and sneaking else -distance * 1.2
+	var loudness: float = STEP_LOUDNESS - (8.0 if unit.is_hero and sneaking else distance * 1.2)
 	AudioManager.play("step_metal" if unit.is_machine else str(STEP_SOUNDS.get(map.floor_kind(unit.cell), "step_stone")), loudness)
 
 

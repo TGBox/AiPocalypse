@@ -1,8 +1,13 @@
 # Changelog
 
+## SemVer v0.82.2
+
+- 2026-12-27 (fe4b995): fix(audio): Schritte treten in den Hintergrund
+
 ## SemVer v0.82.1
 
-- 2026-12-27 (5f1657e): fix(data): Abholdienst lauert Unerfahrenen seltener auf
+- 2026-12-27 (d9521bb): Merge pull request #3 from TGBox/feature/makabres-ulm
+- 2026-12-27 (4c7237d): fix(data): Abholdienst lauert Unerfahrenen seltener auf
 
 ## SemVer v0.82.0
 
