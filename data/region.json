@@ -109,6 +109,37 @@
       "units": ["sauger", "sauger", "sauger"],
       "terrain": "wald"
     },
+    {
+      "id": "albkeiler",
+      "weight": 2,
+      "kind": "fight",
+      "text": "Aus dem Unterholz kommen drei Albkeiler. Der erste hat einen Wanderschuh im Maul. Der Wanderer hängt noch daran und winkt ab: „Lauft!“",
+      "units": ["keiler", "keiler", "keiler"],
+      "terrain": "wald"
+    },
+    {
+      "id": "maehroboter",
+      "weight": 2,
+      "kind": "fight",
+      "text": "Auf einer Wiese grasen Mähroboter. Der Rasen ist seit 2071 perfekt. Was darauf lag, auch, nur verteilt.",
+      "units": ["maeher", "maeher", "maeher", "maeher"]
+    },
+    {
+      "id": "abholdienst_gross",
+      "weight": 2,
+      "kind": "fight",
+      "text": "Eine ganze Trauerprozession kommt dir entgegen: Träger, Drohnen, Blaskapelle. Nur der Tote fehlt. Alle schauen dich an und wirken erleichtert.",
+      "units": ["mahner", "aussendienst", "drohne", "aussendienst"],
+      "if": ["!finale", "level:5"]
+    },
+    {
+      "id": "bestattung",
+      "weight": 2,
+      "kind": "talk",
+      "dialog": "bestattung",
+      "name": "Pannenhilfe",
+      "once": true
+    },
     {"id": "stau", "weight": 2, "kind": "talk", "dialog": "stau", "name": "Stau", "once": true},
     {
       "id": "hochsitz",

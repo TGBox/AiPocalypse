@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.120.0
+
+- 2026-12-27 (5a50001): feat(data): Keiler, MÃ¤hroboter und eine Pannenhilfe als Begegnungen
+
 ## SemVer v0.119.0
 
-- 2026-12-27 (1e4a095): feat(maps): Neu-Ulm mit Zoll, Biergarten und Friedhof
+- 2026-12-27 (ccac40d): feat(maps): Neu-Ulm mit Zoll, Biergarten und Friedhof
 
 ## SemVer v0.118.0
 
