@@ -19,7 +19,6 @@ var hover: Vector2i = Vector2i(-1, -1):
 var route: Array[Vector2i] = []
 var route_affordable: int = -1
 var threats: Array[Unit] = []
-var beams: Array[Dictionary] = []
 ## Blood and oil on the floor. Stays until the map changes.
 var stains: Array[Dictionary] = []
 
@@ -28,7 +27,7 @@ var _root: Node2D = Node2D.new()
 var _ground: Ground = Ground.new()
 var _marks: Node2D = Node2D.new()
 var _actors: Node2D = Node2D.new()
-var _effects: Node2D = Node2D.new()
+var _effects: EffectLayer = EffectLayer.new()
 var _camera: Camera2D = Camera2D.new()
 var _tint: CanvasModulate = CanvasModulate.new()
 var _hero_light: PointLight2D = PointLight2D.new()
@@ -55,7 +54,6 @@ func _init() -> void:
 	_marks.z_index = -5
 	_effects.z_index = 50
 	_marks.draw.connect(_draw_marks)
-	_effects.draw.connect(_draw_effects)
 	var fade: Gradient = Gradient.new()
 	fade.set_color(0, Color.WHITE)
 	fade.set_color(1, Color(1, 1, 1, 0))
@@ -82,6 +80,7 @@ func show_map(new_map: HexMap, units: Array[Unit]) -> void:
 	route.clear()
 	threats.clear()
 	stains.clear()
+	_effects.clear()
 	_ground.show_map(map)
 	for y: int in map.size.y:
 		for x: int in map.size.x:
@@ -227,11 +226,7 @@ func _process(delta: float) -> void:
 		return
 	_shake = maxf(0.0, _shake - delta * 18.0)
 	_camera.offset = Vector2(randf_range(-_shake, _shake), randf_range(-_shake, _shake)).round()
-	for beam: Dictionary in beams:
-		beam["life"] = float(beam["life"]) - delta * 5.0
-	beams = beams.filter(func(beam: Dictionary) -> bool: return float(beam["life"]) > 0.0)
 	_marks.queue_redraw()
-	_effects.queue_redraw()
 
 
 ## Walls in front of the hero turn transparent.
@@ -252,7 +247,19 @@ func reveal_around(hero: Unit) -> void:
 func add_beam(from: Unit, to: Unit, hit: bool, color: Color) -> void:
 	var start: Vector2 = view_of(from).position + Vector2(0, -24)
 	var end: Vector2 = view_of(to).position + (Vector2(0, -20) if hit else Vector2(randf_range(-18, 18), -44))
-	beams.append({"from": start, "to": end, "life": 1.0, "color": color})
+	_effects.add_beam(start, end, color)
+
+
+## Sparks for machines, something wetter for everybody else.
+func add_impact(unit: Unit, damage: int) -> void:
+	var at: Vector2 = view_of(unit).position + Vector2(0, -20)
+	_effects.burst(at, clampi(damage, 3, 16), 70.0, Color(1.0, 0.85, 0.45) if unit.is_machine else Color(0.55, 0.06, 0.04), 0.4, 1.3)
+	if unit.is_machine and not unit.alive():
+		_effects.smoke(at, 8)
+
+
+func add_blast(unit: Unit) -> void:
+	_effects.explode(view_of(unit).position + Vector2(0, -8))
 
 
 func add_stain(unit: Unit, amount: float) -> void:
@@ -286,12 +293,3 @@ func _draw_marks() -> void:
 		var ring: PackedVector2Array = HexGrid.ring_polygon(hover, 0.95)
 		ring.append(ring[0])
 		_marks.draw_polyline(ring, Color(0.95, 0.78, 0.35, 0.9), 1.0)
-
-
-func _draw_effects() -> void:
-	for beam: Dictionary in beams:
-		var color: Color = beam["color"]
-		color.a = clampf(float(beam["life"]), 0.0, 1.0)
-		_effects.draw_line(beam["from"], beam["to"], Color(color, color.a * 0.4), 3.0)
-		_effects.draw_line(beam["from"], beam["to"], color.lightened(0.5), 1.0)
-		_effects.draw_circle(beam["from"], 4.0 * color.a, Color(1.0, 0.85, 0.5, color.a))

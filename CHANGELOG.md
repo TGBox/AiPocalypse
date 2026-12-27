@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.131.0
+
+- 2026-12-27 (19b52bc): feat(world): Funken, Blut, Rauch und Explosionen
+
 ## SemVer v0.130.0
 
-- 2026-12-27 (3ccbdbb): feat(core): Werte und Auswahl fÃ¼r drei Schwierigkeitsgrade
+- 2026-12-27 (0ef1294): feat(core): Werte und Auswahl fÃ¼r drei Schwierigkeitsgrade
 
 ## SemVer v0.129.0
 
