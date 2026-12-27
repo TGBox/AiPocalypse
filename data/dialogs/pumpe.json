@@ -1,7 +1,7 @@
 {
   "_start": [{"if": ["wasser_fliesst"], "to": "laeuft"}, {"if": [], "to": "start"}],
   "start": {
-    "text": "Die Pumpe läuft im Leerlauf. Unter dem Zulauf steht ein Schieber mit der Prägung: EIGENTUM DER LÄNGSDENKER AG. BITTE NICHT EIGENMÄCHTIG LEBEN.",
+    "text": "Die Pumpe läuft trocken. Am Zulauf ist ein Schieber mit der Prägung: LÄNGSDENKER AG. IM TODESFALL BITTE ZUDREHEN. Er ist zugedreht.",
     "options": [
       {
         "text": "Den Schieber überlisten.",
@@ -14,9 +14,9 @@
     ]
   },
   "trick": {
-    "text": "Zwei Stunden, drei blutige Knöchel und ein Teelöffel. Dann tropft es. Nicht viel, aber es tropft regelmäßig. Maier hält einen Becher darunter und sagt nichts, sehr laut.",
+    "text": "Zwei Stunden, drei blutige Knöchel und ein Teelöffel. Im Rohr steckt ein Finger. Er zeigt auf die richtige Schraube. Dann tropft es. Maier hält einen Becher darunter und sagt nichts, sehr laut.",
     "do": ["flag:pumpe_ok", "xp:40", "time:120"],
-    "options": [{"text": "Gehen.", "do": ["rewind:26", "karma:2"]}]
+    "options": [{"text": "Danke, Huber.", "do": ["rewind:26", "karma:2"]}]
   },
   "laeuft": {
     "text": "Es rauscht. Maiers Stuhl steht dicht davor, damit man das Rauschen auch im Sitzen hört.",

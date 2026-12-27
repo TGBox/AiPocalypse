@@ -1,8 +1,13 @@
 # Changelog
 
+## SemVer v0.48.0
+
+- 2026-12-27 (32dee32): feat(dialog): Wilhelmsburg-GesprÃ¤che makaber neu geschrieben
+
 ## SemVer v0.47.0
 
-- 2026-12-27 (09cc8b8): feat: add ulm
+- 2026-12-27 (4874857): Merge pull request #2 from TGBox/feature/ulmer-innenstadt
+- 2026-12-27 (3e902f6): feat: add ulm
 
 ## SemVer v0.46.0
 
@@ -189,6 +194,7 @@
 ## SemVer v0.1.0
 
 - 2026-12-27 (794e73b): refactor(project): Bewegungsdemo der Vorlage entfernen
+- 2026-12-27 (90cbd59): Merge pull request #1 from TGBox/develop
 - 2026-12-27 (8e72626): initial commit
 
 ## Unreleased

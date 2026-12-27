@@ -7,11 +7,11 @@
     {"if": [], "to": "warten"}
   ],
   "start": {
-    "text": "Kerstin mustert dich über den Lauf ihres Karabiners. „Raus kommt keiner ohne Anweisung der Direktorin. Rein auch nicht. Es hat auch noch nie einer gefragt.“",
+    "text": "Kerstin mustert dich über den Lauf ihres Karabiners. „Raus kommt keiner. Rein auch nicht. Ich hab hier vierzehn Jahre lang niemanden verloren, weil ich niemanden gehen lass.“",
     "options": [{"text": "Ich gehe erst zur Direktorin."}]
   },
   "warten": {
-    "text": "„Du hast die Anweisung? Schön. Das Tor klemmt trotzdem. Unten im Hof ist der Einstieg zum Stollen. Wenn du durch bist, räumst du von außen den Dreck weg, und wir haben wieder eine Tür statt einer Meinung.“",
+    "text": "„Du bist das Los? Ach je. Das Tor klemmt, da liegt was davor. Erst hat es gerufen, dann hat es geklopft, dann hat es gerochen. Unten im Hof ist der Einstieg zum Stollen. Wenn du durch bist, räum es von außen weg. Und schau ihm nicht ins Gesicht.“",
     "options": [
       {"text": "Kommst du mit?", "to": "mit_frueh"},
       {"text": "Was ist im Stollen?", "to": "saugt"},
@@ -19,31 +19,31 @@
     ]
   },
   "saugt": {
-    "text": "„Saugroboter. Die putzen seit siebzig Jahren denselben Gang. Sie halten dich für Schmutz. Nimm es nicht persönlich, ich hab dafür zwei Jahre gebraucht.“",
+    "text": "„Saugroboter. Die putzen seit siebzig Jahren denselben Gang. Alles, was am Boden liegt, kommt in den Beutel. Also bleib stehen, auch wenn’s wehtut. Der Ernst hat sich nur kurz hingesetzt.“",
     "options": [{"text": "Danke."}]
   },
   "mit_frueh": {
-    "text": "„Wenn das Tor offen ist, vielleicht. Durch den Stollen kriegst du mich nicht. Da drin hat mich mal etwas ‚Krümel‘ genannt.“",
+    "text": "„Wenn das Tor offen ist, vielleicht. Durch den Stollen kriegst du mich nicht. Da drin hat mich mal etwas ‚Krümel‘ genannt und am Zopf gezogen.“",
     "options": [{"text": "Bis später."}]
   },
   "tor": {
-    "text": "„Du lebst! Und du warst der Bescheid vor der Tür. Also, du hast ihn weggeräumt.“ Sie stemmt den Riegel hoch. „Das Tor ist auf. Ab jetzt gehst du vorn hinaus wie ein Mensch.“",
+    "text": "„Du lebst! Ich hab gegen dich gewettet, tut mir leid. Drei Bons.“ Sie stemmt den Riegel hoch. „Das vor dem Tor war übrigens ein Kranz. Zwei Tonnen, mit Schleife. ‚In stiller Anteilnahme, SPATZ.‘ Und darunter der Bote.“",
     "do": ["flag:kerstin_tor", "xp:30"],
     "options": [{"text": "Komm mit in die Stadt.", "to": "mit"}, {"text": "Danke, Kerstin."}]
   },
   "tor_offen": {
-    "text": "„Alles ruhig. Zu ruhig ist es nicht, ich hab extra gehorcht.“",
+    "text": "„Alles ruhig. Totenstill, würd ich sagen, aber hier hören Leute mit, die da empfindlich sind.“",
     "options": [{"text": "Komm mit in die Stadt.", "if": ["!kerstin_tot"], "to": "mit"}, {"text": "Weitermachen."}]
   },
   "mit": {
-    "text": "Sie schaut zum Tor, zum Hof und wieder zum Tor. „Ich hab dieses Tor vierzehn Jahre bewacht. Von innen. Weißt du, wie oft ich mich gefragt hab, wovor?“",
+    "text": "Sie schaut zum Tor, zum Hof und wieder zum Tor. „Ich hab dieses Tor vierzehn Jahre bewacht. Von innen. Alle, die ich gekannt hab, liegen auf dieser Seite. Zwei Reihen, hinterm Lager.“",
     "options": [
-      {"text": "Jetzt kannst du nachsehen.", "do": ["join:kerstin", "karma:1"]},
+      {"text": "Dann sieh dir mal die andere an.", "do": ["join:kerstin", "karma:1"]},
       {"text": "Vergiss es. Bleib hier."}
     ]
   },
   "dabei": {
-    "text": "„Ich zähl mit. Bisher haben mehr Dinge auf uns geschossen, als uns gegrüßt haben. In der Burg war es andersrum, aber knapp.“",
+    "text": "„Ich zähl mit. Bisher liegen draußen mehr Leute herum als bei uns drin. Aber ihre haben die bessere Aussicht.“",
     "options": [
       {"text": "Was hältst du von Ulm?", "to": "ulm"},
       {"text": "Bleib dicht bei mir."},
@@ -51,7 +51,7 @@
     ]
   },
   "ulm": {
-    "text": "„Zu viel Himmel. Und dieser Turm. Baut man so was, weil man an etwas glaubt, oder weil der Nachbar einen hat?“",
+    "text": "„Zu viel Himmel. Und dieser Turm. Baut man so was, weil man an Gott glaubt, oder damit man ein Ziel hat beim Springen?“",
     "options": [{"text": "Zweiteres."}, {"text": "Ersteres."}]
   }
 }

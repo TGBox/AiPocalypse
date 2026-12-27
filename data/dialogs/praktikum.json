@@ -6,11 +6,11 @@
     {"if": [], "to": "start"}
   ],
   "start": {
-    "text": "Die junge Person hält ein Klemmbrett ohne Papier. „Guten Tag. Ich bin Praktikum.“",
+    "text": "Die junge Person trägt ein Schild um den Hals wie andere ein Halstuch. „Guten Tag. Ich bin Praktikum.“",
     "options": [{"text": "Und wie heißt du?", "to": "name"}, {"text": "Weitermachen."}]
   },
   "name": {
-    "text": "„Praktikum. Seit elf Jahren. Vorher hieß ich ‚Du da‘. Ein Name muss beantragt werden, und Anträge darf ich erst nach dem Praktikum stellen.“\n\n„Im Rathaus soll es eine Registratur für Namen geben. Man sagt, da liegen welche, die nie abgeholt wurden.“",
+    "text": "„Praktikum. Seit elf Jahren. Das Schild hing am Haken, als meine Eltern nicht mehr kamen. Alle richtigen Namen auf der Burg sind schon vergeben. Die meisten stehen hinten auf den Kreuzen, und die Direktorin sagt, man nimmt Toten nichts weg, was sie noch brauchen.“\n\n„Im Rathaus soll es Namen geben, die nie benutzt wurden. Von Kindern, die 2071 hätten kommen sollen.“",
     "options": [
       {"text": "Ich bringe dir einen mit.", "do": ["quest:praktikum:active", "karma:1"]},
       {"text": "Klingt nach einem Problem fürs zwölfte Jahr.", "do": ["karma:-1"]}
@@ -21,9 +21,9 @@
     "options": [{"text": "Bald."}]
   },
   "urkunde": {
-    "text": "Praktikum nimmt die Urkunde mit beiden Händen. Eine Zeile ist frei. „Da kann alles stehen?“",
+    "text": "Praktikum nimmt die Geburtsurkunde mit beiden Händen. Eine Zeile ist frei. „Und die Person, die das werden sollte?“, fragt Praktikum. „Ist nie eine geworden“, sagst du. „Dann werd ich’s halt für uns beide.“",
     "options": [
-      {"text": "Nimm einen, der dir gefällt.", "to": "selbst"},
+      {"text": "Nimm einen Namen, der dir gefällt.", "to": "selbst"},
       {"text": "Schreib „Hoffnung“.", "do": ["flag:name_hoffnung"], "to": "gewaehlt"},
       {"text": "Schreib „Leitung“. Mal sehen, was passiert.", "do": ["flag:name_leitung"], "to": "gewaehlt"}
     ]
@@ -34,12 +34,12 @@
     "options": [{"text": "Freut mich, Maja.", "to": "gewaehlt"}]
   },
   "gewaehlt": {
-    "text": "Es wird sehr still im Hof. Dann ruft jemand den neuen Namen, nur um zu hören, wie er klingt, und jemand anderes ruft ihn zurück.\n\n„Hier“, sagt die Person mit dem Namen. „Hier bin ich.“ Sie nimmt das alte Schild ab und schenkt es dir. „Das brauch ich nicht mehr.“",
+    "text": "Es wird sehr still im Hof. Dann ruft jemand den neuen Namen, nur um zu hören, wie er klingt, und jemand anderes ruft ihn zurück.\n\n„Hier“, sagt die Person mit dem Namen. „Hier bin ich.“ Sie nimmt das alte Schild ab und schenkt es dir. „Falls du mal keinen mehr hast. Für den Grabstein.“",
     "do": ["item:namensurkunde:-1", "quest:praktikum:done", "xp:80", "karma:5"],
-    "options": [{"text": "Mach was draus.", "do": ["item:namensschild:1"]}]
+    "options": [{"text": "Danke. Glaube ich.", "do": ["item:namensschild:1"]}]
   },
   "fertig": {
-    "text": "„Guten Tag! Ich bin“, sagt die Person und strahlt, „jemand.“ Auf dem Klemmbrett liegt jetzt Papier.",
+    "text": "„Guten Tag! Ich bin“, sagt die Person und strahlt, „jemand.“ Im Hof steht ein neuer Stein, noch ohne Loch davor. „Den hab ich mir schon mal ausgesucht. Mit Namen drauf ist das gar nicht schlimm.“",
     "options": [{"text": "Guten Tag."}]
   }
 }

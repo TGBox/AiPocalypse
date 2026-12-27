@@ -1,11 +1,11 @@
 {
   "_start": [{"if": ["kerstin_tor"], "to": "offen"}, {"if": [], "to": "start"}],
   "start": {
-    "text": "Das Tor bewegt sich einen Fingerbreit und dann nicht mehr. Von draußen drückt etwas Schweres mit amtlicher Ruhe dagegen.",
+    "text": "Das Tor bewegt sich einen Fingerbreit und dann nicht mehr. Von draußen drückt etwas Schweres dagegen. Durch den Spalt sieht man Tannengrün, eine Schleife und einen Ellbogen.",
     "options": [{"text": "Dann eben durch den Stollen."}]
   },
   "offen": {
-    "text": "Das Tor steht offen. Dahinter liegt Ulm und tut, als wäre nichts.",
+    "text": "Das Tor steht offen. Dahinter liegt Ulm. Es liegt schon länger.",
     "options": [{"text": "In die Stadt gehen.", "do": ["goto:city"]}, {"text": "Hierbleiben."}]
   }
 }

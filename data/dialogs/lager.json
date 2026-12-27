@@ -1,6 +1,6 @@
 {
   "start": {
-    "text": "Die Lagerausgabe hat eine Klappe, eine Liste und einen Stift an einer Kette. Der Stift schreibt nicht. Die Kette hält.",
+    "text": "Die Lagerausgabe hat eine Klappe, und hinter der Klappe eine Hand. Sie gehört zu niemandem mehr, zeigt aber zuverlässig auf die Preisliste.",
     "options": [{"text": "Etwas tauschen.", "do": ["trade:lager"]}, {"text": "Klappe zu."}]
   }
 }
