@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.78.0
+
+- 2026-12-27 (01d7789): feat(ui): Steuerung auf einer Seite
+
 ## SemVer v0.77.0
 
-- 2026-12-27 (fa30104): feat(ui): Notizbuch trennt Offenes von Erledigtem
+- 2026-12-27 (8093375): feat(ui): Notizbuch trennt Offenes von Erledigtem
 
 ## SemVer v0.76.0
 
