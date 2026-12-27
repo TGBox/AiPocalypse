@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.96.0
+
+- 2026-12-27 (7970059): feat(core): NÃ¤chsten Schritt und Weg zum Ziel berechnen
+
 ## SemVer v0.95.0
 
-- 2026-12-27 (b9c250d): feat(data): Aufgaben in klare Schritte mit Zielort zerlegen
+- 2026-12-27 (5963fbc): feat(data): Aufgaben in klare Schritte mit Zielort zerlegen
 
 ## SemVer v0.94.0
 
