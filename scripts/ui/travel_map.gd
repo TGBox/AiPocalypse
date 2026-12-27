@@ -113,15 +113,13 @@ func _pace() -> float:
 func _process(delta: float) -> void:
 	for place: String in _durations:
 		(_durations[place] as Label).text = duration_text(place)
-	var text: String = "%s\n%s\nWasser: %s\n\n" % [_state.clock_text(), Atmosphere.describe(_state), "fließt" if _state.flags.has("wasser_fliesst") else "%d Tage" % _state.water_days_left()]
+	var text: String = "%s, %s\nWasser: %s\n\n" % [_state.clock_text(), Atmosphere.describe(_state), "fließt" if _state.flags.has("wasser_fliesst") else "%d Tage" % _state.water_days_left()]
 	if _hover != "":
 		text += "%s\n%s\n\nWeg: %s" % [_plan["places"][_hover]["name"], _plan["places"][_hover]["text"], duration_text(_hover)]
 	elif _target != "":
 		text += "Unterwegs nach: %s" % _plan["places"][_target]["name"]
 	else:
-		text += str(_plan["hint"])
-	if not _step.is_empty():
-		text += "\n\nDein Ziel:\n%s" % _step["text"]
+		text += "%s%s" % ["" if _step.is_empty() else "Dein Ziel:\n%s\n\n" % _step["text"], _plan["hint"]]
 	_info.text = text
 	if _point != NOWHERE:
 		_walk(delta)
@@ -214,6 +212,7 @@ func _draw() -> void:
 		var spot: Vector2 = PAPER.position + Vector2(Painter.noise(Vector2i(i, 31)) * 860, Painter.noise(Vector2i(i, 32)) * 640)
 		draw_circle(spot, 4.0 + Painter.noise(Vector2i(i, 33)) * 26.0, Color(0.36, 0.26, 0.15, 0.07))
 	_draw_land()
+	draw_rect(PAPER, Color(0.05, 0.07, 0.20, 0.40 * (1.0 - Atmosphere.daylight(_state.minutes))))
 	for i: int in _trail.size():
 		draw_circle(_trail[i], 2.5, Color(0.62, 0.12, 0.08))
 	for place: String in places():
@@ -224,8 +223,6 @@ func _draw() -> void:
 		_draw_landmark(place, at)
 		draw_string_outline(UiKit.head_font(), at + Vector2(-90, 46), str(_plan["places"][place]["name"]), HORIZONTAL_ALIGNMENT_CENTER, 180, 21, 6, Color(0.60, 0.51, 0.35))
 		draw_string(UiKit.head_font(), at + Vector2(-90, 46), str(_plan["places"][place]["name"]), HORIZONTAL_ALIGNMENT_CENTER, 180, 21, INK)
-	var gloom: float = 1.0 - Atmosphere.daylight(_state.minutes)
-	draw_rect(PAPER, Color(0.05, 0.07, 0.20, 0.45 * gloom))
 	if _goal != "":
 		_draw_goal(place_position(_goal))
 	if _point != NOWHERE and _target == "":

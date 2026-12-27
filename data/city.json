@@ -1,6 +1,6 @@
 {
   "title": "Stadtplan Ulm",
-  "hint": "Klicke auf einen Ort, um hinzugehen. Jeder Weg kostet Stunden, man muss um so viele herumsteigen. Unterwegs bist du nie allein. Manche davon bewegen sich.",
+  "hint": "Klicke auf einen Ort, um hinzugehen. Jeder Weg kostet Stunden, man muss um so viele herumsteigen.",
   "scenes": {"": "gasse"},
   "encounter_chance": 34,
   "places": {

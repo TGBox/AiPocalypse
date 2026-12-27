@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.146.3
+
+- 2026-12-27 (b38a675): fix(ui): Ziel zuerst und Ortsnamen nachts lesbar auf den Karten zeigen
+
 ## SemVer v0.146.2
 
-- 2026-12-27 (ca92687): fix(core): Normale Schwierigkeit fÃ¼r die ersten Stufen entschÃ¤rfen
+- 2026-12-27 (363b4ab): fix(core): Normale Schwierigkeit fÃ¼r die ersten Stufen entschÃ¤rfen
 
 ## SemVer v0.146.1
 
