@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.103.0
+
+- 2026-12-27 (a867396): feat(world): Tafeln und Protokolle lesen und Leute kennenlernen
+
 ## SemVer v0.102.0
 
-- 2026-12-27 (223f355): feat(maps): Namenlose Passanten durch Bekannte ersetzen, die miteinander reden
+- 2026-12-27 (9057a72): feat(maps): Namenlose Passanten durch Bekannte ersetzen, die miteinander reden
 
 ## SemVer v0.101.0
 

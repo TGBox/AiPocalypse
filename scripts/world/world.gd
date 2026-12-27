@@ -789,7 +789,9 @@ func use_object(object: Dictionary) -> void:
 			return
 		if map.is_door(object):
 			return
-	if object.has("exit"):
+	if object.has("lore") and state.learn(object["lore"]):
+		_read(object)
+	elif object.has("exit"):
 		leave_through(object["exit"])
 	elif object.has("dialog"):
 		start_dialog(object["dialog"], object["name"], {}, object)
@@ -807,6 +809,13 @@ func use_object(object: Dictionary) -> void:
 		_open_if_door(HexMap.to_cell(object["at"]))
 	else:
 		say(str(object["text"]))
+
+
+## Shows a document right away. Afterwards the thing it was on is used as usual.
+func _read(object: Dictionary) -> void:
+	var page: Dictionary = Content.lore(object["lore"])
+	say("Neu in der Chronik: %s." % page["title"], UiKit.AMBER)
+	_show_note(page["title"], page["text"], [{"text": "Ins Notizbuch damit.", "do": ["search:" + str(object["id"])]}])
 
 
 func lock_chance(lock: Dictionary) -> int:
@@ -1021,6 +1030,7 @@ func _reload() -> void:
 func start_dialog(id: String, speaker: String, look: Dictionary, object: Dictionary) -> void:
 	state.store_hero_unit(hero)
 	_dialog = Content.dialog(id)
+	state.learn("p_" + id)
 	_speaker = speaker
 	_speaker_look = look
 	_dialog_object = object
@@ -1087,6 +1097,10 @@ func _run_effect(effect: String) -> void:
 			_remove_units(part[1])
 		"removeobj":
 			_remove_object()
+		"search":
+			for object: Dictionary in map.objects.duplicate():
+				if object["id"] == part[1]:
+					use_object(object)
 		"goto":
 			if part[1] == "city":
 				_store_party()
