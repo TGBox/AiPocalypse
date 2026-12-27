@@ -271,7 +271,7 @@ func consume(id: String) -> String:
 	var parts: PackedStringArray = PackedStringArray([str(data.get("used", ""))])
 	if data.has("heal"):
 		if int(hero["hp"]) >= max_hp() and not data.has("effect"):
-			return "Du bist kerngesund. Den Umständen entsprechend."
+			return "Du bist kerngesund. Den Doktor wird das traurig machen."
 		var base: int = int(data["heal"])
 		if data.get("food", false) and bonus("food") > 0:
 			base *= 2

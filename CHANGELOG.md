@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.64.0
+
+- 2026-12-27 (bda2250): feat(rules): Amtsdeutsch wird zu Hochstapeln
+
 ## SemVer v0.63.0
 
-- 2026-12-27 (a44ab99): feat(story): Enden mit SÃ¤rgen, KrÃ¤nzen und Schnittlauch
+- 2026-12-27 (fc5ea35): feat(story): Enden mit SÃ¤rgen, KrÃ¤nzen und Schnittlauch
 
 ## SemVer v0.62.0
 
