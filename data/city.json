@@ -71,7 +71,7 @@
       "kind": "fight",
       "text": "Zwei vom Abholdienst biegen um die Ecke. Zwischen sich tragen sie eine leere Trage. Sie messen sie. Dann messen sie dich.",
       "units": ["aussendienst", "aussendienst"],
-      "if": ["!finale", "level:3"]
+      "if": ["!finale", "level:4"]
     },
     {
       "id": "mahner",

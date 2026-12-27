@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.82.1
+
+- 2026-12-27 (5f1657e): fix(data): Abholdienst lauert Unerfahrenen seltener auf
+
 ## SemVer v0.82.0
 
-- 2026-12-27 (a5ca42c): docs(readme): neue Vorgeschichte, Steuerung und GerÃ¤usche
+- 2026-12-27 (c17d835): docs(readme): neue Vorgeschichte, Steuerung und GerÃ¤usche
 - 2026-12-27 (5dced5c): feat(world): Blut und Ã–l bleiben auf dem Boden liegen, KÃ¶rper auch in Teilen
 
 ## SemVer v0.81.0
