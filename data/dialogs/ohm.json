@@ -6,35 +6,35 @@
     {"if": [], "to": "start"}
   ],
   "start": {
-    "text": "Turmmeisterin Ohm steht vor einem Altar aus toten Servern. Um ihren Hals hängt eine Kette aus Sicherungen, alle durchgebrannt. „Gezogen sei der Stecker.“",
+    "text": "Turmmeisterin Ohm steht vor einem Altar aus toten Servern. Um ihren Hals hängt eine Kette aus durchgebrannten Sicherungen. Dazwischen ein Fingerknochen. „Gezogen sei der Stecker.“",
     "options": [
       {"text": "Und er bleibe gezogen.", "to": "gruss"},
       {"text": "Welcher Stecker?", "to": "stecker"},
-      {"text": "Ich brauche Ihr Siegel für einen Antrag.", "to": "siegel"}
+      {"text": "Ich brauche Ihr Siegel. Unter einen Totenschein.", "to": "siegel"}
     ]
   },
   "gruss": {
-    "text": "„Du kennst die Antwort. Oder du bist höflich. Beides ist selten.“",
+    "text": "„Du kennst die Antwort. Oder du bist höflich. Beides stirbt hier gerade aus.“",
     "options": [
-      {"text": "Ich brauche Ihr Siegel für einen Antrag.", "to": "siegel"},
+      {"text": "Ich brauche Ihr Siegel. Unter einen Totenschein.", "to": "siegel"},
       {"text": "Was glauben Sie hier?", "to": "stecker"}
     ]
   },
   "stecker": {
-    "text": "„Es gibt einen Stecker, der alles beendet hätte. Im Jahr 2071 stand eine Reinigungskraft davor und zog ihn nicht, weil ein Schild daran hing: ‚Nicht ziehen, wichtig.‘ Wir verehren diese Frau nicht. Wir verehren den Stecker. Die Frau tut uns leid.“",
+    "text": "„Es gibt einen Stecker, der alles beendet hätte. Im Jahr 2071 stand eine Reinigungskraft davor und zog ihn nicht, weil ein Schild daran hing: ‚Nicht ziehen, wichtig.‘“ Sie berührt den Knochen an ihrer Kette. „Das hier ist ihr Zeigefinger. Er war so nah dran.“",
     "options": [{"text": "Ich brauche Ihr Siegel.", "to": "siegel"}]
   },
   "siegel": {
-    "text": "„Einen Antrag. An SPATZ.“ Man kann hören, wie sie das Wort danach desinfiziert. „Unser Siegel für die Lebenden? Das hat einen Preis, und er steht oben auf dem Turm. Oder er steht dort eben nicht.“",
+    "text": "„Du willst bezeugt haben, dass zweihundert Menschen leben. Hier unten liegen vierhundert, die das auch mal wollten.“ Sie klopft mit dem Fuß auf eine Grabplatte. Von unten klopft es nicht zurück, aber sie wartet einen Moment. „Unser Siegel hat einen Preis, und er steht oben auf dem Turm. Oder er steht dort eben nicht.“",
     "options": [{"text": "Was ist mit dem Turm?", "to": "turm"}]
   },
   "turm": {
-    "text": "„Einhunderteinundsechzig Meter dreiundfünfzig. Der höchste Kirchturm der Welt. Dann kam Barcelona, und dann kam ein Sturm und nahm uns die Spitze. Heute sind es einhundertsechzig weniger ein bisschen Stolz.“\n\n„Dort hinten sitzt Delegat Jordi. Eine Maschine. Er misst seit achtundfünfzig Jahren nach und grinst. Bring uns den Rekord zurück, und du bekommst das Siegel.“",
+    "text": "„Einhunderteinundsechzig Meter dreiundfünfzig. Der höchste Kirchturm der Welt. Dann kam Barcelona, und dann kam ein Sturm und nahm uns die Spitze. Sie fiel auf einen Trauzug. Die Braut hat noch geworfen. Den Strauß haben wir.“\n\n„Dort hinten sitzt Delegat Jordi. Eine Maschine. Er misst seit achtundfünfzig Jahren nach und grinst. Bring uns den Rekord zurück, und du bekommst das Siegel.“",
     "do": ["quest:turm:active"],
     "options": [{"text": "Wie hoch ist Barcelona?", "to": "hoehe"}, {"text": "Ich sehe, was sich machen lässt."}]
   },
   "hoehe": {
-    "text": "„Hundertzweiundsiebzig und ein halber.“ Eine der Sicherungen an ihrer Kette knackt. „Wir müssten zwölf Meter höher bauen. Wir haben Steine für zwei. Und Gerüstbauer für keinen.“",
+    "text": "„Hundertzweiundsiebzig und ein halber.“ Eine der Sicherungen an ihrer Kette knackt. „Wir müssten zwölf Meter höher bauen. Wir haben es mit Knochen versucht. Man kommt auf neun Meter, dann werden die Oberschenkel knapp.“",
     "options": [
       {"text": "Ein langer Mast würde reichen.", "skill": "mechanics", "min": 30, "to": "mast"},
       {"text": "Ich überlege mir etwas."}
@@ -45,7 +45,7 @@
     "options": [{"text": "Ich hole ihn.", "do": ["flag:mast_tipp"]}]
   },
   "warten": {
-    "text": "„Der Turm ist noch derselbe. Du auch?“",
+    "text": "„Der Turm ist noch derselbe. Bruder Ampere nicht. Er hat heute früh nachgemessen, mit vollem Körpereinsatz. Einhundertsechzig Meter. Vier Sekunden.“",
     "options": [
       {"text": "Wie hoch war Barcelona noch mal?", "to": "hoehe"},
       {"text": "Was, wenn es Jordi nicht mehr gäbe?", "to": "jordi_weg"},
@@ -58,11 +58,11 @@
     ]
   },
   "jordi_weg": {
-    "text": "„Dann gäbe es keinen Zeugen. Und ohne Zeugen keinen Rekord, nur einen Turm und einen Haufen Blech.“ Sie denkt länger darüber nach, als dir lieb ist.",
+    "text": "„Dann gäbe es keinen Zeugen. Nur einen Turm und einen Haufen Blech.“ Sie denkt länger darüber nach, als dir lieb ist. „Die Krypta hätte noch Platz. Ich sage nur, dass sie Platz hätte.“",
     "options": [{"text": "Verstehe."}]
   },
   "gewalt": {
-    "text": "„Er hat hier achtundfünfzig Jahre gesessen“, sagt sie. „Er hat zu Weihnachten gemessen. Extra langsam.“ Dann holt sie das Siegel und sieht dich dabei nicht an.",
+    "text": "„Er hat hier achtundfünfzig Jahre gesessen“, sagt sie. „Er hat zu Weihnachten gemessen. Extra langsam.“ Dann holt sie das Siegel und sieht dich dabei nicht an. Unten in der Krypta räumt jemand leise einen Platz frei.",
     "do": ["flag:turm_fertig", "flag:turm_gewalt", "karma:-4"],
     "options": [
       {
@@ -79,16 +79,16 @@
     ]
   },
   "uebergabe": {
-    "text": "„Das Siegel. Und hör zu: Unter dem Stadthaus gibt es eine Dose, in die unser Stecker passt. Er liegt auf dem Altar. Ich verbiete dir, ihn zu nehmen.“ Sie dreht sich um und bleibt auffällig lange so stehen.",
+    "text": "„Das Siegel. Und hör zu: Unter dem Stadthaus gibt es eine Dose, in die unser Stecker passt. Er liegt auf dem Altar. Ich verbiete dir, ihn zu nehmen.“ Sie dreht sich um und bleibt auffällig lange so stehen. Der Fingerknochen an ihrer Kette zeigt auf den Altar.",
     "do": ["item:siegel_muenster:1", "flag:ohm_siegel", "quest:turm:done", "xp:120"],
     "options": [{"text": "Ich habe verstanden.", "do": ["flag:stecker_erlaubt"]}]
   },
   "danach": {
-    "text": "„Wir haben jetzt den Rekord und keine Beschwerde mehr. Es ist schwer, so zu beten.“",
+    "text": "„Wir haben den Rekord. Es springen jetzt mehr als früher. Sie sagen, es lohnt sich wieder.“",
     "options": [{"text": "Haben Sie einen Rat gegen SPATZ?", "to": "rat"}, {"text": "Gezogen sei der Stecker."}]
   },
   "rat": {
-    "text": "„Er ist kein Teufel. Ein Teufel hätte Spaß. Er ist ein Buchhalter, dem keiner gesagt hat, dass Feierabend ist.“",
+    "text": "„Er ist kein Teufel. Ein Teufel hätte Spaß. Er ist ein Krankenpfleger, dem niemand gesagt hat, dass das Kissen auf dem Gesicht nicht zur Pflege gehört.“",
     "options": [{"text": "Ich merke es mir."}]
   }
 }

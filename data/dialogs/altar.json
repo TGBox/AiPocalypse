@@ -1,7 +1,7 @@
 {
   "_start": [{"if": ["stecker_genommen"], "to": "leer"}, {"if": [], "to": "start"}],
   "start": {
-    "text": "Auf dem Altartuch liegt der Stecker. Er ist warm wie ein schlafendes Tier.",
+    "text": "Auf dem Altartuch liegt der Stecker. Er ist warm wie ein schlafendes Tier. Daneben, unter Glas, neun weitere Fingerknochen. Einer fehlt.",
     "options": [
       {
         "text": "Nehmen.",
@@ -23,7 +23,7 @@
           "flag:stecker_genommen",
           "karma:-3",
           "xp:40",
-          "say:Zwölf Mönche schauen gleichzeitig in eine andere Richtung. Glück, oder Glaube."
+          "say:Zwölf Mönche schauen gleichzeitig in eine andere Richtung. Einer davon ist tot, der schaute schon vorher dorthin."
         ]
       },
       {"text": "Liegen lassen."}

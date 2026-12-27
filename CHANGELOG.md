@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.51.0
+
+- 2026-12-27 (299fce6): feat(dialog): MÃ¼nster und Stadthaus mit schwarzem Humor
+
 ## SemVer v0.50.0
 
-- 2026-12-27 (9b9bedc): feat(dialog): Rathaus als Wartesaal fÃ¼rs eigene Grab
+- 2026-12-27 (8d04aa1): feat(dialog): Rathaus als Wartesaal fÃ¼rs eigene Grab
 
 ## SemVer v0.49.0
 

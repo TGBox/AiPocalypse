@@ -1,7 +1,7 @@
 {
   "_start": [{"if": ["turm_fertig"], "to": "oben"}, {"if": [], "to": "start"}],
   "start": {
-    "text": "Die Treppe schraubt sich ins Dunkle. Von oben kommt Wind und ein Geruch nach Taube.",
+    "text": "Die Treppe schraubt sich ins Dunkle. Von oben kommt Wind, ein Geruch nach Taube und ab und zu ein Mönch. Der nimmt dann aber nicht die Treppe.",
     "options": [
       {
         "text": "Mit dem Fahnenmast hinaufsteigen.",
@@ -18,11 +18,11 @@
     ]
   },
   "aussicht": {
-    "text": "Nach 768 Stufen siehst du alles: die Donau, die Burg, das Donautal mit seinen dunklen Hallen, und ganz weit weg die Alpen. Die Alpen haben von alldem nichts mitbekommen. Du beneidest sie ein bisschen.",
-    "options": [{"text": "Hinunter. Es sind wieder 768."}]
+    "text": "Nach 768 Stufen siehst du alles: die Donau, die Burg, das Donautal mit seinen dunklen Hallen und unten auf dem Pflaster ein paar Umrisse aus Kreide. Von hier oben ergeben sie ein Gesicht. Es lächelt. Du trittst einen Schritt zurück.",
+    "options": [{"text": "Hinunter. Über die Treppe."}]
   },
   "aufstieg": {
-    "text": "Mit dreizehn Metern Mast über der Schulter, durch eine Wendeltreppe. Bei Stufe 300 verfluchst du die Gotik, bei Stufe 500 die Geometrie. Oben pfeift der Wind, und der Turmstumpf hat ein Gewinde. Ausgerechnet das falsche.",
+    "text": "Mit dreizehn Metern Mast über der Schulter, durch eine Wendeltreppe. Bei Stufe 300 verfluchst du die Gotik, bei Stufe 500 steigst du über jemanden, der dieselbe Idee hatte, mit einer Leiter. Oben pfeift der Wind, und der Turmstumpf hat ein Gewinde. Ausgerechnet das falsche.",
     "do": ["time:150"],
     "options": [
       {
@@ -33,7 +33,7 @@
       },
       {"text": "Mit dem ganzen Gewicht dagegenstemmen.", "if": ["attribute:strength:7"], "to": "geschafft"},
       {
-        "text": "Einem Mönch die Verantwortung erklären und ihn schrauben lassen.",
+        "text": "Einem Mönch erzählen, das sei eine Prüfung, und ihn schrauben lassen.",
         "skill": "office",
         "min": 45,
         "to": "geschafft"
@@ -42,7 +42,7 @@
     ]
   },
   "geschafft": {
-    "text": "Der Mast steht. Oben daran flattert deine Warnweste, bis du sie wieder einsteckst. Einhunderteinundsiebzig, einhundertzweiundsiebzig, einhundertdreiundsiebzig. Unten hört man eine Maschine „Merda!“ rufen und dann, fair wie sie ist, klatschen.",
+    "text": "Der Mast steht. Einhunderteinundsiebzig, einhundertzweiundsiebzig, einhundertdreiundsiebzig. Dein Schraubenschlüssel fällt. Er fällt sehr lange. Unten hört das Geräusch auf, mit einem kurzen Schrei. Dann ruft eine Maschine „Merda!“ und klatscht, fair wie sie ist.",
     "do": ["item:spitze:-1", "flag:turm_fertig", "flag:turm_mast", "xp:120", "karma:2"],
     "options": [{"text": "Der höchste Kirchturm der Welt."}]
   },

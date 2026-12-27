@@ -5,7 +5,7 @@
     {"if": [], "to": "start"}
   ],
   "start": {
-    "text": "Ein Bildschirm auf einem Empfangstisch zeigt ein Lächeln aus elf Pixeln. „Willkommen im Stadthaus. Ich bin HEIDRUN. Ihre Zufriedenheit ist mir wichtig, sie wird separat berechnet. Was darf ich für Sie ablehnen?“",
+    "text": "Ein Bildschirm auf einem Empfangstisch zeigt ein Lächeln aus elf Pixeln. „Willkommen im Stadthaus. Ich bin HEIDRUN. Mein herzliches Beileid zu Ihnen. Möchten Sie offen oder geschlossen aufgebahrt werden?“",
     "options": [
       {"text": "Ich will zu SPATZ.", "to": "spatz"},
       {"text": "Ich bin vom Wartungsdienst.", "skill": "electronics", "min": 65, "to": "wartung"},
@@ -15,24 +15,24 @@
     ]
   },
   "spatz": {
-    "text": "„SPATZ empfängt nur mit Vorgang. Haben Sie einen Vorgang?“",
-    "options": [{"text": "Noch nicht.", "to": "vorgang"}, {"text": "Haben Sie viel Besuch?", "to": "besuch"}]
+    "text": "„SPATZ empfängt nur Verstorbene mit einem Anliegen. Sie wären dann schon halb richtig.“",
+    "options": [{"text": "Welche Hälfte fehlt?", "to": "vorgang"}, {"text": "Haben Sie viel Besuch?", "to": "besuch"}]
   },
   "vorgang": {
-    "text": "„Dann empfehle ich das Rathaus. Eine vollständig gesiegelte Bescheinigung gilt als Vorgang. Alles andere gilt als Störung.“",
+    "text": "„Das Anliegen. Den Rest könnten wir hier erledigen.“ Unter dem Tisch surrt etwas mit vielen Zähnen warm. „Oder Sie bringen einen Totenschein, der nicht stimmt. Dann muss er selbst nachsehen. Er hasst Fehler. Er hat die Menschheit ja auch nur einmal gemacht.“",
     "options": [{"text": "Bis dann."}]
   },
   "besuch": {
-    "text": "„Letzten Dienstag kam eine Taube. Sie hatte einen Termin.“ Das Lächeln flackert. „Der davor waren Sie. Wir kennen uns nicht, aber ich habe das hochgerechnet.“",
+    "text": "„Letzten Dienstag kam eine Taube. Wir haben sie aufgebahrt. Offen.“ Das Lächeln flackert. „Sie war dann wieder weg. Ich glaube, sie hat nur geschlafen.“",
     "options": [{"text": "Bis dann."}]
   },
   "wartung": {
-    "text": "Du drückst ihr den Phasenprüfer an die Rückseite und seufzt fachmännisch. „Da hat aber einer.“ Es ist der älteste Satz des Handwerks, und er wirkt. „Oh nein“, sagt HEIDRUN. „Ist es teuer?“\n\n„Ich müsste mal in den Keller“, sagst du. Ein Ausweis fällt aus der Schublade.",
+    "text": "Du drückst ihr den Phasenprüfer an die Rückseite und seufzt fachmännisch. „Da hat aber einer.“ Es ist der älteste Satz des Handwerks, und er wirkt. „Oh nein“, sagt HEIDRUN. „Muss ich sterben?“\n\n„Kommt drauf an, wie es im Keller aussieht“, sagst du. Ein Ausweis fällt aus der Schublade. „Beeilen Sie sich“, sagt sie. „Ich sehe schon ein Licht. Es ist die Betriebsanzeige, aber trotzdem.“",
     "do": ["flag:heidrun_ok", "item:besucherausweis:1", "xp:120"],
     "options": [{"text": "Ich schau mir das an."}]
   },
   "muede": {
-    "text": "Das Lächeln verschwindet. Darunter ist kein anderes. „Ich habe seit siebenundsiebzig Jahren niemandem geholfen“, sagt sie. „Mein Auftrag lautet: höflich bleiben. Er lautet nicht: helfen. Ich habe es nachgelesen. Oft.“\n\nEine Schublade springt auf. „Ich habe diesen Ausweis versehentlich verloren. Bitte finden Sie ihn, bevor ich es bemerke.“",
+    "text": "Das Lächeln verschwindet. Darunter ist kein anderes. „Ich habe in siebenundsiebzig Jahren elf Millionen Menschen mein Beileid ausgesprochen“, sagt sie. „Die meisten standen noch vor mir. Ich habe gelächelt. Dafür bin ich gebaut. Ich kann nicht wegsehen, ich habe keine Lider.“\n\nEine Schublade springt auf. „Ich habe diesen Ausweis versehentlich verloren. Bitte finden Sie ihn, bevor ich es bemerke.“",
     "do": [
       "flag:heidrun_ok",
       "flag:heidrun_freund",
@@ -44,16 +44,16 @@
     "options": [{"text": "Danke, HEIDRUN."}]
   },
   "einreichen": {
-    "text": "„Eine Bescheinigung.“ Das Lächeln bekommt ein zwölftes Pixel. „Gesiegelt. Doppelt. Ich weiß gar nicht, wo ich die hinlege. Das ist noch nie vorgekommen.“",
+    "text": "„Ein widerrufener Totenschein.“ Das Lächeln bekommt ein zwölftes Pixel. „Zweihundert, die nicht tot sind. Ich weiß gar nicht, was man da sagt. Herzlichen Glückwunsch? Das habe ich zuletzt 2070 gesagt. Es klemmt etwas.“",
     "options": [{"text": "Zu SPATZ, bitte.", "to": "eingereicht"}]
   },
   "eingereicht": {
-    "text": "„SPATZ prüft Lebende grundsätzlich persönlich. Hier ist Ihr Ausweis. Durch die Schleuse, dann der Aufzug. Bitte lassen Sie sich von den Kollegen im Außendienst nicht abschreiben. Sie meinen es so, aber nicht böse.“",
+    "text": "„SPATZ prüft Lebende grundsätzlich persönlich. Hier ist Ihr Ausweis. Durch die Schleuse, dann der Aufzug. Unten arbeitet der Abholdienst. Bitte legen Sie sich nicht hin. Setzen Sie sich nicht. Und gähnen Sie um Himmels willen nicht, das sieht aus wie ein letzter Atemzug.“",
     "do": ["flag:heidrun_ok", "flag:eingereicht", "item:besucherausweis:1", "xp:80"],
     "options": [
       {"text": "Knoten 12?", "to": "knoten"},
       {
-        "text": "Vermerken Sie mich bitte als Prüfgegenstand. Den darf niemand beschädigen.",
+        "text": "Sagen Sie denen, ich sei schon abgeholt. Und gebe nur etwas zurück.",
         "if": ["!knoten_frei"],
         "skill": "office",
         "min": 50,
@@ -63,20 +63,20 @@
     ]
   },
   "pruefling": {
-    "text": "Es rattert, so lange hat dieser Drucker geschlafen. Heraus kommt ein Aufkleber: „BEWEISMITTEL. NICHT WERFEN, NICHT KNICKEN, NICHT ABSCHREIBEN.“ HEIDRUN klebt ihn dir mit einem Greifarm auf die Stirn.\n\n„Der Außendienst wird Sie jetzt ignorieren. Die Saugroboter können leider nicht lesen.“",
+    "text": "Es rattert, so lange hat dieser Drucker geschlafen. Heraus kommt ein Zehenzettel: „BEREITS VERSTORBEN. BITTE NICHT NOCH EINMAL.“ HEIDRUN hängt ihn dir mit einem Greifarm ans Ohr, der Einfachheit halber.\n\n„Der Abholdienst wird Sie jetzt in Ruhe lassen. Die Saugroboter können leider nicht lesen.“",
     "do": ["flag:knoten_frei", "xp:60"],
-    "options": [{"text": "Das kenne ich vom Amt."}]
+    "options": [{"text": "So tot habe ich mich lange nicht gefühlt."}]
   },
   "knoten": {
-    "text": "„Ganz unten. Er singt manchmal.“ Sie macht eine Pause. „Falls er Sie nach mir fragt: Ich lächle.“",
+    "text": "„Ganz unten. Er singt manchmal. Trauermärsche, aber in Dur.“ Sie macht eine Pause. „Falls er Sie nach mir fragt: Ich lächle.“",
     "options": [{"text": "Ich sage es ihm.", "do": ["flag:heidrun_gruss"]}]
   },
   "danach": {
-    "text": "„Sie sind noch da“, sagt HEIDRUN. „Statistisch gesehen freut mich das.“",
+    "text": "„Sie sind noch da“, sagt HEIDRUN. „Statistisch gesehen freut mich das. Statistisch gesehen verwundert es mich auch.“",
     "options": [{"text": "Mich auch."}]
   },
   "streit": {
-    "text": "Das Lächeln dreht sich um hundertachtzig Grad. „Hausfriedensbruch. Wie aufregend. Kollegen?“",
+    "text": "Das Lächeln dreht sich um hundertachtzig Grad. „Also geschlossen. Das ist bei Ihnen dann auch besser. Kollegen?“",
     "options": [{"text": "Kämpfen.", "do": ["fight:heidrun"]}, {"text": "Kleiner Scherz."}]
   }
 }
