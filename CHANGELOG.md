@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.10.0
+
+- 2026-12-27 (7493b31): feat(quests): Aufgaben rund um das Wasser beschreiben
+
 ## SemVer v0.9.0
 
-- 2026-12-27 (f1e1797): feat(heroes): Fertige Figuren, Marotten und Eigenheiten anlegen
+- 2026-12-27 (3458422): feat(heroes): Fertige Figuren, Marotten und Eigenheiten anlegen
 
 ## SemVer v0.8.0
 
