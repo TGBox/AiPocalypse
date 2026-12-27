@@ -1,0 +1,27 @@
+{
+  "start": {
+    "text": "Ein Mann im Frack steht neben drei Särgen. „Hiller und Söhne! Probeliegen kostenlos! Neunzig Prozent unserer Kunden sind so zufrieden, dass sie nie wieder aufgestanden sind!“",
+    "options": [
+      {"text": "Wo sind denn die Söhne?", "to": "soehne"},
+      {"text": "Einmal probeliegen.", "do": ["rest:3"], "to": "gelegen"},
+      {"text": "Was sind die anderen zehn Prozent?", "to": "zehn"},
+      {"text": "Danke, ich stehe gern."}
+    ]
+  },
+  "soehne": {
+    "text": "Er zeigt auf Sarg eins und Sarg zwei. „Sie glauben an das Produkt.“",
+    "options": [
+      {"text": "Einmal probeliegen.", "do": ["rest:3"], "to": "gelegen"},
+      {"text": "Mein Beileid.", "do": ["karma:1"]}
+    ]
+  },
+  "gelegen": {
+    "text": "Es ist weich, dunkel und still. Du schläfst wie ein Toter. Drei Stunden später weckt dich ein Hammer. „Verzeihung!“, ruft Hiller und zieht den ersten Nagel wieder heraus. „Gewohnheit!“",
+    "do": ["xp:30"],
+    "options": [{"text": "Aussteigen und Nägel behalten.", "do": ["item:muni_naegel:12"]}]
+  },
+  "zehn": {
+    "text": "„Undankbar“, sagt er. „Kratzen von innen. Die ganze Politur im Eimer.“",
+    "options": [{"text": "Einmal probeliegen.", "do": ["rest:3"], "to": "gelegen"}, {"text": "Ich muss weiter."}]
+  }
+}

@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.55.0
+
+- 2026-12-27 (ebc6ed7): feat(city): Leichenschmaus, Gurkenglas und Probeliegen als neue Begegnungen
+
 ## SemVer v0.54.0
 
-- 2026-12-27 (6c8ee60): feat(dialog): Begegnungen unterwegs makaber neu geschrieben
+- 2026-12-27 (5c8a39c): feat(dialog): Begegnungen unterwegs makaber neu geschrieben
 
 ## SemVer v0.53.0
 

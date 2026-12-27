@@ -1,0 +1,29 @@
+{
+  "start": {
+    "text": "Auf einem Mauervorsprung steht ein Gurkenglas. Darin schwimmt ein Kopf. Er öffnet die Augen. „Endlich! Können Sie mich an der Nase kratzen? Seit neunzehn Jahren! NEUNZEHN!“",
+    "options": [
+      {"text": "Deckel auf, kratzen.", "do": ["karma:2", "xp:40"], "to": "kratzen"},
+      {"text": "Wie ist das passiert?", "to": "passiert"},
+      {"text": "Hast du etwas gesehen?", "to": "gesehen"},
+      {"text": "Ich habe keine Zeit für Gurken."}
+    ]
+  },
+  "passiert": {
+    "text": "„Der Doktor hat gesagt, er nimmt nur das Schlechte heraus. Als er fertig war, war das hier der gute Teil.“ Er seufzt eine Blase. „Der Rest von mir läuft noch herum. Er arbeitet. Er hat Karriere gemacht.“",
+    "options": [
+      {"text": "Dich an der Nase kratzen?", "do": ["karma:2", "xp:40"], "to": "kratzen"},
+      {"text": "Hast du etwas gesehen?", "to": "gesehen"}
+    ]
+  },
+  "kratzen": {
+    "text": "Er schließt die Augen. Eine einzelne Träne steigt nach oben, zwischen den Dillspitzen. „Ich habe geheiratet, ich habe Kinder bekommen“, sagt er, „und nichts davon war so gut.“ Er nickt zur Mauerritze. „Da steckt mein Erspartes. Ich komm ja nicht hin.“",
+    "options": [{"text": "Danke. Halt die Ohren steif.", "do": ["item:pfandbon:25", "item:wundspray:1"]}]
+  },
+  "gesehen": {
+    "text": "„Ich sehe nur, was vorbeiläuft, und davon nur die Knie. Knie sagen viel. Ihre sagen: nicht mehr lange.“ Er überlegt. „Die Leute im Metzgerturm haben gar keine Angst in den Knien. Nur im Magen.“",
+    "options": [
+      {"text": "Dich an der Nase kratzen?", "do": ["karma:2", "xp:40"], "to": "kratzen"},
+      {"text": "Gute Nacht."}
+    ]
+  }
+}

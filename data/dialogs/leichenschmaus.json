@@ -1,0 +1,34 @@
+{
+  "start": {
+    "text": "Mitten auf der Straße steht eine lange Tafel, weiß gedeckt. Zwölf Leute in Schwarz essen Streuselkuchen. Am Kopfende sitzt der Verstorbene, mit Serviette. „Setzen Sie sich!“, ruft die Witwe. „Er hat sowieso nie aufgegessen!“",
+    "options": [
+      {"text": "Ein Stück Kuchen nehmen.", "do": ["heal:20", "xp:30"], "to": "kuchen"},
+      {"text": "Dem Verstorbenen das Beileid aussprechen.", "to": "beileid"},
+      {"text": "Ihn genauer ansehen.", "skill": "medicine", "min": 35, "to": "lebt"},
+      {"text": "Weitergehen."}
+    ]
+  },
+  "kuchen": {
+    "text": "Der Kuchen ist hervorragend. „Sein Rezept“, sagt die Witwe. „Er hat immer gesagt, die geheime Zutat nimmt er mit ins Grab.“ Sie kaut. „Hat er nicht.“",
+    "options": [
+      {"text": "Sich höflich verabschieden."},
+      {"text": "Dem Verstorbenen das Beileid aussprechen.", "to": "beileid"}
+    ]
+  },
+  "beileid": {
+    "text": "„Danke“, sagt der Verstorbene, ohne die Lippen zu bewegen. Die ganze Tafel schaut auf ihren Kuchen. „Er war Bauchredner“, flüstert die Witwe. „Man weiß bis heute nicht, wer von beiden gestorben ist.“",
+    "options": [{"text": "Langsam rückwärts gehen.", "do": ["xp:20"]}]
+  },
+  "lebt": {
+    "text": "Du fühlst ihm den Puls. Er hat einen. Er hat auch einen Krümel im Mundwinkel und Angst in den Augen. „Bitte“, haucht er, „nicht so laut. Es ist das erste Mal, dass sie nett von mir reden.“",
+    "do": ["xp:80", "karma:3"],
+    "options": [
+      {"text": "Ich habe nichts gesehen.", "do": ["item:vesper:1", "item:most:1"]},
+      {"text": "Er lebt!", "do": ["karma:-1", "item:pfandbon:15"], "to": "aufruhr"}
+    ]
+  },
+  "aufruhr": {
+    "text": "Es wird sehr still. Die Witwe legt die Gabel weg und nimmt das Messer. „Nicht mehr lange, Herbert“, sagt sie. „Das Büfett ist bezahlt.“ Sie steckt dir fünfzehn Bons zu. Du verstehst, wofür.",
+    "options": [{"text": "Sehr schnell weitergehen."}]
+  }
+}
