@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.36.0
+
+- 2026-12-27 (2fda912): feat(ui): Reisen Ã¼ber den Stadtplan ermÃ¶glichen
+
 ## SemVer v0.35.0
 
-- 2026-12-27 (e52b2eb): feat(ui): Figur auswÃ¤hlen oder selbst anlegen
+- 2026-12-27 (5ec30e2): feat(ui): Figur auswÃ¤hlen oder selbst anlegen
 
 ## SemVer v0.34.0
 
