@@ -441,6 +441,15 @@
     "icon": "receipt",
     "keep": true
   },
+  "erwins_hand": {
+    "name": "Erwins linke Hand",
+    "text": "Mit Ehering. Sie ist kalt, gepflegt und sieht aus, als wollte sie sich entschuldigen.",
+    "type": "misc",
+    "value": 0,
+    "grams": 400,
+    "icon": "hand",
+    "keep": true
+  },
   "pfandbon": {
     "name": "Pfandbon",
     "text": "Ein Zettel über acht Cent, ausgestellt vor siebenundsiebzig Jahren. Man legt ihn Toten auf die Augen und nimmt ihn danach wieder mit.",

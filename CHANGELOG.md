@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.95.0
+
+- 2026-12-27 (b9c250d): feat(data): Aufgaben in klare Schritte mit Zielort zerlegen
+
 ## SemVer v0.94.0
 
-- 2026-12-27 (d573de4): feat(core): Spielstand merkt sich Bekannte und FundstÃ¼cke
+- 2026-12-27 (65166a1): feat(core): Spielstand merkt sich Bekannte und FundstÃ¼cke
 
 ## SemVer v0.93.0
 
