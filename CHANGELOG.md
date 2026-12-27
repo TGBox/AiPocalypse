@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.128.0
+
+- 2026-12-27 (f81a83e): feat(world): Begleiter reden mit, warnen, gehen und lassen sich verarzten
+
 ## SemVer v0.127.0
 
-- 2026-12-27 (9de3ce5): feat(core): Vertrauen, Meinungen und Befehle fÃ¼r Begleiter
+- 2026-12-27 (94fe80f): feat(core): Vertrauen, Meinungen und Befehle fÃ¼r Begleiter
 
 ## SemVer v0.126.0
 

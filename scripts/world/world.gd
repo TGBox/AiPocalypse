@@ -57,6 +57,8 @@ var _steps: int = 0
 var _talk: Dictionary = {}
 var _talk_pause: float = 0.0
 var _told: Array[Dictionary] = []
+## Companions who have already called for help in this fight.
+var _alarmed: Array[Unit] = []
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 @onready var view: WorldView = $View
@@ -126,6 +128,8 @@ func enter_map(map_id: String, cell: Vector2i) -> void:
 	refresh()
 	if map_id == GameState.START_MAP and state.flags.has("finale"):
 		_come_home()
+	elif not in_encounter():
+		_comment_on_place()
 
 
 func _restore_objects() -> void:
@@ -168,11 +172,8 @@ func _make_companion(id: String) -> Unit:
 	var unit: Unit = Unit.from_type(id)
 	unit.id = id
 	unit.side = Unit.Team.PARTY
-	unit.max_hp += 6 * (state.level() - 1)
-	unit.guns += 3 * (state.level() - 1)
-	unit.melee = unit.guns
+	Company.prepare(state, unit)
 	unit.hp = clampi(int(state.companions[id]), 1, unit.max_hp)
-	unit.wanders = false
 	unit.cell = map.free_cell_near(hero.cell, occupied())
 	return unit
 
@@ -676,6 +677,8 @@ func _right_click(cell: Vector2i, at: Vector2) -> void:
 				actions.append({"id": "use", "text": "Reden"})
 			if unit.side != Unit.Team.PARTY:
 				actions.append({"id": "attack", "text": "Angreifen"})
+			elif _is_companion(unit):
+				actions.append_array(_companion_actions(unit))
 	elif not object.is_empty():
 		title = object.get("name", "")
 		actions.append({"id": "look", "text": "Ansehen"})
@@ -706,6 +709,42 @@ func _menu_action(id: String, cell: Vector2i) -> void:
 				_attack_from_peace(unit)
 			else:
 				_combat_attack(unit)
+		"treat":
+			_treat(unit)
+		"order":
+			Company.toggle_order(state, unit.type)
+			Company.prepare(state, unit)
+			floats.add(unit, "Ich halte mich zurück." if unit.flees else "Ich geh ran.")
+
+
+func _companion_actions(unit: Unit) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	if unit.hp < unit.max_hp:
+		var remedy: String = Company.remedy(unit)
+		out.append({"id": "treat", "text": "%s: +%d (%d × %s)" % ["Reparieren" if unit.is_machine else "Verarzten", Company.healing(state, unit), state.count(remedy), Content.item(remedy)["name"]]})
+	out.append({"id": "order", "text": "Befehl: Greif an" if unit.flees else "Befehl: Halt dich zurück"})
+	return out
+
+
+## The hero patches up a companion, in a fight for action points.
+func _treat(unit: Unit) -> void:
+	var remedy: String = Company.remedy(unit)
+	if state.count(remedy) <= 0:
+		say("Dafür brauchst du: %s." % Content.item(remedy)["name"])
+		return
+	if battle != null:
+		if HexGrid.distance(hero.cell, unit.cell) > 1:
+			say("Dafür musst du danebenstehen.")
+			return
+		if hero.ap < Rules.ITEM_COST:
+			say("Zu wenig Aktionspunkte.")
+			return
+		hero.ap -= Rules.ITEM_COST
+	var amount: int = Company.treat(state, unit)
+	AudioManager.play("reload" if unit.is_machine else "spray")
+	floats.add(unit, "+%d" % amount, UiKit.GREEN, 1.6)
+	say("%s: %d von %d Lebenspunkten." % [unit.name, unit.hp, unit.max_hp])
+	_state_changed()
 
 
 func _weapon_note(unit: Unit) -> String:
@@ -1188,12 +1227,43 @@ func _run_effect(effect: String) -> void:
 			_gain(effect)
 
 
+## Companions say what they think. Whoever has had enough goes home.
+func _hear_opinions(effect: String) -> void:
+	for opinion: Dictionary in Company.react(state, effect):
+		var id: String = opinion["id"]
+		var unit: Unit = find_unit(id)
+		var words: Dictionary = Company.data(id)
+		var line: String = str(words[opinion["mood"]]) if opinion["mood"] != "" else str(opinion["line"])
+		if line != "" and unit != null:
+			floats.add(unit, line)
+			say("%s: „%s“" % [unit.name, line], UiKit.PAPER)
+		if absi(int(opinion["change"])) >= 5 and unit != null:
+			tracker.tell("%s %s" % [unit.name, "vertraut dir mehr" if int(opinion["change"]) > 0 else "vertraut dir weniger"])
+		if opinion["mood"] == "leave" and unit != null:
+			Company.offend(state, id)
+			_send_home(id)
+		elif unit != null:
+			Company.prepare(state, unit)
+
+
+## The first time in a new place somebody has something to say about it.
+func _comment_on_place() -> void:
+	for id: String in state.companions:
+		var key: String = "sagt_%s_%s" % [id, map.id]
+		var line: String = str((Company.data(id).get("places", {}) as Dictionary).get(map.id, ""))
+		if line != "" and not state.flags.has(key):
+			state.flags[key] = true
+			floats.add(find_unit(id), line, Color(0.95, 0.90, 0.72), 7.0)
+			return
+
+
 func _gain(effect: String) -> void:
 	var before: int = state.level()
 	var message: String = state.apply(effect)
 	say(message, UiKit.AMBER if effect.begins_with("quest") else UiKit.GREEN)
 	if message != "" and effect.get_slice(":", 0) in ["quest", "lore", "rep"]:
 		tracker.tell(message)
+	_hear_opinions(effect)
 	if state.level() > before:
 		AudioManager.play("level")
 		say("Neue Stufe! Klick oben rechts oder drück C.", UiKit.AMBER)
@@ -1213,14 +1283,18 @@ func _open_trade(shop: String) -> void:
 
 func _join(id: String) -> void:
 	if state.companions.size() >= Rules.companion_limit(state.attribute("presence")):
-		say("Mehr Begleitung verträgt dein Auftreten nicht.")
+		say("Mehr Begleitung verträgt dein Auftreten nicht. Schick erst jemanden heim.", UiKit.RED)
+		return
+	if not Company.will_come(state, id):
+		say("%s ist noch beleidigt. Versuch es morgen wieder." % Content.unit(id)["name"], UiKit.RED)
 		return
 	state.companions[id] = 999
 	var present: Unit = find_unit(id)
 	if present != null:
 		present.side = Unit.Team.PARTY
-		present.wanders = false
 		present.id = id
+		Company.prepare(state, present)
+		present.hp = present.max_hp
 	else:
 		present = _make_companion(id)
 		units.append(present)
@@ -1273,6 +1347,7 @@ func start_battle(group: String, first: Unit) -> void:
 			watching.append(unit)
 	if not group in state.map_state()["hostile"]:
 		state.map_state()["hostile"].append(group)
+	_alarmed.clear()
 	battle = Battle.new(map, hero, fighting, watching)
 	battle.start(first if first != null else hero)
 	armed = false
@@ -1457,6 +1532,10 @@ func _strike(attacker: Unit, target: Unit, part: String, burst: bool) -> void:
 		if result["critical"] or damage > 14:
 			view.shake(3.0)
 	_report(attacker, target, result, burst)
+	if _is_companion(target) and target.alive() and not target in _alarmed and target.hp < target.max_hp * Company.WOUNDED_SHARE:
+		_alarmed.append(target)
+		floats.add(target, str(Company.data(target.type)["wounded"]), UiKit.RED)
+		say("%s ist schwer verletzt und kann sterben! Rechtsklick zum Verarzten." % target.name, UiKit.RED)
 	if not target.alive():
 		_kill(target, attacker, result["critical"] or int(result["damage"]) >= TEARING_DAMAGE)
 	refresh()
@@ -1511,6 +1590,8 @@ func _kill(unit: Unit, killer: Unit, brutal: bool) -> void:
 	if unit.side == Unit.Team.PARTY:
 		state.companions.erase(unit.id)
 		state.flags[unit.type + "_tot"] = true
+		say("%s ist tot. %s wartet vergeblich." % [unit.name, Company.data(unit.type).get("home", "Zuhause")], UiKit.RED)
+		_hear_opinions("death")
 	else:
 		state.map_state()["dead"][unit.id] = [unit.cell.x, unit.cell.y]
 		if killer.side == Unit.Team.PARTY:
