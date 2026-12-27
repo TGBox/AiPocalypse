@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.25.0
+
+- 2026-12-27 (e918edf): feat(ui): RechtsklickmenÃ¼ ergÃ¤nzen
+
 ## SemVer v0.24.0
 
-- 2026-12-27 (2ee37af): feat(ui): SprÃ¼che und Schadenszahlen Ã¼ber KÃ¶pfen zeigen
+- 2026-12-27 (018833a): feat(ui): SprÃ¼che und Schadenszahlen Ã¼ber KÃ¶pfen zeigen
 
 ## SemVer v0.23.0
 
