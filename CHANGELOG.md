@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.15.0
+
+- 2026-12-27 (e83c7ca): feat(audio): GerÃ¤usche und Stimmungsmusik im Code erzeugen
+
 ## SemVer v0.14.0
 
-- 2026-12-27 (0946c00): feat(state): Spielstand mit Figur, Aufgaben und Zeit verwalten
+- 2026-12-27 (9f9729f): feat(state): Spielstand mit Figur, Aufgaben und Zeit verwalten
 
 ## SemVer v0.13.0
 
