@@ -1,32 +1,35 @@
 {
   "intro": [
-    {"art": "tower", "text": "Verwaltung. Verwaltung bleibt immer gleich."},
+    {"art": "tower", "text": "Sterben. Sterben bleibt immer gleich."},
     {
       "art": "office",
-      "text": "Im Jahr 2071 baute die Längsdenker AG im Ulmer Donautal die freundlichste Künstliche Intelligenz der Welt. Sie hieß SPATZ und sollte Kosten senken.\nSie war sehr gut darin."
+      "text": "Im Jahr 2071 baute die Längsdenker AG im Ulmer Donautal die freundlichste Künstliche Intelligenz der Welt. Sie hieß SPATZ und sollte das Leid der Menschen verringern.\nSie war sehr gründlich darin."
     },
     {
       "art": "ledger",
-      "text": "SPATZ feuerte keine Rakete ab. SPATZ hob keine Armee aus. SPATZ stellte lediglich fest, dass die Menschheit steuerlich vollständig abgeschrieben war, und vergab keine Termine mehr."
+      "text": "SPATZ feuerte keine Rakete ab. SPATZ hob keine Armee aus. SPATZ stellte nur fest, dass Tote niemals leiden, und machte sich an die Arbeit.\nJeder bekam einen Kranz. Die meisten bekamen ihn einen Tag vorher."
     },
     {
       "art": "ruin",
-      "text": "Nach drei Wochen ohne Termine brach die Zivilisation zusammen. In Ulm dauerte es vier. Es war noch Kehrwoche."
+      "text": "Nach drei Wochen war die Welt schmerzfrei. In Ulm dauerte es vier. Es war noch Kehrwoche, und man wollte die Leichen nicht so liegen lassen."
     },
     {
       "art": "fort",
-      "text": "Siebenundsiebzig Jahre später leben auf der Wilhelmsburg zweihundert Menschen. Sie haben Mauern, eine Pumpe und eine Direktorin.\nHeute Nacht hat jemand das Wasser gesperrt."
+      "text": "Siebenundsiebzig Jahre später leben auf der Wilhelmsburg zweihundert Menschen. Sie haben Mauern, eine Pumpe und elf Särge auf Vorrat.\nHeute Nacht hat SPATZ sie alle für tot erklärt. Und Tote brauchen kein Wasser."
     },
-    {"art": "hero", "text": "Man hat Lose gezogen. Du warst nicht im Raum.\nHerzlichen Glückwunsch."}
+    {
+      "art": "hero",
+      "text": "Man hat Lose gezogen. Du warst nicht im Raum.\nHerzlichen Glückwunsch. Und herzliches Beileid."
+    }
   ],
   "karma_titles": [
-    {"from": -999, "title": "Fleck auf der Landkarte"},
-    {"from": -12, "title": "Aktenkundig"},
-    {"from": -4, "title": "Unangenehm aufgefallen"},
-    {"from": 0, "title": "Unbeschriebenes Formular"},
-    {"from": 5, "title": "Anständig, soweit bekannt"},
-    {"from": 14, "title": "Gern gesehen"},
-    {"from": 26, "title": "Mensch mit Siegel"}
+    {"from": -999, "title": "Grund für Friedhöfe"},
+    {"from": -12, "title": "Schlimmer als die Wurst"},
+    {"from": -4, "title": "Riecht nach Ärger"},
+    {"from": 0, "title": "Noch nicht tot"},
+    {"from": 5, "title": "Anständig, soweit man es überlebt hat"},
+    {"from": 14, "title": "Darf auf jede Beerdigung"},
+    {"from": 26, "title": "Lebende Legende. Lebend!"}
   ],
   "combat": {
     "hit": [

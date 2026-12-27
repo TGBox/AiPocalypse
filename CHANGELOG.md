@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.61.0
+
+- 2026-12-27 (235b955): feat(story): Vorspann erzÃ¤hlt vom schmerzfreien Weltuntergang
+
 ## SemVer v0.60.0
 
-- 2026-12-27 (393a384): feat(maps): Leichen mit Geschichten und neue Ortstexte
+- 2026-12-27 (746f39d): feat(maps): Leichen mit Geschichten und neue Ortstexte
 
 ## SemVer v0.59.0
 
