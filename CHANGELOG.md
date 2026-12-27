@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.40.0
+
+- 2026-12-27 (367de09): feat(maps): Ulmer MÃ¼nster mit den Steckerziehern anlegen
+
 ## SemVer v0.39.0
 
-- 2026-12-27 (1188468): feat(maps): MÃ¼nsterplatz mit Markt und Kehrwart anlegen
+- 2026-12-27 (90f25fa): feat(maps): MÃ¼nsterplatz mit Markt und Kehrwart anlegen
 
 ## SemVer v0.38.0
 

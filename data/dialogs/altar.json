@@ -1,0 +1,36 @@
+{
+  "_start": [{"if": ["stecker_genommen"], "to": "leer"}, {"if": [], "to": "start"}],
+  "start": {
+    "text": "Auf dem Altartuch liegt der Stecker. Er ist warm wie ein schlafendes Tier.",
+    "options": [
+      {
+        "text": "Nehmen.",
+        "if": ["stecker_erlaubt"],
+        "do": [
+          "item:stecker:1",
+          "flag:stecker_genommen",
+          "xp:30",
+          "say:Hinter dir räuspert sich niemand. Sehr deutlich."
+        ]
+      },
+      {
+        "text": "Heimlich nehmen.",
+        "if": ["!stecker_erlaubt"],
+        "skill": "sneak",
+        "min": 60,
+        "do": [
+          "item:stecker:1",
+          "flag:stecker_genommen",
+          "karma:-3",
+          "xp:40",
+          "say:Zwölf Mönche schauen gleichzeitig in eine andere Richtung. Glück, oder Glaube."
+        ]
+      },
+      {"text": "Liegen lassen."}
+    ]
+  },
+  "leer": {
+    "text": "Im Staub zeichnet sich ein Stecker ab. Eine Kerze brennt an der Stelle. Man gewöhnt sich hier schnell an Lücken.",
+    "options": [{"text": "Gehen."}]
+  }
+}
