@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.59.0
+
+- 2026-12-27 (10df596): feat(quests): Tagebuch ohne Amtsdeutsch
+
 ## SemVer v0.58.0
 
-- 2026-12-27 (9f423dd): feat(perks): Marotten, Eigenheiten und Figuren dÃ¼sterer beschrieben
+- 2026-12-27 (2f59cde): feat(perks): Marotten, Eigenheiten und Figuren dÃ¼sterer beschrieben
 
 ## SemVer v0.57.0
 

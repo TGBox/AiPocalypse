@@ -1,33 +1,33 @@
 {
   "wasser": {
-    "title": "Wasser für die Burg",
+    "title": "Zweihundert Leichen, die noch atmen",
     "notes": [
       {
-        "text": "Direktorin Schäuffele schickt dich in die Innenstadt. SPATZ führt die Burg als vollständig abgeschrieben und hat das Wasser gesperrt. Nur eine Lebensbescheinigung für alle zweihundert Bewohner hilft. Das Rathaus stellt sie aus. Angeblich."
+        "text": "SPATZ hat die ganze Wilhelmsburg für tot erklärt und das Wasser abgestellt, denn Tote trinken nicht. Der Totenschein liegt im Rathaus beim Leichenbeschauer. Hol ihn, bevor er stimmt."
       },
       {
         "if": ["item:antrag"],
-        "text": "Du hast den Antrag. Es fehlen zwei Siegel von zwei unabhängigen Lebenden: das des Münsters und das der Fischerzunft."
+        "text": "Du hast den Totenschein der Burg. Um ihn zu widerrufen, müssen zwei Leute mit Siegel und Atmung bezeugen, dass alle noch leben: das Münster und die Fischerzunft."
       },
       {
         "if": ["item:antrag", "item:siegel_muenster"],
-        "text": "Antrag und Münstersiegel hast du. Fehlt das Zunftsiegel aus dem Fischerviertel."
+        "text": "Totenschein und Münstersiegel hast du. Fehlt das Zunftsiegel aus dem Fischerviertel."
       },
       {
         "if": ["item:antrag", "item:siegel_zunft"],
-        "text": "Antrag und Zunftsiegel hast du. Fehlt das Siegel der Steckerzieher im Münster."
+        "text": "Totenschein und Zunftsiegel hast du. Fehlt das Siegel der Steckerzieher im Münster."
       },
       {
         "if": ["item:antrag", "item:siegel_zunft", "item:siegel_muenster"],
-        "text": "Alles beisammen. Zurück ins Rathaus, abstempeln lassen."
+        "text": "Alles beisammen. Zurück ins Rathaus, zweihundert Leute auferstehen lassen."
       },
       {
         "if": ["item:bescheinigung"],
-        "text": "Die Burg lebt, amtlich. Reich die Bescheinigung am Bürgerfenster im Stadthaus ein."
+        "text": "Die Burg ist nicht mehr tot. Zeig das HEIDRUN am Empfang im Stadthaus."
       },
       {
         "if": ["eingereicht"],
-        "text": "HEIDRUN hat dich zur Prüfung in den Knoten 12 geschickt, tief unter das Stadthaus. SPATZ prüft persönlich."
+        "text": "HEIDRUN hat dich in den Knoten 12 geschickt, tief unter das Stadthaus. SPATZ will nachsehen, ob du wirklich noch warm bist."
       },
       {"if": ["finale"], "text": "Es ist entschieden. Geh nach Hause, auf die Wilhelmsburg."}
     ]
@@ -36,7 +36,7 @@
     "title": "Der Fluchtstollen",
     "notes": [
       {
-        "text": "Das Tor klemmt von außen. Der einzige Weg in die Stadt führt durch den Fluchtstollen unter dem Lagerhof. Dort saugt etwas."
+        "text": "Vor dem Tor liegt etwas Schweres, das nicht mehr klopft. Der einzige Weg in die Stadt führt durch den Fluchtstollen unter dem Lagerhof. Dort saugt etwas. Es hat schon den Bruder der Direktorin."
       },
       {
         "if": ["stollen_frei"],
@@ -48,25 +48,28 @@
     "title": "Zwanzig Tage, sagt sie",
     "notes": [
       {
-        "text": "Maier an der Pumpe sagt, das Wasser reicht nur acht Tage, nicht zwanzig. Danach sterben Menschen."
+        "text": "Maier an der Pumpe sagt, das Wasser reicht nur acht Tage, nicht zwanzig. Danach reichen die elf Särge nicht."
       }
     ]
   },
   "nummer": {
-    "title": "Es ist nur einer vor dir",
+    "title": "Es liegt nur einer vor dir",
     "notes": [
       {
-        "text": "Im Rathaus wird Nummer 17 bedient. Deine Nummer ist 4.117.203. Es muss einen schnelleren Weg geben. Herr Nägele in der Wartehalle hat die 18."
+        "text": "Im Rathaus wartet man auf ein Grab. Beerdigt wird gerade die Nummer 17, du hast die 4.117.203. Es muss einen schnelleren Weg geben, der nicht über das Sterben führt. Herr Nägele im Wartesaal hat die 18."
       },
-      {"if": ["item:wartenummer"], "text": "Du hast die Nummer 18. Geh zu Brösele."},
-      {"if": ["item:antrag"], "text": "Du bist drangekommen. Irgendwie."}
+      {
+        "if": ["item:wartenummer"],
+        "text": "Du hast die Nummer 18. Geh zu Brösele. Leg dich nicht hin, egal, wie nett er fragt."
+      },
+      {"if": ["item:antrag"], "text": "Du bist drangekommen und trotzdem noch da."}
     ]
   },
   "turm": {
     "title": "161,53",
     "notes": [
       {
-        "text": "Seit Barcelona den höheren Kirchturm hat, ist das Münster gekränkt. Turmmeisterin Ohm gibt dir ihr Siegel, wenn der Rekord zurückkommt. Delegat Jordi misst nach. Es fehlen gut zwölf Meter."
+        "text": "Seit Barcelona den höheren Kirchturm hat, ist das Münster gekränkt. Turmmeisterin Ohm gibt dir ihr Siegel, wenn der Rekord zurückkommt. Delegat Jordi misst nach. Es fehlen gut zwölf Meter. Mit Oberschenkelknochen haben sie es schon versucht."
       },
       {
         "if": ["item:spitze"],
@@ -74,7 +77,7 @@
       },
       {
         "if": ["item:funkspruch"],
-        "text": "Du weißt, dass der Turm in Barcelona gefallen ist. Jordi weiß es nicht."
+        "text": "Du weißt, dass der Turm in Barcelona gefallen ist, und auf wen. Jordi weiß es nicht."
       },
       {"if": ["turm_fertig"], "text": "Der Rekord ist zurück in Ulm. Ohm schuldet dir ein Siegel."}
     ]
@@ -83,13 +86,13 @@
     "title": "Sägemehl",
     "notes": [
       {
-        "text": "Die Zunftmeisterin will die Metzgerinnung aus dem schiefen Turm haben. Sie erpresst das Viertel und streckt die Wurst."
+        "text": "Die Zunftmeisterin will die Metzgerinnung aus dem schiefen Turm haben. Auf dem Alten Friedhof verschwinden Särge, und im Viertel gibt es immer mehr Wurst."
       },
-      {"if": ["saegemehl"], "text": "Im Wurstfass ist mehr Sägemehl als Wurst. Damit lässt sich reden."},
       {
-        "if": ["item:kassenbuch"],
-        "text": "Du hast das Kassenbuch. Es beweist alles, in ordentlicher Schrift."
+        "if": ["saegemehl"],
+        "text": "Im Wurstfass ist Sägemehl aus Särgen. Damit lässt sich reden, aber nicht mit vollem Mund."
       },
+      {"if": ["item:kassenbuch"], "text": "Du hast das Kassenbuch. Es nennt jeden Sarg beim Namen."},
       {"if": ["innung_erledigt"], "text": "Der Metzgerturm ist geräumt. Sag der Zunftmeisterin Bescheid."}
     ]
   },
@@ -97,7 +100,7 @@
     "title": "Kehrwoche",
     "notes": [
       {
-        "text": "Der Kehrwart 3000 verlangt, dass jemand die Kehrwoche nachholt. Fünf Laubhaufen liegen auf dem Münsterplatz."
+        "text": "Der Kehrwart 3000 verlangt, dass jemand den Münsterplatz aufräumt. Fünf Haufen Laub. In jedem liegt jemand."
       },
       {
         "if": ["laub0", "laub1", "laub2", "laub3", "laub4"],
@@ -109,16 +112,19 @@
     "title": "Ein Name für Praktikum",
     "notes": [
       {
-        "text": "In der Burg gibt es jemanden, der seit elf Jahren „Praktikum“ heißt. Im Rathaus müsste eine Registratur für Namen sein."
+        "text": "Auf der Burg gibt es jemanden, der seit elf Jahren „Praktikum“ heißt, weil alle guten Namen schon auf Kreuzen stehen. Im Rathaus liegen Namen, die nie jemand benutzt hat."
       },
-      {"if": ["item:namensurkunde"], "text": "Du hast eine leere Namensurkunde. Bring sie auf die Burg."}
+      {
+        "if": ["item:namensurkunde"],
+        "text": "Du hast eine unbenutzte Geburtsurkunde. Bring sie auf die Burg."
+      }
     ]
   },
   "flug": {
     "title": "Bis zur Donau und weiter",
     "notes": [
       {
-        "text": "Alba Berblinger will von der Adlerbastei über die Donau fliegen. Ihr fehlt Stoff. Schirme wären gut. Verlorene Schirme sammelt das Fundbüro im Rathaus."
+        "text": "Alba Berblinger will von der Adlerbastei über die Donau fliegen. Sechs aus ihrer Familie sind dabei gestorben. Leichentücher tragen nicht, Regenschirme schon. Die liegen im Fundbüro im Rathaus, ihre Besitzer woanders."
       },
       {"if": ["item:regenschirme"], "text": "Neunzehn Schirme. Alba wird sich freuen, bevor sie springt."}
     ]
@@ -127,7 +133,7 @@
     "title": "WD-40",
     "notes": [
       {
-        "text": "Am Schrottplatz im Fischerviertel liegt ein kaputter Wackeldackel. Ihm fehlt eine Schwanenhalsfeder. Pfand-Paule handelt mit solchen Dingen."
+        "text": "Am Schrottplatz im Fischerviertel liegt ein kaputter Wackeldackel auf seinem toten Herrchen. Dem Dackel fehlt eine Schwanenhalsfeder, dem Herrchen mehr. Pfand-Paule handelt mit solchen Dingen."
       },
       {"if": ["item:dackelherz"], "text": "Du hast die Feder. Der Dackel wartet."}
     ]
