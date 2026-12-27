@@ -4,11 +4,11 @@
     {"if": [], "to": "start"}
   ],
   "start": {
-    "text": "Vierundsechzig Stempel. Einer sagt „Ja“. Er ist noch in Folie.",
+    "text": "Vierundsechzig Stempel, jeder eine Todesursache. „Hunger.“ „Kälte.“ „Neugier.“ „Schwager.“ Einer sagt „Lebt noch“. Er ist noch in Folie.",
     "options": [{"text": "Finger weg."}]
   },
   "selbst": {
-    "text": "Hinter dem Schalter sitzt niemand mehr. Der Ja-Stempel liegt da, noch in Folie. Du hast den Antrag und beide Siegel.",
+    "text": "Hinter dem Schalter steht niemand mehr. Der Stempel „Lebt noch“ liegt da, noch in Folie. Du hast den Totenschein und beide Siegel.",
     "options": [
       {
         "text": "Selbst stempeln.",
@@ -18,7 +18,7 @@
           "item:antrag:-1",
           "item:bescheinigung:1",
           "xp:60",
-          "say:Es ist erstaunlich leicht, der Staat zu sein. Deine Hand zittert trotzdem."
+          "say:Zweihundert Menschen auferstehen lassen, mit einem Klack. Andere haben dafür drei Tage gebraucht. Und das war nur einer."
         ]
       },
       {"text": "Noch nicht."}

@@ -1,24 +1,24 @@
 {
   "_start": [{"if": ["anzeige_hack"], "to": "gehackt"}, {"if": [], "to": "start"}],
   "start": {
-    "text": "JETZT WIRD BEDIENT: 17. Unter der Tafel steht ein Wartungskasten offen. Seit Jahrzehnten, dem Vogelnest nach.",
+    "text": "JETZT WIRD BEERDIGT: 17. Unter der Tafel steht ein Wartungskasten offen. Der Techniker steht auch noch da. Er lehnt. Man hat ihm einen Schal umgelegt.",
     "options": [
       {"text": "Die Zahl hochdrehen.", "skill": "electronics", "min": 50, "to": "hack"},
-      {"text": "Das Nest ansehen.", "to": "nest"},
+      {"text": "Dem Techniker in die Tasche schauen.", "to": "nest"},
       {"text": "Weggehen."}
     ]
   },
   "nest": {
-    "text": "Zwei Eier, aus Papier. Jemand bastelt hier Vögel. Das Wartezimmer hat seine eigene Natur entwickelt.",
+    "text": "In der Brusttasche brütet eine Meise. Er hätte das gemocht, steht auf seinem Schal, hinten, in fremder Schrift.",
     "options": [{"text": "Zurücktreten."}]
   },
   "hack": {
-    "text": "Die Zahlen rasen. 18, 400, 70.000, eine Million. Im Saal steht eine Frau auf, sieht ihre Nummer vorbeifliegen und setzt sich wieder. „Ich war gerade nicht so weit“, sagt sie. Die Tafel bleibt stehen: 4.117.203.",
+    "text": "Die Zahlen rasen. 18, 400, 70.000, eine Million. Im Saal steht eine Frau auf, sieht ihre Nummer vorbeifliegen und setzt sich wieder. „Knapp“, sagt sie und strahlt. Vier Leute neben ihr fallen um, vor Erleichterung oder schon früher. Die Tafel bleibt stehen: 4.117.203.",
     "do": ["flag:anzeige_hack", "xp:80"],
     "options": [{"text": "Das bin ja ich."}]
   },
   "gehackt": {
-    "text": "JETZT WIRD BEDIENT: 4.117.203. Die Wartenden schauen dich an wie einen Lottogewinn.",
+    "text": "JETZT WIRD BEERDIGT: 4.117.203. Die Wartenden schauen dich an wie einen Lottogewinn. Einer nimmt schon den Hut ab.",
     "options": [{"text": "Zum Schalter."}]
   }
 }

@@ -1,14 +1,14 @@
 {
   "_start": [{"if": ["quest:praktikum:active", "!namen_geholt"], "to": "suchen"}, {"if": [], "to": "start"}],
   "start": {
-    "text": "Schubladen von Aab bis Zyx. Auf jeder ein Zettel: „Nicht abgeholt.“",
+    "text": "Schubladen von Aab bis Zyx. Auf jeder ein Zettel: „Nie geboren.“",
     "options": [{"text": "Schließen."}]
   },
   "suchen": {
-    "text": "Schubladen von Aab bis Zyx. Ganz unten, hinter „Zyx“, eine Lade ohne Schild. Darin liegt eine leere, gültige Namensurkunde. Man müsste nur den Ausgabeschein ausfüllen. Er ist länger als die Urkunde.",
+    "text": "Schubladen von Aab bis Zyx. Es sind die Namen, die Eltern sich 2071 ausgesucht hatten. Ganz unten eine leere, unbenutzte Geburtsurkunde. Die Schublade klemmt, als wollte sie jemand von innen behalten.",
     "options": [
       {
-        "text": "Den Schein ausfüllen.",
+        "text": "Laut und feierlich darum bitten.",
         "skill": "office",
         "min": 30,
         "do": ["item:namensurkunde:1", "flag:namen_geholt", "xp:40"]

@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.50.0
+
+- 2026-12-27 (9b9bedc): feat(dialog): Rathaus als Wartesaal fÃ¼rs eigene Grab
+
 ## SemVer v0.49.0
 
-- 2026-12-27 (63f1403): feat(dialog): MÃ¼nsterplatz-GesprÃ¤che makaber neu geschrieben
+- 2026-12-27 (5cb86a9): feat(dialog): MÃ¼nsterplatz-GesprÃ¤che makaber neu geschrieben
 
 ## SemVer v0.48.0
 
