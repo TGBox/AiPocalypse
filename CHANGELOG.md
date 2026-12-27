@@ -2,7 +2,8 @@
 
 ## SemVer v0.142.0
 
-- 2026-12-27 (c72cd9f): feat(ui): Wetter neben der Uhr und auf den Karten anzeigen
+- 2026-12-27 (1b0b5f8): test(core): Tageslicht, Wetter, Sicht und Blitze prÃ¼fen
+- 2026-12-27 (d517192): feat(ui): Wetter neben der Uhr und auf den Karten anzeigen
 
 ## SemVer v0.141.0
 
