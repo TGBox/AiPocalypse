@@ -2,7 +2,8 @@
 
 ## SemVer v0.69.0
 
-- 2026-12-27 (a7c646f): feat(audio): Schritte je Boden, Treffer auf Fleisch und Blech hÃ¶rbar machen
+- 2026-12-27 (93c2613): test(audio): KlÃ¤nge auf weiche Enden und Ãœbersteuerung prÃ¼fen
+- 2026-12-27 (5604f65): feat(audio): Schritte je Boden, Treffer auf Fleisch und Blech hÃ¶rbar machen
 
 ## SemVer v0.68.0
 
