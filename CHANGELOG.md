@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.106.0
+
+- 2026-12-27 (0ed8bec): feat(ui): Ziel der Aufgabe im Stadtplan markieren
+
 ## SemVer v0.105.0
 
-- 2026-12-27 (3359955): feat(ui): Verfolgte Aufgabe mit Pfeil zum nÃ¤chsten Ziel
+- 2026-12-27 (64e740b): feat(ui): Verfolgte Aufgabe mit Pfeil zum nÃ¤chsten Ziel
 
 ## SemVer v0.104.0
 
