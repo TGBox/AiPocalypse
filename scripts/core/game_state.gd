@@ -27,6 +27,9 @@ var map_id: String = START_MAP
 var cell: Vector2i = Vector2i.ZERO
 var place: String = "burg"
 var city_position: Vector2 = Vector2(395, 70)
+var region_position: Vector2 = Vector2(470, 330)
+## Squares of the country that somebody has walked through, as "x,y".
+var explored: Dictionary = {}
 var minutes: int = START_MINUTE
 var residents: int = RESIDENTS
 var dry_days: int = 0
@@ -392,7 +395,7 @@ func apply(effect: String) -> String:
 		"place":
 			if not part[1] in known_places:
 				known_places.append(part[1])
-				return "Neuer Ort im Stadtplan: %s." % Content.load_file("city")["places"][part[1]]["name"]
+				return "Neuer Ort auf der Karte: %s." % Content.place(part[1])["name"]
 		"heal":
 			heal(max_hp() if part[1] == "full" else int(part[1]))
 			return "Du fühlst dich besser."
@@ -514,6 +517,10 @@ func hour() -> int:
 	return floori((minutes % MINUTES_PER_DAY) / 60.0)
 
 
+func is_night() -> bool:
+	return hour() < 6 or hour() >= 21
+
+
 func water_days_left() -> int:
 	var known: int = REAL_WATER_DAYS if flags.has("wahrheit") or dry_days > 0 else CLAIMED_WATER_DAYS
 	return maxi(0, known - (day() - 1))
@@ -565,6 +572,7 @@ func to_dict() -> Dictionary:
 		"maps": maps, "shops": shops, "known_places": known_places, "companions": companions,
 		"map_id": map_id, "cell": [cell.x, cell.y], "place": place,
 		"city_position": [city_position.x, city_position.y], "minutes": minutes,
+		"region_position": [region_position.x, region_position.y], "explored": explored,
 		"residents": residents, "dry_days": dry_days, "karma": karma, "kills": kills,
 		"finished": finished, "tracked": tracked, "lore": lore,
 	}
@@ -595,4 +603,7 @@ static func from_dict(data: Dictionary) -> GameState:
 	state.finished = data["finished"]
 	state.tracked = data.get("tracked", MAIN_QUEST)
 	state.lore = data.get("lore", [])
+	state.explored = data.get("explored", {})
+	if data.has("region_position"):
+		state.region_position = Vector2(float(data["region_position"][0]), float(data["region_position"][1]))
 	return state

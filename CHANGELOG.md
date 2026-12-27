@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.109.0
+
+- 2026-12-27 (d13b1b3): feat(core): Umland mit Nebel und zweiter Reisekarte im Spielstand
+
 ## SemVer v0.108.0
 
-- 2026-12-27 (9092914): feat(maps): LandstraÃŸe und Wald als Orte fÃ¼r Begegnungen
+- 2026-12-27 (3dd1b2d): feat(maps): LandstraÃŸe und Wald als Orte fÃ¼r Begegnungen
 
 ## SemVer v0.107.0
 

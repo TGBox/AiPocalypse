@@ -13,6 +13,8 @@ var group: String = ""
 var dialog: String = ""
 var is_hero: bool = false
 var is_machine: bool = false
+## Fights on the side of the hero for once, but does not come along.
+var is_guest: bool = false
 var cell: Vector2i = Vector2i.ZERO
 var home: Vector2i = Vector2i.ZERO
 var facing: int = 0

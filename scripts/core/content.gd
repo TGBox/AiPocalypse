@@ -46,5 +46,13 @@ static func lore(id: String) -> Dictionary:
 	return load_file("lore").get(id, {})
 
 
+## A place from the city plan or from the country around it.
+static func place(id: String) -> Dictionary:
+	for plan: String in ["city", "region"]:
+		if load_file(plan)["places"].has(id):
+			return load_file(plan)["places"][id]
+	return {}
+
+
 static func quest(id: String) -> Dictionary:
 	return load_file("quests").get(id, {})
