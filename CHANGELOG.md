@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.7.0
+
+- 2026-12-27 (ad1c799): feat(units): Bewohner, Maschinen und Gegner beschreiben
+
 ## SemVer v0.6.0
 
-- 2026-12-27 (2434af2): feat(items): Waffen, RÃ¼stungen und FundstÃ¼cke beschreiben
+- 2026-12-27 (b7e0fd4): feat(items): Waffen, RÃ¼stungen und FundstÃ¼cke beschreiben
 
 ## SemVer v0.5.0
 

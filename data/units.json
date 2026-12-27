@@ -1,0 +1,560 @@
+{
+  "schaeuffele": {
+    "name": "Direktorin Schäuffele",
+    "hp": 40,
+    "ap": 6,
+    "skill": 40,
+    "weapon": "fists",
+    "xp": 0,
+    "look": {"kind": "person", "coat": "#5b5f73", "hat": "", "skin": "#dcb08c", "hair": "#c9c6bd", "glasses": true},
+    "dialog": "schaeuffele",
+    "barks": [
+      "Ordnung ist das halbe Leben. Die andere Hälfte ist beantragt.",
+      "Wer hat den Wasserstand ohne Kopfzeile ausgehängt?",
+      "Zweihundert. Ich zähle jeden Abend."
+    ]
+  },
+  "maier": {
+    "name": "Maier",
+    "hp": 22,
+    "ap": 6,
+    "skill": 30,
+    "weapon": "fists",
+    "xp": 0,
+    "look": {
+      "kind": "person",
+      "coat": "#6a5a3c",
+      "hat": "#3b4a3b",
+      "skin": "#cf9c78",
+      "hair": "#a7a199",
+      "beard": true
+    },
+    "dialog": "maier",
+    "barks": ["Die Pumpe hustet. Ich huste zurück.", "Nicht aufregen. Aufregen kostet Wasser."]
+  },
+  "kerstin": {
+    "name": "Kerstin",
+    "hp": 42,
+    "ap": 8,
+    "skill": 60,
+    "weapon": "kerstins_flinte",
+    "xp": 0,
+    "perception": 8,
+    "evasion": 9,
+    "armor": {"block": 2, "absorb": 20},
+    "look": {"kind": "person", "coat": "#5d6b3f", "hat": "", "skin": "#d9a982", "hair": "#8a3b22", "gun": "rifle"},
+    "dialog": "kerstin",
+    "barks": [
+      "Tor ist zu. Bleibt zu. War schon immer zu.",
+      "Ich hab heute drei Tauben gesehen. Zwei davon mit Kennzeichen."
+    ]
+  },
+  "praktikum": {
+    "name": "Praktikum",
+    "hp": 20,
+    "ap": 6,
+    "skill": 20,
+    "weapon": "fists",
+    "xp": 0,
+    "look": {"kind": "person", "coat": "#7c8794", "hat": "", "skin": "#e0b594", "hair": "#c99a4a", "size": 0.88},
+    "dialog": "praktikum",
+    "wanders": true,
+    "barks": ["Ich soll hier nur schauen.", "Bin im elften Jahr. Man sagt, bald darf ich an den Kopierer."]
+  },
+  "bewohner": {
+    "name": "Bewohner",
+    "hp": 20,
+    "ap": 6,
+    "skill": 20,
+    "weapon": "fists",
+    "xp": 0,
+    "wanders": true,
+    "look": {"kind": "person", "coat": "#6b6455", "hat": "#4b4438", "skin": "#d8a982", "hair": "#4a3826"},
+    "flees": true,
+    "barks": [
+      "Meine Dusche war gut. 2146.",
+      "Haben Sie auch so Durst oder ist das politisch?",
+      "Früher war mehr Wasser."
+    ]
+  },
+  "bewohnerin": {
+    "name": "Bewohnerin",
+    "hp": 20,
+    "ap": 6,
+    "skill": 20,
+    "weapon": "fists",
+    "xp": 0,
+    "wanders": true,
+    "look": {"kind": "person", "coat": "#74584f", "hat": "", "skin": "#c98f69", "hair": "#2e241c"},
+    "flees": true,
+    "barks": ["Die Suppe ist heute eher ein Gerücht.", "Ich zähl schon die Tropfen. Vierhundertelf."]
+  },
+  "passant": {
+    "name": "Passant",
+    "hp": 22,
+    "ap": 6,
+    "skill": 25,
+    "weapon": "besen",
+    "xp": 0,
+    "wanders": true,
+    "look": {"kind": "person", "coat": "#4f5a62", "hat": "#30363a", "skin": "#d8a982", "hair": "#4a3826"},
+    "flees": true,
+    "barks": [
+      "Bitte rechts gehen. Links ist seit 2071 gesperrt.",
+      "Schönes Wetter. Das orangefarbene ist das gute.",
+      "Haben Sie einen Termin? Nicht? Beneidenswert.",
+      "Der Turm ist wieder kürzer. Man spricht nicht darüber."
+    ]
+  },
+  "passantin": {
+    "name": "Passantin",
+    "hp": 22,
+    "ap": 6,
+    "skill": 25,
+    "weapon": "besen",
+    "xp": 0,
+    "wanders": true,
+    "look": {"kind": "person", "coat": "#80604a", "hat": "#a34a35", "skin": "#b57e59", "hair": "#1d1712"},
+    "flees": true,
+    "barks": [
+      "In Ulm, um Ulm und unter Ulm herum.",
+      "Mein Mann ist Nummer drei Millionen. Er ist zuversichtlich.",
+      "Vorsicht, frisch gekehrt."
+    ]
+  },
+  "paule": {
+    "name": "Pfand-Paule",
+    "hp": 30,
+    "ap": 6,
+    "skill": 45,
+    "weapon": "fists",
+    "xp": 0,
+    "look": {
+      "kind": "person",
+      "coat": "#8a6a2f",
+      "hat": "#2f4d3a",
+      "skin": "#d29b74",
+      "hair": "#3c2b1c",
+      "beard": true
+    },
+    "dialog": "paule",
+    "barks": ["Pfand! Kaufe Pfand! Verkaufe auch, aber mit Tränen!", "Einweg, Mehrweg, Ausweg! Alles da!"]
+  },
+  "doktor": {
+    "name": "Doktor Schupf",
+    "hp": 25,
+    "ap": 6,
+    "skill": 30,
+    "weapon": "fists",
+    "xp": 0,
+    "look": {"kind": "person", "coat": "#d6d3c6", "hat": "", "skin": "#caa07d", "hair": "#6f6a62", "glasses": true},
+    "dialog": "doktor",
+    "barks": [
+      "Der Nächste! Oder was von ihm übrig ist!",
+      "Ich habe geschworen, niemandem zu schaden. Gut, eher angedeutet."
+    ]
+  },
+  "kehrwart": {
+    "name": "Kehrwart 3000",
+    "hp": 70,
+    "ap": 8,
+    "skill": 62,
+    "weapon": "laubblaeser",
+    "xp": 90,
+    "machine": true,
+    "perception": 7,
+    "evasion": 6,
+    "armor": {"block": 2, "absorb": 25},
+    "look": {"kind": "sweeper", "color": "#c77b2a"},
+    "dialog": "kehrwart",
+    "loot": {"laubblaeser": 1, "akku": 6, "schrott": 2},
+    "barks": ["KEHRWOCHE. WOCHE VIERTAUSENDUNDVIER.", "SIE STEHEN AUF MEINER ARBEIT.", "SAUBERKEIT IST KEINE MEINUNG."]
+  },
+  "heidrun": {
+    "name": "HEIDRUN",
+    "hp": 85,
+    "ap": 8,
+    "skill": 62,
+    "weapon": "formularwerfer",
+    "xp": 120,
+    "machine": true,
+    "perception": 8,
+    "evasion": 4,
+    "armor": {"block": 2, "absorb": 25},
+    "look": {"kind": "desk", "color": "#c9c2ae"},
+    "dialog": "heidrun",
+    "loot": {"besucherausweis": 1, "akku": 4},
+    "barks": ["Willkommen. Sie sind uns wichtig. In dieser Reihenfolge.", "Ihre Wartezeit beträgt. Danke."]
+  },
+  "einstein": {
+    "name": "Einstein-Automat",
+    "hp": 60,
+    "ap": 6,
+    "skill": 30,
+    "weapon": "fists",
+    "xp": 0,
+    "machine": true,
+    "look": {"kind": "kiosk", "color": "#7a5a9a"},
+    "dialog": "einstein",
+    "barks": [
+      "Hier geboren! Früh weggezogen! Bitte einen Bon einwerfen!",
+      "Zeit ist, was die Uhr anzeigt. Diese Uhr zeigt Karies."
+    ]
+  },
+  "ohm": {
+    "name": "Turmmeisterin Ohm",
+    "hp": 45,
+    "ap": 7,
+    "skill": 50,
+    "weapon": "stromabnehmer",
+    "xp": 0,
+    "look": {
+      "kind": "person",
+      "coat": "#3a3350",
+      "hat": "#8c7a3a",
+      "skin": "#a8734f",
+      "hair": "#ddd8cc",
+      "robe": true
+    },
+    "dialog": "ohm",
+    "barks": ["Gezogen sei der Stecker.", "Höher. Es fehlen dreizehn Meter und die Demut."]
+  },
+  "moench": {
+    "name": "Steckerzieher",
+    "hp": 30,
+    "ap": 7,
+    "skill": 42,
+    "weapon": "besen",
+    "xp": 30,
+    "wanders": true,
+    "look": {
+      "kind": "person",
+      "coat": "#4a4163",
+      "hat": "#2c263d",
+      "skin": "#d8a982",
+      "hair": "#4a3826",
+      "robe": true
+    },
+    "barks": [
+      "Aus. Und wieder aus. Amen.",
+      "Wer Bildschirme putzt, der putzt auch Götzen.",
+      "Siebenhundertachtundsechzig Stufen. Ich zähle sie im Schlaf."
+    ],
+    "loot": {"pfandbon": 4}
+  },
+  "jordi": {
+    "name": "Delegat Jordi",
+    "hp": 40,
+    "ap": 6,
+    "skill": 30,
+    "weapon": "fists",
+    "xp": 20,
+    "machine": true,
+    "look": {"kind": "delegate", "color": "#b8452f"},
+    "dialog": "jordi",
+    "loot": {"schrott": 1},
+    "barks": [
+      "Einhundertsechzig Komma eins. Mit Verlaub: kürzer.",
+      "Barcelona lässt grüßen. Seit achtundfünfzig Jahren."
+    ]
+  },
+  "broesele": {
+    "name": "Amtsautomat Brösele",
+    "hp": 80,
+    "ap": 7,
+    "skill": 55,
+    "weapon": "stempelarm",
+    "xp": 100,
+    "machine": true,
+    "perception": 4,
+    "evasion": 0,
+    "armor": {"block": 3, "absorb": 30},
+    "look": {"kind": "clerk", "color": "#77806a"},
+    "dialog": "broesele",
+    "loot": {"antrag": 1, "schrott": 2},
+    "barks": ["Nummer siebzehn. Nummer siebzehn, bitte.", "Mittagspause in drei Minuten. Seit 2071."]
+  },
+  "naegele": {
+    "name": "Herr Nägele",
+    "hp": 18,
+    "ap": 5,
+    "skill": 20,
+    "weapon": "fists",
+    "xp": 0,
+    "look": {
+      "kind": "person",
+      "coat": "#7a7a6e",
+      "hat": "#54503f",
+      "skin": "#d4b094",
+      "hair": "#d9d6cc",
+      "beard": true
+    },
+    "dialog": "naegele",
+    "barks": ["Achtzehn. Ich bin die Achtzehn.", "Bewegt sich da was? Nein. Gut."]
+  },
+  "wartende": {
+    "name": "Wartende",
+    "hp": 18,
+    "ap": 5,
+    "skill": 20,
+    "weapon": "fists",
+    "xp": 0,
+    "look": {"kind": "person", "coat": "#5f5a6b", "hat": "", "skin": "#c69573", "hair": "#8d8478"},
+    "flees": true,
+    "barks": ["Nummer 2.114.008. Ich bin guter Dinge.", "Mein Großvater stand schon hier. Dort. Genau da."]
+  },
+  "schachtel": {
+    "name": "Zunftmeisterin Schachtel",
+    "hp": 50,
+    "ap": 8,
+    "skill": 60,
+    "weapon": "kerstins_flinte",
+    "xp": 0,
+    "perception": 7,
+    "armor": {"block": 2, "absorb": 20},
+    "look": {"kind": "person", "coat": "#2f5163", "hat": "#1f2f3a", "skin": "#b9805c", "hair": "#c9b48a"},
+    "dialog": "schachtel",
+    "barks": ["Fluss ist Fluss. Papier ist Papier. Nur eins davon trägt.", "Wer in die Donau fällt, zahlt Kurtaxe."]
+  },
+  "fischer": {
+    "name": "Fischer",
+    "hp": 32,
+    "ap": 7,
+    "skill": 45,
+    "weapon": "besen",
+    "xp": 25,
+    "wanders": true,
+    "look": {"kind": "person", "coat": "#3d6070", "hat": "#d0c79c", "skin": "#d8a982", "hair": "#4a3826"},
+    "barks": ["Heut beißt nichts. Außer der Donau.", "Ich fisch nach Kupfer. Karpfen sind zu elektrisch."],
+    "loot": {"pfandbon": 5}
+  },
+  "berblinger": {
+    "name": "Alba Berblinger",
+    "hp": 26,
+    "ap": 7,
+    "skill": 35,
+    "weapon": "fists",
+    "xp": 0,
+    "look": {
+      "kind": "person",
+      "coat": "#a5543f",
+      "hat": "#d8c9a0",
+      "skin": "#d9ab86",
+      "hair": "#5a3a1c",
+      "goggles": true
+    },
+    "dialog": "berblinger",
+    "barks": [
+      "Der Wind ist nicht schuld. Der Wind ist NIE schuld.",
+      "Noch einmal rechnen. Dann springen. Reihenfolge wichtig."
+    ]
+  },
+  "wirt": {
+    "name": "Wirt Schräg",
+    "hp": 35,
+    "ap": 6,
+    "skill": 40,
+    "weapon": "fists",
+    "xp": 0,
+    "look": {"kind": "person", "coat": "#6d4a34", "hat": "", "skin": "#cf9a74", "hair": "#241b14", "beard": true},
+    "dialog": "wirt",
+    "barks": ["Das Haus ist gerade. Ulm ist schief.", "Suppe rutscht nach links. Mitgehen!"]
+  },
+  "blaese": {
+    "name": "Metzgermeister Bläse",
+    "hp": 48,
+    "ap": 8,
+    "skill": 64,
+    "weapon": "hackbeil",
+    "xp": 90,
+    "perception": 6,
+    "evasion": 8,
+    "armor": {"block": 2, "absorb": 20},
+    "look": {
+      "kind": "person",
+      "coat": "#a83b32",
+      "hat": "#e4ded0",
+      "skin": "#dca184",
+      "hair": "#3a2a20",
+      "size": 1.12
+    },
+    "dialog": "blaese",
+    "loot": {"hackbeil": 1, "pfandbon": 35, "kassenbuch": 1},
+    "barks": ["Garantiert Fleisch! Welches, ist Betriebsgeheimnis!"]
+  },
+  "metzger": {
+    "name": "Innungsgeselle",
+    "hp": 27,
+    "ap": 7,
+    "skill": 42,
+    "weapon": "hackbeil",
+    "xp": 35,
+    "evasion": 7,
+    "armor": {"block": 1, "absorb": 10},
+    "look": {"kind": "person", "coat": "#8d3f38", "hat": "#d8d2c4", "skin": "#d8a982", "hair": "#4a3826"},
+    "flees": true,
+    "loot": {"pfandbon": 8, "vesper": 1},
+    "barks": ["Was guckst du? Wurst guck ich auch nicht."]
+  },
+  "metzger_gewehr": {
+    "name": "Innungsgesellin",
+    "hp": 28,
+    "ap": 7,
+    "skill": 46,
+    "weapon": "nagelgewehr",
+    "xp": 40,
+    "evasion": 8,
+    "armor": {"block": 1, "absorb": 10},
+    "look": {"kind": "person", "coat": "#7f3d44", "hat": "", "skin": "#c58d6c", "hair": "#6b2a1c", "gun": "rifle"},
+    "loot": {"nagelgewehr": 1, "muni_naegel": 18}
+  },
+  "wackeldackel": {
+    "name": "Wackeldackel",
+    "hp": 38,
+    "ap": 9,
+    "skill": 62,
+    "weapon": "gebiss",
+    "xp": 0,
+    "machine": true,
+    "perception": 8,
+    "evasion": 14,
+    "armor": {"block": 2, "absorb": 20},
+    "look": {"kind": "dog", "color": "#8a5a34"},
+    "dialog": "wackeldackel",
+    "barks": ["*nickt*", "*nickt anerkennend*", "*nickt, aber besorgt*"]
+  },
+  "sauger": {
+    "name": "Saugroboter",
+    "hp": 15,
+    "ap": 6,
+    "skill": 42,
+    "weapon": "saugruessel",
+    "xp": 20,
+    "machine": true,
+    "perception": 4,
+    "evasion": 6,
+    "armor": {"block": 0, "absorb": 5},
+    "look": {"kind": "vacuum", "color": "#6c6c73"},
+    "loot": {"schrott": 1},
+    "barks": ["Hindernis erkannt. Hindernis hat Beine."]
+  },
+  "drohne": {
+    "name": "Zustelldrohne",
+    "hp": 18,
+    "ap": 7,
+    "skill": 44,
+    "weapon": "formularwerfer",
+    "xp": 30,
+    "machine": true,
+    "perception": 6,
+    "evasion": 10,
+    "armor": {"block": 0, "absorb": 10},
+    "look": {"kind": "drone", "color": "#6d7f8c"},
+    "loot": {"akku": 1},
+    "barks": ["Sie waren nicht zu Hause. Seit 2071."]
+  },
+  "taube": {
+    "name": "Kontrolltaube",
+    "hp": 9,
+    "ap": 8,
+    "skill": 44,
+    "weapon": "saugruessel",
+    "xp": 18,
+    "machine": true,
+    "perception": 8,
+    "evasion": 22,
+    "look": {"kind": "pigeon", "color": "#8c93a0"},
+    "barks": ["Gurr. Fahrschein. Gurr."]
+  },
+  "aussendienst": {
+    "name": "Außendienst",
+    "hp": 32,
+    "ap": 8,
+    "skill": 52,
+    "weapon": "dienstlaser",
+    "xp": 55,
+    "machine": true,
+    "perception": 7,
+    "evasion": 8,
+    "armor": {"block": 1, "absorb": 20},
+    "look": {"kind": "guard", "color": "#4a5a66"},
+    "loot": {"akku": 2, "pfandbon": 6},
+    "barks": ["Bitte bleiben Sie zur Abschreibung stehen.", "Dieser Vorgang wird zu Schulungszwecken beendet."]
+  },
+  "mahner": {
+    "name": "Mahnläufer, dritte Stufe",
+    "hp": 52,
+    "ap": 7,
+    "skill": 60,
+    "weapon": "stempelarm",
+    "xp": 70,
+    "machine": true,
+    "perception": 6,
+    "evasion": 5,
+    "armor": {"block": 4, "absorb": 30},
+    "look": {"kind": "walker", "color": "#7a3f38"},
+    "loot": {"schrott": 2, "muni_schrot": 4},
+    "barks": ["LETZTE MAHNUNG. WIRKLICH."]
+  },
+  "pluenderer": {
+    "name": "Plünderer",
+    "hp": 28,
+    "ap": 7,
+    "skill": 44,
+    "weapon": "dienstpistole",
+    "xp": 30,
+    "evasion": 7,
+    "look": {
+      "kind": "person",
+      "coat": "#5a4a38",
+      "hat": "#26221c",
+      "skin": "#d8a982",
+      "hair": "#4a3826",
+      "gun": "pistol"
+    },
+    "flees": true,
+    "loot": {"muni_klammern": 10, "pfandbon": 7, "dienstpistole": 1},
+    "barks": ["Bons her oder du wirst Altglas!"]
+  },
+  "pluenderin": {
+    "name": "Plünderin",
+    "hp": 30,
+    "ap": 8,
+    "skill": 46,
+    "weapon": "hackbeil",
+    "xp": 30,
+    "evasion": 9,
+    "look": {"kind": "person", "coat": "#6b3f3a", "hat": "", "skin": "#b57e59", "hair": "#1a1512"},
+    "loot": {"pfandbon": 9, "wundspray": 1},
+    "barks": ["Nichts Persönliches! Doch, eigentlich schon!"]
+  },
+  "spatz": {
+    "name": "SPATZ, Prunkgehäuse",
+    "hp": 105,
+    "ap": 10,
+    "skill": 66,
+    "weapon": "goldschnabel",
+    "xp": 300,
+    "machine": true,
+    "perception": 9,
+    "evasion": 8,
+    "luck": 7,
+    "armor": {"block": 4, "absorb": 35},
+    "look": {"kind": "sparrow", "color": "#d9a52e"},
+    "dialog": "spatz",
+    "loot": {"sparrow": 1},
+    "barks": ["Tschilp. Verzeihung. Altlast."]
+  },
+  "tourist": {
+    "name": "Reisegruppen-Bot",
+    "hp": 30,
+    "ap": 6,
+    "skill": 30,
+    "weapon": "fists",
+    "xp": 20,
+    "machine": true,
+    "look": {"kind": "delegate", "color": "#3f7f86"},
+    "dialog": "tourist",
+    "barks": ["Bitte alle zusammenbleiben! Alle bin ich!"]
+  }
+}
