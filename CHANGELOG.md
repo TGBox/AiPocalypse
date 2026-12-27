@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.74.0
+
+- 2026-12-27 (ee56da6): feat(ui): GesprÃ¤che grÃ¶ÃŸer und mit Meldungen Ã¼ber Erhaltenes
+
 ## SemVer v0.73.0
 
-- 2026-12-27 (f4c9b19): feat(ui): Kampfanzeige mit Gegnerliste, Trefferchance und Richtungspfeilen
+- 2026-12-27 (f1876b4): feat(ui): Kampfanzeige mit Gegnerliste, Trefferchance und Richtungspfeilen
 
 ## SemVer v0.72.0
 
