@@ -2,7 +2,8 @@
 
 ## SemVer v0.146.4
 
-- 2026-12-27 (8a95823): fix(world): Hinweis auf Laternen verstÃ¤ndlich formulieren
+- 2026-12-27 (72cc4bd): docs: Umland, Gruppen, Begleitung, Wetter und Musik beschreiben
+- 2026-12-27 (97ca5a8): fix(world): Hinweis auf Laternen verstÃ¤ndlich formulieren
 
 ## SemVer v0.146.3
 

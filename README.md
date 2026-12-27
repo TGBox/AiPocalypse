@@ -58,7 +58,15 @@ godot --path .
 | `F6` / `F7` | Schnellspeichern / Schnellladen |
 | `F11` oder `Alt + Enter` | Vollbild ↔ Fenstermodus |
 
-Im Kampf hat jede Figur Aktionspunkte (AP) für Schritte, Angriffe und Gegenstände. Gezielte Angriffe treffen seltener, können aber blenden, bremsen oder das Zielen stören. Wer den grünen Kartenrand erreicht, entkommt.
+Im Kampf hat jede Figur Aktionspunkte (AP) für Schritte, Angriffe und Gegenstände. Gezielte Angriffe treffen seltener, können aber blenden, entwaffnen oder umwerfen. Wunden bluten und bleiben, bis man rastet oder ein Wundspray benutzt. Wer den grünen Kartenrand erreicht, entkommt.
+
+### Was es sonst noch gibt
+
+- **Umland:** Vom Stadtrand führt eine zweite Karte nach Neu-Ulm, ins Blautal und ins Donautal. Unbekanntes Land ist schwarz, bis man dort war.
+- **Gruppen:** Vier Gruppen merken sich, wem du hilfst. Freunde öffnen Türen und geben Rabatt, Feinde schießen.
+- **Begleitung:** Fünf Leute und Geräte gehen mit, haben eine Meinung zu deinen Taten und können sterben. Verarzten geht mit Rechtsklick.
+- **Schwierigkeit:** Drei Stufen, jederzeit im Menü umstellbar.
+- **Tag, Nacht und Wetter:** Nachts und bei Nebel treffen ferne Schüsse schlechter, dafür sieht man dich später. Laternen helfen. Bei Gewitter sucht sich der Blitz Metall.
 
 Der `ScreenModeController` merkt sich beim Wechsel in den Vollbildmodus automatisch die vorherige Fenstergröße (Standard: `1280x720`) und Position und stellt diese beim Zurückwechseln sauber wieder her.
 
@@ -91,6 +99,8 @@ AiPocalypse/
 - **Gespräch:** `data/dialogs/<name>.json` enthält Knoten mit `text` und `options`. Eine Option führt mit `to` weiter oder beendet das Gespräch. `if` blendet sie aus, `skill` und `min` verlangen eine Fertigkeit, `price` kostet Pfandbons, `do` löst Wirkungen aus (`item:most:1`, `xp:50`, `quest:turm:active`).
 - **Karte:** Das Zeichenraster in `rows` nutzt die Legende `TILES` in `scripts/core/hex_map.gd`.
 - **Geräusch:** `scripts/core/sound_book.gd` beschreibt jedes Geräusch in wenigen Zeilen, `sound_clip.gd` liefert Rauschen, Töne und Hüllkurven. Mehrere Varianten pro Geräusch verhindern Eintönigkeit.
+- **Musik:** `data/music.json` enthält Noten (`A4 1.5` ist ein Ton mit anderthalb Schlägen, `-` eine Pause), `scripts/core/composer.gd` spielt sie auf erfundenen Instrumenten.
+- **Aussehen:** `look` in `data/units.json` bestimmt Frisur, Hut, Kleidung und Körperbau, `scripts/world/person_art.gd` und `scripts/ui/portrait.gd` zeichnen danach.
 - `tests/test_content.gd` findet tote Verweise, unbekannte Gegenstände und Gespräche ohne Ausgang.
 
 ---
