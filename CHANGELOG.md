@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.66.0
+
+- 2026-12-27 (e66b49d): feat(audio): weiche KlÃ¤nge aus gefiltertem Rauschen und ObertÃ¶nen mischen
+
 ## SemVer v0.65.0
 
-- 2026-12-27 (e7728f6): feat(ui): Beschriftungen und Hinweise ohne BehÃ¶rdenton
+- 2026-12-27 (3197cb7): feat(ui): Beschriftungen und Hinweise ohne BehÃ¶rdenton
 
 ## SemVer v0.64.0
 
