@@ -12,7 +12,7 @@ var _list: VBoxContainer = null
 
 
 func _init(can_save: bool, in_game: bool) -> void:
-	super("Ablage" if in_game else "Spielstand laden", Vector2(900, 520))
+	super("Menü" if in_game else "Spielstand laden", Vector2(900, 520))
 	_can_save = can_save
 	_list = add_monitor(content)
 	refresh()

@@ -604,7 +604,7 @@ func walk(route: Array[Vector2i], run: bool) -> bool:
 	if route.is_empty():
 		return false
 	if state.overloaded():
-		say("Du trägst zu viel. Jeder Schritt wird zur Beschwerde.", UiKit.RED)
+		say("Du trägst zu viel. Deine Knie schreiben schon ihr Testament.", UiKit.RED)
 		run = false
 	mode = Mode.WALKING
 	var duration: float = RUN_TIME if run and not sneaking else WALK_TIME
@@ -785,7 +785,7 @@ func _on_action(action: String) -> void:
 		"sneak":
 			sneaking = not sneaking
 			_show_sneaking()
-			say("Du schleichst." if sneaking else "Du gehst wieder wie ein normaler Mensch.")
+			say("Du schleichst." if sneaking else "Du gehst wieder wie jemand, der noch lebt.")
 		"weapon":
 			armed = not armed
 			refresh()
@@ -798,7 +798,7 @@ func _on_action(action: String) -> void:
 		"combat":
 			if battle == null:
 				armed = true
-				say("Du bist kampfbereit. Klicke auf ein Ziel oder rechts zum Abbrechen.", UiKit.AMBER)
+				say("Du bist kampfbereit. Klicke auf jemanden, den du nicht mehr brauchst, oder rechts zum Abbrechen.", UiKit.AMBER)
 				refresh()
 		"end_turn":
 			if mode == Mode.COMBAT:
@@ -990,7 +990,7 @@ func _gain(effect: String) -> void:
 	say(message, UiKit.AMBER if effect.begins_with("quest") else UiKit.GREEN)
 	if state.level() > before:
 		AudioManager.play("level")
-		say("Neue Stufe! Öffne deine Akte (C) und verteile Punkte.", UiKit.AMBER)
+		say("Neue Stufe! Öffne deine Werte (C) und verteile Punkte.", UiKit.AMBER)
 	_state_changed()
 
 
@@ -1324,7 +1324,7 @@ func _check_battle_goals() -> void:
 	var gang_left: bool = units.any(func(unit: Unit) -> bool: return unit.group == "metzger" and unit.alive())
 	if map.id == "fischer" and not gang_left and not state.flags.has("innung_erledigt"):
 		state.flags["innung_erledigt"] = true
-		say("Der Metzgerturm ist still. Sehr still.", UiKit.AMBER)
+		say("Der Metzgerturm ist still. Nur der Fleischwolf dreht sich noch, aus Gewohnheit.", UiKit.AMBER)
 	if state.flags.has("spatz_tot") and not state.flags.has("finale"):
 		say("Der Spatz liegt still. Hinter ihm steckt noch das Kabel in der Steckdose, und daneben ist ein Handrad.", UiKit.AMBER)
 

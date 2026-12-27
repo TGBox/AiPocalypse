@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.65.0
+
+- 2026-12-27 (e7728f6): feat(ui): Beschriftungen und Hinweise ohne BehÃ¶rdenton
+
 ## SemVer v0.64.0
 
-- 2026-12-27 (bda2250): feat(rules): Amtsdeutsch wird zu Hochstapeln
+- 2026-12-27 (5dc080d): feat(rules): Amtsdeutsch wird zu Hochstapeln
 
 ## SemVer v0.63.0
 

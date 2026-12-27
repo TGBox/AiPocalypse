@@ -1,13 +1,13 @@
 class_name RegistryWindow
 extends GameWindow
 
-## Portable registry device: quests, statistics, waiting and resting.
+## Notebook: quests, statistics, waiting and resting.
 
 signal rest(hours: int)
 
 
 func _init(state: GameState, may_rest: bool) -> void:
-	super("Taschenregistratur TR-7", Vector2(1060, 620))
+	super("Notizbuch", Vector2(1060, 620))
 	var columns: HBoxContainer = UiKit.row(12)
 	columns.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	content.add_child(columns)
@@ -29,7 +29,7 @@ func _init(state: GameState, may_rest: bool) -> void:
 	side.add_child(UiKit.label("", 8))
 	side.add_child(UiKit.label("Warten und rasten", 22, UiKit.AMBER))
 	if not may_rest:
-		side.add_child(UiKit.wrapped("Hier ist es zu gefährlich zum Rasten.", 20, UiKit.GREEN_DIM))
+		side.add_child(UiKit.wrapped("Hier rastet man nur einmal.", 20, UiKit.GREEN_DIM))
 		return
 	for entry: Array in [["Eine Stunde warten", 1], ["Vier Stunden rasten", 4], ["Bis zum nächsten Morgen", 0]]:
 		var hours: int = entry[1]
@@ -39,7 +39,7 @@ func _init(state: GameState, may_rest: bool) -> void:
 		side.add_child(UiKit.screen_button("> " + str(entry[0]), func() -> void:
 			close()
 			rest.emit(hours)))
-	side.add_child(UiKit.wrapped("Rasten heilt. Das Wasser läuft weiter weg.", 19, UiKit.GREEN_DIM))
+	side.add_child(UiKit.wrapped("Rasten heilt. Auf der Burg trinken sie solange weiter.", 19, UiKit.GREEN_DIM))
 
 
 func _add_quest(parent: VBoxContainer, state: GameState, id: String, wanted: String) -> void:

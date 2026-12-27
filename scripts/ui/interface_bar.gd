@@ -53,8 +53,8 @@ func _build_buttons() -> void:
 	grid.add_theme_constant_override("h_separation", 6)
 	grid.add_theme_constant_override("v_separation", 5)
 	for entry: Array in [
-		["Rucksack", "inventory", "Rucksack öffnen (I)"], ["Akte", "character", "Werte und Fertigkeiten (C)"],
-		["Register", "registry", "Aufgaben, Uhr und Rast (R)"], ["Schleichen", "sneak", "Schleichen an oder aus (S)"],
+		["Rucksack", "inventory", "Rucksack öffnen (I)"], ["Werte", "character", "Werte und Fertigkeiten (C)"],
+		["Notizen", "registry", "Aufgaben, Uhr und Rast (R)"], ["Schleichen", "sneak", "Schleichen an oder aus (S)"],
 		["Kampf", "combat", "Kampf beginnen (A)"], ["Menü", "menu", "Speichern, Laden, Beenden (Esc)"],
 	]:
 		var id: String = entry[1]

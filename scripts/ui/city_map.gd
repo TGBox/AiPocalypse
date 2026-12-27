@@ -66,7 +66,7 @@ func _process(delta: float) -> void:
 	elif _target != "":
 		text += "Unterwegs nach: %s" % _city["places"][_target]["name"]
 	else:
-		text += "Klicke auf einen Ort, um hinzugehen. Die Umleitungen von 2069 gelten noch, jeder Weg kostet Stunden. Und unterwegs ist man nie allein. Leider."
+		text += "Klicke auf einen Ort, um hinzugehen. Jeder Weg kostet Stunden, man muss um so viele herumsteigen. Unterwegs bist du nie allein. Manche davon bewegen sich."
 	_info.text = text
 	if _target != "":
 		_walk(delta)

@@ -38,5 +38,5 @@ func _draw() -> void:
 	var flicker: float = 0.55 if fmod(_time, 5.3) < 0.09 else 1.0
 	draw_string_outline(UiKit.head_font(), Vector2(60, 150), "A(I)POCALYPSE", HORIZONTAL_ALIGNMENT_LEFT, -1, 120, 18, Color(0.08, 0.05, 0.03))
 	draw_string(UiKit.head_font(), Vector2(60, 150), "A(I)POCALYPSE", HORIZONTAL_ALIGNMENT_LEFT, -1, 120, Color(0.95, 0.72, 0.30) * flicker)
-	draw_string(UiKit.head_font(), Vector2(66, 200), "Ein postbürokratisches Rollenspiel", HORIZONTAL_ALIGNMENT_LEFT, -1, 34, Color(0.88, 0.78, 0.58))
+	draw_string(UiKit.head_font(), Vector2(66, 200), "Ein Rollenspiel für Hinterbliebene", HORIZONTAL_ALIGNMENT_LEFT, -1, 34, Color(0.88, 0.78, 0.58))
 	draw_string(UiKit.body_font(), Vector2(66, 690), "Version %s. In Ulm, um Ulm und unter Ulm herum." % ProjectSettings.get_setting("application/config/version"), HORIZONTAL_ALIGNMENT_LEFT, -1, 22, Color(0.80, 0.68, 0.48))
