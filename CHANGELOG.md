@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.97.0
+
+- 2026-12-27 (fa126f6): feat(dialog): Leute auf der Burg und die Suche nach Erwins Hand
+
 ## SemVer v0.96.0
 
-- 2026-12-27 (7970059): feat(core): NÃ¤chsten Schritt und Weg zum Ziel berechnen
+- 2026-12-27 (12776a8): feat(core): NÃ¤chsten Schritt und Weg zum Ziel berechnen
 
 ## SemVer v0.95.0
 
