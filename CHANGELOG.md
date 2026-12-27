@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.37.0
+
+- 2026-12-27 (cc9db8d): feat(maps): Wilhelmsburg mit Bewohnern einrichten
+
 ## SemVer v0.36.0
 
-- 2026-12-27 (2fda912): feat(ui): Reisen Ã¼ber den Stadtplan ermÃ¶glichen
+- 2026-12-27 (1b1f9ff): feat(ui): Reisen Ã¼ber den Stadtplan ermÃ¶glichen
 
 ## SemVer v0.35.0
 

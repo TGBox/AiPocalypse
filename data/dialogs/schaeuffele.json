@@ -1,0 +1,109 @@
+{
+  "_start": [
+    {"if": ["finale"], "to": "heimkehr"},
+    {"if": ["!auftrag"], "to": "start"},
+    {"if": ["item:bescheinigung"], "to": "bescheinigt"},
+    {"if": ["item:antrag"], "to": "antrag"},
+    {"if": [], "to": "wieder"}
+  ],
+  "start": {
+    "text": "Direktorin Schäuffele blickt nicht auf. „Sie sind pünktlich. Das ist verdächtig. Setzen Sie sich.“\n\n„Heute Nacht hat uns SPATZ das Wasser gesperrt. Begründung: Die Wilhelmsburg wurde 2071 angeschafft und ist seit siebenundsiebzig Jahren vollständig abgeschrieben. Einschließlich Inhalt. Der Inhalt sind wir.“",
+    "options": [
+      {"text": "Kann man Widerspruch einlegen?", "to": "widerspruch"},
+      {"text": "Ich lebe aber.", "to": "leben"},
+      {"text": "Was soll ich tun?", "to": "auftrag"}
+    ]
+  },
+  "widerspruch": {
+    "text": "„Habe ich. Der Widerspruch wurde abgelehnt, weil Verstorbene nicht widersprechen können. Formal ist das wasserdicht.“ Sie hört das Wort und schaut kurz zur Wand.",
+    "options": [{"text": "Und was machen wir jetzt?", "to": "auftrag"}]
+  },
+  "leben": {
+    "text": "„Das behaupten viele. Haben Sie das schriftlich?“",
+    "options": [{"text": "Nein.", "to": "auftrag"}, {"text": "Ich habe einen Puls.", "to": "puls"}]
+  },
+  "puls": {
+    "text": "„Ein Puls ist kein Dokument. Ich hatte einen Onkel mit Puls. Er steht seit 2102 im Bestand unter ‚Sonstiges‘.“",
+    "options": [{"text": "Verstanden. Was brauchen wir?", "to": "auftrag"}]
+  },
+  "auftrag": {
+    "text": "„Eine Lebensbescheinigung. Formblatt 2071/B, für zweihundert Personen, mit zwei Siegeln. Ausgestellt vom Rathaus, eingereicht am Bürgerfenster im Stadthaus, geprüft von SPATZ. Dafür muss jemand in die Innenstadt.“\n\n„Unser Wasser reicht zwanzig Tage.“ Sie sagt es etwas zu schnell. „Zwanzig. Ich habe es ausgehängt.“",
+    "options": [
+      {"text": "Warum ich?", "to": "warum"},
+      {"text": "Sind Sie sicher mit den zwanzig Tagen?", "to": "sicher"},
+      {"text": "Wie komme ich hinaus?", "to": "hinaus"}
+    ]
+  },
+  "warum": {
+    "text": "„Die anderen haben gezogen. Sie waren nicht da, also haben wir für Sie gezogen. Einstimmig.“",
+    "options": [{"text": "Wie komme ich hinaus?", "to": "hinaus"}]
+  },
+  "sicher": {
+    "text": "„Die Zahl ist mit mir abgestimmt.“ Ein Tintenfleck wandert über ihren Ärmel. „Reden Sie nicht mit Maier. Reden Sie jedenfalls nicht laut mit Maier.“",
+    "options": [{"text": "Wie komme ich hinaus?", "to": "hinaus"}]
+  },
+  "hinaus": {
+    "text": "„Das Tor klemmt. Draußen liegt etwas davor, vermutlich ein Bescheid. Nehmen Sie den Fluchtstollen, die Eisentür unten im Hof. Darin saugt etwas. Seit Jahren. Es hat noch nicht aufgegeben, das imponiert mir.“\n\n„Hier ist Ihre Dienstanweisung. Eine Pistole, einen Besen und eine Warnweste haben Sie schon. Dazu vierzig Pfandbons Reisekosten. Quittungen bitte einzeln. Mehr hatten die letzten drei auch nicht.“",
+    "do": ["flag:auftrag", "item:dienstanweisung:1", "item:pfandbon:40", "quest:stollen:active"],
+    "options": [{"text": "Die letzten drei?", "to": "drei"}, {"text": "Ich bringe die Bescheinigung."}]
+  },
+  "drei": {
+    "text": "„Alle sehr engagiert. Einer schreibt noch.“ Sie überlegt. „Schrieb.“",
+    "options": [{"text": "Bis bald. Hoffentlich."}]
+  },
+  "wieder": {
+    "text": "„Sie sind noch hier. Oder wieder hier. Beides steht nicht im Dienstplan.“",
+    "options": [
+      {"text": "Sie sagten zwanzig Tage. Maier sagt acht.", "if": ["wahrheit", "!zur_rede"], "to": "rede"},
+      {"text": "Mit welchem Recht zieht man Lose für Abwesende?", "if": ["!wahrheit"], "to": "warum"},
+      {"text": "Ich gehe schon."}
+    ]
+  },
+  "rede": {
+    "text": "Sie legt den Stift hin. Zum ersten Mal, wie du vermutest. „Acht ist eine Zahl, bei der Menschen rennen. Bei zwanzig stehen sie an. Ich brauche Leute, die anstehen.“\n\n„Falls Sie das für falsch halten, haben Sie recht. Sie können es trotzdem niemandem sagen.“",
+    "do": ["flag:zur_rede", "xp:40"],
+    "options": [
+      {
+        "text": "Ich hänge die richtige Zahl aus.",
+        "do": [
+          "flag:zahl_wahr",
+          "karma:4",
+          "say:Du drehst den Aushang um und schreibst eine Acht darauf. Keiner rennt. Sie fangen an zu teilen."
+        ]
+      },
+      {"text": "Ich behalte es für mich.", "do": ["karma:-1"]},
+      {"text": "Dann sollte ich mich beeilen."}
+    ]
+  },
+  "antrag": {
+    "text": "„Das ist er. Vierzehn Seiten.“ Sie streicht über das Papier, als wäre es ein Pferd. „Es fehlen die Siegel. Zwei unabhängige Lebende. In Ulm. Viel Glück mit ‚unabhängig‘.“",
+    "options": [{"text": "Wo fange ich an?", "to": "siegel"}, {"text": "Ich kümmere mich."}]
+  },
+  "siegel": {
+    "text": "„Die Steckerzieher im Münster haben ein Siegel und Prinzipien. Die Fischer im Fischerviertel haben ein Siegel und keine. Ich weiß nicht, was teurer ist.“",
+    "options": [{"text": "Danke."}]
+  },
+  "bescheinigt": {
+    "text": "„Zweihundert.“ Sie liest die Zahl dreimal. „Zweihundert Lebende.“ Dann räuspert sie sich. „Sie wissen, dass Sie in der Zählung nicht dabei sind? Sie sind im Außendienst. Es ist nur Formsache.“",
+    "options": [{"text": "Nur Formsache?", "to": "formsache"}, {"text": "Ich reiche sie ein."}]
+  },
+  "formsache": {
+    "text": "„Das haben wir bei SPATZ damals auch gesagt.“ Sie sieht dir nach, bis die Tür zu ist.",
+    "options": [{"text": "Gehen."}]
+  },
+  "heimkehr": {
+    "text": "„Ich habe Sie vom Fenster gesehen.“ Schäuffele steht. Sie steht sonst nie.",
+    "options": [{"text": "Es ist vorbei. Ihr habt Wasser.", "to": "heim2"}]
+  },
+  "heim2": {
+    "text": "„Ja. Es läuft.“ Man hört es. Man hört auch, dass jemand im Hof weint, jemand singt und jemand den Eimer umwirft. Sie schlägt das Bewohnerverzeichnis auf. „Zweihundert Lebende, amtlich bestätigt. Alle Betten vergeben.“\n\nIhr Finger fährt die Spalte hinunter und wieder hinauf. „Sie waren im Außendienst, als gezählt wurde. Sie wären die Zweihunderteins.“",
+    "options": [{"text": "Und das heißt?", "to": "heim3"}]
+  },
+  "heim3": {
+    "text": "Sie sieht dich lange an. Man merkt, dass sie die Vorschrift kennt. Man merkt, dass du sie auch kennst.\n\nDann legt sie den Stift weg, reißt die Seite heraus, faltet sie zu einem Schiffchen und setzt es in den Eimer. Es schwimmt.\n\n„Setzen Sie sich“, sagt Direktorin Schäuffele. „Es gibt Suppe. Diesmal mit.“",
+    "options": [
+      {"text": "Mich setzen.", "do": ["slides:ende"]},
+      {"text": "Meinen Rucksack nehmen und wieder losgehen.", "do": ["flag:geht_weiter", "slides:ende"]}
+    ]
+  }
+}

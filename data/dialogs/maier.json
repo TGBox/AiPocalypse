@@ -1,0 +1,63 @@
+{
+  "_start": [{"if": ["!wahrheit"], "to": "start"}, {"if": ["dry:1"], "to": "trocken"}, {"if": [], "to": "wieder"}],
+  "start": {
+    "text": "Maier klopft gegen die Pumpe, und sie klopft zurück. „Sie sind das Los, oder? Glückwunsch. Beileid.“",
+    "options": [
+      {"text": "Wie lange reicht das Wasser wirklich?", "to": "wasser"},
+      {"text": "Was ist mit der Pumpe?", "to": "pumpe"},
+      {"text": "Haben Sie einen Rat für draußen?", "to": "rat"},
+      {"text": "Ich muss weiter."}
+    ]
+  },
+  "pumpe": {
+    "text": "„Der geht es gut. Sie hat nur nichts zu tun. SPATZ dreht oben am Schieber, und hier unten pumpen wir Luft und gute Vorsätze.“",
+    "options": [
+      {"text": "Wie lange reicht das Wasser?", "to": "wasser"},
+      {"text": "Haben Sie einen Rat für draußen?", "to": "rat"}
+    ]
+  },
+  "rat": {
+    "text": "„Schießen Sie auf die Beine, wenn etwas schnell ist. Auf den Kopf, wenn es zielt. Und auf das Netzteil, wenn es Ihnen Broschüren anbietet.“ Er drückt dir etwas in die Hand. „Und essen Sie was.“",
+    "options": [
+      {"text": "Danke.", "if": ["!maier_vesper"], "do": ["flag:maier_vesper", "item:vesper:1"]},
+      {"text": "Danke, schon gegessen.", "if": ["maier_vesper"]},
+      {"text": "Wie lange reicht das Wasser?", "to": "wasser"}
+    ]
+  },
+  "wasser": {
+    "text": "Er schaut zur Tür. „Was hat sie gesagt?“",
+    "options": [
+      {"text": "Zwanzig Tage.", "to": "acht"},
+      {"text": "Sie hat mit den Zahlen gezögert.", "skill": "speech", "min": 35, "to": "acht"}
+    ]
+  },
+  "acht": {
+    "text": "„Acht.“ Er zeigt dir den Messstab. Er hat ihn abgesägt, damit es nach mehr aussieht. „Danach fängt es bei denen an, die am wenigsten klagen. Bei mir, zum Beispiel.“\n\n„Ich sag das nicht, damit Sie sich schlecht fühlen. Ich sag es, damit Sie zügig gehen.“",
+    "do": ["flag:wahrheit", "quest:wahrheit:active", "xp:25"],
+    "options": [{"text": "Ich beeile mich."}, {"text": "Warum sagen Sie es niemandem?", "to": "niemand"}]
+  },
+  "niemand": {
+    "text": "„Hab ich. Dem Praktikum. Es hat mitgeschrieben und dann gefragt, wie man ‚Panik‘ schreibt.“",
+    "options": [{"text": "Bis dann, Maier."}]
+  },
+  "wieder": {
+    "text": "„Der Pegel fällt. Ich fall auch, aber langsamer.“ Er grinst. „Laufen Sie. Aber laufen Sie gescheit.“",
+    "options": [{"text": "Haben Sie noch einen Rat?", "to": "rat"}, {"text": "Bis dann."}]
+  },
+  "trocken": {
+    "text": "Maiers Lippen sind weiß. „Seit gestern kommt nichts mehr. Ich hab meine Ration dem Kind vom Bett sieben gegeben. Sagen Sie es nicht der Schäuffele, das gibt eine Umbuchung.“",
+    "options": [
+      {
+        "text": "Trinken Sie das.",
+        "if": ["item:most"],
+        "do": [
+          "item:most:-1",
+          "karma:4",
+          "xp:20",
+          "say:Maier trinkt den Most, verzieht das Gesicht und lebt sichtbar weiter."
+        ]
+      },
+      {"text": "Halten Sie durch."}
+    ]
+  }
+}
