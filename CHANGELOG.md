@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.21.0
+
+- 2026-12-27 (396285d): feat(world): Menschen und Maschinen zeichnen und bewegen
+
 ## SemVer v0.20.0
 
-- 2026-12-27 (ad466b1): feat(world): Mauern, Fachwerk und Kulissen zeichnen
+- 2026-12-27 (2ada119): feat(world): Mauern, Fachwerk und Kulissen zeichnen
 
 ## SemVer v0.19.0
 
