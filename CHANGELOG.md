@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.42.0
+
+- 2026-12-27 (1f0ca6d): feat(maps): Stadthaus mit Empfangsdame HEIDRUN anlegen
+
 ## SemVer v0.41.0
 
-- 2026-12-27 (c3aeb6c): feat(maps): Rathaus mit ewiger Warteschlange anlegen
+- 2026-12-27 (18655f4): feat(maps): Rathaus mit ewiger Warteschlange anlegen
 
 ## SemVer v0.40.0
 

@@ -1,0 +1,106 @@
+{
+  "name": "Stadthaus, Empfang",
+  "floor": "marble",
+  "tint": "#a8c4cc",
+  "music": "amt",
+  "floors": [],
+  "entries": {"tuer": [27, 18], "aufzug": [22, 5]},
+  "exits": [],
+  "objects": [
+    {
+      "id": "tuer_schleuse",
+      "at": [18, 8],
+      "prop": "door",
+      "name": "Personenschleuse",
+      "text": "Panzerglas mit einem Aufkleber: „Hier arbeiten Menschen.“ Darunter das Datum, an dem das aufhörte.",
+      "lock": {
+        "skill": "electronics",
+        "min": 75,
+        "key": "besucherausweis",
+        "text": "Die Schleuse verlangt einen Ausweis."
+      },
+      "id_open": "schleuse"
+    },
+    {
+      "id": "aufzug",
+      "at": [22, 3],
+      "prop": "lift",
+      "name": "Aufzug zum Knoten 12",
+      "text": "Zwei Knöpfe: „E“ und „Verantwortung“.",
+      "exit": {"map": "knoten", "entry": "aufzug"}
+    },
+    {
+      "id": "prospekt",
+      "at": [9, 19],
+      "prop": "board",
+      "name": "Prospektständer",
+      "text": "„Längsdenker AG: Wir denken in die Länge.“ „SPATZ und Sie: Eine Beziehung mit Verfallsdatum.“ „Abschreibung leicht gemacht (für Kinder).“",
+      "once": ["xp:10"],
+      "once_text": "In einem Prospekt sind drei Wörter unterstrichen: „Software“, „drei“, „Jahre“."
+    },
+    {
+      "id": "tuer_dach",
+      "at": [6, 8],
+      "prop": "door",
+      "name": "Tür zum Treppenhaus",
+      "text": "„Dachzugang. Hier ist nichts.“ Das klingt nach etwas."
+    },
+    {
+      "id": "dachleiter",
+      "at": [5, 3],
+      "prop": "stairs",
+      "name": "Dachleiter",
+      "text": "Oben klappert der Fahnenmast des Stadthauses. Dreizehn Meter, ausziehbar, seit Jahrzehnten ohne Fahne.",
+      "dialog": "mast"
+    },
+    {
+      "id": "putzschrank",
+      "at": [10, 5],
+      "prop": "locker",
+      "name": "Putzschrank",
+      "text": "Eimer, Mopp, ein Zettel: „Bin gleich zurück. 2071.“",
+      "loot": {"wundspray": 2, "akku": 2}
+    },
+    {
+      "id": "ausgang_platz",
+      "at": [29, 18],
+      "prop": "portal",
+      "name": "Ausgang zum Münsterplatz",
+      "text": "Draußen ist es dreckig und ehrlich.",
+      "exit": {"map": "platz", "entry": "stadthaus"}
+    }
+  ],
+  "units": [
+    {"id": "heidrun0", "type": "heidrun", "at": [18, 12], "facing": 1},
+    {"id": "aussendienst0", "type": "aussendienst", "at": [14, 10], "group": "heidrun"},
+    {"id": "drohne0", "type": "drohne", "at": [23, 10], "group": "heidrun"}
+  ],
+  "rows": [
+    "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+    "W...........W................W",
+    "W.cc.....c..W..rr..........r.W",
+    "W...........W..............r.W",
+    "W...........W................W",
+    "W...........W................W",
+    "W...........W................W",
+    "W...........W................W",
+    "WWWWWW.WWWWWWWWWWW.WWWWWWWWWWW",
+    "W............................W",
+    "W............................W",
+    "W............................W",
+    "W.....P......................W",
+    "W............................W",
+    "W.......................P....W",
+    "W............................W",
+    "W............................W",
+    "W.......s....................W",
+    "W......stts.............T.....",
+    "W............................W",
+    "W...T........................W",
+    "W............................W",
+    "W............................W",
+    "W............................W",
+    "W............................W",
+    "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"
+  ]
+}
