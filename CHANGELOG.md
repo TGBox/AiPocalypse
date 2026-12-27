@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.35.0
+
+- 2026-12-27 (e52b2eb): feat(ui): Figur auswÃ¤hlen oder selbst anlegen
+
 ## SemVer v0.34.0
 
-- 2026-12-27 (15e6268): feat(ui): Titelbild zeigen
+- 2026-12-27 (1df343f): feat(ui): Titelbild zeigen
 
 ## SemVer v0.33.0
 
