@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.57.0
+
+- 2026-12-27 (2fb3a0a): feat(units): neue Gegnernamen und SprÃ¼che rund ums Sterben
+
 ## SemVer v0.56.0
 
-- 2026-12-27 (eff3e1e): feat(items): GegenstÃ¤nde erzÃ¤hlen vom Vorbesitzer
+- 2026-12-27 (9c1668a): feat(items): GegenstÃ¤nde erzÃ¤hlen vom Vorbesitzer
 
 ## SemVer v0.55.0
 
