@@ -1,0 +1,535 @@
+class_name GameState
+extends RefCounted
+
+## Everything that gets saved: hero, inventory, flags, quests, maps and the water clock.
+## Decoupled from scene nodes.
+
+const VERSION: int = 2
+const START_MAP: String = "burg"
+const MINUTES_PER_DAY: int = 1440
+const START_MINUTE: int = 8 * 60
+const REAL_WATER_DAYS: int = 8
+const CLAIMED_WATER_DAYS: int = 20
+const DEATHS_PER_DAY: int = 12
+const RESIDENTS: int = 200
+const MIN_RESIDENTS: int = 23
+
+var hero: Dictionary = {}
+var items: Dictionary = {}
+var flags: Dictionary = {}
+var quests: Dictionary = {}
+var maps: Dictionary = {}
+var shops: Dictionary = {}
+var known_places: Array = ["burg", "platz"]
+var companions: Dictionary = {}
+var map_id: String = START_MAP
+var cell: Vector2i = Vector2i.ZERO
+var place: String = "burg"
+var city_position: Vector2 = Vector2(395, 70)
+var minutes: int = START_MINUTE
+var residents: int = RESIDENTS
+var dry_days: int = 0
+var karma: int = 0
+var kills: Dictionary = {}
+var finished: bool = false
+
+
+static func create(choice: Dictionary) -> GameState:
+	var state: GameState = GameState.new()
+	state.hero = {
+		"name": choice["name"],
+		"attributes": (choice["attributes"] as Dictionary).duplicate(),
+		"tags": (choice["tags"] as Array).duplicate(),
+		"traits": (choice.get("traits", []) as Array).duplicate(),
+		"look": choice.get("look", {}),
+		"perks": [],
+		"trained": {},
+		"xp": 0,
+		"points": 0,
+		"perk_picks": 0,
+		"weapon": "dienstpistole",
+		"second": "besen",
+		"armor": "warnweste",
+		"loaded": {"dienstpistole": 8},
+	}
+	state.items = {
+		"dienstpistole": 1, "besen": 1, "warnweste": 1, "muni_klammern": 24,
+		"wundspray": 3, "pfandbon": 25, "vesper": 1,
+	}
+	state.hero["hp"] = state.max_hp()
+	state.set_quest("wasser", "active")
+	return state
+
+
+# --- Hero ---------------------------------------------------------------------
+
+## Sum of one kind of bonus over all traits and perks.
+func bonus(kind: String) -> int:
+	var total: int = 0
+	var catalog: Dictionary = Content.load_file("perks")
+	for id: Variant in hero.get("traits", []):
+		total += int(catalog["traits"][id]["effects"].get(kind, 0))
+	for id: Variant in hero.get("perks", []):
+		total += int(catalog["perks"][id]["effects"].get(kind, 0))
+	return total
+
+
+func attribute(id: String) -> int:
+	var value: int = int(hero["attributes"][id]) + bonus("attribute:" + id)
+	return clampi(value, Rules.ATTRIBUTE_MIN, Rules.ATTRIBUTE_MAX)
+
+
+func skill(id: String) -> int:
+	var attributes: Dictionary = {}
+	for key: String in Rules.ATTRIBUTES:
+		attributes[key] = attribute(key)
+	var value: int = Rules.base_skill(attributes, id) + bonus("skill:" + id)
+	value += int(hero["trained"].get(id, 0))
+	if id in hero["tags"]:
+		value += Rules.TAG_BONUS
+	for item_id: String in items:
+		value += int((Content.item(item_id).get("skill", {}) as Dictionary).get(id, 0))
+	return clampi(value, 0, Rules.SKILL_MAX)
+
+
+func level() -> int:
+	return Rules.level_for_xp(int(hero["xp"]))
+
+
+func max_hp() -> int:
+	return maxi(5, Rules.max_hp(attribute("strength"), level()) + bonus("hp"))
+
+
+func max_ap() -> int:
+	return Rules.max_ap(attribute("agility")) + bonus("ap")
+
+
+func evasion() -> int:
+	return attribute("agility") + bonus("evasion") + int(armor().get("evasion", 0))
+
+
+func armor() -> Dictionary:
+	return Content.item(str(hero.get("armor", "")))
+
+
+func weapon() -> Dictionary:
+	return Content.item(str(hero.get("weapon", "fists")))
+
+
+func train(id: String) -> bool:
+	if int(hero["points"]) <= 0 or skill(id) >= Rules.SKILL_MAX:
+		return false
+	hero["points"] = int(hero["points"]) - 1
+	hero["trained"][id] = int(hero["trained"].get(id, 0)) + (2 if id in hero["tags"] else 1)
+	return true
+
+
+func available_perks() -> Array[String]:
+	var out: Array[String] = []
+	var catalog: Dictionary = Content.load_file("perks")["perks"]
+	for id: String in catalog:
+		if id in hero["perks"]:
+			continue
+		var fits: bool = true
+		for condition: Variant in catalog[id].get("if", []):
+			fits = fits and check(str(condition))
+		if fits:
+			out.append(id)
+	return out
+
+
+func take_perk(id: String) -> bool:
+	if int(hero["perk_picks"]) <= 0 or not id in available_perks():
+		return false
+	hero["perks"].append(id)
+	hero["perk_picks"] = int(hero["perk_picks"]) - 1
+	hero["hp"] = mini(max_hp(), int(hero["hp"]) + maxi(0, bonus("hp")))
+	return true
+
+
+## Returns true when at least one level was gained.
+func gain_xp(amount: int) -> bool:
+	var before: int = level()
+	hero["xp"] = int(hero["xp"]) + amount
+	var after: int = level()
+	for reached: int in range(before + 1, after + 1):
+		hero["points"] = int(hero["points"]) + Rules.points_per_level(attribute("intellect")) + bonus("points")
+		hero["hp"] = int(hero["hp"]) + 5
+		if reached % Rules.LEVELS_PER_PERK == 0:
+			hero["perk_picks"] = int(hero["perk_picks"]) + 1
+	hero["hp"] = mini(max_hp(), int(hero["hp"]))
+	return after > before
+
+
+func heal(amount: int) -> int:
+	var before: int = int(hero["hp"])
+	hero["hp"] = clampi(before + amount, 0, max_hp())
+	return int(hero["hp"]) - before
+
+
+func make_hero_unit() -> Unit:
+	var unit: Unit = Unit.new()
+	unit.id = "hero"
+	unit.type = "hero"
+	unit.is_hero = true
+	unit.side = Unit.Team.PARTY
+	unit.cell = cell
+	update_hero_unit(unit)
+	unit.ap = unit.max_ap
+	return unit
+
+
+func update_hero_unit(unit: Unit) -> void:
+	unit.name = str(hero["name"])
+	unit.look = (hero.get("look", {}) as Dictionary).duplicate()
+	unit.look["armor"] = armor().get("look", "")
+	unit.max_hp = max_hp()
+	unit.hp = int(hero["hp"])
+	unit.max_ap = max_ap()
+	unit.perception = attribute("perception")
+	unit.sequence = Rules.sequence(unit.perception) + bonus("sequence")
+	unit.evasion = evasion()
+	unit.luck = attribute("luck")
+	unit.crit_bonus = bonus("crit")
+	unit.medicine = skill("medicine")
+	unit.guns = skill("guns")
+	unit.melee = skill("melee")
+	unit.armor = {
+		"block": int(armor().get("block", 0)) + bonus("block"),
+		"absorb": int(armor().get("absorb", 0)) + bonus("absorb"),
+	}
+	unit.reload_cost = maxi(1, Rules.RELOAD_COST - bonus("fast_reload"))
+	unit.equip(str(hero["weapon"]) if str(hero["weapon"]) != "" else "fists")
+	unit.loaded = int(hero["loaded"].get(unit.weapon_id, 0))
+
+
+## Writes what combat changed back into the state.
+func store_hero_unit(unit: Unit) -> void:
+	hero["hp"] = unit.hp
+	if unit.uses_gun():
+		hero["loaded"][unit.weapon_id] = unit.loaded
+	cell = unit.cell
+
+
+# --- Inventory ----------------------------------------------------------------
+
+func count(id: String) -> int:
+	return int(items.get(id, 0))
+
+
+func add_item(id: String, amount: int) -> void:
+	var total: int = count(id) + amount
+	if total > 0:
+		items[id] = total
+		return
+	items.erase(id)
+	for slot: String in ["weapon", "second", "armor"]:
+		if hero.get(slot, "") == id:
+			hero[slot] = "" if slot == "armor" else "fists"
+
+
+func weight() -> int:
+	var grams: int = 0
+	for id: String in items:
+		grams += int(Content.item(id).get("grams", 0)) * count(id)
+	return ceili(grams / 1000.0)
+
+
+func carry_limit() -> int:
+	return Rules.carry_limit(attribute("strength")) + bonus("carry")
+
+
+func overloaded() -> bool:
+	return weight() > carry_limit()
+
+
+func equip(id: String) -> void:
+	match str(Content.item(id).get("type", "")):
+		"weapon":
+			if hero["second"] == id:
+				hero["second"] = hero["weapon"]
+			hero["weapon"] = id
+		"armor":
+			hero["armor"] = "" if hero["armor"] == id else id
+
+
+func swap_weapons() -> void:
+	var first: Variant = hero["weapon"]
+	hero["weapon"] = hero["second"]
+	hero["second"] = first
+
+
+func ammo_for(weapon_id: String) -> int:
+	return count(str(Content.item(weapon_id).get("ammo", "")))
+
+
+## Uses up a consumable. Returns the log line or an empty text if nothing happened.
+func consume(id: String) -> String:
+	var data: Dictionary = Content.item(id)
+	if data.get("type", "") != "aid" or count(id) <= 0:
+		return ""
+	var parts: PackedStringArray = PackedStringArray([str(data.get("used", ""))])
+	if data.has("heal"):
+		if int(hero["hp"]) >= max_hp() and not data.has("effect"):
+			return "Du bist kerngesund. Den Umständen entsprechend."
+		var base: int = int(data["heal"])
+		if data.get("food", false) and bonus("food") > 0:
+			base *= 2
+		var amount: int = heal(Rules.heal_amount(base, skill("medicine")))
+		parts.append("+%d TP." % amount)
+	add_item(id, -1)
+	if data.has("effect"):
+		var message: String = apply(str(data["effect"]))
+		if message != "":
+			parts.append(message)
+	return " ".join(parts)
+
+
+# --- Conditions and effects ---------------------------------------------------
+
+## Conditions are short texts such as "flag", "!flag", "item:id:2",
+## "attribute:presence:7", "skill:office:50", "quest:id:done", "karma:20", "with:kerstin".
+func check(condition: String) -> bool:
+	if condition.begins_with("!"):
+		return not check(condition.substr(1))
+	var part: PackedStringArray = condition.split(":")
+	match part[0]:
+		"item":
+			return count(part[1]) >= (int(part[2]) if part.size() > 2 else 1)
+		"attribute":
+			return attribute(part[1]) >= int(part[2])
+		"skill":
+			return skill(part[1]) >= int(part[2])
+		"quest":
+			return quest_state(part[1]) == part[2]
+		"karma":
+			return karma >= int(part[1])
+		"level":
+			return level() >= int(part[1])
+		"with":
+			return companions.has(part[1])
+		"trait":
+			return part[1] in hero["traits"]
+		"day":
+			return day() >= int(part[1])
+		"dry":
+			return dry_days >= int(part[1])
+	return flags.has(condition)
+
+
+func check_all(conditions: Array) -> bool:
+	for condition: Variant in conditions:
+		if not check(str(condition)):
+			return false
+	return true
+
+
+func option_visible(option: Dictionary) -> bool:
+	return check_all(option.get("if", []))
+
+
+func option_price(option: Dictionary) -> int:
+	return int(option.get("price", 0))
+
+
+func option_allowed(option: Dictionary) -> bool:
+	if option.has("skill") and skill(str(option["skill"])) < int(option["min"]):
+		return false
+	return count("pfandbon") >= option_price(option)
+
+
+func start_node(dialog: Dictionary) -> String:
+	for raw: Variant in dialog.get("_start", []):
+		var entry: Dictionary = raw as Dictionary
+		if check_all(entry.get("if", [])):
+			return entry["to"]
+	return "start"
+
+
+## Runs an effect that only touches the state and returns a line for the log.
+func apply(effect: String) -> String:
+	var part: PackedStringArray = effect.split(":")
+	match part[0]:
+		"flag":
+			flags[part[1]] = true
+		"unflag":
+			flags.erase(part[1])
+		"xp":
+			var leveled: bool = gain_xp(int(part[1]))
+			var line: String = "Du erhältst %s Erfahrungspunkte." % part[1]
+			return line + (" Stufe %d erreicht!" % level() if leveled else "")
+		"item":
+			return _apply_item(part[1], int(part[2]) if part.size() > 2 else 1)
+		"karma":
+			karma += int(part[1])
+			return "Dein Leumund %s." % ("steigt" if int(part[1]) > 0 else "sinkt")
+		"quest":
+			return set_quest(part[1], part[2])
+		"place":
+			if not part[1] in known_places:
+				known_places.append(part[1])
+				return "Neuer Ort im Stadtplan: %s." % Content.load_file("city")["places"][part[1]]["name"]
+		"heal":
+			heal(max_hp() if part[1] == "full" else int(part[1]))
+			return "Du fühlst dich besser."
+		"hurt":
+			hero["hp"] = maxi(1, int(hero["hp"]) - int(part[1]))
+			return "Du verlierst %s Trefferpunkte." % part[1]
+		"rewind":
+			minutes = maxi(START_MINUTE, minutes - int(part[1]) * 60)
+			return "Es ist auf einmal %s Stunden früher." % part[1]
+		"skillup":
+			hero["trained"][part[1]] = int(hero["trained"].get(part[1], 0)) + int(part[2])
+			return "%s +%s." % [Rules.SKILLS[part[1]]["name"], part[2]]
+	return ""
+
+
+func _apply_item(id: String, amount: int) -> String:
+	add_item(id, amount)
+	var name: String = str(Content.item(id).get("name", id))
+	var prefix: String = "Erhalten" if amount > 0 else "Abgegeben"
+	return "%s: %s%s." % [prefix, name, "" if absi(amount) == 1 else " × %d" % absi(amount)]
+
+
+# --- Quests -------------------------------------------------------------------
+
+func quest_state(id: String) -> String:
+	return str(quests.get(id, "unknown"))
+
+
+func set_quest(id: String, new_state: String) -> String:
+	if quest_state(id) == new_state or quest_state(id) in ["done", "failed"]:
+		return ""
+	quests[id] = new_state
+	var title: String = str(Content.quest(id).get("title", id))
+	match new_state:
+		"done":
+			return "Aufgabe erledigt: %s." % title
+		"failed":
+			return "Aufgabe gescheitert: %s." % title
+		"active":
+			return "Neue Aufgabe: %s." % title
+	return "Aufgabe aktualisiert: %s." % title
+
+
+## Latest matching note of a quest, chosen by its conditions.
+func quest_note(id: String) -> String:
+	var note: String = ""
+	for raw: Variant in Content.quest(id).get("notes", []):
+		var entry: Dictionary = raw as Dictionary
+		if check_all(entry.get("if", [])):
+			note = entry["text"]
+	return note
+
+
+# --- Trading ------------------------------------------------------------------
+
+func buy_price(id: String) -> int:
+	return Rules.buy_price(int(Content.item(id).get("value", 1)), skill("barter"), bonus("discount"))
+
+
+func sell_price(id: String) -> int:
+	return Rules.sell_price(int(Content.item(id).get("value", 1)), skill("barter"))
+
+
+func shop_stock(id: String) -> Dictionary:
+	if not shops.has(id):
+		shops[id] = (Content.load_file("shops")[id]["stock"] as Dictionary).duplicate()
+	return shops[id]
+
+
+# --- Time and water -----------------------------------------------------------
+
+func day() -> int:
+	return floori(float(minutes) / MINUTES_PER_DAY) + 1
+
+
+func clock_text() -> String:
+	var of_day: int = minutes % MINUTES_PER_DAY
+	return "Tag %d, %02d:%02d" % [day(), floori(of_day / 60.0), of_day % 60]
+
+
+func hour() -> int:
+	return floori((minutes % MINUTES_PER_DAY) / 60.0)
+
+
+func water_days_left() -> int:
+	var known: int = REAL_WATER_DAYS if flags.has("wahrheit") or dry_days > 0 else CLAIMED_WATER_DAYS
+	return maxi(0, known - (day() - 1))
+
+
+## Lets time pass. Returns the residents who died because the water ran out.
+func pass_time(amount: int) -> int:
+	minutes += amount
+	if flags.has("wasser_fliesst"):
+		return 0
+	var dry_now: int = maxi(0, day() - 1 - REAL_WATER_DAYS)
+	var before: int = residents
+	while dry_days < dry_now:
+		dry_days += 1
+		residents = maxi(MIN_RESIDENTS, residents - DEATHS_PER_DAY)
+		if dry_days >= 3:
+			flags["maier_tot"] = true
+	return before - residents
+
+
+# --- Maps ---------------------------------------------------------------------
+
+## Permanent changes of a map: dead units, removed units, opened and emptied objects.
+func map_state(id: String = "") -> Dictionary:
+	var key: String = id if id != "" else map_id
+	if not maps.has(key):
+		maps[key] = {"dead": {}, "gone": [], "open": [], "used": [], "loot": {}, "hostile": []}
+	return maps[key]
+
+
+func count_kill(type: String) -> void:
+	kills[type] = int(kills.get(type, 0)) + 1
+
+
+func karma_title() -> String:
+	var title: String = ""
+	for raw: Variant in Content.texts()["karma_titles"]:
+		var entry: Dictionary = raw as Dictionary
+		if karma >= int(entry["from"]):
+			title = entry["title"]
+	return title
+
+
+# --- Saving -------------------------------------------------------------------
+
+func to_dict() -> Dictionary:
+	return {
+		"version": VERSION, "hero": hero, "items": items, "flags": flags, "quests": quests,
+		"maps": maps, "shops": shops, "known_places": known_places, "companions": companions,
+		"map_id": map_id, "cell": [cell.x, cell.y], "place": place,
+		"city_position": [city_position.x, city_position.y], "minutes": minutes,
+		"residents": residents, "dry_days": dry_days, "karma": karma, "kills": kills,
+		"finished": finished,
+	}
+
+
+## Returns null when the data comes from an incompatible version.
+static func from_dict(data: Dictionary) -> GameState:
+	if int(data.get("version", 0)) != VERSION:
+		return null
+	var state: GameState = GameState.new()
+	state.hero = data["hero"]
+	state.items = data["items"]
+	state.flags = data["flags"]
+	state.quests = data["quests"]
+	state.maps = data["maps"]
+	state.shops = data["shops"]
+	state.known_places = data["known_places"]
+	state.companions = data["companions"]
+	state.map_id = data["map_id"]
+	state.cell = Vector2i(int(data["cell"][0]), int(data["cell"][1]))
+	state.place = data["place"]
+	state.city_position = Vector2(float(data["city_position"][0]), float(data["city_position"][1]))
+	state.minutes = int(data["minutes"])
+	state.residents = int(data["residents"])
+	state.dry_days = int(data["dry_days"])
+	state.karma = int(data["karma"])
+	state.kills = data["kills"]
+	state.finished = data["finished"]
+	return state

@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.14.0
+
+- 2026-12-27 (0946c00): feat(state): Spielstand mit Figur, Aufgaben und Zeit verwalten
+
 ## SemVer v0.13.0
 
-- 2026-12-27 (7980f79): feat(story): Vorspann, Kampftexte und sechs Enden schreiben
+- 2026-12-27 (a4780ed): feat(story): Vorspann, Kampftexte und sechs Enden schreiben
 
 ## SemVer v0.12.0
 

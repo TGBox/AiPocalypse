@@ -7,6 +7,7 @@ const TEST_SCRIPTS: Array[String] = [
 	"res://tests/test_rules.gd",
 	"res://tests/test_hex_map.gd",
 	"res://tests/test_battle.gd",
+	"res://tests/test_game_state.gd",
 ]
 
 
