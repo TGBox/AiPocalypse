@@ -54,5 +54,9 @@ static func place(id: String) -> Dictionary:
 	return {}
 
 
+static func faction(id: String) -> Dictionary:
+	return load_file("factions")["factions"].get(id, {})
+
+
 static func quest(id: String) -> Dictionary:
 	return load_file("quests").get(id, {})

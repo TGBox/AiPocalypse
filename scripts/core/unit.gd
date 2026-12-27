@@ -10,6 +10,7 @@ var type: String = ""
 var name: String = ""
 var side: Team = Team.NEUTRAL
 var group: String = ""
+var faction: String = ""
 var dialog: String = ""
 var is_hero: bool = false
 var is_machine: bool = false
@@ -55,6 +56,7 @@ static func from_type(unit_type: String) -> Unit:
 	unit.type = unit_type
 	unit.name = data.get("name", unit_type)
 	unit.dialog = data.get("dialog", "")
+	unit.faction = data.get("faction", "")
 	unit.is_machine = data.get("machine", false)
 	unit.look = data.get("look", {})
 	unit.barks = data.get("barks", [])

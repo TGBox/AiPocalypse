@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.111.0
+
+- 2026-12-27 (b6f6dd9): feat(core): Ansehen bei vier Gruppen, die sich gegenseitig hassen
+
 ## SemVer v0.110.0
 
-- 2026-12-27 (8098c92): test(core): Reisekarten, Begegnungen und Nebel prÃ¼fen
+- 2026-12-27 (4772ecb): test(core): Reisekarten, Begegnungen und Nebel prÃ¼fen
 - 2026-12-27 (9b0295d): feat(ui): Reisekarte fÃ¼r das Land um Ulm
 
 ## SemVer v0.109.0
