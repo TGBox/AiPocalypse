@@ -1,0 +1,30 @@
+{
+  "_start": [{"if": ["traudl_kennt"], "to": "wieder"}, {"if": [], "to": "start"}],
+  "start": {
+    "text": "Eine Frau strickt an einem Schal, der schon dreimal um den Funker am Gerät reicht. „Pst, er hört zu. Traudl Bopp. Das ist mein Mann, der Heinz. Er ist seit dem Frühjahr so ruhig.“",
+    "do": ["flag:traudl_kennt"],
+    "options": [
+      {"text": "Er ist tot, Frau Bopp.", "to": "tot"},
+      {"text": "Was hört er denn?", "to": "hoert"},
+      {"text": "Ich störe nicht."}
+    ]
+  },
+  "tot": {
+    "text": "„Natürlich ist er tot. Aber er ist warm, und er sitzt gerade, und er unterbricht mich nicht.“ Die Nadeln klappern. „Das waren die drei Dinge, die ich mir immer gewünscht habe. Man muss vorsichtig sein, in welcher Reihenfolge man sie bekommt.“",
+    "options": [{"text": "Was hat er zuletzt gehört?", "to": "hoert"}, {"text": "Alles Gute, Frau Bopp."}]
+  },
+  "hoert": {
+    "text": "„Die Welt. Vierzig Jahre lang. Wien, Budapest, einmal eine Frau in Island, die nur Kochrezepte vorgelesen hat, jeden Abend, auch als niemand mehr geantwortet hat.“ Sie zählt Maschen. „Er hat immer geantwortet. Jeden Abend. ‚Hier Ulm. Klingt lecker.‘ Mehr nicht. Sie hat dann immer ein bisschen gelacht.“",
+    "do": ["lore:funk"],
+    "options": [{"text": "Und seit dem Frühjahr?", "to": "seitdem"}, {"text": "Ein guter Mann."}]
+  },
+  "seitdem": {
+    "text": "„Seit dem Frühjahr sage ich es.“ Sie beugt sich zum Mikrofon, ohne das Strickzeug wegzulegen. „Hier Ulm“, sagt sie. „Klingt lecker.“ Es rauscht. Dann lacht sehr weit weg jemand.",
+    "do": ["karma:1", "xp:20"],
+    "options": [{"text": "Leise gehen."}]
+  },
+  "wieder": {
+    "text": "„Heute war es Fischsuppe“, sagt Traudl. „Mit Dill. Der Heinz mag keinen Dill. Er hat es sich nicht anmerken lassen.“",
+    "options": [{"text": "Klingt lecker."}]
+  }
+}

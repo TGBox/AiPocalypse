@@ -1,0 +1,27 @@
+{
+  "_start": [{"if": ["marlene_kennt"], "to": "wieder"}, {"if": [], "to": "start"}],
+  "start": {
+    "text": "Eine Frau bindet sich Stiefel zu, die bis zur Hüfte reichen. „Marlene Vogt. Ich gehe gleich hinunter zu Papa. Er liegt am Ufer, halb drin. Er greift nach jedem, der vorbeikommt. Ich gebe ihm dann die Hand.“",
+    "do": ["flag:marlene_kennt"],
+    "options": [
+      {"text": "Der Doktor sagt, das ist ein Reflex.", "to": "reflex"},
+      {"text": "Wie lange liegt er dort?", "to": "lange"},
+      {"text": "Grüß ihn."}
+    ]
+  },
+  "reflex": {
+    "text": "„Der Doktor hat keine Kinder.“ Sie zieht den Riemen fest. „Als ich klein war, hat er mich nie an der Hand genommen. Er sagte, dafür sei keine Zeit. Jetzt hat er Zeit, und er lässt gar nicht mehr los. Ich muss immer den kleinen Finger zuerst aufbiegen.“",
+    "options": [
+      {"text": "Das ist schön und furchtbar.", "do": ["karma:1", "xp:15"]},
+      {"text": "Wie lange liegt er dort?", "to": "lange"}
+    ]
+  },
+  "lange": {
+    "text": "„Seit elf Jahren. Die Fischer wollten ihn umbetten. Beim dritten Versuch hat er einen von ihnen behalten.“",
+    "options": [{"text": "Grüß beide."}]
+  },
+  "wieder": {
+    "text": "„Heute war sein Griff fester“, sagt Marlene. „Ich glaube, ihm war langweilig.“",
+    "options": [{"text": "Bis morgen."}]
+  }
+}

@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.100.0
+
+- 2026-12-27 (cee2d92): feat(dialog): Leute im Fischerviertel
+
 ## SemVer v0.99.0
 
-- 2026-12-27 (b8876f4): feat(dialog): Leute in HirschstraÃŸe und Bahnhof
+- 2026-12-27 (8996ba8): feat(dialog): Leute in HirschstraÃŸe und Bahnhof
 
 ## SemVer v0.98.0
 

@@ -1,0 +1,33 @@
+{
+  "_start": [{"if": ["flug_ok"], "to": "verloren"}, {"if": ["flug_nass"], "to": "gewonnen"}, {"if": [], "to": "start"}],
+  "start": {
+    "text": "Ein Mann mit Bleistift hinter jedem Ohr führt ein dickes Buch. „Egon Rapp, Wetten aller Art. Wann stürzt sie ab, wie weit kommt sie, wer findet welchen Teil. Seit 1811 im Familienbesitz.“",
+    "options": [
+      {"text": "Ihr wettet auf Alba Berblinger?", "to": "alba"},
+      {"text": "Seit 1811?", "to": "haken"},
+      {"text": "Ohne mich."}
+    ]
+  },
+  "alba": {
+    "text": "„Wir wetten auf die Donau. Die hat noch nie verloren.“ Er blättert. „Einer im Viertel setzt jedes Mal auf den Menschen. Immer derselbe, immer drei Bons, immer heimlich. Ich verrate nicht, wer.“ Er wird ein wenig rot.",
+    "options": [{"text": "Du bist das.", "to": "du"}, {"text": "Seit 1811, sagst du?", "to": "haken"}]
+  },
+  "du": {
+    "text": "„Pscht! Wenn das herauskommt, bin ich als Buchmacher erledigt.“ Er klappt das Buch zu. „Es ist nur, sie rennt jedes Mal so. Als wäre da drüben etwas.“",
+    "do": ["karma:1", "xp:20"],
+    "options": [{"text": "Dein Geheimnis ist sicher."}]
+  },
+  "haken": {
+    "text": "„Beim ersten Berblinger haben alle gelacht, auch mein Urahn. Dann hat er den Haken geholt und ihn herausgezogen. Berblinger hat gesagt: Es war der Wind. Und mein Urahn hat gesagt: Ich weiß.“ Er zeigt auf den Haken an der Wand. „Das ist der einzige Satz, der in beiden Familien überliefert ist.“",
+    "do": ["lore:haken"],
+    "options": [{"text": "Danke, Egon."}, {"text": "Und jetzt wettet ihr auf Alba?", "to": "alba"}]
+  },
+  "verloren": {
+    "text": "Egon sitzt vor einem Berg Bons und weint. „Zweihundertsiebenunddreißig Jahre“, sagt er. „Die Bank ist ruiniert. Drei Bons, Quote eins zu neuntausend.“ Er strahlt über das ganze nasse Gesicht. „Ich bin so arm. Ich bin so REICH.“",
+    "options": [{"text": "Glückwunsch. Und Beileid."}]
+  },
+  "gewonnen": {
+    "text": "„Flussmitte“, sagt Egon und schreibt es ein. Seine Hand ist nicht ganz ruhig. „Die Donau gewinnt. Drei Bons verloren. Nächstes Mal.“",
+    "options": [{"text": "Nächstes Mal."}]
+  }
+}
