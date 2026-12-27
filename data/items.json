@@ -56,7 +56,7 @@
     "grams": 900,
     "icon": "cleaver",
     "crit": 10,
-    "sound": "punch"
+    "sound": "slice"
   },
   "zweihaender": {
     "name": "Zweihänder aus dem Museum",
@@ -71,7 +71,7 @@
     "grams": 3400,
     "icon": "sword",
     "crit": 5,
-    "sound": "punch"
+    "sound": "slice"
   },
   "stromabnehmer": {
     "name": "Stromabnehmer der Linie 1",
@@ -155,7 +155,7 @@
     "magazine": 5,
     "accuracy": 10,
     "crit": 5,
-    "sound": "shot"
+    "sound": "rifle"
   },
   "laubblaeser": {
     "name": "Laubbläser „Samstagmorgen“",
@@ -216,7 +216,7 @@
     "icon": "pistol",
     "natural": true,
     "magazine": 99,
-    "sound": "paper"
+    "sound": "wreath"
   },
   "dienstlaser": {
     "name": "Verödungslaser",
@@ -277,7 +277,7 @@
     "icon": "rifle",
     "natural": true,
     "magazine": 99,
-    "sound": "shot"
+    "sound": "rifle"
   },
   "muni_klammern": {
     "name": "Kugeln, 10 mm",

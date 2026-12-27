@@ -97,6 +97,7 @@ static func describe(data: Dictionary, state: GameState) -> String:
 
 func _equip() -> void:
 	_state.equip(_selected)
+	AudioManager.play("bag")
 	changed.emit()
 	refresh()
 

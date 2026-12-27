@@ -76,6 +76,7 @@ func _move(id: String, from_me: bool) -> void:
 	for i: int in 10 if Input.is_key_pressed(KEY_SHIFT) else 1:
 		if not _move_one(id, from_me):
 			break
+	AudioManager.play("bons" if _trading else "bag")
 	changed.emit()
 	refresh()
 

@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.69.0
+
+- 2026-12-27 (a7c646f): feat(audio): Schritte je Boden, Treffer auf Fleisch und Blech hÃ¶rbar machen
+
 ## SemVer v0.68.0
 
-- 2026-12-27 (ef3bc83): refactor(map): Bodenart gehÃ¶rt zur Karte
+- 2026-12-27 (68220ca): refactor(map): Bodenart gehÃ¶rt zur Karte
 - 2026-12-27 (01d6a26): feat(audio): Hall je Ort, LautstÃ¤rken und weiche Musikwechsel
 
 ## SemVer v0.67.0

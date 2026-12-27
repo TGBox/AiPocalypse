@@ -17,6 +17,8 @@ const FIGHT_STEP_TIME: float = 0.2
 const ENCOUNTER_MAP: String = "gasse"
 const NAMED_VICTIM_KARMA: int = -5
 const EDGE: float = 5.0
+const STEP_SOUNDS: Dictionary = {"wood": "step_wood", "dirt": "step_dirt", "metal": "step_metal"}
+const SILENT_KINDS: Array[String] = ["drone", "pigeon", "vacuum"]
 
 var state: GameState = null
 var map: HexMap = null
@@ -40,6 +42,7 @@ var _city: CityMap = null
 var _city_target: String = ""
 var _watched: int = -1
 var _idle_time: float = 0.0
+var _steps: int = 0
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 @onready var view: WorldView = $View
@@ -656,16 +659,29 @@ func _glide(unit: Unit, cell: Vector2i, duration: float) -> void:
 	if unit_view == null:
 		return
 	unit_view.walking = true
+	_play_step(unit, duration)
 	var tween: Tween = unit_view.create_tween()
 	tween.tween_property(unit_view, "position", HexGrid.to_pixel(Vector2(cell)), duration)
 	if unit.is_hero:
-		AudioManager.play("step")
 		tween.parallel().tween_callback(view.reveal_around.bind(unit)).set_delay(duration * 0.5)
 	await tween.finished
 	if is_instance_valid(unit_view):
 		unit_view.walking = false
 	if unit.is_hero:
 		view.reveal_around(unit)
+
+
+## Shoes on the ground below. Runners only sound every second cell, others sound far away.
+func _play_step(unit: Unit, duration: float) -> void:
+	var distance: int = HexGrid.distance(unit.cell, hero.cell)
+	if str(unit.look.get("kind", "person")) in SILENT_KINDS or not unit.is_hero and (distance > 9 or battle == null):
+		return
+	if unit.is_hero:
+		_steps += 1
+		if duration <= RUN_TIME and _steps % 2 == 0:
+			return
+	var loudness: float = -10.0 if unit.is_hero and sneaking else -distance * 1.2
+	AudioManager.play("step_metal" if unit.is_machine else str(STEP_SOUNDS.get(map.floor_kind(unit.cell), "step_stone")), loudness)
 
 
 # --- Objects ------------------------------------------------------------------
@@ -729,6 +745,7 @@ func _open_loot(id: String, title: String, original: Dictionary, karma: int = 0)
 		stores[id] = original.duplicate()
 		if karma != 0:
 			_gain("karma:%d" % karma)
+	AudioManager.play("bag")
 	var window: ExchangeWindow = ExchangeWindow.new(title, state, stores[id], false)
 	window.changed.connect(_state_changed)
 	open_window(window)
@@ -837,6 +854,7 @@ func _open_inventory() -> void:
 				say("Zu wenig Aktionspunkte.")
 				return
 			hero.ap -= Rules.ITEM_COST
+		AudioManager.play("eat" if Content.item(id).get("food", false) or id == "kaffee" else "spray" if id == "wundspray" else "bag")
 		say(state.consume(id))
 		_state_changed()
 		window.refresh())
@@ -894,7 +912,7 @@ func _reload() -> void:
 		return
 	state.add_item(str(hero.weapon["ammo"]), -taken)
 	state.store_hero_unit(hero)
-	AudioManager.play("open")
+	AudioManager.play("reload")
 	say("Nachgeladen: %d Schuss." % taken)
 	refresh()
 
@@ -1066,7 +1084,7 @@ func start_battle(group: String, first: Unit) -> void:
 	battle = Battle.new(map, hero, fighting, watching)
 	battle.start(first if first != null else hero)
 	armed = false
-	AudioManager.play("bell")
+	AudioManager.play("alarm")
 	say(_texts["combat"]["start"], UiKit.RED)
 	_next_turn()
 
@@ -1224,16 +1242,22 @@ func _strike(attacker: Unit, target: Unit, part: String, burst: bool) -> void:
 	var target_view: UnitView = view.view_of(target)
 	var shots: int = int(result["shots"])
 	var hits: int = int(result["hits"])
+	var sound: String = str(attacker.weapon.get("sound", "punch"))
 	for i: int in shots:
 		attacker_view.strike = 1.0
-		if i == 0 or not burst:
-			AudioManager.play(str(attacker.weapon.get("sound", "punch")))
 		if attacker.uses_gun():
+			AudioManager.play(sound, -3.0 if burst else 0.0)
 			view.add_beam(attacker, target, i < hits, Color(0.55, 0.85, 1.0) if attacker.weapon.get("sound", "") == "zap" else Color(1.0, 0.75, 0.35))
+		else:
+			AudioManager.play("swing")
 		await _pause(0.07 if burst else 0.16)
+	if hits <= 0 and attacker.uses_gun():
+		AudioManager.play("miss")
 	if hits > 0:
 		target_view.flash = 1.0
-		AudioManager.play("hurt")
+		if not attacker.uses_gun():
+			AudioManager.play(sound)
+		AudioManager.play("clank" if target.is_machine else "flesh", -2.0)
 		var damage: int = int(result["damage"])
 		floats.add(target, str(damage) if damage > 0 else "prallt ab", UiKit.RED if result["critical"] else UiKit.AMBER, 1.3)
 		if result["critical"] or damage > 14:
@@ -1274,9 +1298,11 @@ func _report(attacker: Unit, target: Unit, result: Dictionary, burst: bool) -> v
 
 
 func _kill(unit: Unit, killer: Unit) -> void:
-	AudioManager.play("fall")
 	if unit.is_hero:
+		AudioManager.play("fall")
+		AudioManager.play("knell")
 		return
+	AudioManager.play("scrap" if unit.is_machine else "fall")
 	var key: String = "death_machine" if unit.is_machine else "death_person"
 	if state.bonus("drama") > 0:
 		key = "death_drama"
