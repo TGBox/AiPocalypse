@@ -11,6 +11,9 @@ var _slots: HBoxContainer = UiKit.row(8)
 var _shelf: ItemShelf = ItemShelf.new(false)
 var _list: VBoxContainer = null
 var _detail: VBoxContainer = null
+var _life: Label = UiKit.headline("", 26, UiKit.GREEN)
+var _life_meter: Meter = Meter.create(Vector2(150, 18), 1, 1, UiKit.GREEN)
+var _life_note: Label = UiKit.label("", 21, UiKit.PAPER)
 var _load: Label = null
 var _load_meter: Meter = null
 var _selected: String = ""
@@ -34,6 +37,13 @@ func _init(state: GameState) -> void:
 	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	halves.add_child(right)
 	right.add_child(_slots)
+	var life: HBoxContainer = UiKit.row(10)
+	life.add_child(_life)
+	_life_meter.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_life_meter.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	life.add_child(_life_meter)
+	life.add_child(_life_note)
+	right.add_child(life)
 	_detail = add_monitor(right)
 	var footer: HBoxContainer = UiKit.row(12)
 	_load = UiKit.label("", 21, UiKit.PAPER)
@@ -59,7 +69,26 @@ func refresh() -> void:
 		_list.add_child(UiKit.wrapped("Nichts davon dabei. Der Nächste, der umfällt, hat vielleicht was.", 22, UiKit.GREEN_DIM))
 	_load.text = "Last %d von %d kg    Pfandbons %d" % [_state.weight(), _state.carry_limit(), _state.count("pfandbon")]
 	_load_meter.set_value(_state.weight(), _state.carry_limit(), UiKit.RED if _state.overloaded() else UiKit.GREEN)
+	_show_life()
 	_show_detail()
+
+
+## Life right now, and what the chosen remedy would make of it.
+func _show_life() -> void:
+	var life: int = int(_state.hero["hp"])
+	var full: int = _state.max_hp()
+	var color: Color = UiKit.GREEN if life * 2 > full else UiKit.AMBER if life * 4 > full else UiKit.RED
+	_life.text = "Leben %d / %d" % [life, full]
+	_life.add_theme_color_override("font_color", color)
+	_life_meter.set_value(life, full, color)
+	_life_meter.preview = 0.0
+	var data: Dictionary = Content.item(_selected)
+	if not data.has("heal") or _state.count(_selected) <= 0:
+		_life_note.text = "unverletzt" if life >= full else ""
+		return
+	var gained: int = mini(full - life, _state.healing(_selected))
+	_life_meter.preview = float(life + gained) / full
+	_life_note.text = "voll, nichts zu heilen" if gained <= 0 else "+%d, danach %d" % [gained, life + gained]
 
 
 func _show_slots() -> void:

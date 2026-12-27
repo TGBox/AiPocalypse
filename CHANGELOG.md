@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.107.0
+
+- 2026-12-27 (bc0a215): feat(ui): Lebenspunkte und Heilvorschau im Rucksack
+
 ## SemVer v0.106.0
 
-- 2026-12-27 (0ed8bec): feat(ui): Ziel der Aufgabe im Stadtplan markieren
+- 2026-12-27 (2023bc6): feat(ui): Ziel der Aufgabe im Stadtplan markieren
 
 ## SemVer v0.105.0
 
