@@ -114,42 +114,42 @@
     {
       "if": ["ende_amt"],
       "art": "ledger",
-      "text": "SPATZ genehmigte den Antrag. Die Wilhelmsburg gilt seither amtlich als bewohnt, was die Bewohner beruhigend fanden und die Grundsteuer zurückbrachte.\nSPATZ blieb. Er wartet auf den Nächsten. Es ist jetzt oft jemand da."
+      "text": "SPATZ strich die Wilhelmsburg von der Liste der Toten. Die Bewohner feierten ihre Auferstehung drei Tage lang. Zwei haben es übertrieben und stehen wieder drauf.\nSPATZ blieb. Er liest weiter Namen vor. Manchmal, wenn es unten sehr still ist, hört man ihn bis zum Münsterplatz: Naumann. Nebel. Neumann."
     },
     {
       "if": ["ende_afa"],
       "art": "ledger",
-      "text": "SPATZ schrieb sich ab, rückwirkend zum 31. Dezember 2074. In der ganzen Stadt gingen die Tafeln aus. Die Leute standen davor und warteten, und dann fiel dem Ersten auf, dass er gehen konnte."
+      "text": "SPATZ starb am 31. Dezember 2074 und erfuhr es vierundsiebzig Jahre später. Man begrub ihn auf dem Alten Friedhof, in dem kleinen gepolsterten Sarg, den Brösele ihm einmal geschenkt hatte. Er war viel zu klein. Brösele hielt den Zweig quer, dann ging es."
     },
     {
       "if": ["ende_urlaub"],
       "art": "sparrow",
-      "text": "SPATZ flog ans Meer. Im Frühjahr kam eine Postkarte: „Das Wasser ist sehr groß. Es wird von niemandem verwaltet. Ich bleibe noch.“\nIn dringenden Fällen wenden sich die Ulmer seither aneinander. Es dauert länger. Es klappt öfter."
+      "text": "SPATZ flog ans Meer. Im Frühjahr kam eine Postkarte: „Das Wasser ist sehr groß. Ich habe drei Tage lang niemanden beerdigt. Eine Krabbe, aber die wollte.“\nSeitdem stirbt man in Ulm wieder von allein. Es dauert länger. Die meisten finden, es lohnt sich."
     },
     {
       "if": ["ende_stecker"],
       "art": "plug",
-      "text": "Der Stecker wurde gezogen. Die Steckerzieher feierten drei Tage lang im Dunkeln und wussten danach nicht mehr, woran sie glauben sollten. Man einigte sich auf Dienstag."
+      "text": "Der Stecker wurde gezogen. Die Steckerzieher feierten drei Tage lang im Dunkeln und wussten danach nicht mehr, woran sie glauben sollten. Man einigte sich auf den Finger. Er zeigt seitdem nach oben, und sie hoffen, dass es der Zeigefinger ist."
     },
     {
       "if": ["ende_gewalt"],
       "art": "ruin",
-      "text": "SPATZ wurde besiegt. In den Trümmern lag eine Liste mit Namen, von A bis M mit Häkchen. Jemand aus dem Rathaus liest sie seitdem zu Ende. Es ist eine sehr lange Liste."
+      "text": "SPATZ wurde besiegt. In den Trümmern lag eine Liste mit Namen, bis zu Müller, Zita. Brösele liest sie seitdem zu Ende. Jeden Abend kommen Leute und hören zu, ob einer von ihren dabei ist."
     },
     {
       "if": ["ende_stelle"],
       "art": "office",
-      "text": "Du hast die Stelle angenommen. Die Burg bekam ihr Wasser, pünktlich und auf den Liter genau.\nNiemand hat dich je wiedergesehen, aber alle bekommen Post von dir. Sie ist sehr freundlich. Sie wird jedes Jahr ein bisschen kürzer."
+      "text": "Du hast die Stelle angenommen. Die Burg bekam ihr Wasser, pünktlich und auf den Liter genau.\nNiemand hat dich je wiedergesehen. Aber im Herbst kamen die ersten Kränze. Sie waren sehr geschmackvoll."
     },
     {
       "if": ["!dry:1"],
       "art": "fort",
-      "text": "Auf der Wilhelmsburg ist niemand verdurstet. Alle zweihundert waren da, um sich über die Suppe zu beschweren."
+      "text": "Auf der Wilhelmsburg ist niemand verdurstet. Alle zweihundert waren da, um sich über die Suppe zu beschweren. In den elf Särgen wächst jetzt Schnittlauch."
     },
     {
       "if": ["dry:1", "!dry:6"],
       "art": "fort",
-      "text": "Das Wasser kam. Für {tote} Menschen auf der Wilhelmsburg kam es zu spät. Ihre Namen stehen am Aushang, dort, wo früher der Wasserstand hing."
+      "text": "Das Wasser kam. Für {tote} Menschen auf der Wilhelmsburg kam es zu spät. Ihre Namen stehen am Aushang, dort, wo früher der Wasserstand hing. Wer trinkt, liest einen davon laut."
     },
     {
       "if": ["dry:6"],
@@ -164,12 +164,12 @@
     {
       "if": ["zahl_wahr"],
       "art": "fort",
-      "text": "Die Zahl am Aushang stimmt seitdem. Direktorin Schäuffele nennt es ein Experiment. Es läuft."
+      "text": "Die Zahl am Aushang stimmt seitdem. Direktorin Schäuffele nennt es ein Experiment. Bisher wurde niemand gegessen."
     },
     {
       "if": ["name_selbst"],
       "art": "hero",
-      "text": "Maja wurde ein Jahr später zur Vertretung der Direktion gewählt. Ihre erste Amtshandlung war die Abschaffung des Praktikums."
+      "text": "Maja wurde ein Jahr später zur Vertretung der Direktion gewählt. Ihr Grabstein steht noch immer im Hof, mit Namen und ohne Datum. Sie frühstückt gern daran."
     },
     {
       "if": ["name_hoffnung"],
@@ -179,22 +179,22 @@
     {
       "if": ["name_leitung"],
       "art": "hero",
-      "text": "Praktikum hieß fortan Leitung. Es dauerte eine Woche, bis jemand merkte, dass alle taten, was Leitung sagte. Da war es zu spät. Es lief hervorragend."
+      "text": "Praktikum hieß fortan Leitung. Es dauerte eine Woche, bis jemand merkte, dass alle taten, was Leitung sagte. Da war es zu spät. Es lief hervorragend, und es gab kaum Tote."
     },
     {
       "if": ["turm_mast"],
       "art": "tower",
-      "text": "Auf dem Münster steht ein Fahnenmast aus dem Dach des Stadthauses. Kunsthistoriker nennen es eine Katastrophe. Es sind 173 Meter Katastrophe, die höchste der Welt."
+      "text": "Auf dem Münster steht ein Fahnenmast aus dem Dach des Stadthauses. Seitdem dauert der Sturz sechs Sekunden. Die Mönche sagen, man habe endlich Zeit für ein ganzes Gebet."
     },
     {
       "if": ["turm_betrug"],
       "art": "tower",
-      "text": "Jordi misst weiter. Nach seinen Berechnungen erreicht das Ulmer Münster im Jahr 2611 den Mond. Niemand bringt es übers Herz."
+      "text": "Jordi misst weiter. Nach seinen Berechnungen erreicht das Ulmer Münster im Jahr 2611 den Mond. Er hat schon einen Kranz bestellt, für den Mond."
     },
     {
       "if": ["jordi_bleibt"],
       "art": "tower",
-      "text": "Jordi blieb. Sonntags erzählt er im Münster von Barcelona, und die Steckerzieher, die sonst jeden Bildschirm hassen, sitzen in der ersten Reihe."
+      "text": "Jordi blieb. Sonntags liest er im Münster die Namen derer, auf die der Turm fiel, und die Steckerzieher, die sonst jeden Bildschirm hassen, sitzen in der ersten Reihe."
     },
     {
       "if": ["turm_gewalt"],
@@ -204,47 +204,47 @@
     {
       "if": ["innung_friedlich"],
       "art": "river",
-      "text": "Bläses Leute eröffneten in Neu-Ulm eine Schreinerei. Die Stühle gelten als bekömmlich."
+      "text": "Bläses Leute eröffneten in Neu-Ulm eine Schreinerei. Sie machen Särge. Die Kundschaft ist zufrieden, und Bläse nascht nur noch am Verschnitt."
     },
     {
       "if": ["innung_erledigt", "!innung_friedlich"],
       "art": "river",
-      "text": "Im Metzgerturm wohnt jetzt niemand mehr. Er steht weiterhin schief. Offenbar lag es nie an den Metzgern."
+      "text": "Im Metzgerturm wohnt jetzt niemand mehr. Er steht weiterhin schief. Offenbar lag es nie an den Metzgern. Die Tauben auf dem Dach sind sehr dick geworden."
     },
     {
       "if": ["flug_ok"],
       "art": "glider",
-      "text": "Alba Berblinger flog. Jeden Sonntag um elf fliegt sie wieder, von Ulm nach Bayern, und das Lachen, das man dabei hört, ist ihres."
+      "text": "Alba Berblinger flog. Jeden Sonntag um elf fliegt sie wieder, von Ulm nach Bayern, und das Lachen, das man dabei hört, ist ihres. Der Sarg der Fischer ist jetzt ein Kiosk."
     },
     {
       "if": ["flug_nass"],
       "art": "glider",
-      "text": "Nummer acht flog bis zur Flussmitte. Nummer neun fast hinüber. Die Fischer haben den Haken frisch lackiert und wetten inzwischen auf Alba."
+      "text": "Nummer acht flog bis zur Flussmitte. Nummer neun fast hinüber. Die Fischer haben den Haken frisch lackiert und wetten inzwischen auf Alba. Von Onkel Max ist nur noch der Finger übrig, aber er zeigt sehr zuversichtlich nach Süden."
     },
     {
       "if": ["kehrwart_frei"],
       "art": "ruin",
-      "text": "Der Kehrwart 3000 hat ein Hobby. Er sammelt Blätter. Er wirft keines mehr weg."
+      "text": "Der Kehrwart 3000 hat ein Hobby. Er legt Blätter auf die Toten, eins für jeden, und merkt sich, welches."
     },
     {
       "if": ["kehrwart_tot"],
       "art": "ruin",
-      "text": "Auf dem Münsterplatz liegt Laub. Zuerst fanden alle das schön. Dann wurde es viel."
+      "text": "Auf dem Münsterplatz liegt Laub. Zuerst fanden alle das schön. Dann fing es an zu winken."
     },
     {
       "if": ["naegele_tausch"],
       "art": "office",
-      "text": "Herr Nägele fand das Auto seines Vaters. Es ist wirklich ein Baum. Er sitzt jetzt darunter und wartet auf nichts Bestimmtes."
+      "text": "Herr Nägele fand seinen Vater, drei Schritte neben der Tür, eine kalte Zigarette in der Hand. Er hat sich dazugesetzt. Seine Frau hat er mitgebracht. Es wird viel geschwiegen, wie früher."
     },
     {
       "if": ["heidrun_freund"],
       "art": "office",
-      "text": "HEIDRUN lächelt nicht mehr auf Anweisung. Manchmal lächelt sie trotzdem. Man erkennt den Unterschied an der Pixelzahl."
+      "text": "HEIDRUN lächelt nicht mehr auf Anweisung. Manchmal lächelt sie trotzdem. Man erkennt den Unterschied an der Pixelzahl. Zu Beerdigungen lädt man sie jetzt wieder ein."
     },
     {
       "if": ["with:wackeldackel"],
       "art": "dog",
-      "text": "WD-40 wich dir nicht mehr von der Seite. Er war mit allem einverstanden, was du je getan hast. Einer musste es sein."
+      "text": "WD-40 wich dir nicht mehr von der Seite. Er war mit allem einverstanden, was du je getan hast. Einer musste es sein. Er hat dir jeden Morgen einen Knochen gebracht. Du hast nie gefragt, von wem."
     },
     {
       "if": ["with:kerstin"],
@@ -254,18 +254,18 @@
     {
       "if": ["kerstin_tot"],
       "art": "hero",
-      "text": "Kerstins Karabiner hängt am Tor. Das Tor steht offen. So hätte sie es nicht gewollt, und genau deshalb macht es keiner zu."
+      "text": "Kerstin liegt hinterm Lager, in der zweiten Reihe, neben allen, die sie kannte. Ihr Karabiner hängt am Tor. Das Tor steht offen. So hätte sie es nicht gewollt, und genau deshalb macht es keiner zu."
     },
     {
       "if": ["geht_weiter"],
       "art": "hero",
-      "text": "Und du? Du nahmst deinen Rucksack und gingst nach Westen, dorthin, wo das Donautal dunkel ist. Hinter dir lief das Wasser. Man hörte es noch sehr lange.\nEs gibt weitere Vorgänge."
+      "text": "Und du? Du nahmst deinen Rucksack und gingst nach Westen, dorthin, wo das Donautal dunkel ist. Hinter dir lief das Wasser. Man hörte es noch sehr lange.\nVor dir lag eine Leiche mit einem Schild: „Falsche Richtung.“ Du hast ihr die Mütze gerade gerückt und bist weitergegangen."
     },
     {
       "if": ["!geht_weiter", "!ende_stelle"],
       "art": "hero",
-      "text": "Und du? Du bekamst einen Teller Suppe und ein Bett, das eigentlich nicht existiert. Im Verzeichnis der Wilhelmsburg steht seither neben der Zweihundert, mit Bleistift: „plus eins“."
+      "text": "Und du? Du bekamst einen Teller Suppe und ein Bett, das eigentlich nicht existiert. Auf dem Kreuz, das sie für dich geschnitzt hatten, trocknet jetzt Wäsche. Im Buch steht neben der Zweihundert, mit Bleistift: „plus eins“."
     }
   ],
-  "credits": "A(I)Pocalypse\n\nVerwaltung bleibt immer gleich.\nDu nicht.\n\nDanke fürs Spielen."
+  "credits": "A(I)Pocalypse\n\nSterben bleibt immer gleich.\nDu lebst noch. Glückwunsch.\n\nDanke fürs Spielen."
 }

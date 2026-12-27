@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.63.0
+
+- 2026-12-27 (a44ab99): feat(story): Enden mit SÃ¤rgen, KrÃ¤nzen und Schnittlauch
+
 ## SemVer v0.62.0
 
-- 2026-12-27 (10fda79): feat(combat): makabre Treffer- und Todestexte
+- 2026-12-27 (74e8034): feat(combat): makabre Treffer- und Todestexte
 
 ## SemVer v0.61.0
 
