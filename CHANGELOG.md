@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.79.0
+
+- 2026-12-27 (5b49976): feat(ui): LautstÃ¤rke fÃ¼r GerÃ¤usche und Musik einstellen
+
 ## SemVer v0.78.0
 
-- 2026-12-27 (01d7789): feat(ui): Steuerung auf einer Seite
+- 2026-12-27 (7293f4a): feat(ui): Steuerung auf einer Seite
 
 ## SemVer v0.77.0
 
