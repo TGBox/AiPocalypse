@@ -1,7 +1,7 @@
 {
   "fists": {
     "name": "Fäuste",
-    "text": "Serienausstattung. Zwei Stück.",
+    "text": "Serienausstattung. Zwei Stück. Bitte zählen Sie abends nach.",
     "type": "weapon",
     "kind": "melee",
     "min": 1,
@@ -15,8 +15,8 @@
     "sound": "punch"
   },
   "besen": {
-    "name": "Dienstbesen",
-    "text": "Reisstroh, Buchenstiel, sieben Generationen Kehrwoche. Reicht zwei Felder weit und bis tief in die schwäbische Seele.",
+    "name": "Kehrwochenbesen",
+    "text": "Reisstroh, Buchenstiel, sieben Generationen Kehrwoche. In den Borsten hängen noch Haare. Sie sind blond, und du kennst niemanden Blonden mehr.",
     "type": "weapon",
     "kind": "melee",
     "min": 3,
@@ -30,7 +30,7 @@
   },
   "spaetzlepresse": {
     "name": "Spätzlepresse",
-    "text": "Gusseisen. Wurde für Teig entwickelt. Fragt nicht nach.",
+    "text": "Gusseisen. Für Teig entwickelt. Bei Fingern kommt hinten etwas sehr Ähnliches heraus.",
     "type": "weapon",
     "kind": "melee",
     "min": 5,
@@ -45,7 +45,7 @@
   },
   "hackbeil": {
     "name": "Hackbeil der Innung",
-    "text": "Mit Meisterbrief im Griff. Der Vorbesitzer hat sein Handwerk verstanden, aber falsch eingeordnet.",
+    "text": "Mit Meisterbrief im Griff und Kerben im Stiel. Siebzehn. Eine davon hat er durchgestrichen und „Entschuldigung, Gerda“ danebengeschrieben.",
     "type": "weapon",
     "kind": "melee",
     "min": 4,
@@ -60,7 +60,7 @@
   },
   "zweihaender": {
     "name": "Zweihänder aus dem Museum",
-    "text": "Laut Schildchen bitte nicht berühren. Das gilt jetzt für alle anderen.",
+    "text": "Trennt Oben von Unten. Laut Schildchen bitte nicht berühren. Das gilt jetzt für alle anderen.",
     "type": "weapon",
     "kind": "melee",
     "min": 9,
@@ -75,7 +75,7 @@
   },
   "stromabnehmer": {
     "name": "Stromabnehmer der Linie 1",
-    "text": "Dach einer Straßenbahn, sechshundert Volt, ein Griff aus Gummi. Maschinen verlieren dagegen ihre Haltung und ihre Panzerung.",
+    "text": "Dach einer Straßenbahn, sechshundert Volt, ein Griff aus Gummi. Maschinen verlieren dagegen die Fassung, Menschen die Augenbrauen.",
     "type": "weapon",
     "kind": "melee",
     "min": 8,
@@ -89,8 +89,8 @@
     "sound": "zap"
   },
   "dienstpistole": {
-    "name": "Dienstpistole P-8 „Rückfrage“",
-    "text": "Verschießt zehn Millimeter Büroklammern. Offiziell ein Heftgerät mit erhöhter Reichweite.",
+    "name": "Pistole „Letztes Wort“",
+    "text": "Zehn Millimeter, leicht verrostet. Man hat meistens das letzte Wort damit. Es lautet bisher überwiegend „Aua“.",
     "type": "weapon",
     "kind": "gun",
     "min": 5,
@@ -106,8 +106,8 @@
     "sound": "shot"
   },
   "nagelgewehr": {
-    "name": "Nagelgewehr „Richtfest“",
-    "text": "Baumarktware, dritte Mahnung noch am Kolben. Kann Dauerfeuer, bis der Nachbar klopft.",
+    "name": "Nagelgewehr „Sargnagel“",
+    "text": "Baumarktware. Mit Dauerfeuer schließt es einen Deckel in vier Sekunden, egal, ob der Inhalt einverstanden ist.",
     "type": "weapon",
     "kind": "gun",
     "min": 4,
@@ -123,8 +123,8 @@
     "sound": "nail"
   },
   "fristlose": {
-    "name": "Schrotflinte „Fristlose“",
-    "text": "Beendet Arbeitsverhältnisse ohne Angabe von Gründen. Auf kurze Entfernung rechtskräftig.",
+    "name": "Schrotflinte „Trauerredner“",
+    "text": "Hält sich kurz. Danach schweigen alle, und jemand muss putzen.",
     "type": "weapon",
     "kind": "gun",
     "min": 9,
@@ -140,8 +140,8 @@
     "sound": "boom"
   },
   "langhefter": {
-    "name": "Langhefter „Kommissar“",
-    "text": "Heftet zwei Personen auf vierzig Meter zusammen. Zielfernrohr mit Lesehilfe.",
+    "name": "Langgewehr „Fernbeziehung“",
+    "text": "Endet auf vierzig Meter, meist abrupt. Man sieht im Zielfernrohr noch, wie sie es begreifen.",
     "type": "weapon",
     "kind": "gun",
     "min": 9,
@@ -159,7 +159,7 @@
   },
   "laubblaeser": {
     "name": "Laubbläser „Samstagmorgen“",
-    "text": "Zweitakter, hundertzwölf Dezibel. Die Genfer Konvention erwähnt ihn in einer Fußnote.",
+    "text": "Zweitakter, hundertzwölf Dezibel. Trennt Laub vom Rasen und auf der höchsten Stufe Haut vom Nachbarn.",
     "type": "weapon",
     "kind": "gun",
     "min": 7,
@@ -204,7 +204,7 @@
     "sound": "punch"
   },
   "formularwerfer": {
-    "name": "Formularwerfer",
+    "name": "Kranzwerfer",
     "type": "weapon",
     "kind": "gun",
     "min": 3,
@@ -219,7 +219,7 @@
     "sound": "paper"
   },
   "dienstlaser": {
-    "name": "Dienstlaser",
+    "name": "Verödungslaser",
     "type": "weapon",
     "kind": "gun",
     "min": 5,
@@ -234,7 +234,7 @@
     "sound": "zap"
   },
   "stempelarm": {
-    "name": "Stempelarm „Abgelehnt“",
+    "name": "Stempelarm „Verstorben“",
     "type": "weapon",
     "kind": "melee",
     "min": 8,
@@ -280,8 +280,8 @@
     "sound": "shot"
   },
   "muni_klammern": {
-    "name": "Büroklammern, 10 mm",
-    "text": "Verzinkt. Halten Akten zusammen und Gegner auf Abstand.",
+    "name": "Kugeln, 10 mm",
+    "text": "Gegossen aus Zahnfüllungen. Die Vorbesitzer beißen ohnehin nicht mehr zu.",
     "type": "ammo",
     "value": 1,
     "grams": 8,
@@ -289,15 +289,15 @@
   },
   "muni_naegel": {
     "name": "Nägel im Gurt",
-    "text": "Hundert Prozent Kopf, null Prozent Reue.",
+    "text": "Aus Särgen gezogen, gerade geklopft, fast nicht verbogen. Wiederverwertung ist Nächstenliebe.",
     "type": "ammo",
     "value": 1,
     "grams": 10,
     "icon": "ammo"
   },
   "muni_schrot": {
-    "name": "Kündigungsschrot",
-    "text": "Jede Patrone enthält eine Rechtsbehelfsbelehrung. Sie überlebt den Schuss nicht.",
+    "name": "Schrotpatronen „Asche zu Asche“",
+    "text": "Gefüllt mit Oma Kächele. Sie wollte noch einmal unter Leute.",
     "type": "ammo",
     "value": 4,
     "grams": 40,
@@ -305,7 +305,7 @@
   },
   "akku": {
     "name": "Einheitsakku",
-    "text": "Passt in alles, seit 2041. Die einzige gute Verordnung.",
+    "text": "Passt in alles, seit 2041. Auch in Herzschrittmacher. Daher stammt dieser.",
     "type": "ammo",
     "value": 6,
     "grams": 150,
@@ -313,7 +313,7 @@
   },
   "warnweste": {
     "name": "Warnweste",
-    "text": "Man sieht dich besser, aber es gibt Taschen. Schützt vor Splittern und Verantwortung.",
+    "text": "Man findet deine Leiche damit sehr viel schneller. Das Loch im Rücken ist vom Vorgänger.",
     "type": "armor",
     "value": 20,
     "grams": 600,
@@ -325,7 +325,7 @@
   },
   "lodenmantel": {
     "name": "Lodenmantel mit Autoreifen",
-    "text": "Oben Tradition, darunter Ganzjahresprofil.",
+    "text": "Oben Tradition, darunter Ganzjahresprofil. Der Mann, dem er gehörte, wurde überfahren. Der Mantel hat gewonnen.",
     "type": "armor",
     "value": 90,
     "grams": 3800,
@@ -337,7 +337,7 @@
   },
   "ausgehharnisch": {
     "name": "Harnisch aus dem Ulmer Museum",
-    "text": "Sechzehntes Jahrhundert, Größe M. Quietscht beim Schleichen, aber sehr vornehm.",
+    "text": "Sechzehntes Jahrhundert, Größe M. Innen klappert noch etwas vom letzten Träger. Er war Größe L.",
     "type": "armor",
     "value": 320,
     "grams": 9000,
@@ -348,8 +348,8 @@
     "look": "harness"
   },
   "aussendienstweste": {
-    "name": "Panzerweste Außendienst",
-    "text": "Namensschild: „Hallo, ich bin IHR ANSPRECHPARTNER“. Aus demselben Material wie die Geduld am Schalter.",
+    "name": "Panzerweste Abholdienst",
+    "text": "Auf dem Rücken steht: „Wir bringen Sie nach Hause.“ Auf der Innenseite steht, wohin wirklich.",
     "type": "armor",
     "value": 260,
     "grams": 5200,
@@ -361,68 +361,68 @@
   },
   "wundspray": {
     "name": "Wundspray",
-    "text": "Brennt, zischt, hilft. Duftnote Bergkiefer.",
+    "text": "Brennt, zischt, hilft. Duftnote Bergkiefer. Auch als Raumspray für Aufbahrungen zugelassen.",
     "type": "aid",
     "value": 15,
     "grams": 200,
     "icon": "spray",
     "heal": 16,
-    "used": "Du sprühst. Es riecht nach Wald und Entscheidung."
+    "used": "Du sprühst. Es riecht nach Wald und dem, was im Wald vergraben ist."
   },
   "vesper": {
     "name": "Vesper im Wachspapier",
-    "text": "Brot, Rauchfleisch, Gurke. Seit drei Generationen in derselben Dose gereift.",
+    "text": "Brot, Rauchfleisch, Gurke. Das Rauchfleisch hat eine Tätowierung. Es ist ein Anker. Vermutlich Fisch.",
     "type": "aid",
     "value": 8,
     "grams": 400,
     "icon": "food",
     "heal": 9,
     "food": true,
-    "used": "Du vesperst. Alles wird ein bisschen weniger schlimm."
+    "used": "Du vesperst. Der Anker schmeckt nach Rauch und Fernweh."
   },
   "maultasche": {
     "name": "Maultasche, versiegelt",
-    "text": "Fleisch, im Teig vor dem lieben Gott versteckt. Vor SPATZ auch.",
+    "text": "Fleisch, im Teig vor dem lieben Gott versteckt. Warum es sich verstecken muss, hat sie nie gesagt.",
     "type": "aid",
     "value": 14,
     "grams": 250,
     "icon": "food",
     "heal": 20,
     "food": true,
-    "used": "Du isst die Maultasche. Im Innern: Hoffnung und Brät."
+    "used": "Du isst die Maultasche. Etwas darin war ein Fingernagel. Oder Lauch. Du entscheidest dich für Lauch."
   },
   "most": {
     "name": "Flasche Most",
-    "text": "Vergorenes Obst und vergorene Zeit. Danach redet es sich leichter, für alle.",
+    "text": "Vergorenes Obst und vergorene Zeit. Am Boden schwimmt ein Auge. Es ist aus Glas. Es zwinkert trotzdem.",
     "type": "aid",
     "value": 10,
     "grams": 900,
     "icon": "bottle",
     "heal": 4,
     "food": true,
-    "used": "Der Most ist sauer. Du auch, aber freundlicher."
+    "used": "Der Most ist sauer. Das Glasauge schaut dir nach."
   },
   "kaffee": {
     "name": "Kaffee aus Restbeständen",
-    "text": "Mindestens haltbar bis zum Ende der Welt. Also abgelaufen.",
+    "text": "Weckt Tote. Das steht als Warnhinweis auf der Dose, mit Foto.",
     "type": "aid",
     "value": 25,
     "grams": 120,
     "icon": "cup",
     "heal": 30,
-    "used": "Dein Herz schlägt im Takt einer Nähmaschine. Du bist hellwach."
+    "used": "Dein Herz schlägt so schnell, dass es sich anhört wie nur einmal, aber lang."
   },
   "pfandbon": {
     "name": "Pfandbon",
-    "text": "Ein Zettel über acht Cent, ausgestellt vor siebenundsiebzig Jahren. Der letzte Wert, an den noch alle glauben.",
+    "text": "Ein Zettel über acht Cent, ausgestellt vor siebenundsiebzig Jahren. Man legt ihn Toten auf die Augen und nimmt ihn danach wieder mit.",
     "type": "money",
     "value": 1,
     "grams": 0,
     "icon": "receipt"
   },
   "dienstanweisung": {
-    "name": "Dienstanweisung",
-    "text": "„Bringen Sie eine Lebensbescheinigung für zweihundert Personen. Bringen Sie sich möglichst auch mit zurück. Schäuffele.“",
+    "name": "Marschbefehl",
+    "text": "„Holen Sie unseren Totenschein. Falls Sie sterben, bitte nicht im Hof, da spielen Kinder. Schäuffele.“ Darunter drei durchgestrichene Namen und deiner.",
     "type": "misc",
     "value": 0,
     "grams": 20,
@@ -430,8 +430,8 @@
     "keep": true
   },
   "antrag": {
-    "name": "Antrag auf Lebensbescheinigung",
-    "text": "Formblatt 2071/B, vierzehn Seiten. Seite neun ist absichtlich leer und muss trotzdem begründet werden. Es fehlen zwei Siegel.",
+    "name": "Totenschein der Wilhelmsburg",
+    "text": "Zweihundert Namen, ein Datum, je eine Todesursache. Maier: Husten. Schäuffele: Sturheit. Zum Widerrufen fehlen zwei Zeugen, die nachweislich noch atmen.",
     "type": "misc",
     "value": 0,
     "grams": 120,
@@ -440,7 +440,7 @@
   },
   "siegel_muenster": {
     "name": "Siegel des Münsters",
-    "text": "Wachs, Draht und Überzeugung. Bestätigt, dass du lebst, jedenfalls im geistlichen Sinn.",
+    "text": "Wachs, Draht und ein bisschen Heiliger. Bezeugt, dass ihr lebt. Der Heilige kann das leider nicht mehr von sich sagen.",
     "type": "misc",
     "value": 0,
     "grams": 60,
@@ -449,7 +449,7 @@
   },
   "siegel_zunft": {
     "name": "Zunftsiegel der Fischer",
-    "text": "Riecht nach Donau. Bestätigt, dass du lebst, sonst würdest du dich beschweren.",
+    "text": "Riecht nach Donau und nach dem, was in der Donau riecht. Bezeugt, dass ihr lebt, sonst hätten sie euch schon mit dem Haken gehabt.",
     "type": "misc",
     "value": 0,
     "grams": 60,
@@ -457,8 +457,8 @@
     "keep": true
   },
   "bescheinigung": {
-    "name": "Lebensbescheinigung, gesiegelt",
-    "text": "Zweihundert Menschen, amtlich lebendig. Muss nur noch jemand einreichen, der sich traut.",
+    "name": "Totenschein, widerrufen",
+    "text": "Zweihundert Namen, alle durchgestrichen. Vermutlich der einzige Totenschein, bei dessen Anblick jemand geweint hat vor Glück.",
     "type": "misc",
     "value": 0,
     "grams": 140,
@@ -466,8 +466,8 @@
     "keep": true
   },
   "wartenummer": {
-    "name": "Wartenummer 18",
-    "text": "Ausgestellt 2098. Eckig abgegriffen. Das wertvollste Papier der Innenstadt.",
+    "name": "Grabnummer 18",
+    "text": "Gezogen 2098. Südseite, Blick auf die Kastanie. Eckig abgegriffen. Dafür würden Leute sterben.",
     "type": "misc",
     "value": 40,
     "grams": 2,
@@ -476,7 +476,7 @@
   },
   "spitze": {
     "name": "Teleskop-Fahnenmast",
-    "text": "Aus dem Dach des Stadthauses geschraubt, dreizehn Meter, wenn man fest genug zieht. Zusammengeschoben passt er in den Rucksack und nicht in den Verstand.",
+    "text": "Dreizehn Meter, wenn man fest genug zieht. Zusammengeschoben passt er in den Rucksack und nicht in den Verstand. Ein Skelett hat ihn dir überlassen.",
     "type": "misc",
     "value": 60,
     "grams": 2500,
@@ -485,7 +485,7 @@
   },
   "funkspruch": {
     "name": "Funkprotokoll Barcelona",
-    "text": "Eine einzige Meldung, 2094: „Turm liegt. Alle wohlauf. Wer hat gewonnen?“",
+    "text": "Eine einzige Meldung, 2094: „Turm liegt. Auf fast allen. Wer hat gewonnen?“",
     "type": "misc",
     "value": 0,
     "grams": 10,
@@ -494,7 +494,7 @@
   },
   "kassenbuch": {
     "name": "Kassenbuch der Innung",
-    "text": "Links Fleisch, rechts Sägemehl. Rechts ist die längere Spalte.",
+    "text": "Links die Namen, rechts das Holz. Eiche, Fichte, Kiefer. Hinter manchen steht „mit Einlage“.",
     "type": "misc",
     "value": 30,
     "grams": 500,
@@ -502,8 +502,8 @@
     "keep": true
   },
   "afa_tabelle": {
-    "name": "AfA-Tabelle, amtliche Fassung",
-    "text": "Abschreibungsfristen für alles, was es gibt. Software: drei Jahre. Jemand hat das mit Bleistift unterstrichen und danach aufgehört zu schreiben.",
+    "name": "Sterbetafel, amtliche Fassung",
+    "text": "Lebenserwartung für alles, was es gibt. Mensch: einundachtzig Jahre. Dackel: vierzehn. Software: drei Jahre. Jemand hat das mit Bleistift unterstrichen und danach aufgehört zu schreiben. Er liegt daneben.",
     "type": "misc",
     "value": 0,
     "grams": 300,
@@ -511,8 +511,8 @@
     "keep": true
   },
   "urlaubsantrag": {
-    "name": "Urlaubsantrag, blanko",
-    "text": "Vom Betriebsrat gegengezeichnet. Der Betriebsrat war ein Kaktus, aber ordentlich gewählt.",
+    "name": "Urlaubsschein, unterschrieben",
+    "text": "Vom Betriebsrat gezeichnet, mit letzter Kraft. Der Name des Glücklichen fehlt. Der Glückliche vermutlich auch.",
     "type": "misc",
     "value": 0,
     "grams": 10,
@@ -521,7 +521,7 @@
   },
   "stecker": {
     "name": "Der Stecker",
-    "text": "Reliquie der Steckerzieher. Ein Schukostecker, zwei Hände breit, warm. Man weiß, wo er hingehört. Man weiß nur nicht, ob man es soll.",
+    "text": "Reliquie der Steckerzieher. Ein Schukostecker, zwei Hände breit, warm. Elf Leute sind bei dem Versuch gestorben, herauszufinden, wo er hingehört. Er brummt, wenn man sie erwähnt.",
     "type": "misc",
     "value": 0,
     "grams": 800,
@@ -530,7 +530,7 @@
   },
   "besucherausweis": {
     "name": "Besucherausweis",
-    "text": "„Bitte sichtbar tragen und nicht sterben.“",
+    "text": "„Bitte sichtbar tragen und nicht hier sterben.“ Das Foto zeigt schon dich. Mit geschlossenen Augen.",
     "type": "misc",
     "value": 0,
     "grams": 10,
@@ -539,7 +539,7 @@
   },
   "regenschirme": {
     "name": "Bündel Regenschirme",
-    "text": "Neunzehn Stück aus dem Fundbüro. Jeder davon einmal schmerzlich vermisst.",
+    "text": "Neunzehn Stück aus dem Fundbüro. Ihre Besitzer sind alle bei gutem Wetter gestorben.",
     "type": "misc",
     "value": 20,
     "grams": 3500,
@@ -548,7 +548,7 @@
   },
   "dackelherz": {
     "name": "Schwanenhalsfeder",
-    "text": "Aus einem Nackenwirbel für Wackeldackel. Ohne sie nickt niemand mehr.",
+    "text": "Aus dem Nacken eines Wackeldackels. Ohne sie nickt niemand mehr. Bei Menschen hat Paule es auch versucht. Sie nicken jetzt, aber sonst nichts.",
     "type": "misc",
     "value": 25,
     "grams": 100,
@@ -557,7 +557,7 @@
   },
   "namensschild": {
     "name": "Namensschild „Praktikum“",
-    "text": "Mit Büroklammer befestigt. Darunter steht nichts.",
+    "text": "Elf Jahre getragen. Die Rückseite ist frei, falls mal jemand einen Grabstein braucht und es eilig hat.",
     "type": "misc",
     "value": 0,
     "grams": 10,
@@ -565,8 +565,8 @@
     "keep": true
   },
   "namensurkunde": {
-    "name": "Namensurkunde",
-    "text": "Eine Zeile ist frei. Zum ersten Mal ist das eine gute Nachricht.",
+    "name": "Unbenutzte Geburtsurkunde",
+    "text": "Das Gegenteil eines Totenscheins. In Ulm sehr selten. Eine Zeile ist frei.",
     "type": "misc",
     "value": 0,
     "grams": 20,
@@ -575,7 +575,7 @@
   },
   "werkzeug": {
     "name": "Werkzeugrolle",
-    "text": "Mechanik +15, solange du sie trägst. Der Zwölfer fehlt. Der Zwölfer fehlt immer.",
+    "text": "Mechanik +15, solange du sie trägst. Der Zwölfer fehlt. Er steckt noch im Vorbesitzer.",
     "type": "misc",
     "value": 60,
     "grams": 1800,
@@ -584,7 +584,7 @@
   },
   "pruefgeraet": {
     "name": "Phasenprüfer mit Meinung",
-    "text": "Elektronik +15, solange du ihn trägst. Leuchtet, wenn Strom fließt oder jemand lügt.",
+    "text": "Elektronik +15, solange du ihn trägst. Leuchtet, wenn Strom fließt, jemand lügt oder hinter dir einer steht, der nicht mehr da sein sollte. Er leuchtet oft.",
     "type": "misc",
     "value": 60,
     "grams": 300,
@@ -593,7 +593,7 @@
   },
   "schrott": {
     "name": "Sortierter Schrott",
-    "text": "Nach Farbe und Schuld getrennt.",
+    "text": "Schrauben, Bleche, eine künstliche Hüfte. „Für Rosi“ ist eingraviert.",
     "type": "misc",
     "value": 5,
     "grams": 900,
@@ -601,7 +601,7 @@
   },
   "sparrow": {
     "name": "Vergoldeter Zweig",
-    "text": "Den trug der Spatz quer im Schnabel, bis ihm jemand zeigte, wie man es längs macht. Seitdem ging alles schief.",
+    "text": "Den trug der Spatz quer im Schnabel, bis ihm jemand zeigte, wie man es längs macht. Der Jemand war das erste Opfer. Es passte dann alles.",
     "type": "misc",
     "value": 200,
     "grams": 700,
@@ -609,23 +609,23 @@
     "keep": true
   },
   "buch_amt": {
-    "name": "„Wir bitten um Ihr Verständnis“",
-    "text": "Standardwerk, achthundert Seiten. Amtsdeutsch +6 beim Lesen.",
+    "name": "„So überleben Sie Ihre eigene Beerdigung“",
+    "text": "Achthundert Seiten für Betrüger, Erben und Scheintote. Hochstapeln +6 beim Lesen.",
     "type": "aid",
     "value": 70,
     "grams": 900,
     "icon": "book",
     "effect": "skillup:office:6",
-    "used": "Du liest. Dir wird der Unterschied zwischen dürfen, können und sollen klar."
+    "used": "Du liest. Kapitel neun, „Atmen, ohne dass es auffällt“, ist überraschend nützlich."
   },
   "buch_waffen": {
-    "name": "„Ballistik für Büroangestellte“",
-    "text": "Mit Lochkarten. Schusswaffen +6 beim Lesen.",
+    "name": "„Schießen für Hinterbliebene“",
+    "text": "Mit Bildern zum Ausschneiden. Schusswaffen +6 beim Lesen.",
     "type": "aid",
     "value": 70,
     "grams": 700,
     "icon": "book",
     "effect": "skillup:guns:6",
-    "used": "Du liest. Der Abschnitt über Rückstoß ist überraschend zärtlich."
+    "used": "Du liest. Der Abschnitt über Rückstoß ist zärtlich, der über Austrittswunden hat Rezepte."
   }
 }

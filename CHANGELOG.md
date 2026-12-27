@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.56.0
+
+- 2026-12-27 (eff3e1e): feat(items): GegenstÃ¤nde erzÃ¤hlen vom Vorbesitzer
+
 ## SemVer v0.55.0
 
-- 2026-12-27 (ebc6ed7): feat(city): Leichenschmaus, Gurkenglas und Probeliegen als neue Begegnungen
+- 2026-12-27 (fb0c0b2): feat(city): Leichenschmaus, Gurkenglas und Probeliegen als neue Begegnungen
 
 ## SemVer v0.54.0
 
