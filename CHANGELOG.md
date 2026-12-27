@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.81.0
+
+- 2026-12-27 (6cc0120): feat(ui): Mauszeiger, Kampfanzeige, Hilfe und Alt-Taste im Spiel verbinden
+
 ## SemVer v0.80.0
 
-- 2026-12-27 (bb8f978): feat(ui): Stadtplan nennt die Dauer jedes Weges
+- 2026-12-27 (18eff9d): feat(ui): Stadtplan nennt die Dauer jedes Weges
 
 ## SemVer v0.79.0
 

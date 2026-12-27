@@ -30,6 +30,7 @@ var armed: bool = false
 var attack_mode: String = "single"
 var sneaking: bool = false
 var floats: FloatLayer = null
+var combat_hud: CombatHud = null
 
 var _texts: Dictionary = Content.texts()
 var _dialog: Dictionary = {}
@@ -55,6 +56,9 @@ func _ready() -> void:
 	_rng.randomize()
 	floats = FloatLayer.new(view)
 	view.add_sibling(floats)
+	combat_hud = CombatHud.new(view)
+	combat_hud.focused.connect(func(unit: Unit) -> void: view.center_on(Vector2(unit.cell)))
+	floats.add_sibling(combat_hud)
 	bar.action.connect(_on_action)
 	dialog_panel.chosen.connect(_on_option)
 	dialog_panel.hide()
@@ -63,11 +67,13 @@ func _ready() -> void:
 func begin(new_state: GameState) -> void:
 	state = new_state
 	enter_map(state.map_id, state.cell)
-	say("Rechtsklick auf Personen und Dinge zeigt, was du mit ihnen tun kannst.", UiKit.AMBER)
+	say("Alt zeigt alles, was sich anfassen lässt. Rechtsklick zeigt, wie. F1 erklärt den Rest.", UiKit.AMBER)
 
 
 func say(text: String, color: Color = UiKit.GREEN) -> void:
 	bar.say(text, color)
+	if dialog_panel.visible:
+		dialog_panel.notice(text)
 
 
 # --- Maps ---------------------------------------------------------------------
@@ -319,6 +325,8 @@ func refresh() -> void:
 	bar.refresh(hero, state, attack_label(), battle != null, hero_turn, armed, sneaking)
 	view.set_ambience(state.hour())
 	view.threats = battle.enemies_of(hero) if battle != null else ([] as Array[Unit])
+	floats.wounded = battle.fighters.filter(func(unit: Unit) -> bool: return unit.alive()) if battle != null else ([] as Array[Unit])
+	combat_hud.refresh(battle, hero, hero_turn, attack_mode == "burst")
 	for unit: Unit in units:
 		var unit_view: UnitView = view.view_of(unit)
 		if unit_view != null:
@@ -337,7 +345,10 @@ func attack_label() -> String:
 func _process(delta: float) -> void:
 	if state == null or map == null or mode in [Mode.CITY, Mode.WINDOW]:
 		floats.hint = ""
+		floats.names = false
+		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
 		return
+	floats.names = Input.is_key_pressed(KEY_ALT)
 	_scroll(delta)
 	_update_hover()
 	if mode == Mode.EXPLORE:
@@ -371,6 +382,8 @@ func _update_hover() -> void:
 		return
 	var cell: Vector2i = view.pick(mouse)
 	floats.hint = hint_for(cell)
+	floats.hint_color = _hint_color(cell)
+	_show_cursor(cell)
 	if cell == _hover and mode != Mode.COMBAT:
 		return
 	_hover = cell
@@ -402,6 +415,21 @@ func hint_for(cell: Vector2i) -> String:
 	if mode == Mode.COMBAT and not armed and not view.route.is_empty():
 		return "%d AP" % (view.route.size() * hero.step_cost())
 	return ""
+
+
+func _hint_color(cell: Vector2i) -> Color:
+	var unit: Unit = unit_at(cell)
+	return UiKit.RED.lightened(0.2) if unit != null and unit.side == Unit.Team.HOSTILE and unit.alive() else UiKit.AMBER
+
+
+func _show_cursor(cell: Vector2i) -> void:
+	var unit: Unit = unit_at(cell)
+	var shape: Input.CursorShape = Input.CURSOR_ARROW
+	if armed or battle != null and unit != null and unit.alive() and unit.side == Unit.Team.HOSTILE:
+		shape = Input.CURSOR_CROSS
+	elif unit != null and not unit.is_hero or not map.object_at(cell).is_empty():
+		shape = Input.CURSOR_POINTING_HAND
+	Input.set_default_cursor_shape(shape)
 
 
 func _condition(unit: Unit) -> String:
@@ -477,7 +505,7 @@ func _key(code: Key) -> void:
 		KEY_I: "inventory", KEY_C: "character", KEY_R: "registry", KEY_S: "sneak", KEY_A: "combat",
 		KEY_ESCAPE: "menu", KEY_SPACE: "weapon", KEY_F: "mode", KEY_Q: "swap", KEY_L: "reload",
 		KEY_ENTER: "end_turn", KEY_KP_ENTER: "end_turn", KEY_F6: "quicksave", KEY_F7: "quickload", KEY_HOME: "center",
-		KEY_TAB: "next_enemy",
+		KEY_TAB: "next_enemy", KEY_F1: "help",
 	}
 	if actions.has(code):
 		_on_action(actions[code])
@@ -838,6 +866,8 @@ func _on_action(action: String) -> void:
 				var enemies: Array[Unit] = battle.enemies_of(hero)
 				_watched = (_watched + 1) % enemies.size()
 				view.center_on(Vector2(enemies[_watched].cell))
+		"help":
+			open_window(HelpWindow.new())
 		"center":
 			view.center_on(Vector2(hero.cell))
 
