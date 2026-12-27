@@ -527,9 +527,9 @@
   },
   "spatz": {
     "name": "SPATZ, Prunkgehäuse",
-    "hp": 105,
+    "hp": 89,
     "ap": 10,
-    "skill": 66,
+    "skill": 61,
     "weapon": "goldschnabel",
     "xp": 300,
     "machine": true,
@@ -1143,14 +1143,14 @@
   },
   "eberhard": {
     "name": "Eberhard",
-    "hp": 88,
+    "hp": 62,
     "ap": 8,
-    "skill": 60,
+    "skill": 54,
     "weapon": "hauer",
     "xp": 110,
     "perception": 6,
-    "evasion": 6,
-    "armor": {"block": 3, "absorb": 25},
+    "evasion": 5,
+    "armor": {"block": 2, "absorb": 15},
     "look": {"kind": "boar", "color": "#4a3a30", "size": 1.35},
     "dialog": "eberhard",
     "barks": ["Grunz. Schatz? Grunz."]
@@ -1182,7 +1182,7 @@
     "evasion": 8,
     "look": {"kind": "mower", "color": "#5f8f3a"},
     "loot": {"akku": 1},
-    "bursts": 9,
+    "explodes": 8,
     "barks": ["Rasen betreten verboten. Rasen wird jetzt betreten."]
   },
   "taucher": {
@@ -1333,6 +1333,21 @@
     "wanders": true,
     "loot": {"muni_schrot": 3, "pfandbon": 6},
     "barks": ["Der Fluss nimmt alles. Wir nehmen den Rest.", "Bayern beginnt dort, wo der Kaffee dünn wird."]
+  },
+  "kranzwerfer": {
+    "name": "Kranzwerfer",
+    "hp": 50,
+    "ap": 7,
+    "skill": 52,
+    "weapon": "kranzkanone",
+    "xp": 65,
+    "machine": true,
+    "perception": 6,
+    "evasion": 2,
+    "armor": {"block": 3, "absorb": 25},
+    "look": {"kind": "mortar", "color": "#54603f"},
+    "loot": {"schrott": 2, "akku": 2},
+    "barks": ["In stiller Anteilnahme. FEUER!", "Bitte Größe und Schleifentext angeben. Zu spät."]
   },
   "sprecher": {
     "name": "Der Sprecher",

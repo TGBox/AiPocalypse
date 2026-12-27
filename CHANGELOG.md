@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.135.0
+
+- 2026-12-27 (870338a): feat(data): Kranzwerfer, platzende MÃ¤hroboter und ein fairer SPATZ
+
 ## SemVer v0.134.0
 
-- 2026-12-27 (2cd817f): feat(ui): Verletzungen neben den Lebenspunkten zeigen
+- 2026-12-27 (391ff9c): feat(ui): Verletzungen neben den Lebenspunkten zeigen
 
 ## SemVer v0.133.0
 

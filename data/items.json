@@ -807,6 +807,23 @@
     "natural": true,
     "sound": "slice"
   },
+  "kranzkanone": {
+    "name": "Kranzkanone",
+    "type": "weapon",
+    "kind": "gun",
+    "min": 10,
+    "max": 18,
+    "ap": 5,
+    "range": 12,
+    "value": 0,
+    "grams": 0,
+    "icon": "shotgun",
+    "natural": true,
+    "magazine": 99,
+    "accuracy": -5,
+    "crit": 5,
+    "sound": "boom"
+  },
   "harpunenarm": {
     "name": "Harpunenarm",
     "type": "weapon",

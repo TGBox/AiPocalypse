@@ -3,7 +3,7 @@ extends RefCounted
 
 ## Pictures of the figures that live outside the city: boars, mowers, divers and the lady of the lake.
 
-const KINDS: Array[String] = ["boar", "mower", "diver", "nymph"]
+const KINDS: Array[String] = ["boar", "mower", "diver", "nymph", "mortar"]
 const TUSK: Color = Color(0.90, 0.86, 0.72)
 
 
@@ -13,6 +13,7 @@ static func draw(view: UnitView, kind: String, color: Color, time: float) -> voi
 		"mower": _draw_mower(view, color, time)
 		"diver": _draw_diver(view, color, time)
 		"nymph": _draw_nymph(view, color, time)
+		"mortar": _draw_mortar(view, color, time)
 
 
 static func _draw_boar(view: UnitView, color: Color, time: float) -> void:
@@ -78,6 +79,24 @@ static func _draw_diver(view: UnitView, color: Color, time: float) -> void:
 	for i: int in 3:
 		var rise: float = fmod(time * 14.0 + i * 11.0, 32.0)
 		view.draw_arc(helmet + Vector2(-9 * side + sin(rise * 0.4) * 2.0, -rise), 1.5, 0.0, TAU, 8, Color(0.7, 0.9, 1.0, 1.0 - rise / 32.0), 1.0)
+
+
+## Throws wreaths. The next one is already loaded.
+static func _draw_mortar(view: UnitView, color: Color, time: float) -> void:
+	var side: float = view.side()
+	Painter.box(view, Vector2(0, 2), Vector2(1.2, 1.0), 9, UnitView.DARK_METAL)
+	for i: int in 3:
+		view.draw_circle(Vector2(-13 + i * 9, 3 + i * 3), 4, Color(0.12, 0.12, 0.12))
+		view.draw_circle(Vector2(-13 + i * 9, 3 + i * 3), 1.5, color.lightened(0.2))
+	Painter.box(view, Vector2(0, -7), Vector2(0.8, 0.8), 14, color)
+	var root: Vector2 = Vector2(0, -20)
+	var mouth: Vector2 = root + Vector2((20 - view.strike * 7.0) * side, -13 + view.strike * 4.0)
+	Painter.limb(view, root, mouth, 9.0, color.darkened(0.25))
+	view.draw_arc(mouth, 7.0, 0.0, TAU, 14, Color(0.20, 0.42, 0.18), 3.0)
+	for i: int in 5:
+		view.draw_circle(mouth + Vector2.from_angle(TAU * i / 5.0 + time * 0.3) * 7.0, 1.2, Color(0.85, 0.25, 0.25) if i % 2 == 0 else Color(0.92, 0.90, 0.80))
+	view.draw_line(mouth + Vector2(2, 6), mouth + Vector2(4, 15 + sin(time * 2.0) * 2.0), Color(0.88, 0.85, 0.95), 2.0)
+	view.eye(Vector2(6 * side, -24), 2.5)
 
 
 ## A column of water that would like to be a woman.
