@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.23.0
+
+- 2026-12-27 (643605d): feat(ui): Bedienleiste mit Meldungen und Aktionspunkten bauen
+
 ## SemVer v0.22.0
 
-- 2026-12-27 (0475e34): feat(world): Karte mit Licht und altem 256-Farben-Bild zeigen
+- 2026-12-27 (e8a51d4): feat(world): Karte mit Licht und altem 256-Farben-Bild zeigen
 
 ## SemVer v0.21.0
 
