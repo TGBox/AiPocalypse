@@ -316,7 +316,7 @@ func refresh() -> void:
 	if hero == null or state == null:
 		return
 	var hero_turn: bool = battle != null and mode == Mode.COMBAT
-	bar.refresh(hero, state, attack_label(), battle != null, hero_turn, armed)
+	bar.refresh(hero, state, attack_label(), battle != null, hero_turn, armed, sneaking)
 	view.set_ambience(state.hour())
 	view.threats = battle.enemies_of(hero) if battle != null else ([] as Array[Unit])
 	for unit: Unit in units:
@@ -802,6 +802,7 @@ func _on_action(action: String) -> void:
 		"sneak":
 			sneaking = not sneaking
 			_show_sneaking()
+			refresh()
 			say("Du schleichst." if sneaking else "Du gehst wieder wie jemand, der noch lebt.")
 		"weapon":
 			armed = not armed

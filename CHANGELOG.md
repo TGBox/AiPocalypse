@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.71.0
+
+- 2026-12-27 (b798da1): feat(ui): Leiste mit Leben, Wasser, Stufe, TastenkÃ¼rzeln und ganzen Zeilen
+
 ## SemVer v0.70.0
 
-- 2026-12-27 (a3ef3f7): feat(ui): Anzeigebalken, TastenknÃ¶pfe und Regler im Blechlook
+- 2026-12-27 (6cd6535): feat(ui): Anzeigebalken, TastenknÃ¶pfe und Regler im Blechlook
 
 ## SemVer v0.69.0
 
