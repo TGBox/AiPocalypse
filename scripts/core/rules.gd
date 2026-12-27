@@ -48,6 +48,14 @@ const POINT_BLANK_BONUS: int = 5
 ## Below the best possible buying price, so nobody gets rich by trading in circles.
 const MAX_SELL_SHARE: float = 0.55
 
+## How merciful the enemies are: percent added to their aim, factors for damage and life.
+const DIFFICULTIES: Dictionary = {
+	"easy": {"name": "Gnädig", "text": "Gegner zielen, als täten sie es ungern. Für alle, die wegen der Geschichte hier sind.", "aim": -15, "damage": 0.65, "life": 0.8},
+	"normal": {"name": "Ulmer Durchschnitt", "text": "Fair. Man stirbt, aber man versteht hinterher, warum.", "aim": 0, "damage": 1.0, "life": 1.0},
+	"hard": {"name": "Schmerzhaft ehrlich", "text": "Gegner treffen besser, halten mehr aus und meinen es persönlich.", "aim": 8, "damage": 1.25, "life": 1.25},
+}
+const DEFAULT_DIFFICULTY: String = "normal"
+
 ## Body parts for called shots: chance penalty and critical bonus.
 const BODY_PARTS: Dictionary = {
 	"torso": {"penalty": 0, "crit": 5, "person": "Rumpf", "machine": "Gehäuse"},
@@ -111,6 +119,14 @@ static func hit_chance(skill: int, weapon: Dictionary, distance: int, evasion: i
 		if distance <= 1:
 			value += POINT_BLANK_BONUS
 	return clampi(value, MIN_CHANCE, MAX_CHANCE)
+
+
+## Makes an enemy tougher or weaker. Does nothing for people on the hero's side.
+static func toughen(unit: Unit, difficulty: String) -> void:
+	if unit.side == Unit.Team.PARTY:
+		return
+	unit.max_hp = maxi(1, roundi(unit.max_hp * float(DIFFICULTIES[difficulty]["life"])))
+	unit.hp = unit.max_hp
 
 
 static func damage_after_armor(rolled: int, armor: Dictionary) -> int:

@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.130.0
+
+- 2026-12-27 (3ccbdbb): feat(core): Werte und Auswahl fÃ¼r drei Schwierigkeitsgrade
+
 ## SemVer v0.129.0
 
-- 2026-12-27 (475b4d8): test(core): Begleiter, Vertrauen und Verarzten prÃ¼fen
+- 2026-12-27 (01e628a): test(core): Begleiter, Vertrauen und Verarzten prÃ¼fen
 - 2026-12-27 (43239ac): feat(ui): Notizbuchseite fÃ¼r Begleiter mit Vertrauen und Befehl
 
 ## SemVer v0.128.0
