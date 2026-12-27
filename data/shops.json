@@ -34,7 +34,8 @@
       "pruefgeraet": 1,
       "maultasche": 4,
       "wundspray": 4
-    }
+    },
+    "faction": "zunft"
   },
   "wirt": {
     "name": "Zum Schiefen Haus",
@@ -44,5 +45,38 @@
     "name": "Metzgerei Geydam Gnann",
     "stock": {"pfandbon": 90, "rotewurst": 8, "vesper": 8, "maultasche": 5, "hackbeil": 1}
   },
-  "lager": {"name": "Lager der Burg", "stock": {"pfandbon": 30, "wundspray": 3, "muni_klammern": 40, "vesper": 3}}
+  "lager": {"name": "Lager der Burg", "stock": {"pfandbon": 30, "wundspray": 3, "muni_klammern": 40, "vesper": 3}},
+  "biergarten": {
+    "name": "Resis Biergarten",
+    "faction": "freistaat",
+    "stock": {
+      "pfandbon": 110,
+      "most": 8,
+      "maultasche": 4,
+      "vesper": 6,
+      "wundspray": 4,
+      "kaffee": 3,
+      "muni_klammern": 50,
+      "muni_schrot": 14,
+      "zollgewehr": 1
+    }
+  },
+  "muehle": {
+    "name": "Blankmühle",
+    "stock": {"pfandbon": 60, "vesper": 9, "maultasche": 3, "wundspray": 3, "muni_naegel": 40, "buch_waffen": 1}
+  },
+  "kantine": {
+    "name": "Werkskantine",
+    "faction": "belegschaft",
+    "stock": {
+      "pfandbon": 130,
+      "kaffee": 6,
+      "akku": 14,
+      "muni_naegel": 60,
+      "muni_klammern": 40,
+      "wundspray": 5,
+      "laserpointer": 1,
+      "werkzeug": 1
+    }
+  }
 }

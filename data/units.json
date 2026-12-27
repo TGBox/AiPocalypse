@@ -165,7 +165,8 @@
       "robe": true
     },
     "dialog": "ohm",
-    "barks": ["Gezogen sei der Stecker.", "Bruder Volt ist gestern vom Turm gegangen. Er war immer schon ungeduldig."]
+    "barks": ["Gezogen sei der Stecker.", "Bruder Volt ist gestern vom Turm gegangen. Er war immer schon ungeduldig."],
+    "faction": "stecker"
   },
   "jordi": {
     "name": "Delegat Jordi",
@@ -232,7 +233,8 @@
     "armor": {"block": 2, "absorb": 20},
     "look": {"kind": "person", "coat": "#2f5163", "hat": "#1f2f3a", "skin": "#b9805c", "hair": "#c9b48a"},
     "dialog": "schachtel",
-    "barks": ["Fluss ist Fluss. Was drin schwimmt, gehört uns.", "Wer in die Donau fällt, zahlt Kurtaxe. Oder treibt."]
+    "barks": ["Fluss ist Fluss. Was drin schwimmt, gehört uns.", "Wer in die Donau fällt, zahlt Kurtaxe. Oder treibt."],
+    "faction": "zunft"
   },
   "berblinger": {
     "name": "Alba Berblinger",
@@ -844,7 +846,8 @@
     "flees": true,
     "barks": ["Brr! Diesmal war ich ganz knapp dran!", "Sechs Richtige! Unter Wasser!"],
     "wanders": true,
-    "dialog": "schorsch"
+    "dialog": "schorsch",
+    "faction": "zunft"
   },
   "egon": {
     "name": "Egon Rapp",
@@ -864,7 +867,8 @@
     "flees": true,
     "barks": ["Neun zu eins auf Flussmitte!", "Wer setzt auf den Haken? Der Haken ist Favorit!"],
     "wanders": true,
-    "dialog": "egon"
+    "dialog": "egon",
+    "faction": "zunft"
   },
   "traudl": {
     "name": "Traudl Bopp",
@@ -897,7 +901,8 @@
     "flees": false,
     "barks": ["Nicht antworten, habe ich gesagt.", "Er will wieder Salz."],
     "wanders": true,
-    "dialog": "watt"
+    "dialog": "watt",
+    "faction": "stecker"
   },
   "litze": {
     "name": "Novizin Litze",
@@ -910,7 +915,8 @@
     "flees": true,
     "barks": ["Das war mein Magen. Mein Magen piept.", "Gezogen sei der … Benno, nicht jetzt!"],
     "wanders": true,
-    "dialog": "litze"
+    "dialog": "litze",
+    "faction": "stecker"
   },
   "phase": {
     "name": "Bruder Phase",
@@ -931,7 +937,8 @@
     "flees": false,
     "barks": ["Aaaaaaaa. Und die Tenöre bitte liegen bleiben.", "Der Bass war heute sehr tief. Etwa zwei Meter."],
     "wanders": false,
-    "dialog": "phase"
+    "dialog": "phase",
+    "faction": "stecker"
   },
   "klemme": {
     "name": "Schwester Klemme",
@@ -955,7 +962,8 @@
       "Bitte einzeln fallen, ich komme mit dem Zählen nicht nach."
     ],
     "wanders": false,
-    "dialog": "klemme"
+    "dialog": "klemme",
+    "faction": "stecker"
   },
   "frau_lang": {
     "name": "Beate Lang",
@@ -995,5 +1003,351 @@
     "barks": ["Leon! Nein, nicht du. Du auch nicht.", "Ich nehme alles. Hauptsache, nicht mit L."],
     "wanders": false,
     "dialog": "leon"
+  },
+  "gruber": {
+    "name": "Zollhauptmann Gruber",
+    "hp": 44,
+    "ap": 7,
+    "skill": 60,
+    "weapon": "zollgewehr",
+    "xp": 60,
+    "perception": 7,
+    "evasion": 7,
+    "armor": {"block": 2, "absorb": 20},
+    "look": {
+      "kind": "person",
+      "coat": "#38567d",
+      "hat": "#22344c",
+      "skin": "#dcae8a",
+      "hair": "#8a5a2c",
+      "beard": true
+    },
+    "dialog": "gruber",
+    "faction": "freistaat",
+    "barks": ["Halt! Wer da? Und in welchem Zustand?", "Ab der dritten Leiche ist es gewerblich."]
+  },
+  "resi": {
+    "name": "Resi Obermaier",
+    "hp": 34,
+    "ap": 6,
+    "skill": 40,
+    "weapon": "fists",
+    "xp": 0,
+    "look": {"kind": "person", "coat": "#7a2f3a", "hat": "", "skin": "#dfb08c", "hair": "#c99a4a", "apron": true},
+    "dialog": "resi",
+    "faction": "freistaat",
+    "barks": ["Oans, zwoa, der ist schon steif!", "Der Stammtisch zahlt nicht mehr, aber er bröselt auch weniger."]
+  },
+  "zoellner": {
+    "name": "Zöllner",
+    "hp": 34,
+    "ap": 7,
+    "skill": 50,
+    "weapon": "zollgewehr",
+    "xp": 40,
+    "evasion": 7,
+    "armor": {"block": 1, "absorb": 20},
+    "look": {"kind": "person", "coat": "#3f5f8a", "hat": "#22344c", "skin": "#d8a982", "hair": "#4a3826"},
+    "faction": "freistaat",
+    "wanders": true,
+    "loot": {"muni_klammern": 10, "pfandbon": 6},
+    "barks": ["Mir san mir. Sonst ist auch keiner mehr da.", "Haben Sie etwas zu verzollen? Einen Onkel vielleicht?"]
+  },
+  "zoellnerin": {
+    "name": "Zöllnerin",
+    "hp": 32,
+    "ap": 8,
+    "skill": 52,
+    "weapon": "dienstpistole",
+    "xp": 40,
+    "evasion": 9,
+    "armor": {"block": 1, "absorb": 20},
+    "look": {"kind": "person", "coat": "#45658f", "hat": "", "skin": "#c98f69", "hair": "#2e241c"},
+    "faction": "freistaat",
+    "wanders": true,
+    "loot": {"muni_klammern": 12, "wundspray": 1},
+    "barks": [
+      "Die Hymne hat vier Strophen. Bei der dritten wird meistens geschossen.",
+      "Füße abtreten. Auch die losen."
+    ]
+  },
+  "hilde": {
+    "name": "Oma Hilde",
+    "hp": 30,
+    "ap": 7,
+    "skill": 66,
+    "weapon": "hildes_buechse",
+    "xp": 0,
+    "perception": 9,
+    "evasion": 6,
+    "armor": {"block": 1, "absorb": 15},
+    "look": {
+      "kind": "person",
+      "coat": "#6a7f5a",
+      "hat": "",
+      "skin": "#e0bfa4",
+      "hair": "#e8e4da",
+      "glasses": true,
+      "size": 0.92,
+      "hairdo": "bun"
+    },
+    "dialog": "hilde",
+    "barks": [
+      "Aufrecht gehen! Man sieht dich sonst nicht im Zielfernrohr!",
+      "Zu meiner Zeit hat man noch mit der Hand gestorben."
+    ]
+  },
+  "lau": {
+    "name": "LAU",
+    "hp": 60,
+    "ap": 6,
+    "skill": 30,
+    "weapon": "fists",
+    "xp": 0,
+    "machine": true,
+    "look": {"kind": "nymph", "color": "#3f9ec4"},
+    "dialog": "lau",
+    "barks": ["*blubbert traurig*", "Neunundzwanzig Meter tief. Und unten ist es auch nicht lustiger."]
+  },
+  "linus": {
+    "name": "Linus Lot",
+    "hp": 34,
+    "ap": 8,
+    "skill": 56,
+    "weapon": "nagelgewehr",
+    "xp": 0,
+    "perception": 7,
+    "evasion": 11,
+    "armor": {"block": 1, "absorb": 15},
+    "look": {"kind": "person", "coat": "#2f5f6f", "hat": "", "skin": "#d8a982", "hair": "#c07a2e", "goggles": true},
+    "dialog": "linus",
+    "barks": ["Oben gibt es zu viel Luft. Die ist doch gebraucht.", "Unter Wasser schreit wenigstens keiner."]
+  },
+  "hanna": {
+    "name": "Müllerin Hanna Blank",
+    "hp": 32,
+    "ap": 6,
+    "skill": 45,
+    "weapon": "hackbeil",
+    "xp": 0,
+    "look": {
+      "kind": "person",
+      "coat": "#d8cfba",
+      "hat": "#e4ded0",
+      "skin": "#d9a982",
+      "hair": "#7a4a2a",
+      "apron": true
+    },
+    "dialog": "hanna",
+    "barks": ["Er hat wieder am Tor gescharrt und „Schatz“ gesagt.", "Das Mehl ist von heute. Fragt nicht, wer."]
+  },
+  "eberhard": {
+    "name": "Eberhard",
+    "hp": 88,
+    "ap": 8,
+    "skill": 60,
+    "weapon": "hauer",
+    "xp": 110,
+    "perception": 6,
+    "evasion": 6,
+    "armor": {"block": 3, "absorb": 25},
+    "look": {"kind": "boar", "color": "#4a3a30", "size": 1.35},
+    "dialog": "eberhard",
+    "barks": ["Grunz. Schatz? Grunz."]
+  },
+  "keiler": {
+    "name": "Albkeiler",
+    "hp": 36,
+    "ap": 8,
+    "skill": 50,
+    "weapon": "hauer",
+    "xp": 40,
+    "perception": 5,
+    "evasion": 8,
+    "armor": {"block": 1, "absorb": 15},
+    "look": {"kind": "boar", "color": "#5a4636"},
+    "flees": true,
+    "loot": {"vesper": 1},
+    "barks": ["Grunz!"]
+  },
+  "maeher": {
+    "name": "Mähroboter",
+    "hp": 14,
+    "ap": 9,
+    "skill": 48,
+    "weapon": "maehmesser",
+    "xp": 28,
+    "machine": true,
+    "perception": 4,
+    "evasion": 8,
+    "look": {"kind": "mower", "color": "#5f8f3a"},
+    "loot": {"akku": 1},
+    "bursts": 9,
+    "barks": ["Rasen betreten verboten. Rasen wird jetzt betreten."]
+  },
+  "taucher": {
+    "name": "Tauchroboter",
+    "hp": 40,
+    "ap": 7,
+    "skill": 52,
+    "weapon": "harpunenarm",
+    "xp": 55,
+    "machine": true,
+    "perception": 6,
+    "evasion": 4,
+    "armor": {"block": 3, "absorb": 25},
+    "look": {"kind": "diver", "color": "#8a7434"},
+    "loot": {"muni_schrot": 2, "schrott": 1},
+    "barks": ["Blub. Atem anhalten. Dauerhaft."]
+  },
+  "knoll": {
+    "name": "Pförtner Knoll",
+    "hp": 26,
+    "ap": 6,
+    "skill": 35,
+    "weapon": "fists",
+    "xp": 0,
+    "look": {
+      "kind": "person",
+      "coat": "#4a4a55",
+      "hat": "#2c2c35",
+      "skin": "#d4b094",
+      "hair": "#d9d6cc",
+      "glasses": true
+    },
+    "dialog": "knoll",
+    "faction": "belegschaft",
+    "barks": [
+      "Guten Morgen! Guten Morgen! Guten Mor… ach, das ist eine Vogelscheuche.",
+      "Ohne Ausweis kommt hier keiner raus."
+    ]
+  },
+  "eisele": {
+    "name": "Schichtleiterin Eisele",
+    "hp": 40,
+    "ap": 7,
+    "skill": 52,
+    "weapon": "laserpointer",
+    "xp": 60,
+    "perception": 7,
+    "evasion": 8,
+    "armor": {"block": 1, "absorb": 20},
+    "look": {"kind": "person", "coat": "#c07a2e", "hat": "#e0b030", "skin": "#cf9d7d", "hair": "#3a2a20"},
+    "dialog": "eisele",
+    "faction": "belegschaft",
+    "barks": ["Wer umfällt, meldet sich vorher ab!", "Noch elf Minuten bis zur Pause. Wie immer."]
+  },
+  "werkschutz": {
+    "name": "Werkschutz",
+    "hp": 36,
+    "ap": 8,
+    "skill": 54,
+    "weapon": "dienstpistole",
+    "xp": 45,
+    "evasion": 8,
+    "armor": {"block": 2, "absorb": 20},
+    "look": {"kind": "person", "coat": "#3a3f46", "hat": "#c07a2e", "skin": "#d8a982", "hair": "#4a3826"},
+    "faction": "belegschaft",
+    "wanders": true,
+    "loot": {"muni_klammern": 14, "pfandbon": 7},
+    "barks": [
+      "Haben Sie einen Termin? Oder eine Todesursache?",
+      "Der Parkplatz ist nur für Mitarbeiter. Die da liegen, sind Mitarbeiter."
+    ]
+  },
+  "arbeiter": {
+    "name": "Frühschicht",
+    "hp": 26,
+    "ap": 6,
+    "skill": 34,
+    "weapon": "besen",
+    "xp": 20,
+    "wanders": true,
+    "look": {"kind": "person", "coat": "#5a7080", "hat": "#e0b030", "skin": "#d8a982", "hair": "#4a3826"},
+    "faction": "belegschaft",
+    "flees": true,
+    "loot": {"vesper": 1},
+    "barks": [
+      "Was wir hier bauen? Das weiß die Spätschicht.",
+      "Mein Opa hat gestempelt, mein Vater hat gestempelt, ich stemple für alle drei."
+    ]
+  },
+  "sieben": {
+    "name": "Siebener",
+    "hp": 74,
+    "ap": 7,
+    "skill": 56,
+    "weapon": "sargdeckel",
+    "xp": 0,
+    "machine": true,
+    "perception": 6,
+    "evasion": 3,
+    "armor": {"block": 4, "absorb": 30},
+    "look": {"kind": "walker", "color": "#5f6f5a"},
+    "dialog": "sieben",
+    "barks": [
+      "Ich trage. Das ist alles, was ich kann.",
+      "Vorsicht, Stufe. Verzeihung. Gewohnheit. Er spürt ja nichts."
+    ]
+  },
+  "steckerwache": {
+    "name": "Steckerzieher-Wache",
+    "hp": 36,
+    "ap": 7,
+    "skill": 50,
+    "weapon": "stromabnehmer",
+    "xp": 40,
+    "evasion": 7,
+    "armor": {"block": 1, "absorb": 15},
+    "look": {
+      "kind": "person",
+      "coat": "#4a4163",
+      "hat": "#8c7a3a",
+      "skin": "#d8a982",
+      "hair": "#4a3826",
+      "robe": true
+    },
+    "faction": "stecker",
+    "wanders": true,
+    "loot": {"pfandbon": 6, "akku": 1},
+    "barks": ["Ist das ein Akku in deiner Tasche?", "Es werde Nacht."]
+  },
+  "zunftwache": {
+    "name": "Zunftwache",
+    "hp": 36,
+    "ap": 7,
+    "skill": 52,
+    "weapon": "fristlose",
+    "xp": 40,
+    "evasion": 7,
+    "armor": {"block": 1, "absorb": 15},
+    "look": {
+      "kind": "person",
+      "coat": "#2f5163",
+      "hat": "#d0c79c",
+      "skin": "#c98f69",
+      "hair": "#3a2a20",
+      "beard": true
+    },
+    "faction": "zunft",
+    "wanders": true,
+    "loot": {"muni_schrot": 3, "pfandbon": 6},
+    "barks": ["Der Fluss nimmt alles. Wir nehmen den Rest.", "Bayern beginnt dort, wo der Kaffee dünn wird."]
+  },
+  "sprecher": {
+    "name": "Der Sprecher",
+    "hp": 70,
+    "ap": 8,
+    "skill": 58,
+    "weapon": "formularwerfer",
+    "xp": 110,
+    "machine": true,
+    "perception": 7,
+    "evasion": 4,
+    "armor": {"block": 3, "absorb": 25},
+    "look": {"kind": "desk", "color": "#8a8f98"},
+    "dialog": "vorstand",
+    "loot": {"akku": 6},
+    "barks": ["Ich fasse zusammen: Schweigen."]
   }
 }

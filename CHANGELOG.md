@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.116.0
+
+- 2026-12-27 (976d785): feat(data): Leute, Maschinen und LÃ¤den im Umland
+
 ## SemVer v0.115.0
 
-- 2026-12-27 (6bba592): feat(world): Keiler, MÃ¤hroboter, Tauchroboter und Wasserfrau zeichnen
+- 2026-12-27 (61ffa76): feat(world): Keiler, MÃ¤hroboter, Tauchroboter und Wasserfrau zeichnen
 
 ## SemVer v0.114.0
 
