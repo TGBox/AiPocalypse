@@ -1,0 +1,25 @@
+{
+  "_start": [
+    {"if": ["item:funkspruch"], "to": "leer"},
+    {"if": ["jordi_weiss"], "to": "leer"},
+    {"if": [], "to": "start"}
+  ],
+  "start": {
+    "text": "Das Gerät summt. Auf dem Regler sind Städte eingraviert: Wien, Budapest, Barcelona. Bei Barcelona blinkt ein Lämpchen: eine Nachricht gespeichert.",
+    "options": [
+      {"text": "Barcelona abhören.", "skill": "electronics", "min": 35, "to": "barca"},
+      {"text": "Die Fischer fragen, wie es geht.", "if": ["innung_erledigt"], "to": "barca"},
+      {"text": "Einen Bon für die Funkkasse, dann darf man.", "price": 8, "to": "barca"},
+      {"text": "Nicht anfassen."}
+    ]
+  },
+  "barca": {
+    "text": "Rauschen. Dann eine müde Stimme, aufgezeichnet 2094: „Torre a terra. Der Turm liegt. Alle wohlauf. Wer hat gewonnen?“ Danach siebenundzwanzig Sekunden lang jemand, der offensichtlich auf eine Antwort hofft.",
+    "do": ["item:funkspruch:1", "xp:50"],
+    "options": [{"text": "Mitschreiben."}]
+  },
+  "leer": {
+    "text": "Rauschen in mehreren Sprachen. Irgendwo in Wien spielt jemand Akkordeon.",
+    "options": [{"text": "Ausschalten."}]
+  }
+}

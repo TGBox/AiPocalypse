@@ -1,0 +1,113 @@
+{
+  "name": "Ulmer Münster, Mittelschiff",
+  "floor": "stone",
+  "tint": "#a58fc0",
+  "music": "orgel",
+  "floors": [],
+  "entries": {"portal": [14, 39]},
+  "exits": [],
+  "objects": [
+    {
+      "id": "altar",
+      "at": [13, 4],
+      "prop": "altar",
+      "name": "Hochaltar der Steckerzieher",
+      "text": "Ein Altar aus Serverschränken, alle Kabel sauber abgeschnitten und zu Zöpfen geflochten. Auf dem Tuch liegt der Stecker.",
+      "dialog": "altar"
+    },
+    {
+      "id": "treppe",
+      "at": [24, 38],
+      "prop": "stairs",
+      "name": "Turmtreppe",
+      "text": "768 Stufen. Auf der ersten steht: „Es sind nur noch 767.“",
+      "dialog": "turm"
+    },
+    {
+      "id": "opferstock",
+      "at": [3, 38],
+      "prop": "chest",
+      "name": "Opferstock",
+      "text": "Für Batterien. Sie werden hier abgegeben, nicht benutzt.",
+      "loot": {"akku": 5, "pfandbon": 14},
+      "lock": {"skill": "mechanics", "min": 55, "text": "Drei Schlösser und ein strafender Blick aus dem Fenster."},
+      "karma": -3
+    },
+    {
+      "id": "chorgestuehl",
+      "at": [4, 5],
+      "prop": "shelf",
+      "name": "Chorgestühl",
+      "text": "Geschnitzte Köpfe von Philosophen. Einer schaut, als hätte er es kommen sehen.",
+      "once": ["xp:15"],
+      "once_text": "Hinter Cicero klemmt ein alter Schaltplan der Innenstadt. Unter dem Stadthaus ist ein Raum eingezeichnet, den es laut Legende nicht gibt."
+    },
+    {
+      "id": "spatzfigur",
+      "at": [21, 9],
+      "prop": "plinth",
+      "name": "Leerer Sockel",
+      "text": "„Der Ulmer Spatz.“ Die Figur fehlt. Im Staub liegen Schraubenspuren und eine Quittung der Längsdenker AG."
+    },
+    {
+      "id": "portal_innen",
+      "at": [14, 41],
+      "prop": "portal",
+      "name": "Hauptportal",
+      "text": "Nach draußen, zu den Ungläubigen und den Bratkartoffeln.",
+      "exit": {"map": "platz", "entry": "muenster"}
+    }
+  ],
+  "units": [
+    {"id": "ohm0", "type": "ohm", "at": [14, 7]},
+    {"id": "moench0", "type": "moench", "at": [11, 10]},
+    {"id": "moench1", "type": "moench", "at": [4, 20]},
+    {"id": "moench2", "type": "moench", "at": [22, 24]},
+    {"id": "moench3", "type": "moench", "at": [13, 30]},
+    {"id": "jordi0", "type": "jordi", "at": [24, 33]}
+  ],
+  "rows": [
+    "GGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "G..........................G",
+    "G..........................G",
+    "G.........g......g.........G",
+    "G..........................G",
+    "G........g........g........G",
+    "G......P............P......G",
+    "G..........................G",
+    "G..........................G",
+    "G..........................G",
+    "G..........................G",
+    "G......P............P......G",
+    "G...g..................g...G",
+    "G..........................G",
+    "G........ppp....ppp........G",
+    "G..........................G",
+    "G......P............P......G",
+    "G........ppp....ppp........G",
+    "G..........................G",
+    "G..........................G",
+    "G........ppp....ppp........G",
+    "G......P............P......G",
+    "G..........................G",
+    "G........ppp....ppp........G",
+    "G..........................G",
+    "G..........................G",
+    "G......P.ppp....ppp.P......G",
+    "G..........................G",
+    "G...g..................g...G",
+    "G........ppp....ppp........G",
+    "G..........................G",
+    "G......P............P......G",
+    "G........ppp....ppp........G",
+    "G..........................G",
+    "G..........................G",
+    "G..........................G",
+    "G.cc.......................G",
+    "G..........................G",
+    "G..........................G",
+    "G..........................G",
+    "G..........................G",
+    "GGGGGGGGGGGGGG.GGGGGGGGGGGGG"
+  ]
+}

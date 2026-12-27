@@ -1,0 +1,20 @@
+{
+  "_start": [{"if": ["item:spitze"], "to": "weg"}, {"if": ["mast_ab"], "to": "weg"}, {"if": [], "to": "start"}],
+  "start": {
+    "text": "Auf dem Dach steht ein Fahnenmast und klappert im Wind. Dreizehn Meter Teleskoprohr, vier Schrauben, keine Zeugen außer der Wand.",
+    "options": [
+      {"text": "Abschrauben.", "skill": "mechanics", "min": 35, "to": "ab"},
+      {"text": "Umwerfen und dann schrauben.", "if": ["attribute:strength:6"], "to": "ab"},
+      {"text": "Die Aussicht reicht mir."}
+    ]
+  },
+  "ab": {
+    "text": "Vier Schrauben später gehört dir der hässlichste Mast der Stadt. Unten meldet eine Stimme freundlich: „Dachschaden erfasst. Bitte warten.“",
+    "do": ["item:spitze:1", "flag:mast_ab", "xp:50", "time:40"],
+    "options": [{"text": "Schnell weg."}]
+  },
+  "weg": {
+    "text": "Vier Löcher im Dach. Es regnet hinein, wenn es regnet.",
+    "options": [{"text": "Wieder hinunter."}]
+  }
+}

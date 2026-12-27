@@ -1,0 +1,45 @@
+{
+  "_start": [
+    {"if": ["quest:praktikum:done"], "to": "fertig"},
+    {"if": ["item:namensurkunde"], "to": "urkunde"},
+    {"if": ["quest:praktikum:active"], "to": "warten"},
+    {"if": [], "to": "start"}
+  ],
+  "start": {
+    "text": "Die junge Person hält ein Klemmbrett ohne Papier. „Guten Tag. Ich bin Praktikum.“",
+    "options": [{"text": "Und wie heißt du?", "to": "name"}, {"text": "Weitermachen."}]
+  },
+  "name": {
+    "text": "„Praktikum. Seit elf Jahren. Vorher hieß ich ‚Du da‘. Ein Name muss beantragt werden, und Anträge darf ich erst nach dem Praktikum stellen.“\n\n„Im Rathaus soll es eine Registratur für Namen geben. Man sagt, da liegen welche, die nie abgeholt wurden.“",
+    "options": [
+      {"text": "Ich bringe dir einen mit.", "do": ["quest:praktikum:active", "karma:1"]},
+      {"text": "Klingt nach einem Problem fürs zwölfte Jahr.", "do": ["karma:-1"]}
+    ]
+  },
+  "warten": {
+    "text": "„Ich hab schon geübt, mich vorzustellen.“ Streckt die Hand aus. „Guten Tag, ich bin.“ Pause. „So weit bin ich.“",
+    "options": [{"text": "Bald."}]
+  },
+  "urkunde": {
+    "text": "Praktikum nimmt die Urkunde mit beiden Händen. Eine Zeile ist frei. „Da kann alles stehen?“",
+    "options": [
+      {"text": "Nimm einen, der dir gefällt.", "to": "selbst"},
+      {"text": "Schreib „Hoffnung“.", "do": ["flag:name_hoffnung"], "to": "gewaehlt"},
+      {"text": "Schreib „Leitung“. Mal sehen, was passiert.", "do": ["flag:name_leitung"], "to": "gewaehlt"}
+    ]
+  },
+  "selbst": {
+    "text": "Die Person denkt lange nach. Sehr lange. Dann schreibt sie, die Zunge zwischen den Zähnen: Maja.",
+    "do": ["flag:name_selbst"],
+    "options": [{"text": "Freut mich, Maja.", "to": "gewaehlt"}]
+  },
+  "gewaehlt": {
+    "text": "Es wird sehr still im Hof. Dann ruft jemand den neuen Namen, nur um zu hören, wie er klingt, und jemand anderes ruft ihn zurück.\n\n„Hier“, sagt die Person mit dem Namen. „Hier bin ich.“ Sie nimmt das alte Schild ab und schenkt es dir. „Das brauch ich nicht mehr.“",
+    "do": ["item:namensurkunde:-1", "quest:praktikum:done", "xp:80", "karma:5"],
+    "options": [{"text": "Mach was draus.", "do": ["item:namensschild:1"]}]
+  },
+  "fertig": {
+    "text": "„Guten Tag! Ich bin“, sagt die Person und strahlt, „jemand.“ Auf dem Klemmbrett liegt jetzt Papier.",
+    "options": [{"text": "Guten Tag."}]
+  }
+}

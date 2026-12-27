@@ -1,0 +1,151 @@
+{
+  "name": "Wilhelmsburg, Innenhof",
+  "floor": "slab",
+  "tint": "#c9b48c",
+  "music": "burg",
+  "floors": [{"rect": [1, 1, 11, 9], "kind": "wood"}, {"rect": [17, 1, 16, 8], "kind": "wood"}],
+  "entries": {"start": [7, 5], "stollen": [30, 23], "tor": [19, 24], "bett": [28, 6]},
+  "exits": [],
+  "objects": [
+    {
+      "id": "tuer_direktion",
+      "at": [11, 5],
+      "prop": "door",
+      "name": "Tür zur Direktion",
+      "text": "„Bitte anklopfen. Bitte nicht zu oft.“"
+    },
+    {
+      "id": "aushang",
+      "at": [8, 8],
+      "prop": "board",
+      "name": "Aushang",
+      "text": "„Wasserstand: ausreichend. Nachfragen: nicht ausreichend begründet.“ Jemand hat ein Fragezeichen dahinter geritzt. Mit einem Messer."
+    },
+    {
+      "id": "aktenschrank",
+      "at": [2, 2],
+      "prop": "locker",
+      "name": "Aktenschrank",
+      "text": "Ordner von 2071 bis heute. Der von heute ist dünner.",
+      "loot": {"pfandbon": 12, "kaffee": 1}
+    },
+    {
+      "id": "tuer_pumpe",
+      "at": [12, 16],
+      "prop": "door",
+      "name": "Tür zur Pumpenkammer",
+      "text": "Dahinter hustet etwas. Beide."
+    },
+    {
+      "id": "pumpe",
+      "at": [4, 16],
+      "prop": "pump",
+      "name": "Pumpe Nummer drei",
+      "text": "Nummer eins und zwei sind jetzt Ersatzteile. Das Manometer zeigt auf ein handgemaltes Feld: „Abwarten“.",
+      "dialog": "pumpe"
+    },
+    {
+      "id": "tuer_kasematte",
+      "at": [20, 8],
+      "prop": "door",
+      "name": "Tür zur Wohnkasematte",
+      "text": "Eine Tür. Sie weiß, was sie will."
+    },
+    {
+      "id": "bett",
+      "at": [29, 5],
+      "prop": "bed",
+      "name": "Dein Bett",
+      "text": "Strohsack, Wolldecke, eine Delle in deiner Form. Der einzige Ort, der dich vermisst.",
+      "dialog": "bett"
+    },
+    {
+      "id": "spind",
+      "at": [31, 6],
+      "prop": "locker",
+      "name": "Dein Spind",
+      "text": "Innen klebt eine Postkarte: „Grüße aus Barcelona“. Du kennst niemanden in Barcelona.",
+      "loot": {"vesper": 1, "wundspray": 1, "pfandbon": 6}
+    },
+    {
+      "id": "brunnen",
+      "at": [21, 15],
+      "prop": "fountain",
+      "name": "Brunnen",
+      "text": "Trocken. Am Grund liegen Münzen und ein Wunsch in Druckbuchstaben: „WASSER“."
+    },
+    {
+      "id": "tuer_lager",
+      "at": [25, 15],
+      "prop": "door",
+      "name": "Tür zum Lager",
+      "text": "Eine Tür. Sie weiß, was sie will."
+    },
+    {
+      "id": "lagerkiste",
+      "at": [31, 17],
+      "prop": "chest",
+      "name": "Lagerausgabe",
+      "text": "Selbstbedienung mit Unterschrift. Die letzte Unterschrift ist ein Kreuz und ein Fettfleck.",
+      "dialog": "lager"
+    },
+    {
+      "id": "stollentuer",
+      "at": [30, 22],
+      "prop": "hatch",
+      "name": "Einstieg in den Fluchtstollen",
+      "text": "Eine Eisentür im Boden. „Nur im Fluchtfall. Flucht bitte vorher anmelden.“",
+      "exit": {"map": "stollen", "entry": "burg"}
+    },
+    {
+      "id": "tor",
+      "at": [19, 26],
+      "prop": "gate",
+      "name": "Das Tor",
+      "text": "Zwei Tonnen Eisen, ein Riegel, eine Kerstin.",
+      "dialog": "tor",
+      "solid": true,
+      "opaque": false
+    }
+  ],
+  "units": [
+    {"id": "schaeuffele0", "type": "schaeuffele", "at": [3, 5], "facing": 0},
+    {"id": "maier0", "type": "maier", "at": [6, 17]},
+    {"id": "bewohner0", "type": "bewohner", "at": [22, 4]},
+    {"id": "bewohnerin0", "type": "bewohnerin", "at": [27, 5]},
+    {"id": "praktikum0", "type": "praktikum", "at": [17, 14]},
+    {"id": "bewohner1", "type": "bewohner", "at": [19, 20]},
+    {"id": "bewohnerin1", "type": "bewohnerin", "at": [15, 22]},
+    {"id": "kerstin0", "type": "kerstin", "at": [20, 24]}
+  ],
+  "rows": [
+    "##################################",
+    "############.....#################",
+    "##....k....#.....#.B..B..B..B..B##",
+    "##..n......#...b.#..............##",
+    "##..n.s....#...b.#..............##",
+    "##..n.s..........#.....stts.....##",
+    "##.........#.....#..............##",
+    "##.........#.....#..............##",
+    "##kk.......#.....###.#############",
+    "############.....................#",
+    "#.............L..................#",
+    "#........................#########",
+    "#############.........ww.#.kkk..##",
+    "##bb........#..........w.#......##",
+    "##b.....t...#............#.....k##",
+    "##..........#...................##",
+    "##.......................#......##",
+    "##..........#.....T......#......##",
+    "##..........#............#########",
+    "##..........#....................#",
+    "##.......bb.#.............L......#",
+    "#############....................#",
+    "#................................#",
+    "#................................#",
+    "#..ww.........cc................c#",
+    "#...w...w.....c.xx...xx.....cc...#",
+    "#.................#.#............#",
+    "##################################"
+  ]
+}

@@ -1,0 +1,174 @@
+class_name UiKit
+extends RefCounted
+
+## Shared look of all panels: rusty sheet metal, green monitors, stamped labels.
+
+const GREEN: Color = Color(0.42, 1.0, 0.50)
+const GREEN_DIM: Color = Color(0.24, 0.58, 0.29)
+const AMBER: Color = Color(1.0, 0.74, 0.28)
+const RED: Color = Color(1.0, 0.36, 0.24)
+const PAPER: Color = Color(0.86, 0.80, 0.64)
+const METAL: Color = Color(0.29, 0.25, 0.20)
+const METAL_LIGHT: Color = Color(0.45, 0.39, 0.30)
+const METAL_DARK: Color = Color(0.13, 0.11, 0.09)
+const SCREEN: Color = Color(0.025, 0.075, 0.035)
+const TEXT_SIZE: int = 23
+
+static var _body: Font = null
+static var _head: Font = null
+
+
+static func body_font() -> Font:
+	if _body == null:
+		_body = load("res://assets/fonts/VT323-Regular.ttf")
+	return _body
+
+
+static func head_font() -> Font:
+	if _head == null:
+		_head = load("res://assets/fonts/Staatliches-Regular.ttf")
+	return _head
+
+
+static func box(fill: Color, light: Color, width: int = 2, margin: int = 10) -> StyleBoxFlat:
+	var style: StyleBoxFlat = StyleBoxFlat.new()
+	style.bg_color = fill
+	style.border_color = light
+	style.set_border_width_all(width)
+	style.set_content_margin_all(margin)
+	style.anti_aliasing = false
+	return style
+
+
+static func metal_box(margin: int = 14) -> StyleBoxFlat:
+	var style: StyleBoxFlat = box(METAL, METAL_LIGHT, 3, margin)
+	style.shadow_color = Color(0, 0, 0, 0.55)
+	style.shadow_size = 8
+	return style
+
+
+static func screen_box(margin: int = 12) -> StyleBoxFlat:
+	return box(SCREEN, METAL_DARK, 3, margin)
+
+
+static func theme() -> Theme:
+	var out: Theme = Theme.new()
+	out.default_font = body_font()
+	out.default_font_size = TEXT_SIZE
+	out.set_stylebox("panel", "PanelContainer", metal_box())
+	out.set_color("font_color", "Label", GREEN)
+	out.set_color("default_color", "RichTextLabel", GREEN)
+	out.set_stylebox("normal", "Button", box(Color(0.38, 0.32, 0.24), METAL_LIGHT, 2, 7))
+	out.set_stylebox("hover", "Button", box(Color(0.50, 0.41, 0.28), AMBER, 2, 7))
+	out.set_stylebox("pressed", "Button", box(Color(0.22, 0.18, 0.13), METAL_DARK, 2, 7))
+	out.set_stylebox("disabled", "Button", box(Color(0.22, 0.20, 0.17), METAL_DARK, 2, 7))
+	out.set_stylebox("focus", "Button", box(Color(0, 0, 0, 0), AMBER, 2, 7))
+	out.set_color("font_color", "Button", Color(0.96, 0.86, 0.62))
+	out.set_color("font_hover_color", "Button", Color(1.0, 0.95, 0.80))
+	out.set_color("font_disabled_color", "Button", Color(0.48, 0.44, 0.37))
+	out.set_font("font", "Button", head_font())
+	out.set_font_size("font_size", "Button", 20)
+	out.set_stylebox("normal", "LineEdit", screen_box(6))
+	out.set_stylebox("focus", "LineEdit", box(SCREEN, GREEN_DIM, 3, 6))
+	out.set_color("font_color", "LineEdit", GREEN)
+	out.set_color("caret_color", "LineEdit", GREEN)
+	out.set_stylebox("panel", "TooltipPanel", box(Color(0.05, 0.05, 0.04), AMBER, 1, 8))
+	out.set_color("font_color", "TooltipLabel", PAPER)
+	return out
+
+
+static func label(text: String, size: int = TEXT_SIZE, color: Color = GREEN) -> Label:
+	var out: Label = Label.new()
+	out.text = text
+	out.add_theme_font_size_override("font_size", size)
+	out.add_theme_color_override("font_color", color)
+	return out
+
+
+static func wrapped(text: String, size: int = TEXT_SIZE, color: Color = GREEN) -> Label:
+	var out: Label = label(text, size, color)
+	out.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	out.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	return out
+
+
+static func headline(text: String, size: int = 28, color: Color = AMBER) -> Label:
+	var out: Label = label(text, size, color)
+	out.add_theme_font_override("font", head_font())
+	return out
+
+
+static func button(text: String, action: Callable, tooltip: String = "") -> Button:
+	var out: Button = Button.new()
+	out.text = text
+	out.tooltip_text = tooltip
+	out.focus_mode = Control.FOCUS_NONE
+	out.pressed.connect(func() -> void: AudioManager.play("click"))
+	out.pressed.connect(action)
+	return out
+
+
+## Text line on a monitor that lights up below the mouse.
+static func screen_button(text: String, action: Callable, color: Color = GREEN, size: int = TEXT_SIZE) -> Button:
+	var out: Button = button(text, action)
+	out.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	out.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	out.add_theme_font_override("font", body_font())
+	out.add_theme_font_size_override("font_size", size)
+	out.add_theme_color_override("font_color", color)
+	out.add_theme_color_override("font_hover_color", AMBER)
+	out.add_theme_color_override("font_disabled_color", GREEN_DIM.darkened(0.2))
+	for state: String in ["normal", "pressed", "disabled", "focus"]:
+		out.add_theme_stylebox_override(state, box(Color(0, 0, 0, 0), Color(0, 0, 0, 0), 0, 3))
+	out.add_theme_stylebox_override("hover", box(Color(0.10, 0.25, 0.12), Color(0, 0, 0, 0), 0, 3))
+	return out
+
+
+static func panel(style: StyleBox) -> PanelContainer:
+	var out: PanelContainer = PanelContainer.new()
+	out.add_theme_stylebox_override("panel", style)
+	return out
+
+
+static func column(gap: int = 6) -> VBoxContainer:
+	var out: VBoxContainer = VBoxContainer.new()
+	out.add_theme_constant_override("separation", gap)
+	return out
+
+
+static func row(gap: int = 8) -> HBoxContainer:
+	var out: HBoxContainer = HBoxContainer.new()
+	out.add_theme_constant_override("separation", gap)
+	return out
+
+
+static func scroll(content: Control) -> ScrollContainer:
+	var out: ScrollContainer = ScrollContainer.new()
+	out.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	out.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	out.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	out.add_child(content)
+	return out
+
+
+static func clear(node: Node) -> void:
+	for child: Node in node.get_children():
+		node.remove_child(child)
+		child.queue_free()
+
+
+## Rust stains and rivets for large metal surfaces.
+static func draw_metal(item: CanvasItem, area: Rect2) -> void:
+	item.draw_rect(area, METAL)
+	for i: int in 150:
+		var spot: Vector2 = Vector2(Painter.noise(Vector2i(i, 1)) * area.size.x, Painter.noise(Vector2i(i, 2)) * area.size.y)
+		var size: Vector2 = Vector2(4.0 + Painter.noise(Vector2i(i, 3)) * 70.0, 1.0 + Painter.noise(Vector2i(i, 4)) * 3.0)
+		var color: Color = Color(0.50, 0.27, 0.12, 0.16) if i % 3 == 0 else Color(0.0, 0.0, 0.0, 0.12)
+		item.draw_rect(Rect2(area.position + spot, size).intersection(area), color)
+	item.draw_rect(Rect2(area.position, Vector2(area.size.x, 3)), METAL_LIGHT)
+	item.draw_rect(Rect2(area.position + Vector2(0, area.size.y - 3), Vector2(area.size.x, 3)), METAL_DARK)
+	for x: float in [10.0, area.size.x - 10.0]:
+		for y: float in [12.0, area.size.y - 12.0]:
+			item.draw_circle(area.position + Vector2(x, y), 4, METAL_DARK)
+			item.draw_circle(area.position + Vector2(x - 1, y - 1), 3, METAL_LIGHT)

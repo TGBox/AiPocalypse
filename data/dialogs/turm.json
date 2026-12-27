@@ -1,0 +1,53 @@
+{
+  "_start": [{"if": ["turm_fertig"], "to": "oben"}, {"if": [], "to": "start"}],
+  "start": {
+    "text": "Die Treppe schraubt sich ins Dunkle. Von oben kommt Wind und ein Geruch nach Taube.",
+    "options": [
+      {
+        "text": "Mit dem Fahnenmast hinaufsteigen.",
+        "if": ["item:spitze", "quest:turm:active"],
+        "to": "aufstieg"
+      },
+      {
+        "text": "Hinaufsteigen und die Aussicht ansehen.",
+        "if": ["!aussicht"],
+        "do": ["flag:aussicht", "time:90", "xp:30"],
+        "to": "aussicht"
+      },
+      {"text": "Unten bleiben."}
+    ]
+  },
+  "aussicht": {
+    "text": "Nach 768 Stufen siehst du alles: die Donau, die Burg, das Donautal mit seinen dunklen Hallen, und ganz weit weg die Alpen. Die Alpen haben von alldem nichts mitbekommen. Du beneidest sie ein bisschen.",
+    "options": [{"text": "Hinunter. Es sind wieder 768."}]
+  },
+  "aufstieg": {
+    "text": "Mit dreizehn Metern Mast über der Schulter, durch eine Wendeltreppe. Bei Stufe 300 verfluchst du die Gotik, bei Stufe 500 die Geometrie. Oben pfeift der Wind, und der Turmstumpf hat ein Gewinde. Ausgerechnet das falsche.",
+    "do": ["time:150"],
+    "options": [
+      {
+        "text": "Den Mast mit Gewalt und Draht befestigen.",
+        "skill": "mechanics",
+        "min": 40,
+        "to": "geschafft"
+      },
+      {"text": "Mit dem ganzen Gewicht dagegenstemmen.", "if": ["attribute:strength:7"], "to": "geschafft"},
+      {
+        "text": "Einem Mönch die Verantwortung erklären und ihn schrauben lassen.",
+        "skill": "office",
+        "min": 45,
+        "to": "geschafft"
+      },
+      {"text": "Wieder runter. Ohne Worte."}
+    ]
+  },
+  "geschafft": {
+    "text": "Der Mast steht. Oben daran flattert deine Warnweste, bis du sie wieder einsteckst. Einhunderteinundsiebzig, einhundertzweiundsiebzig, einhundertdreiundsiebzig. Unten hört man eine Maschine „Merda!“ rufen und dann, fair wie sie ist, klatschen.",
+    "do": ["item:spitze:-1", "flag:turm_fertig", "flag:turm_mast", "xp:120", "karma:2"],
+    "options": [{"text": "Der höchste Kirchturm der Welt."}]
+  },
+  "oben": {
+    "text": "Oben steht jetzt der höchste Kirchturm der Welt. Die Stufen sind trotzdem dieselben.",
+    "options": [{"text": "Unten bleiben."}]
+  }
+}

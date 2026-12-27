@@ -1,0 +1,75 @@
+{
+  "_start": [
+    {"if": ["turm_fertig"], "to": "fertig"},
+    {"if": ["jordi_weiss"], "to": "trauer"},
+    {"if": ["quest:turm:active"], "to": "start"},
+    {"if": [], "to": "vorher"}
+  ],
+  "vorher": {
+    "text": "Ein roter Apparat mit Maßband winkt. „Bon dia! Delegat Jordi, Messabteilung Barcelona. Ich darf leider mit niemandem sprechen, der den Turm schön findet.“",
+    "options": [{"text": "Ich finde ihn ganz okay."}]
+  },
+  "start": {
+    "text": "„Bon dia! Heute Morgen einhundertsechzig Komma eins. Barcelona: einhundertzweiundsiebzig Komma fünf. Ich sage das nicht aus Bosheit. Ich sage es dreimal täglich.“",
+    "options": [
+      {"text": "Wann haben Sie zuletzt von Barcelona gehört?", "to": "funk"},
+      {"text": "Ihr Maßband ist verstellt.", "skill": "mechanics", "min": 60, "to": "band"},
+      {"text": "Und wenn der Turm höher wäre?", "to": "hoeher"},
+      {"text": "Wir könnten Sie auch abschalten.", "to": "drohung"},
+      {"text": "Adéu."}
+    ]
+  },
+  "funk": {
+    "text": "„Im Jahr 2090. Man schrieb: ‚Bleib dort, bis du abgelöst wirst.‘“ Sein Maßband rollt sich ein. „Die Ablösung hat vermutlich Verspätung.“",
+    "options": [
+      {"text": "Lesen Sie das hier.", "if": ["item:funkspruch"], "to": "nachricht"},
+      {
+        "text": "Achtundfünfzig Jahre, Jordi. Niemand kommt.",
+        "skill": "speech",
+        "min": 60,
+        "to": "nachricht2"
+      },
+      {"text": "Bestimmt."}
+    ]
+  },
+  "nachricht": {
+    "text": "Er liest das Funkprotokoll. Dann liest er es noch einmal, langsamer, als könnte das helfen. „‚Turm liegt. Alle wohlauf. Wer hat gewonnen?‘“",
+    "do": ["flag:jordi_weiss", "xp:80"],
+    "options": [{"text": "Es tut mir leid.", "to": "trauer"}]
+  },
+  "nachricht2": {
+    "text": "Das Maßband hängt schlaff herunter. „Wissen Sie, ich habe es berechnet. 2101 schon. Aber solange ich messe, gibt es jemanden, für den ich messe.“",
+    "do": ["flag:jordi_weiss", "xp:80"],
+    "options": [{"text": "Es tut mir leid.", "to": "trauer"}]
+  },
+  "trauer": {
+    "text": "„Dann ist einhundertsechzig Komma eins“, sagt Jordi leise, „der höchste Kirchturm der Welt.“ Er stempelt ein Formular und hält es lange fest. „Glückwunsch, Ulm. Es war ein schönes Rennen.“",
+    "options": [
+      {
+        "text": "Sie können hierbleiben, Jordi.",
+        "do": ["flag:turm_fertig", "flag:jordi_bleibt", "karma:4", "xp:40"]
+      },
+      {"text": "Danke für das Formular.", "do": ["flag:turm_fertig"]}
+    ]
+  },
+  "band": {
+    "text": "Du drehst eine Schraube und erklärst, dass es thermische Ausdehnung sei. Jordi misst nach. Einhundertsiebenundsiebzig. Er misst noch einmal. Einhundertneunundsiebzig. „Er wächst“, flüstert er. „Er WÄCHST.“",
+    "do": ["flag:turm_fertig", "flag:turm_betrug", "xp:60", "karma:-1"],
+    "options": [{"text": "Ein Wunder."}]
+  },
+  "hoeher": {
+    "text": "„Höher als hundertzweiundsiebzigfünf? Dann müsste ich es bestätigen. Ich bin Delegat, kein Unmensch.“",
+    "options": [{"text": "Gut zu wissen."}]
+  },
+  "drohung": {
+    "text": "„Das haben vor Ihnen schon elf Personen gesagt. Neun davon haben mir danach Weihnachtskarten geschrieben.“ Er legt den Kopf schief. „Zwei nicht.“",
+    "options": [
+      {"text": "War nur ein Gedanke."},
+      {"text": "Ich schreibe keine Karten.", "do": ["fight:jordi", "karma:-3"]}
+    ]
+  },
+  "fertig": {
+    "text": "„Einen guten Tag, Rekordhalter.“ Er misst jetzt die Fenster. „Nur für mich.“",
+    "options": [{"text": "Weitermessen."}]
+  }
+}

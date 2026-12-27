@@ -1,0 +1,135 @@
+{
+  "wasser": {
+    "title": "Wasser für die Burg",
+    "notes": [
+      {
+        "text": "Direktorin Schäuffele schickt dich in die Innenstadt. SPATZ führt die Burg als vollständig abgeschrieben und hat das Wasser gesperrt. Nur eine Lebensbescheinigung für alle zweihundert Bewohner hilft. Das Rathaus stellt sie aus. Angeblich."
+      },
+      {
+        "if": ["item:antrag"],
+        "text": "Du hast den Antrag. Es fehlen zwei Siegel von zwei unabhängigen Lebenden: das des Münsters und das der Fischerzunft."
+      },
+      {
+        "if": ["item:antrag", "item:siegel_muenster"],
+        "text": "Antrag und Münstersiegel hast du. Fehlt das Zunftsiegel aus dem Fischerviertel."
+      },
+      {
+        "if": ["item:antrag", "item:siegel_zunft"],
+        "text": "Antrag und Zunftsiegel hast du. Fehlt das Siegel der Steckerzieher im Münster."
+      },
+      {
+        "if": ["item:antrag", "item:siegel_zunft", "item:siegel_muenster"],
+        "text": "Alles beisammen. Zurück ins Rathaus, abstempeln lassen."
+      },
+      {
+        "if": ["item:bescheinigung"],
+        "text": "Die Burg lebt, amtlich. Reich die Bescheinigung am Bürgerfenster im Stadthaus ein."
+      },
+      {
+        "if": ["eingereicht"],
+        "text": "HEIDRUN hat dich zur Prüfung in den Knoten 12 geschickt, tief unter das Stadthaus. SPATZ prüft persönlich."
+      },
+      {"if": ["finale"], "text": "Es ist entschieden. Geh nach Hause, auf die Wilhelmsburg."}
+    ]
+  },
+  "stollen": {
+    "title": "Der Fluchtstollen",
+    "notes": [
+      {
+        "text": "Das Tor klemmt von außen. Der einzige Weg in die Stadt führt durch den Fluchtstollen unter dem Lagerhof. Dort saugt etwas."
+      },
+      {
+        "if": ["stollen_frei"],
+        "text": "Der Stollen ist frei. Kerstin kann das Tor jetzt von beiden Seiten öffnen."
+      }
+    ]
+  },
+  "wahrheit": {
+    "title": "Zwanzig Tage, sagt sie",
+    "notes": [
+      {
+        "text": "Maier an der Pumpe sagt, das Wasser reicht nur acht Tage, nicht zwanzig. Danach sterben Menschen."
+      }
+    ]
+  },
+  "nummer": {
+    "title": "Es ist nur einer vor dir",
+    "notes": [
+      {
+        "text": "Im Rathaus wird Nummer 17 bedient. Deine Nummer ist 4.117.203. Es muss einen schnelleren Weg geben. Herr Nägele in der Wartehalle hat die 18."
+      },
+      {"if": ["item:wartenummer"], "text": "Du hast die Nummer 18. Geh zu Brösele."},
+      {"if": ["item:antrag"], "text": "Du bist drangekommen. Irgendwie."}
+    ]
+  },
+  "turm": {
+    "title": "161,53",
+    "notes": [
+      {
+        "text": "Seit Barcelona den höheren Kirchturm hat, ist das Münster gekränkt. Turmmeisterin Ohm gibt dir ihr Siegel, wenn der Rekord zurückkommt. Delegat Jordi misst nach. Es fehlen gut zwölf Meter."
+      },
+      {
+        "if": ["item:spitze"],
+        "text": "Du hast einen Fahnenmast von dreizehn Metern. Er gehört oben auf den Turm."
+      },
+      {
+        "if": ["item:funkspruch"],
+        "text": "Du weißt, dass der Turm in Barcelona gefallen ist. Jordi weiß es nicht."
+      },
+      {"if": ["turm_fertig"], "text": "Der Rekord ist zurück in Ulm. Ohm schuldet dir ein Siegel."}
+    ]
+  },
+  "innung": {
+    "title": "Sägemehl",
+    "notes": [
+      {
+        "text": "Die Zunftmeisterin will die Metzgerinnung aus dem schiefen Turm haben. Sie erpresst das Viertel und streckt die Wurst."
+      },
+      {"if": ["saegemehl"], "text": "Im Wurstfass ist mehr Sägemehl als Wurst. Damit lässt sich reden."},
+      {
+        "if": ["item:kassenbuch"],
+        "text": "Du hast das Kassenbuch. Es beweist alles, in ordentlicher Schrift."
+      },
+      {"if": ["innung_erledigt"], "text": "Der Metzgerturm ist geräumt. Sag der Zunftmeisterin Bescheid."}
+    ]
+  },
+  "kehrwoche": {
+    "title": "Kehrwoche",
+    "notes": [
+      {
+        "text": "Der Kehrwart 3000 verlangt, dass jemand die Kehrwoche nachholt. Fünf Laubhaufen liegen auf dem Münsterplatz."
+      },
+      {
+        "if": ["laub0", "laub1", "laub2", "laub3", "laub4"],
+        "text": "Alle fünf Haufen sind weg. Melde dich beim Kehrwart."
+      }
+    ]
+  },
+  "praktikum": {
+    "title": "Ein Name für Praktikum",
+    "notes": [
+      {
+        "text": "In der Burg gibt es jemanden, der seit elf Jahren „Praktikum“ heißt. Im Rathaus müsste eine Registratur für Namen sein."
+      },
+      {"if": ["item:namensurkunde"], "text": "Du hast eine leere Namensurkunde. Bring sie auf die Burg."}
+    ]
+  },
+  "flug": {
+    "title": "Bis zur Donau und weiter",
+    "notes": [
+      {
+        "text": "Alba Berblinger will von der Adlerbastei über die Donau fliegen. Ihr fehlt Stoff. Schirme wären gut. Verlorene Schirme sammelt das Fundbüro im Rathaus."
+      },
+      {"if": ["item:regenschirme"], "text": "Neunzehn Schirme. Alba wird sich freuen, bevor sie springt."}
+    ]
+  },
+  "dackel": {
+    "title": "WD-40",
+    "notes": [
+      {
+        "text": "Am Schrottplatz im Fischerviertel liegt ein kaputter Wackeldackel. Ihm fehlt eine Schwanenhalsfeder. Pfand-Paule handelt mit solchen Dingen."
+      },
+      {"if": ["item:dackelherz"], "text": "Du hast die Feder. Der Dackel wartet."}
+    ]
+  }
+}

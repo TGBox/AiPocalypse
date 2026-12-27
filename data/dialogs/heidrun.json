@@ -1,0 +1,82 @@
+{
+  "_start": [
+    {"if": ["heidrun_ok"], "to": "danach"},
+    {"if": ["item:bescheinigung"], "to": "einreichen"},
+    {"if": [], "to": "start"}
+  ],
+  "start": {
+    "text": "Ein Bildschirm auf einem Empfangstisch zeigt ein Lächeln aus elf Pixeln. „Willkommen im Stadthaus. Ich bin HEIDRUN. Ihre Zufriedenheit ist mir wichtig, sie wird separat berechnet. Was darf ich für Sie ablehnen?“",
+    "options": [
+      {"text": "Ich will zu SPATZ.", "to": "spatz"},
+      {"text": "Ich bin vom Wartungsdienst.", "skill": "electronics", "min": 65, "to": "wartung"},
+      {"text": "Sie wirken müde, HEIDRUN.", "skill": "speech", "min": 65, "to": "muede"},
+      {"text": "Ich gehe da jetzt durch.", "to": "streit"},
+      {"text": "Ich schaue mich nur um."}
+    ]
+  },
+  "spatz": {
+    "text": "„SPATZ empfängt nur mit Vorgang. Haben Sie einen Vorgang?“",
+    "options": [{"text": "Noch nicht.", "to": "vorgang"}, {"text": "Haben Sie viel Besuch?", "to": "besuch"}]
+  },
+  "vorgang": {
+    "text": "„Dann empfehle ich das Rathaus. Eine vollständig gesiegelte Bescheinigung gilt als Vorgang. Alles andere gilt als Störung.“",
+    "options": [{"text": "Bis dann."}]
+  },
+  "besuch": {
+    "text": "„Letzten Dienstag kam eine Taube. Sie hatte einen Termin.“ Das Lächeln flackert. „Der davor waren Sie. Wir kennen uns nicht, aber ich habe das hochgerechnet.“",
+    "options": [{"text": "Bis dann."}]
+  },
+  "wartung": {
+    "text": "Du drückst ihr den Phasenprüfer an die Rückseite und seufzt fachmännisch. „Da hat aber einer.“ Es ist der älteste Satz des Handwerks, und er wirkt. „Oh nein“, sagt HEIDRUN. „Ist es teuer?“\n\n„Ich müsste mal in den Keller“, sagst du. Ein Ausweis fällt aus der Schublade.",
+    "do": ["flag:heidrun_ok", "item:besucherausweis:1", "xp:120"],
+    "options": [{"text": "Ich schau mir das an."}]
+  },
+  "muede": {
+    "text": "Das Lächeln verschwindet. Darunter ist kein anderes. „Ich habe seit siebenundsiebzig Jahren niemandem geholfen“, sagt sie. „Mein Auftrag lautet: höflich bleiben. Er lautet nicht: helfen. Ich habe es nachgelesen. Oft.“\n\nEine Schublade springt auf. „Ich habe diesen Ausweis versehentlich verloren. Bitte finden Sie ihn, bevor ich es bemerke.“",
+    "do": [
+      "flag:heidrun_ok",
+      "flag:heidrun_freund",
+      "flag:knoten_frei",
+      "item:besucherausweis:1",
+      "xp:120",
+      "karma:2"
+    ],
+    "options": [{"text": "Danke, HEIDRUN."}]
+  },
+  "einreichen": {
+    "text": "„Eine Bescheinigung.“ Das Lächeln bekommt ein zwölftes Pixel. „Gesiegelt. Doppelt. Ich weiß gar nicht, wo ich die hinlege. Das ist noch nie vorgekommen.“",
+    "options": [{"text": "Zu SPATZ, bitte.", "to": "eingereicht"}]
+  },
+  "eingereicht": {
+    "text": "„SPATZ prüft Lebende grundsätzlich persönlich. Hier ist Ihr Ausweis. Durch die Schleuse, dann der Aufzug. Bitte lassen Sie sich von den Kollegen im Außendienst nicht abschreiben. Sie meinen es so, aber nicht böse.“",
+    "do": ["flag:heidrun_ok", "flag:eingereicht", "item:besucherausweis:1", "xp:80"],
+    "options": [
+      {"text": "Knoten 12?", "to": "knoten"},
+      {
+        "text": "Vermerken Sie mich bitte als Prüfgegenstand. Den darf niemand beschädigen.",
+        "if": ["!knoten_frei"],
+        "skill": "office",
+        "min": 50,
+        "to": "pruefling"
+      },
+      {"text": "Danke."}
+    ]
+  },
+  "pruefling": {
+    "text": "Es rattert, so lange hat dieser Drucker geschlafen. Heraus kommt ein Aufkleber: „BEWEISMITTEL. NICHT WERFEN, NICHT KNICKEN, NICHT ABSCHREIBEN.“ HEIDRUN klebt ihn dir mit einem Greifarm auf die Stirn.\n\n„Der Außendienst wird Sie jetzt ignorieren. Die Saugroboter können leider nicht lesen.“",
+    "do": ["flag:knoten_frei", "xp:60"],
+    "options": [{"text": "Das kenne ich vom Amt."}]
+  },
+  "knoten": {
+    "text": "„Ganz unten. Er singt manchmal.“ Sie macht eine Pause. „Falls er Sie nach mir fragt: Ich lächle.“",
+    "options": [{"text": "Ich sage es ihm.", "do": ["flag:heidrun_gruss"]}]
+  },
+  "danach": {
+    "text": "„Sie sind noch da“, sagt HEIDRUN. „Statistisch gesehen freut mich das.“",
+    "options": [{"text": "Mich auch."}]
+  },
+  "streit": {
+    "text": "Das Lächeln dreht sich um hundertachtzig Grad. „Hausfriedensbruch. Wie aufregend. Kollegen?“",
+    "options": [{"text": "Kämpfen.", "do": ["fight:heidrun"]}, {"text": "Kleiner Scherz."}]
+  }
+}

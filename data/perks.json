@@ -1,0 +1,99 @@
+{
+  "traits": {
+    "kehrwoche": {
+      "name": "Kehrwochenveteran",
+      "text": "Nahkampf +15, Schleichen −15. Man hört den Besen, bevor man dich sieht.",
+      "effects": {"skill:melee": 15, "skill:sneak": -15}
+    },
+    "bruddler": {
+      "name": "Bruddler",
+      "text": "Kritische Treffer +8 %, Überreden −15. Du hast an allem etwas auszusetzen, vor allem an Schwachstellen.",
+      "effects": {"crit": 8, "skill:speech": -15}
+    },
+    "vereinsmeier": {
+      "name": "Vereinsmeier",
+      "text": "Amtsdeutsch +20, Reihenfolge im Kampf −4. Erst die Tagesordnung.",
+      "effects": {"skill:office": 20, "sequence": -4}
+    },
+    "flink": {
+      "name": "Hektisch",
+      "text": "1 Aktionspunkt mehr, 8 Trefferpunkte weniger. Du isst im Stehen und blutest im Gehen.",
+      "effects": {"ap": 1, "hp": -8}
+    },
+    "kaltmamsell": {
+      "name": "Elefantenhaut",
+      "text": "Panzerung +10 %, Geschick −1. Kritik prallt ab. Splitter auch.",
+      "effects": {"absorb": 10, "attribute:agility": -1}
+    },
+    "abitur": {
+      "name": "Abgebrochenes Studium",
+      "text": "4 Fertigkeitspunkte mehr je Stufe, Schusswaffen und Nahkampf −10. Im Prinzip weißt du, wie es ginge.",
+      "effects": {"points": 4, "skill:guns": -10, "skill:melee": -10}
+    },
+    "gluecklos": {
+      "name": "Sonntagskind auf Schicht",
+      "text": "Dusel +2, Wahrnehmung −1. Du gewinnst, ohne es zu bemerken.",
+      "effects": {"attribute:luck": 2, "attribute:perception": -1}
+    },
+    "drastisch": {
+      "name": "Hang zur Dramatik",
+      "text": "Um dich herum enden Kämpfe auffällig theatralisch. Sonst passiert nichts. Es reicht.",
+      "effects": {"drama": 1}
+    }
+  },
+  "perks": {
+    "zaeh": {"name": "Zäher Hund", "text": "15 Trefferpunkte mehr.", "effects": {"hp": 15}},
+    "flott": {
+      "name": "Aktenläufer",
+      "text": "1 Aktionspunkt mehr. Früher hieß das Dienstweg, heute heißt es Sprint.",
+      "effects": {"ap": 1},
+      "if": ["attribute:agility:5"]
+    },
+    "auge": {
+      "name": "Kleingedrucktes",
+      "text": "Kritische Treffer +8 %. Du findest immer die Lücke.",
+      "effects": {"crit": 8},
+      "if": ["attribute:perception:5"]
+    },
+    "sparfuchs": {
+      "name": "Sparfuchs",
+      "text": "Alles kostet 20 % weniger. Händler weinen, du auch, aber vor Freude.",
+      "effects": {"discount": 20}
+    },
+    "schwarte": {
+      "name": "Dicke Schwarte",
+      "text": "Panzerung +10 %, 1 Punkt jedes Treffers prallt ab.",
+      "effects": {"absorb": 10, "block": 1}
+    },
+    "magen": {
+      "name": "Rossmagen",
+      "text": "Essen und Trinken heilen doppelt. Du fragst nicht mehr nach dem Datum.",
+      "effects": {"food": 1}
+    },
+    "wendig": {
+      "name": "Slalom",
+      "text": "Ausweichen +10. Gelernt in der Fußgängerzone.",
+      "effects": {"evasion": 10},
+      "if": ["attribute:agility:5"]
+    },
+    "nachladen": {
+      "name": "Büroorganisation",
+      "text": "Nachladen kostet nur 1 Aktionspunkt. Alles hat seinen Platz.",
+      "effects": {"fast_reload": 1}
+    },
+    "zunge": {
+      "name": "Silberzunge, leicht angelaufen",
+      "text": "Überreden, Feilschen und Amtsdeutsch +12.",
+      "effects": {"skill:speech": 12, "skill:barter": 12, "skill:office": 12}
+    },
+    "bastler": {
+      "name": "Bastelkeller",
+      "text": "Mechanik, Elektronik und Medizin +12.",
+      "effects": {"skill:mechanics": 12, "skill:electronics": 12, "skill:medicine": 12}
+    },
+    "scharf": {"name": "Schützenverein", "text": "Schusswaffen +15. Inklusive Festzelt.", "effects": {"skill:guns": 15}},
+    "besenrein": {"name": "Besenrein", "text": "Nahkampf +15.", "effects": {"skill:melee": 15}},
+    "packesel": {"name": "Umzugshelfer", "text": "15 Kilo mehr Traglast. Alle rufen dich an.", "effects": {"carry": 15}},
+    "kilometergeld": {"name": "Kilometergeld", "text": "Wege durch die Stadt dauern 40 % kürzer.", "effects": {"travel": 40}}
+  }
+}

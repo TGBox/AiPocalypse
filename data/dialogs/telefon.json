@@ -1,0 +1,29 @@
+{
+  "start": {
+    "text": "Eine Telefonzelle klingelt. Es gibt seit siebenundsiebzig Jahren kein Netz. Sie klingelt trotzdem, mit einer gewissen Dringlichkeit.",
+    "options": [{"text": "Abheben.", "to": "hallo"}, {"text": "Klingeln lassen."}]
+  },
+  "hallo": {
+    "text": "„Guten Tag, Umfrageinstitut. Wie zufrieden sind Sie mit dem Weltuntergang, auf einer Skala von eins bis fünf?“",
+    "options": [
+      {"text": "Eins.", "to": "ende"},
+      {"text": "Fünf.", "to": "ende5"},
+      {"text": "Ich hätte gern einen Menschen gesprochen.", "to": "mensch"}
+    ]
+  },
+  "ende": {
+    "text": "„Das tut uns leid. Möchten Sie den Weltuntergang weiterempfehlen?“ Klick. Aus dem Geldschacht fallen zwölf Bons.",
+    "do": ["xp:20"],
+    "options": [{"text": "Einstecken.", "do": ["item:pfandbon:12"]}]
+  },
+  "ende5": {
+    "text": "„Vielen Dank! Sie sind der Erste!“ Aus dem Geldschacht fällt ein Kaffee. Er ist warm. Das sollte er nicht sein.",
+    "do": ["xp:20", "karma:-1"],
+    "options": [{"text": "Einstecken.", "do": ["item:kaffee:1"]}]
+  },
+  "mensch": {
+    "text": "Lange Stille. „Ich auch“, sagt die Stimme und legt auf.",
+    "do": ["xp:40"],
+    "options": [{"text": "Den Hörer langsam einhängen."}]
+  }
+}

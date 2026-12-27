@@ -1,9 +1,14 @@
 extends SceneTree
 
 ## Lightweight headless test runner executing all test_* methods without external addons.
+## A test passes if it returns true. Script errors return null and count as failures.
 
 const TEST_SCRIPTS: Array[String] = [
+	"res://tests/test_rules.gd",
+	"res://tests/test_hex_map.gd",
+	"res://tests/test_battle.gd",
 	"res://tests/test_game_state.gd",
+	"res://tests/test_content.gd",
 ]
 
 
@@ -13,7 +18,7 @@ func _initialize() -> void:
 
 	for script_path: String in TEST_SCRIPTS:
 		var test_script: GDScript = load(script_path) as GDScript
-		if test_script == null:
+		if test_script == null or not test_script.can_instantiate():
 			push_error("Test-Skript konnte nicht geladen werden: %s" % script_path)
 			failed += 1
 			continue
@@ -25,8 +30,7 @@ func _initialize() -> void:
 				continue
 
 			var result: Variant = instance.call(method_name)
-			var ok: bool = true if result == null else bool(result)
-			if ok:
+			if result is bool and result:
 				print("[OK] %s::%s" % [script_path, method_name])
 				passed += 1
 			else:

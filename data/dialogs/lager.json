@@ -1,0 +1,6 @@
+{
+  "start": {
+    "text": "Die Lagerausgabe hat eine Klappe, eine Liste und einen Stift an einer Kette. Der Stift schreibt nicht. Die Kette hält.",
+    "options": [{"text": "Etwas tauschen.", "do": ["trade:lager"]}, {"text": "Klappe zu."}]
+  }
+}

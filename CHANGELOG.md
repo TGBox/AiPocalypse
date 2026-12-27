@@ -1,8 +1,195 @@
 # Changelog
 
+## SemVer v0.47.0
+
+- 2026-12-27 (09cc8b8): feat: add ulm
+
+## SemVer v0.46.0
+
+- 2026-12-27 (93078c5): docs(readme): Spiel, Steuerung und Inhalte beschreiben
+- 2026-12-27 (a1fc745): feat(game): Erkunden, Reden und KÃ¤mpfen zum Spiel verbinden
+
+## SemVer v0.45.0
+
+- 2026-12-27 (01c4a47): test(content): Verweise in GesprÃ¤chen und Karten prÃ¼fen
+- 2026-12-27 (f0a1c60): feat(maps): Begegnungen auf dem Weg durch die Stadt schreiben
+
+## SemVer v0.44.0
+
+- 2026-12-27 (c739070): feat(maps): Knoten 12 mit SPATZ anlegen
+
+## SemVer v0.43.0
+
+- 2026-12-27 (54dc11d): feat(maps): Fischerviertel mit Zunft und Metzgerinnung anlegen
+
+## SemVer v0.42.0
+
+- 2026-12-27 (20215f5): feat(maps): Stadthaus mit Empfangsdame HEIDRUN anlegen
+
+## SemVer v0.41.0
+
+- 2026-12-27 (18655f4): feat(maps): Rathaus mit ewiger Warteschlange anlegen
+
+## SemVer v0.40.0
+
+- 2026-12-27 (ba121ee): feat(maps): Ulmer MÃ¼nster mit den Steckerziehern anlegen
+
+## SemVer v0.39.0
+
+- 2026-12-27 (90f25fa): feat(maps): MÃ¼nsterplatz mit Markt und Kehrwart anlegen
+
+## SemVer v0.38.0
+
+- 2026-12-27 (fcde2ac): feat(maps): Fluchtstollen mit Saugrobotern anlegen
+
+## SemVer v0.37.0
+
+- 2026-12-27 (804d549): feat(maps): Wilhelmsburg mit Bewohnern einrichten
+
+## SemVer v0.36.0
+
+- 2026-12-27 (1b1f9ff): feat(ui): Reisen Ã¼ber den Stadtplan ermÃ¶glichen
+
+## SemVer v0.35.0
+
+- 2026-12-27 (5ec30e2): feat(ui): Figur auswÃ¤hlen oder selbst anlegen
+
+## SemVer v0.34.0
+
+- 2026-12-27 (1df343f): feat(ui): Titelbild zeigen
+
+## SemVer v0.33.0
+
+- 2026-12-27 (08d8ad0): feat(ui): Vorspann und Abspann als Bildfolge erzÃ¤hlen
+
+## SemVer v0.32.0
+
+- 2026-12-27 (4c90c9e): feat(ui): SpeicherplÃ¤tze und Einstellungen Ã¶ffnen
+
+## SemVer v0.31.0
+
+- 2026-12-27 (6db0499): feat(ui): KÃ¶rperteile fÃ¼r gezielte Angriffe wÃ¤hlen
+
+## SemVer v0.30.0
+
+- 2026-12-27 (b31dde4): feat(ui): PlÃ¼ndern und Handeln ermÃ¶glichen
+
+## SemVer v0.29.0
+
+- 2026-12-27 (2a0b0a7): feat(ui): Taschenregistratur fÃ¼r Aufgaben und Rasten Ã¶ffnen
+
+## SemVer v0.28.0
+
+- 2026-12-27 (e22e94b): feat(ui): Personalakte zum Steigern Ã¶ffnen
+
+## SemVer v0.27.0
+
+- 2026-12-27 (538efed): feat(ui): Rucksack Ã¶ffnen
+
+## SemVer v0.26.0
+
+- 2026-12-27 (a0a2fd8): feat(ui): GesprÃ¤che mit sprechenden PortrÃ¤ts fÃ¼hren
+
+## SemVer v0.25.0
+
+- 2026-12-27 (1f8356c): feat(ui): RechtsklickmenÃ¼ ergÃ¤nzen
+
+## SemVer v0.24.0
+
+- 2026-12-27 (018833a): feat(ui): SprÃ¼che und Schadenszahlen Ã¼ber KÃ¶pfen zeigen
+
+## SemVer v0.23.0
+
+- 2026-12-27 (12e693f): feat(ui): Bedienleiste mit Meldungen und Aktionspunkten bauen
+
+## SemVer v0.22.0
+
+- 2026-12-27 (e8a51d4): feat(world): Karte mit Licht und altem 256-Farben-Bild zeigen
+
+## SemVer v0.21.0
+
+- 2026-12-27 (76e0308): feat(world): Menschen und Maschinen zeichnen und bewegen
+
+## SemVer v0.20.0
+
+- 2026-12-27 (2ada119): feat(world): Mauern, Fachwerk und Kulissen zeichnen
+
+## SemVer v0.19.0
+
+- 2026-12-27 (b9d2e82): feat(ui): GegenstÃ¤nde als Symbole zeichnen
+
+## SemVer v0.18.0
+
+- 2026-12-27 (280decd): feat(ui): Bausteine fÃ¼r Blech, Monitor und KnÃ¶pfe anlegen
+
+## SemVer v0.17.0
+
+- 2026-12-27 (0d207c8): feat(world): BÃ¶den der Innenstadt zeichnen
+
+## SemVer v0.16.0
+
+- 2026-12-27 (f1828f9): feat(assets): Schriften VT323 und Staatliches hinzufÃ¼gen
+
+## SemVer v0.15.0
+
+- 2026-12-27 (7a62ef5): feat(audio): GerÃ¤usche und Stimmungsmusik im Code erzeugen
+
+## SemVer v0.14.0
+
+- 2026-12-27 (9f9729f): feat(state): Spielstand mit Figur, Aufgaben und Zeit verwalten
+
+## SemVer v0.13.0
+
+- 2026-12-27 (a4780ed): feat(story): Vorspann, Kampftexte und sechs Enden schreiben
+
+## SemVer v0.12.0
+
+- 2026-12-27 (055d2c6): feat(city): Stadtplan mit Orten und Begegnungen anlegen
+
+## SemVer v0.11.0
+
+- 2026-12-27 (6350412): feat(shops): HÃ¤ndler und ihre VorrÃ¤te anlegen
+
+## SemVer v0.10.0
+
+- 2026-12-27 (28f606b): feat(quests): Aufgaben rund um das Wasser beschreiben
+
+## SemVer v0.9.0
+
+- 2026-12-27 (3458422): feat(heroes): Fertige Figuren, Marotten und Eigenheiten anlegen
+
+## SemVer v0.8.0
+
+- 2026-12-27 (13138bd): feat(combat): Rundenkampf mit Aktionspunkten einfÃ¼hren
+
+## SemVer v0.7.0
+
+- 2026-12-27 (723dca7): feat(units): Bewohner, Maschinen und Gegner beschreiben
+
+## SemVer v0.6.0
+
+- 2026-12-27 (b7e0fd4): feat(items): Waffen, RÃ¼stungen und FundstÃ¼cke beschreiben
+
+## SemVer v0.5.0
+
+- 2026-12-27 (c1f09cd): feat(map): Karten mit TÃ¼ren, Wegen, Sicht und Deckung lesen
+
+## SemVer v0.4.0
+
+- 2026-12-27 (a7ec544): feat(map): Hexraster mit Abstand und Umrechnung ergÃ¤nzen
+
+## SemVer v0.3.0
+
+- 2026-12-27 (c38b579): feat(rules): Attribute, Fertigkeiten und Formeln festlegen
+
+## SemVer v0.2.0
+
+- 2026-12-27 (1ae4319): feat(core): Spieldaten aus JSON-Dateien laden
+
 ## SemVer v0.1.0
 
-- 2026-12-27 (df0d523): initial commit
+- 2026-12-27 (794e73b): refactor(project): Bewegungsdemo der Vorlage entfernen
+- 2026-12-27 (8e72626): initial commit
 
 ## Unreleased
 

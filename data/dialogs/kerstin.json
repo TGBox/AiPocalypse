@@ -1,0 +1,57 @@
+{
+  "_start": [
+    {"if": ["with:kerstin"], "to": "dabei"},
+    {"if": ["!auftrag"], "to": "start"},
+    {"if": ["stollen_frei", "!kerstin_tor"], "to": "tor"},
+    {"if": ["kerstin_tor"], "to": "tor_offen"},
+    {"if": [], "to": "warten"}
+  ],
+  "start": {
+    "text": "Kerstin mustert dich über den Lauf ihres Karabiners. „Raus kommt keiner ohne Anweisung der Direktorin. Rein auch nicht. Es hat auch noch nie einer gefragt.“",
+    "options": [{"text": "Ich gehe erst zur Direktorin."}]
+  },
+  "warten": {
+    "text": "„Du hast die Anweisung? Schön. Das Tor klemmt trotzdem. Unten im Hof ist der Einstieg zum Stollen. Wenn du durch bist, räumst du von außen den Dreck weg, und wir haben wieder eine Tür statt einer Meinung.“",
+    "options": [
+      {"text": "Kommst du mit?", "to": "mit_frueh"},
+      {"text": "Was ist im Stollen?", "to": "saugt"},
+      {"text": "Ich mach mich auf den Weg."}
+    ]
+  },
+  "saugt": {
+    "text": "„Saugroboter. Die putzen seit siebzig Jahren denselben Gang. Sie halten dich für Schmutz. Nimm es nicht persönlich, ich hab dafür zwei Jahre gebraucht.“",
+    "options": [{"text": "Danke."}]
+  },
+  "mit_frueh": {
+    "text": "„Wenn das Tor offen ist, vielleicht. Durch den Stollen kriegst du mich nicht. Da drin hat mich mal etwas ‚Krümel‘ genannt.“",
+    "options": [{"text": "Bis später."}]
+  },
+  "tor": {
+    "text": "„Du lebst! Und du warst der Bescheid vor der Tür. Also, du hast ihn weggeräumt.“ Sie stemmt den Riegel hoch. „Das Tor ist auf. Ab jetzt gehst du vorn hinaus wie ein Mensch.“",
+    "do": ["flag:kerstin_tor", "xp:30"],
+    "options": [{"text": "Komm mit in die Stadt.", "to": "mit"}, {"text": "Danke, Kerstin."}]
+  },
+  "tor_offen": {
+    "text": "„Alles ruhig. Zu ruhig ist es nicht, ich hab extra gehorcht.“",
+    "options": [{"text": "Komm mit in die Stadt.", "if": ["!kerstin_tot"], "to": "mit"}, {"text": "Weitermachen."}]
+  },
+  "mit": {
+    "text": "Sie schaut zum Tor, zum Hof und wieder zum Tor. „Ich hab dieses Tor vierzehn Jahre bewacht. Von innen. Weißt du, wie oft ich mich gefragt hab, wovor?“",
+    "options": [
+      {"text": "Jetzt kannst du nachsehen.", "do": ["join:kerstin", "karma:1"]},
+      {"text": "Vergiss es. Bleib hier."}
+    ]
+  },
+  "dabei": {
+    "text": "„Ich zähl mit. Bisher haben mehr Dinge auf uns geschossen, als uns gegrüßt haben. In der Burg war es andersrum, aber knapp.“",
+    "options": [
+      {"text": "Was hältst du von Ulm?", "to": "ulm"},
+      {"text": "Bleib dicht bei mir."},
+      {"text": "Geh zurück auf die Burg.", "do": ["leave:kerstin"]}
+    ]
+  },
+  "ulm": {
+    "text": "„Zu viel Himmel. Und dieser Turm. Baut man so was, weil man an etwas glaubt, oder weil der Nachbar einen hat?“",
+    "options": [{"text": "Zweiteres."}, {"text": "Ersteres."}]
+  }
+}

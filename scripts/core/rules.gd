@@ -1,0 +1,134 @@
+class_name Rules
+extends RefCounted
+
+## All formulas of the rule set. Stateless so that every number can be tested.
+
+const ATTRIBUTES: Dictionary = {
+	"strength": {"name": "Kraft", "text": "Lebenspunkte, Traglast, Nahkampf. Wer viel davon hat, muss bei jedem Umzug helfen."},
+	"agility": {"name": "Geschick", "text": "Aktionspunkte, Ausweichen, Schusswaffen. Hilft auch beim Balancieren von Kaffee."},
+	"perception": {"name": "Wahrnehmung", "text": "Reichweite, Reihenfolge im Kampf, Elektronik. Du liest das Kleingedruckte."},
+	"intellect": {"name": "Verstand", "text": "Fertigkeitspunkte je Stufe, Mechanik, Amtsdeutsch. Macht einsam."},
+	"presence": {"name": "Auftreten", "text": "Überreden, Feilschen, Zahl der Begleiter. Der feste Händedruck unter den Werten."},
+	"luck": {"name": "Dusel", "text": "Kritische Treffer und alles, was sich keiner erklären kann."},
+}
+const SKILLS: Dictionary = {
+	"guns": {"name": "Schusswaffen", "from": ["agility", "perception"], "text": "Alles, was vorne lauter ist als hinten."},
+	"melee": {"name": "Nahkampf", "from": ["strength", "agility"], "text": "Besen, Fäuste, Spätzlepressen."},
+	"sneak": {"name": "Schleichen", "from": ["agility", "luck"], "text": "Maschinen bemerken dich später. Kollegen auch."},
+	"mechanics": {"name": "Mechanik", "from": ["strength", "intellect"], "text": "Schlösser, Pumpen, Dinge mit Schrauben."},
+	"electronics": {"name": "Elektronik", "from": ["perception", "intellect"], "text": "Dinge ohne Schrauben."},
+	"medicine": {"name": "Medizin", "from": ["intellect", "perception"], "text": "Wundspray wirkt stärker, Ausreden auch."},
+	"speech": {"name": "Überreden", "from": ["presence", "perception"], "text": "Menschen und Maschinen zu Dingen bewegen, die ihnen nicht nützen."},
+	"barter": {"name": "Feilschen", "from": ["presence", "luck"], "text": "Bessere Preise. Im Schwäbischen eine Kampfkunst."},
+	"office": {"name": "Amtsdeutsch", "from": ["intellect", "presence"], "text": "Die Sprache der Maschinen und derer, die sie gebaut haben."},
+	"survival": {"name": "Überleben", "from": ["strength", "perception"], "text": "Begegnungen unterwegs vermeiden, Essbares erkennen."},
+}
+
+const ATTRIBUTE_BASE: int = 5
+const ATTRIBUTE_MIN: int = 1
+const ATTRIBUTE_MAX: int = 10
+const ATTRIBUTE_POINTS: int = 5
+const TAG_COUNT: int = 3
+const TAG_BONUS: int = 20
+const TRAIT_MAX: int = 2
+const SKILL_MAX: int = 120
+const LEVELS_PER_PERK: int = 2
+
+const RELOAD_COST: int = 2
+const ITEM_COST: int = 2
+const AIM_COST: int = 1
+const MAX_CHANCE: int = 95
+const MIN_CHANCE: int = 5
+const DISTANCE_PENALTY: int = 2
+const FAR_PENALTY: int = 8
+const CRIPPLED_ARM_PENALTY: int = 25
+const HALF_COVER: int = 20
+const FULL_COVER: int = 40
+const POINT_BLANK_BONUS: int = 5
+## Below the best possible buying price, so nobody gets rich by trading in circles.
+const MAX_SELL_SHARE: float = 0.55
+
+## Body parts for called shots: chance penalty and critical bonus.
+const BODY_PARTS: Dictionary = {
+	"torso": {"penalty": 0, "crit": 5, "person": "Rumpf", "machine": "Gehäuse"},
+	"head": {"penalty": 35, "crit": 30, "person": "Kopf", "machine": "Sensorkopf"},
+	"arms": {"penalty": 25, "crit": 15, "person": "Arme", "machine": "Greifarme"},
+	"legs": {"penalty": 15, "crit": 15, "person": "Beine", "machine": "Fahrwerk"},
+	"groin": {"penalty": 25, "crit": 25, "person": "Weichteile", "machine": "Netzteil"},
+}
+
+
+static func base_skill(attributes: Dictionary, skill: String) -> int:
+	var sources: Array = SKILLS[skill]["from"]
+	return 5 + 3 * (int(attributes[sources[0]]) + int(attributes[sources[1]]))
+
+
+static func max_hp(strength: int, level: int) -> int:
+	return 18 + 3 * strength + (level - 1) * (3 + floori(strength / 3.0))
+
+
+static func max_ap(agility: int) -> int:
+	return 5 + floori(agility / 2.0)
+
+
+static func sequence(perception: int) -> int:
+	return 2 * perception
+
+
+static func carry_limit(strength: int) -> int:
+	return 12 + 4 * strength
+
+
+static func points_per_level(intellect: int) -> int:
+	return 6 + 2 * intellect
+
+
+static func companion_limit(presence: int) -> int:
+	return maxi(1, floori(presence / 3.0))
+
+
+static func xp_for_level(level: int) -> int:
+	return 50 * level * (level - 1)
+
+
+static func level_for_xp(xp: int) -> int:
+	var level: int = 1
+	while xp >= xp_for_level(level + 1):
+		level += 1
+	return level
+
+
+static func heal_amount(base: int, medicine: int) -> int:
+	return base + floori(medicine / 8.0)
+
+
+static func hit_chance(skill: int, weapon: Dictionary, distance: int, evasion: int, cover: int, penalty: int) -> int:
+	var reach: int = int(weapon.get("range", 1))
+	var value: int = skill + int(weapon.get("accuracy", 0)) - evasion - cover - penalty
+	if weapon.get("kind", "melee") == "gun":
+		value -= DISTANCE_PENALTY * maxi(0, distance - 2)
+		value -= FAR_PENALTY * maxi(0, distance - reach)
+		if distance <= 1:
+			value += POINT_BLANK_BONUS
+	return clampi(value, MIN_CHANCE, MAX_CHANCE)
+
+
+static func damage_after_armor(rolled: int, armor: Dictionary) -> int:
+	var reduced: float = float(rolled - int(armor.get("block", 0)))
+	reduced *= 1.0 - float(armor.get("absorb", 0)) / 100.0
+	return maxi(0, roundi(reduced))
+
+
+static func buy_price(value: int, barter: int, discount: int) -> int:
+	return maxi(1, ceili(value * (1.7 - barter / 200.0) * (1.0 - discount / 100.0)))
+
+
+static func sell_price(value: int, barter: int) -> int:
+	return maxi(0, floori(value * minf(MAX_SELL_SHARE, 0.35 + barter / 300.0)))
+
+
+static func spot_distance(perception: int, sneaking: bool, sneak: int) -> int:
+	var reach: int = 6 + floori(perception / 2.0)
+	if sneaking:
+		reach -= floori(sneak / 14.0)
+	return maxi(1, reach)

@@ -2,13 +2,19 @@
 
 A Fallout style game playing in a dark future where AI has caused humanity to deteriorate into chaos.
 
+Ulm, 2148. Vor siebenundsiebzig Jahren hat die Verwaltungs-KI SPATZ die größte Kostenstelle der Menschheit gestrichen: die Zukunft. Seitdem steht in der Innenstadt eine Behörde ohne Bürger. Der Wilhelmsburg wird das Wasser abgestellt, weil sie samt Inhalt vollständig abgeschrieben ist. Du bist der Inhalt.
+
 ---
 
 ## 🎮 Projektübersicht
 
 - **Engine:** Godot 4.4 (`config_version=5`)
-- **Skriptsprache:** GDScript (statisch typisiert)- **Dimension:** 2D
-- **Renderer:** Forward+ (Desktop Vulkan / D3D12 / Metal)- **Tests:** Eingebauter Headless-SceneTree-Testrunner (`tests/run_tests.gd`)
+- **Skriptsprache:** GDScript (statisch typisiert)
+- **Dimension:** 2D, isometrisch auf einem Hexraster
+- **Renderer:** Forward+ (Desktop Vulkan / D3D12 / Metal)
+- **Bild und Ton:** vollständig im Code gezeichnet und erzeugt, keine Binär-Assets außer zwei Schriften
+- **Tests:** Eingebauter Headless-SceneTree-Testrunner (`tests/run_tests.gd`)
+
 ---
 
 ## 🚀 Schnellstart
@@ -29,11 +35,26 @@ godot --path .
 
 ---
 
-## 🖥️ Steuerung & Fenster-/Vollbildmodus
+## 🖱️ Steuerung
 
-- **Bewegung:** `WASD` oder **Pfeiltasten**
-- **Pause:** `Esc`
-- **Vollbild ↔ Fenstermodus:** `F11` oder `Alt + Enter`
+| Eingabe | Wirkung |
+| --- | --- |
+| Linksklick | Gehen, reden, benutzen, angreifen |
+| Umschalt + Klick oder Doppelklick | Rennen |
+| Rechtsklick | Menü mit Ansehen, Benutzen, Reden, Angreifen |
+| Mausrand oder Pfeiltasten | Kamera bewegen, `Pos1` zurück zur Figur |
+| `I` / `C` / `R` | Rucksack / Personalakte / Taschenregistratur (Aufgaben, Rasten) |
+| `S` | Schleichen |
+| `A` | Kampf beginnen |
+| `Leertaste` | Waffe anlegen, `F` Angriffsart, `Q` Waffe wechseln, `L` nachladen |
+| `Tab` | Im Kampf den nächsten Gegner zeigen |
+| `Enter` | Zug beenden |
+| `1` bis `9` | Antwort im Gespräch |
+| `Esc` | Menü mit Speichern und Laden |
+| `F6` / `F7` | Schnellspeichern / Schnellladen |
+| `F11` oder `Alt + Enter` | Vollbild ↔ Fenstermodus |
+
+Im Kampf hat jede Figur Aktionspunkte (AP) für Schritte, Angriffe und Gegenstände. Gezielte Angriffe treffen seltener, können aber blenden, bremsen oder das Zielen stören. Wer den grünen Kartenrand erreicht, entkommt.
 
 Der `ScreenModeController` merkt sich beim Wechsel in den Vollbildmodus automatisch die vorherige Fenstergröße (Standard: `1280x720`) und Position und stellt diese beim Zurückwechseln sauber wieder her.
 
@@ -44,29 +65,28 @@ Der `ScreenModeController` merkt sich beim Wechsel in den Vollbildmodus automati
 ```text
 AiPocalypse/
 ├── assets/
-│   ├── audio/                    # Soundeffekte & Musik (.gitkeep)
-│   ├── fonts/                    # Schriftarten (.gitkeep)
-│   ├── materials/                # Materialien & Shader (.gitkeep)
-│   └── sprites/                  # 2D-Texturen & Sprites (.gitkeep)
+│   ├── fonts/                    # VT323 und Staatliches (SIL Open Font License)
+│   └── materials/                # Shader für das alte 256-Farben-Bild
+├── data/                         # Der ganze Inhalt als JSON
+│   ├── dialogs/                  # Ein Gespräch pro Datei
+│   ├── maps/                     # Karten als Zeichenraster mit Objekten und Figuren
+│   └── *.json                    # Gegenstände, Figuren, Aufgaben, Läden, Stadtplan, Texte
 ├── scenes/
-│   └── main.tscn                 # Hauptszene (2D)
+│   ├── main.tscn                 # Bildschirmwechsel
+│   └── world.tscn                # Das laufende Spiel
 ├── scripts/
-│   ├── main.gd                   # HUD-Verbindung
-│   ├── core/
-│   │   ├── game_state.gd         # Entkoppelte Spiellogik (RefCounted)
-│   │   ├── game_manager.gd       # Zentrales Autoload (Pause, Punkte)
-│   │   └── screen_mode_controller.gd # F11 / Alt+Enter Vollbild-Toggle
-│   └── gameplay/
-│       └── player_controller.gd  # Spielerbewegung mit Delta-Time
-├── tests/
-│   ├── run_tests.gd              # Headless-SceneTree-Testrunner
-│   └── test_game_state.gd        # Unit-Tests für GameState
-├── .editorconfig                 # Einrückungs- und Zeilenendungs-Standards
-├── .gitattributes                # LF-Zeilenenden & Git-LFS-Regeln
-├── .gitignore                    # Godot-Ignores (.godot/, builds/, etc.)
-├── icon.svg                      # Projekt-Icon
-└── project.godot                 # Godot-4-Projektkonfiguration
+│   ├── main.gd                   # Titel, Figurenwahl, Vorspann, Spiel, Abspann
+│   ├── core/                     # Spielregeln ohne Darstellung (RefCounted), Autoloads
+│   ├── world/                    # Karte, Figuren und Spielablauf
+│   └── ui/                       # Bedienleiste, Fenster, Gespräche, Stadtplan
+└── tests/                        # Headless-Tests für Regeln, Karten, Kampf, Spielstand und Inhalt
 ```
+
+### Inhalte ergänzen
+
+- **Gespräch:** `data/dialogs/<name>.json` enthält Knoten mit `text` und `options`. Eine Option führt mit `to` weiter oder beendet das Gespräch. `if` blendet sie aus, `skill` und `min` verlangen eine Fertigkeit, `price` kostet Pfandbons, `do` löst Wirkungen aus (`item:most:1`, `xp:50`, `quest:turm:active`).
+- **Karte:** Das Zeichenraster in `rows` nutzt die Legende `TILES` in `scripts/core/hex_map.gd`.
+- `tests/test_content.gd` findet tote Verweise, unbekannte Gegenstände und Gespräche ohne Ausgang.
 
 ---
 

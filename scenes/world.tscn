@@ -1,0 +1,37 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/world.gd" id="1_world"]
+[ext_resource type="Script" path="res://scripts/world/world_view.gd" id="2_view"]
+[ext_resource type="Script" path="res://scripts/ui/interface_bar.gd" id="3_bar"]
+[ext_resource type="Script" path="res://scripts/ui/dialog_panel.gd" id="4_dialog"]
+
+[node name="World" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("1_world")
+
+[node name="View" type="SubViewportContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -140.0
+script = ExtResource("2_view")
+
+[node name="Bar" type="Control" parent="."]
+layout_mode = 1
+script = ExtResource("3_bar")
+
+[node name="Windows" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Dialog" type="Control" parent="."]
+layout_mode = 1
+script = ExtResource("4_dialog")

@@ -1,0 +1,277 @@
+class_name Battle
+extends RefCounted
+
+## Turn-based combat without any presentation. The world calls single actions
+## and animates what they return.
+
+const ACCEPTABLE_CHANCE: int = 30
+const FLEE_SHARE: float = 0.25
+const DISENGAGE_DISTANCE: int = 14
+
+var map: HexMap
+var hero: Unit
+var fighters: Array[Unit] = []
+var bystanders: Array[Unit] = []
+var order: Array[Unit] = []
+var round_number: int = 1
+var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+
+var _turn: int = 0
+
+
+func _init(battle_map: HexMap, hero_unit: Unit, fighting: Array[Unit], watching: Array[Unit]) -> void:
+	map = battle_map
+	hero = hero_unit
+	fighters = fighting
+	bystanders = watching
+	rng.randomize()
+
+
+## Whoever attacks first also acts first, everyone else follows by sequence.
+func start(first: Unit) -> void:
+	order = fighters.duplicate()
+	order.sort_custom(func(a: Unit, b: Unit) -> bool:
+		if a == first or b == first:
+			return a == first
+		return a.sequence > b.sequence)
+	_turn = 0
+	_begin_turn()
+
+
+func active() -> Unit:
+	return order[_turn]
+
+
+func enemies_of(unit: Unit) -> Array[Unit]:
+	var out: Array[Unit] = []
+	for other: Unit in fighters:
+		if other.alive() and other.side != unit.side:
+			out.append(other)
+	return out
+
+
+func occupied() -> Array[Vector2i]:
+	var out: Array[Vector2i] = []
+	for unit: Unit in fighters + bystanders:
+		if unit.alive():
+			out.append(unit.cell)
+	return out
+
+
+func finished() -> bool:
+	return not hero.alive() or enemies_of(hero).is_empty()
+
+
+## The hero may leave combat as soon as nobody hostile is close or in sight.
+func can_disengage() -> bool:
+	for enemy: Unit in enemies_of(hero):
+		if HexGrid.distance(enemy.cell, hero.cell) < DISENGAGE_DISTANCE and map.sees(enemy.cell, hero.cell):
+			return false
+	return true
+
+
+## A bystander who gets hurt takes sides.
+func provoke(unit: Unit) -> void:
+	if unit in bystanders and unit.alive():
+		bystanders.erase(unit)
+		unit.side = Unit.Team.HOSTILE
+		fighters.append(unit)
+		order.append(unit)
+
+
+func end_turn() -> void:
+	if finished():
+		return
+	for i: int in order.size() * 3:
+		_turn += 1
+		if _turn >= order.size():
+			_turn = 0
+			round_number += 1
+		if not active().alive():
+			continue
+		if active().turns_lost > 0:
+			active().turns_lost -= 1
+			continue
+		break
+	_begin_turn()
+
+
+func _begin_turn() -> void:
+	active().ap = active().max_ap
+
+
+func step(unit: Unit, to: Vector2i) -> bool:
+	if unit.ap < unit.step_cost() or HexGrid.distance(unit.cell, to) != 1:
+		return false
+	if map.blocked(to) or to in occupied():
+		return false
+	unit.ap -= unit.step_cost()
+	unit.face(to)
+	unit.cell = to
+	return true
+
+
+static func attack_cost(unit: Unit, part: String, burst: bool) -> int:
+	if burst:
+		return int(unit.weapon["burst"]["ap"])
+	return int(unit.weapon.get("ap", 4)) + (Rules.AIM_COST if part != "" else 0)
+
+
+## Empty text if the attack is possible, otherwise the reason why it is not.
+func why_not(attacker: Unit, target: Unit, part: String = "", burst: bool = false) -> String:
+	var distance: int = HexGrid.distance(attacker.cell, target.cell)
+	if attacker.uses_gun():
+		var shots: int = int(attacker.weapon["burst"]["shots"]) if burst else 1
+		if attacker.loaded < shots:
+			return "Magazin leer"
+		if distance > attacker.reach() * 2:
+			return "Außer Reichweite"
+		if not map.sees(attacker.cell, target.cell):
+			return "Keine Sichtlinie"
+	elif distance > attacker.reach():
+		return "Zu weit weg"
+	if attacker.ap < attack_cost(attacker, part, burst):
+		return "Zu wenig Aktionspunkte"
+	return ""
+
+
+func chance(attacker: Unit, target: Unit, part: String = "", burst: bool = false) -> int:
+	var penalty: int = 0
+	if part != "":
+		penalty += int(Rules.BODY_PARTS[part]["penalty"])
+		if not attacker.uses_gun():
+			penalty = floori(penalty / 2.0)
+	if attacker.arms_crippled:
+		penalty += Rules.CRIPPLED_ARM_PENALTY
+	if attacker.blinded:
+		penalty += 30
+	if burst:
+		penalty += int(attacker.weapon["burst"].get("penalty", 10))
+	var cover: int = map.cover(attacker.cell, target.cell) if attacker.uses_gun() else 0
+	var distance: int = HexGrid.distance(attacker.cell, target.cell)
+	return Rules.hit_chance(attacker.skill(), attacker.weapon, distance, target.evasion, cover, penalty)
+
+
+## Result: {hits, shots, damage, critical, effect, fumble, chance}
+func attack(attacker: Unit, target: Unit, part: String = "", burst: bool = false) -> Dictionary:
+	if why_not(attacker, target, part, burst) != "":
+		return {}
+	var needed: int = chance(attacker, target, part, burst)
+	var shots: int = int(attacker.weapon["burst"]["shots"]) if burst else 1
+	attacker.ap -= attack_cost(attacker, part, burst)
+	attacker.face(target.cell)
+	if attacker.uses_gun():
+		attacker.loaded -= shots
+	var result: Dictionary = {
+		"hits": 0, "shots": shots, "damage": 0, "critical": false,
+		"effect": "", "fumble": false, "chance": needed, "part": part,
+	}
+	for i: int in shots:
+		var roll: int = rng.randi_range(1, 100)
+		if roll <= needed:
+			_hit(attacker, target, part, result)
+		elif roll >= 98 and attacker.luck < 9 and i == 0:
+			result["fumble"] = true
+			attacker.ap = 0
+	target.hp = maxi(0, target.hp - int(result["damage"]))
+	return result
+
+
+func _hit(attacker: Unit, target: Unit, part: String, result: Dictionary) -> void:
+	result["hits"] = int(result["hits"]) + 1
+	var weapon: Dictionary = attacker.weapon
+	var rolled: int = rng.randi_range(int(weapon["min"]), int(weapon["max"]))
+	var crit_chance: int = attacker.luck + attacker.crit_bonus + int(weapon.get("crit", 0))
+	if part != "":
+		crit_chance += int(Rules.BODY_PARTS[part]["crit"])
+	var armor: Dictionary = target.armor
+	if rng.randi_range(1, 100) <= crit_chance:
+		result["critical"] = true
+		rolled = roundi(rolled * rng.randf_range(1.5, 2.5))
+		armor = {"block": 0, "absorb": floori(int(armor.get("absorb", 0)) / 2.0)}
+		result["effect"] = _cripple(target, part)
+	elif weapon.get("ignores_armor", false) and target.is_machine:
+		armor = {}
+	result["damage"] = int(result["damage"]) + Rules.damage_after_armor(rolled, armor)
+
+
+func _cripple(target: Unit, part: String) -> String:
+	match part:
+		"head":
+			target.blinded = true
+			target.turns_lost = 1
+		"arms":
+			target.arms_crippled = true
+		"legs":
+			target.legs_crippled = true
+		"groin":
+			target.turns_lost = 1
+		_:
+			return ""
+	return part
+
+
+func reload(unit: Unit, available: int) -> int:
+	var missing: int = int(unit.weapon.get("magazine", 0)) - unit.loaded
+	var taken: int = mini(missing, available)
+	if unit.ap < unit.reload_cost or taken <= 0:
+		return 0
+	unit.ap -= unit.reload_cost
+	unit.loaded += taken
+	return taken
+
+
+## Next single action of a computer-controlled fighter.
+## {"do": "attack"|"move"|"reload"|"wait", ...}
+func decide(unit: Unit) -> Dictionary:
+	var target: Unit = _pick_target(unit)
+	if target == null:
+		return {"do": "wait"}
+	if unit.flees and float(unit.hp) / unit.max_hp < FLEE_SHARE:
+		return _flee(unit, target)
+	if unit.uses_gun() and unit.loaded <= 0:
+		return {"do": "reload"} if unit.ap >= unit.reload_cost else {"do": "wait"}
+	var burst: bool = unit.weapon.has("burst") and HexGrid.distance(unit.cell, target.cell) <= 5 \
+		and why_not(unit, target, "", true) == ""
+	if why_not(unit, target, "", burst) == "":
+		if chance(unit, target, "", burst) >= ACCEPTABLE_CHANCE or unit.ap <= attack_cost(unit, "", burst):
+			return {"do": "attack", "target": target, "burst": burst}
+		var closer: Dictionary = _approach(unit, target)
+		if closer["do"] == "move":
+			return closer
+		return {"do": "attack", "target": target, "burst": burst}
+	if unit.uses_gun() and map.sees(unit.cell, target.cell) and HexGrid.distance(unit.cell, target.cell) <= unit.reach():
+		return {"do": "wait"}
+	return _approach(unit, target)
+
+
+func _pick_target(unit: Unit) -> Unit:
+	var best: Unit = null
+	var best_score: float = INF
+	for enemy: Unit in enemies_of(unit):
+		var score: float = HexGrid.distance(unit.cell, enemy.cell)
+		if not map.sees(unit.cell, enemy.cell):
+			score += 8.0
+		score += 3.0 * enemy.hp / enemy.max_hp
+		if score < best_score:
+			best_score = score
+			best = enemy
+	return best
+
+
+func _approach(unit: Unit, target: Unit) -> Dictionary:
+	if unit.ap < unit.step_cost() or HexGrid.distance(unit.cell, target.cell) <= 1:
+		return {"do": "wait"}
+	var route: Array[Vector2i] = map.path_beside(unit.cell, target.cell, occupied())
+	return {"do": "wait"} if route.is_empty() else {"do": "move", "to": route[0]}
+
+
+func _flee(unit: Unit, threat: Unit) -> Dictionary:
+	if unit.ap < unit.step_cost():
+		return {"do": "wait"}
+	var best: Vector2i = unit.cell
+	for cell: Vector2i in HexGrid.neighbors(unit.cell):
+		if map.contains(cell) and not map.blocked(cell) and not cell in occupied():
+			if HexGrid.distance(cell, threat.cell) > HexGrid.distance(best, threat.cell):
+				best = cell
+	return {"do": "wait"} if best == unit.cell else {"do": "move", "to": best}

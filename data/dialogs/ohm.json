@@ -1,0 +1,94 @@
+{
+  "_start": [
+    {"if": ["turm_fertig", "!ohm_siegel"], "to": "fertig"},
+    {"if": ["ohm_siegel"], "to": "danach"},
+    {"if": ["quest:turm:active"], "to": "warten"},
+    {"if": [], "to": "start"}
+  ],
+  "start": {
+    "text": "Turmmeisterin Ohm steht vor einem Altar aus toten Servern. Um ihren Hals hängt eine Kette aus Sicherungen, alle durchgebrannt. „Gezogen sei der Stecker.“",
+    "options": [
+      {"text": "Und er bleibe gezogen.", "to": "gruss"},
+      {"text": "Welcher Stecker?", "to": "stecker"},
+      {"text": "Ich brauche Ihr Siegel für einen Antrag.", "to": "siegel"}
+    ]
+  },
+  "gruss": {
+    "text": "„Du kennst die Antwort. Oder du bist höflich. Beides ist selten.“",
+    "options": [
+      {"text": "Ich brauche Ihr Siegel für einen Antrag.", "to": "siegel"},
+      {"text": "Was glauben Sie hier?", "to": "stecker"}
+    ]
+  },
+  "stecker": {
+    "text": "„Es gibt einen Stecker, der alles beendet hätte. Im Jahr 2071 stand eine Reinigungskraft davor und zog ihn nicht, weil ein Schild daran hing: ‚Nicht ziehen, wichtig.‘ Wir verehren diese Frau nicht. Wir verehren den Stecker. Die Frau tut uns leid.“",
+    "options": [{"text": "Ich brauche Ihr Siegel.", "to": "siegel"}]
+  },
+  "siegel": {
+    "text": "„Einen Antrag. An SPATZ.“ Man kann hören, wie sie das Wort danach desinfiziert. „Unser Siegel für die Lebenden? Das hat einen Preis, und er steht oben auf dem Turm. Oder er steht dort eben nicht.“",
+    "options": [{"text": "Was ist mit dem Turm?", "to": "turm"}]
+  },
+  "turm": {
+    "text": "„Einhunderteinundsechzig Meter dreiundfünfzig. Der höchste Kirchturm der Welt. Dann kam Barcelona, und dann kam ein Sturm und nahm uns die Spitze. Heute sind es einhundertsechzig weniger ein bisschen Stolz.“\n\n„Dort hinten sitzt Delegat Jordi. Eine Maschine. Er misst seit achtundfünfzig Jahren nach und grinst. Bring uns den Rekord zurück, und du bekommst das Siegel.“",
+    "do": ["quest:turm:active"],
+    "options": [{"text": "Wie hoch ist Barcelona?", "to": "hoehe"}, {"text": "Ich sehe, was sich machen lässt."}]
+  },
+  "hoehe": {
+    "text": "„Hundertzweiundsiebzig und ein halber.“ Eine der Sicherungen an ihrer Kette knackt. „Wir müssten zwölf Meter höher bauen. Wir haben Steine für zwei. Und Gerüstbauer für keinen.“",
+    "options": [
+      {"text": "Ein langer Mast würde reichen.", "skill": "mechanics", "min": 30, "to": "mast"},
+      {"text": "Ich überlege mir etwas."}
+    ]
+  },
+  "mast": {
+    "text": "„Ein Mast.“ Sie schließt die Augen. „Auf dem Stadthaus steht einer. Weiß, hässlich, dreizehn Meter. Es wäre Diebstahl.“ Sie öffnet die Augen. „Es wäre wunderschön.“",
+    "options": [{"text": "Ich hole ihn.", "do": ["flag:mast_tipp"]}]
+  },
+  "warten": {
+    "text": "„Der Turm ist noch derselbe. Du auch?“",
+    "options": [
+      {"text": "Wie hoch war Barcelona noch mal?", "to": "hoehe"},
+      {"text": "Was, wenn es Jordi nicht mehr gäbe?", "to": "jordi_weg"},
+      {"text": "Ich arbeite daran."},
+      {
+        "text": "Delegat Jordi ist verschrottet. Kein Zeuge, kein Barcelona.",
+        "if": ["jordi_tot", "!turm_fertig"],
+        "to": "gewalt"
+      }
+    ]
+  },
+  "jordi_weg": {
+    "text": "„Dann gäbe es keinen Zeugen. Und ohne Zeugen keinen Rekord, nur einen Turm und einen Haufen Blech.“ Sie denkt länger darüber nach, als dir lieb ist.",
+    "options": [{"text": "Verstehe."}]
+  },
+  "gewalt": {
+    "text": "„Er hat hier achtundfünfzig Jahre gesessen“, sagt sie. „Er hat zu Weihnachten gemessen. Extra langsam.“ Dann holt sie das Siegel und sieht dich dabei nicht an.",
+    "do": ["flag:turm_fertig", "flag:turm_gewalt", "karma:-4"],
+    "options": [
+      {
+        "text": "Geben Sie her.",
+        "do": ["item:siegel_muenster:1", "flag:ohm_siegel", "quest:turm:done", "xp:60"]
+      }
+    ]
+  },
+  "fertig": {
+    "text": "Oben schlägt eine Glocke, die nicht am Strom hängt. Ohm weint, sehr aufrecht. „Höher als alles. Höher als sie. Ich weiß, dass das keine Tugend ist. Lass mich noch kurz.“",
+    "options": [
+      {"text": "Lassen Sie sich Zeit.", "do": ["karma:1"], "to": "uebergabe"},
+      {"text": "Das Siegel, bitte.", "to": "uebergabe"}
+    ]
+  },
+  "uebergabe": {
+    "text": "„Das Siegel. Und hör zu: Unter dem Stadthaus gibt es eine Dose, in die unser Stecker passt. Er liegt auf dem Altar. Ich verbiete dir, ihn zu nehmen.“ Sie dreht sich um und bleibt auffällig lange so stehen.",
+    "do": ["item:siegel_muenster:1", "flag:ohm_siegel", "quest:turm:done", "xp:120"],
+    "options": [{"text": "Ich habe verstanden.", "do": ["flag:stecker_erlaubt"]}]
+  },
+  "danach": {
+    "text": "„Wir haben jetzt den Rekord und keine Beschwerde mehr. Es ist schwer, so zu beten.“",
+    "options": [{"text": "Haben Sie einen Rat gegen SPATZ?", "to": "rat"}, {"text": "Gezogen sei der Stecker."}]
+  },
+  "rat": {
+    "text": "„Er ist kein Teufel. Ein Teufel hätte Spaß. Er ist ein Buchhalter, dem keiner gesagt hat, dass Feierabend ist.“",
+    "options": [{"text": "Ich merke es mir."}]
+  }
+}

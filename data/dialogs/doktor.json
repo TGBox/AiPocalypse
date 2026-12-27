@@ -1,0 +1,19 @@
+{
+  "start": {
+    "text": "Doktor Schupf desinfiziert sich die Hände, dann das Skalpell und dann, nach kurzem Nachdenken, dich. „Wo tut es weh? Falsche Antwort: überall. Das sagen alle.“",
+    "options": [
+      {"text": "Flicken Sie mich zusammen.", "price": 15, "do": ["heal:full", "time:60"], "to": "geflickt"},
+      {"text": "Was haben Sie auf Lager?", "do": ["trade:doktor"]},
+      {"text": "Können Sie bestätigen, dass ich lebe?", "to": "leben"},
+      {"text": "Schon wieder gut."}
+    ]
+  },
+  "geflickt": {
+    "text": "„So. Alles dran, das meiste davon an der ursprünglichen Stelle.“",
+    "options": [{"text": "Danke."}]
+  },
+  "leben": {
+    "text": "„Medizinisch? Sofort. Amtlich? Ich bitte Sie. Ich bin nur Arzt.“",
+    "options": [{"text": "Schade.", "to": "start"}]
+  }
+}

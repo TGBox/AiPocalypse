@@ -1,0 +1,27 @@
+{
+  "_start": [
+    {"if": ["broesele_tot", "item:antrag", "item:siegel_muenster", "item:siegel_zunft"], "to": "selbst"},
+    {"if": [], "to": "start"}
+  ],
+  "start": {
+    "text": "Vierundsechzig Stempel. Einer sagt „Ja“. Er ist noch in Folie.",
+    "options": [{"text": "Finger weg."}]
+  },
+  "selbst": {
+    "text": "Hinter dem Schalter sitzt niemand mehr. Der Ja-Stempel liegt da, noch in Folie. Du hast den Antrag und beide Siegel.",
+    "options": [
+      {
+        "text": "Selbst stempeln.",
+        "do": [
+          "item:siegel_muenster:-1",
+          "item:siegel_zunft:-1",
+          "item:antrag:-1",
+          "item:bescheinigung:1",
+          "xp:60",
+          "say:Es ist erstaunlich leicht, der Staat zu sein. Deine Hand zittert trotzdem."
+        ]
+      },
+      {"text": "Noch nicht."}
+    ]
+  }
+}

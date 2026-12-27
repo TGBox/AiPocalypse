@@ -1,0 +1,65 @@
+{
+  "_start": [
+    {"if": ["schachtel_siegel"], "to": "danach"},
+    {"if": ["innung_erledigt"], "to": "erledigt"},
+    {"if": ["quest:innung:active"], "to": "warten"},
+    {"if": [], "to": "start"}
+  ],
+  "start": {
+    "text": "Die Zunftmeisterin nimmt die Füße nicht vom Tisch, sie zeigt nur mit dem einen auf den Stuhl. „Schachtel. Wie das Boot. Wenn du Kupfer hast, setz dich. Wenn du Papier hast, bleib stehen.“",
+    "options": [
+      {"text": "Ich brauche Ihr Zunftsiegel.", "to": "siegel"},
+      {"text": "Was fischt man hier?", "to": "fischen"},
+      {"text": "Dann bleibe ich stehen."}
+    ]
+  },
+  "fischen": {
+    "text": "„Kabel. Die Längsdenker haben Glasfaser bis Wien in den Fluss gelegt. Wir ziehen sie wieder heraus. Es ist wie Angeln, nur dass der Fisch früher recht hatte.“",
+    "options": [{"text": "Ich brauche Ihr Zunftsiegel.", "to": "siegel"}]
+  },
+  "siegel": {
+    "text": "„Für SPATZ? Damit er euch wieder Wasser gibt?“ Sie lacht, bis sie husten muss. „Ich hab einen ganzen Fluss vor der Tür, und du brauchst einen Stempel, um zu trinken. Gut. Ich bin käuflich. Aber nicht für Geld.“",
+    "options": [{"text": "Wofür dann?", "to": "innung"}]
+  },
+  "innung": {
+    "text": "„Drüben im Metzgerturm sitzt Bläse mit seiner Innung. Fünf Leute, vier Beile, null Fleisch. Sie nehmen Schutzgeld vom ganzen Viertel und zahlen mit Wurst zurück. Das ist die eigentliche Strafe.“\n\n„Ich will sie weg haben. Wie, ist mir gleich. Rede, stiehl, schieß. Wenn der Turm leer ist, bekommst du dein Siegel.“",
+    "do": ["quest:innung:active"],
+    "options": [
+      {"text": "Woher kommt die Wurst, wenn es kein Fleisch gibt?", "to": "wurst"},
+      {"text": "Ich rede mit ihm."}
+    ]
+  },
+  "wurst": {
+    "text": "„Das ist eine sehr gute Frage. Stell sie nicht, während du kaust.“",
+    "options": [{"text": "Ich kümmere mich darum."}]
+  },
+  "warten": {
+    "text": "„Der Turm ist noch voll. Ich rieche es.“",
+    "options": [
+      {"text": "Tipps?", "to": "tipp"},
+      {"text": "Zeigen Sie mir Ihre Ware.", "do": ["trade:schachtel"]},
+      {"text": "Bin schon unterwegs."}
+    ]
+  },
+  "tipp": {
+    "text": "„Er führt Buch. Metzger führen immer Buch. Und er hat Angst, dass seine Gesellen darin lesen.“",
+    "options": [{"text": "Verstanden."}]
+  },
+  "erledigt": {
+    "text": "„Hört ihr das?“, fragt sie. Draußen ist es still. „Kein Beil. Man hört wieder den Fluss.“ Sie wirft dir etwas zu. Es riecht nach Donau. „Das Siegel. Und ab jetzt handeln wir.“",
+    "do": ["item:siegel_zunft:1", "item:pfandbon:80", "flag:schachtel_siegel", "quest:innung:done", "xp:120"],
+    "options": [{"text": "Zeigen Sie mir Ihre Ware.", "do": ["trade:schachtel"]}, {"text": "Danke."}]
+  },
+  "danach": {
+    "text": "„Da kommt der Mensch, der noch Papier glaubt. Setz dich trotzdem.“",
+    "options": [
+      {"text": "Zeigen Sie mir Ihre Ware.", "do": ["trade:schachtel"]},
+      {"text": "Fahren Sie wirklich bis Wien?", "to": "wien"},
+      {"text": "Bis dann."}
+    ]
+  },
+  "wien": {
+    "text": "„Zwei sind hingefahren. Einer hat geschrieben, es sei schön und alle seien unfreundlich. Also ist alles noch da.“",
+    "options": [{"text": "Gut zu wissen."}]
+  }
+}

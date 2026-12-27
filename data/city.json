@@ -1,0 +1,127 @@
+{
+  "places": {
+    "burg": {
+      "name": "Wilhelmsburg",
+      "at": [395, 70],
+      "map": "burg",
+      "entry": "tor",
+      "text": "Zuhause. Zweihundert Menschen, eine Pumpe, ein Aushang."
+    },
+    "platz": {
+      "name": "Münsterplatz",
+      "at": [520, 300],
+      "map": "platz",
+      "entry": "city",
+      "text": "Markt, Münster, Stadthaus. Alles, was von der Mitte übrig ist."
+    },
+    "rathaus": {
+      "name": "Rathaus",
+      "at": [640, 385],
+      "map": "rathaus",
+      "entry": "city",
+      "text": "Bunte Fassade, graue Vorgänge."
+    },
+    "fischer": {
+      "name": "Fischerviertel",
+      "at": [455, 470],
+      "map": "fischer",
+      "entry": "city",
+      "text": "Schiefe Häuser, gerade Geschäfte, nasse Füße."
+    }
+  },
+  "stollen_exit": [430, 120],
+  "minutes_per_pixel": 2.0,
+  "encounter_step": 70,
+  "encounters": [
+    {
+      "id": "tauben",
+      "weight": 3,
+      "kind": "fight",
+      "text": "Ein Schwarm Kontrolltauben landet vor dir. Eine trägt eine Dienstmütze.",
+      "units": ["taube", "taube", "taube"],
+      "if": ["!finale"]
+    },
+    {
+      "id": "pluenderer",
+      "weight": 3,
+      "kind": "fight",
+      "text": "Zwei Gestalten treten aus der Hirschstraße. „Wegezoll“, sagt eine. Sie sagt es wie jemand, der das Wort gestern gelernt hat.",
+      "units": ["pluenderer", "pluenderin"],
+      "if": ["!finale"]
+    },
+    {
+      "id": "pluenderer_drei",
+      "weight": 2,
+      "kind": "fight",
+      "text": "Drei Gestalten treten aus der Hirschstraße. „Wegezoll, inklusive Mehrwertsteuer“, sagt die mittlere. Sie haben geübt.",
+      "units": ["pluenderer", "pluenderin", "pluenderer"],
+      "if": ["!finale", "level:4"]
+    },
+    {
+      "id": "drohnen",
+      "weight": 2,
+      "kind": "fight",
+      "text": "Zustelldrohnen kreisen über dir. Sie haben ein Paket für dich. Es ist nicht freigemacht.",
+      "units": ["drohne", "drohne", "sauger"],
+      "if": ["!finale"]
+    },
+    {
+      "id": "aussendienst",
+      "weight": 2,
+      "kind": "fight",
+      "text": "Zwei Mitarbeiter des Außendienstes biegen um die Ecke und schlagen synchron eine Akte auf. Deine.",
+      "units": ["aussendienst", "aussendienst"],
+      "if": ["!finale", "level:3"]
+    },
+    {
+      "id": "mahner",
+      "weight": 1,
+      "kind": "fight",
+      "text": "Die Pflastersteine zittern. Ein Mahnläufer der dritten Stufe hat dich gefunden. Du hast 2071 offenbar etwas bestellt.",
+      "units": ["mahner", "taube"],
+      "if": ["!finale", "level:4"]
+    },
+    {
+      "id": "schlaegerei",
+      "weight": 2,
+      "kind": "fight",
+      "text": "Ein Plünderer streitet sich mit zwei Saugrobotern um einen Teppich. Als sie dich sehen, sind sie sich plötzlich einig.",
+      "units": ["pluenderer", "sauger", "sauger"],
+      "if": ["!finale"]
+    },
+    {
+      "id": "reisegruppe",
+      "weight": 2,
+      "kind": "talk",
+      "dialog": "tourist",
+      "name": "Reisegruppen-Bot",
+      "once": true
+    },
+    {
+      "id": "telefonzelle",
+      "weight": 2,
+      "kind": "talk",
+      "dialog": "telefon",
+      "name": "Telefonzelle",
+      "once": true
+    },
+    {
+      "id": "nabada",
+      "weight": 2,
+      "kind": "talk",
+      "dialog": "nabada",
+      "name": "Umzug auf dem Trockenen",
+      "once": true
+    },
+    {"id": "strassenbahn", "weight": 2, "kind": "talk", "dialog": "bahn", "name": "Linie 1", "once": true},
+    {
+      "id": "hase",
+      "weight": 1,
+      "kind": "talk",
+      "dialog": "barcelona",
+      "name": "Ein Wanderer",
+      "once": true,
+      "if": ["turm_fertig"]
+    }
+  ]
+}
