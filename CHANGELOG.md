@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.4.0
+
+- 2026-12-27 (8fe1396): feat(map): Hexraster mit Abstand und Umrechnung ergÃ¤nzen
+
 ## SemVer v0.3.0
 
-- 2026-12-27 (ac61554): feat(rules): Attribute, Fertigkeiten und Formeln festlegen
+- 2026-12-27 (c38b579): feat(rules): Attribute, Fertigkeiten und Formeln festlegen
 
 ## SemVer v0.2.0
 
