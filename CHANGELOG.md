@@ -2,7 +2,8 @@
 
 ## SemVer v0.45.0
 
-- 2026-12-27 (2b5c829): feat(maps): Begegnungen auf dem Weg durch die Stadt schreiben
+- 2026-12-27 (b857af6): test(content): Verweise in GesprÃ¤chen und Karten prÃ¼fen
+- 2026-12-27 (f0a1c60): feat(maps): Begegnungen auf dem Weg durch die Stadt schreiben
 
 ## SemVer v0.44.0
 

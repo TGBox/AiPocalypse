@@ -1,0 +1,121 @@
+extends RefCounted
+
+## Checks the data files against each other, so that a typo in a dialog
+## does not wait for a player to find it.
+
+const MAPS: Array[String] = ["burg", "stollen", "platz", "muenster", "rathaus", "stadthaus", "fischer", "knoten", "gasse"]
+const WORLD_EFFECTS: Array[String] = ["say", "bark", "time", "rest", "fight", "trade", "join", "leave", "remove", "removeobj", "goto", "ending", "slides"]
+const STATE_EFFECTS: Array[String] = ["flag", "unflag", "xp", "item", "karma", "quest", "place", "heal", "hurt", "rewind", "skillup"]
+
+
+func _dialog_ids() -> Array[String]:
+	var out: Array[String] = []
+	for file: String in DirAccess.get_files_at("res://data/dialogs"):
+		out.append(file.get_basename())
+	return out
+
+
+func _complain(problems: PackedStringArray) -> bool:
+	for problem: String in problems:
+		print("  ", problem)
+	return problems.is_empty()
+
+
+func test_dialog_links_and_effects_exist() -> bool:
+	var problems: PackedStringArray = PackedStringArray()
+	for id: String in _dialog_ids():
+		var dialog: Dictionary = Content.dialog(id)
+		for node_id: String in dialog:
+			if node_id == "_start":
+				for entry: Variant in dialog["_start"]:
+					if not dialog.has(entry["to"]):
+						problems.append("%s: start %s" % [id, entry["to"]])
+				continue
+			var node: Dictionary = dialog[node_id]
+			_check_effects(node.get("do", []), "%s#%s" % [id, node_id], problems)
+			if (node["options"] as Array).is_empty():
+				problems.append("%s#%s: no way out" % [id, node_id])
+			for option: Variant in node["options"]:
+				if option.has("to") and not dialog.has(option["to"]):
+					problems.append("%s#%s: link %s" % [id, node_id, option["to"]])
+				if option.has("skill") and not Rules.SKILLS.has(option["skill"]):
+					problems.append("%s#%s: skill %s" % [id, node_id, option["skill"]])
+				_check_effects(option.get("do", []), "%s#%s" % [id, node_id], problems)
+	return _complain(problems)
+
+
+func _check_effects(effects: Array, where: String, problems: PackedStringArray) -> void:
+	for raw: Variant in effects:
+		var part: PackedStringArray = str(raw).split(":")
+		if not part[0] in WORLD_EFFECTS and not part[0] in STATE_EFFECTS:
+			problems.append("%s: effect %s" % [where, raw])
+		elif part[0] == "item" and Content.item(part[1]).is_empty() or part[0] == "quest" and Content.quest(part[1]).is_empty():
+			problems.append("%s: unknown %s" % [where, raw])
+
+
+## A hero without any skill, money or item must never be stuck in a conversation.
+func test_nobody_gets_trapped_in_a_dialog() -> bool:
+	var problems: PackedStringArray = PackedStringArray()
+	for id: String in _dialog_ids():
+		var dialog: Dictionary = Content.dialog(id)
+		for node_id: String in dialog:
+			if node_id == "_start":
+				continue
+			var free_options: Array = (dialog[node_id]["options"] as Array).filter(func(option: Dictionary) -> bool:
+				return not option.has("skill") and not option.has("price"))
+			if free_options.is_empty():
+				problems.append("%s#%s" % [id, node_id])
+	return _complain(problems)
+
+
+func test_maps_only_use_known_things() -> bool:
+	var problems: PackedStringArray = PackedStringArray()
+	var dialogs: Array[String] = _dialog_ids()
+	for id: String in MAPS:
+		var map: HexMap = HexMap.new(id, Content.map(id))
+		for entry: String in map.def["entries"]:
+			if map.blocked(HexMap.to_cell(map.def["entries"][entry])):
+				problems.append("%s: entry %s is blocked" % [id, entry])
+		for spec: Variant in map.def.get("units", []):
+			if Content.unit(spec["type"]).is_empty():
+				problems.append("%s: unit %s" % [id, spec["type"]])
+			elif map.blocked(HexMap.to_cell(spec["at"])):
+				problems.append("%s: %s stands in a wall" % [id, spec["type"]])
+		for object: Dictionary in map.objects:
+			if object.has("dialog") and not object["dialog"] in dialogs:
+				problems.append("%s: dialog %s" % [id, object["dialog"]])
+			for item: String in object.get("loot", {}):
+				if Content.item(item).is_empty():
+					problems.append("%s: item %s" % [id, item])
+			var exit: Dictionary = object.get("exit", {})
+			if exit.has("map") and not (Content.map(exit["map"])["entries"] as Dictionary).has(exit["entry"]):
+				problems.append("%s: exit %s" % [id, object["id"]])
+	return _complain(problems)
+
+
+func test_shops_and_units_carry_known_items() -> bool:
+	var problems: PackedStringArray = PackedStringArray()
+	var stocks: Array[Dictionary] = []
+	for shop: Dictionary in Content.load_file("shops").values():
+		stocks.append(shop["stock"])
+	for unit: Dictionary in Content.load_file("units").values():
+		stocks.append(unit.get("loot", {}))
+		if Content.item(str(unit["weapon"])).is_empty():
+			problems.append("weapon %s" % unit["weapon"])
+	for stock: Dictionary in stocks:
+		for item: String in stock:
+			if Content.item(item).is_empty():
+				problems.append("item %s" % item)
+	return _complain(problems)
+
+
+func test_every_ending_has_its_slide() -> bool:
+	for ending: String in ["amt", "afa", "urlaub", "stecker", "gewalt", "stelle"]:
+		var state: GameState = GameState.create(Content.load_file("heroes")["heroes"][0])
+		state.flags["ende_" + ending] = true
+		var known: bool = false
+		for entry: Dictionary in Content.texts()["endings"]:
+			known = known or ("ende_" + ending) in entry["if"] and state.check_all(entry["if"])
+		if not known:
+			return false
+	return true
