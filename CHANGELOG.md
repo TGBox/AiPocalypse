@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.34.0
+
+- 2026-12-27 (15e6268): feat(ui): Titelbild zeigen
+
 ## SemVer v0.33.0
 
-- 2026-12-27 (02d7f72): feat(ui): Vorspann und Abspann als Bildfolge erzÃ¤hlen
+- 2026-12-27 (08d8ad0): feat(ui): Vorspann und Abspann als Bildfolge erzÃ¤hlen
 
 ## SemVer v0.32.0
 
