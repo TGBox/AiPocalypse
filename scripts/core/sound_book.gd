@@ -90,46 +90,6 @@ func sound(id: String) -> SoundClip:
 	return _clip(0.09).ring(0.0, [[_near(330.0), 0.5, 0.012], [_near(560.0), 0.18, 0.007]], 1.0, 0.003).noise(0.0, 0.02, 1400.0, 800.0, 0.15, 0.002, 0.005).finish(0.24)
 
 
-## Slowly breathing pad with wind and a few lonely noises. Loops without a seam.
-func music(track: String) -> SoundClip:
-	var chords: Dictionary = {
-		"burg": [82.4, 110.0, 164.8, 246.9], "tief": [61.7, 82.4, 98.0, 164.8], "stadt": [73.4, 98.0, 146.8, 233.1],
-		"orgel": [98.0, 130.8, 196.0, 311.1], "amt": [87.3, 116.5, 174.6, 220.0], "titel": [65.4, 130.8, 155.6, 196.0],
-	}
-	var length: float = 24.0
-	var clip: SoundClip = SoundClip.new(length, _rng, true)
-	_pad(clip, chords.get(track, chords["stadt"]), length)
-	for i: int in 6:
-		var breeze: float = 170.0 if track in ["tief", "orgel", "amt"] else 330.0
-		clip.noise(i * 4.0 + _rng.randf() * 1.5, 7.0, _near(breeze), _near(breeze * 1.5), 0.05 if track == "orgel" else 0.11, 3.0, 1.6, SoundClip.Pass.BAND, 1.1)
-	match track:
-		"burg":
-			for at: float in [3.5, 15.2]:
-				clip.ring(at, _bell(220.0, 0.9), 0.045, 0.01)
-			for at: float in [8.0, 8.7, 19.6]:
-				clip.tone(at, 0.4, 82.0, 60.0, 0.12, 0.01, 0.08)
-		"tief":
-			for at: float in [1.7, 6.4, 7.1, 13.8, 20.9]:
-				clip.tone(at, 0.35, _near(760.0), 1050.0, 0.045, 0.004, 0.05)
-			for at: float in [10.5, 22.0]:
-				clip.ring(at, _metal(92.0, 0.8), 0.07, 0.03)
-		"stadt":
-			for at: float in [5.0, 5.9, 17.4]:
-				_crow(clip, at)
-			clip.ring(11.5, _bell(146.8, 1.4), 0.06, 0.01)
-		"orgel":
-			for at: float in [2.0, 10.0, 18.0]:
-				clip.ring(at, _bell(98.0, 1.8), 0.07, 0.02)
-		"amt":
-			for at: int in 24:
-				clip.ring(at, [[620.0 if at % 2 == 0 else 540.0, 1.0, 0.010]], 0.022, 0.002)
-			clip.ring(13.0, _bell(174.6, 0.8), 0.035, 0.01)
-		"titel":
-			for note: Array in [[1.0, 261.6], [4.0, 311.1], [7.0, 293.7], [10.0, 196.0], [13.0, 261.6], [16.0, 233.1], [19.0, 196.0]]:
-				clip.ring(note[0], _mallet(note[1]), 0.075, 0.012)
-	return clip.finish(0.55)
-
-
 func _clip(seconds: float) -> SoundClip:
 	return SoundClip.new(seconds, _rng)
 
@@ -167,11 +127,6 @@ func _blower() -> SoundClip:
 	return clip.finish(0.46)
 
 
-func _crow(clip: SoundClip, at: float) -> void:
-	for i: int in 3:
-		clip.noise(at + i * 0.34, 0.26, _near(980.0), 760.0, 0.055, 0.04, 0.07, SoundClip.Pass.BAND, 5.0)
-
-
 func _metal(base: float, decay: float) -> Array:
 	return [[base, 0.8, decay], [base * 1.58, 0.5, decay * 0.8], [base * 2.24, 0.3, decay * 0.55], [base * 2.92, 0.14, decay * 0.35]]
 
@@ -182,16 +137,3 @@ func _bell(base: float, decay: float) -> Array:
 
 func _mallet(base: float) -> Array:
 	return [[base, 0.9, 0.28], [base * 2.0, 0.12, 0.12], [base * 3.93, 0.10, 0.05]]
-
-
-## Each voice consists of two slightly detuned waves. Whole cycles per loop keep it seamless.
-func _pad(clip: SoundClip, chord: Array, length: float) -> void:
-	for j: int in chord.size():
-		for detune: float in [-1.0, 1.5]:
-			var turn: float = TAU * roundf(float(chord[j]) * length + detune * 2.0) / length / SoundClip.RATE
-			var swell: float = TAU * (j + 1) / length / SoundClip.RATE
-			var loud: float = 0.13 / (1.0 + j * 0.35)
-			var shift: float = _rng.randf() * TAU
-			for i: int in clip.samples.size():
-				var wave: float = sin(turn * i)
-				clip.samples[i] += (wave + 0.18 * wave * wave * wave) * loud * (0.62 + 0.38 * sin(swell * i + shift))

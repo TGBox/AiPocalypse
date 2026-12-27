@@ -11,13 +11,15 @@ const RATE: int = 32000
 const FILTER_STEP: int = 16
 
 var samples: PackedFloat32Array = PackedFloat32Array()
+var rate: int = RATE
 
 var _rng: RandomNumberGenerator = null
 var _looped: bool = false
 
 
-func _init(seconds: float, rng: RandomNumberGenerator, looped: bool = false) -> void:
-	samples.resize(int(seconds * RATE))
+func _init(duration: float, rng: RandomNumberGenerator, looped: bool = false, own_rate: int = RATE) -> void:
+	rate = own_rate
+	samples.resize(int(duration * rate))
 	_rng = rng
 	_looped = looped
 
@@ -26,7 +28,7 @@ func _init(seconds: float, rng: RandomNumberGenerator, looped: bool = false) -> 
 func noise(at: float, length: float, from: float, to: float, gain: float, attack: float, decay: float, kind: Pass = Pass.LOW, resonance: float = 0.7) -> SoundClip:
 	# Narrow filters let less noise through, this evens it out.
 	var level: float = gain * clampf(sqrt(3000.0 / from), 0.8, 4.0)
-	var total: int = int(length * RATE)
+	var total: int = int(length * rate)
 	var first: float = 0.0
 	var second: float = 0.0
 	var damping: float = 1.0 / resonance
@@ -36,7 +38,7 @@ func noise(at: float, length: float, from: float, to: float, gain: float, attack
 	for i: int in total:
 		if i % FILTER_STEP == 0:
 			var share: float = float(i) / total
-			var bend: float = tan(PI * minf(from * pow(to / from, share), RATE * 0.45) / RATE)
+			var bend: float = tan(PI * minf(from * pow(to / from, share), rate * 0.45) / rate)
 			a1 = 1.0 / (1.0 + bend * (bend + damping))
 			a2 = bend * a1
 			a3 = bend * a2
@@ -56,10 +58,10 @@ func noise(at: float, length: float, from: float, to: float, gain: float, attack
 
 
 func tone(at: float, length: float, from: float, to: float, gain: float, attack: float, decay: float) -> SoundClip:
-	var total: int = int(length * RATE)
+	var total: int = int(length * rate)
 	var phase: float = 0.0
 	for i: int in total:
-		phase += TAU * (to + (from - to) * exp(-5.0 * i / total)) / RATE
+		phase += TAU * (to + (from - to) * exp(-5.0 * i / total)) / rate
 		_put(at, i, sin(phase) * gain * _envelope(i, total, attack, decay))
 	return self
 
@@ -70,6 +72,26 @@ func ring(at: float, modes: Array, gain: float, attack: float = 0.002) -> SoundC
 		var length: float = float(mode[2]) * 5.0
 		tone(at, length, mode[0], mode[0], gain * float(mode[1]), attack, mode[2])
 	return self
+
+
+## Sustained tone of a blown or bowed instrument. The table holds one full wave.
+func hold(at: float, length: float, pitch: float, table: PackedFloat32Array, gain: float, rise: float, fall: float, vibrato: float) -> SoundClip:
+	var total: int = int((length + fall) * rate)
+	var held: float = length * rate
+	var step: float = pitch * table.size() / rate
+	var position: float = 0.0
+	var swing: float = TAU * 5.2 / rate
+	for i: int in total:
+		position += step * (1.0 + vibrato * sin(swing * i))
+		var loud: float = minf(1.0, i / (rise * rate))
+		if i > held:
+			loud *= 1.0 - (i - held) / (fall * rate)
+		_put(at, i, table[int(position) % table.size()] * gain * loud)
+	return self
+
+
+func seconds() -> float:
+	return float(samples.size()) / rate
 
 
 ## Many tiny filtered ticks: gravel, crumbs, leaves, sparks.
@@ -87,7 +109,7 @@ func finish(peak: float) -> SoundClip:
 	for i: int in samples.size():
 		samples[i] = tanh(samples[i])
 		highest = maxf(highest, absf(samples[i]))
-	var tail: int = mini(samples.size(), int(0.02 * RATE))
+	var tail: int = mini(samples.size(), int(0.02 * rate))
 	for i: int in samples.size():
 		var close: float = 1.0 if _looped else minf(1.0, float(samples.size() - i) / tail)
 		samples[i] *= peak / highest * close
@@ -101,7 +123,7 @@ func stream() -> AudioStreamWAV:
 		bytes.encode_s16(i * 2, int(clampf(samples[i], -1.0, 1.0) * 32000.0))
 	var out: AudioStreamWAV = AudioStreamWAV.new()
 	out.format = AudioStreamWAV.FORMAT_16_BITS
-	out.mix_rate = RATE
+	out.mix_rate = rate
 	out.data = bytes
 	if _looped:
 		out.loop_mode = AudioStreamWAV.LOOP_FORWARD
@@ -110,16 +132,16 @@ func stream() -> AudioStreamWAV:
 
 
 func _envelope(i: int, total: int, attack: float, decay: float) -> float:
-	var time: float = float(i) / RATE
+	var time: float = float(i) / rate
 	var rise: float = 1.0
 	if time < attack:
 		rise = 0.5 - 0.5 * cos(PI * time / attack)
-	var close: float = minf(1.0, float(total - i) / (0.004 * RATE))
+	var close: float = minf(1.0, float(total - i) / (0.004 * rate))
 	return rise * close * exp(-maxf(0.0, time - attack) / decay)
 
 
 func _put(at: float, offset: int, value: float) -> void:
-	var index: int = int(at * RATE) + offset
+	var index: int = int(at * rate) + offset
 	if _looped:
 		samples[index % samples.size()] += value
 	elif index < samples.size():

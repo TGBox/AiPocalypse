@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.137.0
+
+- 2026-12-27 (2b406af): feat(audio): Musik aus Noten mit Zither, Akkordeon und Tuba spielen
+
 ## SemVer v0.136.0
 
-- 2026-12-27 (19aa400): test(core): Wunden, Explosionen und Schwierigkeitsgrade prÃ¼fen
+- 2026-12-27 (f5bda73): test(core): Wunden, Explosionen und Schwierigkeitsgrade prÃ¼fen
 - 2026-12-27 (c0c69cd): feat(maps): Kranzwerfer bewachen den Vorstand und die LandstraÃŸe
 
 ## SemVer v0.135.0

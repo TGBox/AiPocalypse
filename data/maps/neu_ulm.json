@@ -2,7 +2,7 @@
   "name": "Freistaat Neu-Ulm",
   "floor": "cobble",
   "tint": "#b9bfa6",
-  "music": "umland",
+  "music": "freistaat",
   "place": "neu_ulm",
   "floors": [
     {"rect": [17, 14, 18, 12], "kind": "grass"},
