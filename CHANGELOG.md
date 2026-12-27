@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.143.0
+
+- 2026-12-27 (9de46e4): feat(world): Leute mit Gesichtern, Frisuren, Kleidung und KÃ¶rperbau zeichnen
+
 ## SemVer v0.142.0
 
-- 2026-12-27 (1b0b5f8): test(core): Tageslicht, Wetter, Sicht und Blitze prÃ¼fen
+- 2026-12-27 (d674d10): test(core): Tageslicht, Wetter, Sicht und Blitze prÃ¼fen
 - 2026-12-27 (d517192): feat(ui): Wetter neben der Uhr und auf den Karten anzeigen
 
 ## SemVer v0.141.0

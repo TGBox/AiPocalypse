@@ -1,7 +1,7 @@
 class_name UnitView
 extends Node2D
 
-## Shows one unit: body, weapon, walking, attacking, falling over.
+## Shows one unit: walking, attacking, falling over. People and animals are drawn by PersonArt and CreatureArt.
 
 const DARK_METAL: Color = Color(0.20, 0.21, 0.22)
 
@@ -47,13 +47,13 @@ func click_area() -> Rect2:
 	return Rect2(position + Vector2(-11, -height), Vector2(22, height + 5))
 
 
-func _tint(color: Color) -> Color:
+func tinted(color: Color) -> Color:
 	return color.lerp(Color(1.0, 0.35, 0.2), flash * 0.7)
 
 
-func _look_color(key: String, fallback: String) -> Color:
+func look_color(key: String, fallback: String) -> Color:
 	var text: String = str(unit.look.get(key, ""))
-	return _tint(Color(text if text != "" else fallback))
+	return tinted(Color(text if text != "" else fallback))
 
 
 func _draw() -> void:
@@ -73,7 +73,7 @@ func _draw() -> void:
 		return
 	rotation = lerp_angle(rotation, -side() * 1.45 if unit.down else 0.0, 0.25)
 	match kind:
-		"person": _draw_person()
+		"person": PersonArt.draw(self, _time)
 		"vacuum": _draw_vacuum()
 		"drone": _draw_drone()
 		"pigeon": _draw_pigeon()
@@ -86,7 +86,7 @@ func _draw() -> void:
 		"delegate": _draw_delegate()
 		"dog": _draw_dog()
 		"sparrow": _draw_sparrow()
-		_: CreatureArt.draw(self, kind, _look_color("color", "#6c6c73"), _time)
+		_: CreatureArt.draw(self, kind, look_color("color", "#6c6c73"), _time)
 
 
 ## -1 when looking to the left of the screen, otherwise 1.
@@ -94,58 +94,11 @@ func side() -> float:
 	return -1.0 if unit.facing in [1, 2, 3] else 1.0
 
 
-func _from_behind() -> bool:
-	return unit.facing in [3, 4]
-
-
-## Pieces fly apart in small arcs and stay where they land.
-func _draw_pieces() -> void:
-	var coat: Color = _look_color("coat", "#6b6455")
-	var skin: Color = _look_color("skin", "#d8a982")
-	var blood: Color = Color(0.40, 0.05, 0.03)
-	draw_set_transform(Vector2(0, 2), 0.0, Vector2(1, 0.5))
-	draw_circle(Vector2.ZERO, 17.0 * fallen, Color(blood, 0.85))
-	draw_set_transform(Vector2.ZERO)
-	for i: int in 9:
-		var angle: float = TAU * (i + Painter.noise(unit.home, i + 40)) / 9.0
-		var reach: float = (11.0 + 17.0 * Painter.noise(unit.home, i + 50)) * fallen
-		var height: float = sin(PI * fallen) * (14.0 + 16.0 * Painter.noise(unit.home, i + 60))
-		var ground_spot: Vector2 = Vector2(cos(angle) * reach, sin(angle) * reach * 0.55)
-		var spot: Vector2 = ground_spot - Vector2(0, height)
-		var turn: Vector2 = Vector2.from_angle(angle + fallen * 7.0)
-		if fallen >= 1.0:
-			draw_circle(ground_spot + Vector2(1, 1), 3.0, Color(blood, 0.7))
-		match i:
-			0:
-				draw_circle(spot, 4.0, skin)
-				draw_line(spot + Vector2(-2, 1), spot + Vector2(2, 1), blood, 1.0)
-			1, 2:
-				Painter.limb(self, spot, spot + turn * Vector2(9, 5), 3.0, Color(0.22, 0.19, 0.16))
-			3, 4:
-				Painter.limb(self, spot, spot + turn * Vector2(7, 4), 2.0, coat)
-				draw_circle(spot + turn * Vector2(8, 5), 1.5, skin)
-			5:
-				Painter.limb(self, spot, spot + turn * Vector2(7, 4), 6.0, coat)
-			_:
-				draw_circle(spot, 1.5 + Painter.noise(unit.home, i + 70), blood.lightened(0.15))
-
-
 func _draw_remains(kind: String) -> void:
-	if kind == "person" and torn:
-		_draw_pieces()
-		return
 	if kind == "person":
-		var coat: Color = _look_color("coat", "#6b6455")
-		draw_set_transform(Vector2(0, 2), 0.0, Vector2(1, 0.5))
-		draw_circle(Vector2(2, 0), 14.0 * fallen, Color(0.33, 0.06, 0.04, 0.8))
-		draw_set_transform(Vector2.ZERO)
-		Painter.limb(self, Vector2(-14, 4), Vector2(-4, 0), 3.0, Color(0.22, 0.19, 0.16))
-		Painter.limb(self, Vector2(-12, -2), Vector2(-3, -2), 3.0, Color(0.22, 0.19, 0.16))
-		Painter.limb(self, Vector2(-3, -1), Vector2(8, -3), 7.0, coat)
-		Painter.limb(self, Vector2(3, 0), Vector2(8, 6), 2.0, coat.darkened(0.2))
-		draw_circle(Vector2(13, -4), 4, _look_color("skin", "#d8a982"))
+		PersonArt.draw_remains(self)
 		return
-	var metal: Color = _look_color("color", "#6c6c73").darkened(0.35)
+	var metal: Color = look_color("color", "#6c6c73").darkened(0.35)
 	var size: float = 2.2 if kind == "sparrow" else 1.0
 	draw_set_transform(Vector2(0, 2), 0.0, Vector2(1, 0.5) * size)
 	draw_circle(Vector2.ZERO, 14.0 * fallen, Color(0.04, 0.04, 0.05, 0.75))
@@ -157,111 +110,6 @@ func _draw_remains(kind: String) -> void:
 		draw_circle(Vector2(3, -7), 1.5, Color(0.7, 0.9, 1.0))
 
 
-func _draw_person() -> void:
-	var s: float = float(unit.look.get("size", 1.0))
-	draw_set_transform(Vector2.ZERO, 0.0, Vector2(side() * s, s))
-	var coat: Color = _look_color("coat", "#6b6455")
-	var skin: Color = _look_color("skin", "#d8a982")
-	var hair: Color = _look_color("hair", "#4a3826")
-	var trousers: Color = _tint(Color(0.24, 0.22, 0.19))
-	var armor: String = unit.look.get("armor", "")
-	match armor:
-		"coat": coat = _tint(Color(0.30, 0.34, 0.26))
-		"harness": coat = _tint(Color(0.62, 0.64, 0.66))
-		"guard": coat = _tint(Color(0.24, 0.30, 0.36))
-	var behind: bool = _from_behind()
-	var stride: float = sin(_time * 9.0) * 5.0 if walking else 0.0
-	var bob: float = absf(cos(_time * 9.0)) * -1.0 if walking else sin(_time * 1.6) * 0.4
-	var robe: bool = unit.look.get("robe", false)
-	if robe:
-		draw_colored_polygon(PackedVector2Array([Vector2(-8, 1), Vector2(8, 1), Vector2(6, -27), Vector2(-6, -27)]), Painter.OUTLINE)
-		draw_colored_polygon(PackedVector2Array([Vector2(-7, 0), Vector2(7, 0), Vector2(5, -27), Vector2(-5, -27)]), coat)
-		draw_line(Vector2(-2 + stride * 0.4, 0), Vector2(-1, -20), coat.darkened(0.35), 1.0)
-		draw_line(Vector2(3 - stride * 0.4, 0), Vector2(2, -20), coat.darkened(0.35), 1.0)
-	else:
-		Painter.limb(self, Vector2(-3 - stride, -1), Vector2(-2, -14), 4.0, trousers.darkened(0.25))
-		Painter.limb(self, Vector2(3 + stride, 0), Vector2(2, -14), 4.0, trousers)
-		draw_rect(Rect2(Vector2(1 + stride, -2), Vector2(6, 3)), Painter.OUTLINE)
-		draw_rect(Rect2(Vector2(-5 - stride, -3), Vector2(6, 3)), Painter.OUTLINE)
-	var chest: Vector2 = Vector2(0, bob)
-	if not robe:
-		draw_colored_polygon(PackedVector2Array([chest + Vector2(-7, -12), chest + Vector2(7, -12), chest + Vector2(7, -28), chest + Vector2(-7, -28)]), Painter.OUTLINE)
-		draw_colored_polygon(PackedVector2Array([chest + Vector2(-6, -13), chest + Vector2(6, -13), chest + Vector2(6, -27), chest + Vector2(-6, -27)]), coat)
-		draw_rect(Rect2(chest + Vector2(-6, -27), Vector2(4, 14)), coat.darkened(0.25))
-		draw_rect(Rect2(chest + Vector2(-6, -15), Vector2(12, 2)), coat.darkened(0.55))
-	if armor == "vest" or (unit.is_hero and armor == ""):
-		var bright: Color = _tint(Color(0.93, 0.52, 0.12)) if armor == "vest" else coat
-		draw_rect(Rect2(chest + Vector2(-6, -27), Vector2(12, 12)), bright)
-		if armor == "vest":
-			draw_rect(Rect2(chest + Vector2(-6, -21), Vector2(12, 2)), Color(0.92, 0.92, 0.78))
-			draw_line(chest + Vector2(0, -27), chest + Vector2(0, -15), bright.darkened(0.45), 1.0)
-	elif armor in ["harness", "guard", "coat"]:
-		draw_line(chest + Vector2(0, -27), chest + Vector2(0, -13), coat.darkened(0.4), 1.0)
-		draw_rect(Rect2(chest + Vector2(-8, -28), Vector2(4, 5)), coat.lightened(0.12))
-		draw_rect(Rect2(chest + Vector2(5, -28), Vector2(4, 5)), coat.lightened(0.12))
-	if unit.look.get("beard", false) and not behind:
-		draw_rect(Rect2(chest + Vector2(-1, -31), Vector2(6, 5)), hair)
-	_draw_head(chest + Vector2(1, -33), skin, hair, behind)
-	_draw_weapon(chest + Vector2(5, -24), coat.lightened(0.05), skin)
-	draw_set_transform(Vector2.ZERO)
-
-
-func _draw_head(at: Vector2, skin: Color, hair: Color, behind: bool) -> void:
-	draw_circle(at, 6.0, Painter.OUTLINE)
-	draw_circle(at, 5.0, hair if behind else skin)
-	if not behind:
-		draw_rect(Rect2(at + Vector2(-5, -5), Vector2(9, 3)), hair)
-		draw_rect(Rect2(at + Vector2(-5, -4), Vector2(2, 6)), hair)
-		draw_rect(Rect2(at + Vector2(2, -1), Vector2(1, 2)), Painter.OUTLINE)
-		if unit.look.get("glasses", false):
-			draw_rect(Rect2(at + Vector2(0, -1), Vector2(5, 2)), Color(0.75, 0.85, 0.9))
-		if unit.look.get("goggles", false):
-			draw_rect(Rect2(at + Vector2(-4, -5), Vector2(9, 3)), Color(0.75, 0.55, 0.2))
-	var hat: String = str(unit.look.get("hat", ""))
-	if hat != "":
-		if unit.look.get("robe", false):
-			draw_colored_polygon(PackedVector2Array([at + Vector2(-6, 4), at + Vector2(-6, -5), at + Vector2(0, -9), at + Vector2(5, -5), at + Vector2(1, -4), at + Vector2(-2, 4)]), Color(hat))
-		else:
-			draw_rect(Rect2(at + Vector2(-6, -5), Vector2(13, 2)), Color(hat).darkened(0.3))
-			draw_rect(Rect2(at + Vector2(-5, -8), Vector2(9, 4)), Color(hat))
-
-
-func _draw_weapon(shoulder: Vector2, sleeve: Color, skin: Color) -> void:
-	var icon: String = str(unit.weapon.get("icon", "fist"))
-	var recoil: float = strike
-	var ready: Vector2 = Vector2(5, 8)
-	if icon in ["pistol", "rifle", "shotgun", "nailgun", "blower"] and (recoil > 0.0 or selected):
-		ready = Vector2(8 - recoil * 2.0, 1)
-	elif recoil > 0.0:
-		ready = Vector2(10, 2 - recoil * 6.0)
-	var hand: Vector2 = shoulder + ready
-	match icon:
-		"pistol":
-			draw_line(hand, hand + Vector2(6, 0 if ready.y < 3 else 5), DARK_METAL, 2.0)
-		"rifle", "shotgun", "nailgun":
-			var tip: Vector2 = Vector2(13, -1) if ready.y < 3 else Vector2(9, -9)
-			draw_line(hand - tip * 0.7, hand + tip, Painter.OUTLINE, 4.0)
-			draw_line(hand - tip * 0.7, hand, Color(0.42, 0.27, 0.15), 2.0)
-			draw_line(hand, hand + tip, Color(0.75, 0.55, 0.15) if icon == "nailgun" else DARK_METAL.lightened(0.15), 2.0)
-		"blower":
-			draw_line(hand - Vector2(6, 0), hand + Vector2(4, 2), Color(0.85, 0.42, 0.10), 5.0)
-			draw_line(hand + Vector2(4, 2), hand + Vector2(15, 5), DARK_METAL, 3.0)
-		"broom", "sword", "prod":
-			var angle: Vector2 = Vector2(14, -4) if recoil > 0.0 else Vector2(3, -20)
-			var shaft: Color = {"broom": Color(0.60, 0.45, 0.25), "sword": Color(0.75, 0.77, 0.80), "prod": Color(0.35, 0.40, 0.45)}[icon]
-			draw_line(hand - angle * 0.6, hand + angle, Painter.OUTLINE, 3.0)
-			draw_line(hand - angle * 0.6, hand + angle, shaft, 1.0)
-			if icon == "broom":
-				draw_line(hand - angle * 0.6 + Vector2(-3, 0), hand - angle * 0.9 + Vector2(3, 1), Color(0.75, 0.62, 0.30), 4.0)
-			elif icon == "prod":
-				draw_circle(hand + angle, 2, Color(0.5, 0.8, 1.0, 0.6 + 0.4 * sin(_time * 20.0)))
-		"cleaver", "press":
-			var up: Vector2 = Vector2(9, 0) if recoil > 0.0 else Vector2(2, -7)
-			draw_line(hand, hand + up, Color(0.70, 0.72, 0.74), 4.0)
-	Painter.limb(self, shoulder, hand, 3.0, sleeve)
-	draw_rect(Rect2(hand - Vector2(1, 1), Vector2(3, 3)), skin)
-
-
 func eye(at: Vector2, radius: float) -> void:
 	var angry: bool = unit.side == Unit.Team.HOSTILE
 	var color: Color = Color(1.0, 0.25, 0.15) if angry else Color(0.45, 0.95, 0.65)
@@ -270,7 +118,7 @@ func eye(at: Vector2, radius: float) -> void:
 
 
 func _draw_vacuum() -> void:
-	var color: Color = _look_color("color", "#6c6c73")
+	var color: Color = look_color("color", "#6c6c73")
 	draw_set_transform(Vector2(0, -3 + sin(_time * 20.0) * 0.3), 0.0, Vector2(1, 0.55))
 	draw_circle(Vector2(0, 4), 13, Painter.OUTLINE)
 	draw_circle(Vector2(0, 3), 12, color.darkened(0.4))
@@ -285,7 +133,7 @@ func _draw_vacuum() -> void:
 
 func _draw_drone() -> void:
 	var at: Vector2 = Vector2(0, -34 + sin(_time * 3.0) * 3.0)
-	var color: Color = _look_color("color", "#6d7f8c")
+	var color: Color = look_color("color", "#6d7f8c")
 	for side: float in [-1.0, 1.0]:
 		draw_line(at, at + Vector2(15 * side, -5), DARK_METAL, 2.0)
 		var spin: float = absf(sin(_time * 40.0)) * 9.0
@@ -301,7 +149,7 @@ func _draw_drone() -> void:
 func _draw_pigeon() -> void:
 	var toward: float = side()
 	var hop: float = absf(sin(_time * 7.0)) * -3.0 if walking else 0.0
-	var color: Color = _look_color("color", "#8c93a0")
+	var color: Color = look_color("color", "#8c93a0")
 	draw_line(Vector2(-2, 0), Vector2(-2, -5 + hop), Color(0.75, 0.35, 0.25), 1.0)
 	draw_line(Vector2(2, 0), Vector2(2, -5 + hop), Color(0.75, 0.35, 0.25), 1.0)
 	draw_colored_polygon(PackedVector2Array([Vector2(-11 * toward, -7 + hop), Vector2(0, -14 + hop), Vector2(7 * toward, -11 + hop), Vector2(3 * toward, -4 + hop)]), color)
@@ -313,7 +161,7 @@ func _draw_pigeon() -> void:
 
 func _draw_guard() -> void:
 	var toward: float = side()
-	var color: Color = _look_color("color", "#4a5a66")
+	var color: Color = look_color("color", "#4a5a66")
 	var stride: float = sin(_time * 8.0) * 5.0 if walking else 0.0
 	Painter.limb(self, Vector2(-4 - stride, 0), Vector2(-3, -17), 4.0, DARK_METAL)
 	Painter.limb(self, Vector2(4 + stride, 1), Vector2(3, -17), 4.0, DARK_METAL.lightened(0.1))
@@ -333,7 +181,7 @@ func _draw_guard() -> void:
 
 
 func _draw_walker() -> void:
-	var color: Color = _look_color("color", "#7a3f38")
+	var color: Color = look_color("color", "#7a3f38")
 	var stride: float = sin(_time * 6.0) * 4.0 if walking else 0.0
 	for i: int in 4:
 		var side: float = -1.0 if i < 2 else 1.0
@@ -351,7 +199,7 @@ func _draw_walker() -> void:
 
 
 func _draw_sweeper() -> void:
-	var color: Color = _look_color("color", "#c77b2a")
+	var color: Color = look_color("color", "#c77b2a")
 	Painter.box(self, Vector2(0, 0), Vector2(1.1, 1.1), 9, DARK_METAL)
 	for i: int in 3:
 		draw_circle(Vector2(-12 + i * 12, 4 - absf(i - 1) * -2.0), 5, Color(0.55, 0.45, 0.22))
@@ -366,7 +214,7 @@ func _draw_sweeper() -> void:
 
 
 func _draw_desk() -> void:
-	var color: Color = _look_color("color", "#c9c2ae")
+	var color: Color = look_color("color", "#c9c2ae")
 	Painter.box(self, Vector2(0, 0), Vector2(1.7, 0.9), 17, Color(0.62, 0.62, 0.60))
 	draw_line(Vector2(0, -17), Vector2(0, -28), DARK_METAL, 3.0)
 	draw_rect(Rect2(-16, -52, 32, 25), Painter.OUTLINE)
@@ -383,7 +231,7 @@ func _draw_desk() -> void:
 
 
 func _draw_clerk() -> void:
-	var color: Color = _look_color("color", "#77806a")
+	var color: Color = look_color("color", "#77806a")
 	Painter.box(self, Vector2(0, 0), Vector2(0.8, 0.8), 30, color)
 	draw_rect(Rect2(-9, -47, 18, 15), Painter.OUTLINE)
 	draw_rect(Rect2(-8, -46, 16, 13), color.lightened(0.2))
@@ -397,7 +245,7 @@ func _draw_clerk() -> void:
 
 
 func _draw_kiosk() -> void:
-	var color: Color = _look_color("color", "#7a5a9a")
+	var color: Color = look_color("color", "#7a5a9a")
 	Painter.box(self, Vector2(0, 0), Vector2(0.8, 0.8), 34, color)
 	draw_circle(Vector2(0, -42), 9, Color(0.88, 0.72, 0.58))
 	for i: int in 11:
@@ -411,7 +259,7 @@ func _draw_kiosk() -> void:
 
 
 func _draw_delegate() -> void:
-	var color: Color = _look_color("color", "#b8452f")
+	var color: Color = look_color("color", "#b8452f")
 	Painter.box(self, Vector2(0, 0), Vector2(0.6, 0.6), 7, DARK_METAL)
 	draw_colored_polygon(PackedVector2Array([Vector2(-6, -6), Vector2(6, -6), Vector2(8, -28), Vector2(-8, -28)]), Painter.OUTLINE)
 	draw_colored_polygon(PackedVector2Array([Vector2(-5, -7), Vector2(5, -7), Vector2(7, -27), Vector2(-7, -27)]), color)
@@ -425,7 +273,7 @@ func _draw_delegate() -> void:
 
 func _draw_dog() -> void:
 	var toward: float = side()
-	var color: Color = _look_color("color", "#8a5a34")
+	var color: Color = look_color("color", "#8a5a34")
 	var stride: float = sin(_time * 12.0) * 3.0 if walking else 0.0
 	for x: float in [-9.0, -5.0, 6.0, 10.0]:
 		var swing: float = stride if x in [-9.0, 6.0] else -stride
@@ -444,7 +292,7 @@ func _draw_dog() -> void:
 
 
 func _draw_sparrow() -> void:
-	var gold: Color = _look_color("color", "#d9a52e")
+	var gold: Color = look_color("color", "#d9a52e")
 	var breath: float = sin(_time * 1.4) * 1.5
 	for side: float in [-1.0, 1.0]:
 		Painter.limb(self, Vector2(6 * side, 0), Vector2(5 * side, -16), 3.0, gold.darkened(0.5))
