@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.126.0
+
+- 2026-12-27 (fdf5242): feat(texts): Abspann, GerÃ¼chte und GesprÃ¤che zum Umland
+
 ## SemVer v0.125.0
 
-- 2026-12-27 (fd59039): feat(data): Streifen, VerbÃ¼ndete und StreitfÃ¤lle auf der LandstraÃŸe
+- 2026-12-27 (917b658): feat(data): Streifen, VerbÃ¼ndete und StreitfÃ¤lle auf der LandstraÃŸe
 
 ## SemVer v0.124.0
 
