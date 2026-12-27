@@ -10,6 +10,9 @@ const COATS: Array[String] = ["#a86a2c", "#46566b", "#6b3a34", "#4d6242", "#6a58
 const SKINS: Array[String] = ["#e2b896", "#d8a982", "#c08a66", "#9b6846", "#6e462e"]
 const HAIRS: Array[String] = ["#1f1813", "#4a3826", "#6b2f1c", "#c99a4a", "#c9c6bd", "#7a4a8a"]
 
+const HAIRDOS: Array[String] = ["", "long", "braid", "tail", "bun", "curls", "mohawk", "bald"]
+const CLOTHES: Array[String] = ["suspenders", "coat", "skirt", "tie", "scarf", "uniform", "rags"]
+
 var _choice: Dictionary = {}
 var _page: Control = null
 var _difficulty: String = Rules.DEFAULT_DIFFICULTY
@@ -94,7 +97,7 @@ func _card(hero: Dictionary) -> Control:
 
 func _show_custom() -> void:
 	if _choice.is_empty():
-		_choice = {"name": "Alex Losfall", "attributes": {}, "tags": [], "traits": [], "look": {"kind": "person", "coat": COATS[0], "hat": "", "skin": SKINS[1], "hair": HAIRS[1]}}
+		_choice = {"name": "Alex Losfall", "attributes": {}, "tags": [], "traits": [], "look": {"kind": "person", "coat": COATS[0], "hat": "", "skin": SKINS[1], "hair": HAIRS[1], "hairdo": HAIRDOS[0], "wear": CLOTHES[0]}}
 		for id: String in Rules.ATTRIBUTES:
 			_choice["attributes"][id] = Rules.ATTRIBUTE_BASE
 	var column: VBoxContainer = _new_page()
@@ -135,7 +138,7 @@ func _fill_identity(column: VBoxContainer) -> void:
 	portrait.show_look(_choice["look"])
 	line.add_child(portrait)
 	var looks: VBoxContainer = UiKit.column(4)
-	for entry: Array in [["Mantel", "coat", COATS], ["Haut", "skin", SKINS], ["Haare", "hair", HAIRS]]:
+	for entry: Array in [["Kleidung", "wear", CLOTHES], ["Farbe", "coat", COATS], ["Haut", "skin", SKINS], ["Frisur", "hairdo", HAIRDOS], ["Haarfarbe", "hair", HAIRS]]:
 		var key: String = entry[1]
 		var values: Array = entry[2]
 		looks.add_child(UiKit.button(entry[0], func() -> void:

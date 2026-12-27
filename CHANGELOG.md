@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.146.0
+
+- 2026-12-27 (a3d0a99): feat(ui): Frisur und Kleidung der eigenen Figur wÃ¤hlen
+
 ## SemVer v0.145.0
 
-- 2026-12-27 (6806a82): feat(ui): PortrÃ¤ts mit Frisuren, HÃ¼ten und Kleidung, dazu Keiler, Dackel und Wasserfrau
+- 2026-12-27 (11605c9): feat(ui): PortrÃ¤ts mit Frisuren, HÃ¼ten und Kleidung, dazu Keiler, Dackel und Wasserfrau
 
 ## SemVer v0.144.0
 
