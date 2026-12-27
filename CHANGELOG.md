@@ -2,7 +2,8 @@
 
 ## SemVer v0.113.0
 
-- 2026-12-27 (61250f4): feat(ui): Notizbuchseite fÃ¼r Gruppen und ihr Ansehen
+- 2026-12-27 (d56913e): test(core): Ansehen, Preise und Zusatzwasser prÃ¼fen
+- 2026-12-27 (83ce3a0): feat(ui): Notizbuchseite fÃ¼r Gruppen und ihr Ansehen
 
 ## SemVer v0.112.0
 
