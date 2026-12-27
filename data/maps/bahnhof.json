@@ -90,7 +90,8 @@
       "at": [67, 15],
       "prop": "board",
       "name": "Plakatwand",
-      "text": "„HEUTE GROSSE NEUERÖFFNUNG!“ Darunter, in kleinerer Schrift: „Bestattungen Hiller & Söhne. Die ersten hundert Gäste liegen umsonst.“"
+      "text": "„HEUTE GROSSE NEUERÖFFNUNG!“ Darunter, in kleinerer Schrift: „Bestattungen Hiller & Söhne. Die ersten hundert Gäste liegen umsonst.“",
+      "lore": "hiller"
     },
     {
       "id": "brunnen_hirsch",
@@ -175,13 +176,13 @@
     {"id": "pluenderin0", "type": "pluenderin", "at": [60, 5], "group": "rabatt"},
     {"id": "sauger0", "type": "sauger", "at": [31, 11], "group": "strasse", "side": "hostile"},
     {"id": "sauger1", "type": "sauger", "at": [33, 16], "group": "strasse", "side": "hostile"},
-    {"id": "passant0", "type": "passant", "at": [83, 15]},
-    {"id": "passantin0", "type": "passantin", "at": [63, 15]},
-    {"id": "passantin1", "type": "passantin", "at": [76, 12]},
+    {"id": "basti0", "type": "basti", "at": [83, 15]},
+    {"id": "theres0", "type": "theres", "at": [63, 15]},
+    {"id": "gina0", "type": "gina", "at": [77, 16]},
     {"id": "zugchef0", "type": "zugchef", "at": [8, 17]},
-    {"id": "reisende0", "type": "reisende", "at": [8, 11]},
-    {"id": "reisende1", "type": "reisende", "at": [9, 22]},
-    {"id": "reisende2", "type": "reisende", "at": [12, 12]}
+    {"id": "ott0", "type": "ott", "at": [8, 14]},
+    {"id": "lotte0", "type": "lotte", "at": [9, 22]},
+    {"id": "kraemer0", "type": "kraemer", "at": [12, 12]}
   ],
   "rows": [
     "                        111111        22222222WWWWWWWWWWWWWWWWWW    555555555         4444444444",

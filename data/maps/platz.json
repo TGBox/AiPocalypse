@@ -110,14 +110,16 @@
       "name": "Briefkasten",
       "text": "Nächste Leerung: 14.10.2071. Der Schlitz ist mit einer Hand verstopft. Sie hält einen Liebesbrief. Man hat ihn nicht losgelassen.",
       "loot": {"pfandbon": 5, "muni_klammern": 10},
-      "lock": {"skill": "mechanics", "min": 45, "text": "Die Hand hält von innen fest."}
+      "lock": {"skill": "mechanics", "min": 45, "text": "Die Hand hält von innen fest."},
+      "lore": "umfrage"
     },
     {
       "id": "gedenktafel",
       "at": [30, 7],
       "prop": "board",
       "name": "Tafel am Münster",
-      "text": "„Höchster Kirchturm der Welt (1890 bis 2025).“ Darunter Kerben für jeden, der gesprungen ist. Die Tafel wurde zweimal verlängert."
+      "text": "„Höchster Kirchturm der Welt (1890 bis 2025).“ Darunter Kerben für jeden, der gesprungen ist. Die Tafel wurde zweimal verlängert.",
+      "lore": "turmstreit"
     },
     {
       "id": "tuer_revier",
@@ -154,7 +156,8 @@
       "at": [35, 43],
       "prop": "board",
       "name": "Fahndungstafel",
-      "text": "„GESUCHT, tot oder toter: Rabatt-Rosi. Zuletzt gesehen im Kaufhaus Hirschstraße, beim Ausverkauf von Herrn Dietrich.“"
+      "text": "„GESUCHT, tot oder toter: Rabatt-Rosi. Zuletzt gesehen im Kaufhaus Hirschstraße, beim Ausverkauf von Herrn Dietrich.“",
+      "lore": "kreide"
     },
     {
       "id": "tuer_metzgerei",
@@ -200,7 +203,8 @@
       "name": "Leiche mit Zeitung",
       "text": "Er hat bis zuletzt den Sportteil gelesen. Ulm hat verloren. Man sieht es ihm an.",
       "solid": false,
-      "loot": {"pfandbon": 4}
+      "loot": {"pfandbon": 4},
+      "lore": "zeitung"
     },
     {
       "id": "paar",
@@ -214,11 +218,11 @@
   ],
   "units": [
     {"id": "paule0", "type": "paule", "at": [23, 18]},
-    {"id": "passant0", "type": "passant", "at": [28, 12]},
-    {"id": "passantin0", "type": "passantin", "at": [18, 24]},
-    {"id": "passant1", "type": "passant", "at": [35, 26]},
-    {"id": "passantin1", "type": "passantin", "at": [30, 31]},
-    {"id": "passantin2", "type": "passantin", "at": [40, 14]},
+    {"id": "zoran0", "type": "zoran", "at": [28, 12]},
+    {"id": "adele0", "type": "adele", "at": [18, 24]},
+    {"id": "frieder0", "type": "frieder", "at": [40, 31]},
+    {"id": "gerda0", "type": "gerda", "at": [30, 31]},
+    {"id": "irmi0", "type": "irmi", "at": [36, 14]},
     {"id": "kehrwart0", "type": "kehrwart", "at": [22, 29]},
     {"id": "einstein0", "type": "einstein", "at": [39, 24]},
     {"id": "doktor0", "type": "doktor", "at": [43, 34]},

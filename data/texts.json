@@ -257,6 +257,16 @@
       "text": "Kerstin liegt hinterm Lager, in der zweiten Reihe, neben allen, die sie kannte. Ihr Karabiner hängt am Tor. Das Tor steht offen. So hätte sie es nicht gewollt, und genau deshalb macht es keiner zu."
     },
     {
+      "if": ["chronik"],
+      "art": "ledger",
+      "text": "Adele Stetter druckte die Geschichte noch einmal, diesmal mit zwei Exemplaren. Eines hängt am Münster, eines liegt im Knoten 12, aufgeschlagen auf Seite eins. Dort steht: „Er hat gefragt. Wir haben nicht geantwortet. Beim nächsten Mal bitte antworten.“"
+    },
+    {
+      "if": ["quest:hand:done"],
+      "art": "fort",
+      "text": "Erwin wurde an einem Donnerstag begraben, komplett. Hedwig hat das Rezept zu ihm gelegt. Die Suppe war danach nie wieder so gut, und alle auf der Burg fanden, das sei auch besser so."
+    },
+    {
       "if": ["geht_weiter"],
       "art": "hero",
       "text": "Und du? Du nahmst deinen Rucksack und gingst nach Westen, dorthin, wo das Donautal dunkel ist. Hinter dir lief das Wasser. Man hörte es noch sehr lange.\nVor dir lag eine Leiche mit einem Schild: „Falsche Richtung.“ Du hast ihr die Mütze gerade gerückt und bist weitergegangen."
@@ -267,5 +277,250 @@
       "text": "Und du? Du bekamst einen Teller Suppe und ein Bett, das eigentlich nicht existiert. Auf dem Kreuz, das sie für dich geschnitzt hatten, trocknet jetzt Wäsche. Im Buch steht neben der Zweihundert, mit Bleistift: „plus eins“."
     }
   ],
-  "credits": "A(I)Pocalypse\n\nSterben bleibt immer gleich.\nDu lebst noch. Glückwunsch.\n\nDanke fürs Spielen."
+  "credits": "A(I)Pocalypse\n\nSterben bleibt immer gleich.\nDu lebst noch. Glückwunsch.\n\nDanke fürs Spielen.",
+  "rumors": [
+    {
+      "if": ["known:burg", "!finale"],
+      "lines": ["Von der Burg kommt wieder einer. Die schicken immer die Netten."]
+    },
+    {
+      "if": ["stollen_frei", "!item:bescheinigung", "!finale"],
+      "lines": [
+        "Die auf der Burg sind jetzt auch tot, hab ich gehört. Amtlich.",
+        "Das ist der Mensch von der Burg. Für einen Toten recht flott."
+      ]
+    },
+    {
+      "if": ["item:bescheinigung"],
+      "lines": ["Die von der Burg sind auferstanden! Alle! Gleichzeitig! Angeber."]
+    },
+    {"if": ["finale"], "lines": ["Hörst du das? Man hört nichts. Keine Namen mehr."]},
+    {
+      "if": ["turm_fertig"],
+      "lines": [
+        "Habt ihr den Turm gesehen? HÖHER! Mir ist ganz schlecht vor Glück.",
+        "Der höchste Kirchturm der Welt. Mein Opa hätte sich im Grab umgedreht. Hat er auch. Man hat es gehört."
+      ]
+    },
+    {
+      "if": ["innung_erledigt"],
+      "lines": ["Im Metzgerturm ist Ruhe. Ich habe heute zum ersten Mal wieder Gemüse gegessen. Ich habe geweint."]
+    },
+    {"if": ["rosi_tot"], "lines": ["Rosi ist tot! Im Kaufhaus gibt es jetzt nur noch reguläre Preise."]},
+    {"if": ["rosi_deal", "!rosi_tot"], "lines": ["Rosi ist tot, und sie sagt, es gehe ihr blendend."]},
+    {
+      "if": ["quest:zug:done"],
+      "lines": ["Der Zug ist gefahren! Vier Meter! Man soll den Tag nicht vor dem Abend loben, aber vier METER!"]
+    },
+    {
+      "if": ["flug_ok"],
+      "lines": ["Eine Berblinger ist drüben angekommen. Ganz. Am Stück. Die Welt geht unter. Noch mal."]
+    },
+    {"if": ["flug_nass"], "lines": ["Wieder eine Berblinger im Fluss. Es gibt Dinge, auf die ist Verlass."]},
+    {
+      "if": ["kehrwart_frei"],
+      "lines": ["Der Kehrwart schaut einer Schnecke zu. Seit gestern. Ich glaube, sie sind zusammen."]
+    },
+    {
+      "if": ["kehrwart_tot"],
+      "lines": ["Jemand hat den Kehrwart umgebracht. Und wer macht jetzt die Leute weg?"]
+    },
+    {
+      "if": ["dry:1"],
+      "lines": ["Auf der Burg läuft kein Wasser mehr. Man hört es bis hierher. Also: nichts."]
+    },
+    {
+      "if": ["karma:14"],
+      "lines": [
+        "Das ist der Mensch, der hilft. Einfach so. Unheimlich.",
+        "Grüß Gott! Meine Mutter lässt fragen, ob Sie zu ihrer Beerdigung kommen. Sie freut sich so."
+      ]
+    },
+    {"if": ["!karma:-3"], "lines": ["Nicht hinschauen. Weitergehen. Und die Schuhe fest zubinden."]},
+    {"if": ["with:kerstin"], "lines": ["Die mit dem Karabiner schaut den Himmel an, als wäre er geladen."]},
+    {"if": ["with:wackeldackel"], "lines": ["Süßer Hund. Was hat er da im Maul? Nein, sag es nicht."]}
+  ],
+  "talks": [
+    {
+      "map": "burg",
+      "a": "hedwig",
+      "b": "gustl",
+      "lines": [
+        "Gustl, wann ist der Boden weich?",
+        "Donnerstag. Bis dahin hält er sich.",
+        "Er hat sich noch nie gehalten. An nichts."
+      ]
+    },
+    {
+      "map": "burg",
+      "a": "kurt",
+      "b": "vroni",
+      "lines": [
+        "Du hast einen Riss im linken Schuh.",
+        "Ich hab auch einen in der Lippe.",
+        "Die kann ich nicht nähen. Also, könnte ich schon."
+      ]
+    },
+    {
+      "map": "burg",
+      "a": "gustl",
+      "b": "hedwig",
+      "lines": [
+        "Hedwig, brauchst du einen großen oder einen kleinen Sarg?",
+        "Kommt drauf an, wie viel übrig bleibt.",
+        "Ich nehme mal den mittleren."
+      ]
+    },
+    {
+      "map": "burg",
+      "a": "kerstin",
+      "b": "gustl",
+      "lines": [
+        "Gustl, hast du wieder am Tor gemessen?",
+        "Ich hab nur geschaut, ob du noch passt.",
+        "Noch einmal, und ich messe dich."
+      ]
+    },
+    {
+      "map": "platz",
+      "a": "gerda",
+      "b": "paule",
+      "lines": ["Paule! Deine Schuhe reden!", "Das ist nur Gas, Gerda!", "Bei dir war es auch immer nur Gas!"]
+    },
+    {
+      "map": "platz",
+      "a": "frieder",
+      "b": "doktor",
+      "lines": ["Doktor, bin ich immer noch tot?", "Haben Sie bezahlt?", "Nein.", "Dann ja."]
+    },
+    {
+      "map": "platz",
+      "a": "irmi",
+      "b": "zoran",
+      "lines": ["Zoran, halten Sie mal kurz L?", "Ist er schwer?", "Er war schon immer der, der alles getragen hat."]
+    },
+    {
+      "map": "platz",
+      "a": "adele",
+      "b": "gerda",
+      "lines": ["Wie schreibt man Rübe?", "Mit R wie Reihe sieben.", "Danke. Das nehme ich als Überschrift."]
+    },
+    {
+      "map": "platz",
+      "a": "zoran",
+      "b": "irmi",
+      "lines": [
+        "Haben Sie es auch klingeln hören?",
+        "Das war S. Er hat noch den Schlüssel in der Tasche.",
+        "Ach so. Schade."
+      ]
+    },
+    {
+      "map": "bahnhof",
+      "a": "ott",
+      "b": "zugchef",
+      "lines": ["Bimmel, fahren wir jetzt?", "In Kürze, Frau Ott.", "Das hast du schon mit fünf gesagt."]
+    },
+    {
+      "map": "bahnhof",
+      "a": "lotte",
+      "b": "kraemer",
+      "lines": [
+        "Fahren Sie auch nach Augsburg?",
+        "Donautal. Geschäftlich.",
+        "Da ist doch keiner mehr.",
+        "Dann komme ich wenigstens zu Wort."
+      ],
+      "if": ["!kraemer_akte"]
+    },
+    {
+      "map": "bahnhof",
+      "a": "gina",
+      "b": "theres",
+      "lines": [
+        "Theres! Hände weg von meinem Nonno!",
+        "Er hätte so ein schönes Profil für den Winter!",
+        "Er HAT Winter! Jeden Tag!"
+      ]
+    },
+    {
+      "map": "bahnhof",
+      "a": "basti",
+      "b": "gina",
+      "lines": [
+        "Dein Eis ist seit sechsundsiebzig Jahren abgelaufen.",
+        "Und? Dich hat auch noch keiner weggeworfen.",
+        "Stimmt. Zwei Kugeln."
+      ]
+    },
+    {
+      "map": "fischer",
+      "a": "egon",
+      "b": "schachtel",
+      "lines": [
+        "Drei zu eins, dass der Neue im Fluss landet.",
+        "Ich halte dagegen. Der landet im Metzger.",
+        "Darf man auf beides setzen?"
+      ]
+    },
+    {
+      "map": "fischer",
+      "a": "anni",
+      "b": "wirt",
+      "lines": [
+        "Der Kolja hat wieder den Löffel mitgenommen!",
+        "Lass ihn, Tante. Er hängt daran.",
+        "Er hat Erde in die Suppe gebracht!",
+        "Das ist Petersilie."
+      ]
+    },
+    {
+      "map": "fischer",
+      "a": "kolja",
+      "b": "anni",
+      "lines": ["Wenn jemand fragt: Ich bin tot.", "Du zahlst trotzdem.", "Das ist gegen jede Totenruhe."]
+    },
+    {
+      "map": "fischer",
+      "a": "schorsch",
+      "b": "marlene",
+      "lines": [
+        "Marlene, dein Vater hat meinen Stiefel!",
+        "Dann war der Stiefel zu nah dran.",
+        "Mein Fuß war auch drin!"
+      ]
+    },
+    {
+      "map": "rathaus",
+      "a": "frau_lang",
+      "b": "leon",
+      "lines": [
+        "Junger Mann, wie heißen Sie denn?",
+        "Leon.",
+        "Schön. So heißt hier jeder Dritte. Die anderen zwei sind tot."
+      ]
+    },
+    {
+      "map": "rathaus",
+      "a": "pfisterer",
+      "b": "naegele",
+      "lines": [
+        "Karl meint, Sie sitzen auf seinem Platz.",
+        "Karl ist seit achtzehn Jahren tot.",
+        "Das ist kein Grund, unhöflich zu werden."
+      ]
+    },
+    {
+      "map": "muenster",
+      "a": "watt",
+      "b": "klemme",
+      "lines": ["Schwester, zählst du die unter den Platten auch?", "Nur die, die klopfen.", "Dann schreib eins mehr."]
+    },
+    {
+      "map": "muenster",
+      "a": "litze",
+      "b": "phase",
+      "lines": ["Bruder Phase, was ist das für ein Piepen?", "Ich höre nur ein A.", "Dann ist ja gut."]
+    }
+  ]
 }

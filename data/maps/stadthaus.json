@@ -36,7 +36,8 @@
       "name": "Prospektständer",
       "text": "„SPATZ und Sie: Eine Beziehung bis zum Schluss.“ „Sterben leicht gemacht (für Kinder, mit Stickern).“ „Lebt meine Software noch? Drei Jahre Freude, dann loslassen.“",
       "once": ["xp:10"],
-      "once_text": "Im letzten Prospekt hat jemand unterstrichen: „Software“, „drei“, „Jahre“. Der Stift steckt noch im Prospekt. Die Hand am Stift."
+      "once_text": "Im letzten Prospekt hat jemand unterstrichen: „Software“, „drei“, „Jahre“. Der Stift steckt noch im Prospekt. Die Hand am Stift.",
+      "lore": "prospekt"
     },
     {
       "id": "tuer_dach",

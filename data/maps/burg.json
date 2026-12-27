@@ -105,7 +105,8 @@
       "text": "Zwei Tonnen Eisen, ein Riegel, eine Kerstin.",
       "dialog": "tor",
       "solid": true,
-      "opaque": false
+      "opaque": false,
+      "way": {"to": "city", "if": ["kerstin_tor"]}
     },
     {
       "id": "erwin",
@@ -119,11 +120,11 @@
   "units": [
     {"id": "schaeuffele0", "type": "schaeuffele", "at": [3, 5], "facing": 0},
     {"id": "maier0", "type": "maier", "at": [6, 17]},
-    {"id": "bewohner0", "type": "bewohner", "at": [22, 4]},
-    {"id": "bewohnerin0", "type": "bewohnerin", "at": [27, 5]},
+    {"id": "kurt0", "type": "kurt", "at": [22, 4]},
+    {"id": "vroni0", "type": "vroni", "at": [27, 5]},
     {"id": "praktikum0", "type": "praktikum", "at": [17, 14]},
-    {"id": "bewohner1", "type": "bewohner", "at": [19, 20]},
-    {"id": "bewohnerin1", "type": "bewohnerin", "at": [15, 22]},
+    {"id": "gustl0", "type": "gustl", "at": [19, 20]},
+    {"id": "hedwig0", "type": "hedwig", "at": [15, 22]},
     {"id": "kerstin0", "type": "kerstin", "at": [20, 24]}
   ],
   "rows": [

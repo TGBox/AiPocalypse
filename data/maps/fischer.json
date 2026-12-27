@@ -158,18 +158,18 @@
   ],
   "units": [
     {"id": "wirt0", "type": "wirt", "at": [7, 7]},
-    {"id": "passant0", "type": "passant", "at": [12, 10]},
-    {"id": "passantin0", "type": "passantin", "at": [9, 11]},
+    {"id": "kolja0", "type": "kolja", "at": [12, 10]},
+    {"id": "anni0", "type": "anni", "at": [9, 11]},
     {"id": "schachtel0", "type": "schachtel", "at": [29, 8]},
-    {"id": "fischer0", "type": "fischer", "at": [26, 12]},
-    {"id": "fischer1", "type": "fischer", "at": [34, 13]},
+    {"id": "egon0", "type": "egon", "at": [26, 12], "group": "zunft"},
+    {"id": "traudl0", "type": "traudl", "at": [33, 8]},
     {"id": "blaese0", "type": "blaese", "at": [49, 7], "group": "metzger"},
     {"id": "metzger0", "type": "metzger", "at": [46, 10], "group": "metzger"},
     {"id": "metzger1", "type": "metzger", "at": [48, 13], "group": "metzger"},
     {"id": "metzger_gewehr0", "type": "metzger_gewehr", "at": [51, 10], "group": "metzger"},
     {"id": "berblinger0", "type": "berblinger", "at": [44, 28]},
-    {"id": "fischer2", "type": "fischer", "at": [22, 31]},
-    {"id": "passant1", "type": "passant", "at": [30, 22]}
+    {"id": "schorsch0", "type": "schorsch", "at": [22, 31], "group": "zunft"},
+    {"id": "marlene0", "type": "marlene", "at": [30, 22]}
   ],
   "rows": [
     "##################....################################",

@@ -67,70 +67,6 @@
       "Ich leih mir manchmal einen Namen von hinten bei den Kreuzen. Nur kurz."
     ]
   },
-  "bewohner": {
-    "name": "Bewohner",
-    "hp": 20,
-    "ap": 6,
-    "skill": 20,
-    "weapon": "fists",
-    "xp": 0,
-    "wanders": true,
-    "look": {"kind": "person", "coat": "#6b6455", "hat": "#4b4438", "skin": "#d8a982", "hair": "#4a3826"},
-    "flees": true,
-    "barks": [
-      "Heute war ich fast tot. Dann gab’s doch Suppe.",
-      "Wenn ich sterbe, kriegt der Kurt meine Schuhe. Der schaut schon so.",
-      "Haben Sie auch so Durst, oder schwitzen Sie das noch? Darf ich mal?"
-    ]
-  },
-  "bewohnerin": {
-    "name": "Bewohnerin",
-    "hp": 20,
-    "ap": 6,
-    "skill": 20,
-    "weapon": "fists",
-    "xp": 0,
-    "wanders": true,
-    "look": {"kind": "person", "coat": "#74584f", "hat": "", "skin": "#c98f69", "hair": "#2e241c"},
-    "flees": true,
-    "barks": [
-      "In der Suppe war ein Knopf. Vom Erwin. Den Erwin such ich seit Dienstag.",
-      "Ich hab mir schon ein Kreuz geschnitzt. Es ist sehr schön. Ich freu mich fast."
-    ]
-  },
-  "passant": {
-    "name": "Passant",
-    "hp": 22,
-    "ap": 6,
-    "skill": 25,
-    "weapon": "besen",
-    "xp": 0,
-    "wanders": true,
-    "look": {"kind": "person", "coat": "#4f5a62", "hat": "#30363a", "skin": "#d8a982", "hair": "#4a3826"},
-    "flees": true,
-    "barks": [
-      "Schönes Wetter. Wenn’s orange wird, einfach nicht einatmen.",
-      "Vorsicht, da liegt einer. Ach so, das bin ich, gleich.",
-      "Ich war gestern auf drei Beerdigungen. Bei zweien gab’s was zu essen. Bei einer war’s dasselbe.",
-      "Drehen Sie sich nicht um. Er mag das nicht, seit er tot ist."
-    ]
-  },
-  "passantin": {
-    "name": "Passantin",
-    "hp": 22,
-    "ap": 6,
-    "skill": 25,
-    "weapon": "besen",
-    "xp": 0,
-    "wanders": true,
-    "look": {"kind": "person", "coat": "#80604a", "hat": "#a34a35", "skin": "#b57e59", "hair": "#1d1712"},
-    "flees": true,
-    "barks": [
-      "Mein Mann ist auch so gegangen. In Teilen.",
-      "In Ulm, um Ulm und unter Ulm. Unter Ulm wird’s langsam eng.",
-      "Schöne Zähne haben Sie. Sind die schon versprochen?"
-    ]
-  },
   "paule": {
     "name": "Pfand-Paule",
     "hp": 30,
@@ -231,29 +167,6 @@
     "dialog": "ohm",
     "barks": ["Gezogen sei der Stecker.", "Bruder Volt ist gestern vom Turm gegangen. Er war immer schon ungeduldig."]
   },
-  "moench": {
-    "name": "Steckerzieher",
-    "hp": 30,
-    "ap": 7,
-    "skill": 42,
-    "weapon": "besen",
-    "xp": 30,
-    "wanders": true,
-    "look": {
-      "kind": "person",
-      "coat": "#4a4163",
-      "hat": "#2c263d",
-      "skin": "#d8a982",
-      "hair": "#4a3826",
-      "robe": true
-    },
-    "barks": [
-      "Aus. Und wieder aus. Amen.",
-      "Wir liegen hier in Reihen. Die Lebenden links.",
-      "Unter der dritten Platte klopft es. Nicht antworten, das macht ihm Hoffnung."
-    ],
-    "loot": {"pfandbon": 4}
-  },
   "jordi": {
     "name": "Delegat Jordi",
     "hp": 40,
@@ -308,21 +221,6 @@
     "dialog": "naegele",
     "barks": ["Achtzehn. Ich bin die Achtzehn. Südseite.", "Liegt da schon einer? Nein. Gut."]
   },
-  "wartende": {
-    "name": "Wartende",
-    "hp": 18,
-    "ap": 5,
-    "skill": 20,
-    "weapon": "fists",
-    "xp": 0,
-    "look": {"kind": "person", "coat": "#5f5a6b", "hat": "", "skin": "#c69573", "hair": "#8d8478"},
-    "flees": true,
-    "barks": [
-      "Nummer 2.114.008. Ich bin guter Dinge.",
-      "Der neben mir riecht seit 2130. Aber er hört gut zu.",
-      "Setzen Sie sich ruhig. Einfach die Rippen beiseite."
-    ]
-  },
   "schachtel": {
     "name": "Zunftmeisterin Schachtel",
     "hp": 50,
@@ -335,21 +233,6 @@
     "look": {"kind": "person", "coat": "#2f5163", "hat": "#1f2f3a", "skin": "#b9805c", "hair": "#c9b48a"},
     "dialog": "schachtel",
     "barks": ["Fluss ist Fluss. Was drin schwimmt, gehört uns.", "Wer in die Donau fällt, zahlt Kurtaxe. Oder treibt."]
-  },
-  "fischer": {
-    "name": "Fischer",
-    "hp": 32,
-    "ap": 7,
-    "skill": 45,
-    "weapon": "besen",
-    "xp": 25,
-    "wanders": true,
-    "look": {"kind": "person", "coat": "#3d6070", "hat": "#d0c79c", "skin": "#d8a982", "hair": "#4a3826"},
-    "barks": [
-      "Heut beißt nichts. Außer dem alten Vogt.",
-      "Hab ihn am Haken! Ach. Ist bloß der Schorsch. Den hatten wir schon."
-    ],
-    "loot": {"pfandbon": 5}
   },
   "berblinger": {
     "name": "Alba Berblinger",
@@ -525,21 +408,6 @@
       "In Kürze. Alles ist in Kürze. Sehen Sie sich die Leute an."
     ]
   },
-  "reisende": {
-    "name": "Reisende",
-    "hp": 18,
-    "ap": 5,
-    "skill": 20,
-    "weapon": "fists",
-    "xp": 0,
-    "look": {"kind": "person", "coat": "#75606b", "hat": "", "skin": "#cf9d7d", "hair": "#a59c90"},
-    "flees": true,
-    "barks": [
-      "Ich hab einen Sitzplatz reserviert. Und eine Grabstelle, für den Anschluss.",
-      "Mein Mann steigt in Augsburg zu. Er ist 2098 gestorben, aber er ist ein pünktlicher Mensch.",
-      "Wir fahren gleich. Das hat Oma auch gesagt. Sie steht noch da."
-    ]
-  },
   "sauger": {
     "name": "Saugroboter",
     "hp": 15,
@@ -683,5 +551,449 @@
     "look": {"kind": "delegate", "color": "#3f7f86"},
     "dialog": "tourist",
     "barks": ["Bitte alle zusammenbleiben! Herr Krause, Ihr Arm!"]
+  },
+  "hedwig": {
+    "name": "Hedwig Kolb",
+    "hp": 22,
+    "ap": 6,
+    "skill": 25,
+    "weapon": "fists",
+    "xp": 0,
+    "look": {"kind": "person", "coat": "#7d4f4a", "hat": "", "skin": "#cf9b78", "hair": "#b8b2a6"},
+    "flees": true,
+    "barks": ["Erwin, der Topf ist zu klein. Du warst immer schon sperrig.", "Es fehlt Salz. Und eine Hand."],
+    "wanders": false,
+    "dialog": "hedwig"
+  },
+  "kurt": {
+    "name": "Kurt Abele",
+    "hp": 22,
+    "ap": 6,
+    "skill": 25,
+    "weapon": "fists",
+    "xp": 0,
+    "look": {
+      "kind": "person",
+      "coat": "#6b5a3e",
+      "hat": "#3a3226",
+      "skin": "#d2a17c",
+      "hair": "#6a6258",
+      "beard": true
+    },
+    "flees": true,
+    "barks": [
+      "Einundvierzig. Zweiundvierzig. Oh, barfuß. Moment.",
+      "Nicht wegwerfen! Da ist nur einer drin gestorben!"
+    ],
+    "wanders": true,
+    "dialog": "kurt"
+  },
+  "vroni": {
+    "name": "Vroni Maier",
+    "hp": 22,
+    "ap": 6,
+    "skill": 25,
+    "weapon": "fists",
+    "xp": 0,
+    "look": {"kind": "person", "coat": "#5f7f8c", "hat": "", "skin": "#d9a982", "hair": "#a86a3a"},
+    "flees": true,
+    "barks": ["Drei Becher. Nicht drängeln, wer drängelt, schwitzt.", "Heute ist der linke Eimer leichter."],
+    "wanders": true,
+    "dialog": "vroni"
+  },
+  "gustl": {
+    "name": "Gustl Wiedmann",
+    "hp": 22,
+    "ap": 6,
+    "skill": 25,
+    "weapon": "besen",
+    "xp": 0,
+    "look": {
+      "kind": "person",
+      "coat": "#4a4a3c",
+      "hat": "#2c2b22",
+      "skin": "#c99a74",
+      "hair": "#8c877c",
+      "beard": true
+    },
+    "flees": true,
+    "barks": [
+      "Eins vierundsechzig. Eins siebzig. Der da hinten wird knapp.",
+      "Der Boden ist hart. Bitte heute keiner."
+    ],
+    "wanders": true,
+    "dialog": "gustl"
+  },
+  "adele": {
+    "name": "Adele Stetter",
+    "hp": 22,
+    "ap": 6,
+    "skill": 25,
+    "weapon": "fists",
+    "xp": 0,
+    "look": {
+      "kind": "person",
+      "coat": "#574a6b",
+      "hat": "#2d2438",
+      "skin": "#d8ad8e",
+      "hair": "#d8d4ca",
+      "glasses": true
+    },
+    "flees": true,
+    "barks": [
+      "„Er hinterlässt eine Frau und einen Schuh.“ Nein. „Ein Paar Schuhe.“",
+      "Stehen bleiben! Wie schreibt man Sie?"
+    ],
+    "wanders": true,
+    "dialog": "adele"
+  },
+  "frieder": {
+    "name": "Frieder Häge",
+    "hp": 22,
+    "ap": 6,
+    "skill": 25,
+    "weapon": "fists",
+    "xp": 0,
+    "look": {"kind": "person", "coat": "#7f7a68", "hat": "", "skin": "#e2c7ae", "hair": "#9a7b4a"},
+    "flees": true,
+    "barks": ["Ich bin tot, du musst nicht grüßen.", "Für einen Toten habe ich erstaunlich Hunger."],
+    "wanders": true,
+    "dialog": "frieder"
+  },
+  "gerda": {
+    "name": "Gerda Nusser",
+    "hp": 22,
+    "ap": 6,
+    "skill": 25,
+    "weapon": "fists",
+    "xp": 0,
+    "look": {"kind": "person", "coat": "#8a5a2c", "hat": "#b5452f", "skin": "#d29b74", "hair": "#5b3a22"},
+    "flees": true,
+    "barks": ["Rüben! Mit Charakter! Manche mit Zähnen!", "Zwölf Jahre! Und einmal hatte ich ein Preisschild am Zeh!"],
+    "wanders": false,
+    "dialog": "gerda"
+  },
+  "zoran": {
+    "name": "Zoran Petrović",
+    "hp": 22,
+    "ap": 6,
+    "skill": 25,
+    "weapon": "fists",
+    "xp": 0,
+    "look": {
+      "kind": "person",
+      "coat": "#3f5670",
+      "hat": "#26364a",
+      "skin": "#cda07c",
+      "hair": "#c9c4b8",
+      "beard": true
+    },
+    "flees": true,
+    "barks": ["Drei Meter. Aber was für welche.", "Pst. Hat es eben geklingelt?"],
+    "wanders": true,
+    "dialog": "zoran"
+  },
+  "irmi": {
+    "name": "Irmi Dietrich",
+    "hp": 22,
+    "ap": 6,
+    "skill": 25,
+    "weapon": "fists",
+    "xp": 0,
+    "look": {"kind": "person", "coat": "#5c4f58", "hat": "#3b3239", "skin": "#dcb496", "hair": "#3a2a20"},
+    "flees": true,
+    "barks": ["L ist schwer heute. Er hat schlecht geschlafen.", "Nein, Manfred, M war zuerst dran."],
+    "wanders": true,
+    "dialog": "irmi"
+  },
+  "basti": {
+    "name": "Basti Krumm",
+    "hp": 22,
+    "ap": 6,
+    "skill": 25,
+    "weapon": "fists",
+    "xp": 0,
+    "look": {"kind": "person", "coat": "#4c7a56", "hat": "", "skin": "#d8a982", "hair": "#c07a2e"},
+    "flees": true,
+    "barks": ["Mindestens haltbar bis Freitag! Oh. Entschuldigung.", "Stempel gefällig? Tut nur beim ersten Mal weh."],
+    "wanders": true,
+    "dialog": "basti"
+  },
+  "theres": {
+    "name": "Theres Vogel",
+    "hp": 22,
+    "ap": 6,
+    "skill": 25,
+    "weapon": "fists",
+    "xp": 0,
+    "look": {"kind": "person", "coat": "#6a3f6e", "hat": "", "skin": "#cf9d7d", "hair": "#1f1a18", "glasses": true},
+    "flees": true,
+    "barks": [
+      "Lächeln, Herr Direktor. Noch mehr. Das ist der Kiefer, lassen Sie.",
+      "Nicht umfallen, wir öffnen gleich!"
+    ],
+    "wanders": true,
+    "dialog": "theres"
+  },
+  "gina": {
+    "name": "Gina Fiorentino",
+    "hp": 22,
+    "ap": 6,
+    "skill": 25,
+    "weapon": "fists",
+    "xp": 0,
+    "look": {"kind": "person", "coat": "#e8e0d0", "hat": "#c23b3b", "skin": "#c08a62", "hair": "#241a14"},
+    "flees": true,
+    "barks": ["Fach vier bleibt zu!", "Vanille! Schoko! Nonno! Nein, Nonno nicht!"],
+    "wanders": false,
+    "dialog": "gina"
+  },
+  "ott": {
+    "name": "Frau Ott",
+    "hp": 12,
+    "ap": 6,
+    "skill": 25,
+    "weapon": "fists",
+    "xp": 0,
+    "look": {
+      "kind": "person",
+      "coat": "#6d7f9c",
+      "hat": "#4b5b78",
+      "skin": "#e0c0a6",
+      "hair": "#f0ece2",
+      "size": 0.86
+    },
+    "flees": true,
+    "barks": ["Ist das der Zug? Nein. Das war eine Taube.", "Ich fahre heute. Ich habe die gute Bluse an."],
+    "wanders": false,
+    "dialog": "ott"
+  },
+  "lotte": {
+    "name": "Lotte Zeh",
+    "hp": 22,
+    "ap": 6,
+    "skill": 25,
+    "weapon": "fists",
+    "xp": 0,
+    "look": {"kind": "person", "coat": "#75606b", "hat": "", "skin": "#cf9d7d", "hair": "#a59c90"},
+    "flees": true,
+    "barks": ["Hier ist besetzt. Er kommt gleich. In Augsburg.", "Wir sind früher viel gereist. Bis zum Kiosk."],
+    "wanders": false,
+    "dialog": "lotte"
+  },
+  "kraemer": {
+    "name": "Herr Krämer",
+    "hp": 22,
+    "ap": 6,
+    "skill": 25,
+    "weapon": "fists",
+    "xp": 0,
+    "look": {"kind": "person", "coat": "#30343c", "hat": "", "skin": "#d9b090", "hair": "#5a4a38", "glasses": true},
+    "flees": true,
+    "barks": ["Um neun. Es ist immer noch vor neun.", "Ich habe mich dreimal rasiert. Einmal davon den Koffer."],
+    "wanders": true,
+    "dialog": "kraemer"
+  },
+  "kolja": {
+    "name": "Kolja Renz",
+    "hp": 22,
+    "ap": 6,
+    "skill": 25,
+    "weapon": "fists",
+    "xp": 0,
+    "look": {"kind": "person", "coat": "#5a4a34", "hat": "", "skin": "#c9a184", "hair": "#3b2c1c", "beard": true},
+    "flees": true,
+    "barks": ["Hat eben jemand „Reihe neun“ gesagt?", "Ich bin nicht da. Ich liege."],
+    "wanders": false,
+    "dialog": "kolja"
+  },
+  "anni": {
+    "name": "Tante Anni",
+    "hp": 22,
+    "ap": 6,
+    "skill": 25,
+    "weapon": "fists",
+    "xp": 0,
+    "look": {"kind": "person", "coat": "#8c6a7a", "hat": "", "skin": "#d6ab8c", "hair": "#cfc9bd"},
+    "flees": true,
+    "barks": ["Kauen Sie langsam. Dann merken Sie es früher.", "Ich sitze gerade. Das Haus soll sich schämen."],
+    "wanders": false,
+    "dialog": "anni"
+  },
+  "marlene": {
+    "name": "Marlene Vogt",
+    "hp": 22,
+    "ap": 6,
+    "skill": 25,
+    "weapon": "fists",
+    "xp": 0,
+    "look": {"kind": "person", "coat": "#4f6b52", "hat": "#2f4232", "skin": "#c99170", "hair": "#6b4a2c"},
+    "flees": true,
+    "barks": ["Papa hatte heute kalte Finger. Na ja. Immer.", "Er drückt fester, wenn die Fischer da sind."],
+    "wanders": true,
+    "dialog": "marlene"
+  },
+  "schorsch": {
+    "name": "Schorsch Lutz",
+    "hp": 22,
+    "ap": 6,
+    "skill": 25,
+    "weapon": "besen",
+    "xp": 0,
+    "look": {"kind": "person", "coat": "#3d6070", "hat": "", "skin": "#d8b092", "hair": "#7a5a34", "beard": true},
+    "flees": true,
+    "barks": ["Brr! Diesmal war ich ganz knapp dran!", "Sechs Richtige! Unter Wasser!"],
+    "wanders": true,
+    "dialog": "schorsch"
+  },
+  "egon": {
+    "name": "Egon Rapp",
+    "hp": 22,
+    "ap": 6,
+    "skill": 25,
+    "weapon": "fists",
+    "xp": 0,
+    "look": {
+      "kind": "person",
+      "coat": "#6a6f3a",
+      "hat": "#3b3e20",
+      "skin": "#d2a17c",
+      "hair": "#4a3826",
+      "glasses": true
+    },
+    "flees": true,
+    "barks": ["Neun zu eins auf Flussmitte!", "Wer setzt auf den Haken? Der Haken ist Favorit!"],
+    "wanders": true,
+    "dialog": "egon"
+  },
+  "traudl": {
+    "name": "Traudl Bopp",
+    "hp": 22,
+    "ap": 6,
+    "skill": 25,
+    "weapon": "fists",
+    "xp": 0,
+    "look": {"kind": "person", "coat": "#9c5a6a", "hat": "", "skin": "#dcb496", "hair": "#d8d4ca"},
+    "flees": true,
+    "barks": ["Zwei rechts, zwei links. Heinz, halt still. Braver Heinz.", "Pst! Island!"],
+    "wanders": false,
+    "dialog": "traudl"
+  },
+  "watt": {
+    "name": "Bruder Watt",
+    "hp": 30,
+    "ap": 6,
+    "skill": 25,
+    "weapon": "besen",
+    "xp": 0,
+    "look": {
+      "kind": "person",
+      "coat": "#4a4163",
+      "hat": "#2c263d",
+      "skin": "#d8a982",
+      "hair": "#4a3826",
+      "robe": true
+    },
+    "flees": false,
+    "barks": ["Nicht antworten, habe ich gesagt.", "Er will wieder Salz."],
+    "wanders": true,
+    "dialog": "watt"
+  },
+  "litze": {
+    "name": "Novizin Litze",
+    "hp": 26,
+    "ap": 6,
+    "skill": 25,
+    "weapon": "fists",
+    "xp": 0,
+    "look": {"kind": "person", "coat": "#5a4f7a", "hat": "", "skin": "#d8a982", "hair": "#8a3b22", "robe": true},
+    "flees": true,
+    "barks": ["Das war mein Magen. Mein Magen piept.", "Gezogen sei der … Benno, nicht jetzt!"],
+    "wanders": true,
+    "dialog": "litze"
+  },
+  "phase": {
+    "name": "Bruder Phase",
+    "hp": 30,
+    "ap": 6,
+    "skill": 25,
+    "weapon": "besen",
+    "xp": 0,
+    "look": {
+      "kind": "person",
+      "coat": "#4a4163",
+      "hat": "",
+      "skin": "#c99a74",
+      "hair": "#8c877c",
+      "robe": true,
+      "beard": true
+    },
+    "flees": false,
+    "barks": ["Aaaaaaaa. Und die Tenöre bitte liegen bleiben.", "Der Bass war heute sehr tief. Etwa zwei Meter."],
+    "wanders": false,
+    "dialog": "phase"
+  },
+  "klemme": {
+    "name": "Schwester Klemme",
+    "hp": 28,
+    "ap": 6,
+    "skill": 25,
+    "weapon": "fists",
+    "xp": 0,
+    "look": {
+      "kind": "person",
+      "coat": "#433a5c",
+      "hat": "#e4ded0",
+      "skin": "#e0b594",
+      "hair": "#4a3826",
+      "robe": true,
+      "glasses": true
+    },
+    "flees": true,
+    "barks": [
+      "Einundvierzig hinauf. Vierzig herunter. Ach je.",
+      "Bitte einzeln fallen, ich komme mit dem Zählen nicht nach."
+    ],
+    "wanders": false,
+    "dialog": "klemme"
+  },
+  "frau_lang": {
+    "name": "Beate Lang",
+    "hp": 18,
+    "ap": 6,
+    "skill": 25,
+    "weapon": "fists",
+    "xp": 0,
+    "look": {"kind": "person", "coat": "#7a5f6b", "hat": "#5b3f4b", "skin": "#cf9d7d", "hair": "#8d8478"},
+    "flees": true,
+    "barks": ["Nummer 2.114.008! Ich bin guter Dinge!", "Es hat geflackert! Es geht bestimmt gleich weiter!"],
+    "wanders": false,
+    "dialog": "frau_lang"
+  },
+  "pfisterer": {
+    "name": "Herr Pfisterer",
+    "hp": 18,
+    "ap": 6,
+    "skill": 25,
+    "weapon": "fists",
+    "xp": 0,
+    "look": {"kind": "person", "coat": "#5f5a4b", "hat": "#3b372c", "skin": "#d4b094", "hair": "#d9d6cc"},
+    "flees": true,
+    "barks": ["Haha, Karl. Den habe ich noch nicht gekannt.", "Karl findet das auch."],
+    "wanders": false,
+    "dialog": "pfisterer"
+  },
+  "leon": {
+    "name": "Leon",
+    "hp": 22,
+    "ap": 6,
+    "skill": 25,
+    "weapon": "fists",
+    "xp": 0,
+    "look": {"kind": "person", "coat": "#4f6f8c", "hat": "", "skin": "#d8a982", "hair": "#c99a4a", "size": 1.08},
+    "flees": true,
+    "barks": ["Leon! Nein, nicht du. Du auch nicht.", "Ich nehme alles. Hauptsache, nicht mit L."],
+    "wanders": false,
+    "dialog": "leon"
   }
 }

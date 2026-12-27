@@ -23,7 +23,8 @@
       "name": "Dein Vorgänger",
       "text": "Er trägt deine Warnweste, nur mit Bauch. Der Marschbefehl ist von 2139, unten hat er ergänzt: „Bin gleich da. Sehe schon Licht.“ Es war ein Saugroboter.",
       "solid": false,
-      "loot": {"wundspray": 2, "muni_klammern": 12, "pfandbon": 9}
+      "loot": {"wundspray": 2, "muni_klammern": 12, "pfandbon": 9},
+      "lore": "marschbefehl"
     },
     {
       "id": "schild",

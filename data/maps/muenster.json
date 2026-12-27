@@ -47,7 +47,8 @@
       "at": [21, 9],
       "prop": "plinth",
       "name": "Leerer Sockel",
-      "text": "„Der Ulmer Spatz.“ Die Figur fehlt. Auf dem Boden Kratzspuren von Krallen, rückwärts. Er wollte wohl nicht mit."
+      "text": "„Der Ulmer Spatz.“ Die Figur fehlt. Auf dem Boden Kratzspuren von Krallen, rückwärts. Er wollte wohl nicht mit.",
+      "lore": "spatzfigur"
     },
     {
       "id": "portal_innen",
@@ -69,10 +70,10 @@
   ],
   "units": [
     {"id": "ohm0", "type": "ohm", "at": [14, 7]},
-    {"id": "moench0", "type": "moench", "at": [11, 10]},
-    {"id": "moench1", "type": "moench", "at": [4, 20]},
-    {"id": "moench2", "type": "moench", "at": [22, 24]},
-    {"id": "moench3", "type": "moench", "at": [13, 30]},
+    {"id": "phase0", "type": "phase", "at": [11, 10], "group": "orden"},
+    {"id": "watt0", "type": "watt", "at": [4, 20], "group": "orden"},
+    {"id": "litze0", "type": "litze", "at": [22, 24], "group": "orden"},
+    {"id": "klemme0", "type": "klemme", "at": [22, 33], "group": "orden"},
     {"id": "jordi0", "type": "jordi", "at": [24, 33]}
   ],
   "rows": [

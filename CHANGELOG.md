@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.102.0
+
+- 2026-12-27 (223f355): feat(maps): Namenlose Passanten durch Bekannte ersetzen, die miteinander reden
+
 ## SemVer v0.101.0
 
-- 2026-12-27 (acb0173): feat(dialog): Leute in MÃ¼nster und Rathaus
+- 2026-12-27 (38530c8): feat(dialog): Leute in MÃ¼nster und Rathaus
 
 ## SemVer v0.100.0
 

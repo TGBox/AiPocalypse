@@ -19,6 +19,9 @@ const NAMED_VICTIM_KARMA: int = -5
 ## Killing these is no loss to anybody.
 const OUTLAWS: Array[String] = ["blaese", "rosi"]
 const EDGE: float = 5.0
+const EARSHOT: int = 12
+const TALK_PAUSE: float = 3.0
+const RUMOR_CHANCE: float = 0.4
 ## Footsteps stay in the background.
 const STEP_LOUDNESS: float = -13.0
 const TEARING_DAMAGE: int = 14
@@ -50,6 +53,9 @@ var _city_target: String = ""
 var _watched: int = -1
 var _idle_time: float = 0.0
 var _steps: int = 0
+var _talk: Dictionary = {}
+var _talk_pause: float = 0.0
+var _told: Array[Dictionary] = []
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 @onready var view: WorldView = $View
@@ -97,6 +103,7 @@ func enter_map(map_id: String, cell: Vector2i) -> void:
 	map = HexMap.new(map_id, Content.map(map_id).duplicate(true))
 	state.cell = cell
 	units.clear()
+	_talk = {}
 	_restore_objects()
 	hero = state.make_hero_unit()
 	units.append(hero)
@@ -364,6 +371,8 @@ func _process(delta: float) -> void:
 	floats.names = Input.is_key_pressed(KEY_ALT)
 	_scroll(delta)
 	_update_hover()
+	if mode in [Mode.EXPLORE, Mode.WALKING]:
+		_continue_talk(delta)
 	if mode == Mode.EXPLORE:
 		_idle_time += delta
 		if _idle_time > 1.1:
@@ -458,12 +467,14 @@ func _condition(unit: Unit) -> String:
 func _idle() -> void:
 	if _look_for_trouble():
 		return
+	if _talk.is_empty() and _rng.randf() < 0.12:
+		_start_talk()
 	for unit: Unit in units:
 		if not unit.alive() or unit.is_hero or unit.side == Unit.Team.HOSTILE:
 			continue
 		var distance: int = HexGrid.distance(unit.cell, hero.cell)
-		if not unit.barks.is_empty() and distance < 12 and _rng.randf() < 0.035:
-			floats.add(unit, str(unit.barks[_rng.randi_range(0, unit.barks.size() - 1)]))
+		if not unit.barks.is_empty() and distance < EARSHOT and _rng.randf() < 0.035 and not unit in _talk.values():
+			floats.add(unit, _remark(unit))
 		if unit.side == Unit.Team.PARTY:
 			if distance > 3:
 				_step_towards(unit, hero.cell)
@@ -471,6 +482,50 @@ func _idle() -> void:
 			var goal: Vector2i = unit.cell + HexGrid.DIRECTIONS[_rng.randi_range(0, 5)]
 			if HexGrid.distance(goal, unit.home) <= 4 and not map.blocked(goal) and not goal in occupied() and map.object_at(goal).is_empty():
 				_glide(unit, goal, WALK_TIME * 1.4)
+
+
+## Something from the person's own life, or gossip about what the hero has done.
+func _remark(unit: Unit) -> String:
+	var lines: Array = unit.barks
+	if not unit.is_machine and unit.side == Unit.Team.NEUTRAL and map.id != GameState.START_MAP and _rng.randf() < RUMOR_CHANCE:
+		var fitting: Array = (_texts["rumors"] as Array).filter(func(entry: Dictionary) -> bool: return state.check_all(entry["if"]))
+		if not fitting.is_empty():
+			lines = fitting[_rng.randi_range(0, fitting.size() - 1)]["lines"]
+	return str(lines[_rng.randi_range(0, lines.size() - 1)])
+
+
+## Two people nearby start a conversation. Each one is heard once per visit to the game.
+func _start_talk() -> void:
+	for talk: Dictionary in _texts["talks"]:
+		if talk["map"] != map.id or talk in _told or not state.check_all(talk.get("if", [])):
+			continue
+		var first: Unit = find_unit(talk["a"])
+		var second: Unit = find_unit(talk["b"])
+		if _can_chat(first) and _can_chat(second):
+			_told.append(talk)
+			_talk = {"a": first, "b": second, "lines": talk["lines"], "next": 0}
+			_talk_pause = 0.0
+			return
+
+
+func _can_chat(unit: Unit) -> bool:
+	return unit != null and unit.alive() and unit.side != Unit.Team.HOSTILE and HexGrid.distance(unit.cell, hero.cell) < EARSHOT
+
+
+func _continue_talk(delta: float) -> void:
+	if _talk.is_empty():
+		return
+	_talk_pause -= delta
+	if _talk_pause > 0.0:
+		return
+	var index: int = _talk["next"]
+	var speaker: Unit = _talk["a"] if index % 2 == 0 else _talk["b"]
+	if index >= (_talk["lines"] as Array).size() or not speaker.alive():
+		_talk = {}
+		return
+	floats.add(speaker, str(_talk["lines"][index]))
+	_talk["next"] = index + 1
+	_talk_pause = TALK_PAUSE
 
 
 func _step_towards(unit: Unit, goal: Vector2i) -> void:
@@ -630,7 +685,7 @@ func _meet(unit: Unit) -> void:
 		unit.face(hero.cell)
 		start_dialog(unit.dialog, unit.name, unit.look, {})
 	elif not unit.barks.is_empty():
-		floats.add(unit, str(unit.barks[_rng.randi_range(0, unit.barks.size() - 1)]))
+		floats.add(unit, _remark(unit))
 
 
 func walk_beside(cell: Vector2i, run: bool) -> bool:
@@ -1367,7 +1422,7 @@ func _kill(unit: Unit, killer: Unit, brutal: bool) -> void:
 			state.count_kill(unit.type)
 		if unit.dialog != "":
 			state.flags[unit.type + "_tot"] = true
-		if unit.dialog != "" and not unit.is_machine and not unit.type in OUTLAWS or unit.type.begins_with("bewohner") or unit.type.begins_with("passant"):
+		if unit.dialog != "" and not unit.is_machine and not unit.type in OUTLAWS:
 			_gain("karma:%d" % NAMED_VICTIM_KARMA)
 
 
