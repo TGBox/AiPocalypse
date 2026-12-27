@@ -2,7 +2,8 @@
 
 ## SemVer v0.107.0
 
-- 2026-12-27 (6ef837b): test(core): Wegweiser, Chronik und Steckbriefe prÃ¼fen
+- 2026-12-27 (61399a2): docs(readme): Aufgabenverfolgung beschreiben
+- 2026-12-27 (b3da253): test(core): Wegweiser, Chronik und Steckbriefe prÃ¼fen
 - 2026-12-27 (2cdd32b): feat(ui): Lebenspunkte und Heilvorschau im Rucksack
 
 ## SemVer v0.106.0
