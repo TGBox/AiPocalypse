@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.28.0
+
+- 2026-12-27 (0681a35): feat(ui): Personalakte zum Steigern Ã¶ffnen
+
 ## SemVer v0.27.0
 
-- 2026-12-27 (2d0c468): feat(ui): Rucksack Ã¶ffnen
+- 2026-12-27 (538efed): feat(ui): Rucksack Ã¶ffnen
 
 ## SemVer v0.26.0
 
