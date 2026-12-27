@@ -1,0 +1,40 @@
+{
+  "_start": [
+    {"if": ["item:fahrtenbuch|quest:zoll:done"], "to": "leer"},
+    {"if": ["quest:zoll:active"], "to": "suche"},
+    {"if": [], "to": "start"}
+  ],
+  "start": {
+    "text": "Ein flaches Holzboot. „Bis Wien, einfache Fahrt.“ Unter der Bank liegt ein Buch in Ölzeug, daneben eine Laterne und ein Paar Schuhe, die niemand vermisst.",
+    "options": [{"text": "Das Buch ansehen.", "to": "suche"}, {"text": "Nichts anfassen."}]
+  },
+  "suche": {
+    "text": "Es ist das Fahrtenbuch der Zunft. Jede Nacht zwei Boote. Vorn stehen Namen, hinten das Gewicht, dazwischen, was jeder gern gesungen hat.",
+    "options": [
+      {
+        "text": "Lesen. Alles.",
+        "do": ["time:60", "lore:mutter", "quest:zoll:active", "xp:30"],
+        "to": "gelesen"
+      },
+      {
+        "text": "Einstecken, wenn keiner hinsieht.",
+        "skill": "sneak",
+        "min": 30,
+        "do": ["item:fahrtenbuch:1", "quest:zoll:active"]
+      },
+      {
+        "text": "Einstecken. Alle sehen hin.",
+        "do": ["item:fahrtenbuch:1", "quest:zoll:active", "rep:zunft:-12"]
+      },
+      {"text": "Zurücklegen."}
+    ]
+  },
+  "gelesen": {
+    "text": "Auf Seite vierzig bleibst du hängen. Eine Frau Gruber. „Kein Geld für Zoll. War ganz leicht.“ Du liest es zweimal. Dann schaust du über den Fluss, wo jemand mit einer Kelle auf und ab geht.",
+    "options": [{"text": "Das sollte jemand lesen.", "do": ["item:fahrtenbuch:1"]}, {"text": "Zurücklegen."}]
+  },
+  "leer": {
+    "text": "Das Boot schaukelt. Unter der Bank liegt jetzt nur noch die Laterne. Sie ist noch warm.",
+    "options": [{"text": "Weitergehen."}]
+  }
+}

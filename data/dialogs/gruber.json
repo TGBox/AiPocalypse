@@ -1,0 +1,150 @@
+{
+  "_start": [
+    {"if": ["zoll_verraten"], "to": "freund"},
+    {"if": ["zoll_frieden"], "to": "frieden"},
+    {"if": ["quest:zoll:active"], "to": "warten"},
+    {"if": ["quest:zoll:done"], "to": "kalt"},
+    {"if": [], "to": "start"}
+  ],
+  "start": {
+    "text": "Der Mann im blauen Rock hebt die Kelle, die Pistole und eine Augenbraue. „Halt. Zollhauptmann Gruber, Freistaat Neu-Ulm. Führen Sie Tote ein?“",
+    "options": [
+      {"text": "Nur mich. Laut SPATZ zähle ich dazu.", "to": "amtlich"},
+      {"text": "Was kostet denn ein Toter?", "to": "tarif"},
+      {"text": "Was ist das hier für ein Staat?", "to": "staat"},
+      {"text": "Nein. Schönen Tag."}
+    ]
+  },
+  "amtlich": {
+    "text": "„Selbsteinfuhr.“ Er blättert. „Das ist frei, solange Sie selbst laufen. Fallen Sie hier um, wird es teuer, und zwar für den, der Sie findet. Fallen Sie also bitte in Richtung Ulm.“",
+    "options": [{"text": "Was kostet ein Toter denn?", "to": "tarif"}, {"text": "Ich falle in Richtung Ulm."}]
+  },
+  "staat": {
+    "text": "„Der letzte.“ Er sagt es ohne Stolz, wie einer, der gern Verstärkung hätte. „Als alles aufhörte, saßen neun Beamte im Keller und haben abgestimmt, ob es Bayern noch gibt. Neun zu null. Seitdem gibt es uns. Man muss nur jeden Morgen aufstehen und es sagen.“",
+    "do": ["flag:staat_kennt"],
+    "options": [
+      {"text": "Und wenn einmal keiner aufsteht?", "to": "aufstehen"},
+      {"text": "Und die Toten?", "to": "tarif"}
+    ]
+  },
+  "aufstehen": {
+    "text": "„Dann sind wir Ausland“, sagt Gruber. Er schläft schlecht, man sieht es.",
+    "options": [{"text": "Was hat es mit den Toten auf sich?", "to": "tarif"}, {"text": "Bis morgen früh."}]
+  },
+  "tarif": {
+    "text": "„Bis zwei Stück Eigenbedarf. Ab drei gewerblich, vier Bons, Urnen die Hälfte.“ Er senkt die Stimme. „Die Schiffleute drüben zahlen nie. Die rudern nachts herüber, voll, und fahren leer zurück. Morgens habe ich neue Gräber und keine Quittung.“",
+    "options": [
+      {"text": "Warum bringen sie ihre Toten nach Bayern?", "to": "warum"},
+      {"text": "Und wenn jemand das beweisen könnte?", "to": "auftrag"},
+      {"text": "Traurig."}
+    ]
+  },
+  "warum": {
+    "text": "„Weil drüben alles gepflastert ist. In Ulm müssen Sie erst einen lebendigen Pflasterer finden, bevor Sie einen Toten loswerden.“ Er schaut zum Friedhof. „Hier ist die Erde weich. Meine Eltern … Mein Vater liegt auch da. Neben ihm hat jemand einen Hügel gemacht, vor neun Jahren. Ohne Stempel. Und gießt ihn.“",
+    "options": [
+      {"text": "Wer liegt darin?", "to": "huegel"},
+      {"text": "Und wenn jemand beweisen könnte, wer schmuggelt?", "to": "auftrag"}
+    ]
+  },
+  "huegel": {
+    "text": "„Weiß ich nicht. Ich müsste ihn öffnen, und dafür bräuchte ich einen Antrag, und den müsste ich mir selbst ablehnen.“ Er wischt etwas von der Kelle, das nicht da ist.",
+    "do": ["flag:huegel_kennt"],
+    "options": [{"text": "Kann man das irgendwo nachlesen?", "to": "auftrag"}, {"text": "Verstehe."}]
+  },
+  "auftrag": {
+    "text": "„Die Zunft führt ein Fahrtenbuch. Liegt in ihrem Boot, am Steg im Fischerviertel. Namen, Nächte, wer gerudert hat. Bringen Sie es mir, und ich mache den Fluss zu. Es gibt hundert Bons und ein ordentliches Gewehr.“",
+    "do": ["quest:zoll:active"],
+    "options": [
+      {"text": "Ich schaue mich um."},
+      {"text": "Und wenn mir die Schiffleute sympathischer sind?", "to": "sympathisch"}
+    ]
+  },
+  "sympathisch": {
+    "text": "„Dann sagen Sie es mir bitte vorher. Ich habe wenig Leute und müsste umplanen.“",
+    "options": [{"text": "Mache ich."}]
+  },
+  "warten": {
+    "text": "„Und? Haben Sie das Buch?“ Er hat die Kelle schon in der Hand. Er hat sie immer schon in der Hand.",
+    "options": [
+      {"text": "Hier ist das Fahrtenbuch.", "if": ["item:fahrtenbuch"], "to": "verrat"},
+      {
+        "text": "Bevor du zumachst, lies Seite vierzig.",
+        "if": ["item:fahrtenbuch", "known:mutter"],
+        "to": "mutter"
+      },
+      {"text": "Noch nicht."},
+      {
+        "text": "Ich möchte ein paar alte Unstimmigkeiten begleichen.",
+        "if": ["!rep:freistaat:-9"],
+        "price": 60,
+        "do": ["rep:freistaat:20"]
+      }
+    ]
+  },
+  "verrat": {
+    "text": "Er liest die ersten Seiten, laut und langsam, wie eine Rechnung. Bei Seite vierzig klappt er das Buch zu, ohne umzublättern. „Den Rest lese ich später.“ Er wird es nie tun, und er wird sich nie fragen, warum. Am Ufer pfeift jemand. Fackeln werden angezündet.",
+    "do": [
+      "item:fahrtenbuch:-1",
+      "flag:zoll_verraten",
+      "quest:zoll:done",
+      "item:pfandbon:100",
+      "item:zollgewehr:1",
+      "rep:freistaat:25",
+      "karma:-3",
+      "xp:140"
+    ],
+    "options": [{"text": "Viel Erfolg."}]
+  },
+  "mutter": {
+    "text": "Er liest. Dann liest er noch einmal. „Wollte drüben neben ihrem Mann liegen“, sagt er. „Ich war im Dienst in der Nacht. Ich habe eine Laterne gesehen und Halt gerufen.“ Pause. „Sie haben gewunken.“\n\nEr nimmt die Kelle und schreibt mit Kreide etwas auf die Tafel am Ufer: „Dienstags und freitags nachts geschlossen.“",
+    "do": [
+      "item:fahrtenbuch:-1",
+      "flag:zoll_frieden",
+      "quest:zoll:done",
+      "rep:freistaat:20",
+      "rep:zunft:20",
+      "karma:5",
+      "xp:200"
+    ],
+    "options": [{"text": "Das ist die beste Vorschrift, die ich je gelesen habe.", "to": "frieden"}]
+  },
+  "frieden": {
+    "text": "Gruber hat eine Gießkanne dabei. „Dienstlich“, sagt er. „Der Boden dort ist sehr trocken.“ Auf dem Doppelgrab steht jetzt ein Stein mit zwei Namen.",
+    "options": [
+      {
+        "text": "Ich hätte gern etwas, das laut ist.",
+        "if": ["rep:freistaat:35", "!boeller_da"],
+        "to": "boeller"
+      },
+      {"text": "Schönen Dienst."}
+    ]
+  },
+  "freund": {
+    "text": "„Der Fluss ist dicht“, sagt Gruber. „Drei Boote habe ich schon. Voll. Jetzt stehen sie bei mir, und ich weiß nicht, wohin damit.“ Er hält sich die Nase zu, ohne es zu merken.",
+    "options": [
+      {
+        "text": "Ich hätte gern etwas, das laut ist.",
+        "if": ["rep:freistaat:35", "!boeller_da"],
+        "to": "boeller"
+      },
+      {"text": "Das wird schon."}
+    ]
+  },
+  "boeller": {
+    "text": "„Für verdiente Bürger.“ Er überreicht dir einen Handböller mit Gravur. „Zweimal tief einatmen, einmal Habe die Ehre sagen, dann abdrücken. Und danach Ohren suchen. Es sind meistens die eigenen.“",
+    "do": ["flag:boeller_da", "item:boeller:1", "item:muni_schrot:6"],
+    "options": [{"text": "Habe die Ehre."}]
+  },
+  "kalt": {
+    "text": "„Mein Stempel ist weg“, sagt Gruber. „Ohne den Stempel ist hier niemand mehr amtlich tot. Es sind jetzt sechsundsechzig Einwohner. Drei davon riechen.“",
+    "options": [
+      {
+        "text": "Ich möchte ein paar alte Unstimmigkeiten begleichen.",
+        "if": ["!rep:freistaat:-9"],
+        "price": 60,
+        "do": ["rep:freistaat:20"]
+      },
+      {"text": "Mein Beileid."}
+    ]
+  }
+}

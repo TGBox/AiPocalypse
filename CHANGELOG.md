@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.119.0
+
+- 2026-12-27 (1e4a095): feat(maps): Neu-Ulm mit Zoll, Biergarten und Friedhof
+
 ## SemVer v0.118.0
 
-- 2026-12-27 (bcb66f8): feat(maps): Blautal mit Blautopf, MÃ¼hle und einer traurigen Maschine
+- 2026-12-27 (09073df): feat(maps): Blautal mit Blautopf, MÃ¼hle und einer traurigen Maschine
 
 ## SemVer v0.117.0
 

@@ -481,6 +481,41 @@
       }
     ]
   },
+  "zoll": {
+    "title": "Tot, verzollt",
+    "notes": [
+      {
+        "text": "Der Freistaat Neu-Ulm verlangt Zoll für jede Leiche. Die Zunft bringt ihre Toten nachts ohne Stempel über die Donau. Zollhauptmann Gruber will das Fahrtenbuch der Zunft, Zunftmeisterin Schachtel will Grubers Stempel."
+      },
+      {
+        "if": ["item:fahrtenbuch"],
+        "text": "Du hast das Fahrtenbuch. Gruber zahlt dafür. Man könnte aber auch einmal darin lesen."
+      },
+      {
+        "if": ["item:zollstempel"],
+        "text": "Du hast den Zollstempel. Schachtel wird sich freuen, und Bayern wird sehr still."
+      }
+    ],
+    "steps": [
+      {
+        "text": "Besorg das Fahrtenbuch aus dem Boot am Steg im Fischerviertel. Oder den Stempel aus dem Zollhaus in Neu-Ulm.",
+        "done": "item:fahrtenbuch|item:zollstempel",
+        "at": {"map": "fischer", "object": "boot"}
+      },
+      {
+        "text": "Bring Zunftmeisterin Schachtel den Stempel.",
+        "done": "nie",
+        "at": {"map": "fischer", "unit": "schachtel"},
+        "if": ["item:zollstempel"]
+      },
+      {
+        "text": "Bring Gruber das Fahrtenbuch, zeig ihm eine bestimmte Seite oder lass es bleiben.",
+        "done": "nie",
+        "at": {"map": "neu_ulm", "unit": "gruber"},
+        "if": ["item:fahrtenbuch"]
+      }
+    ]
+  },
   "schicht": {
     "title": "Feierabend",
     "notes": [

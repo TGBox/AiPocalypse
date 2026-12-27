@@ -184,10 +184,20 @@
     "title": "Die schöne Lau",
     "text": "Am Blautopf erzählt man von einer Wasserfrau, die hierher verbannt wurde, weil sie nicht lachen konnte. Erst wenn sie fünfmal gelacht hätte, dürfte sie heim ans Meer.\n\nDie Stadtwerke haben ihre Pumpensteuerung nach ihr benannt. Es war als Kompliment gemeint. Die Maschine hat die Legende gelesen und sich darin erkannt."
   },
+  "zoll": {
+    "group": "danach",
+    "title": "Amtliche Bekanntmachung",
+    "text": "„Im Jahre 2074 haben die letzten neun Beamten von Neu-Ulm beschlossen, dass der Staat weiterbesteht, solange einer von ihnen eine Mütze trägt.“\n\nDarunter, viel jünger: „Mütze heute bitte an Huber. Dem Meier ist sie zu groß geworden, er ist nur noch ein Schädel.“"
+  },
   "walter": {
     "group": "heute",
     "title": "Links oder rechts",
     "text": "Hilde und Walter waren einundvierzig Jahre verheiratet. An der Gabelung hinter Söflingen sagte er links und sie rechts. Keiner drehte sich um, weil jeder dachte, der andere käme schon nach.\n\nRechts war übrigens richtig. Links war aber schöner."
+  },
+  "mutter": {
+    "group": "heute",
+    "title": "Grubers Mutter",
+    "text": "Seite vierzig im Fahrtenbuch der Zunft: „Frau Gruber, 2139. Wollte drüben neben ihrem Mann liegen. Kein Geld für Zoll. Zwei Mann Besatzung, eine Laterne, Lied gesungen. War ganz leicht.“\n\nZollhauptmann Gruber sucht seit neun Jahren den, der ihr Grab gegossen hat."
   },
   "lina": {
     "group": "heute",
@@ -634,6 +644,37 @@
     "place": "Bei dir",
     "notes": [{"text": "WD-40. Mit allem einverstanden."}],
     "title": "Wackeldackel"
+  },
+  "p_gruber": {
+    "group": "leute",
+    "place": "Neu-Ulm",
+    "notes": [
+      {"text": "Zollhauptmann des letzten Staates der Welt. Verzollt Tote ab der dritten."},
+      {
+        "if": ["zoll_frieden"],
+        "text": "Hat Seite vierzig gelesen und schaut seitdem nachts in die andere Richtung."
+      },
+      {
+        "if": ["zoll_verraten"],
+        "text": "Hat das Fahrtenbuch. Am Fluss brennt jetzt nachts Licht, und keiner singt mehr."
+      }
+    ],
+    "title": "Zollhauptmann Gruber"
+  },
+  "p_resi": {
+    "group": "leute",
+    "place": "Neu-Ulm",
+    "notes": [{"text": "Wirtin. Ihr Stammtisch ist seit 2098 tot und hat noch nie so wenig gestritten."}],
+    "title": "Resi Obermaier"
+  },
+  "p_hilde": {
+    "group": "leute",
+    "place": "Neu-Ulm",
+    "notes": [
+      {"text": "Einundachtzig, kurzsichtig, trifft trotzdem alles. Sucht ihren Walter, um recht zu behalten."},
+      {"if": ["walter_ok"], "text": "Hat mit Walter Kaffee getrunken. Er hat sie ausreden lassen."}
+    ],
+    "title": "Oma Hilde"
   },
   "p_lau": {
     "group": "leute",

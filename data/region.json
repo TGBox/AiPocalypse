@@ -6,6 +6,13 @@
   "encounter_chance": 40,
   "scenes": {"strasse": "landstrasse", "wald": "wald"},
   "places": {
+    "neu_ulm": {
+      "name": "Neu-Ulm",
+      "at": [640, 400],
+      "map": "neu_ulm",
+      "entry": "region",
+      "text": "Der letzte Staat der Welt. Er hat eine Hymne, einen Zoll, dreiundsechzig Einwohner und neun Mützen."
+    },
     "blautal": {
       "name": "Blautal, Blautopf",
       "at": [130, 230],

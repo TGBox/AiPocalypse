@@ -1,0 +1,48 @@
+{
+  "_start": [{"if": ["traf_resi"], "to": "wieder"}, {"if": [], "to": "start"}],
+  "start": {
+    "text": "Die Wirtin stellt dir ein Bier hin, bevor du sitzt. „Resi. Setz dich nicht neben den Meier, der fällt gern um. Was darf’s sein? Es gibt Bier, Brot, und bis zum Wochenende die Aussicht.“",
+    "do": ["flag:traf_resi"],
+    "options": [
+      {"text": "Dein Stammtisch ist tot.", "to": "tot"},
+      {"text": "Was erzählt man sich so?", "to": "gerede"},
+      {"text": "Zeig mir die Karte.", "do": ["trade:biergarten"]},
+      {"text": "Danke, ich fahre noch."}
+    ]
+  },
+  "tot": {
+    "text": "„Seit 2098. Pilzpfanne.“ Sie wischt dem Huber den Mund ab. „Ich hab’s erst nach drei Tagen gemerkt. Die haben vorher auch nicht viel gesagt. Und weißt du was? Die bestellen weiter. Ich stell es hin, und in der Früh ist es weg.“",
+    "options": [{"text": "Wer trinkt es?", "to": "trinkt"}, {"text": "Zeig mir die Karte.", "do": ["trade:biergarten"]}]
+  },
+  "trinkt": {
+    "text": "„Das ist die Frage, die in diesem Lokal keiner stellt.“ Hinter ihr rülpst jemand. Es sitzt niemand hinter ihr, der das noch könnte.",
+    "options": [{"text": "Was erzählt man sich sonst?", "to": "gerede"}, {"text": "Dann frage ich nicht."}]
+  },
+  "gerede": {
+    "text": "„Der Gruber gießt nachts ein Grab, das ihm nicht gehört. Drüben am Zaun sitzt die Oma Hilde und schießt auf alles, was schneller läuft als sie. Also auf alles. Und im Donautal brennt noch Licht. Da gehen Leute zur Arbeit. Freiwillig! Mir läuft’s kalt runter.“",
+    "options": [
+      {"text": "Wo im Donautal?", "do": ["place:donautal"]},
+      {"text": "Zeig mir die Karte.", "do": ["trade:biergarten"]},
+      {"text": "Danke, Resi."}
+    ]
+  },
+  "wieder": {
+    "text": "„Setz dich her, da ist noch warm.“ Es war der Neue. Er war nicht warm.",
+    "options": [
+      {"text": "Zeig mir die Karte.", "do": ["trade:biergarten"]},
+      {
+        "text": "Eine Runde für den Stammtisch.",
+        "price": 12,
+        "if": ["!resi_runde"],
+        "do": ["flag:resi_runde", "rep:freistaat:6", "karma:1", "xp:20"],
+        "to": "runde"
+      },
+      {"text": "Was erzählt man sich so?", "to": "gerede"},
+      {"text": "Bis später."}
+    ]
+  },
+  "runde": {
+    "text": "Sie stellt vier Krüge hin. Alle warten einen Moment. Dann fällt dem Meier der Hut herunter, genau so, als hätte er ihn gezogen. „Gern geschehen, sagt er“, sagt Resi, und jetzt muss sie sich doch kurz umdrehen.",
+    "options": [{"text": "Prost."}]
+  }
+}
