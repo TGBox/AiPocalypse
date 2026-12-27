@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.29.0
+
+- 2026-12-27 (2b4eb43): feat(ui): Taschenregistratur fÃ¼r Aufgaben und Rasten Ã¶ffnen
+
 ## SemVer v0.28.0
 
-- 2026-12-27 (0681a35): feat(ui): Personalakte zum Steigern Ã¶ffnen
+- 2026-12-27 (e22e94b): feat(ui): Personalakte zum Steigern Ã¶ffnen
 
 ## SemVer v0.27.0
 
