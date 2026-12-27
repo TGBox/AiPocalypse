@@ -228,3 +228,13 @@ func _query(from: Vector2i, to: Vector2i) -> Array[Vector2i]:
 	if not out.is_empty():
 		out.remove_at(0)
 	return out
+
+
+## Name of the floor below a cell, for drawing and for the sound of footsteps.
+func floor_kind(cell: Vector2i) -> String:
+	var kind: String = def.get("floor", "slab")
+	for raw: Variant in def.get("floors", []):
+		var area: Array = raw["rect"]
+		if Rect2i(int(area[0]), int(area[1]), int(area[2]), int(area[3])).has_point(cell):
+			kind = raw["kind"]
+	return "wood" if symbol(cell) == "=" else kind

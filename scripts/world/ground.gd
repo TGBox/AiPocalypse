@@ -36,21 +36,12 @@ func _draw() -> void:
 		_draw_exit(raw as Dictionary)
 
 
-func kind_at(cell: Vector2i) -> String:
-	var kind: String = map.def.get("floor", "slab")
-	for raw: Variant in map.def.get("floors", []):
-		var area: Array = raw["rect"]
-		if Rect2i(int(area[0]), int(area[1]), int(area[2]), int(area[3])).has_point(cell):
-			kind = raw["kind"]
-	return kind
-
-
 func _draw_cell(cell: Vector2i) -> void:
 	var center: Vector2 = HexGrid.to_pixel(Vector2(cell))
 	if map.symbol(cell) == "~":
 		_draw_water(cell, center)
 		return
-	var kind: String = kind_at(cell)
+	var kind: String = map.floor_kind(cell)
 	var base: Color = COLORS[kind]
 	base = base.darkened(clampf(0.12 + _stains.get_noise_2d(center.x, center.y * 1.3) * 0.7, 0.0, 0.5))
 	base = base.lightened(Painter.noise(cell) * 0.05)
