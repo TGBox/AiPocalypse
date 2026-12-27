@@ -450,6 +450,96 @@
     "dialog": "wackeldackel",
     "barks": ["*nickt*", "*nickt und kaut auf etwas mit Fingernägeln*", "*nickt, aber besorgt*"]
   },
+  "rau": {
+    "name": "Hauptwachtmeisterin Rau",
+    "hp": 44,
+    "ap": 7,
+    "skill": 58,
+    "weapon": "dienstpistole",
+    "xp": 0,
+    "perception": 7,
+    "armor": {"block": 2, "absorb": 20},
+    "look": {
+      "kind": "person",
+      "coat": "#2f4a6b",
+      "hat": "#1d2c40",
+      "skin": "#c99170",
+      "hair": "#b9b2a4",
+      "gun": "pistol"
+    },
+    "dialog": "rau",
+    "barks": [
+      "Ruhe in der Zelle. Er ist tot, aber es geht ums Prinzip.",
+      "Wieder ein Vermisster. Ich trete die ganze Zeit auf ihn drauf.",
+      "Mord? Da sind Sie heute der Vierzigste. Es ist halb neun."
+    ]
+  },
+  "zwerger": {
+    "name": "Frau Zwerger",
+    "hp": 34,
+    "ap": 7,
+    "skill": 45,
+    "weapon": "hackbeil",
+    "xp": 0,
+    "look": {"kind": "person", "coat": "#e4ded0", "hat": "#ffffff", "skin": "#dba084", "hair": "#7a3f22"},
+    "dialog": "zwerger",
+    "barks": [
+      "Schwein. Wirklich nur Schwein. Warum weinen dann alle?",
+      "Darf’s ein bisschen mehr sein? Früher war das eine harmlose Frage.",
+      "Wir haben hier noch nie jemanden verarbeitet. Man muss das inzwischen dazusagen."
+    ]
+  },
+  "rosi": {
+    "name": "Rabatt-Rosi",
+    "hp": 36,
+    "ap": 7,
+    "skill": 50,
+    "weapon": "dienstpistole",
+    "xp": 85,
+    "perception": 7,
+    "evasion": 9,
+    "armor": {"block": 1, "absorb": 20},
+    "look": {"kind": "person", "coat": "#b0347a", "hat": "", "skin": "#d8a488", "hair": "#d8b04a", "gun": "pistol"},
+    "dialog": "rosi",
+    "loot": {"kelle": 1, "dienstpistole": 1, "pfandbon": 22, "muni_klammern": 16},
+    "barks": ["Heute zwanzig Prozent auf alles, was noch zuckt!", "Umtausch nur mit Kassenzettel und beiden Händen."]
+  },
+  "zugchef": {
+    "name": "Zugchef Bimmel",
+    "hp": 30,
+    "ap": 6,
+    "skill": 30,
+    "weapon": "fists",
+    "xp": 0,
+    "look": {
+      "kind": "person",
+      "coat": "#2a3350",
+      "hat": "#8f1f1f",
+      "skin": "#d2a080",
+      "hair": "#dcd8cf",
+      "beard": true
+    },
+    "dialog": "zugchef",
+    "barks": [
+      "Zurückbleiben, bitte. Die meisten sind schon zurückgeblieben.",
+      "In Kürze. Alles ist in Kürze. Sehen Sie sich die Leute an."
+    ]
+  },
+  "reisende": {
+    "name": "Reisende",
+    "hp": 18,
+    "ap": 5,
+    "skill": 20,
+    "weapon": "fists",
+    "xp": 0,
+    "look": {"kind": "person", "coat": "#75606b", "hat": "", "skin": "#cf9d7d", "hair": "#a59c90"},
+    "flees": true,
+    "barks": [
+      "Ich hab einen Sitzplatz reserviert. Und eine Grabstelle, für den Anschluss.",
+      "Mein Mann steigt in Augsburg zu. Er ist 2098 gestorben, aber er ist ein pünktlicher Mensch.",
+      "Wir fahren gleich. Das hat Oma auch gesagt. Sie steht noch da."
+    ]
+  },
   "sauger": {
     "name": "Saugroboter",
     "hp": 15,

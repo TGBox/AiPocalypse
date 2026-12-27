@@ -1,0 +1,83 @@
+{
+  "_start": [{"if": ["rosi_deal"], "to": "deal"}, {"if": [], "to": "start"}],
+  "start": {
+    "text": "Eine Frau in einem pinken Kostüm sitzt auf der Kasse und lädt eine Pistole mit Preisschildern dran. „Willkommen beim Schlussverkauf! Alles muss raus! Sie auch, aber die Reihenfolge ist verhandelbar.“",
+    "options": [
+      {"text": "Rau schickt mich. Tot oder toter.", "if": ["quest:rosi:active"], "to": "rau"},
+      {"text": "Ich brauche die rote Kelle vom Bahnhof.", "if": ["quest:zug:active"], "to": "kelle"},
+      {"text": "Ich schaue nur.", "to": "schauen"},
+      {"text": "Der Laden ist geschlossen.", "to": "kampf"}
+    ]
+  },
+  "schauen": {
+    "text": "„Das hat Herr Dietrich auch gesagt.“ Sie nickt zu einem Kleiderständer. Herr Dietrich hängt auf den Bügeln drei bis fünf. „Zehn Minuten. Danach wird umgeräumt.“",
+    "options": [{"text": "Ich bin schon weg."}, {"text": "Der Laden ist geschlossen.", "to": "kampf"}]
+  },
+  "rau": {
+    "text": "„Ach, die Rau. Die sammelt uns alle, wie andere Leute Briefmarken.“ Rosi seufzt. „Und? Bar oder mit Karte?“",
+    "options": [
+      {
+        "text": "Sie könnten auch einfach tot sein. Auf dem Papier.",
+        "skill": "speech",
+        "min": 45,
+        "to": "ohr"
+      },
+      {
+        "text": "Als Leichenbeschauer kann ich Ihnen das bescheinigen.",
+        "skill": "office",
+        "min": 40,
+        "to": "ohr"
+      },
+      {"text": "Bar.", "to": "kampf"},
+      {"text": "Ich überlege es mir noch."}
+    ]
+  },
+  "ohr": {
+    "text": "Rosi denkt nach. Dann greift sie in den Wühltisch, wühlt, und drückt dir ein Ohr in die Hand. „Meins“, sagt sie. Sie hat noch beide. „Sagen Sie ihr, ich hätte bis zuletzt gefeilscht.“",
+    "do": ["item:ohr:1", "flag:rosi_deal", "xp:60"],
+    "options": [
+      {"text": "Ich brauche noch die rote Kelle.", "if": ["quest:zug:active"], "to": "kelle"},
+      {"text": "Ruhen Sie sanft."}
+    ]
+  },
+  "deal": {
+    "text": "„Ich bin tot, Schätzchen. Seit meiner Beerdigung verkaufe ich doppelt so viel.“",
+    "options": [
+      {
+        "text": "Ich brauche die rote Kelle vom Bahnhof.",
+        "if": ["quest:zug:active", "!item:kelle"],
+        "to": "kelle"
+      },
+      {"text": "Dann stirb jetzt richtig.", "to": "kampf"},
+      {"text": "Mein Beileid."}
+    ]
+  },
+  "kelle": {
+    "text": "„Die Kelle? Damit winke ich immer die Kunden an die Kasse. Vierzig Bons. Oder du nimmst sie mir ab. Das haben schon elf versucht. Zwei davon hängen an der Tür.“",
+    "options": [
+      {
+        "text": "Hier sind vierzig Bons.",
+        "price": 40,
+        "do": ["flag:kelle_gekauft", "item:kelle:1"],
+        "to": "gekauft"
+      },
+      {
+        "text": "Da draußen sterben Leute im Stehen.",
+        "skill": "speech",
+        "min": 50,
+        "do": ["flag:kelle_gekauft", "item:kelle:1", "karma:2"],
+        "to": "gekauft"
+      },
+      {"text": "Zu teuer."},
+      {"text": "Dann eben anders.", "to": "kampf"}
+    ]
+  },
+  "gekauft": {
+    "text": "„Bitte sehr. Umtausch ausgeschlossen. Der Letzte, der umtauschen wollte, steht jetzt im Schaufenster.“",
+    "options": [{"text": "Danke."}]
+  },
+  "kampf": {
+    "text": "„Räumungsverkauf!“, brüllt Rosi. Irgendwo klingelt fröhlich eine Kasse.",
+    "options": [{"text": "Kämpfen.", "do": ["fight:rabatt"]}]
+  }
+}

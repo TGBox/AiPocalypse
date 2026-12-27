@@ -1,0 +1,80 @@
+{
+  "_start": [
+    {"if": ["rosi_belohnt"], "to": "danach"},
+    {"if": ["quest:rosi:active", "item:ohr"], "to": "ohr"},
+    {"if": ["quest:rosi:active", "rosi_tot"], "to": "tot"},
+    {"if": ["quest:rosi:active"], "to": "warten"},
+    {"if": [], "to": "start"}
+  ],
+  "start": {
+    "text": "Hinter dem Tresen steht eine Frau in Uniform und zeichnet mit Kreide einen Umriss um ihre Kaffeetasse. „Hauptwachtmeisterin Rau. Wollen Sie etwas melden, oder sind Sie das Gemeldete?“",
+    "options": [
+      {"text": "Was ist hier los?", "to": "los"},
+      {"text": "Haben Sie Arbeit für mich?", "to": "arbeit"},
+      {"text": "Wer sitzt in der Zelle?", "to": "zelle"},
+      {"text": "Nichts. Schönen Tag."}
+    ]
+  },
+  "los": {
+    "text": "„Früher hatten wir zwei Morde im Jahr. Jetzt haben wir zwei vor dem Frühstück, und beide Male war ich nicht eingeladen.“ Sie pustet Kreide vom Ärmel. „Ich nehme alles auf. Einer muss ja wissen, wie viele es einmal waren.“",
+    "options": [
+      {"text": "Haben Sie Arbeit für mich?", "to": "arbeit"},
+      {"text": "Geht es hier ins Fischerviertel?", "do": ["place:fischer"], "to": "weg"},
+      {"text": "Viel Glück."}
+    ]
+  },
+  "weg": {
+    "text": "„Links am Revier vorbei und immer bergab, dann stehen Sie in der Donau. Wenn Sie unterwegs jemanden rollen sehen: Lassen Sie ihn. Unten sammeln wir sie ein.“",
+    "options": [{"text": "Danke."}, {"text": "Haben Sie Arbeit für mich?", "to": "arbeit"}]
+  },
+  "zelle": {
+    "text": "„Ladendieb. Zwei Wochen hat er bekommen, dann ist die Welt untergegangen, und niemand kam zum Aufschließen.“ Sie senkt die Stimme. „Ich bringe ihm jeden Morgen Kaffee. Er hat sich noch nie beschwert. Mein angenehmster Mitarbeiter.“",
+    "options": [{"text": "Haben Sie Arbeit für mich?", "to": "arbeit"}, {"text": "Er ist ein Skelett.", "to": "skelett"}]
+  },
+  "skelett": {
+    "text": "„Das sagt sein Anwalt auch. Der liegt darunter.“",
+    "options": [{"text": "Haben Sie Arbeit für mich?", "to": "arbeit"}, {"text": "Ich gehe lieber."}]
+  },
+  "arbeit": {
+    "text": "„Rabatt-Rosi. Kaufhaus, Hirschstraße. Sie macht Ausverkauf mit Leuten, die nur schauen wollten. Letzte Woche: Herr Dietrich, in drei Größen.“ Sie schiebt dir ein Foto hin. „Tot oder toter. Achtzig Bons. Ein handlicher Beweis genügt.“",
+    "options": [
+      {"text": "Ich kümmere mich darum.", "do": ["quest:rosi:active", "place:bahnhof"], "to": "angenommen"},
+      {"text": "Vielleicht später."}
+    ]
+  },
+  "angenommen": {
+    "text": "„Westlich über den Platz, dann die Hirschstraße entlang, linker Hand, wo die Leute an der Klinke hängen. Bringen Sie mir nicht den Kopf. Den letzten musste ich nach Dienstschluss nach Hause tragen.“",
+    "options": [{"text": "Verstanden."}]
+  },
+  "warten": {
+    "text": "„Rosi lebt noch. Ich merke das an den Leuten, die es nicht mehr tun.“",
+    "options": [{"text": "Bin schon unterwegs."}]
+  },
+  "tot": {
+    "text": "„Man hat die Schüsse bis hierher gehört. Ich habe sie mitgezählt und mit der Kreide schon mal vorgearbeitet.“ Sie legt die Bons auf den Tresen und wischt etwas Rotes von dir ab. „Quittung brauche ich nicht. Sie tropft ja.“",
+    "options": [
+      {
+        "text": "Gern geschehen.",
+        "do": ["item:pfandbon:80", "xp:120", "karma:3", "flag:rosi_belohnt", "quest:rosi:done"],
+        "to": "danach"
+      }
+    ]
+  },
+  "ohr": {
+    "text": "Rau hält das Ohr ins Licht. Dann hält sie es an ihr eigenes. „Ein Männerohr. Rechts. Mit Haaren.“ Sie sieht dich lange an. „Rosi war offenbar eine sehr vielseitige Frau.“",
+    "options": [
+      {
+        "text": "Sie hatte einen schweren Tod.",
+        "do": ["item:ohr:-1", "item:pfandbon:80", "xp:140", "flag:rosi_belohnt", "quest:rosi:done"],
+        "to": "danach"
+      }
+    ]
+  },
+  "danach": {
+    "text": "„Der Häftling und ich haben auf Sie angestoßen. Er hat gewonnen, er kann den Kiefer weiter aufmachen.“",
+    "options": [
+      {"text": "Geht es hier ins Fischerviertel?", "do": ["place:fischer"], "to": "weg"},
+      {"text": "Bis bald."}
+    ]
+  }
+}

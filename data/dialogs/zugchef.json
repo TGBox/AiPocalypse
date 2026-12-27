@@ -1,0 +1,64 @@
+{
+  "_start": [
+    {"if": ["quest:zug:done"], "to": "danach"},
+    {"if": ["item:kelle"], "to": "kelle"},
+    {"if": ["quest:zug:active"], "to": "warten"},
+    {"if": [], "to": "start"}
+  ],
+  "start": {
+    "text": "Ein alter Mann mit roter Mütze schaut die Gleise hinunter. Neben ihm stehen Fahrgäste mit Koffern. Einige haben Spinnweben. „Regionalexpress nach München“, sagt er. „Fährt in Kürze.“",
+    "options": [
+      {"text": "Seit wann warten die Leute hier?", "to": "wann"},
+      {"text": "Warum fährt der Zug nicht?", "to": "warum"},
+      {"text": "Gute Reise."}
+    ]
+  },
+  "wann": {
+    "text": "„Seit 77 Jahren. Mein Großvater hat die Verspätung angesagt, mein Vater hat die Verspätung angesagt.“ Er richtet einem Skelett den Schal. „Die Leute sind sehr geduldig. Manche atmen seit den Achtzigern nicht mehr, nur um nichts zu verpassen.“",
+    "options": [{"text": "Warum fährt der Zug nicht?", "to": "warum"}, {"text": "Mein Beileid."}]
+  },
+  "warum": {
+    "text": "„Ohne rote Kelle keine Abfahrt. Und die hat mir diese Rosi aus dem Kaufhaus weggenommen. Sie wollte sie als Fliegenklatsche.“ Er wird leiser. „Frau Ott hier ist dreiundneunzig. Sie möchte einmal fahren. Egal, wohin. Es darf auch kurz sein.“",
+    "options": [
+      {"text": "Ich hole die Kelle.", "do": ["quest:zug:active"], "to": "auftrag"},
+      {"text": "Ich habe gerade selbst einen Todesfall. Meinen."}
+    ]
+  },
+  "auftrag": {
+    "text": "„Kaufhaus Hirschstraße, die Tür mit den Leuten an der Klinke. Beeilen Sie sich. Heute früh haben sich zwei hingelegt, und die hatten Fensterplätze.“",
+    "options": [{"text": "Bis gleich."}]
+  },
+  "warten": {
+    "text": "„Noch keine Kelle? Dann mache ich eine Durchsage.“ Er räuspert sich. „Meine Damen und Herren, wer noch lebt, bitte nicht nachlassen.“",
+    "options": [{"text": "Ich beeile mich."}]
+  },
+  "kelle": {
+    "text": "Bimmel nimmt die Kelle in beide Hände. Seine Unterlippe zittert. „Alle einsteigen!“, ruft er. Die Lebenden steigen ein. Die Toten werden hineingereicht, mit Koffer, streng nach Platzreservierung.",
+    "options": [
+      {
+        "text": "Heben Sie die Kelle.",
+        "do": ["item:kelle:-1", "quest:zug:done", "xp:180", "karma:5"],
+        "to": "abfahrt"
+      },
+      {"text": "Hat der Zug eine Lok?", "to": "lok"}
+    ]
+  },
+  "lok": {
+    "text": "„Eine was?“",
+    "options": [
+      {
+        "text": "Schon gut. Heben Sie die Kelle.",
+        "do": ["item:kelle:-1", "quest:zug:done", "xp:180", "karma:5"],
+        "to": "abfahrt"
+      }
+    ]
+  },
+  "abfahrt": {
+    "text": "Er hebt die Kelle. Es ist sehr still. Dann löst jemand die Bremse, und der Zug rollt. Vier Meter weit. Frau Ott klatscht. „So schnell!“, sagt sie, lehnt sich zurück und hört auf. Sie lächelt dabei. Der ganze Wagen beneidet sie.",
+    "options": [{"text": "Wohin ist sie gefahren?", "do": ["item:pfandbon:35", "item:kaffee:1"], "to": "danach"}]
+  },
+  "danach": {
+    "text": "„Der erste pünktliche Halt in der Geschichte dieses Bahnhofs“, sagt Bimmel und putzt sich die Nase mit dem Fahrplan. „Nächste Abfahrt in Kürze.“",
+    "options": [{"text": "Gute Reise."}]
+  }
+}

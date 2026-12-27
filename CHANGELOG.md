@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.86.0
+
+- 2026-12-27 (bf061f6): feat(dialog): Polizei, Metzgerin, Rabatt-Rosi und Zugchef sprechen
+
 ## SemVer v0.85.0
 
-- 2026-12-27 (a65361d): feat(world): StraÃŸen verbinden Gebiete direkt und kosten Zeit
+- 2026-12-27 (b0f73e2): feat(world): StraÃŸen verbinden Gebiete direkt und kosten Zeit
 
 ## SemVer v0.84.0
 

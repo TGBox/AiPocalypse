@@ -32,7 +32,7 @@
     ]
   },
   "sagen2": {
-    "text": "„Immer bergab, bis die Füße nass sind. Wenn dich dann was am Knöchel packt, das ist nur der alte Vogt. Tritt drauf, das kennt er.“",
+    "text": "„Am Polizeirevier vorbei, immer bergab, bis die Füße nass sind. Wenn dich dann was am Knöchel packt, das ist nur der alte Vogt. Tritt drauf, das kennt er.“",
     "options": [{"text": "Zeig mir deine Ware.", "do": ["trade:paule"]}, {"text": "Danke."}]
   },
   "feder": {
