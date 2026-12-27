@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.117.0
+
+- 2026-12-27 (e7b3832): feat(maps): Werk Donautal mit Belegschaft und Vorstandsetage
+
 ## SemVer v0.116.0
 
-- 2026-12-27 (976d785): feat(data): Leute, Maschinen und LÃ¤den im Umland
+- 2026-12-27 (fdfcddd): feat(data): Leute, Maschinen und LÃ¤den im Umland
 
 ## SemVer v0.115.0
 

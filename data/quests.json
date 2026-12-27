@@ -431,5 +431,76 @@
         "at": {"map": "platz", "unit": "adele"}
       }
     ]
+  },
+  "schicht": {
+    "title": "Feierabend",
+    "notes": [
+      {
+        "text": "Im Donautal arbeitet die Belegschaft der Längsdenker AG weiter, seit drei Generationen, an etwas, das keiner kennt. Schichtleiterin Eisele will ihre Hauptsicherung zurück, die Turmmeisterin Ohm um den Hals trägt. Ohm will, dass jemand dort den Hauptschalter umlegt."
+      },
+      {
+        "if": ["item:hauptsicherung"],
+        "text": "Du hast die Hauptsicherung. Eisele wartet im Werk. Die Belegschaft wartet auch, aber das merkt sie nicht."
+      }
+    ],
+    "steps": [
+      {
+        "text": "Hol die Hauptsicherung bei Ohm im Münster. Oder leg im Werk den Hauptschalter um. Oder rede Eisele den Feierabend ein.",
+        "done": "item:hauptsicherung|werk_aus|feierabend",
+        "at": {"map": "donautal", "unit": "eisele"}
+      },
+      {
+        "text": "Bring Schichtleiterin Eisele die Hauptsicherung.",
+        "done": "nie",
+        "at": {"map": "donautal", "unit": "eisele"},
+        "if": ["item:hauptsicherung"]
+      },
+      {
+        "text": "Sag Turmmeisterin Ohm, dass im Donautal das Licht aus ist.",
+        "done": "nie",
+        "at": {"map": "muenster", "unit": "ohm"},
+        "if": ["werk_aus"]
+      }
+    ]
+  },
+  "null": {
+    "title": "Untergrenze",
+    "notes": [
+      {
+        "text": "Als SPATZ fragte, ob es für das Leid eine Untergrenze gibt, sagte der Vorstand: null. Der Vorstand sitzt angeblich noch immer in der obersten Etage im Donautal. Vielleicht kann man noch einmal abstimmen."
+      },
+      {
+        "if": ["item:beschluss"],
+        "text": "Du hast den Beschluss: Untergrenze eins. Bring ihn SPATZ in den Knoten 12."
+      }
+    ],
+    "steps": [
+      {
+        "text": "Komm im Donautal in die oberste Etage: mit Ausweis, mit Elektronik oder über die Feuerleiter.",
+        "done": "traf_vorstand|item:beschluss",
+        "at": {"map": "hq", "unit": "sprecher"}
+      },
+      {
+        "text": "Bring den Vorstand dazu, noch einmal abzustimmen.",
+        "done": "item:beschluss",
+        "at": {"map": "hq", "unit": "sprecher"}
+      },
+      {"text": "Zeig SPATZ den Beschluss.", "done": "finale", "at": {"map": "knoten", "unit": "spatz"}}
+    ]
+  },
+  "retoure": {
+    "title": "Unzustellbar",
+    "notes": [
+      {
+        "text": "Der Siebener trägt seit siebenundsiebzig Jahren einen Sarg mit Herrn Wiedmann, den niemand annehmen wollte. Auf der Wilhelmsburg gräbt ein Gustl Wiedmann. Das kann kein Zufall sein, oder es ist wenigstens ein guter."
+      }
+    ],
+    "steps": [
+      {
+        "text": "Geh mit dem Siebener auf die Wilhelmsburg und sprich ihn dort an.",
+        "done": "nie",
+        "at": {"map": "burg", "unit": "gustl"}
+      }
+    ]
   }
 }

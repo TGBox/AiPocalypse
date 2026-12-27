@@ -6,6 +6,13 @@
   "encounter_chance": 40,
   "scenes": {"strasse": "landstrasse", "wald": "wald"},
   "places": {
+    "donautal": {
+      "name": "Donautal, Werk",
+      "at": [330, 560],
+      "map": "donautal",
+      "entry": "region",
+      "text": "Hier hat alles angefangen. Es ist noch Licht an."
+    },
     "ulm": {
       "name": "Ulm",
       "at": [470, 330],

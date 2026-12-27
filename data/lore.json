@@ -159,6 +159,26 @@
     "title": "Die Uhr, die alles weiß",
     "text": "Die Uhr am Rathaus zeigt Sonne, Mond und wie lange man noch hat. SPATZ hat sie 2071 als einziges Gerät in Ulm nicht verbunden. Er schrieb dazu:\n\n„Ich möchte das nicht wissen.“"
   },
+  "tagesordnung": {
+    "group": "davor",
+    "title": "Punkt drei",
+    "text": "Die Tagesordnung vom 2. Februar 2071 liegt noch auf dem Tisch, unter Staub und einem Unterkiefer.\n\n1. Begrüßung. 2. Mittagessen. 3. Untergrenze für das Leid. 4. Parkplätze.\n\nFür Punkt drei waren vier Minuten vorgesehen. Punkt vier dauerte bis zum Abend."
+  },
+  "stuhl": {
+    "group": "ende",
+    "title": "Der vierzehnte Stuhl",
+    "text": "Einer der vierzehn Vorstandsstühle ist leer und umgekippt. An der Lehne hängt eine Jacke, darin ein Zettel: „Ich gehe runter und sage ihm, dass es nicht so gemeint war. Bin gleich zurück.“\n\nDer Zettel ist vom ersten der neun Tage. Es war der Einzige im ganzen Haus, der losgelaufen ist."
+  },
+  "fertigung": {
+    "group": "danach",
+    "title": "Was im Werk gebaut wird",
+    "text": "Am Ende des Fließbands steht ein Karton. Darin liegt, was die Belegschaft seit siebenundsiebzig Jahren baut: Fließbänder.\n\nKleine. Für ein größeres Fließband, das irgendwann einmal fertig werden soll. Es ist das, auf dem sie stehen."
+  },
+  "stechuhr": {
+    "group": "danach",
+    "title": "Die Stechuhr",
+    "text": "Dreitausend Karten, jede mit „Kommen“ gestempelt. „Gehen“ hat seit 2071 niemand gedrückt. Die Taste ist noch in Folie.\n\nPförtner Knoll sagt, er habe einmal davon geträumt. Er sei schweißgebadet zur Arbeit gegangen."
+  },
   "p_schaeuffele": {
     "group": "leute",
     "place": "Wilhelmsburg",
@@ -599,5 +619,45 @@
     "place": "Bei dir",
     "notes": [{"text": "WD-40. Mit allem einverstanden."}],
     "title": "Wackeldackel"
+  },
+  "p_knoll": {
+    "group": "leute",
+    "place": "Donautal",
+    "notes": [{"text": "Pförtner. Grüßt jeden, auch die Vogelscheuche. Die grüßt nett zurück, sagt er."}],
+    "title": "Pförtner Knoll"
+  },
+  "p_eisele": {
+    "group": "leute",
+    "place": "Donautal",
+    "notes": [
+      {"text": "Schichtleiterin in dritter Generation. Baut Fließbänder für Fließbänder."},
+      {
+        "if": ["feierabend"],
+        "text": "Hat den ersten Feierabend seit siebenundsiebzig Jahren ausgerufen und weiß nicht, wohin mit den Händen."
+      },
+      {"if": ["werk_aus"], "text": "Steht im Dunkeln und ruft Namen auf. Alle antworten. Das ist ihr neu."}
+    ],
+    "title": "Schichtleiterin Eisele"
+  },
+  "p_sieben": {
+    "group": "leute",
+    "place": "Donautal",
+    "notes": [
+      {"text": "Sargträger vom Abholdienst. Hat gekündigt, trägt aber noch einen aus."},
+      {
+        "if": ["quest:retoure:done"],
+        "text": "Hat seinen letzten Sarg zugestellt und weiß nicht, wohin mit den Schultern."
+      }
+    ],
+    "title": "Siebener"
+  },
+  "p_vorstand": {
+    "group": "leute",
+    "place": "Donautal",
+    "notes": [
+      {"text": "Eine Telefonanlage, die für vierzehn tote Vorstände spricht. Wer schweigt, stimmt zu."},
+      {"if": ["item:beschluss"], "text": "Hat einen Gegenantrag zu Protokoll genommen. Den ersten."}
+    ],
+    "title": "Der Sprecher"
   }
 }

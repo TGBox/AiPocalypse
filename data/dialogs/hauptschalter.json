@@ -1,0 +1,22 @@
+{
+  "_start": [{"if": ["werk_aus|feierabend"], "to": "aus"}, {"if": [], "to": "start"}],
+  "start": {
+    "text": "Ein roter Hebel. Darunter steht „Nicht umlegen, wichtig“. Du hast das Gefühl, dass Schilder dieser Art schon einmal eine große Rolle gespielt haben.",
+    "options": [
+      {
+        "text": "Umlegen.",
+        "do": ["flag:werk_aus", "quest:schicht:active", "rep:belegschaft:-20", "xp:120"],
+        "to": "gezogen"
+      },
+      {"text": "Hängen lassen. Beide."}
+    ]
+  },
+  "gezogen": {
+    "text": "Es macht Klack. Die Bänder laufen aus. Das Licht geht. In der Stille hört man achtzig Leute atmen, und dann eine Kinderstimme: „Ist jetzt fertig?“ Niemand hat darauf eine Antwort vorbereitet.",
+    "options": [{"text": "Im Münster wird man sich freuen."}]
+  },
+  "aus": {
+    "text": "Der Hebel steht unten. Der Arm hängt noch daran. Er sieht jetzt aus, als würde er winken.",
+    "options": [{"text": "Zurückwinken."}]
+  }
+}

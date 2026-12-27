@@ -1,0 +1,187 @@
+{
+  "name": "Längsdenker AG, Werk Donautal",
+  "floor": "asphalt",
+  "tint": "#aab4b0",
+  "music": "tief",
+  "place": "donautal",
+  "floors": [
+    {"rect": [5, 5, 30, 23], "kind": "metal"},
+    {"rect": [41, 7, 16, 10], "kind": "tile"},
+    {"rect": [43, 22, 14, 9], "kind": "dirt"}
+  ],
+  "entries": {"region": [30, 42], "aufzug": [7, 8], "leiter": [3, 12]},
+  "exits": [
+    {"rect": [0, 45, 62, 1], "to": "region"},
+    {"rect": [0, 37, 1, 8], "to": "region"},
+    {"rect": [61, 37, 1, 8], "to": "region"}
+  ],
+  "objects": [
+    {
+      "id": "firmenschild",
+      "at": [22, 37],
+      "prop": "sign",
+      "name": "Firmenschild",
+      "text": "„Längsdenker AG. Wir denken weiter, als Sie leben.“"
+    },
+    {
+      "id": "pforte",
+      "at": [34, 32],
+      "prop": "door",
+      "name": "Pforte",
+      "text": "Eine Tür. Sie weiß, was sie will."
+    },
+    {
+      "id": "stechuhr",
+      "at": [35, 31],
+      "prop": "terminal",
+      "name": "Stechuhr",
+      "text": "„Bitte stempeln Sie.“ Man hört, dass sie es ernst meint.",
+      "lore": "stechuhr"
+    },
+    {
+      "id": "vogelscheuche",
+      "at": [29, 34],
+      "prop": "plinth",
+      "name": "Vogelscheuche mit Krawatte",
+      "text": "Eine Vogelscheuche in einem Sakko. Knoll grüßt sie. Bei näherem Hinsehen ist es keine Vogelscheuche. Es ist die Nachtschicht."
+    },
+    {
+      "id": "fertigung",
+      "at": [31, 14],
+      "prop": "crate",
+      "name": "Karton „Fertigware“",
+      "text": "Ein Karton am Ende des Bandes. Er steht dort seit 2071 und wird jeden Abend feierlich angeschaut.",
+      "lore": "fertigung"
+    },
+    {
+      "id": "hauptschalter",
+      "at": [33, 8],
+      "prop": "socket",
+      "name": "Hauptschalter der Halle",
+      "text": "Ein roter Hebel, so lang wie ein Arm. Am Griff hängt ein Arm. Er hat es sich im letzten Moment anders überlegt.",
+      "dialog": "hauptschalter"
+    },
+    {
+      "id": "kantinentuer",
+      "at": [40, 12],
+      "prop": "door",
+      "name": "Werkskantine",
+      "text": "Eine Tür. Sie weiß, was sie will."
+    },
+    {
+      "id": "theke",
+      "at": [55, 12],
+      "prop": "counter",
+      "name": "Essensausgabe",
+      "text": "Heute: Eintopf. Gestern: Eintopf. In der Durchreiche liegt eine Klingel und eine Hand, die sie drückt, wenn man sie anstupst.",
+      "dialog": "kantine"
+    },
+    {
+      "id": "koch",
+      "at": [54, 15],
+      "prop": "corpse",
+      "name": "Der Koch",
+      "text": "Er sitzt vor einem Teller Eintopf und hat nicht aufgegessen. Man versteht ihn.",
+      "solid": false,
+      "loot": {"most": 1}
+    },
+    {
+      "id": "depottor",
+      "at": [42, 26],
+      "prop": "door",
+      "name": "Depot des Abholdienstes",
+      "text": "Eine Tür. Sie weiß, was sie will."
+    },
+    {
+      "id": "depotkiste",
+      "at": [55, 29],
+      "prop": "chest",
+      "name": "Kiste „Fundsachen“",
+      "text": "Was den Abgeholten aus den Taschen fiel. Schlüssel, Knöpfe, ein Liebesbrief mit der Aufschrift „falls ich zurückkomme“.",
+      "loot": {"pfandbon": 14, "akku": 4, "schrott": 2, "firmenausweis": 1}
+    },
+    {
+      "id": "chefaufzug",
+      "at": [6, 6],
+      "prop": "lift",
+      "name": "Aufzug zur Vorstandsetage",
+      "text": "Ein Aufzug mit Teppich. Die Anzeige sagt „14“. Es gibt nur drei Stockwerke, aber vierzehn Vorstände.",
+      "exit": {"map": "hq", "entry": "aufzug"},
+      "lock": {
+        "skill": "mechanics",
+        "min": 55,
+        "key": "firmenausweis",
+        "text": "„Bitte Ausweis vorhalten.“ Der Schlitz ist an den Rändern etwas zerkratzt. Von Fingernägeln."
+      }
+    },
+    {
+      "id": "feuerleiter",
+      "at": [2, 10],
+      "prop": "stairs",
+      "name": "Feuerleiter",
+      "text": "Rostig, drei Stockwerke hoch. Auf halber Strecke hängt ein Schuh. Weiter oben hängt der Rest.",
+      "dialog": "feuerleiter"
+    }
+  ],
+  "units": [
+    {"id": "knoll0", "type": "knoll", "at": [32, 33], "facing": 4},
+    {"id": "eisele0", "type": "eisele", "at": [20, 11], "group": "belegschaft_chef"},
+    {"id": "arbeiter0", "type": "arbeiter", "at": [12, 10], "group": "belegschaft"},
+    {"id": "arbeiter1", "type": "arbeiter", "at": [25, 10], "group": "belegschaft"},
+    {"id": "arbeiter2", "type": "arbeiter", "at": [14, 15], "group": "belegschaft"},
+    {"id": "arbeiter3", "type": "arbeiter", "at": [23, 20], "group": "belegschaft"},
+    {"id": "werkschutz0", "type": "werkschutz", "at": [22, 24], "group": "belegschaft_wache"},
+    {"id": "werkschutz1", "type": "werkschutz", "at": [16, 25], "group": "belegschaft_wache"},
+    {"id": "sieben0", "type": "sieben", "at": [50, 27]},
+    {"id": "maeher0", "type": "maeher", "at": [10, 33], "group": "maeher", "side": "hostile"},
+    {"id": "maeher1", "type": "maeher", "at": [16, 34], "group": "maeher", "side": "hostile"}
+  ],
+  "rows": [
+    "..............................................................",
+    "..............................................................",
+    "..............................................................",
+    "......................................w....................w..",
+    "....qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq..........................",
+    "....q..............................q..........................",
+    "....q..............................q....WWWWWWWWWWWWWWWWWW....",
+    "....q..cc..........................q....W................W....",
+    "....q..............................q....W...............vW....",
+    "....q....nnnnnnnnn..nnnnnnnnn......q....W...tt....tt....vW....",
+    "....q..............................q....W...s.....s......W....",
+    "....q..............................q....W................W....",
+    "....q...P...................P......q.....................W....",
+    "....q..............................q....W...tt....tt.....W....",
+    "....q....nnnnnnnnn..nnnnnnnnn......q....W....s.....s.....W....",
+    "....q..............................q....W................W....",
+    "....q..............................q....W................W....",
+    "....q..............................q....WWWWWWWWWWWWWWWWWW....",
+    "....q..............................q..........................",
+    "....q....nnnnnnnnn..nnnnnnnnn......q..........................",
+    "....q..............................q.T......................T.",
+    "....q...P...................P......q......qqqqqqqqqqqqqqqq....",
+    "....q..............................q......q..............q....",
+    "....q..............................q......q..B.B.B.B.B...q....",
+    "....q..........................cc..q..T...q..............q....",
+    "....q.c............................q......q..............q....",
+    "....q..............................q.....................q....",
+    "....q..............................q......q..............q....",
+    "....qqqqqqqqqqqqqq....qqqqqqqqqqqqqq......q..............q....",
+    "..........................................q..B.B.........q....",
+    "..................................WWWWWW..q..............q....",
+    "..................................W....W..qqqqqqqqqqqqqqqq....",
+    "........................T...........n..W......................",
+    "...T..............................W....W....................T.",
+    "..................................WWWWWW......................",
+    "..............................................................",
+    "fffffffffffffffffffffffffff.......ffffffffffffffffffffffffffff",
+    "..............................................................",
+    "............L............L.........L............L.............",
+    ".....aa..aa.......aa....................aa..........aa........",
+    "............................................................w.",
+    ".............aa.............................aa................",
+    "..............................................................",
+    "..............................................................",
+    "..............................................................",
+    ".............................................................."
+  ]
+}

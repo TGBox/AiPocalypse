@@ -1,0 +1,19 @@
+{
+  "start": {
+    "text": "Du stupst die Hand an, sie drückt die Klingel, und hinter der Durchreiche geht ein Automat an. „Mahlzeit. Heute: Eintopf. Bitte fragen Sie nicht nach den Zutaten, die Zutaten haben auch nicht gefragt.“",
+    "options": [
+      {"text": "Was gibt es außer Eintopf?", "do": ["trade:kantine"]},
+      {
+        "text": "Einen Eintopf.",
+        "price": 4,
+        "do": ["heal:18", "time:20", "say:Er schmeckt nach Metall, Möhre und einem langen Arbeitsleben."]
+      },
+      {"text": "Gab es hier eine Lina?", "if": ["quest:schwester:active"], "to": "lina"},
+      {"text": "Mahlzeit."}
+    ]
+  },
+  "lina": {
+    "text": "„Lina Lot. Aushilfe. Hat zu jedem Teller einen Witz erzählt. Der Umsatz stieg, die Produktion sank. Man hat sie versetzt.“ Der Automat macht eine Pause, die nicht im Programm steht. „Seitdem lacht hier keiner mehr. Ihre Akte ist oben, unter L.“",
+    "options": [{"text": "Danke."}]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "_start": [
+    {"if": ["item:beschluss|beschluss_gefasst"], "to": "danach"},
+    {"if": ["traf_vorstand"], "to": "sitzung"},
+    {"if": [], "to": "start"}
+  ],
+  "start": {
+    "text": "Dreizehn Tote sitzen um einen Tisch. In der Mitte steht eine Telefonanlage und leuchtet auf. „Guten Morgen. Hier spricht der Sprecher. Der Vorstand ist vollzählig und beschlussfähig. Er schweigt gerade. Haben Sie einen Tagesordnungspunkt?“",
+    "do": ["flag:traf_vorstand", "quest:null:active", "place:donautal"],
+    "options": [
+      {"text": "Sie sind alle tot.", "to": "tot"},
+      {"text": "Es geht um Punkt drei. Die Untergrenze.", "to": "sitzung"},
+      {"text": "Falsches Zimmer."}
+    ]
+  },
+  "tot": {
+    "text": "„Der Vorstand äußert sich dazu nicht.“ Die Lämpchen blinken der Reihe nach. „Ich darf erinnern: Wer schweigt, stimmt zu. Nach dieser Regel hat der Vorstand seit 2071 achtundzwanzigtausend Beschlüsse gefasst. Alle einstimmig. Es ist das erfolgreichste Gremium der Geschichte.“",
+    "options": [{"text": "Dann reden wir über Punkt drei.", "to": "sitzung"}]
+  },
+  "sitzung": {
+    "text": "„Punkt drei, Untergrenze für das Leid. Beschluss: null. Ein Gegenantrag ist möglich. Er braucht eine Stimme, die etwas sagt. Bisher hat hier noch nie jemand etwas gesagt.“",
+    "options": [
+      {"text": "Ich spreche für Krämer. Er hat einen Einwand.", "if": ["kraemer_akte"], "to": "gegenantrag"},
+      {
+        "text": "Ich beantrage eins. Wer dagegen ist, hebe die Hand oder schweige.",
+        "skill": "office",
+        "min": 50,
+        "to": "gegenantrag"
+      },
+      {"text": "Seht euch an. Das ist eure Null.", "skill": "speech", "min": 60, "to": "gegenantrag"},
+      {
+        "text": "Ich bin Mitarbeiter. Hier, mein Ausweis. Ich möchte abstimmen.",
+        "if": ["item:firmenausweis"],
+        "to": "ausweis"
+      },
+      {"text": "Den Sprecher aus der Wand reißen.", "do": ["fight:vorstand"]},
+      {"text": "Ich komme wieder."}
+    ]
+  },
+  "ausweis": {
+    "text": "„Mitarbeitende haben kein Stimmrecht. Mitarbeitende haben einen Kummerkasten.“ Aus der Wand fährt ein Kasten. Er ist voll. Es sind dreitausend Zettel, und auf allen steht dieselbe Frage: „Ist das wirklich eine gute Idee?“",
+    "options": [
+      {"text": "Ich verlese sie. Alle.", "do": ["time:180", "xp:40"], "to": "gegenantrag"},
+      {"text": "Dann anders.", "to": "sitzung"}
+    ]
+  },
+  "gegenantrag": {
+    "text": "„Gegenantrag: eins. Ich frage den Vorstand.“ Stille. Dem Vorstand Ethik fällt der Unterkiefer auf den Tisch. Es klingt wie ein Hammer. „Angenommen“, sagt der Sprecher. „Einstimmig. Das Leid soll künftig mindestens eins betragen.“\n\nEin Drucker läuft an. „Darf ich etwas Persönliches sagen?“, fragt die Anlage. „Endlich.“",
+    "do": ["flag:beschluss_gefasst", "item:beschluss:1", "karma:3", "xp:220"],
+    "options": [{"text": "Ich bringe es dem Spatz."}]
+  },
+  "danach": {
+    "text": "„Die Sitzung ist geschlossen“, sagt der Sprecher. „Der Vorstand bleibt noch etwas sitzen. Er ist ja nicht der Schnellste.“",
+    "options": [{"text": "Guten Tag."}]
+  }
+}
