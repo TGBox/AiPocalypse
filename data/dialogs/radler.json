@@ -1,0 +1,24 @@
+{
+  "start": {
+    "text": "Ein Paar in Fahrradkleidung überholt dich. Sie treten im Takt, sie klingeln, sie grüßen. Die Räder sind Elektroräder. Die Fahrer sind seit 2071 tot und festgeschnallt, damit es im Urlaub keinen Streit gibt.",
+    "options": [
+      {"text": "Zurückgrüßen.", "do": ["xp:20", "karma:1"], "to": "gruss"},
+      {
+        "text": "Die Akkus ausbauen.",
+        "skill": "mechanics",
+        "min": 40,
+        "do": ["item:akku:6", "xp:30", "karma:-2"],
+        "to": "akku"
+      },
+      {"text": "Zur Seite treten."}
+    ]
+  },
+  "gruss": {
+    "text": "„Grüß Gott“, sagt die Klingel. In der Satteltasche, die im Vorbeifahren aufspringt, liegt ein Picknick für zwei. Sie werden es nicht vermissen. Sie haben es siebenundsiebzig Jahre lang nicht vermisst.",
+    "options": [{"text": "Aufheben.", "do": ["item:vesper:2", "item:most:1"]}]
+  },
+  "akku": {
+    "text": "Die Räder rollen aus. Er kippt nach links, sie nach rechts. Es ist das erste Mal, dass die beiden verschiedene Wege gehen.",
+    "options": [{"text": "Weitergehen."}]
+  }
+}

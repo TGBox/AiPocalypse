@@ -3,6 +3,7 @@
   "floor": "marble",
   "tint": "#a8c4cc",
   "music": "amt",
+  "place": "platz",
   "floors": [],
   "entries": {"tuer": [27, 18], "aufzug": [22, 5]},
   "exits": [],

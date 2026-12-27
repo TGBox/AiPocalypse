@@ -1,0 +1,103 @@
+{
+  "title": "Ulm und um Ulm herum",
+  "hint": "Klicke auf einen Ort oder einfach ins Land. Was du noch nicht kennst, ist schwarz. Wer querfeldein geht, findet mehr. Manchmal findet es auch ihn.",
+  "minutes_per_pixel": 1.0,
+  "encounter_step": 60,
+  "encounter_chance": 40,
+  "scenes": {"strasse": "landstrasse", "wald": "wald"},
+  "places": {
+    "ulm": {
+      "name": "Ulm",
+      "at": [470, 330],
+      "to": "city",
+      "at_place": "umland",
+      "open": true,
+      "text": "Von hier sieht man nur den Turm. Das ist der freundlichste Blick auf Ulm."
+    }
+  },
+  "woods": [
+    [210, 170, 85],
+    [330, 110, 60],
+    [110, 330, 60],
+    [255, 300, 45],
+    [620, 170, 75],
+    [770, 250, 60],
+    [700, 570, 80],
+    [430, 560, 55],
+    [210, 480, 45]
+  ],
+  "rivers": [
+    {
+      "width": 16,
+      "points": [
+        [30, 560],
+        [150, 585],
+        [260, 545],
+        [340, 470],
+        [420, 385],
+        [500, 365],
+        [600, 345],
+        [720, 270],
+        [910, 215]
+      ]
+    },
+    {"width": 8, "points": [[30, 205], [130, 240], [230, 235], [330, 290], [420, 340], [445, 372]]},
+    {"width": 9, "points": [[520, 690], [500, 590], [490, 480], [470, 372]]}
+  ],
+  "roads": [
+    [[640, 30], [610, 200], [590, 420], [600, 690]],
+    [[30, 270], [170, 262], [300, 300], [470, 330], [640, 405], [910, 470]],
+    [[470, 330], [400, 420], [335, 540], [180, 640], [60, 690]]
+  ],
+  "notes": [
+    [70, 90, "Schwäbische Alb"],
+    [60, 150, "(kalt, aber die Leute auch)"],
+    [690, 630, "Bayern"],
+    [620, 60, "Autobahn, Stau seit 2071"]
+  ],
+  "encounters": [
+    {
+      "id": "strasse_pluenderer",
+      "weight": 3,
+      "kind": "fight",
+      "text": "Drei Leute stehen am Straßenrand und halten den Daumen raus. An einer Schnur. Es sind nicht ihre.",
+      "units": ["pluenderer", "pluenderin", "pluenderer"],
+      "if": ["!finale"]
+    },
+    {
+      "id": "wald_tauben",
+      "weight": 3,
+      "kind": "fight",
+      "text": "Vier Aastauben sitzen auf einem Ast und beten. Dann sagt eine „Amen“ und bindet sich das Lätzchen um.",
+      "units": ["taube", "taube", "taube", "taube"],
+      "terrain": "wald"
+    },
+    {
+      "id": "strasse_abholdienst",
+      "weight": 2,
+      "kind": "fight",
+      "text": "Der Abholdienst fährt auch über Land. Zwei Mann, eine Trage, ein Formular. „Größe?“, fragt der eine. „Egal“, sagt der andere. „Wir falten.“",
+      "units": ["aussendienst", "drohne", "aussendienst"],
+      "if": ["!finale", "level:3"]
+    },
+    {
+      "id": "wald_sauger",
+      "weight": 2,
+      "kind": "fight",
+      "text": "Im Unterholz saugt etwas. Es hat den Wald fast fertig und bittet dich, kurz die Füße zu heben. Beide. Für immer.",
+      "units": ["sauger", "sauger", "sauger"],
+      "terrain": "wald"
+    },
+    {"id": "stau", "weight": 2, "kind": "talk", "dialog": "stau", "name": "Stau", "once": true},
+    {
+      "id": "hochsitz",
+      "weight": 2,
+      "kind": "talk",
+      "dialog": "hochsitz",
+      "name": "Hochsitz",
+      "once": true,
+      "terrain": "wald"
+    },
+    {"id": "radler", "weight": 2, "kind": "talk", "dialog": "radler", "name": "Ausflügler", "once": true}
+  ]
+}

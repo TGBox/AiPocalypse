@@ -1,8 +1,13 @@
 # Changelog
 
+## SemVer v0.108.0
+
+- 2026-12-27 (9092914): feat(maps): LandstraÃŸe und Wald als Orte fÃ¼r Begegnungen
+
 ## SemVer v0.107.0
 
-- 2026-12-27 (61399a2): docs(readme): Aufgabenverfolgung beschreiben
+- 2026-12-27 (51b453d): Merge pull request #4 from TGBox/feature/lebendiges-ulm
+- 2026-12-27 (20492ff): docs(readme): Aufgabenverfolgung beschreiben
 - 2026-12-27 (b3da253): test(core): Wegweiser, Chronik und Steckbriefe prÃ¼fen
 - 2026-12-27 (2cdd32b): feat(ui): Lebenspunkte und Heilvorschau im Rucksack
 

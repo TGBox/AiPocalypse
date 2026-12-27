@@ -1,0 +1,16 @@
+{
+  "start": {
+    "text": "Auf einem Hochsitz sitzt ein Jäger im Lodenmantel. Unter ihm liegt ein Reh. Beide sind Skelette, und beide zielen aufeinander.",
+    "options": [
+      {"text": "Hinaufklettern.", "do": ["xp:30"], "to": "oben"},
+      {"text": "Dem Reh recht geben.", "do": ["karma:1", "xp:20"]}
+    ]
+  },
+  "oben": {
+    "text": "Im Jagdbuch steht: „14. Oktober. Das Reh hat zurückgeschaut. 15. Oktober. Das Reh hat eine Flinte.“ Danach ist nur noch ein Hufabdruck.",
+    "options": [
+      {"text": "Die Patronen nehmen.", "do": ["item:muni_schrot:6", "item:most:1"]},
+      {"text": "Alles liegen lassen. Man weiß nie.", "do": ["karma:1"]}
+    ]
+  }
+}
