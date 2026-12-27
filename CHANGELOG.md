@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.134.0
+
+- 2026-12-27 (2cd817f): feat(ui): Verletzungen neben den Lebenspunkten zeigen
+
 ## SemVer v0.133.0
 
-- 2026-12-27 (50276d8): feat(ui): Schwierigkeitsgrad beim Start und im MenÃ¼ wÃ¤hlen
+- 2026-12-27 (8f0936a): feat(ui): Schwierigkeitsgrad beim Start und im MenÃ¼ wÃ¤hlen
 
 ## SemVer v0.132.0
 

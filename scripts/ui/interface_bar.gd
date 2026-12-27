@@ -123,7 +123,7 @@ func _build_life() -> void:
 	_hp_meter = Meter.create(Vector2(90, 12), 1, 1, UiKit.GREEN)
 	column.add_child(_hp_meter)
 	_evasion = UiKit.label("", 19, UiKit.GREEN)
-	_evasion.tooltip_text = "Zieht Gegnern so viele Prozent vom Treffen ab."
+	_evasion.clip_text = true
 	_evasion.mouse_filter = Control.MOUSE_FILTER_STOP
 	column.add_child(_evasion)
 
@@ -177,7 +177,10 @@ func refresh(hero: Unit, state: GameState, mode_text: String, combat: bool, hero
 	_hp.text = "%d/%d" % [hero.hp, hero.max_hp]
 	_hp.add_theme_color_override("font_color", life)
 	_hp_meter.set_value(hero.hp, hero.max_hp, life)
-	_evasion.text = "Ausweich. %d" % hero.evasion
+	var hurt: bool = not state.injuries.is_empty()
+	_evasion.text = Wounds.describe(state.injuries) if hurt else "Ausweich. %d" % hero.evasion
+	_evasion.add_theme_color_override("font_color", UiKit.RED if hurt else UiKit.GREEN)
+	_evasion.tooltip_text = "Rasten, ein Wundspray oder der Doktor helfen." if hurt else "Zieht Gegnern so viele Prozent vom Treffen ab."
 	_refresh_clock(state)
 	_weapon_name.text = str(hero.weapon.get("name", ""))
 	_weapon_icon.show_item(hero.weapon_id)
