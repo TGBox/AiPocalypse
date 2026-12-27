@@ -2,7 +2,8 @@
 
 ## SemVer v0.46.0
 
-- 2026-12-27 (2e82200): feat(game): Erkunden, Reden und KÃ¤mpfen zum Spiel verbinden
+- 2026-12-27 (a64241b): docs(readme): Spiel, Steuerung und Inhalte beschreiben
+- 2026-12-27 (a1fc745): feat(game): Erkunden, Reden und KÃ¤mpfen zum Spiel verbinden
 
 ## SemVer v0.45.0
 
