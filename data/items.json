@@ -1123,5 +1123,13 @@
     "grams": 10,
     "icon": "badge",
     "keep": true
+  },
+  "seil": {
+    "name": "Seil, vierzig Meter",
+    "text": "Aus dem Nachlass eines Bergsteigers. Nur leicht gebraucht, und nur in eine Richtung.",
+    "type": "misc",
+    "value": 22,
+    "grams": 1400,
+    "icon": "rope"
   }
 }

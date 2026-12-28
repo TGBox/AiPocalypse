@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.220.0
+
+- 2026-12-28 (3fb49c2): feat(items): sell a rope for the lift shaft
+
 ## SemVer v0.219.0
 
-- 2026-12-28 (69db5da): feat(rules): let seeded chance answer questions about a game
+- 2026-12-28 (6769081): feat(rules): let seeded chance answer questions about a game
 
 ## SemVer v0.218.0
 

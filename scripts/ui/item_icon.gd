@@ -131,6 +131,10 @@ func _draw() -> void:
 			draw_polyline(PackedVector2Array([Vector2(-17, 5), Vector2(6, -3), Vector2(13, -4), Vector2(16, -8)]), metal, 2.0)
 			draw_polyline(PackedVector2Array([Vector2(-15, 9), Vector2(8, 2), Vector2(14, 5)]), metal.darkened(0.2), 2.0)
 			draw_circle(Vector2(-17, 7), 3, Color(0.55, 0.36, 0.19))
+		"rope":
+			for i: int in 4:
+				draw_arc(Vector2(-3 + i * 2, 0), 8.0 - i * 0.6, 0.0, TAU, 20, Color(0.74, 0.60, 0.36).darkened(0.12 * (i % 2)), 2.0)
+			draw_polyline(PackedVector2Array([Vector2(8, 4), Vector2(14, 8), Vector2(18, 6)]), Color(0.74, 0.60, 0.36), 2.0)
 		"twig":
 			draw_line(Vector2(-16, 4), Vector2(16, -4), Color(0.85, 0.65, 0.20), 2.0)
 			draw_line(Vector2(0, 0), Vector2(6, -8), Color(0.85, 0.65, 0.20), 2.0)
