@@ -1261,10 +1261,32 @@ func _run_effect(effect: String) -> void:
 				_travel_to(part[1], part[2])
 		"ending":
 			_decide_ending(part[1])
+		"hint":
+			_give_hint()
+		"wave":
+			_call_wave(part[1])
 		"slides":
 			finish_game()
 		_:
 			_gain(effect)
+
+
+## Somebody helpful says what to do next in the followed quest.
+func _give_hint() -> void:
+	var step: Dictionary = QuestGuide.next_step(state, state.tracked)
+	var text: String = str(step.get("text", state.quest_note(state.tracked)))
+	say(text, UiKit.AMBER)
+	tracker.tell(text)
+
+
+## Enemies of a map that only come when something calls them, and friends who come to help.
+func _call_wave(id: String) -> void:
+	var wave: Dictionary = map.def["waves"][id]
+	_place_strangers(wave["units"], HexMap.to_cell(wave["at"]), false)
+	for help: Dictionary in wave.get("friends", []):
+		if state.check_all(help["if"]):
+			_place_strangers(help["units"], hero.cell, true)
+	start_battle("begegnung", hero)
 
 
 ## Companions say what they think. Whoever has had enough goes home.

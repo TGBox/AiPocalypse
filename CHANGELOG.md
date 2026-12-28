@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.149.0
+
+- 2026-12-28 (f60b573): feat(world): Gegnerwellen, Helfer und Hinweise aus GesprÃ¤chen auslÃ¶sen
+
 ## SemVer v0.148.0
 
-- 2026-12-28 (78da1bd): feat(quests): Hauptmission in Kapitel gliedern und ankÃ¼ndigen
+- 2026-12-28 (ecefbd1): feat(quests): Hauptmission in Kapitel gliedern und ankÃ¼ndigen
 
 ## SemVer v0.147.0
 
