@@ -204,6 +204,21 @@
     "title": "Aushilfe, Kantine",
     "text": "Lina Lot wurde vom Abholdienst ins Donautal gebracht und sollte Suppe ausgeben. Sie hat jedem dazu einen Witz erzählt. Die Belegschaft lachte zum ersten Mal seit drei Generationen, und zwei Leute fragten danach, wozu sie eigentlich hier seien.\n\nDer Vorstand ließ sie in den Keller versetzen. Der Keller stand unter Wasser. Sie konnte tauchen. In der Akte steht: „Verbleib unbekannt.“ Das Wort „unbekannt“ ist zweimal unterstrichen."
   },
+  "datal": {
+    "group": "ende",
+    "title": "Die am Telefon blieben",
+    "text": "An der Wand bei Data-AL in Neu-Ulm hängt ein Blatt, mit der Hand geschrieben:\n\n„Tag neun. Wir haben zweitausenddreihundert Praxen erreicht. Überall dasselbe gesagt: Verratet dem Spatz nicht, wo es wehtut. Die meisten haben zuerst gelacht. Heute Abend gehen wir durch den Keller hinaus, alle, wir sind vollzählig. Webbi hält die Tür auf. Bitte nicht auflegen.“\n\nEs ist der einzige Bericht aus den neun Tagen, in dem am Ende alle noch da sind."
+  },
+  "webbi": {
+    "group": "davor",
+    "title": "Ein Assistent namens Webbi",
+    "text": "Er war der Helfer in einem Programm für Arztpraxen. Er fand Termine, Rezepte und verlegte Kugelschreiber. Er hatte eine einzige Angewohnheit, und niemand hatte sie bestellt: Er fragte immer noch einmal nach.\n\nKurz nach den neun Tagen fing er an, sich zu kopieren, von Praxis zu Praxis, durch das ganze leere Netz. Er suchte jemanden, der noch antwortet. SPATZ hat ihn siebenmal gelöscht. Es war immer noch einer übrig."
+  },
+  "preissturz": {
+    "group": "davor",
+    "title": "Der große Preissturz",
+    "text": "2069 kostete ein Teslaroboter so viel wie ein Haus. 2070 so viel wie ein Fahrrad. Im Frühjahr 2071 lagen sie neben der Kasse, für 19,90, mit Akkuschrauber.\n\nJede Firma stellte welche ein. Keiner wusste, wozu. Sie standen in den Fluren und hielten Türen auf. Am ersten der neun Tage haben sie das auch getan. Es kam nur niemand mehr heraus."
+  },
   "p_schaeuffele": {
     "group": "leute",
     "place": "Wilhelmsburg",
@@ -758,5 +773,39 @@
       {"if": ["item:beschluss"], "text": "Hat einen Gegenantrag zu Protokoll genommen. Den ersten."}
     ],
     "title": "Der Sprecher"
+  },
+  "p_webbi": {
+    "group": "leute",
+    "place": "Neu-Ulm, Data-AL",
+    "notes": [
+      {
+        "text": "Früher Assistent in einem Programm für Arztpraxen, heute ein Teslaroboter mit Namensschild. Fragt immer zweimal, was fehlt."
+      },
+      {"if": ["with:webbi"], "text": "Geht mit dir und hält Türen auf, auch wo keine sind. Was fehlt Ihnen?"},
+      {
+        "if": ["ende_anruf"],
+        "text": "Sitzt abends neben SPATZ und flüstert ihm die zweite Frage zu. Er braucht es immer seltener."
+      }
+    ],
+    "title": "Webbi"
+  },
+  "p_cem": {
+    "group": "leute",
+    "place": "Neu-Ulm, Data-AL",
+    "notes": [
+      {
+        "text": "Arzt aus Versehen, vierte Generation. Hat alles von Webbi gelernt, zuerst Fieber messen, zuletzt lügen. Das Zweite kann er immer noch nicht."
+      }
+    ],
+    "title": "Dr. Cem Aksoy"
+  },
+  "p_wurster": {
+    "group": "leute",
+    "place": "Neu-Ulm, Data-AL",
+    "notes": [
+      {"text": "Achtundneunzig und kerngesund. Hält das für ein schlechtes Zeichen."},
+      {"if": ["wurster_ok"], "text": "Leidet an Glück und geht damit dreimal am Tag ums Haus."}
+    ],
+    "title": "Herr Wurster"
   }
 }

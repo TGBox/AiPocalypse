@@ -638,5 +638,34 @@
       },
       {"text": "Rede mit Linus über Lina.", "done": "nie"}
     ]
+  },
+  "anschluss": {
+    "title": "Kein Anschluss",
+    "notes": [
+      {
+        "text": "In Neu-Ulm steht die Softwarefirma Data-AL. Dort hat am neunten Tag noch jemand das Telefon abgenommen, ein gewisser Webbi. Drei sehr höfliche Maschinen sind gerade dabei, ihn zu ersetzen."
+      },
+      {
+        "if": ["update_weg"],
+        "text": "Die Aktualisierung ist abgebrochen. Webbi steht im Serverraum, ganz hinten."
+      }
+    ],
+    "steps": [
+      {
+        "text": "Geh in Neu-Ulm zu Data-AL. Der Eingang ist im Osten der Stadt.",
+        "done": "traf_cem|update_weg|webbi_frei",
+        "at": {"map": "data_al", "unit": "cem"}
+      },
+      {
+        "text": "Halte die Aktualisierung an Arbeitsplatz zwölf im Büro an. Oder stell dich den dreien im Serverraum.",
+        "done": "update_weg|webbi_frei",
+        "at": {"map": "data_al", "object": "arbeitsplatz12"}
+      },
+      {
+        "text": "Sprich mit Webbi im Serverraum von Data-AL.",
+        "done": "webbi_frei",
+        "at": {"map": "data_al", "unit": "webbi"}
+      }
+    ]
   }
 }

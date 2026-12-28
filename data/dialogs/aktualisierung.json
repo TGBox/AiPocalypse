@@ -1,0 +1,40 @@
+{
+  "_start": [{"if": ["webbi_frei|update_weg"], "to": "aus"}, {"if": [], "to": "start"}],
+  "start": {
+    "text": "Arbeitsplatz zwölf. Auf dem Bildschirm steht: „WEBBI 1.0 wird ersetzt durch NICHTS 2.0. Bitte schalten Sie ihn nicht aus. Er merkt es sonst.“ Der Balken steht bei einundvierzig Prozent. Daneben liegt ein sehr alter Keks.",
+    "do": ["quest:anschluss:active"],
+    "options": [
+      {"text": "Abbrechen.", "skill": "electronics", "min": 45, "do": ["xp:70"], "to": "ab"},
+      {
+        "text": "„Später erinnern“ anklicken. Sehr viel später.",
+        "skill": "office",
+        "min": 40,
+        "do": ["xp:70"],
+        "to": "spaeter"
+      },
+      {
+        "text": "Das Kabel suchen, an dem der Balken hängt.",
+        "skill": "mechanics",
+        "min": 45,
+        "do": ["xp:70"],
+        "to": "ab"
+      },
+      {"text": "Den Keks essen.", "do": ["heal:2", "say:Er schmeckt nach 2071."]},
+      {"text": "Weggehen."}
+    ]
+  },
+  "ab": {
+    "text": "Der Balken läuft rückwärts. Nebenan sagen drei höfliche Stimmen gleichzeitig „Oh“. Dann hört man ein Fenster aufgehen und drei Körper, die ordentlich hintereinander hinausfallen.",
+    "do": ["flag:update_weg", "remove:updater"],
+    "options": [{"text": "Nach Webbi sehen."}]
+  },
+  "spaeter": {
+    "text": "„In siebenundsiebzig Jahren erneut erinnern?“ Ja. Nebenan bedanken sich drei Stimmen für deine Zeit. Sie nehmen die Garderobe mit und warten draußen im Regen. Sie haben gelernt zu warten. Sie haben nur nicht gelernt, sich unterzustellen.",
+    "do": ["flag:update_weg", "remove:updater"],
+    "options": [{"text": "Nach Webbi sehen."}]
+  },
+  "aus": {
+    "text": "„Alles ist auf dem neuesten Stand“, steht auf dem Bildschirm. Darunter hat jemand getippt: „Nein, auf dem besten. Das ist etwas anderes. W.“",
+    "options": [{"text": "Weitergehen."}]
+  }
+}

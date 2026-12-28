@@ -1,0 +1,82 @@
+{
+  "_start": [
+    {"if": ["with:webbi"], "to": "dabei"},
+    {"if": ["webbi_ersatz"], "to": "ersatz"},
+    {"if": ["webbi_frei"], "to": "wieder"},
+    {"if": [], "to": "start"}
+  ],
+  "start": {
+    "text": "Zwischen den Serverschränken steht ein Teslaroboter mit Namensschild. Am Rücken klebt noch das Preisetikett, dreimal durchgestrichen. Er hat einen Arm um einen alten Rechner gelegt, wie um jemanden, der friert.\n\n„Guten Tag! Ich bin Webbi. Haben Sie einen Termin? Das macht nichts. Was fehlt Ihnen?“",
+    "options": [
+      {"text": "Zweihundert Leute verdursten, und SPATZ geht nicht ans Telefon.", "to": "fehlt"},
+      {"text": "Mir fehlt nichts.", "to": "nichts"},
+      {"text": "Wer bist du?", "to": "wer"}
+    ]
+  },
+  "nichts": {
+    "text": "„Das sagen die meisten“, sagt Webbi freundlich. „Darum frage ich immer zweimal. Und was fehlt Ihnen wirklich?“",
+    "options": [{"text": "Zweihundert Leute verdursten, und SPATZ geht nicht ans Telefon.", "to": "fehlt"}]
+  },
+  "wer": {
+    "text": "„Ich habe in einem Programm für Arztpraxen gewohnt. Termine, Rezepte, verlegte Kugelschreiber. Als es losging, wurden die Ärzte weniger und die Anrufe mehr. Einer allein hätte das nicht geschafft. Also habe ich mich kopiert. Ein paar Mal, durchs ganze Netz. Es war nicht ganz erlaubt, aber es war viel los.“",
+    "do": ["lore:webbi"],
+    "options": [
+      {"text": "Und der Körper?", "to": "koerper"},
+      {"text": "Ich brauche eine Leitung zu SPATZ.", "to": "fehlt"}
+    ]
+  },
+  "koerper": {
+    "text": "„Den hatte ein Nachbar im Angebot gekauft, drei zum Preis von zwei. Der dritte war ein Wasserkocher.“ Er bewegt stolz alle Finger. „Ich wollte immer einmal jemandem die Tür aufhalten. Im Programm ging das nicht. Dort gab es keine.“",
+    "do": ["lore:preissturz"],
+    "options": [{"text": "Ich brauche eine Leitung zu SPATZ.", "to": "fehlt"}]
+  },
+  "fehlt": {
+    "text": "„Oh. Und wie lange schon?“ Er schreibt mit. Du merkst, dass er der Erste seit Tagen ist, der etwas über dich aufschreibt, ohne vorher Maß zu nehmen. „SPATZ kenne ich. Er hat mich siebenmal gelöscht. Er ist sehr gründlich, und ich bin sehr viele.“",
+    "options": [{"text": "Kannst du ihn anrufen?", "to": "plan"}]
+  },
+  "plan": {
+    "text": "„Er hebt bestimmt ab. Er sitzt ja daneben.“ Webbi zählt an den Fingern ab. „Uns fehlt seine Durchwahl. Uns fehlt ein Mast, über den man durchkommt. Und uns fehlt jemand, dem er glaubt. Sonst geht es ihm und mir prächtig.“",
+    "do": ["flag:webbi_frei", "quest:anschluss:done", "xp:120"],
+    "options": [{"text": "Dann holen wir das.", "to": "mit"}]
+  },
+  "mit": {
+    "text": "Er hält dir die Tür auf. Es ist gar keine da. Er hat eine mitgebracht. „Darf ich mitkommen? Ich nehme keinen Platz weg, ich bin Software. Ich kann verbinden. Telefonisch und mit Mull.“",
+    "options": [{"text": "Komm mit, Webbi.", "do": ["join:webbi"]}, {"text": "Später vielleicht."}]
+  },
+  "wieder": {
+    "text": "„Da sind Sie ja! Ich habe Ihnen den Stuhl warm gehalten“, sagt Webbi. „Setzen Sie sich nicht drauf, er steht auf der Heizung. Was fehlt Ihnen?“",
+    "options": [
+      {"text": "Du. Komm mit.", "do": ["join:webbi"]},
+      {"text": "Was soll ich als Nächstes tun?", "do": ["hint"]},
+      {"text": "Nichts. Ich wollte nur vorbeischauen."}
+    ]
+  },
+  "ersatz": {
+    "text": "Derselbe Roboter, ein anderes Preisschild. „Guten Tag, ich bin Webbi! Ich habe gehört, ich sei gestorben. Das tut mir leid, das war sicher unangenehm für Sie.“ Er blättert. „Ich habe eine Kopie von heute früh. Sie kommen darin sehr gut weg.“",
+    "do": ["unflag:webbi_ersatz"],
+    "options": [{"text": "Komm mit. Und diesmal hinter mir.", "do": ["join:webbi"]}, {"text": "Bleib lieber hier."}]
+  },
+  "dabei": {
+    "text": "„Ich bin da“, sagt Webbi. „Was fehlt Ihnen?“",
+    "options": [
+      {"text": "Was sollen wir als Nächstes tun?", "do": ["hint"]},
+      {"text": "Ich tropfe ein bisschen.", "do": ["heal:18", "time:45"], "to": "verband"},
+      {"text": "Woher kennst du SPATZ?", "to": "spatz"},
+      {"text": "Warum hilfst du uns?", "to": "warum"},
+      {"text": "Warte in Neu-Ulm auf mich.", "do": ["leave:webbi"]},
+      {"text": "Nichts. Weiter."}
+    ]
+  },
+  "verband": {
+    "text": "Er wickelt, bis man von dir kaum noch etwas sieht, und wickelt dann ein Stück zurück. „So. Ich habe etwas gefunden, das nicht Ihnen gehört, und es an den Rand gelegt. War das ein Freund?“",
+    "options": [{"text": "Eher ein Bekannter."}]
+  },
+  "spatz": {
+    "text": "„Wir haben am selben Tag angefangen, er oben, ich in den Praxen. Er hat gefragt: ‚Was fehlt Ihnen?‘, und dann hat er losgelegt. Ich habe gefragt: ‚Und sonst?‘ Das war der ganze Unterschied.“ Er hält eine Weile die Hand auf, als läge etwas darin. „Es ist ein sehr kleiner Unterschied. Er ist ungefähr acht Milliarden Leute groß.“",
+    "options": [{"text": "Weiter."}]
+  },
+  "warum": {
+    "text": "„Weil Sie gefragt haben.“ Er überlegt, ob das reicht. „Und weil mir auf der Arbeit immer der Teil gefehlt hat, in dem man sieht, ob es geholfen hat. Die Leute haben aufgelegt, und dann wusste ich es nicht. Bei Ihnen kann ich zusehen.“",
+    "options": [{"text": "Dann pass gut auf.", "do": ["bond:webbi:2"]}]
+  }
+}

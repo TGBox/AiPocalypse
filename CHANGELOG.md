@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.154.0
+
+- 2026-12-28 (cff5ded): feat(content): Data-AL in Neu-Ulm mit Webbi, Lore und Rettungsaufgabe
+
 ## SemVer v0.153.0
 
-- 2026-12-28 (fdbb0af): feat(content): Leute, Maschinen und VorrÃ¤te fÃ¼r Data-AL
+- 2026-12-28 (2f786b2): feat(content): Leute, Maschinen und VorrÃ¤te fÃ¼r Data-AL
 
 ## SemVer v0.152.0
 

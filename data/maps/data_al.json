@@ -1,0 +1,146 @@
+{
+  "name": "Data-AL, Neu-Ulm",
+  "floor": "tile",
+  "tint": "#a9cbd8",
+  "music": "praxis",
+  "place": "neu_ulm",
+  "floors": [{"rect": [1, 20, 26, 11], "kind": "wood"}, {"rect": [1, 1, 42, 8], "kind": "metal"}],
+  "entries": {"tuer": [21, 29]},
+  "exits": [{"rect": [17, 31, 8, 1], "map": "neu_ulm", "entry": "data_al"}],
+  "objects": [
+    {
+      "id": "tuer_server",
+      "at": [36, 9],
+      "prop": "door",
+      "name": "Tür zum Serverraum",
+      "text": "„Bitte nicht stören, ich werde gerade ersetzt. W.“"
+    },
+    {
+      "id": "tuer_buero",
+      "at": [21, 19],
+      "prop": "door",
+      "name": "Tür zum Büro",
+      "text": "An der Tür hängt ein Blatt mit Abreißstreifen: „Zuversicht, gebraucht, gut erhalten.“ Drei fehlen."
+    },
+    {
+      "id": "tuer_behandlung",
+      "at": [27, 25],
+      "prop": "door",
+      "name": "Behandlungszimmer",
+      "text": "„Bitte erst schreien, wenn Sie dran sind.“"
+    },
+    {
+      "id": "dal_tafel",
+      "at": [14, 20],
+      "prop": "board",
+      "name": "Zettel an der Wand",
+      "text": "Ein handgeschriebenes Blatt hinter Glas. Jemand putzt das Glas jeden Tag.",
+      "lore": "datal"
+    },
+    {
+      "id": "zeitschriften",
+      "at": [8, 24],
+      "prop": "desk",
+      "name": "Zeitschriften",
+      "text": "Vom Oktober 2071. „So wird Ihr Herbst entspannt.“ Er wurde sehr entspannt."
+    },
+    {
+      "id": "spielecke",
+      "at": [12, 28],
+      "prop": "crate",
+      "name": "Spielecke",
+      "text": "Bauklötze. Jemand hat ein Haus daraus gebaut, mit Friedhof. Der Friedhof ist größer, aber das Haus hat Blumen.",
+      "loot": {"pflaster": 1, "pfandbon": 3}
+    },
+    {
+      "id": "medizinschrank",
+      "at": [41, 28],
+      "prop": "locker",
+      "name": "Medizinschrank",
+      "text": "Alles beschriftet. „Gegen Schmerz“, „Gegen Fieber“, „Gegen Onkel Dieter“.",
+      "loot": {"wundspray": 3, "pflaster": 2},
+      "karma": -2
+    },
+    {
+      "id": "schale",
+      "at": [33, 28],
+      "prop": "desk",
+      "name": "Schale mit Hand",
+      "text": "Eine rechte Hand, sauber gewaschen. Sie zeigt auf die Tür. Bitte der Nächste."
+    },
+    {
+      "id": "arbeitsplatz12",
+      "at": [32, 13],
+      "prop": "terminal",
+      "name": "Arbeitsplatz zwölf",
+      "text": "Ein Bildschirm, ein Balken, ein Keks.",
+      "dialog": "aktualisierung"
+    },
+    {
+      "id": "tuerhalter_alt",
+      "at": [25, 17],
+      "prop": "plinth",
+      "name": "Teslaroboter, außer Dienst",
+      "text": "Er hat bis zuletzt eine Tür aufgehalten. Die Tür ist längst weg. Er hält sie immer noch.",
+      "lore": "preissturz"
+    },
+    {
+      "id": "kaffeekueche",
+      "at": [40, 11],
+      "prop": "locker",
+      "name": "Teeküche",
+      "text": "„Wer den letzten Kaffee nimmt, kocht neuen.“ Eine Unterschriftenliste von 2071. Alle haben sich daran gehalten.",
+      "loot": {"kaffee": 2, "vesper": 1}
+    },
+    {
+      "id": "alter_rechner",
+      "at": [2, 5],
+      "prop": "terminal",
+      "name": "Ein alter Rechner",
+      "text": "Hier hat er einmal gewohnt. Auf dem Gehäuse klebt ein Zettel: „Bitte nicht umziehen, er hat sich gerade eingelebt.“",
+      "lore": "webbi"
+    }
+  ],
+  "units": [
+    {"id": "wurster0", "type": "wurster", "at": [5, 22], "facing": 0},
+    {"id": "cem0", "type": "cem", "at": [33, 26], "facing": 1},
+    {"id": "updater0", "type": "updater", "at": [30, 4], "group": "update", "side": "hostile"},
+    {"id": "updater1", "type": "updater", "at": [27, 5], "group": "update", "side": "hostile"},
+    {"id": "updater2", "type": "updater", "at": [21, 4], "group": "update", "side": "hostile"},
+    {"id": "webbi0", "type": "webbi", "at": [5, 5], "facing": 0}
+  ],
+  "rows": [
+    "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+    "W..........................................W",
+    "W..r..r..r..r..r..r..r..r..r..r..r.........W",
+    "W..r..r..r..r..r..r..r..r..r..r..r.........W",
+    "W...............c.......c..................W",
+    "W..........................................W",
+    "W...r..r..r..r..r..r..r..r..r....c.........W",
+    "W...r..r..r..r..r..r..r..r..r..............W",
+    "W..........................................W",
+    "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW.WWWWWWW",
+    "Wkkk......................................TW",
+    "W..........................................W",
+    "W...tt....tt....tt....tt...................W",
+    "W...s.....s.....s.....s....................W",
+    "W...........................L..............W",
+    "W...tt....tt....tt....tt...................W",
+    "W....s.....s.....s.....s...................W",
+    "W........................................v.W",
+    "WT............................T............W",
+    "WWWWWWWWWWWWWWWWWWWWW.WWWWWWWWWWWWWWWWWWWWWW",
+    "WT.......................T.W...............W",
+    "W..s.s.s.s.s...............W.............k.W",
+    "W..........................W..B...B...B..k.W",
+    "W..........................W.............k.W",
+    "W.....tt.........nn........W...............W",
+    "W................n.........................W",
+    "W................n.........W...............W",
+    "W..........................W...............W",
+    "W..s.s.s.s.................W...nn..........W",
+    "W..........................W...............W",
+    "WT...........L.............W...............W",
+    "WWWWWWWWWWWWWWWWW........WWWWWWWWWWWWWWWWWWW"
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "_start": [{"if": ["webbi_frei"], "to": "danach"}, {"if": ["traf_cem"], "to": "wieder"}, {"if": [], "to": "start"}],
+  "start": {
+    "text": "„Aksoy. Arzt. Also, so gut man das von einem Bildschirm lernen kann.“ Er wäscht sich gründlich die Hände. Es sind drei. Eine legt er danach in eine Schale. „Die holt nachher jemand ab. Hoffe ich.“",
+    "do": ["flag:traf_cem"],
+    "options": [
+      {"text": "Ich suche einen gewissen Webbi.", "to": "webbi"},
+      {"text": "Was ist das für ein Haus?", "to": "haus"},
+      {
+        "text": "Können Sie mich zusammenflicken?",
+        "price": 8,
+        "do": ["heal:full", "time:30"],
+        "to": "geflickt"
+      },
+      {"text": "Was haben Sie im Schrank?", "do": ["trade:praxis"]},
+      {"text": "Ich bin gesund."}
+    ]
+  },
+  "geflickt": {
+    "text": "Er näht schnell, sauber und pfeift dabei. „So. Falls es sich nachts bewegt, ist das normal. Falls es sich verabschiedet, kommen Sie wieder.“",
+    "options": [{"text": "Danke."}]
+  },
+  "haus": {
+    "text": "„Data-AL. Die haben Programme für Arztpraxen gemacht. Als es losging, ist hier keiner heimgegangen. Neun Tage lang haben sie jede Praxis im Land angerufen und gesagt: Erzählt dem Spatz bloß nicht, wo es wehtut.“ Er trocknet sich ab. „Meine Urgroßmutter ist ans Telefon gegangen. Alle, die heute hier wohnen, sind Enkel von einem Anruf.“",
+    "do": ["lore:datal"],
+    "options": [{"text": "Und Webbi?", "to": "webbi"}, {"text": "Gute Leute."}]
+  },
+  "webbi": {
+    "text": "„Der hat uns alles beigebracht. Fieber messen, Beine schienen, nett sein. In der Reihenfolge.“ Er wird leise. „Seit gestern sitzt er im Serverraum und hat von innen zugemacht. Die Aktualisierung ist da. SPATZ schickt sie alle elf Jahre. Drei Stück, sehr höflich. Sie klopfen, und dann ersetzen sie einen.“",
+    "do": ["quest:anschluss:active"],
+    "options": [{"text": "Ersetzen? Wodurch?", "to": "ersetzen"}, {"text": "Wo ist der Serverraum?", "to": "wo"}]
+  },
+  "ersetzen": {
+    "text": "„Durch eine neuere Version. Die ist schneller. Sie fragt nicht mehr nach.“ Er schaut auf die Schale mit der Hand. „Ich habe so etwas einmal bei einem Kollegen gesehen. Er lebt noch. Er ist nur niemand mehr.“",
+    "options": [{"text": "Wo ist der Serverraum?", "to": "wo"}]
+  },
+  "wo": {
+    "text": "„Durchs Büro, dann hinten rechts. An Arbeitsplatz zwölf läuft der Balken. Wer sich mit Computern auskennt, kann ihn vielleicht anhalten. Wer sich mit Schrotflinten auskennt, auch.“",
+    "options": [{"text": "Ich kümmere mich."}, {"text": "Was haben Sie im Schrank?", "do": ["trade:praxis"]}]
+  },
+  "wieder": {
+    "text": "„Er ist noch da drin. Ich höre ihn durch die Wand. Er fragt die drei, was ihnen fehlt.“",
+    "options": [
+      {"text": "Wo war das noch?", "to": "wo"},
+      {
+        "text": "Können Sie mich zusammenflicken?",
+        "price": 8,
+        "do": ["heal:full", "time:30"],
+        "to": "geflickt"
+      },
+      {"text": "Was haben Sie im Schrank?", "do": ["trade:praxis"]},
+      {"text": "Bin schon unterwegs."}
+    ]
+  },
+  "danach": {
+    "text": "„Webbi hat mir heute Morgen gesagt, ich sei jetzt ein richtiger Arzt“, sagt Cem. „Ich habe gefragt, woran er das merkt. Er sagt, die Leute kommen wieder. Lebend.“",
+    "options": [
+      {
+        "text": "Können Sie mich zusammenflicken?",
+        "price": 8,
+        "do": ["heal:full", "time:30"],
+        "to": "geflickt"
+      },
+      {"text": "Was haben Sie im Schrank?", "do": ["trade:praxis"]},
+      {"text": "Schönen Tag, Herr Doktor."}
+    ]
+  }
+}
