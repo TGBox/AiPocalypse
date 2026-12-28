@@ -702,7 +702,8 @@
     "steps": [
       {
         "text": "Such in der Klinik am Eselsberg nach der letzten Seite. Jemand hat sie dort am Bett gehabt.",
-        "done": "item:letzte_seite"
+        "done": "item:letzte_seite",
+        "at": {"map": "klinik", "object": "nachttisch"}
       },
       {
         "text": "Bring Kasimir im Kloster Wiblingen die letzte Seite. Was du vorliest, ist deine Sache.",
@@ -753,6 +754,106 @@
         "done": "nie",
         "at": {"map": "sender", "unit": "rolf"}
       }
+    ]
+  },
+  "vierzehnter": {
+    "title": "Moment mal",
+    "notes": [
+      {
+        "text": "In der Klinik am Eselsberg schlafen zwölf Menschen seit 2071. Einer hat keine Schuhe an und sagt alle zwei Stunden: „Moment mal.“ Es ist der vierzehnte Vorstand, und auf den würde SPATZ hören."
+      },
+      {
+        "if": ["item:aufwachmittel"],
+        "text": "Du hast eine Spritze, die für ein Nashorn gedacht ist. Bett eins, Station Null."
+      }
+    ],
+    "steps": [
+      {
+        "text": "Frag Nachtschwester AGATHE in der Klinik am Eselsberg nach den Schläfern.",
+        "done": "traf_agathe|item:aufwachmittel|halm_wach",
+        "at": {"map": "klinik", "unit": "agathe"}
+      },
+      {
+        "text": "Hol das Aufwachmittel aus der Tierarztstation im Tiergarten Friedrichsau. Der Wärter hat den Schlüssel. Hinten schwimmt Roswitha.",
+        "done": "item:aufwachmittel|halm_wach",
+        "at": {"map": "tiergarten", "object": "nashornschrank"}
+      },
+      {
+        "text": "Weck den Mann ohne Schuhe in Bett eins auf Station Null.",
+        "done": "halm_wach",
+        "at": {"map": "klinik", "object": "bett_halm"}
+      }
+    ]
+  },
+  "gehege": {
+    "title": "Bitte nicht füttern",
+    "notes": [
+      {
+        "text": "Im Tiergarten sitzt eine Familie im Affengehege. Es hat ihr das Leben gerettet. Jetzt müsste nur jemand sagen, ob es das noch wert ist."
+      }
+    ],
+    "steps": [
+      {
+        "text": "Entscheide mit Renate Affolter oder dem Wärter, was aus Gehege vier wird. Solange der Abholdienst fährt, ist es draußen gefährlich.",
+        "done": "nie",
+        "at": {"map": "tiergarten", "unit": "renate"}
+      }
+    ]
+  },
+  "termin": {
+    "title": "Montag, Viertel nach acht",
+    "notes": [
+      {
+        "text": "Webbi hat noch einen offenen Termin: Emma Vogt, sieben Jahre, Husten. Sie kam 2071 nicht. Er hält den Stuhl trotzdem frei."
+      },
+      {
+        "if": ["emma_wach"],
+        "text": "Emma ist wach und auf dem Weg nach Neu-Ulm. Sie ist siebenundsiebzig Jahre zu spät und genau pünktlich."
+      }
+    ],
+    "steps": [
+      {
+        "text": "Finde heraus, was aus Emma Vogt geworden ist. In der Klinik am Eselsberg schlafen noch Leute von damals.",
+        "done": "emma_wach",
+        "at": {"map": "klinik", "object": "betten"}
+      },
+      {
+        "text": "Besuch Emma im Wartezimmer von Data-AL in Neu-Ulm.",
+        "done": "nie",
+        "at": {"map": "data_al", "unit": "emma"}
+      }
+    ]
+  },
+  "kopien": {
+    "title": "Viele Grüße von mir",
+    "notes": [
+      {
+        "text": "Webbi hat sich im Netz vervielfältigt. Vier Kopien antworten noch: im Kloster Wiblingen, am Sender Ermingen, in der Klinik und im Tiergarten. Er wüsste gern, wie es ihm geht."
+      },
+      {"if": ["num:kopien:4"], "text": "Du hast alle vier besucht. Es geht ihm gut, überall."}
+    ],
+    "steps": [
+      {
+        "text": "Grüß die Kopie im Kloster Wiblingen, ein Vorlesegerät.",
+        "done": "kopie_w",
+        "at": {"map": "wiblingen", "object": "kopie_w"}
+      },
+      {
+        "text": "Grüß die Kopie am Sender Ermingen, ein Warnlicht.",
+        "done": "kopie_s",
+        "at": {"map": "sender", "object": "kopie_s"}
+      },
+      {
+        "text": "Grüß die Kopie in der Klinik, eine Beatmungsmaschine auf Station Null.",
+        "done": "kopie_k",
+        "at": {"map": "klinik", "object": "kopie_k"}
+      },
+      {
+        "text": "Grüß die Kopie im Tiergarten, einen Audioführer.",
+        "done": "kopie_t",
+        "at": {"map": "tiergarten", "object": "kopie_t"}
+      },
+      {"text": "Erzähl Webbi, wie es ihm geht.", "done": "nie", "at": {"map": "data_al", "unit": "webbi"}}
     ]
   }
 }

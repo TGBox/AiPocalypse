@@ -30,7 +30,7 @@
       "name": "Schaltkasten für das Flugwarnlicht",
       "text": "Er blinkt dich an.",
       "dialog": "kopie_s",
-      "look": {"kind": "android", "color": "#b9c4c9", "badge": true}
+      "look": {"kind": "android", "color": "#b9c4c9", "badge": "Webbi"}
     },
     {
       "id": "studiotuer",
@@ -105,6 +105,7 @@
   ],
   "units": [
     {"id": "rolf0", "type": "rolf", "at": [8, 16], "facing": 2},
+    {"id": "halm0", "type": "halm", "at": [6, 18], "facing": 0, "if": ["halm_wach"]},
     {"id": "leitstelle0", "type": "leitstelle", "at": [39, 16], "facing": 2},
     {
       "id": "aussendienst0",

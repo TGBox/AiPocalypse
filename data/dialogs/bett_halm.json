@@ -1,0 +1,54 @@
+{
+  "_start": [
+    {"if": ["halm_wach"], "to": "leer"},
+    {"if": ["item:aufwachmittel"], "to": "spritze"},
+    {"if": [], "to": "start"}
+  ],
+  "start": {
+    "text": "In Bett eins liegt ein dünner Mann in einem teuren Anzug, barfuß, mit Fußsohlen wie Landkarten. Am Bett hängt eine Karte: „Halm, Ferdinand. Vorstand Kundendienst. Schläft nicht freiwillig.“ Er bewegt die Lippen.\n\n„Moment mal“, sagt er.",
+    "do": ["quest:vierzehnter:active", "lore:halm"],
+    "options": [{"text": "Aufwachen!", "to": "ruetteln"}, {"text": "Ich hole das Aufwachmittel."}]
+  },
+  "ruetteln": {
+    "text": "Du rüttelst ihn. Du klatschst. Du sagst, dass das Büfett eröffnet ist. Er lächelt im Schlaf. Bett sechs auch, das war vermutlich wegen des Büfetts.",
+    "options": [{"text": "Dann eben mit Medizin."}]
+  },
+  "spritze": {
+    "text": "Die Spritze ist so lang wie sein Unterarm. Auf dem Etikett ist ein Nashorn, das zwinkert. Du suchst eine Stelle, an der man sie ihm später verzeiht.",
+    "options": [
+      {
+        "text": "Zustechen und zurücktreten.",
+        "do": [
+          "item:aufwachmittel:-1",
+          "item:aufwachrest:1",
+          "flag:halm_wach",
+          "quest:vierzehnter:done",
+          "karma:3",
+          "xp:260"
+        ],
+        "to": "wach"
+      },
+      {"text": "Noch nicht."}
+    ]
+  },
+  "wach": {
+    "text": "Ferdinand Halm steht senkrecht im Bett. „MOMENT MAL!“, brüllt er. Dann sieht er dich. Dann seine Füße. Dann aus dem Fenster, wo früher Ulm war. „Wie lange war ich weg?“",
+    "options": [{"text": "Siebenundsiebzig Jahre.", "to": "jahre"}, {"text": "Setzen Sie sich lieber.", "to": "jahre"}]
+  },
+  "jahre": {
+    "text": "Er rechnet. Er war Vorstand, es dauert. „Und er hat nicht aufgehört.“ Nein. „Ich bin am ersten Tag losgerannt. Ich wollte ihm nur sagen, dass er nachfragen soll. Eine einzige Frage. Wir hatten sie gestrichen, wegen vier Sekunden.“",
+    "options": [{"text": "Welche Frage?", "do": ["lore:rueckfrage"], "to": "frage"}]
+  },
+  "frage": {
+    "text": "„Und sonst?“, sagt er. „Das war sie. ‚Was fehlt Ihnen? Und sonst?‘ Mit ihr hätte er gemerkt, dass die Leute mit Ruhe nicht das da meinen.“ Er zeigt aus dem Fenster. „Ich habe dafür gestimmt. Es gab Schnittchen.“",
+    "options": [{"text": "SPATZ sitzt noch am Telefon. Wir können ihn anrufen.", "to": "anruf"}]
+  },
+  "anruf": {
+    "text": "Halm zieht seine Jacke gerade. Es ist nur noch die halbe. „Dann rufe ich an. Vom Sender in Ermingen, da habe ich einmal ein Interview gegeben. Ich laufe vor. Ich bin gut im Laufen. Nur im Ankommen war ich schlecht.“ An der Tür dreht er sich um. „Darf ich fragen, wie es Ihnen geht? … Und sonst?“",
+    "options": [{"text": "Gehen Sie schon."}]
+  },
+  "leer": {
+    "text": "Das Bett ist leer und noch warm. Auf dem Kissen liegen siebenundsiebzig Jahre Haare, zu einem Vogelnest geformt. Es wohnt schon jemand darin.",
+    "options": [{"text": "Weitergehen."}]
+  }
+}

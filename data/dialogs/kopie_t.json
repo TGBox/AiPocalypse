@@ -1,0 +1,24 @@
+{
+  "_start": [{"if": ["kopie_t"], "to": "wieder"}, {"if": [], "to": "start"}],
+  "start": {
+    "text": "Ein Audioführer an einem Ständer, Knopf eins ist abgewetzt. „Guten Tag! Webbi, Tiergarten, Deutsch und einfache Sprache. Links sehen Sie nichts mehr. Rechts sehen Sie Stefan. Was fehlt Ihnen?“",
+    "do": ["flag:kopie_t", "add:kopien:1", "xp:30"],
+    "options": [
+      {"text": "Ein Kollege von dir grüßt.", "if": ["webbi_frei"], "to": "kollege"},
+      {"text": "Was sind das für Pinguine?", "to": "pinguine"},
+      {"text": "Ein Nashorn."}
+    ]
+  },
+  "kollege": {
+    "text": "„Oh! Sagen Sie ihm, mir geht es prima. Ich habe elf Besucher im Jahr, und neun davon lasse ich in Sicherheit weitergehen.“ Eine Pause. „Zwei wollten das Krokodil streicheln. Ich habe es wirklich deutlich gesagt.“",
+    "options": [{"text": "Ich glaube dir."}]
+  },
+  "pinguine": {
+    "text": "„Sie waren die Einzigen, die zur Beerdigung passend angezogen waren. In den ersten Wochen hat man sie überall gebucht. Sie watscheln heute noch hinter jedem her, der langsam geht.“",
+    "options": [{"text": "Dann gehe ich schneller."}]
+  },
+  "wieder": {
+    "text": "„Weiter zu Station vier? Station vier hat heute geweint, vielleicht warten Sie noch kurz“, sagt Webbi. „Was fehlt Ihnen?“",
+    "options": [{"text": "Nichts, danke."}]
+  }
+}

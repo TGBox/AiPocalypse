@@ -48,6 +48,20 @@
       "map": "sender",
       "entry": "region",
       "text": "Ein Mast, ein Mikrofon und die Leitstelle für alle, die nicht mehr rangehen."
+    },
+    "klinik": {
+      "name": "Klinik am Eselsberg",
+      "at": [350, 205],
+      "map": "klinik",
+      "entry": "region",
+      "text": "Hier schlafen zwölf Leute seit 2071. Man hat ihnen gesagt, es dauert nicht lang."
+    },
+    "tiergarten": {
+      "name": "Tiergarten Friedrichsau",
+      "at": [590, 285],
+      "map": "tiergarten",
+      "entry": "region",
+      "text": "Affen, Pinguine und eine Familie aus Söflingen. Alle hinter demselben Zaun."
     }
   },
   "woods": [

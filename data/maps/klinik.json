@@ -1,0 +1,337 @@
+{
+  "name": "Klinik am Eselsberg",
+  "floor": "tile",
+  "tint": "#a8c4c0",
+  "music": "praxis",
+  "place": "klinik",
+  "floors": [
+    {"rect": [1, 23, 16, 12], "kind": "metal"},
+    {"rect": [35, 23, 16, 12], "kind": "wood"},
+    {"rect": [1, 1, 19, 12], "kind": "wood"},
+    {"rect": [21, 1, 30, 12], "kind": "marble"}
+  ],
+  "entries": {"region": [25, 33]},
+  "exits": [{"rect": [21, 35, 10, 1], "to": "region"}],
+  "objects": [
+    {
+      "id": "tuer_flur",
+      "at": [20, 18],
+      "prop": "door",
+      "name": "Schwingtür",
+      "text": "„Bitte nicht rennen. Es wartet niemand mehr.“"
+    },
+    {
+      "id": "tuer_radio",
+      "at": [17, 29],
+      "prop": "door",
+      "name": "Radiologie",
+      "text": "Ein gelbes Schild mit einem schwarzen Propeller. Darunter: „Sie leuchten uns ein.“"
+    },
+    {
+      "id": "tuer_cafe",
+      "at": [34, 29],
+      "prop": "door",
+      "name": "Cafeteria",
+      "text": "„Heute: Pudding.“ Er klopft von innen."
+    },
+    {
+      "id": "station_null",
+      "at": [37, 13],
+      "prop": "door",
+      "name": "Station Null",
+      "text": "Eine dicke, weiße Tür. Dahinter atmet etwas, alle vier Sekunden und sehr regelmäßig.",
+      "lock": {
+        "skill": "mechanics",
+        "min": 60,
+        "key": "stationsschluessel",
+        "text": "„Bitte leise.“ Das Schloss ist mit Filz bezogen."
+      }
+    },
+    {
+      "id": "kl_empfang",
+      "at": [30, 29],
+      "prop": "desk",
+      "name": "Anmeldung",
+      "text": "„Bitte ziehen Sie eine Nummer.“ Die letzte Nummer ist 114. Hundertvierzehn sitzt noch da und lächelt."
+    },
+    {
+      "id": "roentgenbild",
+      "at": [12, 24],
+      "prop": "board",
+      "name": "Leuchtwand mit Bildern",
+      "text": "Ein Brustkorb, ein Knie, eine Hand. In der Hand steckt ein Kugelschreiber. Darunter steht: „Fremdkörper, gehört Dr. Maurer.“"
+    },
+    {
+      "id": "roentgenschrank",
+      "at": [2, 29],
+      "prop": "locker",
+      "name": "Schrank der Radiologie",
+      "text": "Bleischürzen in allen Größen. In einer steckt noch jemand. Ihm hat sie auch nichts genützt, aber er ist gut erhalten.",
+      "loot": {"roentgenschuerze": 1, "akku": 3},
+      "lock": {"skill": "mechanics", "min": 40, "text": "Ein gelbes Schloss. Es tickt, wenn man näher kommt."}
+    },
+    {
+      "id": "pudding",
+      "at": [44, 31],
+      "prop": "desk",
+      "name": "Der Pudding",
+      "text": "Er stand siebenundsiebzig Jahre im Warmen. Er ist jetzt etwa kniehoch und bewegt sich, wenn man wegsieht. Daneben liegt ein Löffel. Der Löffel hat Bissspuren."
+    },
+    {
+      "id": "kuehlschrank",
+      "at": [48, 33],
+      "prop": "locker",
+      "name": "Kühlschrank der Kantine",
+      "text": "„Wer hat meinen Joghurt gegessen? Ich finde es heraus. SPATZ.“ Er hat es herausgefunden. Er steht im untersten Fach. In einem Joghurtbecher.",
+      "loot": {"kaffee": 3, "vesper": 2, "wundspray": 2}
+    },
+    {
+      "id": "zimmer_acht",
+      "at": [15, 20],
+      "prop": "bed",
+      "name": "Zimmer acht",
+      "text": "Der Patient liegt sehr gerade. Auf dem Nachttisch stehen siebenundsiebzig leere Suppenteller und ein voller."
+    },
+    {
+      "id": "apotheke_klinik",
+      "at": [18, 16],
+      "prop": "locker",
+      "name": "Stationsapotheke",
+      "text": "Schmerzmittel, Trostmittel und eine Kiste mit Attrappen. Die Attrappen sind am häufigsten bestellt worden.",
+      "loot": {"wundspray": 4, "pflaster": 3},
+      "lock": {
+        "skill": "mechanics",
+        "min": 50,
+        "text": "Ein Schloss mit Beipackzettel. Mögliche Nebenwirkung: offen."
+      },
+      "karma": -2
+    },
+    {
+      "id": "besen_klinik",
+      "at": [48, 14],
+      "prop": "crate",
+      "name": "Putzwagen",
+      "text": "Ein Eimer, ein Mopp und ein Schild: „Vorsicht, frisch gestorben.“ Es steht noch genau richtig.",
+      "loot": {"besen": 1, "muni_klammern": 14, "schrott": 2}
+    },
+    {
+      "id": "professor",
+      "at": [14, 3],
+      "prop": "desk",
+      "name": "Schreibtisch des Professors",
+      "text": "Ein kalter Kaffee, eine Pfeife und eine Liste mit zwölf Namen. Darunter ein dreizehnter, durchgestrichen: sein eigener. Er hat das Bett einem Kind gegeben."
+    },
+    {
+      "id": "tresor_klinik",
+      "at": [17, 11],
+      "prop": "locker",
+      "name": "Medikamententresor",
+      "text": "„Nur für den Notfall.“ Innen klebt ein Zettel: „Welcher denn?“",
+      "loot": {"wundspray": 3, "pfandbon": 35, "akku": 3, "buch_medizin": 1},
+      "lock": {"skill": "mechanics", "min": 60, "text": "Der Tresor möchte erst wissen, ob Sie Allergien haben."}
+    },
+    {
+      "id": "schlaefer2",
+      "at": [31, 3],
+      "prop": "bed",
+      "name": "Bett zwei",
+      "text": "„Gärtner, Söflingen.“ Er zupft im Schlaf an der Decke. Es ist schon ein kleines Beet entstanden.",
+      "asleep": "alle_wach"
+    },
+    {
+      "id": "schlaefer3",
+      "at": [34, 3],
+      "prop": "bed",
+      "name": "Bett drei",
+      "text": "„Lehrerin.“ Sie sagt alle fünfundvierzig Minuten: „Setzen.“",
+      "asleep": "alle_wach"
+    },
+    {
+      "id": "schlaefer4",
+      "at": [38, 3],
+      "prop": "bed",
+      "name": "Bett vier",
+      "text": "„Aufzugsmonteur.“ Er fährt im Traum hoch. Seit siebenundsiebzig Jahren. Er muss bald da sein.",
+      "asleep": "alle_wach"
+    },
+    {
+      "id": "schlaefer5",
+      "at": [41, 3],
+      "prop": "bed",
+      "name": "Bett fünf",
+      "text": "„Tenor am Theater.“ Er schnarcht in Moll.",
+      "asleep": "alle_wach"
+    },
+    {
+      "id": "schlaefer6",
+      "at": [44, 3],
+      "prop": "bed",
+      "name": "Bett sechs",
+      "text": "„Hochzeitsgast.“ Unter der Decke trägt er noch die Fliege. In der Hand hält er eine Gabel.",
+      "asleep": "alle_wach"
+    },
+    {
+      "id": "schlaefer7",
+      "at": [28, 9],
+      "prop": "bed",
+      "name": "Bett sieben",
+      "text": "„Vogt, Emma. Sieben Jahre. Husten.“ Sie liegt ganz am Rand, damit die Katze Platz hat. Es ist keine Katze da.",
+      "asleep": "alle_wach"
+    },
+    {
+      "id": "schlaefer8",
+      "at": [31, 9],
+      "prop": "bed",
+      "name": "Bett acht",
+      "text": "„Prokuristin.“ Sie hält eine Aktentasche fest. Mit der anderen Hand hält sie die vom Kind nebenan.",
+      "asleep": "alle_wach"
+    },
+    {
+      "id": "schlaefer9",
+      "at": [38, 9],
+      "prop": "bed",
+      "name": "Bett neun",
+      "text": "„Taucher.“ Er hält manchmal die Luft an. Webbi mag das gar nicht.",
+      "asleep": "alle_wach"
+    },
+    {
+      "id": "schlaefer10",
+      "at": [41, 9],
+      "prop": "bed",
+      "name": "Bett zehn",
+      "text": "„Bestatter.“ Er lächelt. Er hat zum ersten Mal selbst Probe gelegen und findet es nicht schlecht.",
+      "asleep": "alle_wach"
+    },
+    {
+      "id": "schlaefer11",
+      "at": [44, 9],
+      "prop": "bed",
+      "name": "Bett elf",
+      "text": "„Nachtwächter.“ Er schläft im Dienst. Wieder.",
+      "asleep": "alle_wach"
+    },
+    {
+      "id": "schlaefer12",
+      "at": [47, 9],
+      "prop": "bed",
+      "name": "Bett zwölf",
+      "text": "„Name unbekannt.“ Auf der Karte steht nur: „Hat sich einfach dazugelegt.“",
+      "asleep": "alle_wach"
+    },
+    {
+      "id": "bett_halm",
+      "at": [26, 3],
+      "prop": "bed",
+      "name": "Bett eins",
+      "text": "Ein Mann ohne Schuhe. Er redet im Schlaf.",
+      "dialog": "bett_halm",
+      "asleep": "halm_wach"
+    },
+    {
+      "id": "nachttisch",
+      "at": [34, 9],
+      "prop": "desk",
+      "name": "Nachttisch",
+      "text": "Eine Brille, ein Glas ohne Wasser und ein Krimi. Im Krimi steckt ein Lesezeichen.",
+      "loot": {"letzte_seite": 1}
+    },
+    {
+      "id": "betten",
+      "at": [45, 6],
+      "prop": "board",
+      "name": "Elf Schläfer",
+      "text": "Eine Tafel mit elf Namen, dahinter elf Betten.",
+      "dialog": "betten"
+    },
+    {
+      "id": "kopie_k",
+      "at": [24, 7],
+      "prop": "server",
+      "name": "Beatmungsmaschine",
+      "text": "Ein Schrank mit zwölf Schläuchen. Er atmet, und zwölf Leute machen mit.",
+      "dialog": "kopie_k",
+      "look": {"kind": "android", "color": "#b9c4c9", "badge": "Webbi"}
+    }
+  ],
+  "units": [
+    {"id": "agathe0", "type": "agathe", "at": [25, 27], "facing": 3},
+    {
+      "id": "aussendienst0",
+      "type": "aussendienst",
+      "at": [30, 17],
+      "group": "puls",
+      "side": "hostile",
+      "calm_if": ["leitstelle_aus"]
+    },
+    {
+      "id": "aussendienst1",
+      "type": "aussendienst",
+      "at": [34, 19],
+      "group": "puls",
+      "side": "hostile",
+      "calm_if": ["leitstelle_aus"]
+    },
+    {
+      "id": "drohne0",
+      "type": "drohne",
+      "at": [31, 20],
+      "group": "puls",
+      "side": "hostile",
+      "calm_if": ["leitstelle_aus"]
+    },
+    {
+      "id": "aussendienst2",
+      "type": "aussendienst",
+      "at": [7, 17],
+      "group": "puls2",
+      "side": "hostile",
+      "calm_if": ["leitstelle_aus"]
+    },
+    {
+      "id": "drohne1",
+      "type": "drohne",
+      "at": [13, 18],
+      "group": "puls2",
+      "side": "hostile",
+      "calm_if": ["leitstelle_aus"]
+    }
+  ],
+  "rows": [
+    "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+    "W.kkkk..............W..rr.......................rr.W",
+    "W...................W..............................W",
+    "W...................W..............................W",
+    "W...................W..............................W",
+    "W........ttt........W..............................W",
+    "W.........s.........W...............L..............W",
+    "W...................W..............................W",
+    "W...................W..............................W",
+    "W...................W..............................W",
+    "W...................W..............................W",
+    "W...................W.u..........................u.W",
+    "W...................W..............................W",
+    "WWWWWWWWW.WWWWWWWWWWWWWWWWWWWWWWWWWWW.WWWWWWWWWWWWWW",
+    "W.................k.W..............................W",
+    "W..B...B...B...B....W...n..........................W",
+    "W...................W..........................B...W",
+    "W...................W....................L.........W",
+    "W..........................L.......................W",
+    "W...................W..........................B...W",
+    "W..B...B...B......n.W......................nn......W",
+    "W...................W..............................W",
+    "WWWWWWWWWWWWWWWWWWWWWWWWW..WWWWWWWWWWWWWWWWWWWWWWWWW",
+    "W................WT..............TW................W",
+    "W.v..............W..s.s......s.s..W...............vW",
+    "W................W................W...............vW",
+    "W................W................W...tt....tt.....W",
+    "W................W..s.s...........W...s.....s......W",
+    "W......B.........W................W................W",
+    "W..........................nnn.....................W",
+    "W................W................W................W",
+    "W................W......L.........W...tt...........W",
+    "W................W................W....s...........W",
+    "W..cc............W................W................W",
+    "W................WT...............W................W",
+    "WWWWWWWWWWWWWWWWWWWWW..........WWWWWWWWWWWWWWWWWWWWW"
+  ]
+}

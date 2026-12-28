@@ -92,6 +92,8 @@
       "donautal": "Da arbeitet noch wer? Freiwillig? Das ist ja krankhaft.",
       "muenster": "Leise, sonst schieß ich. Ach so, ist nur eine Orgel.",
       "wald": "Bäume. Die halten wenigstens still.",
+      "klinik": "Ich mag keine Krankenhäuser. Da liegt jeder so da, als wäre ich schon dran gewesen.",
+      "tiergarten": "Endlich ein Krokodil. Darf ich? Nur ein kleines Loch.",
       "sender": "Zweihundert Meter hoch, und oben sitzt einer. Den hab ich aber nicht dort hingeschossen.",
       "wiblingen": "Ein Buch hat mich gegrüßt. Ich hab’s nicht erschossen, aber es war knapp."
     },
@@ -133,6 +135,8 @@
       {"on": "death", "bond": -10, "line": "Den trage ich. Bitte. Das kann ich."}
     ],
     "places": {
+      "klinik": "Hier war ich jeden Tag. Zimmer acht habe ich immer ausgelassen. Er hatte so nette Suppe.",
+      "tiergarten": "Die Pinguine und ich, wir kennen uns von der Arbeit.",
       "sender": "Von hier kamen meine Adressen. Ich habe die Stimme immer gemocht. Bitte sagen Sie ihr nicht, dass ich hier bin.",
       "burg": "An dieses Tor habe ich zweihundertelfmal geklopft. Hier ist die Delle.",
       "platz": "Vierhundertzwölf von hier. Die meisten waren leicht.",
@@ -251,6 +255,8 @@
       "donautal": "Hier wurde er gebaut. Ich finde, es riecht nach verpasstem Mittagessen.",
       "hq": "Dreizehn Patienten, keiner hat etwas gesagt. Das ist immer ein schlechtes Zeichen.",
       "knoten": "Er ist da unten. Bitte seien Sie nett zu ihm. Es war noch nie jemand nett zu ihm, und man sieht ja, wohin das führt.",
+      "klinik": "Oh. So viele Betten, und alle belegt. Ich kenne die Hälfte noch vom Telefon.",
+      "tiergarten": "Gehen Sie nicht zu nah an das Krokodil. Ich habe nur zwei Hände, und Sie haben auch nur zwei.",
       "sender": "So ein großer Mast! Damit könnte ich allen gleichzeitig sagen, dass sie genug trinken sollen.",
       "wiblingen": "Sie reden alle gleichzeitig, und jeder hat etwas anderes. Es ist wie Montag früh.",
       "gruft": "Hier liegen lauter Leute, die nie zurückgerufen haben. Ich nehme es ihnen nicht übel.",

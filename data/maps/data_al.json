@@ -103,6 +103,7 @@
   ],
   "units": [
     {"id": "wurster0", "type": "wurster", "at": [5, 22], "facing": 0},
+    {"id": "emma0", "type": "emma", "at": [9, 23], "facing": 0, "if": ["emma_wach"]},
     {"id": "cem0", "type": "cem", "at": [33, 26], "facing": 1},
     {"id": "updater0", "type": "updater", "at": [30, 4], "group": "update", "side": "hostile"},
     {"id": "updater1", "type": "updater", "at": [27, 5], "group": "update", "side": "hostile"},

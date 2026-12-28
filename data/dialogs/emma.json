@@ -1,0 +1,25 @@
+{
+  "_start": [{"if": ["quest:termin:done"], "to": "danach"}, {"if": [], "to": "start"}],
+  "start": {
+    "text": "Emma sitzt im Wartezimmer. Ihre Füße reichen nicht bis zum Boden. „Er hat gesagt, ich bin pünktlich“, sagt sie. „Viertel nach acht. Er hat den Stuhl abgewischt, und dann hat er sich kurz umgedreht, weil ihm etwas ins Auge geflogen ist. Er hat doch gar keine Augen.“",
+    "options": [
+      {
+        "text": "Was fehlt dir denn?",
+        "do": ["quest:termin:done", "bond:webbi:30", "karma:2", "xp:160"],
+        "to": "fehlt"
+      }
+    ]
+  },
+  "fehlt": {
+    "text": "„Husten. Aber der ist weg.“ Sie zählt an den Fingern. „Mama ist auch weg. Und die Katze. Und mein Fahrrad. Webbi hat gefragt: Und sonst? Da habe ich gesagt, dass ich Hunger habe. Den konnte er heilen.“",
+    "options": [{"text": "Bleibst du hier?", "to": "bleibt"}]
+  },
+  "bleibt": {
+    "text": "„Der Doktor sagt, ich darf die Pflaster verteilen. Du siehst aus, als brauchst du drei.“ Sie klebt dir einen Dinosaurier auf die Stirn. Er bleibt dort. Es wird niemand etwas dazu sagen. Nicht zweimal.",
+    "options": [{"text": "Danke, Frau Doktor.", "do": ["item:pflaster:3"]}]
+  },
+  "danach": {
+    "text": "„Ich habe heute den Herrn Wurster untersucht“, sagt Emma. „Er hat Rost. Hat er selber gesagt. Aber es war nur Marmelade.“",
+    "options": [{"text": "Gut gemacht."}]
+  }
+}

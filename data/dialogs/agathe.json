@@ -1,0 +1,61 @@
+{
+  "_start": [
+    {"if": ["alle_wach"], "to": "danach"},
+    {"if": ["halm_wach"], "to": "wach"},
+    {"if": ["traf_agathe"], "to": "wieder"},
+    {"if": [], "to": "start"}
+  ],
+  "start": {
+    "text": "Eine Pflegerin aus Blech schiebt einen Wagen mit Suppe. „Psst“, sagt sie. „Besuchszeit ist von zwei bis vier. Und zwar im Jahr 2071. Sie sind sehr spät, aber Sie haben Schuhe an. Die meisten kommen liegend.“",
+    "do": ["flag:traf_agathe"],
+    "options": [
+      {"text": "Webbi hat angerufen. Hier schlafen welche.", "to": "schlafen"},
+      {"text": "Für wen ist die Suppe?", "to": "suppe"},
+      {"text": "Ich bin gleich wieder weg."}
+    ]
+  },
+  "suppe": {
+    "text": "„Für Zimmer acht. Er isst schlecht.“ Sie hebt den Deckel. Darunter sind siebenundsiebzig Jahre Suppe. „Er liegt aber auch schlecht. Ich vermute, er ist tot. Ich will ihm das nicht so sagen.“",
+    "options": [{"text": "Hier sollen auch Lebende schlafen.", "to": "schlafen"}]
+  },
+  "schlafen": {
+    "text": "„Zwölf. Station Null, ganz hinten.“ Sie wird stolz. „SPATZ hat damals bestimmt, dass alle ihre Ruhe haben sollen. Der Professor hat gesagt: Dann bekommen sie eben Schlaf. Ruhe ist Ruhe, das hat er gelten lassen. Danach ist der Professor hinausgegangen, um für die anderen dasselbe zu versuchen.“\n\nSie schaut auf die Tür. „Er wollte zum Abendessen zurück sein.“",
+    "do": ["quest:vierzehnter:active", "lore:schlaf"],
+    "options": [
+      {"text": "Einer von ihnen soll keine Schuhe haben.", "to": "schuhe"},
+      {"text": "Ich will sie wecken.", "to": "wecken"}
+    ]
+  },
+  "schuhe": {
+    "text": "„Bett eins. Der Herr Halm. Er kam gelaufen, vom Donautal bis hier, barfuß. Er wollte ihm etwas sagen. Dem Vogel. Alle zwei Stunden sagt er es im Schlaf: ‚Moment mal.‘ Es ist sehr eindringlich. Letztes Jahr habe ich vor Schreck eine Vase fallen lassen.“",
+    "options": [{"text": "Genau den brauche ich. Wecken Sie ihn.", "to": "wecken"}]
+  },
+  "wecken": {
+    "text": "„Das Aufwachmittel ist aus. Ich habe es 2090 selbst versucht, an einer Zimmerpflanze.“ Sie zeigt aus dem Fenster. Draußen steht eine Kastanie, die den Kopf schüttelt. „Der Tierarzt im Tiergarten hat noch welches. Für Nashörner. Es wird reichen.“",
+    "options": [{"text": "Und der Schlüssel zur Station?", "to": "schluessel"}]
+  },
+  "schluessel": {
+    "text": "Sie nimmt ihn vom Hals. „Bitte leise. In den Gängen läuft der Abholdienst herum und fühlt jedem den Puls. Wenn er keinen findet, freut er sich. Wenn er einen findet, wartet er.“",
+    "do": ["item:stationsschluessel:1", "place:tiergarten"],
+    "options": [{"text": "Ich bin leise."}]
+  },
+  "wieder": {
+    "text": "„Der Herr Halm hat heute schon viermal ‚Moment mal‘ gesagt“, flüstert Agathe. „Ich habe ihm viermal gesagt: Ja, gern.“",
+    "options": [{"text": "Wo bekomme ich das Aufwachmittel?", "to": "wecken"}, {"text": "Ich passe auf."}]
+  },
+  "wach": {
+    "text": "„Er ist gegangen“, sagt Agathe. „Zu Fuß. Er hat danke gesagt. Es hat noch nie jemand danke gesagt, der hier hinausging. Meistens war das Tuch davor.“",
+    "options": [
+      {"text": "Die anderen elf wecke ich auch noch.", "if": ["!alle_wach"]},
+      {"text": "Sie haben gut aufgepasst.", "do": ["karma:1", "xp:20"], "to": "lob"}
+    ]
+  },
+  "lob": {
+    "text": "Sie stellt die Suppe ab und richtet ihr Häubchen. Es dauert eine Weile. „Dann habe ich jetzt Feierabend?“, fragt sie. Sie sagt es wie jemand, der das Wort nur aus Büchern kennt.",
+    "options": [{"text": "Ja. Für heute."}]
+  },
+  "danach": {
+    "text": "„Alle Betten leer“, sagt Agathe. „Und keines davon musste ich danach abkochen.“ Sie sieht sich um. „Bleiben Sie zum Essen? Es gibt Suppe. Ich habe eine neue angefangen, 2140.“",
+    "options": [{"text": "Ich habe schon gegessen."}]
+  }
+}

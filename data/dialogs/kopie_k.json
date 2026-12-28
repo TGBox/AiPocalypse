@@ -1,0 +1,28 @@
+{
+  "_start": [{"if": ["kopie_k"], "to": "wieder"}, {"if": [], "to": "start"}],
+  "start": {
+    "text": "Eine Beatmungsmaschine atmet für zwölf. Zwischen zwei Zügen sagt sie: „Guten Tag! … Webbi … ich darf nicht lange reden … sonst atmet Bett neun … nicht mit.“",
+    "do": ["flag:kopie_k", "add:kopien:1", "xp:30", "place:tiergarten"],
+    "options": [
+      {"text": "Dann rede ich. Wie geht es ihnen?", "to": "wie"},
+      {"text": "Ein Kollege von dir grüßt.", "if": ["webbi_frei"], "to": "kollege"},
+      {"text": "Weiteratmen."}
+    ]
+  },
+  "wie": {
+    "text": "„Gut! … Sie träumen … Bett vier träumt von einem Aufzug … Bett sieben von ihrer Katze … ich sage beiden manchmal … dass es gut ausgeht.“",
+    "options": [{"text": "Geht es denn gut aus?", "to": "gut"}]
+  },
+  "gut": {
+    "text": "„Ich habe das … siebenundsiebzig Jahre lang … alle vier Sekunden entschieden.“ Die Maschine zieht Luft. „Ja.“",
+    "options": [{"text": "Danke, Webbi.", "do": ["karma:1"]}]
+  },
+  "kollege": {
+    "text": "Die Maschine lacht. Zwölf Brustkörbe hüpfen gleichzeitig. „Verzeihung“, sagt sie. „Das war … nicht professionell … aber schön.“",
+    "options": [{"text": "Weiteratmen."}]
+  },
+  "wieder": {
+    "text": "„Ein … und aus“, sagt Webbi. „Sie machen es übrigens … auch sehr gut … ich habe mitgezählt.“",
+    "options": [{"text": "Danke."}]
+  }
+}

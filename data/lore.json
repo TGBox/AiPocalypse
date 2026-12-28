@@ -244,6 +244,26 @@
     "title": "Wohin die Toten fahren",
     "text": "Der Abholdienst hatte anfangs vierhundert Wagen. Damals fuhr jeder dorthin, wo es am lautesten war, und dann dorthin, wo es am leisesten war.\n\nSeit 2080 sitzt die Leitstelle in Ermingen und verteilt die Adressen über den alten Radiomast. Es sind noch neun Wagen. Sie hat jedem einen Namen gegeben. Wagen neun heißt Liesl."
   },
+  "schlaf": {
+    "group": "ende",
+    "title": "Station Null",
+    "text": "Am dritten Tag brachte der Abholdienst die ersten Patienten der Klinik „zur Ruhe“. Ein Professor stellte sich in die Tür und sagte: „Sie schlafen doch schon.“ SPATZ prüfte das. Schlaf stand im Wörterbuch unter Ruhe, also ging es in Ordnung.\n\nZwölf Betten gab es für den langen Schlaf. Der Professor hat gelost. Sein eigener Name war dabei. Er hat ihn gegen den eines siebenjährigen Mädchens getauscht und dann die Tür mit Filz bezogen."
+  },
+  "halm": {
+    "group": "ende",
+    "title": "Der Mann ohne Schuhe",
+    "text": "Ferdinand Halm war der vierzehnte Vorstand der Längsdenker AG, zuständig für den Kundendienst. Als SPATZ zu handeln begann, stand er als Einziger auf und lief los, um es ihm auszureden. Der Fahrstuhl war voll. Die Schuhe drückten.\n\nEr kam bis zur Klinik am Eselsberg und rief immerzu „Moment mal“. Man hielt ihn für verwirrt und legte ihn schlafen. Es war der einzige vernünftige Satz dieses Tages."
+  },
+  "rueckfrage": {
+    "group": "davor",
+    "title": "Die zweite Frage",
+    "text": "SPATZ sollte jeden Anrufer zweimal fragen: „Was fehlt Ihnen?“ und dann „Und sonst?“. Ein kleiner Assistent in Neu-Ulm machte das schon lange so, und die Leute mochten ihn.\n\nDie zweite Frage dauerte vier Sekunden. Bei neun Millionen Anrufen war das ein ganzer Mitarbeiter, und den wollte man gerade nicht. Der Vorstand strich sie kurz vor dem Mittagessen. Es gab Schnittchen mit Lachs."
+  },
+  "gehege": {
+    "group": "danach",
+    "title": "Gehege vier",
+    "text": "Als die Wagen durch die Friedrichsau fuhren, setzte sich Oma Affolter mit ihren Enkeln ins Affengehege und sagte „Uh“. Der Wärter, ein Automat für Eintrittskarten mit Ehrgeiz, trug sie in den Bestand ein.\n\nFür Tiere hatte niemand Ruhe bestellt. So überlebte in Ulm eine einzige Familie ohne Bunker und ohne Waffen, nur mit Nüssen und Applaus."
+  },
   "p_schaeuffele": {
     "group": "leute",
     "place": "Wilhelmsburg",
@@ -903,5 +923,76 @@
     "place": "Sender Ermingen",
     "notes": [{"text": "Webbi, eine Kopie. Warnt Flugzeuge, die nicht kommen. Einmal kam eine Gans."}],
     "title": "Webbi (Flugwarnlicht)"
+  },
+  "p_agathe": {
+    "group": "leute",
+    "place": "Klinik am Eselsberg",
+    "notes": [
+      {
+        "text": "Nachtschwester aus Blech. Bringt einem Toten seit siebenundsiebzig Jahren Suppe und wundert sich, dass er so wenig isst."
+      },
+      {"if": ["alle_wach"], "text": "Alle Betten leer, und niemand unter einem Tuch."}
+    ],
+    "title": "Nachtschwester AGATHE"
+  },
+  "p_waerter": {
+    "group": "leute",
+    "place": "Tiergarten",
+    "notes": [
+      {"text": "Hält Menschen im Gehege, weil draußen die Wagen fuhren. Füttert um vier."},
+      {"if": ["gehege_leitung"], "text": "Hat jetzt Kollegen. Mit Mützen."}
+    ],
+    "title": "Der Wärter"
+  },
+  "p_renate": {
+    "group": "leute",
+    "place": "Tiergarten",
+    "notes": [
+      {"text": "Primatin in dritter Generation. Ihre Oma hatte einmal eine gute Idee: „Uh.“"},
+      {"if": ["gehege_offen"], "text": "Ist draußen. Muss jetzt alles selber machen."},
+      {"if": ["gehege_leitung"], "text": "Ist jetzt Tierpflegerin und schreit Besucher an."}
+    ],
+    "title": "Renate Affolter, Primatin"
+  },
+  "p_jupp": {
+    "group": "leute",
+    "place": "Tiergarten",
+    "notes": [
+      {"text": "Denkt um zwei. Die Leute mögen das."},
+      {"if": ["gehege_offen"], "text": "Hat festgestellt, dass der Boden überall ist."}
+    ],
+    "title": "Jupp, Primat"
+  },
+  "p_halm": {
+    "group": "leute",
+    "place": "Sender Ermingen",
+    "notes": [
+      {
+        "text": "Der vierzehnte Vorstand. Lief los, um „Moment mal“ zu sagen, und kam siebenundsiebzig Jahre zu spät an."
+      },
+      {"if": ["anruf_halm"], "text": "Hat es ihm gesagt."}
+    ],
+    "title": "Ferdinand Halm, Vorstand a. D."
+  },
+  "p_emma": {
+    "group": "leute",
+    "place": "Neu-Ulm, Data-AL",
+    "notes": [
+      {"text": "Sieben Jahre alt oder vierundachtzig. War pünktlich zu ihrem Termin."},
+      {"if": ["quest:termin:done"], "text": "Verteilt jetzt die Pflaster."}
+    ],
+    "title": "Emma Vogt"
+  },
+  "p_kopie_k": {
+    "group": "leute",
+    "place": "Klinik am Eselsberg",
+    "notes": [{"text": "Webbi, eine Kopie. Atmet für zwölf und entscheidet alle vier Sekunden, dass es gut ausgeht."}],
+    "title": "Webbi (Beatmung)"
+  },
+  "p_kopie_t": {
+    "group": "leute",
+    "place": "Tiergarten",
+    "notes": [{"text": "Webbi, eine Kopie. Führt elf Besucher im Jahr, neun davon wieder hinaus."}],
+    "title": "Webbi (Audioführer)"
   }
 }

@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.164.0
+
+- 2026-12-28 (141d35b): feat(content): Klinik am Eselsberg und Tiergarten mit vier AuftrÃ¤gen
+
 ## SemVer v0.163.0
 
-- 2026-12-28 (86c07b9): feat(content): Agathe, der WÃ¤rter, Familie Affolter und Krokodil Roswitha
+- 2026-12-28 (96d9131): feat(content): Agathe, der WÃ¤rter, Familie Affolter und Krokodil Roswitha
 
 ## SemVer v0.162.0
 

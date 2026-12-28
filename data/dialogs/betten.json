@@ -1,0 +1,40 @@
+{
+  "_start": [{"if": ["alle_wach"], "to": "leer"}, {"if": ["item:aufwachrest"], "to": "rest"}, {"if": [], "to": "start"}],
+  "start": {
+    "text": "Elf Betten, elf Schläfer. Eine Frau hält im Schlaf eine Aktentasche fest. Ein kleines Mädchen hält die Hand der Frau daneben. Die Frau daneben hat es nie bemerkt. Oder doch, denn sie hält auch fest.",
+    "options": [{"text": "Leise weitergehen."}]
+  },
+  "rest": {
+    "text": "Die Spritze prickelt. Es reicht für alle. Sie hatten einen Beruf, eine Straße und eine Katze. Davon ist noch die Straße übrig, teilweise.",
+    "options": [
+      {
+        "text": "Alle wecken.",
+        "do": ["item:aufwachrest:-1", "flag:alle_wach", "flag:emma_wach", "karma:5", "xp:180"],
+        "to": "wach"
+      },
+      {
+        "text": "Schlafen lassen. Draußen ist es nicht besser.",
+        "do": ["item:aufwachrest:-1", "flag:schlafen_lassen", "xp:60"],
+        "to": "lassen"
+      },
+      {"text": "Ich muss darüber nachdenken."}
+    ]
+  },
+  "wach": {
+    "text": "Sie sitzen auf, einer nach dem anderen, wie eine sehr langsame Welle. Eine Frau fragt, ob ihr Bus noch fährt. Ein Mann weint, weil er so gut geschlafen hat. Das Mädchen sieht dich an. „Ich bin Emma. Ich habe am Montag einen Termin. Um Viertel nach acht.“",
+    "options": [{"text": "Den hast du noch. Bei Data-AL in Neu-Ulm.", "to": "emma"}]
+  },
+  "emma": {
+    "text": "„Bei Webbi?“, sagt Emma. Sie zieht schon die Schuhe an. Sie sind siebenundsiebzig Jahre alt und passen genau. Die Frau mit der Aktentasche nimmt sie an die Hand. „Ich bringe dich“, sagt sie. „Meine Besprechung ist vermutlich ausgefallen.“",
+    "do": ["place:neu_ulm"],
+    "options": [{"text": "Viel Glück euch allen."}]
+  },
+  "lassen": {
+    "text": "Du drückst die Spritze in den Ausguss. Der Ausguss gurgelt und ist hellwach. Hinter dir atmen elf Menschen ruhig weiter. In ihren Träumen ist es noch 2071, und der Bus fährt.",
+    "options": [{"text": "Das Licht ausmachen."}]
+  },
+  "leer": {
+    "text": "Elf leere Betten, ordentlich gemacht. Auf einem liegt eine Aktentasche mit einem Zettel: „Brauche ich nicht mehr. Bitte nehmen Sie sich ein Bonbon.“ Die Bonbons sind Fossilien.",
+    "options": [{"text": "Weitergehen."}]
+  }
+}
