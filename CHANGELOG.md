@@ -2,7 +2,8 @@
 
 ## SemVer v0.190.0
 
-- 2026-12-28 (61e81f3): test(figures): build every look, creature and movement
+- 2026-12-28 (db3d247): docs: describe how figures are made
+- 2026-12-28 (d8ec9c3): test(figures): build every look, creature and movement
 - 2026-12-28 (59eab6c): feat(figures): walk, attack and fall with frames of the solid models
 
 ## SemVer v0.189.0

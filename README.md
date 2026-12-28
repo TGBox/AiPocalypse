@@ -109,7 +109,7 @@ AiPocalypse/
 - **Karte:** Das Zeichenraster in `rows` nutzt die Legende `TILES` in `scripts/core/hex_map.gd`.
 - **Geräusch:** `scripts/core/sound_book.gd` beschreibt jedes Geräusch in wenigen Zeilen, `sound_clip.gd` liefert Rauschen, Töne und Hüllkurven. Mehrere Varianten pro Geräusch verhindern Eintönigkeit.
 - **Musik:** `data/music.json` enthält Noten (`A4 1.5` ist ein Ton mit anderthalb Schlägen, `-` eine Pause), `scripts/core/composer.gd` spielt sie auf erfundenen Instrumenten.
-- **Aussehen:** `look` in `data/units.json` bestimmt Frisur, Hut, Kleidung und Körperbau, `scripts/world/person_art.gd` und `scripts/ui/portrait.gd` zeichnen danach.
+- **Aussehen:** `look` in `data/units.json` bestimmt Frisur, Hut, Kleidung und Körperbau, `scripts/world/person_model.gd` baut danach ein räumliches Modell. `scripts/world/figure_studio.gd` fotografiert es für die Karte und für das Porträt.
 - `tests/test_content.gd` findet tote Verweise, unbekannte Gegenstände und Gespräche ohne Ausgang.
 
 ---
