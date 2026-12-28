@@ -45,7 +45,8 @@ godot --path .
 | `M` | Alle Missionen mit Fortschritt, dort auswählen, welche verfolgt wird |
 | `T` | Nächste Mission verfolgen, der Pfeil zeigt zum nächsten Schritt |
 | Grüne Felder am Rand | In die nächste Straße oder auf den Stadtplan |
-| Mausrand oder Pfeiltasten | Kamera bewegen, `Pos1` zurück zur Figur |
+| Rechte Maustaste halten und ziehen | Karte verschieben, auch mit Pfeiltasten oder am Bildrand, mit Umschalt schneller |
+| `H` oder `Pos1` | Kamera zurück zur Figur |
 | `Y` / `X` | Kamera in Vierteln drehen, auch mit gedrückter mittlerer Maustaste oder am Kompass |
 | `Alt` halten | Namen von allem zeigen, was man anfassen kann, und hohe Wände flach legen |
 | `W` | Wände dauerhaft flach oder nicht, auch im Menü einstellbar |
