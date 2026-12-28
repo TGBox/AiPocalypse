@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.157.0
+
+- 2026-12-28 (af12cc1): feat(content): BÃ¼cherleute, Silberfische und schwere LektÃ¼re
+
 ## SemVer v0.156.0
 
-- 2026-12-28 (920f9ba): feat(world): GegenstÃ¤nde, die reden, haben ein Gesicht
+- 2026-12-28 (9a3f5c7): feat(world): GegenstÃ¤nde, die reden, haben ein Gesicht
 
 ## SemVer v0.155.0
 

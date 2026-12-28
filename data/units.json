@@ -1850,5 +1850,98 @@
       "Ich wurde für 19,90 angeschafft. Mit Akkuschrauber.",
       "Kann ich Ihnen etwas aufhalten? Den Mund vielleicht?"
     ]
+  },
+  "walburga": {
+    "name": "Schwester Walburga",
+    "hp": 34,
+    "ap": 6,
+    "skill": 40,
+    "weapon": "fists",
+    "xp": 0,
+    "look": {
+      "kind": "person",
+      "coat": "#3a3a44",
+      "hat": "#e4e0d4",
+      "skin": "#dcb292",
+      "hair": "#b8b2a6",
+      "robe": true
+    },
+    "dialog": "walburga",
+    "barks": [
+      "Leise! Der Faust hat heute Migräne.",
+      "Nicht anlehnen. Das ist eine Säule aus Holz und das daneben ein Roman."
+    ]
+  },
+  "anselm": {
+    "name": "Bruder Anselm",
+    "hp": 26,
+    "ap": 6,
+    "skill": 30,
+    "weapon": "fists",
+    "xp": 0,
+    "look": {
+      "kind": "person",
+      "coat": "#5a4a3a",
+      "hat": "#4a3c2e",
+      "skin": "#d4a684",
+      "hair": "#8a7a5a",
+      "robe": true
+    },
+    "dialog": "anselm",
+    "barks": [
+      "Müller, Alfons. Müller, Anna. Müller, Anton. Es nimmt kein Ende. Doch. Es hat eines genommen.",
+      "Kein Anschluss unter dieser Nummer. Und unter dieser. Und unter dieser."
+    ]
+  },
+  "kasimir": {
+    "name": "Kasimir, Kriminalroman",
+    "hp": 28,
+    "ap": 6,
+    "skill": 34,
+    "weapon": "fists",
+    "xp": 0,
+    "look": {
+      "kind": "person",
+      "coat": "#4a3a3a",
+      "hat": "#2c2420",
+      "skin": "#cf9c78",
+      "hair": "#3a2a20",
+      "hatkind": "brim",
+      "wear": "coat"
+    },
+    "dialog": "kasimir",
+    "barks": [
+      "Es war eine dunkle und stürmische Nacht. Ich fange immer so an, auch beim Frühstück.",
+      "Der Mörder war … Ja. Eben."
+    ]
+  },
+  "buch": {
+    "name": "Ein Buch",
+    "hp": 22,
+    "ap": 6,
+    "skill": 24,
+    "weapon": "fists",
+    "xp": 0,
+    "wanders": true,
+    "flees": true,
+    "look": {"kind": "person", "coat": "#6a5a4a", "hat": "", "skin": "#d9a982", "hair": "#6a4a2a", "robe": true},
+    "barks": [
+      "Man nehme drei Eier. Mehr habe ich vergessen, seit ich gefallen bin.",
+      "Kapitel vier. Darin stirbt der Hund. Tut mir leid, ich sage es immer gleich.",
+      "Ich bin ein Atlas. Fragen Sie nicht nach Afrika, da habe ich einen Kaffeefleck."
+    ]
+  },
+  "silberfisch": {
+    "name": "Silberfisch, belesen",
+    "hp": 30,
+    "ap": 9,
+    "skill": 54,
+    "weapon": "kieferzange",
+    "xp": 38,
+    "perception": 5,
+    "evasion": 12,
+    "armor": {"block": 1, "absorb": 15},
+    "look": {"kind": "silverfish", "color": "#8f9aa6"},
+    "barks": ["*raschelt in einem Kapitel*", "*verdaut hörbar ein Vorwort*"]
   }
 }

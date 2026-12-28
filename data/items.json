@@ -943,5 +943,53 @@
     "icon": "book",
     "effect": "skillup:medicine:6",
     "used": "Du liest. Der Mensch hat zweihundertsechs Knochen. Danach zählst du unterwegs automatisch mit."
+  },
+  "durchwahl": {
+    "name": "Durchwahl von SPATZ",
+    "text": "Ein Zettel in schöner Mönchsschrift: „Längsdenker AG, Kundendienst: 0.“ Darunter ein Tropfen. Es ist keine Tinte.",
+    "type": "misc",
+    "value": 0,
+    "grams": 10,
+    "icon": "paper",
+    "keep": true
+  },
+  "kieferzange": {
+    "name": "Mandibeln",
+    "type": "weapon",
+    "kind": "melee",
+    "min": 5,
+    "max": 11,
+    "ap": 4,
+    "range": 1,
+    "value": 0,
+    "grams": 0,
+    "icon": "fist",
+    "natural": true,
+    "crit": 10,
+    "sound": "slice"
+  },
+  "letzte_seite": {
+    "name": "Letzte Seite eines Krimis",
+    "text": "Seite vierhundertzwölf. Jemand hat sie als Lesezeichen benutzt und ist dann eingeschlafen. Für siebenundsiebzig Jahre.",
+    "type": "misc",
+    "value": 0,
+    "grams": 10,
+    "icon": "paper",
+    "keep": true
+  },
+  "foliant": {
+    "name": "Weltgeschichte, Band drei",
+    "text": "Zwölf Kilo Mittelalter mit Metallecken. Überzeugt auf kurze Entfernung.",
+    "type": "weapon",
+    "kind": "melee",
+    "min": 8,
+    "max": 16,
+    "ap": 5,
+    "range": 1,
+    "value": 130,
+    "grams": 5200,
+    "icon": "book",
+    "crit": 5,
+    "sound": "punch"
   }
 }
