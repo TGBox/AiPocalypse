@@ -1,8 +1,13 @@
 # Changelog
 
+## SemVer v0.169.0
+
+- 2026-12-28 (e402064): feat(characters): Viel mehr Auswahl beim Aussehen, von hinten nach vorn gezeichnet
+
 ## SemVer v0.168.0
 
-- 2026-12-28 (77435ce): feat(companions): Webbi ist rund und weiÃŸ, mit Bildschirmgesicht und Stethoskop
+- 2026-12-28 (cec859b): Merge pull request #7 from TGBox/feature/webbi-aussehen
+- 2026-12-28 (b037a4e): feat(companions): Webbi ist rund und weiÃŸ, mit Bildschirmgesicht und Stethoskop
 
 ## SemVer v0.167.2
 
