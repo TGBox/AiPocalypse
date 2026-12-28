@@ -16,8 +16,6 @@ const RUN_TIME: float = 0.17
 const FIGHT_STEP_TIME: float = 0.2
 const NAMED_VICTIM_KARMA: int = -5
 const VICTIM_STANDING: int = -12
-## Killing these is no loss to anybody.
-const OUTLAWS: Array[String] = ["blaese", "rosi", "eberhard"]
 const EDGE: float = 12.0
 const SCROLL_SPEED: float = 760.0
 ## A held right mouse button moves the map after this distance. Less than that is a plain right click.
@@ -54,6 +52,8 @@ var tracker: QuestTracker = null
 var compass: Compass = Compass.new()
 ## The backpack next to the picture. Only visible on wide screens.
 var side_pack: SidePack = SidePack.new()
+
+var justice: Justice = Justice.new(self)
 
 var _texts: Dictionary = Content.texts()
 var _dialog: Dictionary = {}
@@ -194,6 +194,7 @@ func enter_map(map_id: String, cell: Vector2i) -> void:
 	elif not in_encounter():
 		_comment_on_place()
 	_greet_arrival()
+	justice.arrive()
 
 
 ## What a map does once when the hero arrives under certain conditions.
@@ -634,7 +635,8 @@ func hint_for(cell: Vector2i) -> String:
 		return unit.name + Language.t(" (tot)") if not unit.is_machine else unit.name + Language.t(" (Schrott)")
 	var object: Dictionary = map.object_at(cell)
 	if not object.is_empty():
-		return str(object.get("name", ""))
+		var note: String = justice.owner_hint(object)
+		return str(object.get("name", "")) + (Language.t(" (verschlossen)") if _is_locked(object) else "") + ("" if note == "" else ", " + note)
 	if not map.exit_at(cell).is_empty():
 		return Language.t("Nach draußen")
 	if mode == Mode.COMBAT and not armed and not view.route.is_empty():
@@ -644,6 +646,8 @@ func hint_for(cell: Vector2i) -> String:
 
 func _hint_color(cell: Vector2i) -> Color:
 	var unit: Unit = unit_at(cell)
+	if unit == null and Law.owner_of(state, map.object_at(cell)) != "":
+		return UiKit.RED.lightened(0.2)
 	return UiKit.RED.lightened(0.2) if unit != null and unit.side == Unit.Team.HOSTILE and unit.alive() else UiKit.AMBER
 
 
@@ -674,7 +678,7 @@ func _idle() -> void:
 
 
 func _keep_busy() -> void:
-	if _look_for_trouble():
+	if _look_for_trouble() or justice.look_out():
 		return
 	if _talk.is_empty() and _rng.randf() < 0.12:
 		_start_talk()
@@ -850,6 +854,8 @@ func _right_click(cell: Vector2i, at: Vector2) -> void:
 			if unit.side != Unit.Team.PARTY and not unit.is_spared:
 				actions.append({"id": "attack", "text": Language.t("Angreifen")})
 				actions.append({"id": "aim", "text": Language.t("Körperteil anvisieren")})
+			if mode == Mode.EXPLORE and justice.can_rob(unit):
+				actions.append({"id": "rob", "text": Language.t("Bestehlen")})
 			if _is_companion(unit):
 				actions.append_array(_companion_actions(unit))
 	elif not object.is_empty():
@@ -883,15 +889,25 @@ func _menu_action(id: String, cell: Vector2i) -> void:
 			else:
 				_combat_attack(unit)
 		"aim":
-			if battle == null:
+			if battle == null and justice.is_crime(unit):
+				attack_peaceful(unit, hero)
+			elif battle == null:
 				start_battle(unit.group, hero)
 			_aim_at(unit)
+		"rob":
+			_rob(unit)
 		"treat":
 			_treat(unit)
 		"order":
 			Company.toggle_order(state, unit.type)
 			Company.prepare(state, unit)
 			floats.add(unit, Language.t("Ich halte mich zurück.") if unit.flees else Language.t("Ich geh ran."))
+
+
+func _rob(unit: Unit) -> void:
+	if await walk_beside(unit.cell, false) and HexGrid.distance(hero.cell, unit.cell) <= 1:
+		hero.face(unit.cell)
+		justice.open_pockets(unit)
 
 
 func _companion_actions(unit: Unit) -> Array[Dictionary]:
@@ -1071,10 +1087,8 @@ func _play_step(unit: Unit, duration: float) -> void:
 
 func use_object(object: Dictionary) -> void:
 	var saved: Dictionary = state.map_state()
-	if object.has("lock") and not object["id"] in saved["open"]:
-		if not _try_lock(object):
-			return
-		if map.is_door(object):
+	if _is_locked(object):
+		if not _try_lock(object) or map.is_door(object):
 			return
 	if object.has("lore") and state.learn(object["lore"]):
 		_read(object)
@@ -1084,7 +1098,7 @@ func use_object(object: Dictionary) -> void:
 		start_dialog(object["dialog"], object["name"], object.get("look", {}), object)
 	elif object.has("loot"):
 		say(str(object["text"]))
-		_open_loot(object["id"], object["name"], object["loot"], int(object.get("karma", 0)))
+		_open_loot(object["id"], object["name"], object["loot"], object)
 	elif object.has("once") and not object["id"] in saved["used"]:
 		saved["used"].append(object["id"])
 		say(str(object["text"]))
@@ -1105,10 +1119,17 @@ func _read(object: Dictionary) -> void:
 	_show_note(page["title"], page["text"], [{"text": Language.t("Ins Notizbuch damit."), "do": ["search:" + str(object["id"])]}])
 
 
+## Whatever has been emptied in an older game counts as open.
+func _is_locked(object: Dictionary) -> bool:
+	var saved: Dictionary = state.map_state()
+	return object.has("lock") and not object["id"] in saved["open"] and not (saved["loot"] as Dictionary).has(object["id"])
+
+
 func lock_chance(lock: Dictionary) -> int:
 	return clampi(50 + (state.skill(lock["skill"]) - int(lock["min"])) * 2, 0, 95)
 
 
+## Keys work at once and electronics are a matter of chance. Everything else is picked by hand.
 func _try_lock(object: Dictionary) -> bool:
 	var lock: Dictionary = object["lock"]
 	var skill_name: String = Language.t(Rules.SKILLS[lock["skill"]]["name"])
@@ -1116,6 +1137,11 @@ func _try_lock(object: Dictionary) -> bool:
 		say(Language.t("%s: Es piept freundlich. Offen.") % object["name"])
 		_open_object(object)
 		return true
+	if justice.keeps_off(object):
+		return false
+	if lock["skill"] == "locks":
+		_pick_lock(object)
+		return false
 	var chance: int = lock_chance(lock)
 	if chance <= 5:
 		say(Language.t("%s Mit %d %% %s hast du hier keine Chance.") % [lock["text"], state.skill(lock["skill"]), skill_name])
@@ -1131,20 +1157,47 @@ func _try_lock(object: Dictionary) -> bool:
 	return true
 
 
-func _open_loot(id: String, title: String, original: Dictionary, karma: int = 0) -> void:
+## The window with the lock. Every broken pick costs time, too.
+func _pick_lock(object: Dictionary) -> void:
+	var window: LockWindow = LockWindow.new(object["name"], object["lock"], state, _rng, justice.owner_note(object))
+	window.closed.connect(func() -> void: advance_time(Justice.PICKING_MINUTES * (1 + window.play.broken)))
+	window.opened.connect(func() -> void:
+		say(Language.t("%s ist offen.") % object["name"])
+		_open_object(object)
+		_gain("xp:%d" % (10 + int(object["lock"]["min"]) / 2))
+		if not map.is_door(object):
+			use_object(object))
+	open_window(window)
+
+
+## The object is given for containers, which may belong to somebody.
+func _open_loot(id: String, title: String, original: Dictionary, object: Dictionary = {}) -> void:
 	var stores: Dictionary = state.map_state()["loot"]
+	var owned: bool = Law.owner_of(state, object) != ""
 	if not stores.has(id):
 		stores[id] = original.duplicate()
-		if karma != 0:
-			_gain("karma:%d" % karma)
+		if object.has("karma") and not owned:
+			_gain("karma:%d" % int(object["karma"]))
+	var before: Dictionary = (stores[id] as Dictionary).duplicate()
 	AudioManager.play("bag")
 	var window: ExchangeWindow = ExchangeWindow.new(title, state, stores[id], false)
 	window.changed.connect(_state_changed)
 	open_window(window)
+	if owned:
+		window.closed.connect(justice.check_theft.bind(object, before, stores[id]))
+
+
+## Belongings of somebody, the same whether they are still alive or not.
+func store_of_body(unit: Unit) -> Dictionary:
+	var stores: Dictionary = state.map_state()["loot"]
+	var id: String = "unit_" + unit.id
+	if not stores.has(id):
+		stores[id] = Law.belongings(state, unit)
+	return stores[id]
 
 
 func _search_body(unit: Unit) -> void:
-	_open_loot("unit_" + unit.id, unit.name, unit.loot)
+	_open_loot("unit_" + unit.id, unit.name, store_of_body(unit))
 
 
 # --- Windows ------------------------------------------------------------------
@@ -1235,6 +1288,9 @@ func _on_action(action: String) -> void:
 		"end_combat":
 			if battle != null and battle.can_disengage():
 				say(_texts["combat"]["leave"])
+				_finish_battle()
+			elif justice.can_surrender() and mode == Mode.COMBAT:
+				say(_texts["alarm"]["surrender"], UiKit.AMBER)
 				_finish_battle()
 			elif battle != null:
 				say(_texts["combat"]["cannot_leave"])
@@ -1352,6 +1408,17 @@ func start_dialog(id: String, speaker: String, look: Dictionary, object: Diction
 	_show_node(state.start_node(_dialog))
 
 
+## A conversation that was put together on the spot.
+func show_talk(speaker: String, look: Dictionary, dialog: Dictionary) -> void:
+	state.store_hero_unit(hero)
+	_dialog = dialog
+	_speaker = speaker
+	_speaker_look = look
+	_dialog_object = {}
+	mode = Mode.WINDOW
+	_show_node("start")
+
+
 func _show_node(id: String) -> void:
 	var node: Dictionary = _dialog[id]
 	for effect: Variant in node.get("do", []):
@@ -1435,6 +1502,8 @@ func _run_effect(effect: String) -> void:
 			_give_hint()
 		"wave":
 			_call_wave(part[1])
+		"law":
+			justice.answer(part[1])
 		"slides":
 			finish_game()
 		_:
@@ -1510,6 +1579,9 @@ func _open_trade(shop: String) -> void:
 	state.trading_with = data.get("faction", "")
 	if state.hated_by(state.trading_with):
 		say(Language.t("Mit dir handelt man hier nicht mehr. Man handelt höchstens noch um dich."), UiKit.RED)
+		return
+	if Law.worst(state, justice.area()) in ["assault", "murder"]:
+		say(Law.words()["no_trade"], UiKit.RED)
 		return
 	var window: ExchangeWindow = ExchangeWindow.new(data["name"], state, state.shop_stock(shop), true)
 	window.changed.connect(_state_changed)
@@ -1625,9 +1697,19 @@ func _apply_sky_to_battle() -> void:
 func _attack_from_peace(target: Unit) -> void:
 	if target == null or target.side == Unit.Team.PARTY or _is_off_limits(target):
 		return
-	start_battle(target.group, hero)
+	if justice.is_crime(target):
+		attack_peaceful(target, hero)
+	else:
+		start_battle(target.group, hero)
 	if mode == Mode.COMBAT:
 		_combat_attack(target)
+
+
+## A fight against somebody who has done nothing. Everybody around has an opinion on that.
+func attack_peaceful(target: Unit, first: Unit) -> void:
+	justice.add_victim(target)
+	start_battle(target.group, first)
+	justice.spread_alarm(target)
 
 
 ## Some people are simply not shot at. The hero is told so.
@@ -1671,6 +1753,7 @@ func _escape(zone: Dictionary) -> void:
 	say(_texts["combat"]["escape"], UiKit.AMBER)
 	battle = null
 	_wake_spared()
+	justice.settle()
 	view.threats.clear()
 	state.store_hero_unit(hero)
 	hero.reset_conditions()
@@ -1735,10 +1818,13 @@ func _hero_strike(target: Unit, part: String, burst: bool) -> void:
 	if target.side == Unit.Team.NEUTRAL or target in battle.bystanders:
 		_provoke_group(target)
 	await _strike(hero, target, part, burst)
+	justice.spread_alarm(target)
 	_after_hero_action()
 
 
 func _provoke_group(target: Unit) -> void:
+	if justice.is_crime(target):
+		justice.add_victim(target)
 	if not target.group in state.map_state()["hostile"]:
 		state.map_state()["hostile"].append(target.group)
 	for unit: Unit in units:
@@ -1782,6 +1868,7 @@ func _next_turn() -> void:
 	if battle.finished():
 		_finish_battle()
 		return
+	justice.run_away()
 	mode = Mode.COMBAT
 	view.center_on(Vector2(hero.cell))
 	refresh()
@@ -1957,11 +2044,11 @@ func _kill(unit: Unit, killer: Unit, brutal: bool) -> void:
 		state.map_state()["dead"][unit.id] = [unit.cell.x, unit.cell.y]
 		if killer.side == Unit.Team.PARTY:
 			state.count_kill(unit.type)
-			if unit.faction != "":
+			if unit.faction != "" and not justice.in_progress(): # Otherwise it depends on who saw it.
 				_gain("rep:%s:%d" % [unit.faction, VICTIM_STANDING])
 		if unit.dialog != "":
 			state.flags[unit.type + "_tot"] = true
-		if unit.dialog != "" and not unit.is_machine and not unit.type in OUTLAWS:
+		if unit.dialog != "" and not unit.is_machine and not unit.is_outlaw:
 			_gain("karma:%d" % NAMED_VICTIM_KARMA)
 
 
@@ -2007,6 +2094,7 @@ func _finish_battle() -> void:
 	if reward > 0:
 		say(str(_texts["combat"]["win"]).format({"x": reward}), UiKit.AMBER)
 		_gain("xp:%d" % reward)
+	justice.settle()
 	_check_battle_goals()
 	_store_party()
 	refresh()

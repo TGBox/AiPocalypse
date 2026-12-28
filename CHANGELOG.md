@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.203.0
+
+- 2026-12-28 (9c1baf9): feat(world): let people see thefts and killings, flee, help or ask for damages
+
 ## SemVer v0.202.0
 
-- 2026-12-28 (6634dbd): feat(law): add owners, fines and what people carry in their pockets
+- 2026-12-28 (f75696e): feat(law): add owners, fines and what people carry in their pockets
 
 ## SemVer v0.201.0
 
