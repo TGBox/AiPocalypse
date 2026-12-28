@@ -2,7 +2,8 @@
 
 ## SemVer v0.182.2
 
-- 2026-12-28 (b230beb): perf(world): Nur bewegte und sichtbare Dinge neu zeichnen
+- 2026-12-28 (c3294f5): test: Protokoll und Bodennetz geprÃ¼ft
+- 2026-12-28 (25dd076): perf(world): Nur bewegte und sichtbare Dinge neu zeichnen
 
 ## SemVer v0.182.1
 
