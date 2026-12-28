@@ -2,7 +2,8 @@
 
 ## SemVer v0.167.2
 
-- 2026-12-28 (59cd2d9): fix(ui): Offener Schritt steht im Notizbuch ganz oben
+- 2026-12-28 (ebd7424): docs: Hauptmission und neue Orte in der README
+- 2026-12-28 (211582e): fix(ui): Offener Schritt steht im Notizbuch ganz oben
 
 ## SemVer v0.167.1
 

@@ -62,9 +62,10 @@ Im Kampf hat jede Figur Aktionspunkte (AP) für Schritte, Angriffe und Gegenstä
 
 ### Was es sonst noch gibt
 
-- **Umland:** Vom Stadtrand führt eine zweite Karte nach Neu-Ulm, ins Blautal und ins Donautal. Unbekanntes Land ist schwarz, bis man dort war.
+- **Hauptmission:** Sieben Kapitel, vom Totenschein der Burg bis zu einem Anruf, auf den SPATZ seit 77 Jahren wartet. Das Notizbuch zeigt Kapitel und nächsten Schritt.
+- **Umland:** Vom Stadtrand führt eine zweite Karte nach Neu-Ulm, ins Blautal, ins Donautal, zum Kloster Wiblingen, zum Sender Ermingen, zur Klinik am Eselsberg und in den Tiergarten. Unbekanntes Land ist schwarz, bis man dort war.
 - **Gruppen:** Vier Gruppen merken sich, wem du hilfst. Freunde öffnen Türen und geben Rabatt, Feinde schießen.
-- **Begleitung:** Fünf Leute und Geräte gehen mit, haben eine Meinung zu deinen Taten und können sterben. Verarzten geht mit Rechtsklick.
+- **Begleitung:** Sechs Leute und Geräte gehen mit, haben eine Meinung zu deinen Taten und können sterben. Verarzten geht mit Rechtsklick.
 - **Schwierigkeit:** Drei Stufen, jederzeit im Menü umstellbar.
 - **Tag, Nacht und Wetter:** Nachts und bei Nebel treffen ferne Schüsse schlechter, dafür sieht man dich später. Laternen helfen. Bei Gewitter sucht sich der Blitz Metall.
 
