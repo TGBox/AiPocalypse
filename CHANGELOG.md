@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.224.0
+
+- 2026-12-28 (30f2303): feat(world): show on the maps who has won and who has lost
+
 ## SemVer v0.223.0
 
-- 2026-12-28 (15bcf1f): feat(story): open six ways to SPATZ with rivals and turns of their own
+- 2026-12-28 (ceda2df): feat(story): open six ways to SPATZ with rivals and turns of their own
 
 ## SemVer v0.222.0
 
