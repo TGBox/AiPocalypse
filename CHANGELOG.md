@@ -1,8 +1,13 @@
 # Changelog
 
+## SemVer v0.219.0
+
+- 2026-12-28 (69db5da): feat(rules): let seeded chance answer questions about a game
+
 ## SemVer v0.218.0
 
-- 2026-12-28 (46480fb): feat(portrait): draw every find that ends up in the chronicle
+- 2026-12-28 (2e6e16d): Merge pull request #15 from TGBox/feature/bilder
+- 2026-12-28 (60ed608): feat(portrait): draw every find that ends up in the chronicle
 
 ## SemVer v0.217.0
 
