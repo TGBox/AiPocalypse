@@ -1,0 +1,86 @@
+{
+  "_start": [
+    {"if": ["altheim_frei"], "to": "daheim"},
+    {"if": ["altheim_dora"], "to": "chefin"},
+    {"if": ["schultes_tot", "dora_auftrag"], "to": "lohn"},
+    {"if": ["schultes_tot"], "to": "lohn"},
+    {"if": [], "to": "start"}
+  ],
+  "start": {
+    "text": "An der Kasse sitzt eine Frau mit Irokesenschnitt und Zapfpistole. Hinter ihr hängt eine Preistafel: Null, A, B, AB. „Säule vier ist frei“, sagt Diesel-Dora. „Du bist mein Typ. Ich seh das am Hals.“",
+    "options": [
+      {"text": "Ihr zapft Menschen ab?", "to": "zapfen"},
+      {
+        "text": "Der Schultes knackt Nüsse mit fremden Zähnen.",
+        "if": ["quest:altheim:active"],
+        "to": "schultes"
+      },
+      {"text": "Was hältst du vom Schultes?", "to": "schultes"},
+      {"text": "Zeig mir, was du verkaufst.", "do": ["trade:dora"]},
+      {"text": "Ich schaue nur."}
+    ]
+  },
+  "zapfen": {
+    "text": "„Nur Selbstbedienung“, sagt Dora. „Benzin gibt’s seit sechzig Jahren keins, aber die Leute wollen ja irgendwas in den Kanister. Im Osten zahlen sie gut für Null negativ. Ich frag nicht, wofür. Es hat nachts geklopft und war sehr höflich.“",
+    "options": [
+      {"text": "Und der Mann in der Waschanlage?", "if": ["!traugott_frei", "!traugott_tot"], "to": "mann"},
+      {"text": "Reden wir über den Schultes.", "to": "schultes"},
+      {"text": "Mir wird schwindlig."}
+    ]
+  },
+  "mann": {
+    "text": "„Traugott. Stammkunde. Wollte für zehn Euro tanken, ich hab ihm für zehn Liter rausgenommen.“ Sie zuckt mit den Schultern. „Wächst nach. Kannst ihn haben, für vierzig. Er ist aber fast leer.“",
+    "options": [
+      {"text": "Vierzig. Gib mir den Schlüssel.", "price": 40, "to": "schluessel"},
+      {
+        "text": "Der ist doch leer. Leergut nehme ich so mit.",
+        "skill": "barter",
+        "min": 50,
+        "to": "schluessel"
+      },
+      {"text": "Behalt ihn.", "do": ["karma:-1"]}
+    ]
+  },
+  "schluessel": {
+    "text": "Sie lacht so, dass eine Säule anspringt. „Leergut“, sagt sie. „Nimm ihn. Aber Pfand gibt’s keins.“",
+    "do": ["item:waschschluessel:1", "karma:2"],
+    "options": [{"text": "Danke."}]
+  },
+  "schultes": {
+    "text": "„Mein Bruder. Hat sich eine Kette umgehängt und nennt sich Bürgermeister. Ich mach die Arbeit, er macht Reden.“ Sie spuckt in einen Kanister. „Wenn er umfällt, fällt das Dorf an mich. Dann gibt’s hier endlich eine zweite Waschstraße. Und für dich die Pistole hier. Ich hab zwei.“",
+    "options": [
+      {"text": "Er fällt um. Verlass dich darauf.", "do": ["flag:dora_auftrag", "quest:altheim:active"]},
+      {"text": "Hat er wirklich Omas Gebiss?", "to": "gebiss"},
+      {"text": "Klärt das beim Essen."}
+    ]
+  },
+  "gebiss": {
+    "text": "Dora wird für einen Moment sehr klein. „Im Schreibtisch, rechts“, sagt sie. „Bring’s ihr bloß nicht. Wenn die ruft …“ Sie setzt sich unwillkürlich gerade hin und zieht die Ärmel über die Flecken.",
+    "do": ["quest:altheim:active"],
+    "options": [{"text": "Interessant."}]
+  },
+  "lohn": {
+    "text": "„Er ist umgefallen“, sagt Dora. Sie weint nicht, aber sie dreht die Preistafel auf „Heute halbe Liter“. „Das Dorf gehört mir. Und die hier dir. Halt sie von offenem Feuer fern. Also nicht. Du weißt schon.“",
+    "do": [
+      "flag:altheim_dora",
+      "flag:altheim_gast",
+      "quest:altheim:done",
+      "item:zapfpistole:1",
+      "item:akku:12",
+      "karma:-3",
+      "xp:200"
+    ],
+    "options": [{"text": "Gute Fahrt."}]
+  },
+  "chefin": {
+    "text": "„Mein bester Lieferant“, sagt Dora. „Für dich ist das Scheibenputzen umsonst.“",
+    "options": [
+      {"text": "Zeig mir, was du verkaufst.", "do": ["trade:dora"]},
+      {"text": "Ich habe keine Scheiben."}
+    ]
+  },
+  "daheim": {
+    "text": "Dora sitzt mit geradem Rücken am Tisch. Die Haare sind zu einem Scheitel gekämmt, man sieht noch, wo es ihnen wehgetan hat. „Sag nichts“, zischt sie. „Es gibt noch Nachtisch.“",
+    "options": [{"text": "Steht dir."}, {"text": "Zeig mir, was du verkaufst.", "do": ["trade:dora"]}]
+  }
+}

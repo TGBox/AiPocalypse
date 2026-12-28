@@ -1,0 +1,25 @@
+{
+  "_start": [{"if": ["traugott_frei"], "to": "frei"}, {"if": [], "to": "start"}],
+  "start": {
+    "text": "In der Waschanlage hängt ein Mann zwischen zwei Bürsten. Er ist so blass, dass man die Kacheln durch ihn zu sehen glaubt. „Ich wollte nur für zehn Euro“, sagt er. „Und einmal Luft prüfen.“",
+    "options": [
+      {"text": "Schlauch abklemmen, ganz langsam.", "skill": "medicine", "min": 35, "to": "ab"},
+      {"text": "Einfach herausziehen.", "to": "zieh"},
+      {"text": "Ich hole Hilfe."}
+    ]
+  },
+  "ab": {
+    "text": "Es gluckst, dann ist Ruhe. Traugott sieht an sich herunter und zählt nach. „Alles noch dran“, sagt er. „Nur nichts mehr drin.“ Er gibt dir seine Tankkarte. Hinten steht die Nummer von seinem Schließfach und das Wort „Wein“.",
+    "do": ["flag:traugott_frei", "karma:3", "xp:120", "item:pfandbon:30", "item:most:2"],
+    "options": [{"text": "Trink etwas. Etwas Rotes."}]
+  },
+  "zieh": {
+    "text": "Es spritzt einmal quer durch die Waschanlage, dann nicht mehr. Traugott schaut dem Strahl nach wie einem Zug. „Das war der Vorrat“, sagt er und kippt sehr langsam gegen die Bürste. Er lebt. Er sagt es dreimal, um es selbst zu glauben.",
+    "do": ["flag:traugott_frei", "karma:1", "xp:60"],
+    "options": [{"text": "Dann nichts wie raus."}]
+  },
+  "frei": {
+    "text": "„Ich gehe gleich“, sagt Traugott. „Ich muss nur noch warten, bis die Beine wieder wissen, wem sie gehören.“",
+    "options": [{"text": "Lass dir Zeit."}]
+  }
+}

@@ -563,6 +563,26 @@
       "text": "Und du? Du nahmst deinen Rucksack und gingst nach Westen, dorthin, wo das Donautal dunkel ist. Hinter dir lief das Wasser. Man hörte es noch sehr lange.\nVor dir lag eine Leiche mit einem Schild: „Falsche Richtung.“ Du hast ihr die Mütze gerade gerückt und bist weitergegangen."
     },
     {
+      "if": ["altheim_frei", "!hiltrud_tot"],
+      "art": "river",
+      "text": "In Altheim läutet um sechs keine Glocke. Es ruft nur jemand. Im Umkreis von zwanzig Kilometern waschen sich seitdem alle die Hände, auch Leute, die gar nicht eingeladen sind."
+    },
+    {
+      "if": ["altheim_dora", "!dora_tot"],
+      "art": "ruin",
+      "text": "Diesel-Dora eröffnete eine zweite Tankstelle und danach eine dritte. Man erkennt ihre Stammkunden daran, dass sie frieren."
+    },
+    {
+      "if": ["altheim_schultes", "!schultes_tot"],
+      "art": "ledger",
+      "text": "Der Schultes von Altheim gewann noch vier Wahlen. Bei der letzten war er der einzige Wähler und hat sich trotzdem verzählt."
+    },
+    {
+      "if": ["altheim_leer", "!hiltrud_tot"],
+      "art": "ruin",
+      "text": "Hiltrud deckt noch jeden Abend für zwanzig. Sie sagt, einer komme bestimmt. Manchmal setzt sich ein Wildschwein dazu. Es isst anständig."
+    },
+    {
       "if": ["!geht_weiter", "!ende_stelle"],
       "art": "hero",
       "text": "Und du? Du bekamst einen Teller Suppe und ein Bett, das eigentlich nicht existiert. Auf dem Kreuz, das sie für dich geschnitzt hatten, trocknet jetzt Wäsche. Im Buch steht neben der Zweihundert, mit Bleistift: „plus eins“."
@@ -779,7 +799,18 @@
       "if": ["gary_tot"],
       "lines": ["Den Mann aus dem Kühlwagen hat’s erwischt. Siebenundsiebzig Jahre frisch, und dann so was."]
     },
-    {"if": ["adele_tot"], "lines": ["Die Adele ist tot, und keiner schreibt den Nachruf. Fällt was auf?"]}
+    {"if": ["adele_tot"], "lines": ["Die Adele ist tot, und keiner schreibt den Nachruf. Fällt was auf?"]},
+    {
+      "if": ["altheim_frei"],
+      "lines": ["Auf der Alb sagen die Räuber neuerdings Grüß Gott. Mir war’s vorher fast lieber."]
+    },
+    {"if": ["altheim_dora"], "lines": ["In Altheim gibt’s wieder Benzin. Schmeckt aber nach Onkel."]},
+    {
+      "if": ["!altheim_frei", "!altheim_dora", "!altheim_schultes"],
+      "lines": [
+        "Mein Vetter war in Altheim tanken. Er ist jetzt sehr leicht und möchte nicht darüber reden."
+      ]
+    }
   ],
   "talks": [
     {
@@ -1069,6 +1100,18 @@
       "a": "emma",
       "b": "wurster",
       "lines": ["Machen Sie mal Aah.", "Aah.", "Da drin ist es dunkel. Das ist wahrscheinlich nicht gut."]
+    },
+    {
+      "map": "altheim",
+      "a": "siggi",
+      "b": "hiltrud",
+      "lines": ["Oma, ich hab die Jacke an!", "Daf ift nicht deine Jacke, Figgi."]
+    },
+    {
+      "map": "altheim",
+      "a": "zapfer",
+      "b": "dora",
+      "lines": ["Chefin, Säule zwei hat geniest.", "Dann ist sie noch nicht leer."]
     }
   ]
 }

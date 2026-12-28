@@ -2349,5 +2349,241 @@
     "barks": ["Ich bin eigentlich Buchhalter.", "Nummer zwei ist auch eine schöne Nummer."],
     "dialog": "zweiter",
     "loot": {"vesper": 1, "wundspray": 1, "pfandbon": 14}
+  },
+  "zapfer": {
+    "name": "Zapfer",
+    "hp": 34,
+    "ap": 7,
+    "skill": 52,
+    "weapon": "nagelgewehr",
+    "xp": 38,
+    "perception": 6,
+    "evasion": 8,
+    "look": {
+      "kind": "person",
+      "coat": "#5a4632",
+      "hat": "#8a2a20",
+      "skin": "#d8a982",
+      "hair": "#4a3826",
+      "hatkind": "baseball",
+      "gun": "rifle",
+      "wear": "rags"
+    },
+    "loot": {"muni_naegel": 12, "pfandbon": 8},
+    "outlaw": true,
+    "flees": true,
+    "barks": [
+      "Einmal volltanken? Gern! Wo ist bei dir der Deckel?",
+      "Super oder Normal? Blutgruppe, mein ich!"
+    ]
+  },
+  "zapferin": {
+    "name": "Zapferin",
+    "hp": 32,
+    "ap": 8,
+    "skill": 54,
+    "weapon": "hackbeil",
+    "xp": 38,
+    "perception": 6,
+    "evasion": 11,
+    "look": {
+      "kind": "person",
+      "coat": "#6a3a2a",
+      "hat": "",
+      "skin": "#c98f6b",
+      "hair": "#a8742e",
+      "hairdo": "mohawk",
+      "mark": "scar",
+      "build": 0.95,
+      "wear": "rags"
+    },
+    "loot": {"pfandbon": 9, "most": 1},
+    "outlaw": true,
+    "barks": ["Scheiben putzen ist inklusive! Augen auch!", "Sag der Oma nichts!"]
+  },
+  "enkel": {
+    "name": "Einer von Hiltruds Enkeln",
+    "hp": 34,
+    "ap": 7,
+    "skill": 48,
+    "weapon": "nagelgewehr",
+    "xp": 10,
+    "perception": 6,
+    "evasion": 8,
+    "look": {
+      "kind": "person",
+      "coat": "#7a6a4a",
+      "hat": "",
+      "skin": "#d8a982",
+      "hair": "#4a3826",
+      "hairdo": "curls",
+      "wear": "suspenders"
+    },
+    "loot": {"vesper": 1},
+    "barks": [
+      "Ich hab schon gegessen, Oma. Ja, Oma. Noch einen Teller, Oma.",
+      "Ich hab mir die Hände gewaschen! Meine! Diesmal nur meine!"
+    ]
+  },
+  "enkelin": {
+    "name": "Eine von Hiltruds Enkelinnen",
+    "hp": 32,
+    "ap": 8,
+    "skill": 50,
+    "weapon": "hackbeil",
+    "xp": 10,
+    "perception": 6,
+    "evasion": 10,
+    "look": {
+      "kind": "person",
+      "coat": "#5a7a8a",
+      "hat": "",
+      "skin": "#c98f6b",
+      "hair": "#a8742e",
+      "hairdo": "braid",
+      "wear": "skirt"
+    },
+    "loot": {"vesper": 1},
+    "barks": [
+      "Ich hab geraubt, gebrandschatzt und die Kartoffeln vergessen. Rate, wofür es Ärger gab.",
+      "Setz dich hin, sonst merkt sie, dass du dünn bist."
+    ]
+  },
+  "siggi": {
+    "name": "Siggi an der Schranke",
+    "hp": 38,
+    "ap": 7,
+    "skill": 50,
+    "weapon": "nagelgewehr",
+    "xp": 40,
+    "perception": 6,
+    "evasion": 6,
+    "look": {
+      "kind": "person",
+      "coat": "#6a5a38",
+      "hat": "#8a2a20",
+      "skin": "#e2b594",
+      "hair": "#c08a3a",
+      "hatkind": "baseball",
+      "build": 1.2,
+      "wear": "rags"
+    },
+    "dialog": "siggi",
+    "loot": {"muni_naegel": 16, "pfandbon": 22},
+    "outlaw": true,
+    "group": "schranke",
+    "barks": ["Halt! Dorf! Kostet!", "Hab ich Krümel im Bart? Dann war ich nicht beim Essen, klar?"]
+  },
+  "dora": {
+    "name": "Diesel-Dora",
+    "hp": 62,
+    "ap": 8,
+    "skill": 66,
+    "weapon": "zapfpistole",
+    "xp": 110,
+    "perception": 7,
+    "evasion": 9,
+    "armor": {"block": 2, "absorb": 20},
+    "look": {
+      "kind": "person",
+      "coat": "#3a3a3e",
+      "hat": "",
+      "skin": "#c98f6b",
+      "hair": "#1c1a1a",
+      "hairdo": "mohawk",
+      "mark": "scar",
+      "wear": "suspenders",
+      "build": 1.15,
+      "size": 1.06
+    },
+    "dialog": "dora",
+    "loot": {"zapfpistole": 1, "akku": 10, "pfandbon": 48},
+    "outlaw": true,
+    "barks": [
+      "Bei mir geht keiner mit leerem Tank. Nur mit leerem Rest.",
+      "Wer hat die Kaffeemaschine angefasst? Finger zeigen! Alle! Auch die losen!"
+    ]
+  },
+  "schultes": {
+    "name": "Der Schultes",
+    "hp": 66,
+    "ap": 7,
+    "skill": 62,
+    "weapon": "hildes_buechse",
+    "xp": 110,
+    "perception": 7,
+    "evasion": 5,
+    "armor": {"block": 3, "absorb": 22},
+    "look": {
+      "kind": "person",
+      "coat": "#4a2a2a",
+      "hat": "#2a2622",
+      "skin": "#dca184",
+      "hair": "#8a8478",
+      "hatkind": "brim",
+      "beard": "full",
+      "wear": "coat",
+      "build": 1.35,
+      "size": 1.08
+    },
+    "dialog": "schultes",
+    "loot": {"amtskette": 1, "pfandbon": 60, "muni_klammern": 20},
+    "outlaw": true,
+    "keeps": [{"item": "hiltruds_gebiss", "if": ["!gebiss_her"]}],
+    "barks": [
+      "Einstimmig gewählt! Die anderen Stimmen liegen im Keller!",
+      "Ordnung muss sein. Wer stört, wird Straßenbelag."
+    ]
+  },
+  "hiltrud": {
+    "name": "Oma Hiltrud",
+    "hp": 24,
+    "ap": 6,
+    "skill": 40,
+    "weapon": "besen",
+    "xp": 0,
+    "perception": 6,
+    "evasion": 3,
+    "look": {
+      "kind": "person",
+      "coat": "#6a5a7a",
+      "hat": "#7a3a4a",
+      "skin": "#e6c2a4",
+      "hair": "#e0dcd2",
+      "hatkind": "kerchief",
+      "hairdo": "bun",
+      "wear": "skirt",
+      "build": 0.9,
+      "size": 0.94,
+      "glasses": true
+    },
+    "dialog": "hiltrud",
+    "loot": {"vesper": 2},
+    "barks": ["Um fechf gibt ef Effen! Um fechf!", "Daf waren fo liebe Kinder. Biff fie Zähne hatten."]
+  },
+  "traugott": {
+    "name": "Traugott, der letzte Kunde",
+    "hp": 12,
+    "ap": 6,
+    "skill": 20,
+    "weapon": "fists",
+    "xp": 0,
+    "perception": 6,
+    "evasion": 4,
+    "look": {
+      "kind": "person",
+      "coat": "#5a6a7a",
+      "hat": "",
+      "skin": "#e8d8cc",
+      "hair": "#9a948a",
+      "hairdo": "bald",
+      "beard": "stubble",
+      "wear": "scarf",
+      "build": 0.8
+    },
+    "dialog": "traugott",
+    "loot": {"pfandbon": 3},
+    "flees": true,
+    "barks": ["Nur für zehn Euro, hab ich gesagt. Nur für zehn."]
   }
 }

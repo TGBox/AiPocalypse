@@ -1522,5 +1522,58 @@
         "at": {"map": "neu_ulm", "object": "schatzgrab"}
       }
     ]
+  },
+  "altheim": {
+    "title": "Um sechs wird gegessen",
+    "notes": [
+      {
+        "text": "In Altheim auf der Alb hausen Räuber, und alle neunzehn sind Hiltruds Enkel. Sie würde sie zum Essen rufen, aber der Schultes hat ihr das Gebiss weggenommen. Ohne Zähne klingt sie nicht bedrohlich, nur feucht."
+      },
+      {
+        "if": ["item:hiltruds_gebiss"],
+        "text": "Du hast Hiltruds Gebiss. Es wird Zeit, dass jemand in diesem Dorf den Mund aufmacht."
+      }
+    ],
+    "steps": [
+      {
+        "text": "Besorg Hiltruds Gebiss. Der Schultes hat es im Rathaus von Altheim und knackt damit Nüsse. Diesel-Dora an der Tankstelle würde ihn auch gern los sein.",
+        "done": "item:hiltruds_gebiss|altheim_dora|altheim_schultes",
+        "at": {"map": "altheim", "unit": "schultes"},
+        "variants": [
+          {
+            "if": ["schultes_tot"],
+            "text": "Nimm dem toten Schultes im Rathaus von Altheim das Gebiss ab. Er hält es fest, oder es ihn."
+          }
+        ]
+      },
+      {
+        "text": "Bring Oma Hiltrud am Dorfrand von Altheim ihr Gebiss, bevor es kalt wird.",
+        "done": "altheim_frei",
+        "at": {"map": "altheim", "unit": "hiltrud"},
+        "if": ["item:hiltruds_gebiss"]
+      }
+    ],
+    "outcomes": [
+      {
+        "if": ["hiltrud_tot"],
+        "state": "failed",
+        "text": "Hiltrud ist tot. Neunzehn Räuber stehen um eine Küche herum und wissen nicht, wie man den Herd anmacht."
+      },
+      {
+        "if": ["altheim_leer"],
+        "state": "failed",
+        "text": "Von Hiltruds Enkeln in Altheim kommt keiner mehr zum Essen. Sie hat trotzdem für zwanzig gedeckt."
+      },
+      {
+        "if": ["altheim_dora"],
+        "state": "done",
+        "text": "Diesel-Dora hat das Dorf. Hiltrud bekommt jetzt jeden Tag Besuch. Er bringt einen Schlauch mit."
+      },
+      {
+        "if": ["altheim_schultes"],
+        "state": "done",
+        "text": "Der Schultes hat das Dorf. Er hat Hiltrud zur Ehrenbürgerin ernannt und ihr Gebiss ins Wappen aufgenommen."
+      }
+    ]
   }
 }

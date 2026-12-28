@@ -1,0 +1,83 @@
+{
+  "_start": [
+    {"if": ["altheim_frei"], "to": "satt"},
+    {"if": ["altheim_leer"], "to": "leer"},
+    {"if": ["altheim_dora|altheim_schultes"], "to": "schade"},
+    {"if": ["quest:altheim:active"], "to": "warten"},
+    {"if": [], "to": "start"}
+  ],
+  "start": {
+    "text": "Vor dem letzten Haus sitzt eine alte Frau auf einer Bank und schält Kartoffeln. Es ist ein sehr großer Topf. „Komm her, Kind“, sagt sie. „Du bift ja dünn. Haft du meine Enkel gefehen?“",
+    "options": [
+      {"text": "Wie sehen sie denn aus?", "to": "enkel"},
+      {"text": "Was ist mit deinen Zähnen?", "to": "zaehne"},
+      {"text": "Ich habe keine Zeit."}
+    ]
+  },
+  "enkel": {
+    "text": "„Neunzehn Ftück. Fiebzehn rauben, und zwei zünden lieber an.“ Sie schält weiter. „Die da vorne an der Fchranke, daf ift der Figgi. Der war immer der Befonnene. Wenn ich rufe, kommen fie. Alle. Aber fo nimmt mich ja keiner ernft.“",
+    "options": [{"text": "Was ist mit deinen Zähnen?", "to": "zaehne"}]
+  },
+  "zaehne": {
+    "text": "„Der Fultes hat fie. Mein Gröfter, im Rathauf. Er knackt Nüffe damit.“ Das Messer bleibt stehen. „Wenn ich meine Zähne hätte, würde ich EINMAL rufen, und um fechf wäre Ruhe im Dorf.“ Dir läuft es kalt den Rücken herunter. Du weißt nicht genau, warum.",
+    "options": [
+      {"text": "Ich hole sie dir.", "to": "los"},
+      {"text": "Und wenn ich sie einfach alle erschieße?", "to": "alle"}
+    ]
+  },
+  "los": {
+    "text": "„Braf“, sagt sie und steckt dir ein Vesper zu. „An der Tankftelle fitzt die Dora, die mag ihn auch nicht. Aber nimm nichtf von ihr zu trinken an. Daf rote ift kein Moft.“",
+    "do": ["quest:altheim:active", "item:vesper:1"],
+    "options": [{"text": "Bis um sechs."}]
+  },
+  "alle": {
+    "text": "Sie sieht dich lange an, dann den Topf. „Daf wären dann fehr viele Kartoffeln für mich allein“, sagt sie leise. „Verfuch ef erft mit den Zähnen, ja?“",
+    "options": [
+      {"text": "Gut. Zuerst die Zähne.", "to": "los"},
+      {"text": "Ich verspreche nichts.", "do": ["quest:altheim:active"]}
+    ]
+  },
+  "warten": {
+    "text": "„Um fechf gibt ef Effen“, sagt Hiltrud. Der Topf ist noch größer geworden.",
+    "options": [
+      {"text": "Hier sind deine Zähne.", "if": ["item:hiltruds_gebiss"], "to": "ruf"},
+      {"text": "Ich bin dran."},
+      {"text": "Was war noch mal mit dem Schultes?", "to": "zaehne"}
+    ]
+  },
+  "ruf": {
+    "text": "Es macht Klack. Hiltrud steht auf, streicht die Schürze glatt und holt Luft. Die Tauben auf dem Kirchturm fliegen vorsorglich weg.\n\n„ESSEN!“\n\nIrgendwo fällt ein Nagelgewehr um. Dann noch eins. Dann hört man neunzehn Paar Stiefel, und jedes davon versucht, nicht das letzte zu sein. „Und Hände waschen“, sagt Hiltrud, ganz leise. Man hört es trotzdem bis Ulm.",
+    "do": [
+      "item:hiltruds_gebiss:-1",
+      "flag:altheim_frei",
+      "flag:traugott_frei",
+      "quest:altheim:done",
+      "karma:5",
+      "xp:250",
+      "item:pfandbon:45"
+    ],
+    "options": [{"text": "Hat sie auch mich gemeint?", "do": ["goto:altheim:region"]}]
+  },
+  "satt": {
+    "text": "„Da bist du ja. Setz dich.“ Es ist kein Vorschlag. Vor dir steht ein Teller. An der Tafel sitzen neunzehn Räuber mit nassen Haaren und geraden Rücken, und keiner redet mit vollem Mund.",
+    "options": [
+      {
+        "text": "Einen Teller essen.",
+        "do": ["heal:full", "time:30", "say:Du isst, bis Hiltrud nickt. Es dauert vier Teller."]
+      },
+      {"text": "Ich habe schon gegessen.", "to": "gelogen"}
+    ]
+  },
+  "gelogen": {
+    "text": "Es wird sehr still. Neunzehn Räuber sehen dich an, mit Mitleid. „So“, sagt Hiltrud. „Hast du das.“",
+    "options": [{"text": "Einen Teller. Bitte.", "do": ["heal:full", "time:30"]}, {"text": "Weglaufen."}]
+  },
+  "leer": {
+    "text": "Der Tisch ist für zwanzig gedeckt. Hiltrud sitzt allein daran und hat jedem etwas auf den Teller getan. „Fie kommen immer zu fpät“, sagt sie. Sie sieht dich dabei nicht an.",
+    "options": [{"text": "Es tut mir leid."}, {"text": "Leise gehen."}]
+  },
+  "schade": {
+    "text": "„Jetzt hat nur noch einer daf Fagen“, sagt Hiltrud. „Und wieder ift ef nicht der mit den Kartoffeln.“ Sie schält weiter.",
+    "options": [{"text": "Mahlzeit."}]
+  }
+}

@@ -1166,5 +1166,54 @@
     "absorb": 10,
     "evasion": 6,
     "look": "coat"
+  },
+  "zapfpistole": {
+    "name": "Zapfpistole „Super“",
+    "text": "Hängt an einem Tank für den Rücken. Verteilt Benzin und danach Funken. Bitte während des Tankens nicht rauchen, das übernimmt der Kunde.",
+    "type": "weapon",
+    "kind": "gun",
+    "min": 9,
+    "max": 17,
+    "ap": 5,
+    "range": 5,
+    "value": 240,
+    "grams": 6800,
+    "icon": "blower",
+    "ammo": "akku",
+    "magazine": 5,
+    "accuracy": 20,
+    "sound": "blower"
+  },
+  "hiltruds_gebiss": {
+    "name": "Hiltruds Gebiss",
+    "text": "Vollständig, gepflegt, mit einem Krümel von 2140. Wenn man es loslässt, sagt es „Hände waschen“.",
+    "type": "misc",
+    "value": 9,
+    "grams": 60,
+    "icon": "tooth"
+  },
+  "loewe_bein": {
+    "name": "Bein aus Elfenbein",
+    "text": "Sehr alt, sehr klein und sehr gut geschnitzt. In Altheim lag es auf den Rechnungen, damit sie nicht wegfliegen. Es stammt von einem Löwen, der aufrecht ging.",
+    "type": "misc",
+    "value": 60,
+    "grams": 90,
+    "icon": "ivory"
+  },
+  "amtskette": {
+    "name": "Kette des Schultes",
+    "text": "Silber, mit Wappen und einem Abdruck am Hals des Vorgängers. Der Vorgänger ist noch dabei, ein wenig.",
+    "type": "misc",
+    "value": 95,
+    "grams": 420,
+    "icon": "seal"
+  },
+  "waschschluessel": {
+    "name": "Schlüssel der Waschanlage",
+    "text": "Am Anhänger hängt ein Duftbaum. Er riecht nach Eisen.",
+    "type": "misc",
+    "value": 2,
+    "grams": 30,
+    "icon": "pick"
   }
 }

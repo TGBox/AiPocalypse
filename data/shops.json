@@ -105,5 +105,22 @@
       "buch_medizin": 1,
       "schrott": 3
     }
+  },
+  "dora": {
+    "name": "Tankstelle Altheim",
+    "stock": {
+      "pfandbon": 140,
+      "akku": 16,
+      "muni_naegel": 60,
+      "muni_klammern": 40,
+      "kaffee": 4,
+      "most": 5,
+      "vesper": 3,
+      "wundspray": 4,
+      "werkzeug": 1,
+      "dietrich": 8,
+      "boeller": 1,
+      "muni_schrot": 12
+    }
   }
 }

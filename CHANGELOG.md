@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.234.0
+
+- 2026-12-28 (d01074e): feat(maps): add Altheim with its petrol station, town hall and nineteen grandchildren
+
 ## SemVer v0.233.0
 
-- 2026-12-28 (34ba3bf): feat(ui): give things in the new places their own pictures
+- 2026-12-28 (56de723): feat(ui): give things in the new places their own pictures
 
 ## SemVer v0.232.0
 

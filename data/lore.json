@@ -1078,5 +1078,64 @@
       },
       {"if": ["zwei_leiche"], "text": "Los Nummer zwei. Er liegt unter deinem Namen im Regal."}
     ]
+  },
+  "p_hiltrud": {
+    "group": "leute",
+    "place": "Altheim/Alb",
+    "notes": [
+      {
+        "text": "Großmutter der Räuber von Altheim. Alle neunzehn hat sie großgezogen, siebzehn davon rauben, zwei brennen lieber. Ohne Gebiss hört keiner auf sie."
+      },
+      {"if": ["altheim_frei"], "text": "Hat ihre Zähne wieder und das Dorf auch."},
+      {"if": ["altheim_leer"], "text": "Kocht jetzt für einen. Es bleibt viel übrig."}
+    ],
+    "title": "Oma Hiltrud"
+  },
+  "p_siggi": {
+    "group": "leute",
+    "place": "Altheim/Alb",
+    "notes": [
+      {"text": "Bewacht die Schranke von Altheim. Er kann bis zwanzig zählen, darum kostet es zwanzig."}
+    ],
+    "title": "Siggi an der Schranke"
+  },
+  "p_dora": {
+    "group": "leute",
+    "place": "Altheim/Alb",
+    "notes": [
+      {
+        "text": "Führt die Tankstelle von Altheim. Benzin gibt es seit 2090 keins mehr. Gezapft wird trotzdem."
+      },
+      {"if": ["altheim_dora"], "text": "Hat jetzt auch das Rathaus. Dort ist die Waschanlage geplant."}
+    ],
+    "title": "Diesel-Dora"
+  },
+  "p_schultes": {
+    "group": "leute",
+    "place": "Altheim/Alb",
+    "notes": [
+      {
+        "text": "Räuberhauptmann im Rathaus von Altheim. Ließ sich mit hundert Prozent wählen und führt darüber Buch, wer dafür nicht mehr da ist."
+      },
+      {
+        "if": ["altheim_schultes"],
+        "text": "Regiert jetzt auch die Tankstelle. Er hat dort sofort ein Denkmal für sich bestellt."
+      }
+    ],
+    "title": "Der Schultes"
+  },
+  "p_traugott": {
+    "group": "leute",
+    "place": "Altheim/Alb",
+    "notes": [
+      {"text": "Wollte in Altheim für zehn Euro tanken. Seitdem wird bei ihm getankt."},
+      {"if": ["traugott_frei"], "text": "Ist frei und sehr leicht."}
+    ],
+    "title": "Traugott, der letzte Kunde"
+  },
+  "altheim": {
+    "group": "danach",
+    "title": "Die Enkel von Altheim",
+    "text": "Altheim hat den neunten Tag überstanden, weil es dort im Funkloch lag. Drei Generationen lang wurde gepflügt, gebetet und gestorben, in dieser Reihenfolge.\n\nDann sollten neunzehn Enkel bei der Kartoffelernte helfen. Sie gingen stattdessen in den Wald und kamen als Räuber zurück. Sie haben das eigene Dorf überfallen. Es war ihnen etwas peinlich, denn Oma stand am Fenster und winkte."
   }
 }

@@ -10,7 +10,8 @@
     "kloster": {"in": "im Kloster Wiblingen", "maps": ["wiblingen", "gruft"]},
     "sender": {"in": "am Sender Ermingen", "maps": ["sender"]},
     "klinik": {"in": "in der Klinik am Eselsberg", "maps": ["klinik"]},
-    "tiergarten": {"in": "im Tiergarten", "maps": ["tiergarten"]}
+    "tiergarten": {"in": "im Tiergarten", "maps": ["tiergarten"]},
+    "altheim": {"in": "in Altheim", "maps": ["altheim"]}
   },
   "pockets": [
     {"pfandbon": 4, "vesper": 1},
