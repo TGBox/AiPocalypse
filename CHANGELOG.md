@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.237.1
+
+- 2026-12-28 (85d44f4): fix(ui): keep long place names and long lists readable on the maps
+
 ## SemVer v0.237.0
 
-- 2026-12-28 (ba70c64): feat(ui): paint fourteen scenes for the new places
+- 2026-12-28 (10637ce): feat(ui): paint fourteen scenes for the new places
 
 ## SemVer v0.236.0
 
