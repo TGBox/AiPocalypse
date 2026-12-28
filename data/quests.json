@@ -62,30 +62,49 @@
         "text": "Hol im Rathaus beim Leichenbeschauer Brösele den Totenschein der Burg.",
         "done": "item:antrag|item:bescheinigung|heidrun_ok|finale|anschluss_tot",
         "at": {"map": "rathaus", "unit": "broesele"},
-        "sub": "nummer"
+        "sub": "nummer",
+        "variants": [
+          {
+            "if": ["broesele_tot"],
+            "text": "Durchsuch im Rathaus den toten Leichenbeschauer Brösele nach dem Totenschein der Burg."
+          }
+        ]
       },
       {
         "text": "Besorg das Siegel des Münsters bei Turmmeisterin Ohm.",
         "done": "item:siegel_muenster|item:bescheinigung|heidrun_ok|finale|anschluss_tot",
         "at": {"map": "muenster", "unit": "ohm"},
-        "sub": "turm"
+        "sub": "turm",
+        "variants": [
+          {
+            "if": ["ohm_tot"],
+            "text": "Nimm der toten Turmmeisterin Ohm im Münster das Siegel ab. Sie braucht keins mehr."
+          }
+        ]
       },
       {
         "text": "Besorg das Zunftsiegel bei Zunftmeisterin Schachtel im Fischerviertel.",
         "done": "item:siegel_zunft|item:bescheinigung|heidrun_ok|finale|anschluss_tot",
         "at": {"map": "fischer", "unit": "schachtel"},
-        "sub": "innung"
-      },
-      {
-        "text": "Drück am Stempelkarussell im Rathaus selbst den Stempel „Lebt noch“.",
-        "done": "item:bescheinigung|item:bescheinigung|heidrun_ok|finale|anschluss_tot",
-        "at": {"map": "rathaus", "object": "stempelkissen"},
-        "if": ["broesele_tot"]
+        "sub": "innung",
+        "variants": [
+          {
+            "if": ["schachtel_tot"],
+            "text": "Nimm der toten Zunftmeisterin Schachtel im Fischerviertel das Siegel ab. Sie hält es noch ziemlich fest."
+          }
+        ]
       },
       {
         "text": "Bring Totenschein und beide Siegel zu Brösele ins Rathaus.",
         "done": "item:bescheinigung|item:bescheinigung|heidrun_ok|finale|anschluss_tot",
-        "at": {"map": "rathaus", "unit": "broesele"}
+        "at": {"map": "rathaus", "unit": "broesele"},
+        "variants": [
+          {
+            "if": ["broesele_tot"],
+            "text": "Drück am Stempelkarussell im Rathaus selbst den Stempel „Lebt noch“.",
+            "at": {"map": "rathaus", "object": "stempelkissen"}
+          }
+        ]
       },
       {
         "text": "Zeig den widerrufenen Totenschein HEIDRUN am Empfang im Stadthaus.",
@@ -107,7 +126,19 @@
         "text": "Besorg im Kloster Wiblingen die Durchwahl von SPATZ.",
         "done": "item:durchwahl|leitung_frei|aufzug_schacht|finale|spatz_tot",
         "at": {"map": "wiblingen", "unit": "walburga"},
-        "sub": "durchwahl"
+        "sub": "durchwahl",
+        "variants": [
+          {
+            "if": ["walburga_tot", "!anselm_tot"],
+            "text": "Lass dir von Bruder Anselm in der Gruft unter dem Kloster Wiblingen die Durchwahl von SPATZ geben.",
+            "at": {"map": "gruft", "unit": "anselm"}
+          },
+          {
+            "if": ["anselm_tot"],
+            "text": "Durchsuch den toten Bruder Anselm in der Gruft von Wiblingen nach der Durchwahl von SPATZ.",
+            "at": {"map": "gruft", "unit": "anselm"}
+          }
+        ]
       },
       {
         "text": "Bring am Sender Ermingen den Funkmast frei.",
@@ -144,7 +175,13 @@
       {
         "text": "Geh nach Hause auf die Wilhelmsburg.",
         "done": "nie",
-        "at": {"map": "burg", "unit": "schaeuffele"}
+        "at": {"map": "burg", "unit": "schaeuffele"},
+        "variants": [
+          {
+            "if": ["schaeuffele_tot"],
+            "text": "Geh nach Hause auf die Wilhelmsburg. Die Direktorin wartet nicht mehr, alle anderen schon."
+          }
+        ]
       }
     ],
     "chapters": [
@@ -217,6 +254,13 @@
         "done": "zur_rede",
         "at": {"map": "burg", "unit": "schaeuffele"}
       }
+    ],
+    "outcomes": [
+      {
+        "if": ["schaeuffele_tot"],
+        "state": "failed",
+        "text": "Die Direktorin kann niemand mehr zur Rede stellen. Am Aushang steht noch ihre letzte Zahl. Sie ist immer noch falsch, aber jetzt fragt keiner mehr nach."
+      }
     ]
   },
   "nummer": {
@@ -234,13 +278,32 @@
     "steps": [
       {
         "text": "Bring Herrn Nägele im Wartesaal dazu, dir die Nummer 18 zu geben. Wer Elektronik kann, dreht die Anzeigetafel hoch.",
-        "done": "item:wartenummer|anzeige_hack|item:antrag",
-        "at": {"map": "rathaus", "unit": "naegele"}
+        "done": "item:wartenummer|anzeige_hack|item:antrag|broesele_tot",
+        "at": {"map": "rathaus", "unit": "naegele"},
+        "variants": [
+          {
+            "if": ["naegele_tot"],
+            "text": "Herr Nägele wartet nicht mehr. Nimm ihm im Wartesaal die Nummer 18 aus der Hand. Wer Elektronik kann, dreht die Anzeigetafel hoch."
+          }
+        ]
       },
       {
         "text": "Geh zu Brösele an den Schalter und verlang den Totenschein.",
         "done": "item:antrag",
-        "at": {"map": "rathaus", "unit": "broesele"}
+        "at": {"map": "rathaus", "unit": "broesele"},
+        "variants": [
+          {
+            "if": ["broesele_tot"],
+            "text": "Brösele ruft niemanden mehr auf. Durchsuch ihn hinter seinem Schalter nach dem Totenschein."
+          }
+        ]
+      }
+    ],
+    "outcomes": [
+      {
+        "if": ["broesele_tot", "item:antrag"],
+        "state": "done",
+        "text": "Vor dir lag nur noch einer, und zwar der Leichenbeschauer. Den Totenschein hast du. Im Wartesaal wundert sich niemand, dass es nicht weitergeht."
       }
     ]
   },
@@ -263,7 +326,7 @@
     "steps": [
       {
         "text": "Hol den Fahnenmast vom Dach des Stadthauses. Oder überzeug Delegat Jordi im Münster, dass Barcelona verloren hat.",
-        "done": "item:spitze|item:funkspruch|jordi_weiss|jordi_tot|turm_fertig",
+        "done": "item:spitze|item:funkspruch|jordi_weiss|jordi_tot|turm_fertig|ohm_tot",
         "at": {"map": "stadthaus", "object": "dachleiter"}
       },
       {
@@ -280,13 +343,23 @@
       },
       {
         "text": "Rede noch einmal mit Delegat Jordi.",
-        "done": "turm_fertig|jordi_tot",
+        "done": "turm_fertig|jordi_tot|ohm_tot",
         "at": {"map": "muenster", "unit": "jordi"}
       },
       {
         "text": "Hol dir das Siegel bei Turmmeisterin Ohm ab.",
         "done": "ohm_siegel",
-        "at": {"map": "muenster", "unit": "ohm"}
+        "at": {"map": "muenster", "unit": "ohm"},
+        "variants": [
+          {"if": ["ohm_tot"], "text": "Durchsuch die tote Turmmeisterin Ohm im Münster nach dem Siegel."}
+        ]
+      }
+    ],
+    "outcomes": [
+      {
+        "if": ["ohm_tot", "item:siegel_muenster"],
+        "state": "done",
+        "text": "Turmmeisterin Ohm zählt keine Sekunden mehr, und wie hoch der Turm ist, war ihr zuletzt egal. Das Siegel hast du ihr abgenommen. Es war noch warm."
       }
     ]
   },
@@ -306,18 +379,31 @@
     "steps": [
       {
         "text": "Schau im Metzgerturm im Fischerviertel ins Wurstfass. Es steht hinten in der Ecke.",
-        "done": "saegemehl|item:kassenbuch|innung_erledigt",
+        "done": "saegemehl|item:kassenbuch|innung_erledigt|schachtel_tot",
         "at": {"map": "fischer", "object": "wurstfass"}
       },
       {
         "text": "Stell Metzgermeister Bläse zur Rede, bis die Innung auszieht. Oder wirf sie hinaus.",
-        "done": "innung_erledigt",
+        "done": "innung_erledigt|schachtel_tot",
         "at": {"map": "fischer", "unit": "blaese"}
       },
       {
         "text": "Sag Zunftmeisterin Schachtel, dass der Turm leer ist.",
         "done": "schachtel_siegel",
-        "at": {"map": "fischer", "unit": "schachtel"}
+        "at": {"map": "fischer", "unit": "schachtel"},
+        "variants": [
+          {
+            "if": ["schachtel_tot"],
+            "text": "Durchsuch die tote Zunftmeisterin Schachtel nach dem Zunftsiegel."
+          }
+        ]
+      }
+    ],
+    "outcomes": [
+      {
+        "if": ["schachtel_tot", "item:siegel_zunft"],
+        "state": "done",
+        "text": "Zunftmeisterin Schachtel wollte die Metzger loswerden. Jetzt sind die Metzger sie los. Das Siegel hast du trotzdem."
       }
     ]
   },
@@ -363,6 +449,13 @@
         "done": "kehrwart_frei",
         "at": {"map": "platz", "unit": "kehrwart"}
       }
+    ],
+    "outcomes": [
+      {
+        "if": ["kehrwart_tot", "!kehrwart_frei"],
+        "state": "failed",
+        "text": "Der Kehrwart liegt jetzt selbst im Laub. Niemand prüft mehr, ob gekehrt ist. Das Laub hat gewonnen, wie immer."
+      }
     ]
   },
   "praktikum": {
@@ -387,6 +480,13 @@
         "done": "nie",
         "at": {"map": "burg", "unit": "praktikum"}
       }
+    ],
+    "outcomes": [
+      {
+        "if": ["praktikum_tot"],
+        "state": "failed",
+        "text": "Praktikum braucht keinen Namen mehr. Auf dem Kreuz steht: „Praktikum. Vorzeitig beendet.“"
+      }
     ]
   },
   "flug": {
@@ -408,6 +508,13 @@
         "done": "nie",
         "at": {"map": "fischer", "unit": "berblinger"}
       }
+    ],
+    "outcomes": [
+      {
+        "if": ["berblinger_tot"],
+        "state": "failed",
+        "text": "Alba Berblinger ist als Erste ihrer Familie gestorben, ohne vorher zu fliegen. Auf der Adlerbastei hat jemand den Haken auf halbmast gesetzt."
+      }
     ]
   },
   "dackel": {
@@ -422,7 +529,13 @@
       {
         "text": "Kauf bei Pfand-Paule auf dem Münsterplatz eine Schwanenhalsfeder.",
         "done": "item:dackelherz",
-        "at": {"map": "platz", "unit": "paule"}
+        "at": {"map": "platz", "unit": "paule"},
+        "variants": [
+          {
+            "if": ["paule_tot"],
+            "text": "Pfand-Paule verkauft nichts mehr. Die Schwanenhalsfeder hat er noch bei sich, auf dem Münsterplatz."
+          }
+        ]
       },
       {
         "text": "Setz dem Wackeldackel im Fischerviertel die Feder ein.",
@@ -454,6 +567,13 @@
         "done": "nie",
         "at": {"map": "platz", "unit": "rau"}
       }
+    ],
+    "outcomes": [
+      {
+        "if": ["rau_tot"],
+        "state": "failed",
+        "text": "Hauptwachtmeisterin Rau zahlt keine Belohnungen mehr aus. Um sie herum ist ein Umriss aus Kreide. Er ist nicht so ordentlich wie ihre eigenen."
+      }
     ]
   },
   "zug": {
@@ -471,12 +591,25 @@
       {
         "text": "Hol die rote Kelle bei Rabatt-Rosi im Kaufhaus in der Hirschstraße.",
         "done": "item:kelle",
-        "at": {"map": "bahnhof", "unit": "rosi"}
+        "at": {"map": "bahnhof", "unit": "rosi"},
+        "variants": [
+          {
+            "if": ["rosi_tot"],
+            "text": "Durchsuch die tote Rabatt-Rosi im Kaufhaus in der Hirschstraße nach der roten Kelle. Heute ist alles umsonst."
+          }
+        ]
       },
       {
         "text": "Bring Zugchef Bimmel die Kelle an Gleis 1.",
         "done": "nie",
         "at": {"map": "bahnhof", "unit": "zugchef"}
+      }
+    ],
+    "outcomes": [
+      {
+        "if": ["zugchef_tot"],
+        "state": "failed",
+        "text": "Zugchef Bimmel hebt keine Kelle mehr. Der Zug hat jetzt eine Verspätung, die niemand mehr durchsagt."
       }
     ]
   },
@@ -496,9 +629,22 @@
       {
         "text": "Frag Pfand-Paule auf dem Münsterplatz nach Erwins linker Hand.",
         "done": "item:erwins_hand",
-        "at": {"map": "platz", "unit": "paule"}
+        "at": {"map": "platz", "unit": "paule"},
+        "variants": [
+          {
+            "if": ["paule_tot"],
+            "text": "Pfand-Paule ist tot, aber Erwins linke Hand hat er noch bei sich. Durchsuch ihn auf dem Münsterplatz. Du suchst die einzelne."
+          }
+        ]
       },
       {"text": "Bring Hedwig die Hand auf die Burg.", "done": "nie", "at": {"map": "burg", "unit": "hedwig"}}
+    ],
+    "outcomes": [
+      {
+        "if": ["hedwig_tot"],
+        "state": "failed",
+        "text": "Hedwig braucht Erwins Hand nicht mehr. Man hat die beiden nebeneinandergelegt. Es fehlt nur ein Stück, und das weiß außer dir keiner."
+      }
     ]
   },
   "chronik": {
@@ -521,6 +667,13 @@
         "text": "Bring Adele Stetter auf dem Münsterplatz, was du herausgefunden hast.",
         "done": "nie",
         "at": {"map": "platz", "unit": "adele"}
+      }
+    ],
+    "outcomes": [
+      {
+        "if": ["adele_tot"],
+        "state": "failed",
+        "text": "Adele Stetter schreibt keine Nachrufe mehr. In ihrer Maschine steckt noch ihr eigener, sie war immer etwas voraus. Er endet mit: „Trug zuletzt“."
       }
     ]
   },
@@ -551,6 +704,13 @@
         "at": {"map": "blautal", "unit": "lau"}
       },
       {"text": "Lass LAU den Schieber öffnen.", "done": "lau_wasser", "at": {"map": "blautal", "unit": "lau"}}
+    ],
+    "outcomes": [
+      {
+        "if": ["lau_tot"],
+        "state": "failed",
+        "text": "LAU lacht nicht mehr. Im Blautopf ist es so still, dass man die Taucher unten hört. Den Schieber öffnet jetzt niemand."
+      }
     ]
   },
   "eberhard": {
@@ -570,6 +730,13 @@
         "text": "Sag Müllerin Hanna, was aus Eberhard geworden ist.",
         "done": "nie",
         "at": {"map": "blautal", "unit": "hanna"}
+      }
+    ],
+    "outcomes": [
+      {
+        "if": ["hanna_tot"],
+        "state": "failed",
+        "text": "Müllerin Hanna wartet nicht mehr auf ihren Mann. Die Mühle dreht sich trotzdem weiter und mahlt, was gerade da ist."
       }
     ]
   },
@@ -598,13 +765,32 @@
         "text": "Bring Zunftmeisterin Schachtel den Stempel.",
         "done": "nie",
         "at": {"map": "fischer", "unit": "schachtel"},
-        "if": ["item:zollstempel"]
+        "if": ["item:zollstempel", "!schachtel_tot"]
       },
       {
         "text": "Bring Gruber das Fahrtenbuch, zeig ihm eine bestimmte Seite oder lass es bleiben.",
         "done": "nie",
         "at": {"map": "neu_ulm", "unit": "gruber"},
-        "if": ["item:fahrtenbuch"]
+        "if": ["item:fahrtenbuch", "!gruber_tot"]
+      },
+      {
+        "text": "Den Stempel will jetzt keiner mehr haben. Gruber würde noch das Fahrtenbuch nehmen, aus dem Boot am Steg im Fischerviertel.",
+        "done": "item:fahrtenbuch",
+        "if": ["schachtel_tot", "item:zollstempel", "!gruber_tot"],
+        "at": {"map": "fischer", "object": "boot"}
+      },
+      {
+        "text": "Das Fahrtenbuch will jetzt keiner mehr haben. Schachtel würde noch den Stempel nehmen, aus dem Zollhaus in Neu-Ulm.",
+        "done": "item:zollstempel",
+        "if": ["gruber_tot", "item:fahrtenbuch", "!schachtel_tot"],
+        "at": {"map": "neu_ulm", "object": "zolltresor"}
+      }
+    ],
+    "outcomes": [
+      {
+        "if": ["schachtel_tot", "gruber_tot"],
+        "state": "failed",
+        "text": "Schachtel ist tot, Gruber ist tot. Wer von beiden wen über den Fluss bringen darf, klärt jetzt der Fluss."
       }
     ]
   },
@@ -623,19 +809,48 @@
       {
         "text": "Hol die Hauptsicherung bei Ohm im Münster. Oder leg im Werk den Hauptschalter um. Oder rede Eisele den Feierabend ein.",
         "done": "item:hauptsicherung|werk_aus|feierabend",
-        "at": {"map": "donautal", "unit": "eisele"}
+        "at": {"map": "donautal", "unit": "eisele"},
+        "variants": [
+          {
+            "if": ["eisele_tot"],
+            "text": "Schichtleiterin Eisele ist tot, und ihre Schicht arbeitet weiter. Leg im Werk den Hauptschalter um.",
+            "at": {"map": "donautal", "object": "hauptschalter"}
+          },
+          {
+            "if": ["ohm_tot"],
+            "text": "Nimm der toten Turmmeisterin Ohm im Münster die Hauptsicherung vom Hals. Oder leg im Werk den Hauptschalter um. Oder rede Eisele den Feierabend ein."
+          }
+        ]
+      },
+      {
+        "text": "Die Sicherung will keiner mehr haben. Leg im Werk den Hauptschalter um, dann ist wenigstens Feierabend.",
+        "done": "werk_aus",
+        "if": ["eisele_tot", "item:hauptsicherung"],
+        "at": {"map": "donautal", "object": "hauptschalter"}
       },
       {
         "text": "Bring Schichtleiterin Eisele die Hauptsicherung.",
         "done": "nie",
         "at": {"map": "donautal", "unit": "eisele"},
-        "if": ["item:hauptsicherung"]
+        "if": ["item:hauptsicherung", "!eisele_tot"]
       },
       {
         "text": "Sag Turmmeisterin Ohm, dass im Donautal das Licht aus ist.",
         "done": "nie",
         "at": {"map": "muenster", "unit": "ohm"},
         "if": ["werk_aus"]
+      }
+    ],
+    "outcomes": [
+      {
+        "if": ["eisele_tot", "ohm_tot"],
+        "state": "failed",
+        "text": "Die eine wollte Strom, die andere keinen. Beide haben jetzt ihre Ruhe. Im Donautal läuft Band drei von allein weiter."
+      },
+      {
+        "if": ["ohm_tot", "werk_aus"],
+        "state": "done",
+        "text": "Im Donautal ist das Licht aus. Turmmeisterin Ohm hätte das gern erlebt."
       }
     ]
   },
@@ -662,6 +877,13 @@
         "at": {"map": "hq", "unit": "sprecher"}
       },
       {"text": "Zeig SPATZ den Beschluss.", "done": "finale", "at": {"map": "knoten", "unit": "spatz"}}
+    ],
+    "outcomes": [
+      {
+        "if": ["sprecher_tot", "!item:beschluss"],
+        "state": "failed",
+        "text": "Der Vorstand ist nicht mehr beschlussfähig. Das war er vorher auch nicht, aber jetzt ist es amtlich. Es bleibt bei null."
+      }
     ]
   },
   "walter": {
@@ -677,6 +899,13 @@
         "done": "walter_ok",
         "at": {"map": "blautal", "object": "bank"}
       }
+    ],
+    "outcomes": [
+      {
+        "if": ["hilde_tot", "!walter_ok"],
+        "state": "failed",
+        "text": "Hilde ist tot. Auf der Bank am Blautopf sitzt Walter und schaut nach links. Er denkt, sie kommt gleich."
+      }
     ]
   },
   "retoure": {
@@ -691,6 +920,18 @@
         "text": "Geh mit dem Siebener auf die Wilhelmsburg und sprich ihn dort an.",
         "done": "nie",
         "at": {"map": "burg", "unit": "gustl"}
+      }
+    ],
+    "outcomes": [
+      {
+        "if": ["sieben_tot"],
+        "state": "failed",
+        "text": "Der Siebener stellt nichts mehr zu. Der Sarg steht noch da, wo er ihn abgesetzt hat. Einmal hat es darin geklopft. Es war die Heizung."
+      },
+      {
+        "if": ["gustl_tot"],
+        "state": "failed",
+        "text": "Auf der Burg gibt es keine Familie Wiedmann mehr. Der Empfänger ist zum Absender gezogen. Der Siebener vermerkt: „Annahme verweigert, dauerhaft.“"
       }
     ]
   },
@@ -712,6 +953,13 @@
         "at": {"map": "hq", "object": "personal"}
       },
       {"text": "Rede mit Linus über Lina.", "done": "nie"}
+    ],
+    "outcomes": [
+      {
+        "if": ["linus_tot"],
+        "state": "failed",
+        "text": "Linus sucht seine Schwester nicht mehr. Entweder hat er sie jetzt gefunden, oder es ist ihm auch egal."
+      }
     ]
   },
   "anschluss": {
@@ -728,7 +976,7 @@
     "steps": [
       {
         "text": "Geh in Neu-Ulm zu Data-AL. Der Eingang ist im Osten der Stadt.",
-        "done": "traf_cem|update_weg|webbi_frei",
+        "done": "traf_cem|update_weg|webbi_frei|cem_tot",
         "at": {"map": "data_al", "unit": "cem"}
       },
       {
@@ -753,13 +1001,26 @@
     "steps": [
       {
         "text": "Frag Schwester Walburga im Kloster Wiblingen, südlich von Ulm, nach dem Telefonbuch.",
-        "done": "traf_walburga|item:durchwahl",
+        "done": "traf_walburga|item:durchwahl|walburga_tot|anselm_tot",
         "at": {"map": "wiblingen", "unit": "walburga"}
       },
       {
         "text": "Geh durch den Kreuzgang in die Gruft und lass dir von Bruder Anselm die Durchwahl von SPATZ geben.",
         "done": "item:durchwahl",
-        "at": {"map": "gruft", "unit": "anselm"}
+        "at": {"map": "gruft", "unit": "anselm"},
+        "variants": [
+          {
+            "if": ["anselm_tot"],
+            "text": "Bruder Anselm liest nicht mehr vor. Durchsuch ihn in der Gruft von Wiblingen nach der Durchwahl."
+          }
+        ]
+      }
+    ],
+    "outcomes": [
+      {
+        "if": ["anselm_tot", "item:durchwahl"],
+        "state": "done",
+        "text": "Hunderttausend Tote hatte Anselm im Kopf. Jetzt ist es einer mehr, und niemand liest ihn vor. Die Durchwahl stand auf dem Zettel in seiner Hand."
       }
     ]
   },
@@ -784,6 +1045,13 @@
         "text": "Bring Kasimir im Kloster Wiblingen die letzte Seite. Was du vorliest, ist deine Sache.",
         "done": "nie",
         "at": {"map": "wiblingen", "unit": "kasimir"}
+      }
+    ],
+    "outcomes": [
+      {
+        "if": ["kasimir_tot"],
+        "state": "failed",
+        "text": "Kasimir ist tot, erschienen in erster und letzter Auflage. Wer der Mörder war, steht diesmal fest."
       }
     ]
   },
@@ -821,13 +1089,26 @@
     "steps": [
       {
         "text": "Frag Traudl Bopp im Fischerviertel, ob sie mit Island sprechen möchte.",
-        "done": "traudl_bereit",
+        "done": "traudl_bereit|traudl_tot",
         "at": {"map": "fischer", "unit": "traudl"}
       },
       {
         "text": "Sag Rolf Regen am Sender Ermingen, dass er verbinden kann.",
         "done": "nie",
-        "at": {"map": "sender", "unit": "rolf"}
+        "at": {"map": "sender", "unit": "rolf"},
+        "variants": [
+          {
+            "if": ["traudl_tot", "!traudl_bereit"],
+            "text": "Traudl Bopp geht nicht mehr ans Mikrofon. Sag Rolf Regen am Sender Ermingen, dass er selbst reden muss."
+          }
+        ]
+      }
+    ],
+    "outcomes": [
+      {
+        "if": ["rolf_tot"],
+        "state": "failed",
+        "text": "Rolf Regen sagt nichts mehr an. Jeden Abend wartet in Island eine Frau auf das Wetter aus Ulm. Sie nimmt an, dass es regnet."
       }
     ]
   },
@@ -845,7 +1126,7 @@
     "steps": [
       {
         "text": "Frag Nachtschwester AGATHE in der Klinik am Eselsberg nach den Schläfern.",
-        "done": "traf_agathe|item:aufwachmittel|halm_wach",
+        "done": "traf_agathe|item:aufwachmittel|halm_wach|agathe_tot",
         "at": {"map": "klinik", "unit": "agathe"}
       },
       {
@@ -873,6 +1154,13 @@
         "done": "nie",
         "at": {"map": "tiergarten", "unit": "renate"}
       }
+    ],
+    "outcomes": [
+      {
+        "if": ["renate_tot"],
+        "state": "failed",
+        "text": "Renate Affolter ist tot. Jupp hat aufgehört zu denken. An Gehege vier hängt ein Schild: „Vorübergehend geschlossen.“ Es ist nicht vorübergehend."
+      }
     ]
   },
   "termin": {
@@ -896,6 +1184,13 @@
         "text": "Besuch Emma im Wartezimmer von Data-AL in Neu-Ulm.",
         "done": "nie",
         "at": {"map": "data_al", "unit": "emma"}
+      }
+    ],
+    "outcomes": [
+      {
+        "if": ["emma_tot"],
+        "state": "failed",
+        "text": "Emma Vogt kommt wieder nicht. Webbi wischt montags trotzdem den Stuhl ab. Er fragt nicht, warum. Es ist das einzige Mal, dass er nicht fragt."
       }
     ]
   },
@@ -952,21 +1247,39 @@
       {
         "text": "Garys Rucksack mit dem Laptop ist 2071 in die Donau gefallen. Im Fischerviertel liegt etwas am Ufer, das dort nicht hingehört und Zähne hat."
       },
-      {"if": ["item:garys_laptop"], "text": "Du hast den Laptop. Sprich mit Gary."}
+      {"if": ["item:garys_laptop"], "text": "Du hast den Laptop. Sprich mit Gary."},
+      {
+        "if": ["gary_tot"],
+        "text": "Gary ist tot. In Neu-Ulm liegt seine Frau in einer Kühlkammer und wartet auf ihn. Auf seinem Laptop steckt noch der Fehler, den er reparieren wollte."
+      }
     ],
     "steps": [
       {
         "text": "Hol Gary beim Kühlwagen auf dem Münsterplatz ab.",
-        "if": ["!item:garys_laptop"],
+        "if": ["!item:garys_laptop", "!gary_tot"],
         "done": "with:gary",
         "at": {"map": "platz", "unit": "gary"}
       },
       {
         "text": "Geh mit Gary an die Donau im Fischerviertel. Rechts vom Steg liegt jemand mit sehr vielen Zähnen in der Sonne.",
         "done": "item:garys_laptop",
-        "at": {"map": "fischer", "unit": "alligator"}
+        "at": {"map": "fischer", "unit": "alligator"},
+        "variants": [
+          {
+            "if": ["gary_tot"],
+            "text": "Gary ist tot. Sein Laptop steckt noch im Alligator, rechts vom Steg im Fischerviertel. Sie gibt ihn nicht freiwillig her."
+          }
+        ]
       },
       {"text": "Sprich mit Gary.", "done": "nie", "at": {"map": "platz", "unit": "gary"}}
+    ],
+    "outcomes": [
+      {
+        "if": ["gary_tot", "item:garys_laptop"],
+        "state": "done",
+        "text": "Du hast Garys Laptop. Er geht noch, Gary nicht mehr. Bei Data-AL in Neu-Ulm wartet jemand, der beides erfahren sollte.",
+        "do": ["quest:gary_ticket:active", "place:neu_ulm"]
+      }
     ]
   },
   "gary_ticket": {
@@ -978,18 +1291,35 @@
       {
         "if": ["gary_frau"],
         "text": "Die beiden haben sich wieder. Gary braucht jetzt nur noch seinen Schreibtisch und vier Sekunden."
+      },
+      {"if": ["gary_tot"], "text": "Gary ist tot. Seine Frau weiß es noch nicht."},
+      {
+        "if": ["gary_tot", "gary_frau"],
+        "text": "Garys Frau weiß jetzt Bescheid. Sie möchte, dass wenigstens das Ticket fertig wird."
       }
     ],
     "steps": [
       {
         "text": "Bring Gary zu Data-AL in Neu-Ulm. Die Kühlkammer ist im Büro, ganz rechts.",
         "done": "gary_frau",
-        "at": {"map": "data_al", "object": "kuehlkammer"}
+        "at": {"map": "data_al", "object": "kuehlkammer"},
+        "variants": [
+          {
+            "if": ["gary_tot"],
+            "text": "Geh ohne Gary zu Data-AL in Neu-Ulm. In der Kühlkammer im Büro, ganz rechts, wartet seine Frau auf ihn."
+          }
+        ]
       },
       {
         "text": "Geh mit Gary an seinen alten Schreibtisch im Büro. Es ist der mit dem Kaktus.",
         "done": "gary_fix",
-        "at": {"map": "data_al", "object": "garys_platz"}
+        "at": {"map": "data_al", "object": "garys_platz"},
+        "variants": [
+          {
+            "if": ["gary_tot"],
+            "text": "Geh mit dem Laptop zu Garys Schreibtisch im Büro. Es ist der mit dem Kaktus. Seine Frau kennt den Fehler auswendig."
+          }
+        ]
       }
     ]
   }

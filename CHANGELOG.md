@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.206.0
+
+- 2026-12-28 (3bd70ce): feat(quests): change or end quests when the person they need is dead
+
 ## SemVer v0.205.0
 
-- 2026-12-28 (9459044): feat(fate): protect people the main quest still needs, let everyone else die, Gary included
+- 2026-12-28 (6750f5a): feat(fate): protect people the main quest still needs, let everyone else die, Gary included
 
 ## SemVer v0.204.0
 
