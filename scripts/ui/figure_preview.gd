@@ -3,7 +3,7 @@ extends Control
 
 ## The hero as the map shows them, enlarged, to be turned around and set walking.
 
-const ZOOM: float = 4.0
+const ZOOM: float = 3.5
 const FACINGS: Array[int] = [1, 4, 3, 0]
 
 var _unit: Unit = Unit.new()
@@ -22,6 +22,7 @@ func _init() -> void:
 	_unit.facing = FACINGS[0]
 	_view = UnitView.create(_unit)
 	_view.scale = Vector2.ONE * ZOOM
+	_view.detail = ZOOM
 	add_child(_view)
 	resized.connect(func() -> void: _view.position = Vector2(size.x / 2.0, size.y - 22.0))
 

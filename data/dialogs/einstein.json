@@ -11,7 +11,7 @@
       {"text": "Der Bruder.", "to": "falsch"},
       {
         "text": "Keiner. Bei dem Tempo und den Mauern liegt der Bruder daneben.",
-        "skill": "office",
+        "skill": "mechanics",
         "min": 35,
         "to": "genial"
       }

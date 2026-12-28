@@ -1,8 +1,43 @@
 # Changelog
 
+## SemVer v0.190.2
+
+- 2026-12-28 (a890d45): fix(dialogs): match the skill of a check to what the hero does
+
+## SemVer v0.190.1
+
+- 2026-12-28 (1a8c40d): fix(dialogs): open the stuck drawer in the archive with mechanics instead of bluffing
+
+## SemVer v0.190.0
+
+- 2026-12-28 (467462e): docs: describe how figures are made
+- 2026-12-28 (d8ec9c3): test(figures): build every look, creature and movement
+- 2026-12-28 (59eab6c): feat(figures): walk, attack and fall with frames of the solid models
+
+## SemVer v0.189.0
+
+- 2026-12-28 (1ab7433): feat(ui): show talking heads from the same models as the map
+
+## SemVer v0.188.0
+
+- 2026-12-28 (8a69534): feat(figures): add the studio that turns models into cached frames
+
+## SemVer v0.187.0
+
+- 2026-12-28 (8d1cf14): feat(figures): build all machines and animals as solid models
+
+## SemVer v0.186.0
+
+- 2026-12-28 (b0449fd): feat(figures): build every person as a solid model
+
+## SemVer v0.185.0
+
+- 2026-12-28 (b1e3d9a): feat(figures): add a shader that photographs soft solid models
+
 ## SemVer v0.184.0
 
-- 2026-12-28 (1e08a7a): docs: Karte verschieben in der README
+- 2026-12-28 (433b25c): Merge pull request #10 from TGBox/feature/kamera-und-startbild
+- 2026-12-28 (cb05e18): docs: Karte verschieben in der README
 - 2026-12-28 (d96ed8d): test: Verschobene Karte geprÃ¼ft
 - 2026-12-28 (d989cc9): feat(ui): Startbildschirm mit MÃ¼nster, SPATZ und Lagerfeuer
 

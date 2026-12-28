@@ -14,7 +14,7 @@ const WORST_KEPT: int = 10
 const PARTS: Dictionary = {
 	"path": "Wege suchen", "decide": "Gegner überlegen", "refresh": "Anzeigen auffrischen", "hover": "Maus und Ziel",
 	"idle": "Leute beschäftigen", "reveal": "Wände durchsichtig machen", "map": "Karte aufbauen", "turn": "Karte drehen",
-	"figures": "Figuren zeichnen", "props": "Häuser und Dinge zeichnen", "ground": "Boden zeichnen", "save": "Speichern", "weather": "Wetter",
+	"figures": "Figuren zeichnen", "studio": "Figuren fotografieren", "props": "Häuser und Dinge zeichnen", "ground": "Boden zeichnen", "save": "Speichern", "weather": "Wetter",
 }
 const SECOND_COLUMNS: Array[String] = [
 	"zeit_s", "bilder_pro_s", "bild_ms_mittel", "bild_ms_95", "bild_ms_max", "ruckler", "logik_ms", "zeichnen_ms", "grafik_ms", "gpu_ms", "warten_ms",
