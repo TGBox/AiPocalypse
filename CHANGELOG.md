@@ -2,7 +2,8 @@
 
 ## SemVer v0.176.0
 
-- 2026-12-28 (754fe5a): feat(ui): Eigenes MenÃ¼ fÃ¼r alle Missionen mit Fortschritt und Auswahl
+- 2026-12-28 (d8844fc): docs: MissionsmenÃ¼ und flache WÃ¤nde in der README
+- 2026-12-28 (7fbb246): feat(ui): Eigenes MenÃ¼ fÃ¼r alle Missionen mit Fortschritt und Auswahl
 
 ## SemVer v0.175.0
 

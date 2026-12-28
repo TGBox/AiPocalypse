@@ -42,11 +42,13 @@ godot --path .
 | Linksklick | Gehen, reden, benutzen, angreifen |
 | Umschalt + Klick oder Doppelklick | Rennen |
 | Rechtsklick | Menü mit Ansehen, Benutzen, Reden, Angreifen |
-| T | Andere Aufgabe verfolgen, der Pfeil zeigt zum nächsten Schritt |
+| `M` | Alle Missionen mit Fortschritt, dort auswählen, welche verfolgt wird |
+| `T` | Nächste Mission verfolgen, der Pfeil zeigt zum nächsten Schritt |
 | Grüne Felder am Rand | In die nächste Straße oder auf den Stadtplan |
 | Mausrand oder Pfeiltasten | Kamera bewegen, `Pos1` zurück zur Figur |
-| `Alt` halten | Namen von allem zeigen, was man anfassen kann |
-| `I` / `C` / `R` | Rucksack / Werte / Notizbuch (Aufgaben, Rasten) |
+| `Alt` halten | Namen von allem zeigen, was man anfassen kann, und hohe Wände flach legen |
+| `W` | Wände dauerhaft flach oder nicht, auch im Menü einstellbar |
+| `I` / `C` / `R` | Rucksack / Werte / Notizbuch (Lage, Rasten, Leute, Chronik) |
 | `S` | Schleichen |
 | `A` | Kampf beginnen |
 | `Leertaste` | Waffe anlegen, `F` Angriffsart, `Q` Waffe wechseln, `L` nachladen |
@@ -64,7 +66,7 @@ Im Kampf hat jede Figur Aktionspunkte (AP) für Schritte, Angriffe und Gegenstä
 
 - **Eigene Figur:** Über 20 Merkmale vom Glasauge bis zum Nudelsieb, mit Vorschau. Acht Marotten mit Bild, jede hilft und schadet.
 - **Breite Bildschirme:** Auf Ultrawide-Monitoren (21:9 und breiter) wächst das Bild zur Seite, und der Rucksack bleibt rechts dauerhaft offen.
-- **Hauptmission:** Sieben Kapitel, vom Totenschein der Burg bis zu einem Anruf, auf den SPATZ seit 77 Jahren wartet. Das Notizbuch zeigt Kapitel und nächsten Schritt.
+- **Hauptmission:** Sieben Kapitel, vom Totenschein der Burg bis zu einem Anruf, auf den SPATZ seit 77 Jahren wartet. Das Missionsmenü zeigt Kapitel und nächsten Schritt.
 - **Umland:** Vom Stadtrand führt eine zweite Karte nach Neu-Ulm, ins Blautal, ins Donautal, zum Kloster Wiblingen, zum Sender Ermingen, zur Klinik am Eselsberg und in den Tiergarten. Unbekanntes Land ist schwarz, bis man dort war.
 - **Gruppen:** Vier Gruppen merken sich, wem du hilfst. Freunde öffnen Türen und geben Rabatt, Feinde schießen.
 - **Begleitung:** Sechs Leute und Geräte gehen mit, haben eine Meinung zu deinen Taten und können sterben. Verarzten geht mit Rechtsklick.
