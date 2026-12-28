@@ -423,7 +423,7 @@ func _on_encounter(encounter: Dictionary) -> void:
 	_place_strangers(encounter["units"], entry_cell(scene, "feind"), false)
 	_place_strangers(encounter.get("friends", []), entry_cell(scene, "city") + Vector2i(4, 0), true)
 	say(encounter["text"], UiKit.AMBER)
-	_show_note(Language.t("Unterwegs"), encounter["text"], [{"text": Language.t("Kämpfen"), "do": ["fight:begegnung"]}, {"text": Language.t("Weglaufen"), "skill": "survival", "min": 45, "do": ["goto:" + plan]}])
+	_show_note(Language.t("Unterwegs"), encounter["text"], [{"text": Language.t("Kämpfen"), "do": ["fight:begegnung"]}, {"text": Language.t("Weglaufen"), "skill": "survival", "min": 45, "do": ["goto:" + plan]}], Content.unit(str(encounter["units"][0])).get("look", {}))
 
 
 ## Starts an encounter by name, for example after taking sides in a conversation.

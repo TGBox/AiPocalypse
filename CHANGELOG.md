@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.217.0
+
+- 2026-12-28 (1c07ebd): feat(portrait): draw every encounter on the road
+
 ## SemVer v0.216.0
 
-- 2026-12-28 (afa7ae0): feat(portrait): show Gary's van, beds, pumps and other things while talking
+- 2026-12-28 (d356861): feat(portrait): show Gary's van, beds, pumps and other things while talking
 
 ## SemVer v0.215.0
 
