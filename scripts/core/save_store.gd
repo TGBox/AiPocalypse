@@ -32,8 +32,8 @@ static func describe(slot: int) -> String:
 	var state: GameState = read(slot)
 	if state == null:
 		return ""
-	var place_name: String = str(Content.place(state.place).get("name", "Unterwegs"))
-	return "%s, Stufe %d, %s, %s" % [state.hero["name"], state.level(), place_name, state.clock_text()]
+	var place_name: String = str(Content.place(state.place).get("name", Language.t("Unterwegs")))
+	return Language.t("%s, Stufe %d, %s, %s") % [state.hero["name"], state.level(), place_name, state.clock_text()]
 
 
 ## Most recently written slot or -1.

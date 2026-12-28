@@ -52,10 +52,10 @@ static func shift(state: GameState, id: String, amount: int) -> void:
 static func trust_title(state: GameState, id: String) -> String:
 	var points: int = trust(state, id)
 	if points >= CLOSE:
-		return "Würde für dich ins Feuer gehen. Hat es schon getan."
+		return Language.t("Würde für dich ins Feuer gehen. Hat es schon getan.")
 	if points > UNHAPPY * 2:
-		return "Geht mit und schaut, was wird."
-	return "Bleibt in Türnähe." if points > UNHAPPY else "Hat innerlich schon gepackt."
+		return Language.t("Geht mit und schaut, was wird.")
+	return Language.t("Bleibt in Türnähe.") if points > UNHAPPY else Language.t("Hat innerlich schon gepackt.")
 
 
 ## Everybody present comments on what just happened. Each entry: {id, line, change, mood}.

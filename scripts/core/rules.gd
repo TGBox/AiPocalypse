@@ -84,13 +84,13 @@ static func effect_lines(effects: Dictionary) -> Array[Dictionary]:
 		var amount: int = int(effects[kind])
 		var target: String = kind.get_slice(":", 1)
 		if kind == "drama":
-			out.append({"text": "Blutigere Tode", "good": true})
+			out.append({"text": Language.t("Blutigere Tode"), "good": true})
 			continue
-		var name: String = str(EFFECT_NAMES.get(kind, ""))
+		var name: String = Language.t(EFFECT_NAMES.get(kind, ""))
 		if kind.begins_with("skill:"):
-			name = SKILLS[target]["name"]
+			name = Language.t(SKILLS[target]["name"])
 		elif kind.begins_with("attribute:"):
-			name = ATTRIBUTES[target]["name"]
+			name = Language.t(ATTRIBUTES[target]["name"])
 		out.append({"text": "%s%d%s" % ["+" if amount > 0 else "−", absi(amount), name if name.begins_with(" %") else " " + name], "good": amount > 0})
 	return out
 

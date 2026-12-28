@@ -56,4 +56,4 @@ static func sight_loss(state: GameState) -> int:
 
 ## "Nebel, Nacht" for the display.
 static func describe(state: GameState) -> String:
-	return "%s%s" % [data(weather(state))["name"], ", Nacht" if is_dark(state.minutes) else ""]
+	return "%s%s" % [data(weather(state))["name"], Language.t(", Nacht") if is_dark(state.minutes) else ""]
