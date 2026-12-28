@@ -32,6 +32,8 @@ func _draw() -> void:
 		_draw_animal()
 	elif look.get("kind", "") == "nymph":
 		_draw_nymph()
+	elif look.get("kind", "") == "android":
+		_draw_android()
 	elif look.has("kind"):
 		_draw_machine()
 	else:
@@ -237,6 +239,44 @@ func _draw_machine() -> void:
 		draw_rect(Rect2(-66, -178, 132, 14), Color(0.20, 0.36, 0.22))
 	elif kind == "sweeper":
 		draw_circle(Vector2(0, -176), 9, Color(1.0, 0.65, 0.15) if fmod(_time, 1.0) < 0.5 else Color(0.4, 0.22, 0.05))
+
+
+## Smooth head, dark glass, and a face that means it.
+func _draw_android() -> void:
+	var shell: Color = _color("color", "#dfe3e6")
+	var glass: Color = Color(0.07, 0.09, 0.11)
+	var friendly: bool = look.get("badge", false)
+	var glow: Color = Color(0.45, 1.0, 0.70) if friendly else Color(1.0, 0.35, 0.22)
+	var nod: Vector2 = Vector2(sin(_time * 0.8) * 3.0, sin(_time * 1.5) * 2.0)
+	draw_colored_polygon(PackedVector2Array([Vector2(-78, 0), Vector2(-66, -40), Vector2(-30, -58), Vector2(30, -58), Vector2(66, -40), Vector2(78, 0)]), shell.darkened(0.08))
+	draw_colored_polygon(PackedVector2Array([Vector2(-78, 0), Vector2(-66, -40), Vector2(-40, -54), Vector2(-44, 0)]), shell.darkened(0.3))
+	draw_line(Vector2(0, -50), Vector2(0, 0), glass, 2.0)
+	draw_rect(Rect2(-11, -76, 22, 24), glass)
+	draw_colored_polygon(_oval(nod + Vector2(0, -114), Vector2(42, 50)), Painter.OUTLINE)
+	draw_colored_polygon(_oval(nod + Vector2(0, -114), Vector2(39, 47)), shell)
+	draw_colored_polygon(_oval(nod + Vector2(-14, -140), Vector2(14, 12)), shell.lightened(0.6))
+	draw_colored_polygon(_oval(nod + Vector2(0, -110), Vector2(32, 36)), glass)
+	for side: float in [-1.0, 1.0]:
+		var eye: Vector2 = nod + Vector2(13 * side, -118)
+		if _blink():
+			draw_line(eye + Vector2(-6, 0), eye + Vector2(6, 0), glow, 3.0)
+		elif friendly:
+			draw_arc(eye + Vector2(0, 4), 7.0, PI + 0.2, TAU - 0.2, 10, glow, 4.0)
+		else:
+			draw_line(eye + Vector2(-7, -4 * side), eye + Vector2(7, 4 * side), glow, 5.0)
+	var mouth: float = _mouth_open()
+	if friendly:
+		draw_arc(nod + Vector2(0, -104), 12.0, 0.3, PI - 0.3, 12, glow, 3.0 + mouth * 0.4)
+	else:
+		draw_line(nod + Vector2(-10, -93), nod + Vector2(10, -93), glow, 3.0 + mouth * 0.4)
+	if friendly:
+		draw_rect(Rect2(22, -40, 44, 24), Color(0.95, 0.95, 0.92))
+		draw_string(UiKit.body_font(), Vector2(24, -22), "Webbi", HORIZONTAL_ALIGNMENT_CENTER, 40, 17, Color(0.12, 0.16, 0.2))
+		draw_rect(Rect2(-50, -36, 22, 6), Color(0.80, 0.14, 0.12))
+		draw_rect(Rect2(-42, -44, 6, 22), Color(0.80, 0.14, 0.12))
+	else:
+		draw_colored_polygon(PackedVector2Array([Vector2(18, -44), Vector2(70, -48), Vector2(72, -14), Vector2(20, -10)]), Color(0.95, 0.80, 0.18))
+		draw_string(UiKit.body_font(), Vector2(22, -21), "19,90", HORIZONTAL_ALIGNMENT_CENTER, 48, 21, Color(0.70, 0.10, 0.08))
 
 
 func _draw_animal() -> void:

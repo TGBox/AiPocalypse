@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.151.0
+
+- 2026-12-28 (05c5868): feat(world): Teslaroboter, Pinguin, Krokodil und Silberfisch zeichnen
+
 ## SemVer v0.150.1
 
-- 2026-12-28 (73c7b4d): fix(ui): Kapitelkarte unter die Stufenmeldung setzen
+- 2026-12-28 (77920fa): fix(ui): Kapitelkarte unter die Stufenmeldung setzen
 
 ## SemVer v0.150.0
 
