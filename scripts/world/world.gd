@@ -152,6 +152,8 @@ func _restore_objects() -> void:
 func _spawn(spec: Dictionary) -> void:
 	var type: String = spec["type"]
 	var saved: Dictionary = state.map_state()
+	if not state.check_all(spec.get("if", [])):
+		return
 	if spec["id"] in saved["gone"] or state.companions.has(type) or state.flags.has(type + "_tot") and not (saved["dead"] as Dictionary).has(spec["id"]):
 		return
 	var unit: Unit = Unit.from_type(type)

@@ -175,3 +175,14 @@ func test_every_person_wears_something_that_can_be_drawn() -> bool:
 				push_error("%s: unknown %s %s" % [id, key, look[key]])
 				return false
 	return true
+
+
+## A person who only appears later needs conditions the game can check.
+func test_conditions_of_people_can_be_checked() -> bool:
+	var state: GameState = GameState.create(Content.load_file("heroes")["heroes"][0])
+	for id: String in _ids("maps"):
+		for spec: Dictionary in Content.map(id).get("units", []):
+			if not spec.get("if", []) is Array:
+				return false
+			state.check_all(spec.get("if", []))
+	return true

@@ -1,8 +1,13 @@
 # Changelog
 
+## SemVer v0.147.0
+
+- 2026-12-28 (7659887): feat(world): Leute erst auftreten lassen, wenn ihre Bedingung stimmt
+
 ## SemVer v0.146.4
 
-- 2026-12-27 (72cc4bd): docs: Umland, Gruppen, Begleitung, Wetter und Musik beschreiben
+- 2026-12-28 (e915cd3): Merge pull request #5 from TGBox/feature/ulm-und-umland
+- 2026-12-27 (da0941b): docs: Umland, Gruppen, Begleitung, Wetter und Musik beschreiben
 - 2026-12-27 (97ca5a8): fix(world): Hinweis auf Laternen verstÃ¤ndlich formulieren
 
 ## SemVer v0.146.3
