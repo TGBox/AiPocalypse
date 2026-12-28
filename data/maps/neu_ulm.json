@@ -162,6 +162,15 @@
       "name": "Eingang zu Data-AL",
       "text": "Die Tür geht von selbst auf. In Neu-Ulm ist das inzwischen die einzige, bei der das nichts Schlimmes bedeutet.",
       "exit": {"map": "data_al", "entry": "tuer"}
+    },
+    {
+      "id": "schatzgrab",
+      "at": [50, 31],
+      "prop": "plinth",
+      "if": ["quest:schatz_neu_ulm:active|quest:schatz_neu_ulm:done"],
+      "name": "Grab „Leer“",
+      "text": "„Hier ruht Leer. Unvergessen.“ Die Blumen sind frisch. Das ist beunruhigend.",
+      "loot": {"pfandbon": 65, "boeller": 1, "muni_schrot": 10}
     }
   ],
   "units": [

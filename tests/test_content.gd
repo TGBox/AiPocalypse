@@ -3,7 +3,7 @@ extends RefCounted
 ## Checks the data files against each other, so that a typo in a dialog
 ## does not wait for a player to find it.
 
-const WORLD_EFFECTS: Array[String] = ["say", "bark", "time", "rest", "fight", "trade", "join", "leave", "remove", "removeobj", "goto", "ending", "slides", "ambush", "hint", "wave", "appear", "law"]
+const WORLD_EFFECTS: Array[String] = ["say", "bark", "time", "rest", "fight", "trade", "join", "leave", "remove", "removeobj", "goto", "ending", "slides", "ambush", "hint", "wave", "appear", "law", "search"]
 const STATE_EFFECTS: Array[String] = ["flag", "unflag", "xp", "item", "karma", "quest", "place", "heal", "hurt", "rewind", "skillup", "lore", "rep", "add", "water", "bond", "residents"]
 
 
@@ -49,13 +49,19 @@ func test_dialog_links_and_effects_exist() -> bool:
 	return _complain(problems)
 
 
-func test_effects_of_interludes_exist() -> bool:
+func test_effects_of_interludes_and_finds_exist() -> bool:
 	var problems: PackedStringArray = PackedStringArray()
 	for entry: Dictionary in Content.load_file("interludes")["interludes"]:
 		for node: Dictionary in (entry["nodes"] as Dictionary).values():
 			_check_effects(node.get("do", []), entry["id"], problems)
 			for option: Dictionary in node["options"]:
 				_check_effects(option.get("do", []), entry["id"], problems)
+	for find: Dictionary in Content.load_file("finds")["finds"]:
+		_check_effects(find.get("do", []), find["id"], problems)
+		for option: Dictionary in Finds.page(find, "x")["options"]:
+			_check_effects(option["do"], find["id"], problems)
+			if str(option.get("skill", "")) in ["speech", "office", "barter"]:
+				problems.append("%s: nobody talks to a cupboard" % find["id"])
 	return _complain(problems)
 
 

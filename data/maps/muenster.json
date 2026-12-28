@@ -76,6 +76,15 @@
       "text": "Er kam gerade erst vom Turm. Auf direktem Weg. Man hat ein Tuch über ihn gelegt. Es ist sehr flach.",
       "solid": false,
       "loot": {"akku": 1}
+    },
+    {
+      "id": "schatzstein",
+      "at": [2, 26],
+      "prop": "hatch",
+      "if": ["quest:schatz_muenster:active|quest:schatz_muenster:done"],
+      "name": "Loser Stein",
+      "text": "Er wackelt. Darunter kommt es kalt heraus, und es riecht nach Fuß.",
+      "loot": {"pfandbon": 60, "goldzahn": 2, "akku": 6, "buch_funk": 1}
     }
   ],
   "units": [

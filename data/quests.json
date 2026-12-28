@@ -1481,5 +1481,46 @@
         ]
       }
     ]
+  },
+  "schatz_platz": {
+    "title": "Kreuz im Kübel",
+    "notes": [
+      {
+        "text": "Grab im großen Blumenkübel am Südende des Münsterplatzes nach. Laut Zettel liegt dort etwas für schlechte Zeiten."
+      }
+    ],
+    "steps": [
+      {
+        "text": "Grab im großen Blumenkübel am Südende des Münsterplatzes nach. Laut Zettel liegt dort etwas für schlechte Zeiten.",
+        "done": "nie",
+        "at": {"map": "platz", "object": "schatzkuebel"}
+      }
+    ]
+  },
+  "schatz_muenster": {
+    "title": "Kreuz unter dem Stein",
+    "notes": [
+      {
+        "text": "Such im Münster links hinter den Bänken den losen Stein. Jemand hat darunter seine Beute und einen Fuß gelassen."
+      }
+    ],
+    "steps": [
+      {
+        "text": "Such im Münster links hinter den Bänken den losen Stein. Jemand hat darunter seine Beute und einen Fuß gelassen.",
+        "done": "nie",
+        "at": {"map": "muenster", "object": "schatzstein"}
+      }
+    ]
+  },
+  "schatz_neu_ulm": {
+    "title": "Grab auf den Namen Leer",
+    "notes": [{"text": "Greif auf dem Friedhof in Neu-Ulm in das Grab mit dem Namen „Leer“."}],
+    "steps": [
+      {
+        "text": "Greif auf dem Friedhof in Neu-Ulm in das Grab mit dem Namen „Leer“.",
+        "done": "nie",
+        "at": {"map": "neu_ulm", "object": "schatzgrab"}
+      }
+    ]
   }
 }

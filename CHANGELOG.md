@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.229.0
+
+- 2026-12-28 (0a17a59): feat(world): make the first finds worthwhile and later ones surprising
+
 ## SemVer v0.228.0
 
-- 2026-12-28 (a821a2b): feat(ui): draw what turns up in cupboards and pockets
+- 2026-12-28 (021e206): feat(ui): draw what turns up in cupboards and pockets
 
 ## SemVer v0.227.0
 

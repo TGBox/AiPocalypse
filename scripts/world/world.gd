@@ -173,7 +173,7 @@ func enter_map(map_id: String, cell: Vector2i) -> void:
 	battle = null
 	armed = false
 	state.map_id = map_id
-	map = HexMap.new(map_id, Content.map(map_id).duplicate(true))
+	map = HexMap.new(map_id, _plan_of(map_id))
 	state.cell = cell
 	units.clear()
 	_talk = {}
@@ -198,6 +198,13 @@ func enter_map(map_id: String, cell: Vector2i) -> void:
 		_comment_on_place()
 	_greet_arrival()
 	justice.arrive()
+
+
+## A copy of the map without the things nobody knows about yet.
+func _plan_of(map_id: String) -> Dictionary:
+	var plan: Dictionary = Content.map(map_id).duplicate(true)
+	plan["objects"] = (plan.get("objects", []) as Array).filter(func(object: Dictionary) -> bool: return state.check_all(object.get("if", [])))
+	return plan
 
 
 ## What a map does once when the hero arrives under certain conditions.
@@ -1164,8 +1171,10 @@ func use_object(object: Dictionary) -> void:
 	elif object.has("dialog"):
 		start_dialog(object["dialog"], object["name"], object.get("look", {}), object)
 	elif object.has("loot"):
+		if not (saved["loot"] as Dictionary).has(object["id"]) and _fill(object):
+			return
 		say(str(object["text"]))
-		_open_loot(object["id"], object["name"], object["loot"], object)
+		_open_loot(object)
 	elif object.has("once") and not object["id"] in saved["used"]:
 		saved["used"].append(object["id"])
 		say(str(object["text"]))
@@ -1238,16 +1247,34 @@ func _pick_lock(object: Dictionary) -> void:
 
 
 ## The object is given for containers, which may belong to somebody.
-func _open_loot(id: String, title: String, original: Dictionary, object: Dictionary = {}) -> void:
-	var stores: Dictionary = state.map_state()["loot"]
+## Decides what is inside when something is opened for the first time.
+## Returns true when there is a surprise to look at first.
+func _fill(object: Dictionary) -> bool:
 	var owned: bool = Law.owner_of(state, object) != ""
-	if not stores.has(id):
-		stores[id] = original.duplicate()
-		if object.has("karma") and not owned:
-			_gain("karma:%d" % int(object["karma"]))
+	var found: Dictionary = Finds.fill(state, map.id, object, owned)
+	state.map_state()["loot"][object["id"]] = found["loot"]
+	if object.has("karma") and not owned:
+		_gain("karma:%d" % int(object["karma"]))
+	var find: Dictionary = found["find"]
+	if find.is_empty():
+		return false
+	AudioManager.play("bag")
+	_speaker = object["name"]
+	_speaker_look = {"scene": SurpriseScenes.ID}
+	_dialog_object = object
+	_dialog = {find["art"]: Finds.page(find, object["id"])}
+	mode = Mode.WINDOW
+	_show_node(find["art"])
+	return true
+
+
+func _open_loot(object: Dictionary) -> void:
+	var stores: Dictionary = state.map_state()["loot"]
+	var id: String = object["id"]
+	var owned: bool = Law.owner_of(state, object) != ""
 	var before: Dictionary = (stores[id] as Dictionary).duplicate()
 	AudioManager.play("bag")
-	var window: ExchangeWindow = ExchangeWindow.new(title, state, stores[id], false)
+	var window: ExchangeWindow = ExchangeWindow.new(object["name"], state, stores[id], false)
 	window.changed.connect(_state_changed)
 	open_window(window)
 	if owned:
