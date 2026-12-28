@@ -60,6 +60,7 @@ godot --path .
 | `Esc` | Menü mit Speichern, Laden und Lautstärke |
 | `F1` | Steuerung auf einer Seite |
 | `F6` / `F7` | Schnellspeichern / Schnellladen |
+| `F9` | Leistung protokollieren, noch einmal `F9` beendet die Aufzeichnung (auch im Menü) |
 | `F11` oder `Alt + Enter` | Vollbild ↔ Fenstermodus |
 
 Im Kampf hat jede Figur Aktionspunkte (AP) für Schritte, Angriffe und Gegenstände. Gezielte Angriffe treffen seltener, können aber blenden, entwaffnen oder umwerfen. Wunden bluten und bleiben, bis man rastet oder ein Wundspray benutzt. Wer den grünen Kartenrand erreicht, entkommt.
@@ -109,6 +110,21 @@ AiPocalypse/
 - **Musik:** `data/music.json` enthält Noten (`A4 1.5` ist ein Ton mit anderthalb Schlägen, `-` eine Pause), `scripts/core/composer.gd` spielt sie auf erfundenen Instrumenten.
 - **Aussehen:** `look` in `data/units.json` bestimmt Frisur, Hut, Kleidung und Körperbau, `scripts/world/person_art.gd` und `scripts/ui/portrait.gd` zeichnen danach.
 - `tests/test_content.gd` findet tote Verweise, unbekannte Gegenstände und Gespräche ohne Ausgang.
+
+---
+
+## 📈 Leistung protokollieren
+
+`F9` startet und beendet die Aufzeichnung. Jede bekommt einen eigenen Ordner unter `user://protokolle/` (Windows: `%APPDATA%\Godot\app_userdata\A(I)Pocalypse\protokolle\`), das Menü öffnet ihn mit „Protokolle öffnen“.
+
+| Datei | Inhalt |
+| --- | --- |
+| `bericht.txt` | Zusammenfassung: Bilder pro Sekunde, was am meisten bremst, die schlimmsten Ruckler |
+| `sekunden.csv` | Eine Zeile pro Sekunde mit Bildzeiten, Rechenzeiten, Speicher, Ort und Lage |
+| `ruckler.csv` | Jedes Bild ab 40 ms mit der wahrscheinlichen Ursache |
+| `ereignisse.csv` | Ortswechsel, Gespräche, Fenster, Kämpfe, Angriffe, Tode und Stufen mit Zeitpunkt |
+
+Neue Messpunkte: `PerfProbe.begin()` und `PerfProbe.end("name", started)` um die Stelle, die Zeit kostet. Ohne Aufzeichnung kosten sie nichts.
 
 ---
 
