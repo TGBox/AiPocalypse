@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.187.0
+
+- 2026-12-28 (e243b6f): feat(figures): build all machines and animals as solid models
+
 ## SemVer v0.186.0
 
-- 2026-12-28 (e53a5fb): feat(figures): build every person as a solid model
+- 2026-12-28 (b0449fd): feat(figures): build every person as a solid model
 
 ## SemVer v0.185.0
 
