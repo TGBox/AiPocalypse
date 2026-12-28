@@ -14,6 +14,12 @@ const PLASTER: Dictionary = {
 	"5": [Color(0.72, 0.67, 0.57), Color(0.49, 0.25, 0.15)],
 }
 const TALL: Array[String] = ["house", "brick", "train", "wall", "timber", "white", "gothic", "pillar", "shelf", "server", "vending", "tree", "door", "gate", "portal", "stall", "lift", "mast"]
+## What gets cut down to its foundations, with the color of the cut.
+const WALLS: Dictionary = {
+	"wall": Color(0.40, 0.33, 0.26), "timber": Color(0.62, 0.55, 0.42), "white": Color(0.74, 0.74, 0.70), "brick": Color(0.50, 0.25, 0.18),
+	"gothic": Color(0.42, 0.39, 0.37), "pillar": Color(0.45, 0.43, 0.44), "train": Color(0.55, 0.14, 0.11), "house": Color.WHITE,
+}
+const STUMP_HEIGHT: float = 7.0
 const ANIMATED: Array[String] = ["candles", "server", "terminal", "socket", "altar", "lamp", "clock", "display", "radio", "ticket", "mast"]
 const LIGHTS: Dictionary = {
 	"lamp": Color(1.0, 0.82, 0.5), "candles": Color(1.0, 0.7, 0.35), "terminal": Color(0.4, 1.0, 0.5),
@@ -22,6 +28,8 @@ const LIGHTS: Dictionary = {
 }
 
 static var windows_lit: bool = false
+## Walls show only their foundations.
+static var flat: bool = false
 
 var kind: String = ""
 var cell: Vector2i = Vector2i.ZERO
@@ -47,6 +55,16 @@ func is_tall() -> bool:
 	return kind in TALL
 
 
+## Usable things are never cut, even if they look like a wall.
+func is_wall() -> bool:
+	return WALLS.has(kind) and object.is_empty()
+
+
+## Tall furniture without a use turns transparent while the walls are flat.
+func gives_way() -> bool:
+	return is_tall() and object.is_empty() and not is_wall()
+
+
 func _process(delta: float) -> void:
 	_time += delta
 	_tick += delta
@@ -62,6 +80,9 @@ func _same_kind(offset: Vector2i) -> bool:
 func _draw() -> void:
 	var tone: float = Painter.noise(cell)
 	var base: Vector2 = Vector2.ZERO
+	if flat and is_wall():
+		_draw_stump(tone)
+		return
 	match kind:
 		"wall": _draw_wall(tone)
 		"timber": _draw_timber(tone)
@@ -221,6 +242,16 @@ func _draw() -> void:
 			draw_circle(centre, 9, Color(0.20, 0.20, 0.20))
 			draw_circle(centre + Vector2(-4, -1), 2, Color(0.4, 0.6, 1.0, 0.5 + 0.5 * sin(_time * 9.0)))
 			draw_circle(centre + Vector2(4, 1), 2, Color(0.4, 0.6, 1.0, 0.5 + 0.5 * sin(_time * 9.0)))
+
+
+## Foundations of a wall. The cut is lighter than the sides, so the ground plan can be read.
+func _draw_stump(tone: float) -> void:
+	var color: Color = PLASTER[map.symbol(cell)][0] if kind == "house" else WALLS[kind]
+	color = color.darkened(0.12 + tone * 0.08)
+	if kind == "pillar":
+		Painter.box(self, Vector2.ZERO, Vector2(0.9, 0.9), STUMP_HEIGHT, color)
+		return
+	Painter.box(self, Vector2.ZERO, Vector2.ONE, STUMP_HEIGHT, color)
 
 
 func _draw_wall(tone: float) -> void:

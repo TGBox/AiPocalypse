@@ -57,7 +57,7 @@ func _fill_attributes() -> void:
 	_left.add_child(UiKit.label("", 10))
 	var level: int = _state.level()
 	_left.add_child(_pair("Stufe", str(level), "Alle zwei Stufen darfst du eine Eigenheit wählen. Man wird ja wunderlich."))
-	_left.add_child(_pair("Erfahrung", "%d / %d" % [int(_state.hero["xp"]), Rules.xp_for_level(level + 1)], "Erfahrung gibt es für Kämpfe, Aufgaben und kluge Sätze."))
+	_left.add_child(_pair("Erfahrung", "%d / %d" % [int(_state.hero["xp"]), Rules.xp_for_level(level + 1)], "Erfahrung gibt es für Kämpfe, Missionen und kluge Sätze."))
 	_left.add_child(_pair("Trefferpunkte", "%d / %d" % [int(_state.hero["hp"]), _state.max_hp()], "Bei null kommt Pfand-Paule und nimmt die Schuhe."))
 	_left.add_child(_pair("Aktionspunkte", str(_state.max_ap()), "So viel schaffst du in einem Zug."))
 	_left.add_child(_pair("Ausweichen", str(_state.evasion()), "Zieht Gegnern so viele Prozent vom Treffen ab."))

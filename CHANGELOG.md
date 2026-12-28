@@ -1,8 +1,27 @@
 # Changelog
 
+## SemVer v0.176.0
+
+- 2026-12-28 (d8844fc): docs: MissionsmenÃ¼ und flache WÃ¤nde in der README
+- 2026-12-28 (7fbb246): feat(ui): Eigenes MenÃ¼ fÃ¼r alle Missionen mit Fortschritt und Auswahl
+
+## SemVer v0.175.0
+
+- 2026-12-28 (a50c629): feat(quests): Fortschritt und Ort jeder Mission berechnet
+
+## SemVer v0.174.0
+
+- 2026-12-28 (f13e01f): test: Flache WÃ¤nde geprÃ¼ft
+- 2026-12-28 (bde483e): feat(ui): WÃ¤nde als Knopf in der Leiste und als Einstellung im MenÃ¼
+
+## SemVer v0.173.0
+
+- 2026-12-28 (e75ccca): feat(world): Hohe WÃ¤nde lassen sich flach legen, mit Alt oder dauerhaft mit W
+
 ## SemVer v0.172.0
 
-- 2026-12-28 (932f8eb): docs: Eigene Figur und breite Bildschirme in der README
+- 2026-12-28 (f83caa0): Merge pull request #8 from TGBox/feature/figur-und-breitbild
+- 2026-12-28 (4dbf49b): docs: Eigene Figur und breite Bildschirme in der README
 - 2026-12-28 (c03dfad): test: Platz fÃ¼r den Rucksack auf breiten Bildschirmen geprÃ¼ft
 - 2026-12-28 (69f92a0): feat(ui): Breite Bildschirme bekommen mehr Bild, und der Rucksack bleibt daneben offen
 

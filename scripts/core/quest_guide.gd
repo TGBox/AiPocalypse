@@ -38,6 +38,19 @@ static func next_step(state: GameState, quest: String) -> Dictionary:
 	return step
 
 
+## Steps finished and steps in all. Detours that not everybody has to take do not count.
+static func progress(state: GameState, quest: String) -> Vector2i:
+	var all: int = (Content.quest(quest).get("steps", []) as Array).filter(func(step: Dictionary) -> bool: return not step.has("if")).size()
+	var done: int = steps(state, quest).filter(func(step: Dictionary) -> bool: return step["done"]).size()
+	return Vector2i(done, maxi(all, 1))
+
+
+## Name of the place where a quest goes on, or an empty text.
+static func place_of(state: GameState, quest: String) -> String:
+	var at: Dictionary = next_step(state, quest).get("at", {})
+	return str(Content.map(at["map"])["name"]) if at.has("map") else ""
+
+
 ## The chapter a long quest has reached, as {"number", "count", "title", "text"}. Empty for short quests.
 static func chapter(state: GameState, quest: String) -> Dictionary:
 	var chapters: Array = Content.quest(quest).get("chapters", [])

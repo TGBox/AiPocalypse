@@ -1,24 +1,22 @@
 class_name RegistryWindow
 extends GameWindow
 
-## Notebook: quests, companions, people met, groups and their opinion, and the chronicle of what happened.
+## Notebook: the situation and a bed for the night, companions, people met, groups and their opinion, and the chronicle of what happened.
 
 signal rest(hours: int)
-signal tracked
 
-const PAGES: Dictionary = {"quests": "Aufgaben", "company": "Begleitung", "people": "Leute", "groups": "Gruppen", "chronicle": "Chronik"}
+const PAGES: Dictionary = {"now": "Lage und Rast", "company": "Begleitung", "people": "Leute", "groups": "Gruppen", "chronicle": "Chronik"}
 const GROUPS: Dictionary = {
 	"davor": "Die Zeit davor", "ende": "Neun Tage", "danach": "Siebenundsiebzig Jahre", "heute": "Ulm heute",
 }
 
 var _state: GameState = null
 var _may_rest: bool = false
-var _page: String = "quests"
+var _page: String = "now"
 var _selected: Dictionary = {}
 var _tabs: HBoxContainer = UiKit.row(8)
 var _list: VBoxContainer = null
 var _detail: VBoxContainer = null
-var _side: VBoxContainer = null
 
 
 func _init(state: GameState, may_rest: bool) -> void:
@@ -31,10 +29,7 @@ func _init(state: GameState, may_rest: bool) -> void:
 	content.add_child(columns)
 	_list = add_monitor(columns, 1.0)
 	_detail = add_monitor(columns, 1.6)
-	_side = add_monitor(columns, 0.85)
-	_selected["quests"] = state.tracked
-	_fill_side()
-	show_page("quests")
+	show_page("now")
 
 
 func show_page(page: String) -> void:
@@ -45,14 +40,11 @@ func show_page(page: String) -> void:
 		tab.custom_minimum_size.x = 150
 		UiKit.light_up(tab, id == page)
 		_tabs.add_child(tab)
-	(_side.get_parent().get_parent() as Control).visible = page == "quests"
 	_refresh()
 
 
 func _tab_title(page: String) -> String:
-	if page == "quests":
-		return "%s (%d)" % [PAGES[page], _state.active_quests().size()]
-	if page == "groups":
+	if page in ["now", "groups"]:
 		return PAGES[page]
 	if page == "company":
 		return "%s (%d von %d)" % [PAGES[page], Company.party_size(_state), Rules.companion_limit(_state.attribute("presence"))]
@@ -77,9 +69,9 @@ func _refresh() -> void:
 	UiKit.clear(_list)
 	UiKit.clear(_detail)
 	match _page:
-		"quests":
-			_list_quests()
-			_show_quest(str(_selected.get("quests", "")))
+		"now":
+			_show_situation()
+			_show_beds()
 		"people":
 			_list_people()
 		"company":
@@ -95,54 +87,6 @@ func _add_line(id: String, text: String, color: Color) -> void:
 	if id == _selected.get(_page, ""):
 		button.add_theme_stylebox_override("normal", UiKit.box(Color(0.08, 0.20, 0.10), UiKit.GREEN_DIM, 1, 3))
 	_list.add_child(button)
-
-
-# --- Quests -------------------------------------------------------------------
-
-func _list_quests() -> void:
-	for wanted: String in ["active", "done", "failed"]:
-		var found: Array = _state.active_quests() if wanted == "active" else _state.quests.keys().filter(func(id: String) -> bool: return _state.quest_state(id) == wanted)
-		if found.is_empty():
-			continue
-		_list.add_child(UiKit.label({"active": "Noch zu tun", "done": "Erledigt", "failed": "Zu spät"}[wanted], 20, UiKit.PAPER))
-		for id: String in found:
-			var mark: String = "► " if id == _state.tracked and wanted == "active" else ""
-			_add_line(id, mark + str(Content.quest(id).get("title", id)), {"active": UiKit.AMBER, "done": UiKit.GREEN_DIM, "failed": UiKit.RED}[wanted])
-
-
-func _show_quest(id: String) -> void:
-	if id == "":
-		return
-	var active: bool = _state.quest_state(id) == "active"
-	_detail.add_child(_headline(str(Content.quest(id).get("title", id))))
-	var chapter: Dictionary = QuestGuide.chapter(_state, id)
-	if not chapter.is_empty():
-		_detail.add_child(UiKit.label("Hauptmission, Kapitel %d von %d: %s" % [chapter["number"], chapter["count"], chapter["title"]], 22, UiKit.PAPER))
-	if active:
-		_detail.add_child(UiKit.wrapped(_state.quest_note(id), 22))
-		_detail.add_child(UiKit.label("", 6))
-	var known: Array[Dictionary] = QuestGuide.steps(_state, id)
-	known.reverse() # What to do now stands on top, the past below.
-	for step: Dictionary in known:
-		var done: bool = step["done"]
-		var line: HBoxContainer = UiKit.row(8)
-		var mark: CheckMark = CheckMark.new()
-		mark.done = done
-		line.add_child(mark)
-		line.add_child(UiKit.wrapped(step["text"], 21, UiKit.GREEN_DIM.lightened(0.1) if done else UiKit.PAPER))
-		_detail.add_child(line)
-		if not done and step["sub"] != "" and _state.quest_state(step["sub"]) == "active":
-			_detail.add_child(UiKit.wrapped("Dazu gehört: %s" % Content.quest(step["sub"])["title"], 20, UiKit.AMBER))
-	if not active:
-		return
-	_detail.add_child(UiKit.label("", 6))
-	var follow: Button = UiKit.button("Wird verfolgt" if id == _state.tracked else "Diese Aufgabe verfolgen", func() -> void:
-		_state.tracked = id
-		tracked.emit()
-		_refresh())
-	follow.disabled = id == _state.tracked
-	follow.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	_detail.add_child(follow)
 
 
 # --- People and chronicle -----------------------------------------------------
@@ -301,43 +245,30 @@ func _headline(text: String) -> Label:
 
 # --- Time and rest ------------------------------------------------------------
 
-func _fill_side() -> void:
-	_side.add_child(UiKit.label(_state.clock_text(), 28, UiKit.AMBER))
+func _show_situation() -> void:
+	_list.add_child(UiKit.label(_state.clock_text(), 28, UiKit.AMBER))
 	var flowing: bool = _state.flags.has("wasser_fliesst")
-	_side.add_child(UiKit.label("Wasser: fließt" if flowing else "Wasser: %d Tage" % _state.water_days_left(), 24))
-	_side.add_child(Meter.create(Vector2(0, 14), 1.0 if flowing else float(_state.water_days_left()), 1.0 if flowing else 20.0, UiKit.WATER))
-	_side.add_child(UiKit.wrapped("Lebende auf der Burg: %d" % _state.residents, 21, UiKit.GREEN if _state.residents == GameState.RESIDENTS else UiKit.RED))
-	_side.add_child(UiKit.wrapped("Leumund: %s" % _state.karma_title(), 21))
+	_list.add_child(UiKit.label("Wasser: fließt" if flowing else "Wasser: %d Tage" % _state.water_days_left(), 24))
+	_list.add_child(Meter.create(Vector2(0, 14), 1.0 if flowing else float(_state.water_days_left()), 1.0 if flowing else 20.0, UiKit.WATER))
+	_list.add_child(UiKit.wrapped("Lebende auf der Burg: %d" % _state.residents, 21, UiKit.GREEN if _state.residents == GameState.RESIDENTS else UiKit.RED))
+	_list.add_child(UiKit.wrapped("Leumund: %s" % _state.karma_title(), 21))
 	var total: int = 0
 	for type: String in _state.kills:
 		total += int(_state.kills[type])
-	_side.add_child(UiKit.label("Auf dem Gewissen: %d" % total, 21))
-	_side.add_child(UiKit.label("", 8))
-	_side.add_child(UiKit.label("Warten und rasten", 22, UiKit.AMBER))
+	_list.add_child(UiKit.label("Auf dem Gewissen: %d" % total, 21))
+
+
+func _show_beds() -> void:
+	_detail.add_child(_headline("Warten und rasten"))
 	if not _may_rest:
-		_side.add_child(UiKit.wrapped("Hier rastet man nur einmal.", 20, UiKit.GREEN_DIM))
+		_detail.add_child(UiKit.wrapped("Hier rastet man nur einmal.", 20, UiKit.GREEN_DIM))
 		return
 	for entry: Array in [["Eine Stunde warten", 1], ["Vier Stunden rasten", 4], ["Bis zum nächsten Morgen", 0]]:
 		var hours: int = entry[1]
 		if hours == 0:
 			hours = posmod(8 - _state.hour(), 24)
 			hours = 24 if hours == 0 else hours
-		_side.add_child(UiKit.screen_button("> " + str(entry[0]), func() -> void:
+		_detail.add_child(UiKit.screen_button("> " + str(entry[0]), func() -> void:
 			close()
 			rest.emit(hours)))
-	_side.add_child(UiKit.wrapped("Rasten heilt. Auf der Burg trinken sie solange weiter.", 19, UiKit.GREEN_DIM))
-
-
-## Box in front of a step, ticked when done.
-class CheckMark:
-	extends Control
-
-	var done: bool = false
-
-	func _init() -> void:
-		custom_minimum_size = Vector2(20, 24)
-
-	func _draw() -> void:
-		draw_rect(Rect2(2, 5, 15, 15), UiKit.GREEN_DIM if done else UiKit.AMBER, false, 2.0)
-		if done:
-			draw_polyline(PackedVector2Array([Vector2(5, 12), Vector2(9, 16), Vector2(18, 3)]), UiKit.GREEN, 3.0)
+	_detail.add_child(UiKit.wrapped("Rasten heilt. Auf der Burg trinken sie solange weiter.", 19, UiKit.GREEN_DIM))

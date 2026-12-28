@@ -139,8 +139,10 @@ func toggle_mute() -> bool:
 	return muted
 
 
+## Other settings live in the same file and stay as they are.
 func save_settings() -> void:
 	var file: ConfigFile = ConfigFile.new()
+	file.load(SETTINGS_FILE)
 	for bus: String in volumes:
 		file.set_value("audio", bus, volumes[bus])
 	file.set_value("audio", "muted", muted)

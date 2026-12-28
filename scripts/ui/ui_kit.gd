@@ -131,7 +131,11 @@ static func key_button(text: String, key: String, action: Callable, tooltip: Str
 ## Switched-on buttons get an amber frame.
 static func light_up(target: Button, on: bool) -> void:
 	if on:
-		target.add_theme_stylebox_override("normal", box(Color(0.52, 0.38, 0.16), AMBER, 2, 7))
+		var plain: StyleBox = target.get_theme_stylebox("normal")
+		var lit: StyleBoxFlat = box(Color(0.52, 0.38, 0.16), AMBER, 2, 7)
+		lit.content_margin_top = plain.content_margin_top
+		lit.content_margin_bottom = plain.content_margin_bottom
+		target.add_theme_stylebox_override("normal", lit)
 	else:
 		target.remove_theme_stylebox_override("normal")
 

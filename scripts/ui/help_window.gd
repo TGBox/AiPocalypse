@@ -6,14 +6,14 @@ extends GameWindow
 const KEYS: Array[Array] = [
 	["Unterwegs", [
 		["Linksklick", "hingehen, reden, benutzen"], ["Doppelklick oder Umschalt", "rennen"], ["Rechtsklick", "ansehen und mehr"],
-		["Alt halten", "alles benennen, was man anfassen kann"], ["Pfeiltasten, Bildrand", "Karte schieben"], ["Pos1", "zurück zu dir"], ["S", "schleichen"],
+		["Alt halten", "alles benennen, was man anfassen kann, und Wände flach legen"], ["W", "Wände dauerhaft flach oder nicht"], ["Pfeiltasten, Bildrand", "Karte schieben"], ["Pos1", "zurück zu dir"], ["S", "schleichen"],
 	]],
 	["Kampf", [
 		["Klick auf Gegner", "angreifen"], ["Klick auf den Boden", "laufen, kostet AP"], ["F", "einzeln, gezielt, Dauerfeuer"], ["Leertaste", "zielen, auch auf Unbeteiligte"], ["Rechtsklick auf Begleiter", "verarzten"],
 		["Q, L", "Waffe tauschen, nachladen"], ["Tab", "nächster Gegner"], ["Eingabe", "Zug beenden"],
 	]],
 	["Fenster", [
-		["I, C, R", "Rucksack, Werte, Notizbuch"], ["T", "andere Aufgabe verfolgen"], ["1 bis 9", "im Gespräch antworten"], ["F6, F7", "schnell speichern, schnell laden"], ["F11", "Vollbild"], ["Esc", "schließen, Menü"],
+		["I, C, R", "Rucksack, Werte, Notizbuch"], ["M", "alle Missionen, Fortschritt und Auswahl"], ["T", "nächste Mission verfolgen"], ["1 bis 9", "im Gespräch antworten"], ["F6, F7", "schnell speichern, schnell laden"], ["F11", "Vollbild"], ["Esc", "schließen, Menü"],
 	]],
 ]
 

@@ -88,7 +88,7 @@ func _ready() -> void:
 	combat_hud.add_sibling(level_notice)
 	combat_hud.add_sibling(chapter_card)
 	tracker = QuestTracker.new(view)
-	tracker.opened.connect(_on_action.bind("registry"))
+	tracker.opened.connect(_on_action.bind("quests"))
 	tracker.switched.connect(_on_action.bind("track"))
 	combat_hud.add_sibling(tracker)
 	level_notice.opened.connect(_on_action.bind("character"))
@@ -117,7 +117,7 @@ func begin(new_state: GameState) -> void:
 	state = new_state
 	side_pack.show_state(state)
 	enter_map(state.map_id, state.cell)
-	say("Alt zeigt alles, was sich anfassen lässt. Rechtsklick zeigt, wie. F1 erklärt den Rest.", UiKit.AMBER)
+	say("Alt zeigt alles, was sich anfassen lässt, und legt die Wände flach. Rechtsklick zeigt, wie. F1 erklärt den Rest.", UiKit.AMBER)
 
 
 func say(text: String, color: Color = UiKit.GREEN) -> void:
@@ -501,6 +501,7 @@ func attack_label() -> String:
 
 func _process(delta: float) -> void:
 	side_pack.set_usable(mode in [Mode.EXPLORE, Mode.WALKING, Mode.COMBAT])
+	view.flat = WallSight.is_flat(Input.is_key_pressed(KEY_ALT) and mode != Mode.WINDOW)
 	if state == null or map == null or mode in [Mode.CITY, Mode.WINDOW]:
 		floats.hint = ""
 		floats.names = false
@@ -708,10 +709,10 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _key(code: Key) -> void:
 	var actions: Dictionary = {
-		KEY_I: "inventory", KEY_C: "character", KEY_R: "registry", KEY_S: "sneak", KEY_A: "combat",
+		KEY_I: "inventory", KEY_C: "character", KEY_R: "registry", KEY_M: "quests", KEY_S: "sneak", KEY_A: "combat",
 		KEY_ESCAPE: "menu", KEY_SPACE: "weapon", KEY_F: "mode", KEY_Q: "swap", KEY_L: "reload",
 		KEY_ENTER: "end_turn", KEY_KP_ENTER: "end_turn", KEY_F6: "quicksave", KEY_F7: "quickload", KEY_HOME: "center",
-		KEY_TAB: "next_enemy", KEY_F1: "help", KEY_T: "track",
+		KEY_TAB: "next_enemy", KEY_F1: "help", KEY_T: "track", KEY_W: "walls",
 	}
 	if actions.has(code):
 		_on_action(actions[code])
@@ -1080,11 +1081,19 @@ func _on_action(action: String) -> void:
 			var may_rest: bool = battle == null and not units.any(func(unit: Unit) -> bool: return unit.alive() and unit.side == Unit.Team.HOSTILE)
 			var registry: RegistryWindow = RegistryWindow.new(state, may_rest)
 			registry.rest.connect(rest)
-			registry.tracked.connect(refresh)
 			open_window(registry)
+		"quests":
+			var missions: QuestWindow = QuestWindow.new(state)
+			missions.tracked.connect(refresh)
+			open_window(missions)
 		"track":
 			state.track_next_quest()
 			AudioManager.play("click")
+			refresh()
+		"walls":
+			WallSight.toggle()
+			WallSight.save_choice()
+			say("Die Wände sind weg. Wer sich dahinter versteckt hat, weiß es noch nicht." if WallSight.mode == WallSight.ALWAYS else "Die Wände stehen wieder. Hoffentlich tragen sie auch.")
 			refresh()
 		"menu":
 			_open_menu()
