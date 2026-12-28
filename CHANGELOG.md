@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.193.0
+
+- 2026-12-28 (be4df54): feat(language): translate items, people and factions into English
+
 ## SemVer v0.192.0
 
-- 2026-12-28 (c782623): feat(language): translate the interface and the rules into English
+- 2026-12-28 (1d6b645): feat(language): translate the interface and the rules into English
 
 ## SemVer v0.191.0
 
