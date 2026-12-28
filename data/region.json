@@ -57,7 +57,7 @@
       "text": "Hier schlafen zwölf Leute seit 2071. Man hat ihnen gesagt, es dauert nicht lang."
     },
     "tiergarten": {
-      "name": "Tiergarten Friedrichsau",
+      "name": "Tiergarten",
       "at": [590, 285],
       "map": "tiergarten",
       "entry": "region",

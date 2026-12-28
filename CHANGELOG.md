@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.167.1
+
+- 2026-12-28 (19fd5c3): fix(ui): KÃ¼rzerer Name fÃ¼r den Tiergarten auf der Karte
+
 ## SemVer v0.167.0
 
-- 2026-12-28 (d27e56a): feat(quests): Hauptmission Ã¼ber sieben Kapitel bis zum Anruf
+- 2026-12-28 (acf89e7): feat(quests): Hauptmission Ã¼ber sieben Kapitel bis zum Anruf
 
 ## SemVer v0.166.0
 
