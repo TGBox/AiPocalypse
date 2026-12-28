@@ -394,7 +394,6 @@
   "Leben": "Life",
   "Eingabetaste": "Enter key",
   "Aufhören": "Stop",
-  "Kampf verlassen, wenn niemand in der Nähe ist": "Leave combat when nobody is near",
   "Ausweich. %d": "Evasion %d",
   "Rasten, ein Wundspray oder der Doktor helfen.": "Rest, a wound spray or the Doctor will help.",
   "Wetter: %s": "Weather: %s",
@@ -681,5 +680,14 @@
   " (verschlossen)": " (locked)",
   "Bestehlen": "Pickpocket",
   "%s ist offen.": "%s is open.",
-  "%s: Der Schlüssel passt. Offen.": "%s: The key fits. Open."
+  "%s: Der Schlüssel passt. Offen.": "%s: The key fits. Open.",
+  "Kampf verlassen, wenn niemand in der Nähe ist, oder die Waffe senken, wenn du angefangen hast": "Leave the fight if nobody is near, or lower your weapon if you started it",
+  "Verbotenes": "Forbidden things",
+  "Verschlossenes": "Anything locked",
+  "mit Dietrichen knacken: den Dietrich ausrichten, dann drehen. Klemmt es, loslassen, sonst bricht er": "open it with lock picks: line up the pick, then turn. If it jams, let go or the pick breaks",
+  "Rechtsklick auf Leute": "Right click on people",
+  "bestehlen, am besten schleichend und ohne Zuschauer": "pick their pockets, best while sneaking and without an audience",
+  "Fremdes Eigentum": "Other people’s property",
+  "steht unter der Maus. Wer zusieht, will es zurück oder ruft die Wache": "is marked under the mouse. Whoever is watching wants it back or calls the guard",
+  "die Waffe senken, wenn du angefangen hast. Vergessen wird es trotzdem nicht": "lower your weapon if you started it. It won’t be forgotten, though"
 }

@@ -75,6 +75,8 @@ Im Kampf hat jede Figur Aktionspunkte (AP) für Schritte, Angriffe und Gegenstä
 - **Umland:** Vom Stadtrand führt eine zweite Karte nach Neu-Ulm, ins Blautal, ins Donautal, zum Kloster Wiblingen, zum Sender Ermingen, zur Klinik am Eselsberg und in den Tiergarten. Unbekanntes Land ist schwarz, bis man dort war.
 - **Gruppen:** Vier Gruppen merken sich, wem du hilfst. Freunde öffnen Türen und geben Rabatt, Feinde schießen.
 - **Begleitung:** Sechs Leute und Geräte gehen mit, haben eine Meinung zu deinen Taten und können sterben. Verarzten geht mit Rechtsklick.
+- **Folgen:** Fast jeder kann sterben, und Missionen, Gespräche und Enden richten sich danach. Wer etwas sieht, hilft, flieht oder erzählt es weiter. Nur wer für die Hauptmission noch gebraucht wird, ist geschützt.
+- **Schlösser und Taschen:** Türen, Schränke und Truhen sind abgeschlossen und gehören oft jemandem. Schlossknacken ist eine eigene Fertigkeit mit Minispiel, Taschendiebstahl gehört dazu.
 - **Schwierigkeit:** Drei Stufen, jederzeit im Menü umstellbar.
 - **Tag, Nacht und Wetter:** Nachts und bei Nebel treffen ferne Schüsse schlechter, dafür sieht man dich später. Laternen helfen. Bei Gewitter sucht sich der Blitz Metall.
 
@@ -108,6 +110,8 @@ AiPocalypse/
 ### Inhalte ergänzen
 
 - **Gespräch:** `data/dialogs/<name>.json` enthält Knoten mit `text` und `options`. Eine Option führt mit `to` weiter oder beendet das Gespräch. `if` blendet sie aus, `skill` und `min` verlangen eine Fertigkeit, `price` kostet Pfandbons, `do` löst Wirkungen aus (`item:most:1`, `xp:50`, `quest:turm:active`).
+- **Tod einer Person:** `needed` in `data/units.json` schützt jemanden, solange alle Bedingungen gelten. `outcomes` in `data/quests.json` beendet eine Mission, `variants` ändert einen Schritt, `alt` den Text eines Gesprächsknotens. `tests/test_fate.gd` nennt Schritte, die an einem Toten scheitern würden.
+- **Besitz:** `owner` an einem Gegenstand der Karte nennt, wem er gehört. `data/law.json` enthält Gegenden und Strafen.
 - **Karte:** Das Zeichenraster in `rows` nutzt die Legende `TILES` in `scripts/core/hex_map.gd`.
 - **Geräusch:** `scripts/core/sound_book.gd` beschreibt jedes Geräusch in wenigen Zeilen, `sound_clip.gd` liefert Rauschen, Töne und Hüllkurven. Mehrere Varianten pro Geräusch verhindern Eintönigkeit.
 - **Musik:** `data/music.json` enthält Noten (`A4 1.5` ist ein Ton mit anderthalb Schlägen, `-` eine Pause), `scripts/core/composer.gd` spielt sie auf erfundenen Instrumenten.

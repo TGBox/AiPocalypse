@@ -180,7 +180,7 @@ func _build_clock() -> void:
 	_end_turn = UiKit.key_button(Language.t("Zug beenden"), "", func() -> void: action.emit("end_turn"), Language.t("Eingabetaste"))
 	_end_turn.custom_minimum_size = Vector2(122, 36)
 	_combat_box.add_child(_end_turn)
-	var leave: Button = UiKit.key_button(Language.t("Aufhören"), "", func() -> void: action.emit("end_combat"), Language.t("Kampf verlassen, wenn niemand in der Nähe ist"))
+	var leave: Button = UiKit.key_button(Language.t("Aufhören"), "", func() -> void: action.emit("end_combat"), Language.t("Kampf verlassen, wenn niemand in der Nähe ist, oder die Waffe senken, wenn du angefangen hast"))
 	leave.custom_minimum_size = Vector2(122, 30)
 	leave.add_theme_font_size_override("font_size", 15)
 	_combat_box.add_child(leave)

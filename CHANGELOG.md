@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.210.0
+
+- 2026-12-28 (aa30a9d): feat(help): explain locks, pockets and surrender
+
 ## SemVer v0.209.0
 
-- 2026-12-28 (cfbec3b): feat(law): keep a murderer from chatting on, give the vet's cupboard a key
+- 2026-12-28 (981702f): feat(law): keep a murderer from chatting on, give the vet's cupboard a key
 
 ## SemVer v0.208.1
 
