@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.190.1
+
+- 2026-12-28 (e8f2fc2): fix(dialogs): open the stuck drawer in the archive with mechanics instead of bluffing
+
 ## SemVer v0.190.0
 
-- 2026-12-28 (db3d247): docs: describe how figures are made
+- 2026-12-28 (467462e): docs: describe how figures are made
 - 2026-12-28 (d8ec9c3): test(figures): build every look, creature and movement
 - 2026-12-28 (59eab6c): feat(figures): walk, attack and fall with frames of the solid models
 
