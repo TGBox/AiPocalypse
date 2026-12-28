@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.232.0
+
+- 2026-12-28 (cfd8070): feat(ui): draw landmarks for six new places on the maps
+
 ## SemVer v0.231.0
 
-- 2026-12-28 (e3cc430): feat(ui): add figures and icons for the places around the city
+- 2026-12-28 (1ce0e5f): feat(ui): add figures and icons for the places around the city
 
 ## SemVer v0.230.0
 
