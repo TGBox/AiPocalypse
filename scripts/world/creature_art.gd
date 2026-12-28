@@ -104,10 +104,10 @@ static func _draw_mortar(view: UnitView, color: Color, time: float) -> void:
 	view.eye(Vector2(6 * side, -24), 2.5)
 
 
-## Slim robot with a dark glass face. "badge" adds a name tag and a red cross, the others still wear the price.
+## Slim robot with a dark glass face. "badge" is the name on its tag and a red cross, the others still wear the price.
 static func _draw_android(view: UnitView, color: Color, time: float) -> void:
 	var side: float = view.side()
-	var friendly: bool = view.unit.look.get("badge", false)
+	var friendly: bool = view.unit.look.has("badge")
 	var dark: Color = Color(0.13, 0.14, 0.16)
 	var stride: float = sin(time * 9.0) * 4.0 if view.walking else 0.0
 	for foot: float in [-1.0, 1.0]:

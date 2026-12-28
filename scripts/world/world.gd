@@ -151,6 +151,16 @@ func _restore_objects() -> void:
 			map.set_open(object, true)
 
 
+## Beds with "asleep" have somebody in them until that flag is set.
+func _tuck_in() -> void:
+	for object: Dictionary in map.objects:
+		if object.has("asleep"):
+			var sleeping: bool = not state.flags.has(object["asleep"])
+			if object.get("sleeping", false) != sleeping:
+				object["sleeping"] = sleeping
+				view.refresh_prop(HexMap.to_cell(object["at"]))
+
+
 func _spawn(spec: Dictionary) -> void:
 	var type: String = spec["type"]
 	var saved: Dictionary = state.map_state()
@@ -400,6 +410,7 @@ func rest(hours: int) -> void:
 func refresh() -> void:
 	if hero == null or state == null:
 		return
+	_tuck_in()
 	var hero_turn: bool = battle != null and mode == Mode.COMBAT
 	bar.refresh(hero, state, attack_label(), battle != null, hero_turn, armed, sneaking)
 	_refresh_sky()

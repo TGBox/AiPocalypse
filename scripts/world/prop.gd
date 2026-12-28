@@ -122,6 +122,8 @@ func _draw() -> void:
 			Painter.box(self, base, Vector2(0.8, 1.2), 7, Color(0.33, 0.25, 0.17))
 			Painter.box(self, base + Vector2(0, -7), Vector2(0.72, 1.1), 3, Color(0.45, 0.47, 0.40))
 			Painter.box(self, base + Vector2(6, -14), Vector2(0.6, 0.3), 2, Color(0.72, 0.70, 0.62))
+			if object.get("sleeping", false):
+				_draw_sleeper(tone)
 		"door", "gate": _draw_door()
 		"locker":
 			Painter.box(self, base, Vector2(0.7, 0.8), 38, Color(0.33, 0.40, 0.38))
@@ -449,6 +451,19 @@ func _draw_stall(tone: float) -> void:
 	draw_colored_polygon(PackedVector2Array([Vector2(-14, -36), Vector2(-7, -32), Vector2(-3, -48), Vector2(-8, -50)]), Color(0.78, 0.74, 0.62))
 	for i: int in 5:
 		draw_circle(Vector2(-10 + i * 4, -13 + i * 1.5), 2.5, Color(0.65, 0.45, 0.18).lerp(Color(0.35, 0.45, 0.25), Painter.noise(cell, i)))
+
+
+## Somebody under a blanket, seen from above: head on the pillow, feet towards the camera.
+func _draw_sleeper(tone: float) -> void:
+	var skin: Color = Color(0.86, 0.69, 0.55).lerp(Color(0.62, 0.45, 0.33), tone * 0.7)
+	var hair: Color = Color(0.25, 0.18, 0.13).lerp(Color(0.75, 0.72, 0.68), tone)
+	draw_circle(Vector2(7, -21), 5.5, hair)
+	draw_circle(Vector2(6, -19), 4.5, skin)
+	draw_line(Vector2(3.5, -19), Vector2(5.5, -18.5), Color(0.2, 0.12, 0.1), 1.0)
+	var blanket: Color = Color(0.62, 0.72, 0.76)
+	draw_colored_polygon(PackedVector2Array([Vector2(3, -20), Vector2(13, -14), Vector2(-6, -3), Vector2(-17, -9)]), blanket)
+	draw_colored_polygon(PackedVector2Array([Vector2(13, -14), Vector2(13, -10), Vector2(-6, 1), Vector2(-6, -3)]), blanket.darkened(0.25))
+	draw_line(Vector2(1, -18), Vector2(11, -12.5), blanket.lightened(0.3), 2.0)
 
 
 ## Transmitter on a hill. The light on top tells aeroplanes where not to fly.

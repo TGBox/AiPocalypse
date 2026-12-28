@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.162.0
+
+- 2026-12-28 (cb2f96d): feat(world): SchlÃ¤fer in Betten und Namensschilder fÃ¼r Roboter
+
 ## SemVer v0.161.0
 
-- 2026-12-28 (a18d972): feat(content): Sender Ermingen mit Wetter, Leitstelle und einer Frau in Island
+- 2026-12-28 (228f3a5): feat(content): Sender Ermingen mit Wetter, Leitstelle und einer Frau in Island
 
 ## SemVer v0.160.0
 

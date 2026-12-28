@@ -245,7 +245,7 @@ func _draw_machine() -> void:
 func _draw_android() -> void:
 	var shell: Color = _color("color", "#dfe3e6")
 	var glass: Color = Color(0.07, 0.09, 0.11)
-	var friendly: bool = look.get("badge", false)
+	var friendly: bool = look.has("badge")
 	var glow: Color = Color(0.45, 1.0, 0.70) if friendly else Color(1.0, 0.35, 0.22)
 	var nod: Vector2 = Vector2(sin(_time * 0.8) * 3.0, sin(_time * 1.5) * 2.0)
 	draw_colored_polygon(PackedVector2Array([Vector2(-78, 0), Vector2(-66, -40), Vector2(-30, -58), Vector2(30, -58), Vector2(66, -40), Vector2(78, 0)]), shell.darkened(0.08))
@@ -271,7 +271,7 @@ func _draw_android() -> void:
 		draw_line(nod + Vector2(-10, -93), nod + Vector2(10, -93), glow, 3.0 + mouth * 0.4)
 	if friendly:
 		draw_rect(Rect2(22, -40, 44, 24), Color(0.95, 0.95, 0.92))
-		draw_string(UiKit.body_font(), Vector2(24, -22), "Webbi", HORIZONTAL_ALIGNMENT_CENTER, 40, 17, Color(0.12, 0.16, 0.2))
+		draw_string(UiKit.body_font(), Vector2(24, -22), str(look["badge"]), HORIZONTAL_ALIGNMENT_CENTER, 40, 17 if str(look["badge"]).length() < 6 else 13, Color(0.12, 0.16, 0.2))
 		draw_rect(Rect2(-50, -36, 22, 6), Color(0.80, 0.14, 0.12))
 		draw_rect(Rect2(-42, -44, 6, 22), Color(0.80, 0.14, 0.12))
 	else:
