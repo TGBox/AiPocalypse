@@ -680,5 +680,6 @@
   "%s schreibt keine Anzeige.": "%s will not be pressing charges.",
   " (verschlossen)": " (locked)",
   "Bestehlen": "Pickpocket",
-  "%s ist offen.": "%s is open."
+  "%s ist offen.": "%s is open.",
+  "%s: Der Schlüssel passt. Offen.": "%s: The key fits. Open."
 }

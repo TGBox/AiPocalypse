@@ -94,3 +94,11 @@ func test_old_games_get_picks() -> bool:
 	data.erase("unsolved")
 	var copy: GameState = GameState.from_dict(data)
 	return copy.count("dietrich") == GameState.OLD_GAME_PICKS and copy.wanted.is_empty()
+
+
+func test_working_it_off_is_always_possible() -> bool:
+	var state: GameState = _state()
+	state.items.clear()
+	Law.report(state, "burg", "murder", 3)
+	var options: Array = Law.wanted_dialog(state, "burg", "Kerstin", false)["start"]["options"]
+	return options.any(func(option: Dictionary) -> bool: return state.option_allowed(option) and "law:serve" in option["do"])

@@ -94,6 +94,7 @@
       "lock": {
         "skill": "locks",
         "min": 40,
+        "key": "tierarztschluessel",
         "text": "Ein Schloss für große Tiere. Daran hängt ein Bonbon, falls es wehtut."
       }
     },

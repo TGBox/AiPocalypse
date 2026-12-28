@@ -83,7 +83,10 @@ func keeps_off(object: Dictionary) -> bool:
 	var eyes: Array[Unit] = watchers()
 	if owner == "" or eyes.is_empty():
 		return false
-	var line: String = str(_pick(Law.words()["keep_off"])).format({"owner": Law.owner_name(owner)})
+	var lines: Array = Law.words()["keep_off"]
+	if eyes[0].type == owner: # Nobody talks about themselves by name.
+		lines = lines.filter(func(text: String) -> bool: return not "{owner}" in text)
+	var line: String = str(_pick(lines)).format({"owner": Law.owner_name(owner)})
 	eyes[0].face(world.hero.cell)
 	world.floats.add(eyes[0], line, UiKit.RED)
 	world.say(Language.t("%s: „%s“") % [eyes[0].name, line], UiKit.AMBER)
@@ -226,7 +229,17 @@ func look_out() -> bool:
 		return false
 	_warned = true
 	_accuser = speaker
-	_accuse(Law.wanted_dialog(world.state, area(), speaker.name))
+	_accuse(Law.wanted_dialog(world.state, area(), speaker.name, false))
+	return true
+
+
+## Nobody chats with a murderer as if nothing had happened. True if that is all they talk about.
+func refuses_to_chat(unit: Unit) -> bool:
+	if not Law.can_tell(unit) or Law.worst(world.state, area()) != "murder":
+		return false
+	_warned = true
+	_accuser = unit
+	_accuse(Law.wanted_dialog(world.state, area(), unit.name, true))
 	return true
 
 

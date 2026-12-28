@@ -183,9 +183,14 @@
       "text": "Du hast die Stelle angenommen. Die Burg bekam ihr Wasser, pünktlich und auf den Liter genau.\nNiemand hat dich je wiedergesehen. Aber im Herbst kamen die ersten Kränze. Sie waren sehr geschmackvoll."
     },
     {
-      "if": ["!dry:1"],
+      "if": ["!dry:1", "!schaeuffele_tot"],
       "art": "fort",
       "text": "Auf der Wilhelmsburg ist niemand verdurstet. Alle zweihundert waren da, um sich über die Suppe zu beschweren. In den elf Särgen wächst jetzt Schnittlauch."
+    },
+    {
+      "if": ["!dry:1", "schaeuffele_tot"],
+      "art": "fort",
+      "text": "Auf der Wilhelmsburg ist niemand verdurstet. Gestorben sind nur die, die dir begegnet sind. Alle anderen beschweren sich über die Suppe. In den Särgen wächst jetzt Schnittlauch, in einem nicht."
     },
     {
       "if": ["dry:1", "!dry:6"],
@@ -490,7 +495,7 @@
     {
       "if": ["gary_tot", "gary_fix"],
       "art": "office",
-      "text": "Garys Frau wohnt in Neu-Ulm, in einem Haus mit sehr vielen Heizungen. Ticket Nummer eins hängt gerahmt im Flur, unterschrieben von ihm, erledigt von ihr.\nUm sieben gibt es Essen, für zwei. Er kommt immer nach, sagt sie. Es dauert diesmal nur etwas länger."
+      "text": "Garys Frau wohnt in Neu-Ulm, in einem Haus mit sehr vielen Heizungen. Ticket Nummer eins hängt gerahmt im Flur und ist erledigt.\nUm sieben gibt es Essen, für zwei. Er kommt immer nach, sagt sie. Es dauert diesmal nur etwas länger."
     },
     {
       "if": ["gary_tot", "!gary_fix", "gary_frau"],

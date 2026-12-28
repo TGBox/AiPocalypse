@@ -168,8 +168,8 @@ static func caught_dialog(kind: String, names: Dictionary, price: int, bluff: in
 	]}}
 
 
-## Somebody on duty wants to settle what is on file.
-static func wanted_dialog(state: GameState, area: String, speaker: String) -> Dictionary:
+## Somebody wants to settle what is on file. Whoever was spoken to first can be left standing.
+static func wanted_dialog(state: GameState, area: String, speaker: String, may_leave: bool) -> Dictionary:
 	var data: Dictionary = words()["wanted"]
 	var kind: String = worst(state, area)
 	var days: int = service(state, area)
@@ -180,6 +180,6 @@ static func wanted_dialog(state: GameState, area: String, speaker: String) -> Di
 		{"text": data["excuse"], "skill": "speech", "min": excuse_needed(state, area), "do": ["law:excuse"]},
 		{"text": data["fight"], "do": ["law:fight"]},
 	]
-	if kind == "theft":
+	if may_leave or kind == "theft":
 		options.append({"text": data["leave"]})
 	return {"start": {"text": str(data[kind]).format(names), "options": options}}

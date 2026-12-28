@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.209.0
+
+- 2026-12-28 (cfbec3b): feat(law): keep a murderer from chatting on, give the vet's cupboard a key
+
 ## SemVer v0.208.1
 
-- 2026-12-28 (7682e25): fix(world): let companions change places with the hero instead of blocking narrow rooms
+- 2026-12-28 (aaf79f5): fix(world): let companions change places with the hero instead of blocking narrow rooms
 
 ## SemVer v0.208.0
 
