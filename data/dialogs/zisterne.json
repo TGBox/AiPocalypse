@@ -1,0 +1,45 @@
+{
+  "_start": [
+    {"if": ["olm_satt"], "to": "ruhig"},
+    {"if": ["olm_tot"], "to": "leer"},
+    {"if": [], "to": "start"}
+  ],
+  "start": {
+    "text": "Ein rostiges Geländer, dahinter schwarzes Wasser. Am Haken hängt ein Futterplan von 1860: „Olmi, 6 cm. Täglich ein Wurm.“ Darunter Striche, immer weniger. Der letzte ist von 1911. Etwas im Wasser atmet, und es atmet nicht wie sechs Zentimeter.",
+    "options": [
+      {
+        "text": "Mammut hineinwerfen.",
+        "if": ["item:rohes_mammut"],
+        "do": ["item:rohes_mammut:-1"],
+        "to": "futter"
+      },
+      {
+        "text": "Rote Würste hineinwerfen, drei Stück.",
+        "if": ["item:rotewurst:3"],
+        "do": ["item:rotewurst:-3"],
+        "to": "futter"
+      },
+      {"text": "Drei Vesper hineinwerfen.", "if": ["item:vesper:3"], "do": ["item:vesper:-3"], "to": "futter"},
+      {
+        "text": "Leise „Olmi“ rufen und ein Schlaflied summen.",
+        "skill": "survival",
+        "min": 55,
+        "to": "futter"
+      },
+      {"text": "Ganz leise zurückgehen."}
+    ]
+  },
+  "futter": {
+    "text": "Erst nichts. Dann kommt etwas Großes, Blasses an die Oberfläche und nimmt alles sehr vorsichtig entgegen. Es hat seit 1911 auf jemanden gewartet, der den nächsten Strich macht. Du nimmst den Bleistift vom Haken.",
+    "do": ["flag:olm_satt", "karma:4", "xp:180"],
+    "options": [{"text": "Einen Strich machen."}]
+  },
+  "ruhig": {
+    "text": "Auf dem Futterplan steht ein frischer Strich. Aus dem Wasser kommt ein zufriedenes Blubbern.",
+    "options": [{"text": "Bis morgen, Olmi."}]
+  },
+  "leer": {
+    "text": "Das Wasser ist still. Der Futterplan hängt noch da. Jemand sollte ihn abnehmen.",
+    "options": [{"text": "Hängen lassen."}]
+  }
+}

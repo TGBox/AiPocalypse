@@ -1443,5 +1443,50 @@
     "value": 2,
     "grams": 60,
     "icon": "pick"
+  },
+  "festungsschluessel": {
+    "name": "Festungsschlüssel",
+    "text": "Vierzig Zentimeter Eisen. Öffnet jedes Tor der Bundesfestung und, mit Schwung, auch alles andere.",
+    "type": "misc",
+    "value": 45,
+    "grams": 2100,
+    "icon": "pick"
+  },
+  "festungssaebel": {
+    "name": "Säbel von 1859",
+    "text": "Nie benutzt, jeden Tag geputzt. Er ist inzwischen nur noch halb so breit.",
+    "type": "weapon",
+    "kind": "melee",
+    "min": 9,
+    "max": 17,
+    "ap": 4,
+    "range": 1,
+    "value": 180,
+    "grams": 1100,
+    "icon": "cleaver",
+    "crit": 12,
+    "sound": "slice"
+  },
+  "majorsmantel": {
+    "name": "Waffenrock des Majors",
+    "text": "Sieben Generationen haben darin gewartet. Die Knie sind durch, die Brust ist wie neu.",
+    "type": "armor",
+    "value": 240,
+    "grams": 3400,
+    "icon": "vest",
+    "block": 3,
+    "absorb": 26,
+    "evasion": 3,
+    "look": "coat"
+  },
+  "olmspucke": {
+    "name": "Olmschleim im Tiegel",
+    "text": "Kühlt, heilt und zieht Fäden. Der Olm gibt ihn gern, er hat genug.",
+    "type": "aid",
+    "value": 45,
+    "grams": 250,
+    "icon": "spray",
+    "heal": 36,
+    "used": "Du reibst dich ein. Die Wunde schließt sich. Sie schließt auch ein bisschen Ärmel mit ein."
   }
 }

@@ -5,7 +5,7 @@
   "music": "tief",
   "dark": true,
   "floors": [],
-  "entries": {"burg": [2, 5], "city": [30, 13]},
+  "entries": {"burg": [2, 5], "city": [30, 13], "festung": [9, 17]},
   "exits": [],
   "objects": [
     {
@@ -49,6 +49,14 @@
       "name": "Ausstieg am Michelsberg",
       "text": "Frische Luft. Beziehungsweise Luft.",
       "exit": {"to": "city", "flag": "stollen_frei"}
+    },
+    {
+      "id": "festung_stollen",
+      "at": [8, 17],
+      "prop": "hatch",
+      "name": "Klappe zur Bundesfestung",
+      "text": "Eine Klappe mit Bundesadler, der die Augen zuhat. Darunter geht es in die Festung.",
+      "exit": {"map": "festung", "entry": "stollen"}
     }
   ],
   "units": [

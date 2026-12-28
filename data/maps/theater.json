@@ -12,7 +12,7 @@
     {"rect": [13, 3, 20, 10], "kind": "marble"},
     {"rect": [5, 29, 36, 6], "kind": "tile"}
   ],
-  "entries": {"city": [2, 40]},
+  "entries": {"city": [2, 40], "festung": [30, 5]},
   "exits": [{"rect": [0, 38, 1, 6], "to": "city"}, {"rect": [45, 38, 1, 6], "to": "city"}],
   "objects": [
     {
@@ -214,6 +214,14 @@
       "text": "Die Augen offen, wie er es gelehrt hat.",
       "solid": false,
       "if": ["abgang_echt"]
+    },
+    {
+      "id": "festung_theater",
+      "at": [30, 4],
+      "prop": "hatch",
+      "name": "Klappe zur Bundesfestung",
+      "text": "Eine Klappe mit Bundesadler, der die Augen zuhat. Darunter geht es in die Festung.",
+      "exit": {"map": "festung", "entry": "theater"}
     }
   ],
   "units": [

@@ -79,7 +79,7 @@
     {"rect": [6, 40, 54, 6], "kind": "cobble"},
     {"rect": [60, 17, 5, 9], "kind": "tile"}
   ],
-  "entries": {"city": [31, 43]},
+  "entries": {"city": [31, 43], "festung": [4, 31]},
   "exits": [{"rect": [0, 41, 1, 5], "to": "city"}, {"rect": [65, 41, 1, 5], "to": "city"}],
   "objects": [
     {
@@ -162,6 +162,20 @@
       "text": "Ein Schwamm, eine Säge, ein Beichtformular. Für jede Verletzung das Passende.",
       "loot": {"wundspray": 2, "pflaster": 2},
       "owner": "trainerin"
+    },
+    {
+      "id": "festung_stadion",
+      "at": [4, 30],
+      "prop": "hatch",
+      "name": "Klappe zur Bundesfestung",
+      "text": "Eine Klappe mit Bundesadler, der die Augen zuhat. Darunter geht es in die Festung.",
+      "exit": {"map": "festung", "entry": "stadion"},
+      "lock": {
+        "skill": "locks",
+        "min": 65,
+        "key": "festungsschluessel",
+        "text": "Ein Schloss von 1859, dick wie ein Oberschenkel. Es wurde nie geöffnet und ist beleidigt, dass du es versuchst."
+      }
     }
   ],
   "units": [

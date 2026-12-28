@@ -15,7 +15,8 @@
     "brotmuseum": {"in": "im Museum Brot und Kunst", "maps": ["brotmuseum"]},
     "theater": {"in": "im Theater", "maps": ["theater"]},
     "stadion": {"in": "im Donaustadion", "maps": ["stadion"]},
-    "uni": {"in": "an der Universität", "maps": ["uni"]}
+    "uni": {"in": "an der Universität", "maps": ["uni"]},
+    "festung": {"in": "unter der Stadt", "maps": ["festung"]}
   },
   "pockets": [
     {"pfandbon": 4, "vesper": 1},

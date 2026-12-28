@@ -1730,5 +1730,37 @@
         "text": "Dekan Wulst ist tot. Er war der Letzte, der noch jemanden durchfallen lassen konnte. An der Universität haben seitdem alle bestanden, es ist nur keiner da."
       }
     ]
+  },
+  "angriff": {
+    "title": "Der Feind kommt nicht",
+    "notes": [
+      {
+        "text": "Unter Ulm liegen die Gänge der Bundesfestung. Major von Schanz bewacht sie und hat den Schlüssel zu allen Toren. Er gibt ihn nur dem Feind oder seinem Nachfolger, und beide lassen auf sich warten."
+      },
+      {
+        "if": ["item:festungsschluessel"],
+        "text": "Du hast den Festungsschlüssel. Damit kommst du unter der Stadt fast überallhin, ohne dass dich oben jemand sieht."
+      }
+    ],
+    "steps": [
+      {
+        "text": "Besorg den Festungsschlüssel von Major von Schanz in den Gängen unter der Stadt. Sei sein Feind, sein Friede oder sein Ende.",
+        "done": "item:festungsschluessel",
+        "at": {"map": "festung", "unit": "major"},
+        "variants": [
+          {
+            "if": ["major_tot"],
+            "text": "Der Major ist gefallen. Nimm ihm den Festungsschlüssel ab, er hält ihn noch vorschriftsmäßig."
+          }
+        ]
+      }
+    ],
+    "outcomes": [
+      {
+        "if": ["major_tot", "item:festungsschluessel"],
+        "state": "done",
+        "text": "Major von Schanz ist im ersten Gefecht der Bundesfestung gefallen. Er hat dabei gelächelt. Es steht jetzt eins zu null."
+      }
+    ]
   }
 }

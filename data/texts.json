@@ -643,6 +643,26 @@
       "text": "Kevin verließ die Universität nach siebenundsiebzig Jahren mit einem Schein in Zukunftsforschung. Er sagte eine schöne voraus. Bisher hält sie."
     },
     {
+      "if": ["major_frieden"],
+      "art": "fort",
+      "text": "Major von Schanz feierte seinen Sieg jedes Jahr am selben Tag. Zum ersten Mal kamen Leute. Vierzigtausend waren es nicht, aber der Kuchen reichte."
+    },
+    {
+      "if": ["major_vorhut", "!major_tot"],
+      "art": "fort",
+      "text": "Der Major wartet noch. Jeden Morgen um sechs lüftet er. Manchmal bleibt jemand auf der Durchreise stehen, hebt die Hände und ruft „Attacke“, einfach aus Freundlichkeit."
+    },
+    {
+      "if": ["major_tot"],
+      "art": "ruin",
+      "text": "Der siebte Sarg in der Bundesfestung trägt die Aufschrift: „Ein Vorkommnis.“ Die anderen sechs wären neidisch."
+    },
+    {
+      "if": ["olm_satt", "!olm_tot"],
+      "art": "river",
+      "text": "In der Zisterne unter Ulm wird wieder jeden Tag ein Strich gemacht. Es sind keine Würmer mehr. Man fragt am besten nicht, was, und zählt abends die Dackel."
+    },
+    {
       "if": ["!geht_weiter", "!ende_stelle"],
       "art": "hero",
       "text": "Und du? Du bekamst einen Teller Suppe und ein Bett, das eigentlich nicht existiert. Auf dem Kreuz, das sie für dich geschnitzt hatten, trocknet jetzt Wäsche. Im Buch steht neben der Zweihundert, mit Bleistift: „plus eins“."
@@ -909,7 +929,14 @@
     {
       "if": ["!doktor"],
       "lines": ["Mein Kind soll mal studieren. Aber nicht oben am Eselsberg. Da behalten sie den Kopf."]
-    }
+    },
+    {
+      "if": ["!item:festungsschluessel"],
+      "lines": [
+        "Unter der Stadt sind Gänge. Mein Onkel ist im Theater hinein und beim Olm wieder heraus. Also, hinten."
+      ]
+    },
+    {"if": ["olm_satt"], "lines": ["Heute Nacht hat der Boden gesungen. Bariton, würd ich sagen."]}
   ],
   "talks": [
     {

@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.244.0
+
+- 2026-12-28 (09beb7e): feat(maps): connect the city with the tunnels of the old fortress
+
 ## SemVer v0.243.0
 
-- 2026-12-28 (4286bde): feat(maps): add the university, an oral exam and a second opinion for SPATZ
+- 2026-12-28 (d82f764): feat(maps): add the university, an oral exam and a second opinion for SPATZ
 
 ## SemVer v0.242.0
 

@@ -12,7 +12,7 @@
     {"rect": [19, 4, 14, 10], "kind": "marble"},
     {"rect": [34, 4, 13, 10], "kind": "tile"}
   ],
-  "entries": {"city": [2, 32], "tuer": [26, 28]},
+  "entries": {"city": [2, 32], "tuer": [26, 28], "festung": [42, 6]},
   "exits": [{"rect": [0, 28, 1, 6], "to": "city"}, {"rect": [51, 28, 1, 7], "to": "city"}],
   "objects": [
     {
@@ -129,6 +129,14 @@
       "name": "Mehlkiste",
       "text": "Leer, bis auf einen Dienstausweis: „Dieter, Nachtwache.“ Er ist leicht angedaut.",
       "loot": {"pfandbon": 19, "dietrich": 3, "kaffee": 1}
+    },
+    {
+      "id": "festung_brotmuseum",
+      "at": [42, 5],
+      "prop": "hatch",
+      "name": "Klappe zur Bundesfestung",
+      "text": "Eine Klappe mit Bundesadler, der die Augen zuhat. Darunter geht es in die Festung.",
+      "exit": {"map": "festung", "entry": "brotmuseum"}
     }
   ],
   "units": [

@@ -126,5 +126,20 @@
   "stadionkiosk": {
     "name": "Kiosk hinter der Bank",
     "stock": {"pfandbon": 70, "bratwurst_2071": 6, "most": 5, "wundspray": 4, "pflaster": 4, "kaffee": 2}
+  },
+  "schmugglerin": {
+    "name": "Frau Leises Koffer",
+    "stock": {
+      "pfandbon": 160,
+      "dietrich": 12,
+      "muni_naegel": 40,
+      "muni_schrot": 14,
+      "akku": 14,
+      "wundspray": 5,
+      "rotewurst": 6,
+      "trauerschirm": 1,
+      "kaffee": 3,
+      "seil": 1
+    }
   }
 }

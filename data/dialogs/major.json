@@ -1,0 +1,84 @@
+{
+  "_start": [
+    {"if": ["major_frieden"], "to": "frieden"},
+    {"if": ["major_vorhut"], "to": "vorhut"},
+    {"if": [], "to": "start"}
+  ],
+  "start": {
+    "text": "„HALT! WER DA!“ Ein alter Mann in Uniform springt auf, mit einem Säbel und Tränen in den Augen. „Sagen Sie es! Bitte! Sagen Sie, dass Sie der Feind sind!“ Hinter ihm stehen sechs Särge ordentlich in Reihe, jeder mit Namen und dem Zusatz: „Kein Vorkommnis.“",
+    "options": [
+      {"text": "Ich bin nur auf der Durchreise.", "to": "durch"},
+      {"text": "Ja. Ich bin der Feind.", "to": "feind"},
+      {"text": "Der Krieg ist vorbei. Ihr habt gewonnen.", "skill": "speech", "min": 50, "to": "gewonnen"},
+      {"text": "Verzeihung, falsche Tür."}
+    ]
+  },
+  "durch": {
+    "text": "Er sackt zusammen. „Das sagen sie alle. 1866. 1914. Der mit den Pilzen.“ Er schnäuzt sich in eine Fahne. „Mein Urururgroßvater hat hier gewartet. Mein Vater hat hier gewartet. Einmal dachten wir, es geht los, da war es eine Hochzeit.“",
+    "do": ["quest:angriff:active", "lore:festung"],
+    "options": [
+      {"text": "Hast du den Schlüssel zu den Toren?", "to": "schluessel"},
+      {"text": "Dann bin ich eben der Feind.", "to": "feind"},
+      {"text": "Der Krieg ist vorbei. Ihr habt gewonnen.", "skill": "speech", "min": 50, "to": "gewonnen"},
+      {"text": "Halten Sie die Stellung."}
+    ]
+  },
+  "schluessel": {
+    "text": "„Bahnhof, Fischerviertel, Stadion, Neu-Ulm, Universität“, sagt er stolz. „Alle Tore. Alle zu. Ich übergebe ihn nur meinem Nachfolger oder einem Gegner, der ihn sich verdient hat.“ Er sieht dich hoffnungsvoll an. „Sie wirken recht rücksichtslos.“",
+    "options": [
+      {"text": "Ich bin der Feind.", "to": "feind"},
+      {"text": "Der Krieg ist vorbei. Ihr habt gewonnen.", "skill": "speech", "min": 50, "to": "gewonnen"},
+      {"text": "Ich denke darüber nach."}
+    ]
+  },
+  "feind": {
+    "text": "Er steht stramm. Man hört jeden Wirbel einzeln. „Endlich“, flüstert er. „Und … wie viele sind Sie?“",
+    "do": ["quest:angriff:active"],
+    "options": [
+      {"text": "Nur ich. Zieh.", "to": "duell"},
+      {"text": "Vierzigtausend. Morgen früh um sechs. Ich bin die Vorhut.", "to": "luege"},
+      {"text": "Kleiner Scherz.", "to": "durch"}
+    ]
+  },
+  "duell": {
+    "text": "„Allein“, sagt er. „Wie ritterlich.“ Er grüßt mit dem Säbel, bekreuzigt sich und ruft nach hinten zu den Särgen: „ES GEHT LOS!“ Einer der Deckel klappert. Es ist nur der Zug. Vermutlich.",
+    "options": [
+      {"text": "Dann verteidige dich.", "do": ["fight:major"]},
+      {"text": "Warte. Doch lieber morgen.", "to": "luege"}
+    ]
+  },
+  "luege": {
+    "text": "„Vierzigtausend.“ Er muss sich setzen. „Um sechs. Da muss ich ja noch lüften.“ Dann drückt er dir den Schlüssel in die Hand. „Damit Sie auch hereinkommen. Das Osttor klemmt, da bitte fest drücken.“ Er strahlt. Du hast noch nie jemanden so glücklich angelogen.",
+    "do": ["item:festungsschluessel:1", "flag:major_vorhut", "quest:angriff:done", "xp:160"],
+    "options": [{"text": "Bis morgen, Herr Major."}]
+  },
+  "gewonnen": {
+    "text": "„Gewonnen“, wiederholt er. „Ohne … dass einer kam?“ – „Deshalb“, sagst du. „Keiner hat sich getraut.“ Er steht lange da. Dann geht er von Sarg zu Sarg und klopft an jeden, einmal. „Wir haben gewonnen, Papa.“ Er gibt dir den Schlüssel. „Lassen Sie die Tore ruhig offen. Es riecht nach dreihundert Jahren Socken.“",
+    "do": [
+      "item:festungsschluessel:1",
+      "flag:major_frieden",
+      "quest:angriff:done",
+      "karma:5",
+      "xp:220",
+      "item:majorsmantel:1"
+    ],
+    "options": [{"text": "Glückwunsch zum Sieg."}]
+  },
+  "frieden": {
+    "text": "Der Major hat den Säbel an die Wand gehängt und schneidet damit nur noch Käse. „Was macht man im Frieden?“, fragt er. „Ich hab es mit Spazieren versucht. Ich bin marschiert.“",
+    "options": [{"text": "Setz dich zum Olm. Er hört zu.", "if": ["olm_satt"]}, {"text": "Weiterüben."}]
+  },
+  "vorhut": {
+    "text": "Der Major hat gelüftet, die Särge entstaubt und einen Kuchen besorgt. „Vierzigtausend“, sagt er. „Ich hab erst mal zwölf Teller hingestellt.“ Es ist nach sechs. Es ist schon lange nach sechs. „Der Verkehr“, sagt er.",
+    "options": [
+      {"text": "Bestimmt der Verkehr."},
+      {"text": "Sie kommen nicht. Sie haben aufgegeben. Vor dir.", "to": "aufgabe"},
+      {"text": "Ein Stück Kuchen nehmen.", "do": ["heal:full"]}
+    ]
+  },
+  "aufgabe": {
+    "text": "Er stellt den Teller ab. „Vor mir?“, fragt er. Dann nimmt er Haltung an, dreht sich zu den Särgen und sagt mit einer Stimme, die du nicht mehr vergisst: „Feind geschlagen. Verluste: ein Kuchen.“",
+    "do": ["unflag:major_vorhut", "flag:major_frieden", "karma:4", "xp:100"],
+    "options": [{"text": "Rühren, Herr Major."}]
+  }
+}

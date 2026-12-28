@@ -3054,5 +3054,73 @@
     "mute": true,
     "outlaw": true,
     "barks": ["*zeigt höflich auf die eigene Naht*", "*hält ein Schild hoch: „Bitte nicht anmalen“*"]
+  },
+  "major": {
+    "name": "Major von Schanz",
+    "hp": 64,
+    "ap": 8,
+    "skill": 62,
+    "weapon": "festungssaebel",
+    "xp": 110,
+    "perception": 6,
+    "evasion": 10,
+    "armor": {"block": 3, "absorb": 26},
+    "look": {
+      "kind": "person",
+      "coat": "#2a3a5a",
+      "hat": "#2a3a5a",
+      "skin": "#ead8c8",
+      "hair": "#e0dcd2",
+      "hatkind": "cap",
+      "beard": "handlebar",
+      "wear": "uniform",
+      "build": 0.95
+    },
+    "dialog": "major",
+    "loot": {"festungsschluessel": 1, "festungssaebel": 1, "majorsmantel": 1},
+    "barks": [
+      "Alles ruhig. Verdächtig ruhig. Seit dreihundert Jahren verdächtig ruhig.",
+      "Wer da? Niemand? Das hat er gestern auch gesagt."
+    ]
+  },
+  "olm": {
+    "name": "Der Ulmer Olm",
+    "hp": 135,
+    "ap": 9,
+    "skill": 64,
+    "weapon": "krokogebiss",
+    "xp": 160,
+    "perception": 4,
+    "evasion": 4,
+    "armor": {"block": 2, "absorb": 22},
+    "look": {"kind": "olm", "color": "#d8b0a8", "size": 1.5},
+    "dialog": "olm",
+    "loot": {"olmspucke": 3, "goldzahn": 2, "pfandbon": 31},
+    "mute": true,
+    "outlaw": true,
+    "calm_if": ["olm_satt"],
+    "barks": ["*schnüffelt, ungefähr in deine Richtung*", "*gähnt. Es zieht.*"]
+  },
+  "schmugglerin": {
+    "name": "Frau Leise",
+    "hp": 34,
+    "ap": 8,
+    "skill": 50,
+    "weapon": "nagelgewehr",
+    "xp": 20,
+    "perception": 6,
+    "evasion": 14,
+    "look": {
+      "kind": "person",
+      "coat": "#33363a",
+      "hat": "#33363a",
+      "skin": "#c98f6b",
+      "hair": "#3a2a22",
+      "hatkind": "kerchief",
+      "wear": "scarf"
+    },
+    "dialog": "schmugglerin",
+    "loot": {"pfandbon": 25, "dietrich": 4},
+    "barks": ["*legt den Finger an die Lippen. Es ist nicht ihrer.*"]
   }
 }
