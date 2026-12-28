@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.195.0
+
+- 2026-12-28 (f8ab470): feat(language): translate all dialogs into English
+
 ## SemVer v0.194.0
 
-- 2026-12-28 (b2728be): feat(language): translate places, missions and the chronicle into English
+- 2026-12-28 (dd1c09b): feat(language): translate places, missions and the chronicle into English
 
 ## SemVer v0.193.0
 
