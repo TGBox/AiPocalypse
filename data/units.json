@@ -21,7 +21,9 @@
       "Wer hat meinen Sarg als Wäscheständer benutzt?",
       "Zweihundert. Ich zähle jeden Abend. Morgens noch einmal, mit Spiegel.",
       "Sterben können Sie nach Feierabend."
-    ]
+    ],
+    "needed": ["!auftrag"],
+    "spared_text": "Die Direktorin zuckt nicht einmal. Sie hat noch einen Auftrag für dich, und vorher stirbt sie aus Prinzip nicht."
   },
   "maier": {
     "name": "Maier",
@@ -122,7 +124,9 @@
     "barks": [
       "Schuhe! Fast neu! Einer mit Inhalt!",
       "Gebisse, das Stück drei Bons! Anprobieren kostet nichts!"
-    ]
+    ],
+    "keeps": [{"item": "erwins_hand", "if": ["quest:hand:active"]}],
+    "wares": "paule"
   },
   "doktor": {
     "name": "Doktor Schupf",
@@ -145,7 +149,8 @@
     "barks": [
       "Der Nächste! Oder was von ihm übrig ist!",
       "Wer hat hier eine Niere liegen lassen? Sie ist noch gut! Ich zähle bis drei!"
-    ]
+    ],
+    "wares": "doktor"
   },
   "kehrwart": {
     "name": "Kehrwart 3000",
@@ -218,7 +223,11 @@
       "Gezogen sei der Stecker.",
       "Bruder Volt ist gestern vom Turm gegangen. Er war immer schon ungeduldig."
     ],
-    "faction": "stecker"
+    "faction": "stecker",
+    "keeps": [
+      {"item": "siegel_muenster", "if": ["!ohm_siegel"]},
+      {"item": "hauptsicherung", "if": ["quest:schicht:active"]}
+    ]
   },
   "jordi": {
     "name": "Delegat Jordi",
@@ -275,7 +284,8 @@
       "build": 0.9
     },
     "dialog": "naegele",
-    "barks": ["Achtzehn. Ich bin die Achtzehn. Südseite.", "Liegt da schon einer? Nein. Gut."]
+    "barks": ["Achtzehn. Ich bin die Achtzehn. Südseite.", "Liegt da schon einer? Nein. Gut."],
+    "keeps": [{"item": "wartenummer", "if": ["!naegele_tausch"]}]
   },
   "schachtel": {
     "name": "Zunftmeisterin Schachtel",
@@ -301,7 +311,9 @@
       "Fluss ist Fluss. Was drin schwimmt, gehört uns.",
       "Wer in die Donau fällt, zahlt Kurtaxe. Oder treibt."
     ],
-    "faction": "zunft"
+    "faction": "zunft",
+    "keeps": [{"item": "siegel_zunft", "if": ["!schachtel_siegel"]}],
+    "wares": "schachtel"
   },
   "berblinger": {
     "name": "Alba Berblinger",
@@ -351,7 +363,8 @@
     "barks": [
       "Das Haus ist gerade. Ulm ist schief.",
       "Suppe rutscht nach links! Mitgehen! Die Augen nicht mitessen, die gehören zum Service!"
-    ]
+    ],
+    "wares": "wirt"
   },
   "blaese": {
     "name": "Metzgermeister Bläse",
@@ -496,7 +509,8 @@
       "Schwein. Wirklich nur Schwein. Warum weinen dann alle?",
       "Darf’s ein bisschen mehr sein? Früher war das eine harmlose Frage.",
       "Wir haben hier noch nie jemanden verarbeitet. Man muss das inzwischen dazusagen."
-    ]
+    ],
+    "wares": "metzgerei"
   },
   "rosi": {
     "name": "Rabatt-Rosi",
@@ -1415,7 +1429,8 @@
     "barks": [
       "Oans, zwoa, der ist schon steif!",
       "Der Stammtisch zahlt nicht mehr, aber er bröselt auch weniger."
-    ]
+    ],
+    "wares": "biergarten"
   },
   "zoellner": {
     "name": "Zöllner",
@@ -1561,7 +1576,8 @@
     "barks": [
       "Er hat wieder am Tor gescharrt und „Schatz“ gesagt.",
       "Das Mehl ist von heute. Fragt nicht, wer."
-    ]
+    ],
+    "wares": "muehle"
   },
   "eberhard": {
     "name": "Eberhard",
@@ -1843,7 +1859,9 @@
       "Was fehlt Ihnen? Und wie lange schon?",
       "Der Nächste, bitte! Also Sie. Es ist sonst keiner da.",
       "Ich habe Ihnen die Tür aufgehalten. Schon seit gestern."
-    ]
+    ],
+    "needed": ["!webbi_frei"],
+    "spared_text": "„Was fehlt Ihnen?“, fragt Webbi und schaut in den Lauf. Ohne ihn ruft hier nie wieder jemand irgendwo an. Du steckst die Waffe weg."
   },
   "cem": {
     "name": "Dr. Cem Aksoy",
@@ -1867,7 +1885,8 @@
     "barks": [
       "Nicht erschrecken, das ist nicht Ihr Blut. Ach, doch.",
       "Bitte tief einatmen. Und jetzt weiter so, möglichst lange."
-    ]
+    ],
+    "wares": "praxis"
   },
   "wurster": {
     "name": "Herr Wurster",
@@ -2235,7 +2254,9 @@
     "barks": [
       "Moment mal. Moment mal. Ich hätte es nur lauter sagen müssen.",
       "Barfuß geht es. Man merkt wenigstens, worauf man tritt."
-    ]
+    ],
+    "needed": ["!leitung_frei", "!aufzug_schacht"],
+    "spared_text": "„Moment mal“, sagt Halm. Du wartest. Er ist der Einzige, dem SPATZ noch zuhört, und du hast nur den einen."
   },
   "gary": {
     "name": "Gary",
@@ -2244,7 +2265,6 @@
     "skill": 58,
     "weapon": "tonnendeckel",
     "xp": 0,
-    "spared": true,
     "perception": 7,
     "evasion": 10,
     "armor": {"block": 2, "absorb": 20},
@@ -2286,7 +2306,8 @@
       "wear": "scarf"
     },
     "dialog": "garys_frau",
-    "barks": ["Nur noch ein Mantel. Dann bin ich so weit.", "Um sieben gibt es Essen."]
+    "barks": ["Nur noch ein Mantel. Dann bin ich so weit.", "Um sieben gibt es Essen."],
+    "spared_text": "Sie sieht die Waffe an, dann dich, dann wieder die Waffe. Siebenundsiebzig Jahre Kühlkammer haben sie nicht geschafft. Du steckst die Waffe weg und entschuldigst dich."
   },
   "alligator": {
     "name": "Alligator",

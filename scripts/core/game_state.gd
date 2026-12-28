@@ -499,7 +499,8 @@ func set_quest(id: String, new_state: String) -> String:
 
 ## Latest matching note of a quest, chosen by its conditions.
 func quest_note(id: String) -> String:
-	return latest_note(Content.quest(id).get("notes", []))
+	var epilogue: String = Fate.epilogue(self, id)
+	return epilogue if epilogue != "" else latest_note(Content.quest(id).get("notes", []))
 
 
 ## Quests still open, the main quest first.

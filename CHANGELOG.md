@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.205.0
+
+- 2026-12-28 (9459044): feat(fate): protect people the main quest still needs, let everyone else die, Gary included
+
 ## SemVer v0.204.0
 
-- 2026-12-28 (1cc1bd0): style(data): bring the content files into one format
+- 2026-12-28 (49f8599): style(data): bring the content files into one format
 - 2026-12-28 (905d46c): feat(maps): lock doors, chests and cupboards that nobody would leave open
 
 ## SemVer v0.203.0

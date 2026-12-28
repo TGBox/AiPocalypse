@@ -303,7 +303,7 @@
     "start": 60,
     "extra": true,
     "gift": {"electronics": 15, "mechanics": 5},
-    "about": "Softwareentwickler aus Florida, frisch aufgetaut. Kämpft mit einem Mülltonnendeckel und bleibt dabei sehr entspannt. Nimmt keinen Platz weg. Wird höchstens umgehauen, nie umgebracht.",
+    "about": "Softwareentwickler aus Florida, frisch aufgetaut. Kämpft mit einem Mülltonnendeckel und bleibt dabei sehr entspannt. Nimmt keinen Platz weg. Kann sterben. Seine Frau hat ihm davon abgeraten.",
     "likes": "Sonne, seine Frau und Fehler, die man wirklich findet.",
     "hates": "Minus achtzehn Grad und den Satz: Bei mir läuft es.",
     "opinions": [
@@ -343,6 +343,6 @@
     "warn": "Ich bin aus Florida, ich halte viel aus. Aber du gibst dir gerade Mühe.",
     "leave": "Ich gehe zurück. Ich habe schon einmal siebenundsiebzig Jahre gewartet, ich kann das.",
     "close": "Weißt du was? Du würdest gut nach Florida passen. Das ist ein Kompliment. Meistens.",
-    "wounded": "Autsch. Ich lege mich vielleicht gleich kurz hin."
+    "wounded": "Autsch. Sagt meiner Frau, es wird später."
   }
 }

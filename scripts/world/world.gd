@@ -245,6 +245,7 @@ func _spawn(spec: Dictionary) -> void:
 	var angry: bool = unit.dialog == "" and state.hated_by(unit.faction)
 	if spec.get("side", "") == "hostile" and not calm or unit.group in saved["hostile"] or angry:
 		unit.side = Unit.Team.HOSTILE
+	unit.is_spared = Fate.is_protected(state, type)
 	Rules.toughen(unit, state.difficulty)
 	if spec.has("weak_if") and state.check_all(spec["weak_if"]):
 		Rules.weaken(unit)
@@ -488,6 +489,7 @@ func _refresh_all() -> void:
 	if hero == null or state == null:
 		return
 	_tuck_in()
+	_follow_fate()
 	var hero_turn: bool = battle != null and mode == Mode.COMBAT
 	if battle != null:
 		state.store_hero_unit(hero)
@@ -504,6 +506,15 @@ func _refresh_all() -> void:
 		var unit_view: UnitView = view.view_of(unit)
 		if unit_view != null:
 			unit_view.selected = battle != null and not battle.finished() and battle.active() == unit
+
+
+## Quests that have lost their point come to an end, and nobody is protected longer than needed.
+func _follow_fate() -> void:
+	for text: String in Fate.settle(state):
+		say(text, UiKit.AMBER)
+	for unit: Unit in units:
+		if not unit.is_hero:
+			unit.is_spared = Fate.is_protected(state, unit.type)
 
 
 ## Light, weather, their sounds, and the tune that fits the hour and the danger.
@@ -700,8 +711,9 @@ func _keep_busy() -> void:
 ## Something from the person's own life, or gossip about what the hero has done.
 func _remark(unit: Unit) -> String:
 	var lines: Array = unit.barks
-	if not unit.is_machine and unit.side == Unit.Team.NEUTRAL and map.id != GameState.START_MAP and _rng.randf() < RUMOR_CHANCE:
-		var fitting: Array = (_texts["rumors"] as Array).filter(func(entry: Dictionary) -> bool: return state.check_all(entry["if"]))
+	if not unit.is_machine and unit.side == Unit.Team.NEUTRAL and _rng.randf() < RUMOR_CHANCE:
+		var at_home: bool = map.id == GameState.START_MAP
+		var fitting: Array = (_texts["rumors"] as Array).filter(func(entry: Dictionary) -> bool: return entry.get("home", false) == at_home and state.check_all(entry["if"]))
 		if not fitting.is_empty():
 			lines = fitting[_rng.randi_range(0, fitting.size() - 1)]["lines"]
 	return str(lines[_rng.randi_range(0, lines.size() - 1)])
@@ -1194,6 +1206,18 @@ func store_of_body(unit: Unit) -> Dictionary:
 	if not stores.has(id):
 		stores[id] = Law.belongings(state, unit)
 	return stores[id]
+
+
+## Whoever ran a shop leaves everything that has not been sold.
+func _leave_wares(unit: Unit) -> void:
+	var shop: String = Content.unit(unit.type).get("wares", "")
+	if shop == "":
+		return
+	var store: Dictionary = store_of_body(unit)
+	var stock: Dictionary = state.shop_stock(shop)
+	for id: String in stock:
+		store[id] = int(store.get(id, 0)) + int(stock[id])
+	stock.clear()
 
 
 func _search_body(unit: Unit) -> void:
@@ -1717,7 +1741,8 @@ func _is_off_limits(target: Unit) -> bool:
 	if not target.is_spared:
 		return false
 	armed = false
-	say(Language.t("Auf %s zielt man nicht. Deine Hand hat das vor dir verstanden.") % target.name, UiKit.AMBER)
+	var reason: String = str(Content.unit(target.type).get("spared_text", ""))
+	say(reason if reason != "" else Language.t("Auf %s zielt man nicht. Deine Hand hat das vor dir verstanden.") % target.name, UiKit.AMBER)
 	refresh()
 	return true
 
@@ -2042,6 +2067,7 @@ func _kill(unit: Unit, killer: Unit, brutal: bool) -> void:
 		_hear_opinions("death")
 	else:
 		state.map_state()["dead"][unit.id] = [unit.cell.x, unit.cell.y]
+		_leave_wares(unit)
 		if killer.side == Unit.Team.PARTY:
 			state.count_kill(unit.type)
 			if unit.faction != "" and not justice.in_progress(): # Otherwise it depends on who saw it.

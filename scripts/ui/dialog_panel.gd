@@ -59,7 +59,7 @@ func show_node(speaker: String, look: Dictionary, node: Dictionary, state: GameS
 	show()
 	_name.text = speaker
 	_portrait.show_look(look)
-	_text.text = str(node["text"]).replace("{name}", str(state.hero["name"]))
+	_text.text = Fate.line(state, node).replace("{name}", str(state.hero["name"]))
 	_text.scroll_to_line(0)
 	_portrait.talking = clampf(_text.text.length() / 45.0, 1.0, 5.0) if "“" in _text.text else 0.0
 	UiKit.clear(_options)
