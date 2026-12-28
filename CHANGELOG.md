@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.167.2
+
+- 2026-12-28 (59cd2d9): fix(ui): Offener Schritt steht im Notizbuch ganz oben
+
 ## SemVer v0.167.1
 
-- 2026-12-28 (19fd5c3): fix(ui): KÃ¼rzerer Name fÃ¼r den Tiergarten auf der Karte
+- 2026-12-28 (997723d): fix(ui): KÃ¼rzerer Name fÃ¼r den Tiergarten auf der Karte
 
 ## SemVer v0.167.0
 

@@ -121,7 +121,9 @@ func _show_quest(id: String) -> void:
 	if active:
 		_detail.add_child(UiKit.wrapped(_state.quest_note(id), 22))
 		_detail.add_child(UiKit.label("", 6))
-	for step: Dictionary in QuestGuide.steps(_state, id):
+	var known: Array[Dictionary] = QuestGuide.steps(_state, id)
+	known.reverse() # What to do now stands on top, the past below.
+	for step: Dictionary in known:
 		var done: bool = step["done"]
 		var line: HBoxContainer = UiKit.row(8)
 		var mark: CheckMark = CheckMark.new()
