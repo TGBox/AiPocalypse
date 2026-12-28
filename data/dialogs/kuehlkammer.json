@@ -1,0 +1,42 @@
+{
+  "_start": [
+    {"if": ["gary_frau"], "to": "leer"},
+    {"if": ["with:gary"], "to": "tuer"},
+    {"if": [], "to": "zu"}
+  ],
+  "zu": {
+    "text": "Eine Kühlkammer mit einem Zettel in runder Schrift: „Bitte nicht öffnen. Hier wartet jemand auf jemanden. W.“ Darunter eine Strichliste. Alle elf Jahre hat Webbi durch die Tür gefragt, ob ihr etwas fehlt. Dahinter steht jedes Mal dieselbe Antwort: „Ja. Gary.“",
+    "options": [{"text": "Dann holen wir ihr einen Gary."}, {"text": "Weitergehen, auf Zehenspitzen."}]
+  },
+  "tuer": {
+    "speaker": "gary",
+    "text": "Eine Kühlkammer mit einem Zettel in runder Schrift: „Bitte nicht öffnen. Hier wartet jemand auf jemanden. W.“ Darunter hat Webbi alle elf Jahre notiert, was ihr fehlt. Siebenmal dieselbe Antwort: „Gary.“\n\nGary liest den Zettel. Dann putzt er sich sehr gründlich die Brille.",
+    "options": [
+      {"text": "Mach auf. Du bist der Jemand.", "to": "auf"},
+      {"text": "Lass dir Zeit.", "to": "auf"}
+    ]
+  },
+  "auf": {
+    "speaker": "garys_frau",
+    "text": "Es knackt, es tropft. Aus dem Nebel kommt eine Frau in drei Wintermänteln und mit einer Brotdose. Sie sieht Gary an. „Du bist spät“, sagt sie.\n\n„Stau“, sagt Gary.\n\nDann sagen die beiden lange gar nichts, und du schaust dir sehr genau die Wand an. Es ist eine gute Wand.",
+    "do": ["flag:gary_frau", "xp:200", "karma:2", "appear:garys_frau0"],
+    "options": [
+      {"text": "Etwas ins Auge bekommen.", "to": "dose"},
+      {"text": "Die Wand loben.", "to": "dose"}
+    ]
+  },
+  "dose": {
+    "speaker": "garys_frau",
+    "text": "„Ich habe dir ein Vesper mitgebracht“, sagt sie und öffnet die Dose. Das Brot ist von 2071. Man könnte damit jemanden erschlagen. Gary beißt hinein. Es kracht. „Perfekt“, sagt er mit vollem Mund.\n\nAuf der anderen Seite des Flurs hört Dr. Aksoy das Geräusch und legt schon einmal die Zange bereit.",
+    "options": [{"text": "Und der Spatz?", "to": "spatz"}]
+  },
+  "spatz": {
+    "speaker": "gary",
+    "text": "„Stimmt.“ Gary klopft auf den Rucksack. „Mein Platz ist hier im Büro. Der mit dem Kaktus. Gib mir eine Steckdose und vier Sekunden, dann bringe ich dem Vogel Manieren bei.“",
+    "options": [{"text": "An die Arbeit."}]
+  },
+  "leer": {
+    "text": "Die Kühlkammer ist leer und summt vor sich hin. Unter Webbis Strichliste steht jetzt eine achte Zeile, in fremder Handschrift: „Fehlt nichts mehr. Danke der Nachfrage.“",
+    "options": [{"text": "Leise zumachen."}]
+  }
+}

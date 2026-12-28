@@ -430,6 +430,8 @@
       "art": "ledger",
       "text": "Bruder Anselm liest wieder vor, aber jetzt von hinten. Es kommen neue Namen dazu. Er sagt, das Buch werde dicker. Er meint damit auch sich."
     },
+    {"if": ["gary_fix", "gator_satt"], "art": "river", "text": "Gary und seine Frau wohnen in Neu-Ulm, in einem Haus mit sehr vielen Heizungen. Ticket Nummer eins hängt gerahmt im Flur.\nIm Sommer legen sich die beiden ans Donauufer. Dienstag, drei Meter lang, legt sich daneben. Es ist der einzige Strand der Welt, an dem immer noch genug Platz ist."},
+    {"if": ["gary_fix", "!gator_satt"], "art": "office", "text": "Gary und seine Frau wohnen in Neu-Ulm, in einem Haus mit sehr vielen Heizungen. Ticket Nummer eins hängt gerahmt im Flur, daneben ein sehr großer Zahn.\nUm sieben gibt es Essen. Er war bisher jeden Tag da."},
     {
       "if": ["war_exponat"],
       "art": "hero",

@@ -994,5 +994,52 @@
     "place": "Tiergarten",
     "notes": [{"text": "Webbi, eine Kopie. Führt elf Besucher im Jahr, neun davon wieder hinaus."}],
     "title": "Webbi (Audioführer)"
+  },
+  "gary": {
+    "group": "ende",
+    "title": "Anwesenheitsliste, Tag neun",
+    "text": "Ein Blatt von Data-AL, es hing im Lieferwagen hinter der Sonnenblende:\n\n„Alle da? Bitte einzeln abhaken.“ Darunter lauter Namen, lauter Haken. Neben dem vorletzten steht: „Gary. Unterwegs, kalt, in Ordnung.“ Neben dem letzten: „Seine Frau. Wartet, kalt, in Ordnung.“\n\nUnd ganz unten, in runder Schrift: „Wir sind vollzählig. Zwei kommen etwas später. Ich lasse das Licht an. W.“"
+  },
+  "p_gary": {
+    "group": "leute",
+    "place": "Münsterplatz",
+    "notes": [
+      {
+        "text": "Softwareentwickler bei Data-AL, kommt aus Florida. Hat sich vor SPATZ dort versteckt, wo ihn keiner gesucht hätte: im Kalten. Bleibt bei allem ruhig, was Zähne hat."
+      },
+      {
+        "if": [
+          "gary_fix"
+        ],
+        "text": "Hat mit zwei gelöschten Strichen geschafft, was in siebenundsiebzig Jahren keine Armee geschafft hat."
+      }
+    ],
+    "title": "Gary"
+  },
+  "p_garys_frau": {
+    "group": "leute",
+    "place": "Neu-Ulm, Data-AL",
+    "notes": [
+      {
+        "text": "Hat siebenundsiebzig Jahre in einer Kühlkammer auf ihn gewartet und ihm als Erstes gesagt, dass er spät dran ist. Trägt bis zu drei Mäntel, vorsichtshalber."
+      }
+    ],
+    "title": "Garys Frau"
+  },
+  "p_alligator": {
+    "group": "leute",
+    "place": "Fischerviertel",
+    "notes": [
+      {
+        "text": "Drei Meter lang, viele Zähne, keine Termine."
+      },
+      {
+        "if": [
+          "gator_satt"
+        ],
+        "text": "Heißt Dienstag und gehört jetzt zur Donau. Die Fischer grüßen, vom Dach aus."
+      }
+    ],
+    "title": "Der Alligator"
   }
 }

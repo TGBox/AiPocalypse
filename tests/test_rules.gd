@@ -32,3 +32,10 @@ func test_traders_earn_money() -> bool:
 
 func test_sneaking_shortens_sight() -> bool:
 	return Rules.spot_distance(6, true, 60) < Rules.spot_distance(6, false, 60)
+
+
+func test_a_known_fault_makes_spatz_weaker() -> bool:
+	var whole: Unit = Unit.from_type("spatz")
+	var patched: Unit = Unit.from_type("spatz")
+	Rules.weaken(patched)
+	return patched.max_hp < whole.max_hp and patched.hp == patched.max_hp and int(patched.armor["absorb"]) < int(whole.armor["absorb"]) and int(Unit.from_type("spatz").armor["absorb"]) == int(whole.armor["absorb"])

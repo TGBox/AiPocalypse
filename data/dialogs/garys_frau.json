@@ -1,0 +1,38 @@
+{
+  "_start": [{"if": ["garys_frau_kennt"], "to": "wieder"}, {"if": [], "to": "start"}],
+  "start": {
+    "text": "„Sie haben ihn mir aufgetaut“, sagt sie und drückt dir die Hand. Ihre ist noch sehr kalt und sehr fest. „Danke. Wie ich heiße, soll er Ihnen selbst sagen. Er sagt es so, als hätte er es gerade erst erfahren.“",
+    "do": ["flag:garys_frau_kennt"],
+    "options": [
+      {"text": "War es schlimm da drin?", "to": "kalt"},
+      {"text": "Sie waren siebenundsiebzig Jahre lang ganz ruhig?", "to": "ruhig"},
+      {"text": "Gern geschehen.", "to": "essen"}
+    ]
+  },
+  "kalt": {
+    "text": "„Kalt. Aber still, und niemand wollte mich beerdigen. Das konnten 2071 nicht viele von sich sagen.“ Sie knöpft den dritten Mantel auf. „Er hat gesagt, er kommt nach. Und er kommt immer nach. Er kam sogar durch siebenundsiebzig Jahre.“",
+    "options": [{"text": "Das hat er wirklich gehalten.", "to": "essen"}]
+  },
+  "ruhig": {
+    "text": "„Ich bin mit jemandem aus Florida verheiratet. Er ruft an und sagt: ‚Schatz, nicht erschrecken.‘ Danach ist alles andere Erholung.“",
+    "options": [{"text": "Das glaube ich.", "to": "essen"}]
+  },
+  "essen": {
+    "text": "„Nehmen Sie das mit.“ Sie gibt dir eine Dose. „Das ist von heute, Dr. Aksoy hat gekocht. Es ist kein Patient darin, ich habe nachgefragt. Und wenn Gary mit zum Spatz geht: Um sieben gibt es Essen. In welchem Jahrhundert, ist mir egal.“",
+    "do": ["item:vesper:2"],
+    "options": [{"text": "Ich richte es aus."}]
+  },
+  "wieder": {
+    "text": "Sie hat drei Mäntel an die Wand gehängt und einen vierten bestellt. „Man weiß nie“, sagt sie. „Wie macht er sich?“",
+    "options": [
+      {"text": "Er hat einen Alligator in eine Mülltonne gesperrt.", "if": ["gator_tonne"], "to": "tonne"},
+      {"text": "Sehr gut. Er beschwert sich über nichts.", "to": "gut"},
+      {"text": "Bis bald."}
+    ]
+  },
+  "tonne": {"text": "„Schon wieder?“, sagt sie.", "options": [{"text": "Bis bald."}]},
+  "gut": {
+    "text": "„Das macht mir jetzt Sorgen“, sagt sie, und dann lacht sie, und irgendwo im Haus dreht jemand die Heizung noch eine Stufe höher.",
+    "options": [{"text": "Bis bald."}]
+  }
+}

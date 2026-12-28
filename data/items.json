@@ -1082,5 +1082,38 @@
     "natural": true,
     "crit": 10,
     "sound": "slice"
+  },
+  "tonnendeckel": {
+    "name": "Mülltonnendeckel",
+    "type": "weapon",
+    "kind": "melee",
+    "min": 5,
+    "max": 10,
+    "ap": 4,
+    "range": 1,
+    "value": 0,
+    "grams": 0,
+    "icon": "fist",
+    "natural": true,
+    "crit": 5,
+    "sound": "clank"
+  },
+  "garys_laptop": {
+    "name": "Garys Laptop",
+    "text": "Siebenundsiebzig Jahre Donau, die letzten davon in einem Alligator. Er läuft noch. Er möchte nur vorher 11.402 Aktualisierungen installieren.",
+    "type": "misc",
+    "value": 0,
+    "grams": 1400,
+    "icon": "badge",
+    "keep": true
+  },
+  "garys_flicken": {
+    "name": "Garys Flicken",
+    "text": "Ein Stick mit einem Aufkleber: „Ticket Nr. 1“. Darauf sind zwei Schrägstriche, die fehlen. Es ist das Leichteste, womit je jemand gegen SPATZ gezogen ist.",
+    "type": "misc",
+    "value": 0,
+    "grams": 10,
+    "icon": "badge",
+    "keep": true
   }
 }

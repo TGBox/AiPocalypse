@@ -1,8 +1,25 @@
 # Changelog
 
+## SemVer v0.200.0
+
+- 2026-12-28 (08727c8): feat(finale): let Gary's patch weaken SPATZ and open a way to talk
+
+## SemVer v0.199.0
+
+- 2026-12-28 (b6c95d8): feat(quests): add Gary and his three missions
+
+## SemVer v0.198.0
+
+- 2026-12-28 (e107eb1): feat(world): let spared people get knocked out instead of dying
+
+## SemVer v0.197.0
+
+- 2026-12-28 (c2cb1c2): feat(figures): add a baseball cap, a zip-up hoodie and an outline beard
+
 ## SemVer v0.196.0
 
-- 2026-12-28 (600c88b): docs: describe both languages and how to add texts
+- 2026-12-28 (e4c3328): Merge pull request #12 from TGBox/feature/englisch
+- 2026-12-28 (a3a03d6): docs: describe both languages and how to add texts
 - 2026-12-28 (8a2ed12): test(language): find missing translations, lost placeholders and translated ids
 - 2026-12-28 (bcebb92): feat(ui): switch between German and English on the title screen and in the menu
 

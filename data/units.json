@@ -2142,5 +2142,88 @@
       "Moment mal. Moment mal. Ich hätte es nur lauter sagen müssen.",
       "Barfuß geht es. Man merkt wenigstens, worauf man tritt."
     ]
+  },
+  "gary": {
+    "name": "Gary",
+    "hp": 40,
+    "ap": 8,
+    "skill": 58,
+    "weapon": "tonnendeckel",
+    "xp": 0,
+    "spared": true,
+    "perception": 7,
+    "evasion": 10,
+    "armor": {
+      "block": 2,
+      "absorb": 20
+    },
+    "look": {
+      "kind": "person",
+      "coat": "#4b5660",
+      "hat": "#2c3a4e",
+      "hatkind": "baseball",
+      "skin": "#dcae8a",
+      "hair": "#3a2a20",
+      "glasses": true,
+      "beard": "outline",
+      "wear": "zipper",
+      "trousers": "#3a3f46",
+      "size": 0.9
+    },
+    "dialog": "gary",
+    "barks": [
+      "Mir ist kalt. Nein, warte. Das ist die Erinnerung.",
+      "Bei uns daheim heißt so etwas Vorgarten."
+    ]
+  },
+  "garys_frau": {
+    "name": "Garys Frau",
+    "hp": 40,
+    "ap": 7,
+    "skill": 40,
+    "weapon": "fists",
+    "xp": 0,
+    "spared": true,
+    "wanders": false,
+    "look": {
+      "kind": "person",
+      "coat": "#7a4a6a",
+      "hat": "",
+      "skin": "#e2b594",
+      "hair": "#7a5230",
+      "hairdo": "bob",
+      "wear": "scarf"
+    },
+    "dialog": "garys_frau",
+    "barks": [
+      "Nur noch ein Mantel. Dann bin ich so weit.",
+      "Um sieben gibt es Essen."
+    ]
+  },
+  "alligator": {
+    "name": "Alligator",
+    "hp": 80,
+    "ap": 8,
+    "skill": 52,
+    "weapon": "krokogebiss",
+    "xp": 60,
+    "perception": 5,
+    "evasion": 4,
+    "armor": {
+      "block": 3,
+      "absorb": 20
+    },
+    "look": {
+      "kind": "croc",
+      "color": "#5b6440"
+    },
+    "dialog": "alligator",
+    "loot": {
+      "garys_laptop": 1
+    },
+    "barks": [
+      "*sonnt sich mit Nachdruck*",
+      "*blinzelt, einmal pro Stunde*"
+    ]
   }
 }

@@ -1,0 +1,107 @@
+{
+  "_start": [
+    {"if": ["alligator_tot", "quest:gary_alligator:active", "item:garys_laptop"], "to": "tot"},
+    {"if": ["finale", "gary_fix"], "to": "nachher"},
+    {"if": ["gary_fix", "with:gary"], "to": "fertig"},
+    {"if": ["gary_fix"], "to": "daheim"},
+    {"if": ["gary_frau"], "to": "platz"},
+    {"if": ["with:gary"], "to": "dabei"},
+    {"if": [], "to": "wartet"}
+  ],
+  "wartet": {
+    "text": "Gary sitzt auf der Getränkekiste und tropft. Er hat die Pulloverjacke aufgemacht. Es sind elf Grad. „Herrlich“, sagt er.",
+    "options": [
+      {"text": "Komm mit.", "do": ["join:gary"]},
+      {"text": "Wo ist dein Rucksack gleich noch?", "if": ["quest:gary_alligator:active"], "to": "wo"},
+      {"text": "Tau weiter."}
+    ]
+  },
+  "wo": {
+    "text": "„In der Donau, unten im Fischerviertel. Wenn ein Rucksack siebenundsiebzig Jahre im Wasser liegt, dann hat ihn jemand gefunden, oder jemand hat ihn gefressen.“",
+    "options": [{"text": "Dann los.", "if": ["!with:gary"], "do": ["join:gary"]}, {"text": "Gut zu wissen."}]
+  },
+  "dabei": {
+    "text": "„Falls gleich etwas auf uns zukommt“, sagt Gary, „nicht rennen. Große Schultern, ruhige Stimme, und irgendwo steht immer eine Mülltonne.“",
+    "options": [
+      {"text": "Erzähl von Florida.", "to": "florida"},
+      {"text": "Kanntest du den Spatz schon früher?", "to": "token"},
+      {"text": "Was ist auf deinem Laptop?", "to": "laptop"},
+      {"text": "Wo müssen wir hin?", "if": ["quest:gary_alligator:active"], "to": "wo"},
+      {"text": "Zu deiner Frau. Weiter.", "if": ["quest:gary_ticket:active"]},
+      {"text": "Weiter."},
+      {"text": "Warte lieber am Kühlwagen.", "do": ["leave:gary"]}
+    ]
+  },
+  "florida": {
+    "text": "„Warm. Flach. Alles, was sich bewegt, will dich fressen, und alles, was sich nicht bewegt, verkauft dir ein Grundstück.“ Er sieht einer Aastaube zu, die einen Schuh wegträgt. „Ehrlich gesagt habe ich kein Heimweh. Ihr gebt euch hier wirklich Mühe.“",
+    "options": [{"text": "Hat dich jemand vor Deutschland gewarnt?", "to": "winter"}, {"text": "Weiter."}]
+  },
+  "winter": {
+    "text": "„Vor dem Winter, ja. Man hat mir gesagt, er sei lang.“ Er betrachtet seine Finger, einen nach dem anderen, und zählt nach. „Alle da.“",
+    "options": [{"text": "Weiter."}]
+  },
+  "token": {
+    "text": "„Ich wollte ja selbst mal etwas zum SPATZ beitragen“, sagt Gary nebenbei und kratzt sich ein Eisstück aus dem Bart. „Aber ich hatte damals keine Token mehr für Claude.“",
+    "options": [{"text": "Und dann?", "to": "modelle"}]
+  },
+  "modelle": {
+    "text": "„Dann habe ich nach Feierabend meine lokalen Modelle angeworfen und mit ihnen an Webbi mitgebaut. Der Rechner lief so heiß, dass wir die Socken darauf getrocknet haben.“ Er denkt kurz nach. „Eigentlich ganz gut, dass die Token alle waren. Sonst wäre ich heute an dem Vogel mit schuld.“",
+    "options": [{"text": "Dann ist Webbi von dir?", "to": "webbi"}]
+  },
+  "webbi": {
+    "text": "„Von vielen Leuten. Aber dass er immer noch einmal nachfragt, das kam von meinen Modellen. Das hatte niemand bestellt, es war ein Fehler.“ Gary lächelt. „Ich habe ihn dringelassen. Er war nett.“",
+    "options": [{"text": "Bester Fehler der Welt."}]
+  },
+  "laptop": {
+    "text": "„SPATZ fragt: Was fehlt Ihnen? Danach müsste er fragen: Und sonst? Die Zeile steht sogar im Programm. Jemand hat sie abgeschaltet und dahintergeschrieben: ‚Dauert vier Sekunden, nervt.‘“ Gary zuckt mit den Schultern. „Ich habe es an meinem ersten Tag gemeldet. Es wird seit siebenundsiebzig Jahren geprüft.“",
+    "options": [
+      {"text": "Vier Sekunden haben die Welt gekostet?", "to": "vier"},
+      {"text": "Dann holen wir ihn uns."}
+    ]
+  },
+  "vier": {
+    "text": "„Die meisten Welten gehen an weniger kaputt“, sagt Gary. „Meistens an einem Komma.“",
+    "options": [{"text": "Weiter."}]
+  },
+  "tot": {
+    "text": "Gary nimmt dir den Laptop ab. Dann sieht er zum Ufer, lange. „Sie hat nur in der Sonne gelegen“, sagt er. „Das mache ich auch gern.“ Er zieht einen Zahn aus dem Riemen und steckt ihn ein. „Neu-Ulm. Meine Frau wartet.“",
+    "do": ["quest:gary_alligator:done", "quest:gary_ticket:active", "place:neu_ulm", "xp:60"],
+    "options": [
+      {"text": "Gehen wir.", "if": ["!with:gary"], "do": ["join:gary"]},
+      {"text": "Gehen wir.", "if": ["with:gary"]}
+    ]
+  },
+  "platz": {
+    "text": "Gary hält den Laptop im Arm und seine Frau an der Hand. Er sieht nicht aus, als wollte er eines von beiden loslassen. „Mein Platz ist hier im Büro. Der mit dem Kaktus. Ich brauche eine Steckdose und vier Sekunden.“",
+    "options": [
+      {"text": "Dann an die Arbeit."},
+      {"text": "Komm so lange mit mir.", "if": ["!with:gary"], "do": ["join:gary"]}
+    ]
+  },
+  "fertig": {
+    "text": "„Es läuft“, sagt Gary. Er sagt es, wie andere Leute Amen sagen. „Ich komme mit bis zum Spatz. Man sollte dabei sein, wenn der eigene Code zum ersten Mal läuft. Dann weiß man, in welche Richtung man rennen muss.“",
+    "options": [
+      {"text": "Erzähl von Florida.", "to": "florida"},
+      {"text": "Kanntest du den Spatz schon früher?", "to": "token"},
+      {"text": "Was macht dein Flicken genau?", "to": "laptop2"},
+      {"text": "Weiter."},
+      {"text": "Geh nach Hause zu deiner Frau.", "do": ["leave:gary", "appear:gary1"]}
+    ]
+  },
+  "laptop2": {
+    "text": "„Zwei Striche weniger. SPATZ muss jetzt nach jeder Antwort noch einmal nachfragen. Das ist er nicht gewohnt, davon wird er unsicher. Zeig ihm den Stick, wenn du vor ihm stehst. Oder hau ihn, wenn es sein muss. Er hält jetzt weniger aus.“",
+    "options": [{"text": "Gut gemacht, Gary.", "do": ["bond:gary:5"]}, {"text": "Verstanden."}]
+  },
+  "daheim": {
+    "text": "Gary sitzt neben seiner Frau vor einer Heizung. Sie ist auf fünf gestellt. „Sechs gab es nicht“, sagt er. „Ich habe ein Ticket geschrieben.“",
+    "options": [
+      {"text": "Ein letztes Mal: Komm mit zu SPATZ.", "if": ["!finale"], "do": ["join:gary"]},
+      {"text": "Was macht dein Flicken genau?", "if": ["!finale"], "to": "laptop2"},
+      {"text": "Bleibt schön warm, ihr zwei."}
+    ]
+  },
+  "nachher": {
+    "text": "„Es läuft immer noch“, sagt Gary. Er klopft dreimal auf Holz, dann einmal auf den Laptop. „Ticket Nummer eins ist zu. Es gibt jetzt ein Ticket Nummer zwei. Es heißt: Wohin mit den ganzen Särgen?“",
+    "options": [{"text": "Du hast ja Zeit."}, {"text": "Grüß deine Frau."}]
+  }
+}

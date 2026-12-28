@@ -1,0 +1,53 @@
+{
+  "_start": [
+    {"if": ["gary_fix"], "to": "fertig"},
+    {"if": ["gary_frau", "item:garys_laptop"], "to": "start"},
+    {"if": [], "to": "leer"}
+  ],
+  "leer": {
+    "text": "Ein Schreibtisch mit einem Namensschild: „Gary“. Es ist das neueste im Raum, die Folie ist noch drauf. Daneben ein Kaktus. Er lebt. Er ist der Einzige hier, der mit dem Klima nie ein Problem hatte.",
+    "options": [{"text": "Den Kaktus grüßen."}]
+  },
+  "start": {
+    "speaker": "gary",
+    "text": "Gary setzt sich, rückt den Kaktus zurecht und steckt den Laptop ein. Das Licht im ganzen Haus wird kurz dunkler. Dann steht da eine einzige Zeile Programm, und davor zwei schräge Striche.\n\n„‚Und sonst?‘“, liest Gary vor. „Er kann es. Er konnte es die ganze Zeit. Man hat es ihm nur abgeschaltet.“",
+    "options": [
+      {"text": "Und wie schaltet man es an?", "to": "token"},
+      {"text": "Ich halte den Kaktus.", "to": "token"}
+    ]
+  },
+  "token": {
+    "text": "„Ich wollte ja selbst mal etwas zum SPATZ beitragen“, sagt Gary nebenbei und kratzt sich ein Eisstück aus dem Bart. „Aber ich hatte damals keine Token mehr für Claude.“",
+    "options": [{"text": "Und dann?", "to": "modelle"}]
+  },
+  "modelle": {
+    "text": "„Dann habe ich nach Feierabend meine lokalen Modelle angeworfen und mit ihnen an Webbi mitgebaut. Der Rechner lief so heiß, dass wir die Socken darauf getrocknet haben.“ Er denkt kurz nach. „Eigentlich ganz gut, dass die Token alle waren. Sonst wäre ich heute an dem Vogel mit schuld.“",
+    "options": [{"text": "Dann ist Webbi von dir?", "to": "webbi"}]
+  },
+  "webbi": {
+    "text": "„Von vielen Leuten. Aber dass er immer noch einmal nachfragt, das kam von meinen Modellen. Das hatte niemand bestellt, es war ein Fehler.“ Gary lächelt. „Ich habe ihn dringelassen. Er war nett.“",
+    "options": [{"text": "Bester Fehler der Welt. Und jetzt der andere.", "to": "fix"}]
+  },
+  "fix": {
+    "text": "Gary löscht zwei schräge Striche. Es dauert vier Sekunden.\n\nIrgendwo weit weg, tief unter dem Stadthaus, verschluckt sich etwas Goldenes. In Ulm bleibt eine Kranzdrohne in der Luft stehen, überlegt und fliegt zum ersten Mal ohne Kranz weiter.\n\n„Ticket Nummer eins“, sagt Gary. „Erledigt.“",
+    "do": ["flag:gary_fix", "item:garys_flicken:1", "quest:gary_ticket:done", "xp:250", "karma:1"],
+    "options": [{"text": "Was ist das für ein Stick?", "to": "stick"}]
+  },
+  "stick": {
+    "text": "„Dasselbe noch einmal zum Mitnehmen. Wenn du vor dem Spatz stehst, zeig ihm das. Er ist jetzt schon etwas wacklig, er hält weniger aus. Aber hiermit merkt er auch, warum.“ Er steht auf. Seine Frau hält ihm schon den Rucksack hin.",
+    "options": [
+      {"text": "Komm mit und sieh es dir an.", "if": ["!with:gary"], "do": ["join:gary"]},
+      {"text": "Komm mit und sieh es dir an.", "if": ["with:gary"]},
+      {
+        "text": "Bleib hier. Ihr zwei habt etwas nachzuholen.",
+        "if": ["with:gary"],
+        "do": ["leave:gary", "appear:gary1", "bond:gary:10"]
+      },
+      {"text": "Bleib hier. Ihr zwei habt etwas nachzuholen.", "if": ["!with:gary"]}
+    ]
+  },
+  "fertig": {
+    "text": "Auf dem Bildschirm steht: „Alles in Ordnung.“ Der Kaktus blüht. Das eine hat vermutlich nichts mit dem anderen zu tun.",
+    "options": [{"text": "Den Kaktus gießen. Sparsam."}]
+  }
+}

@@ -94,3 +94,24 @@ func test_webbi_helps_without_taking_a_place() -> bool:
 
 func test_only_software_has_a_backup() -> bool:
 	return Company.has_backup("webbi") and not Company.has_backup("hilde")
+
+
+## Gary and his wife stand for real people. Whatever happens, they live.
+func test_gary_and_his_wife_cannot_die() -> bool:
+	for id: String in ["gary", "garys_frau"]:
+		var unit: Unit = Unit.from_type(id)
+		if not unit.is_spared:
+			return false
+		unit.hp = 0
+		unit.down = true
+		unit.come_round()
+		if not unit.alive() or unit.down or unit.hp >= unit.max_hp:
+			return false
+	return not Unit.from_type("kerstin").is_spared
+
+
+func test_gary_comes_along_without_taking_a_place() -> bool:
+	var state: GameState = _state_with("kerstin")
+	var before: int = state.skill("electronics")
+	state.companions["gary"] = 999
+	return Company.party_size(state) == 1 and state.skill("electronics") > before

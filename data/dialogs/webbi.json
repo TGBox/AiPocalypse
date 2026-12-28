@@ -70,6 +70,10 @@
     "do": ["unflag:webbi_ersatz"],
     "options": [{"text": "Komm mit. Und diesmal hinter mir.", "do": ["join:webbi"]}, {"text": "Bleib lieber hier."}]
   },
+  "gary": {
+    "text": "„Gary!“ Webbis Augen werden zu zwei Bögen. „Er hat abends an mir mitgebaut, nach Feierabend, mit seinen eigenen Modellen. Er hat zu mir gesagt: Du fragst zu viel. Bleib so.“ Er richtet sein Stethoskop. „Fehlt ihm etwas? Und sonst?“",
+    "options": [{"text": "Nur noch ein bisschen Wärme."}]
+  },
   "dabei": {
     "text": "„Ich bin da“, sagt Webbi. „Was fehlt Ihnen?“",
     "options": [
@@ -85,6 +89,7 @@
         "if": ["heidrun_webbi", "!heidrun_wort"],
         "to": "heidrun"
       },
+      {"text": "Gary ist wieder aufgetaut.", "if": ["gary_frei"], "to": "gary"},
       {"text": "Emma war pünktlich.", "if": ["quest:termin:done", "!emma_erzaehlt"], "to": "emma"},
       {"text": "Ich tropfe ein bisschen.", "do": ["heal:18", "time:45"], "to": "verband"},
       {"text": "Woher kennst du SPATZ?", "to": "spatz"},

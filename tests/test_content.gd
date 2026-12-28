@@ -3,7 +3,7 @@ extends RefCounted
 ## Checks the data files against each other, so that a typo in a dialog
 ## does not wait for a player to find it.
 
-const WORLD_EFFECTS: Array[String] = ["say", "bark", "time", "rest", "fight", "trade", "join", "leave", "remove", "removeobj", "goto", "ending", "slides", "ambush", "hint", "wave"]
+const WORLD_EFFECTS: Array[String] = ["say", "bark", "time", "rest", "fight", "trade", "join", "leave", "remove", "removeobj", "goto", "ending", "slides", "ambush", "hint", "wave", "appear"]
 const STATE_EFFECTS: Array[String] = ["flag", "unflag", "xp", "item", "karma", "quest", "place", "heal", "hurt", "rewind", "skillup", "lore", "rep", "add", "water", "bond"]
 
 
@@ -31,6 +31,8 @@ func test_dialog_links_and_effects_exist() -> bool:
 						problems.append("%s: start %s" % [id, entry["to"]])
 				continue
 			var node: Dictionary = dialog[node_id]
+			if node.has("speaker") and Content.unit(node["speaker"]).is_empty():
+				problems.append("%s#%s: speaker %s" % [id, node_id, node["speaker"]])
 			_check_effects(node.get("do", []), "%s#%s" % [id, node_id], problems)
 			if (node["options"] as Array).is_empty():
 				problems.append("%s#%s: no way out" % [id, node_id])
@@ -180,9 +182,9 @@ func test_every_ending_has_its_slide() -> bool:
 
 func test_every_person_wears_something_that_can_be_drawn() -> bool:
 	var known: Dictionary = {
-		"hairdo": ["long", "braid", "bun", "bald", "curls", "mohawk", "tail"],
-		"hatkind": ["cap", "brim", "helmet", "cook", "kerchief"],
-		"wear": ["skirt", "coat", "uniform", "suspenders", "tie", "scarf", "rags"],
+		"hairdo": ["long", "braid", "bun", "bald", "curls", "mohawk", "tail", "bob"],
+		"hatkind": ["cap", "brim", "helmet", "cook", "kerchief", "baseball"],
+		"wear": ["skirt", "coat", "uniform", "suspenders", "tie", "scarf", "rags", "zipper"],
 	}
 	var units: Dictionary = Content.load_file("units")
 	for id: String in units:
