@@ -141,5 +141,16 @@
       "kaffee": 3,
       "seil": 1
     }
+  },
+  "steinhauer": {
+    "name": "Steinhauer",
+    "stock": {
+      "pfandbon": 90,
+      "faustkeil": 2,
+      "baerenfell": 1,
+      "rohes_mammut": 5,
+      "dietrich": 4,
+      "schrott": 3
+    }
   }
 }

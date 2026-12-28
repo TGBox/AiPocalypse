@@ -1762,5 +1762,46 @@
         "text": "Major von Schanz ist im ersten Gefecht der Bundesfestung gefallen. Er hat dabei gelächelt. Es steht jetzt eins zu null."
       }
     ]
+  },
+  "loewe": {
+    "title": "Halb Löwe, halb verschwunden",
+    "notes": [
+      {
+        "text": "Die Löwin vom Lonetal kann Leute vor SPATZ verschwinden lassen. Dafür braucht sie den Löwenmenschen in einem Stück. Es fehlen ein Bein, ein Ohr und ein Arm, und jedes liegt bei jemandem, der es für etwas anderes hält."
+      },
+      {
+        "if": ["unsichtbar"],
+        "text": "Du hast einen Zahn weniger, und für SPATZ gibt es dich nicht mehr. Seine Maschinen sehen durch dich hindurch."
+      }
+    ],
+    "steps": [
+      {
+        "text": "Such das Elfenbein-Bein in Altheim. Dort liegt es als Briefbeschwerer auf Rechnungen.",
+        "done": "item:loewe_bein|loewe_ganz",
+        "at": {"map": "altheim", "object": "schreibtisch_schultes"}
+      },
+      {
+        "text": "Such das Elfenbein-Ohr im Museum Brot und Kunst. Dort hält man es für ein Gebäck.",
+        "done": "item:loewe_ohr|loewe_ganz",
+        "at": {"map": "brotmuseum", "object": "ohr_vitrine"}
+      },
+      {
+        "text": "Such den Elfenbein-Arm in der Universität am Oberen Eselsberg. Dort gibt es elf Doktorarbeiten über ihn.",
+        "done": "item:loewe_arm|loewe_ganz",
+        "at": {"map": "uni", "object": "schrank_arm"}
+      },
+      {
+        "text": "Bring der Löwin im Lonetal Bein, Ohr und Arm. Iss vorher nichts Hartes.",
+        "done": "loewe_ganz",
+        "at": {"map": "hoehle", "unit": "loewenfrau"}
+      }
+    ],
+    "outcomes": [
+      {
+        "if": ["loewenfrau_tot"],
+        "state": "failed",
+        "text": "Die Löwin ist tot. Der Stamm hat sie nach altem Brauch bestattet, mit Ocker, Muscheln und Virenschutz."
+      }
+    ]
   }
 }

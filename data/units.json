@@ -578,7 +578,8 @@
     "armor": {"block": 0, "absorb": 5},
     "look": {"kind": "vacuum", "color": "#6c6c73"},
     "loot": {"schrott": 1},
-    "barks": ["Krümel erkannt. Krümel hat Beine. Beine sind abnehmbar.", "Beutel fast voll. Beutel wimmert."]
+    "barks": ["Krümel erkannt. Krümel hat Beine. Beine sind abnehmbar.", "Beutel fast voll. Beutel wimmert."],
+    "calm_if": ["unsichtbar", "!finale"]
   },
   "drohne": {
     "name": "Kranzdrohne",
@@ -596,7 +597,8 @@
     "barks": [
       "Ihr Kranz ist da. Sie leben noch. Das korrigieren wir.",
       "In stiller Anteilnahme. Bitte stillhalten."
-    ]
+    ],
+    "calm_if": ["unsichtbar", "!finale"]
   },
   "taube": {
     "name": "Aastaube",
@@ -629,7 +631,8 @@
       "Bitte bleiben Sie liegen. Sie liegen noch nicht? Moment.",
       "Wir haben eine Bestellung für einen Verstorbenen. Sie sind etwas früh dran.",
       "Kopf oder Füße zuerst? Sie dürfen wählen."
-    ]
+    ],
+    "calm_if": ["unsichtbar", "!finale"]
   },
   "mahner": {
     "name": "Sargträger, vierbeinig",
@@ -644,7 +647,8 @@
     "armor": {"block": 4, "absorb": 30},
     "look": {"kind": "walker", "color": "#7a3f38"},
     "loot": {"schrott": 2, "muni_schrot": 4},
-    "barks": ["BEILEID. BEILEID. BEILEID.", "ICH HABE IHRE GRÖSSE DABEI."]
+    "barks": ["BEILEID. BEILEID. BEILEID.", "ICH HABE IHRE GRÖSSE DABEI."],
+    "calm_if": ["unsichtbar", "!finale"]
   },
   "pluenderer": {
     "name": "Plünderer",
@@ -1624,7 +1628,8 @@
     "look": {"kind": "mower", "color": "#5f8f3a"},
     "loot": {"akku": 1},
     "explodes": 8,
-    "barks": ["Rasen betreten verboten. Rasen wird jetzt betreten."]
+    "barks": ["Rasen betreten verboten. Rasen wird jetzt betreten."],
+    "calm_if": ["unsichtbar", "!finale"]
   },
   "taucher": {
     "name": "Tauchroboter",
@@ -1823,7 +1828,8 @@
     "armor": {"block": 3, "absorb": 25},
     "look": {"kind": "mortar", "color": "#54603f"},
     "loot": {"schrott": 2, "akku": 2},
-    "barks": ["In stiller Anteilnahme. FEUER!", "Bitte Größe und Schleifentext angeben. Zu spät."]
+    "barks": ["In stiller Anteilnahme. FEUER!", "Bitte Größe und Schleifentext angeben. Zu spät."],
+    "calm_if": ["unsichtbar", "!finale"]
   },
   "sprecher": {
     "name": "Der Sprecher",
@@ -1928,7 +1934,8 @@
     "barks": [
       "Bitte halten Sie still. Es sind nur noch einundvierzig Prozent.",
       "Sie werden durch eine bessere Version ersetzt."
-    ]
+    ],
+    "calm_if": ["unsichtbar", "!finale"]
   },
   "rabattroboter": {
     "name": "Rabattroboter",
@@ -1946,7 +1953,8 @@
     "barks": [
       "Ich wurde für 19,90 angeschafft. Mit Akkuschrauber.",
       "Kann ich Ihnen etwas aufhalten? Den Mund vielleicht?"
-    ]
+    ],
+    "calm_if": ["unsichtbar", "!finale"]
   },
   "walburga": {
     "name": "Schwester Walburga",
@@ -3122,5 +3130,100 @@
     "dialog": "schmugglerin",
     "loot": {"pfandbon": 25, "dietrich": 4},
     "barks": ["*legt den Finger an die Lippen. Es ist nicht ihrer.*"]
+  },
+  "loewenfrau": {
+    "name": "Die Löwin",
+    "hp": 70,
+    "ap": 8,
+    "skill": 70,
+    "weapon": "faustkeil",
+    "xp": 90,
+    "perception": 6,
+    "evasion": 12,
+    "look": {
+      "kind": "person",
+      "coat": "#8a6a44",
+      "hat": "#c09048",
+      "skin": "#c98f6b",
+      "hair": "#a89a8a",
+      "hatkind": "lion",
+      "hairdo": "long",
+      "wear": "rags",
+      "size": 1.06
+    },
+    "dialog": "loewenfrau",
+    "loot": {"faustkeil": 1},
+    "barks": ["Uga. Ich fasse zusammen: Uga.", "Damals war nicht alles besser. Aber es war früher zu Ende."]
+  },
+  "feuerhueter": {
+    "name": "Karl, der Feuerhüter",
+    "hp": 40,
+    "ap": 7,
+    "skill": 35,
+    "weapon": "faustkeil",
+    "xp": 20,
+    "perception": 6,
+    "evasion": 6,
+    "look": {
+      "kind": "person",
+      "coat": "#8a6a44",
+      "hat": "",
+      "skin": "#dca184",
+      "hair": "#8a4a22",
+      "hairdo": "curls",
+      "beard": "full",
+      "wear": "rags",
+      "build": 1.1
+    },
+    "dialog": "feuerhueter",
+    "barks": ["Gleich brennt es. Seit elf Jahren gleich.", "Nicht pusten. Feuer müssen das selber wollen."]
+  },
+  "jaegerin": {
+    "name": "Jägerin",
+    "hp": 42,
+    "ap": 8,
+    "skill": 60,
+    "weapon": "faustkeil",
+    "xp": 25,
+    "perception": 6,
+    "evasion": 14,
+    "look": {
+      "kind": "person",
+      "coat": "#8a6a44",
+      "hat": "",
+      "skin": "#b98566",
+      "hair": "#2a221c",
+      "hairdo": "braid",
+      "wear": "rags",
+      "mark": "scar"
+    },
+    "loot": {"rohes_mammut": 1},
+    "barks": [
+      "Drohne gejagt. Schmeckt nach nichts. Wir haben sie trotzdem geräuchert.",
+      "Uga? Nein, ganze Sätze sind erst nach Sonnenuntergang erlaubt."
+    ]
+  },
+  "steinhauer": {
+    "name": "Steinhauer",
+    "hp": 46,
+    "ap": 7,
+    "skill": 45,
+    "weapon": "faustkeil",
+    "xp": 25,
+    "perception": 6,
+    "evasion": 5,
+    "look": {
+      "kind": "person",
+      "coat": "#8a6a44",
+      "hat": "",
+      "skin": "#e2b594",
+      "hair": "#b8a890",
+      "hairdo": "bald",
+      "beard": "full",
+      "wear": "rags",
+      "build": 1.25
+    },
+    "dialog": "steinhauer",
+    "barks": ["Klopf. Klopf. Daumen. Klopf."]
   }
 }

@@ -1,0 +1,14 @@
+{
+  "start": {
+    "text": "Ruß und Ocker auf Fels. Links Mammuts, in der Mitte Jäger, rechts ein Kasten mit drei blinkenden Punkten. Die Jäger laufen vor dem Kasten weg. Darunter hat jemand sieben Striche gemacht und einen Handabdruck, dem zwei Finger fehlen.",
+    "options": [
+      {"text": "Selbst etwas dazumalen.", "if": ["!gemalt"], "to": "malen"},
+      {"text": "Weitergehen."}
+    ]
+  },
+  "malen": {
+    "text": "Du malst einen kleinen Menschen. Er sieht aus wie eine Kartoffel mit Sorgen. In vierzigtausend Jahren wird jemand darüber promovieren.",
+    "do": ["flag:gemalt", "xp:40"],
+    "options": [{"text": "Signieren."}]
+  }
+}

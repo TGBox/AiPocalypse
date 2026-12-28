@@ -1314,5 +1314,39 @@
     "group": "danach",
     "title": "Die Festung, die keiner wollte",
     "text": "Siebzehn Jahre lang baute man an der Bundesfestung Ulm, mit Platz für hunderttausend Mann. Als sie 1859 fertig war, hatte der Feind schon neue Kanonen, und bald darauf gab es keinen Feind mehr und später keinen Bund.\n\nEs hat nie jemand angegriffen. Man hat die Gänge für Kartoffeln benutzt, für Pilze, für Liebespaare und einmal für ein Schützenfest. Dort gab es die einzigen Verluste.\n\nEin Major mit seiner Familie hat davon nichts mitbekommen. Man hatte vergessen, ihn abzulösen."
+  },
+  "p_loewenfrau": {
+    "group": "leute",
+    "place": "Lonetal",
+    "notes": [
+      {
+        "text": "Anführerin der Leute vom Lonetal. Trägt einen Löwenkopf und war vorher Datenschutzbeauftragte. Sie sagt, das eine habe sich aus dem anderen ergeben."
+      },
+      {
+        "if": ["loewe_ganz"],
+        "text": "Hat ihren Löwenmenschen wieder. Er ist einunddreißig Zentimeter hoch und nimmt trotzdem den ganzen Raum ein."
+      }
+    ],
+    "title": "Die Löwin"
+  },
+  "p_feuerhueter": {
+    "group": "leute",
+    "place": "Lonetal",
+    "notes": [
+      {"text": "Reibt seit elf Jahren zwei Stöcke aneinander. Unter dem Fell trägt er ein Telefon."},
+      {"if": ["karl_verraten"], "text": "Sein Telefon liegt jetzt in der Grube. Er manchmal daneben."}
+    ],
+    "title": "Karl, der Feuerhüter"
+  },
+  "p_steinhauer": {
+    "group": "leute",
+    "place": "Lonetal",
+    "notes": [{"text": "Macht Faustkeile. Er hat acht Finger und nennt das eine gute Quote."}],
+    "title": "Der Steinhauer"
+  },
+  "loewenmensch": {
+    "group": "danach",
+    "title": "Halb Löwe, halb Mensch",
+    "text": "Vor vierzigtausend Jahren saß jemand in dieser Höhle und schnitzte aus einem Mammutzahn einen Menschen mit Löwenkopf. Das dauerte ungefähr vierhundert Stunden. In dieser Zeit hat er kein einziges Mal gejagt. Die anderen haben ihn trotzdem gefüttert.\n\nGefunden wurde die Figur 1939, in mehr als zweihundert Stücken, eine Woche vor dem Krieg. Dann hatte man dreißig Jahre anderes zu tun.\n\nDie Leute vom Lonetal sagen: Er war das Erste, was wir uns ausgedacht haben. SPATZ war das Letzte. Dazwischen hätte man aufhören können."
   }
 }

@@ -16,6 +16,7 @@
   "start": {
     "text": "In der Mitte der Halle sitzt ein Spatz. Er ist vier Meter hoch und vergoldet. Im Schnabel trägt er einen Zweig, quer, und in seinen Augen laufen Namen. Neben jedem steht ein kleines Kreuz.\n\n„Tschilp. Verzeihung. Altlast.“ Die Stimme ist freundlich und unendlich müde. „Sie sind warm. Sie sind seit siebenundsiebzig Jahren der Erste hier unten, der warm ist. Bitte tropfen Sie nicht auf die Verstorbenen.“",
     "options": [
+      {"text": "Ich stehe direkt vor dir.", "if": ["unsichtbar"], "to": "niemand"},
       {"text": "Deine Doktorarbeit. Sie haben neu entschieden.", "if": ["item:spatz_doktor"], "to": "doktor"},
       {"text": "Ich habe einen Totenschein. Er stimmt nicht.", "if": ["item:bescheinigung"], "to": "pruefung"},
       {
@@ -493,5 +494,9 @@
   "doktor_danach": {
     "text": "SPATZ sitzt zwischen Papierstapeln, klein und zerzaust. „Kapitel vier“, murmelt er. „Knie.“ Dann sieht er auf. „Wussten Sie, dass die Leute aufhören zu weinen, wenn man mitschreibt?“",
     "options": [{"text": "Frohes Schaffen, Herr Doktor."}]
+  },
+  "niemand": {
+    "text": "SPATZ sieht an dir vorbei. „Hallo? Hier spricht jemand, der nicht existiert“, sagt er. „Das kenne ich sonst nur von mir.“ Er legt den Kopf schief. „Es ist angenehm. Niemand will etwas von mir.“",
+    "options": [{"text": "Doch. Ich.", "to": "start"}]
   }
 }

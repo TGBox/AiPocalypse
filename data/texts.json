@@ -663,6 +663,21 @@
       "text": "In der Zisterne unter Ulm wird wieder jeden Tag ein Strich gemacht. Es sind keine Würmer mehr. Man fragt am besten nicht, was, und zählt abends die Dackel."
     },
     {
+      "if": ["unsichtbar"],
+      "art": "figure",
+      "text": "Du bist nie wieder in einer Liste aufgetaucht. Zu deiner Beerdigung kamen elf Menschen und ein Reh. Das Reh hielt sich für dich."
+    },
+    {
+      "if": ["karl_feuer", "!feuerhueter_tot"],
+      "art": "river",
+      "text": "Im Lonetal brennt seitdem ein Feuer. Karl lässt keinen nah heran. In der dritten Generation gilt er als der, der es den Göttern gestohlen hat, und keiner erwähnt den Akku."
+    },
+    {
+      "if": ["karl_verraten"],
+      "art": "ruin",
+      "text": "In der Bärengrube im Lonetal spielte noch lange jemand. Dann war der Akku leer. Man legte trotzdem weiter Beeren an den Rand."
+    },
+    {
       "if": ["!geht_weiter", "!ende_stelle"],
       "art": "hero",
       "text": "Und du? Du bekamst einen Teller Suppe und ein Bett, das eigentlich nicht existiert. Auf dem Kreuz, das sie für dich geschnitzt hatten, trocknet jetzt Wäsche. Im Buch steht neben der Zweihundert, mit Bleistift: „plus eins“."
@@ -936,7 +951,17 @@
         "Unter der Stadt sind Gänge. Mein Onkel ist im Theater hinein und beim Olm wieder heraus. Also, hinten."
       ]
     },
-    {"if": ["olm_satt"], "lines": ["Heute Nacht hat der Boden gesungen. Bariton, würd ich sagen."]}
+    {"if": ["olm_satt"], "lines": ["Heute Nacht hat der Boden gesungen. Bariton, würd ich sagen."]},
+    {
+      "if": ["unsichtbar"],
+      "lines": ["Hab ich gerade mit jemandem geredet? Die Drohne sagt, hier steht keiner."]
+    },
+    {
+      "if": ["!unsichtbar"],
+      "lines": [
+        "Im Lonetal wohnen Leute, die sieht SPATZ nicht. Haben alle eine Zahnlücke. Zufall, sag ich."
+      ]
+    }
   ],
   "talks": [
     {
@@ -1271,6 +1296,18 @@
       "a": "beisitzer",
       "b": "dekan",
       "lines": ["Dekan, mich juckt es.", "Wo denn?", "In der Erinnerung."]
+    },
+    {
+      "map": "hoehle",
+      "a": "jaegerin",
+      "b": "steinhauer",
+      "lines": ["Uga?", "Nein, die Hydraulik im Knie.", "UGA."]
+    },
+    {
+      "map": "hoehle",
+      "a": "loewenfrau",
+      "b": "feuerhueter",
+      "lines": ["Karl, brennt es?", "Emotional schon."]
     }
   ]
 }

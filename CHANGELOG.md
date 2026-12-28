@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.245.0
+
+- 2026-12-28 (5c8814e): feat(maps): add the lion-man cave and people the machines cannot see
+
 ## SemVer v0.244.0
 
-- 2026-12-28 (09beb7e): feat(maps): connect the city with the tunnels of the old fortress
+- 2026-12-28 (36577c4): feat(maps): connect the city with the tunnels of the old fortress
 
 ## SemVer v0.243.0
 
