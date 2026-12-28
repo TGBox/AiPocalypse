@@ -22,6 +22,7 @@ const SCROLL_SPEED: float = 760.0
 const GRAB_DISTANCE: float = 6.0
 ## Way of the mouse with the middle button held that turns the camera by a quarter.
 const TURN_DRAG: float = 110.0
+const FOLLOW_ATTEMPTS: int = 3
 const EARSHOT: int = 12
 const TALK_PAUSE: float = 3.0
 const RUMOR_CHANCE: float = 0.4
@@ -890,12 +891,12 @@ func _right_click(cell: Vector2i, at: Vector2) -> void:
 			refresh()
 		return
 	var menu: ActionMenu = ActionMenu.new(title, actions, at)
-	menu.picked.connect(func(id: String) -> void: _menu_action(id, cell))
+	menu.picked.connect(func(id: String) -> void: _menu_action(id, cell, unit))
 	windows.add_child(menu)
 
 
-func _menu_action(id: String, cell: Vector2i) -> void:
-	var unit: Unit = unit_at(cell)
+## The person may have taken a few steps while the menu was open, so it is not looked up again.
+func _menu_action(id: String, cell: Vector2i, unit: Unit) -> void:
 	match id:
 		"look":
 			if unit != null and not unit.is_hero:
@@ -903,7 +904,7 @@ func _menu_action(id: String, cell: Vector2i) -> void:
 			else:
 				say(str(map.object_at(cell).get("text", "")))
 		"use":
-			click(cell)
+			click(cell if unit == null else unit.cell)
 		"attack":
 			if mode == Mode.EXPLORE:
 				_attack_from_peace(unit)
@@ -926,9 +927,13 @@ func _menu_action(id: String, cell: Vector2i) -> void:
 
 
 func _rob(unit: Unit) -> void:
-	if await walk_beside(unit.cell, false) and HexGrid.distance(hero.cell, unit.cell) <= 1:
-		hero.face(unit.cell)
-		justice.open_pockets(unit)
+	for attempt: int in FOLLOW_ATTEMPTS: # People do not wait for a thief.
+		if not await walk_beside(unit.cell, false) or not justice.can_rob(unit):
+			return
+		if HexGrid.distance(hero.cell, unit.cell) <= 1:
+			hero.face(unit.cell)
+			justice.open_pockets(unit)
+			return
 
 
 func _companion_actions(unit: Unit) -> Array[Dictionary]:

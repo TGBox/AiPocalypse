@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.210.1
+
+- 2026-12-28 (4850e16): fix(world): keep the action menu on people who walk on, translate the paid fine
+
 ## SemVer v0.210.0
 
-- 2026-12-28 (aa30a9d): feat(help): explain locks, pockets and surrender
+- 2026-12-28 (49a6f20): feat(help): explain locks, pockets and surrender
 
 ## SemVer v0.209.0
 

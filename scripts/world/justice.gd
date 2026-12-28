@@ -192,7 +192,7 @@ func answer(kind: String) -> void:
 			if _accuser.is_guard:
 				_fight_back()
 		"pay":
-			_forgive(str(lines["wanted"]["done"]).format(names))
+			_forgive(str(lines["wanted"]["paid"]).format(names))
 		"serve":
 			var days: int = Law.service(world.state, area())
 			_forgive(str(lines["wanted"]["served"]).format(names))
