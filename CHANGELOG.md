@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.188.0
+
+- 2026-12-28 (f3db1e1): feat(figures): add the studio that turns models into cached frames
+
 ## SemVer v0.187.0
 
-- 2026-12-28 (e243b6f): feat(figures): build all machines and animals as solid models
+- 2026-12-28 (8d1cf14): feat(figures): build all machines and animals as solid models
 
 ## SemVer v0.186.0
 
