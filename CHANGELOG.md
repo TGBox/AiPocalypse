@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.171.0
+
+- 2026-12-28 (d68c658): feat(ui): Eigene Figur auf drei Seiten mit Vorschau, die Liste springt nicht mehr nach oben
+
 ## SemVer v0.170.0
 
-- 2026-12-28 (92ab340): feat(perks): Jede Marotte hat ein bewegtes Bild und zeigt ihre Wirkung kurz
+- 2026-12-28 (5ac06b2): feat(perks): Jede Marotte hat ein bewegtes Bild und zeigt ihre Wirkung kurz
 
 ## SemVer v0.169.0
 
