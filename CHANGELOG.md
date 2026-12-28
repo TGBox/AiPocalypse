@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.184.0
+
+- 2026-12-28 (883fa46): feat(ui): Startbildschirm mit MÃ¼nster, SPATZ und Lagerfeuer
+
 ## SemVer v0.183.0
 
-- 2026-12-28 (960aae5): feat(world): Karte mit der rechten Maustaste verschieben, Knopf zurÃ¼ck zur Figur
+- 2026-12-28 (65dc25b): feat(world): Karte mit der rechten Maustaste verschieben, Knopf zurÃ¼ck zur Figur
 
 ## SemVer v0.182.2
 
