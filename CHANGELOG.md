@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.214.0
+
+- 2026-12-28 (18f61d2): feat(portrait): show the severed head in its pickle jar
+
 ## SemVer v0.213.1
 
-- 2026-12-28 (3cda2bd): fix(world): search all bodies on one cell instead of only the upper one
+- 2026-12-28 (60fb485): fix(world): search all bodies on one cell instead of only the upper one
 
 ## SemVer v0.213.0
 

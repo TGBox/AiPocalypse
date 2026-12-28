@@ -42,6 +42,19 @@ static func build(look: Dictionary, icon: String = "fist", pose: Dictionary = {}
 	return made._m
 
 
+## Only the head, with what the rest of the body left hanging on it.
+static func build_severed(look: Dictionary, pose: Dictionary = {}) -> FigureModel:
+	var made: PersonModel = PersonModel.new()
+	made._look = look
+	made._pose = pose
+	made._skin = color_of(look, "skin", "#d8a982")
+	made._hair = color_of(look, "hair", "#4a3826")
+	made._m.frame = Transform3D(Basis.IDENTITY, HEAD).scaled_local(Vector3.ONE * HEAD_SIZE)
+	made._add_head()
+	made._add_stump()
+	return made._m
+
+
 static func color_of(look: Dictionary, key: String, fallback: String) -> Color:
 	var text: String = str(look.get(key, ""))
 	return Color(text if text != "" else fallback)
@@ -440,6 +453,23 @@ func _add_head() -> void:
 	_add_glasses()
 	if Appearance.wears_hat(_look):
 		_add_hat()
+
+
+func _add_stump() -> void:
+	var raw: Color = Color(0.56, 0.10, 0.09)
+	_m.use_group(0) # The head was the first thing added.
+	_m.block(Vector3(0, -10.4, 0), Vector3(6, 5.0, 6), 0.1, raw, Finish.SKIN, Join.CUT, 0.1)
+	for i: int in 13: # Torn skin around the cut.
+		var way: Vector3 = Basis(Vector3.UP, i * TAU / 13.0) * Vector3(0, 0, 1.6)
+		_m.limb(Vector3(0, -5.0, -0.9) + way, Vector3(0, -5.5 - (i * 5 % 4) * 0.32, -0.9) + way * 1.12, 0.36, 0.1, _skin.lerp(raw, 0.55), Finish.SKIN)
+	_m.ball(Vector3(0, -5.7, -0.9), Vector3(1.75, 1.0, 1.75), raw, Finish.WATER)
+	for i: int in 3: # What is left of the spine.
+		_m.ball(Vector3(0.1 * i, -6.6 - i * 1.05, -1.3), Vector3(0.75 - i * 0.1, 0.5, 0.7), FigureModel.LINEN, Finish.SHELL)
+	for i: int in 3:
+		var from: Vector3 = Vector3(-0.9 + i * 0.9, -6.0, -0.1)
+		var bend: Vector3 = from + Vector3(-0.5 + i * 0.6, -1.6 - i % 2, 0.5)
+		_m.limb(from, bend, 0.3, 0.24, raw if i != 1 else Color(0.32, 0.36, 0.55), Finish.WATER)
+		_m.limb(bend, bend + Vector3(0.7 - i * 0.8, -1.2, 0.3), 0.24, 0.12, raw if i != 1 else Color(0.32, 0.36, 0.55), Finish.WATER, Join.SOFT, 0.2)
 
 
 func _add_nose() -> void:

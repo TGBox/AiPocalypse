@@ -412,7 +412,7 @@ func _on_city_arrived(place: String) -> void:
 func _on_encounter(encounter: Dictionary) -> void:
 	if encounter["kind"] == "talk":
 		state.flags["traf_" + str(encounter["id"])] = true
-		var look: Dictionary = Content.unit(str(encounter["dialog"])).get("look", {})
+		var look: Dictionary = encounter.get("look", Content.unit(str(encounter["dialog"])).get("look", {}))
 		start_dialog(encounter["dialog"], encounter["name"], look, {})
 		return
 	var plan: String = _city.area

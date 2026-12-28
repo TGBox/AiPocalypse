@@ -80,3 +80,10 @@ func test_movements_follow_each_other() -> bool:
 
 func test_nothing_is_photographed_without_a_screen() -> bool:
 	return DisplayServer.get_name() != "headless" or FigureStudio.idle() and FigureStudio.picture("x", Callable(), 0.0, 1.0, Vector2i.ONE, Vector2i.ZERO) == null
+
+
+func test_every_look_of_an_encounter_has_a_portrait() -> bool:
+	for encounter: Dictionary in Content.load_file("city")["encounters"]:
+		if encounter.has("look") and not (Portrait.FRAMING.has(encounter["look"]["kind"]) and _check(Portrait.build_model(encounter["look"], "talk2"))):
+			return false
+	return true

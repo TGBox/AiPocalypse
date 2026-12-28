@@ -12,6 +12,7 @@ const FRAMING: Dictionary = {
 	"guard": [38.0, 34.0, -0.35], "drone": [36.0, 36.0, -0.40], "walker": [30.0, 48.0, -0.40], "diver": [41.0, 32.0, -0.35],
 	"mortar": [22.0, 48.0, -0.70], "vacuum": [8.0, 30.0, -0.40], "pigeon": [13.0, 26.0, -0.60, 2.0], "penguin": [18.0, 28.0, -0.40],
 	"croc": [9.0, 40.0, -0.75, 9.0], "mower": [10.0, 34.0, -0.45], "silverfish": [7.0, 34.0, -0.60],
+	"jar": [40.2, 26.5, -0.22],
 }
 ## Nobody looks up to a talking head, so the camera is lower than on the map.
 const CAMERA_PITCH: float = 0.10
@@ -71,8 +72,13 @@ func _face() -> String:
 
 
 func _draw_figure() -> void:
+	var in_jar: bool = look["kind"] == "jar"
+	if in_jar:
+		draw_set_transform_matrix(_base())
+		PickleJar.draw_back(self, _time)
+		draw_set_transform(Vector2.ZERO)
 	# A soft light behind the head keeps dark hair apart from the dark room.
-	for ring: int in 6:
+	for ring: int in (0 if in_jar else 6):
 		draw_circle(Vector2(size.x / 2.0, size.y * 0.42), size.y * (0.62 - ring * 0.08), Color(0.50, 0.46, 0.30, 0.05))
 	if look.hash() != _whose:
 		_whose = look.hash()
@@ -85,6 +91,14 @@ func _draw_figure() -> void:
 	if found != null:
 		_picture = found
 	if _picture == null:
+		return
+	if in_jar:
+		# Whoever floats turns slowly and never quite stops.
+		draw_set_transform(Vector2(size.x / 2.0, size.y / 2.0 + sin(_time * 0.9) * 4.0), sin(_time * 0.6) * 0.05, Vector2.ONE / _sharpness())
+		draw_texture(_picture.texture, _picture.offset + _middle)
+		draw_set_transform_matrix(_base())
+		PickleJar.draw_front(self, _time, talking > 0.0)
+		draw_set_transform(Vector2.ZERO)
 		return
 	var nod: float = sin(_time * 1.6) * 1.5 + (sin(_time * 11.0) * 1.2 if talking > 0.0 else 0.0)
 	draw_set_transform(Vector2(size.x / 2.0, size.y / 2.0 + nod), 0.0, Vector2.ONE / _sharpness())
@@ -117,6 +131,8 @@ func _photo(face: String) -> FigureStudio.Picture:
 
 static func build_model(of: Dictionary, face: String) -> FigureModel:
 	var pose: Dictionary = {"blink": true} if face == "blink" else {"mouth": int(face.right(1)) / float(MOUTHS - 1)}
+	if of.get("kind", "") == "jar":
+		return PersonModel.build_severed(of, pose)
 	if of.get("kind", "") == "person":
 		return PersonModel.build(of, "", pose)
 	pose["idle"] = float(pose.get("mouth", 0.0)) * 0.6
