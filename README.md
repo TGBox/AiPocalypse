@@ -46,12 +46,14 @@ godot --path .
 | `T` | Nächste Mission verfolgen, der Pfeil zeigt zum nächsten Schritt |
 | Grüne Felder am Rand | In die nächste Straße oder auf den Stadtplan |
 | Mausrand oder Pfeiltasten | Kamera bewegen, `Pos1` zurück zur Figur |
+| `Y` / `X` | Kamera in Vierteln drehen, auch mit gedrückter mittlerer Maustaste oder am Kompass |
 | `Alt` halten | Namen von allem zeigen, was man anfassen kann, und hohe Wände flach legen |
 | `W` | Wände dauerhaft flach oder nicht, auch im Menü einstellbar |
 | `I` / `C` / `R` | Rucksack / Werte / Notizbuch (Lage, Rasten, Leute, Chronik) |
 | `S` | Schleichen |
 | `A` | Kampf beginnen |
 | `Leertaste` | Waffe anlegen, `F` Angriffsart, `Q` Waffe wechseln, `L` nachladen |
+| `V` | Körperteil anvisieren, auch über das Fadenkreuz neben jedem Gegner oder per Rechtsklick |
 | `Tab` | Im Kampf den nächsten Gegner zeigen |
 | `Enter` | Zug beenden |
 | `1` bis `9` | Antwort im Gespräch |
