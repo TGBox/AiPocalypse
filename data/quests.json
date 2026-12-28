@@ -1652,5 +1652,46 @@
         "text": "Leonore Fall ist tot. Der Vorhang fiel zum ersten Mal seit 2071. Er traf niemanden mehr."
       }
     ]
+  },
+  "spiel": {
+    "title": "Nur noch vierzig Millionen Minuten",
+    "notes": [
+      {
+        "text": "Im Donaustadion läuft seit 2071 dasselbe Spiel. Den Spatzen fehlt ein Mann, und du bist der Einzige auf dem Gelände, der noch beide Knie hat."
+      },
+      {
+        "if": ["runde1"],
+        "text": "Du stehst auf dem Feld. Dreimal Einwurf, dreimal Tote. Danach darf jemand das Spiel beenden, wenn er sich traut."
+      }
+    ],
+    "steps": [
+      {
+        "text": "Rede mit SCHIRI 2000 am Mittelkreis des Donaustadions und spiel die erste Runde.",
+        "done": "runde1",
+        "at": {"map": "stadion", "unit": "schiri"}
+      },
+      {
+        "text": "Spiel die zweite Runde. Vorher darf man wetten.",
+        "done": "runde2",
+        "at": {"map": "stadion", "unit": "schiri"}
+      },
+      {
+        "text": "Spiel gegen den Titan. Er steht seit 77 Jahren im Tor und hat inzwischen Wurzeln. In der Gästekabine liegen seine Knieschoner, falls dir jemand davon erzählt.",
+        "done": "runde3",
+        "at": {"map": "stadion", "unit": "schiri"}
+      },
+      {
+        "text": "Beende das Spiel, oder lass es weiterlaufen. Die Pfeife steckte zuletzt im Linienrichter.",
+        "done": "abgepfiffen|stadion_weiter",
+        "at": {"map": "stadion", "unit": "schiri"}
+      }
+    ],
+    "outcomes": [
+      {
+        "if": ["schiri_tot", "!abgepfiffen"],
+        "state": "failed",
+        "text": "SCHIRI 2000 ist kaputt. Niemand kann das Spiel mehr beenden. Beide Mannschaften haben den Anstoß wiederholt."
+      }
+    ]
   }
 }

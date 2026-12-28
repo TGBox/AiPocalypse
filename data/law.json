@@ -13,7 +13,8 @@
     "tiergarten": {"in": "im Tiergarten", "maps": ["tiergarten"]},
     "altheim": {"in": "in Altheim", "maps": ["altheim"]},
     "brotmuseum": {"in": "im Museum Brot und Kunst", "maps": ["brotmuseum"]},
-    "theater": {"in": "im Theater", "maps": ["theater"]}
+    "theater": {"in": "im Theater", "maps": ["theater"]},
+    "stadion": {"in": "im Donaustadion", "maps": ["stadion"]}
   },
   "pockets": [
     {"pfandbon": 4, "vesper": 1},

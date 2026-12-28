@@ -122,5 +122,9 @@
       "boeller": 1,
       "muni_schrot": 12
     }
+  },
+  "stadionkiosk": {
+    "name": "Kiosk hinter der Bank",
+    "stock": {"pfandbon": 70, "bratwurst_2071": 6, "most": 5, "wundspray": 4, "pflaster": 4, "kaffee": 2}
   }
 }

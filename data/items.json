@@ -1342,5 +1342,51 @@
     "value": 12,
     "grams": 10,
     "icon": "receipt"
+  },
+  "stadionpfeife": {
+    "name": "Trillerpfeife des Schiedsrichters",
+    "text": "Im Magen des Linienrichters gefunden, gut erhalten. Ein Ton beendet ein Spiel, das niemand mehr gewinnen kann.",
+    "type": "misc",
+    "value": 40,
+    "grams": 30,
+    "icon": "whistle"
+  },
+  "blutgraetsche": {
+    "name": "Blutgrätsche",
+    "text": "Schuhe mit Stollen. Einer der Stollen ist ein Zahn, und er ist nicht von dir.",
+    "type": "weapon",
+    "kind": "melee",
+    "min": 8,
+    "max": 15,
+    "ap": 4,
+    "range": 1,
+    "value": 120,
+    "grams": 1200,
+    "icon": "fist",
+    "crit": 12,
+    "sound": "punch"
+  },
+  "spatzentrikot": {
+    "name": "Trikot der Spatzen, Nummer 77",
+    "text": "Schwarz und weiß, mit elf Löchern, eines für jeden Gegner. Schweiß von drei Generationen. Riecht nach Pokal.",
+    "type": "armor",
+    "value": 170,
+    "grams": 700,
+    "icon": "vest",
+    "block": 1,
+    "absorb": 16,
+    "evasion": 9,
+    "look": "coat"
+  },
+  "bratwurst_2071": {
+    "name": "Stadionwurst, 77. Minute",
+    "text": "Aufgewärmt, seit 2071. Der Senf ist nachgewachsen.",
+    "type": "aid",
+    "value": 9,
+    "grams": 250,
+    "icon": "sausage",
+    "heal": 12,
+    "food": true,
+    "used": "Du beißt ab. Die Wurst beißt zurück, aber nur aus Gewohnheit."
   }
 }

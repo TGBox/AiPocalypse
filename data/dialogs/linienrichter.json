@@ -1,0 +1,25 @@
+{
+  "_start": [{"if": ["pfeife_raus"], "to": "leer"}, {"if": [], "to": "start"}],
+  "start": {
+    "text": "An der Eckfahne lehnt ein Skelett in kurzen Hosen, die Fahne durch die Rippen gesteckt. Der Mund steht offen. Wenn der Wind richtig steht, pfeift es leise aus ihm heraus.",
+    "options": [
+      {"text": "Mit Gefühl hineingreifen.", "skill": "medicine", "min": 30, "to": "raus"},
+      {"text": "Kräftig auf den Rücken klopfen.", "to": "klopf"},
+      {"text": "Ihn in Ruhe lassen."}
+    ]
+  },
+  "raus": {
+    "text": "Dritte Rippe, dann links. Du ziehst die Pfeife heraus, sauber wie am ersten Tag. Das Skelett sackt ein Stück zusammen. Es sieht erleichtert aus.",
+    "do": ["flag:pfeife_raus", "item:stadionpfeife:1", "xp:60"],
+    "options": [{"text": "Entschuldigung angenommen."}]
+  },
+  "klopf": {
+    "text": "Die Pfeife fliegt heraus. Der Kopf auch. Er rollt ins Tor. Auf den Rängen springen neunzehn Leute auf, dann entscheidet SCHIRI 2000 auf Abseits.",
+    "do": ["flag:pfeife_raus", "item:stadionpfeife:1", "xp:40"],
+    "options": [{"text": "Schade."}]
+  },
+  "leer": {
+    "text": "Der Linienrichter hält jetzt den Mund. Man merkt ihm an, wie lange er das nicht durfte.",
+    "options": [{"text": "Ruh dich aus."}]
+  }
+}

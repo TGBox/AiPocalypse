@@ -1,0 +1,39 @@
+{
+  "_start": [
+    {"if": ["abgepfiffen"], "to": "aus"},
+    {"if": ["stadion_weiter"], "to": "weiter"},
+    {"if": [], "to": "start"}
+  ],
+  "start": {
+    "text": "Eine Frau mit Mütze und Klemmbrett tritt gegen eine Eckfahne. Die Eckfahne sagt nichts, sie war ihr Onkel. „Du!“, ruft sie. „Neu? Zwei Beine? Du spielst!“",
+    "options": [
+      {"text": "Wie lautet die Taktik?", "to": "taktik"},
+      {"text": "Willst du nicht, dass es endlich aufhört?", "to": "ende"},
+      {"text": "Hast du etwas zu essen?", "do": ["trade:stadionkiosk"]},
+      {"text": "Ich überlege noch."}
+    ]
+  },
+  "taktik": {
+    "text": "„Hinten dicht, vorne tot.“ Sie zeigt auf das Klemmbrett. Es sind elf Kreuze darauf. „Das sind keine Positionen, das sind wirklich Kreuze.“ Dann wirft sie dir ein Trikot zu. Es ist noch warm.",
+    "do": ["flag:trikot", "item:wundspray:2"],
+    "options": [{"text": "Danke, Trainerin."}],
+    "alt": [
+      {
+        "if": ["trikot"],
+        "text": "„Hinten dicht, vorne tot“, wiederholt sie. „Was gibt es da nicht zu verstehen?“"
+      }
+    ]
+  },
+  "ende": {
+    "text": "Sie schaut lange auf das Feld. „Meine Großmutter ist hier geboren, meine Mutter ist hier beerdigt, elf Meter vor dem Tor“, sagt sie. „Ich habe noch nie eine Straße überquert. Was machen die Leute denn draußen, den ganzen Tag, ohne Gegner?“",
+    "options": [{"text": "Sie suchen sich einen."}, {"text": "Sie essen zu Abend.", "do": ["karma:1"]}]
+  },
+  "aus": {
+    "text": "Kreszentia steht am Ausgang, einen Fuß draußen. „Es ist größer als gedacht“, sagt sie. „Wer verteidigt das alles?“",
+    "options": [{"text": "Niemand. Das ist das Schöne."}]
+  },
+  "weiter": {
+    "text": "„Kapitän!“, brüllt Kreszentia. „Wo ist deine Binde? Ach so. Eingewachsen. Gut.“",
+    "options": [{"text": "Hast du etwas zu essen?", "do": ["trade:stadionkiosk"]}, {"text": "Hinten dicht."}]
+  }
+}

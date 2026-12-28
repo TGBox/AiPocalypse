@@ -618,6 +618,16 @@
       "text": "Im Theater Ulm wird jetzt gelacht. In der ersten Woche fielen neunundzwanzig Kiefer herunter. Die Sammelstelle ist an der Garderobe."
     },
     {
+      "if": ["abgepfiffen"],
+      "art": "river",
+      "text": "Die Spieler aus dem Donaustadion gingen heim. Sie mussten sich erst eines suchen. Sonntags treffen sie sich am Fluss und schauen einem Ball hinterher, bis er weg ist."
+    },
+    {
+      "if": ["stadion_weiter"],
+      "art": "tower",
+      "text": "Im Donaustadion wird noch gespielt. Du bist in der zweiundvierzigmillionsten Minute gefallen. Man hat dich an die Eckfahne gestellt, mit Blick aufs Tor."
+    },
+    {
       "if": ["!geht_weiter", "!ende_stelle"],
       "art": "hero",
       "text": "Und du? Du bekamst einen Teller Suppe und ein Bett, das eigentlich nicht existiert. Auf dem Kreuz, das sie für dich geschnitzt hatten, trocknet jetzt Wäsche. Im Buch steht neben der Zweihundert, mit Bleistift: „plus eins“."
@@ -864,7 +874,19 @@
       "lines": ["Bleib da stehen. Ich hab das Stück gesehen. Ich weiß, wie der zweite Akt ausgeht."]
     },
     {"if": ["stueck_komoedie"], "lines": ["Mach das noch mal mit der Banane!"]},
-    {"if": ["!gespielt"], "lines": ["Im Theater suchen sie einen neuen Tod. Der alte hat es übertrieben."]}
+    {"if": ["!gespielt"], "lines": ["Im Theater suchen sie einen neuen Tod. Der alte hat es übertrieben."]},
+    {
+      "if": ["!abgepfiffen", "!stadion_weiter"],
+      "lines": ["Mein Opa spielt noch im Donaustadion. Linke Eckfahne."]
+    },
+    {
+      "if": ["abgepfiffen"],
+      "lines": ["Hast du es gehört? Einen Pfiff. Und dann haben im Osten alle geweint."]
+    },
+    {
+      "if": ["stadion_weiter"],
+      "lines": ["Kapitän! Darf ich mal die Binde anfassen? Oh. Die ist angewachsen."]
+    }
   ],
   "talks": [
     {
@@ -1187,6 +1209,12 @@
       "a": "intendantin",
       "b": "abgang",
       "lines": ["Und jetzt dasselbe noch einmal, aber mit Reue!", "Ich bin schon tot, Leonore.", "Eben!"]
+    },
+    {
+      "map": "stadion",
+      "a": "spieler",
+      "b": "trainerin",
+      "lines": ["Trainerin, ich hab nur noch ein Bein.", "Dann bist du jetzt Linksfuß."]
     }
   ]
 }

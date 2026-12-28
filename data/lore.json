@@ -1213,5 +1213,42 @@
     "group": "danach",
     "title": "Der Weltuntergang, 28.000. Vorstellung",
     "text": "Am neunten Tag lief im Theater ein Stück über das Ende der Welt. In der Pause ging draußen die Welt unter. Das Publikum kam zurück, setzte sich und wartete auf den zweiten Akt.\n\nEr kam nicht, denn die Souffleuse war mit dem Textbuch geflohen. Also haben die Schauspieler gespielt, was sie durch das Fenster sahen. Seitdem wird das Stück jeden Abend länger. Das Publikum ist geblieben. Es ist sehr still und applaudiert nur bei Wind."
+  },
+  "p_schiri": {
+    "group": "leute",
+    "place": "Donaustadion",
+    "notes": [
+      {
+        "text": "Leitet seit 2071 dasselbe Spiel. Er darf es nur mit einem Pfiff beenden und hat keine Pfeife. Aufgeben darf er auch nicht, er hat ein Update."
+      },
+      {
+        "if": ["abgepfiffen"],
+        "text": "Hat abgepfiffen. Seitdem steht er am Mittelkreis und weiß nicht, wohin mit den Armen."
+      }
+    ],
+    "title": "SCHIRI 2000"
+  },
+  "p_toni": {
+    "group": "leute",
+    "place": "Donaustadion",
+    "notes": [
+      {"text": "Nimmt Wetten auf ein Spiel an, das nicht endet. Ein perfektes Geschäft, bis jemand gewinnt."}
+    ],
+    "title": "Toto-Toni"
+  },
+  "p_trainerin": {
+    "group": "leute",
+    "place": "Donaustadion",
+    "notes": [
+      {
+        "text": "Trainiert die Spatzen in dritter Generation. Ihre Großmutter wurde in der 88. Minute eingewechselt."
+      }
+    ],
+    "title": "Trainerin Kreszentia"
+  },
+  "nachspielzeit": {
+    "group": "danach",
+    "title": "Nachspielzeit",
+    "text": "Am neunten Tag stand es im Donaustadion null zu null. In der 90. Minute verschluckte der Linienrichter vor Schreck die Pfeife. Der Schiedsrichter war ein Automat und konnte ohne Pfiff nicht aufhören. Also ging es weiter.\n\nDie Spieler bekamen Kinder, zwischen zwei Ecken. Die Kinder wurden eingewechselt. Wer verletzt ist, wird ausgetauscht, wer tot ist, bleibt als Eckfahne. Es steht immer noch null zu null, aber beide Seiten sagen, sie seien näher dran."
   }
 }

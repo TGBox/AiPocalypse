@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.242.0
+
+- 2026-12-28 (0e905c9): feat(maps): add the stadium and a match that has been going on since 2071
+
 ## SemVer v0.241.0
 
-- 2026-12-28 (8dd70d3): feat(maps): add the theatre, where the hero has to play Death
+- 2026-12-28 (39d9e7b): feat(maps): add the theatre, where the hero has to play Death
 
 ## SemVer v0.240.0
 

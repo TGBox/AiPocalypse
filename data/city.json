@@ -62,6 +62,14 @@
       "entry": "city",
       "open": true,
       "text": "Hier geht jeden Abend die Welt unter, sonntags zweimal. Ausverkauft."
+    },
+    "stadion": {
+      "name": "Donaustadion",
+      "at": [805, 238],
+      "map": "stadion",
+      "entry": "city",
+      "open": true,
+      "text": "Null zu null. Es bleibt spannend, seit 2071."
     }
   },
   "stollen_exit": [430, 120],
