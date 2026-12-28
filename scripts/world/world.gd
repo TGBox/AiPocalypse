@@ -278,6 +278,15 @@ func occupied() -> Array[Vector2i]:
 	return out
 
 
+## Cells the hero cannot walk through. Companions make room.
+func in_the_way() -> Array[Vector2i]:
+	var out: Array[Vector2i] = []
+	for unit: Unit in units:
+		if unit.alive() and unit.side != Unit.Team.PARTY:
+			out.append(unit.cell)
+	return out
+
+
 func unit_at(cell: Vector2i) -> Unit:
 	var body: Unit = null
 	for unit: Unit in units:
@@ -983,7 +992,7 @@ func _go_and_use(cell: Vector2i, run: bool) -> void:
 			hero.face(cell)
 			use_object(object)
 	else:
-		await walk(map.path(hero.cell, cell, occupied()), run)
+		await walk(map.path(hero.cell, cell, in_the_way()), run)
 
 
 func _meet(unit: Unit) -> void:
@@ -991,17 +1000,17 @@ func _meet(unit: Unit) -> void:
 		_search_body(unit)
 	elif unit.side == Unit.Team.HOSTILE:
 		_attack_from_peace(unit)
-	elif unit.dialog != "":
+	elif unit.dialog != "" and not justice.refuses_to_chat(unit):
 		unit.face(hero.cell)
 		start_dialog(unit.dialog, unit.name, unit.look, {})
-	elif not unit.barks.is_empty():
+	elif unit.dialog == "" and not unit.barks.is_empty():
 		floats.add(unit, _remark(unit))
 
 
 func walk_beside(cell: Vector2i, run: bool) -> bool:
 	if HexGrid.distance(hero.cell, cell) <= 1:
 		return true
-	var route: Array[Vector2i] = map.path_beside(hero.cell, cell, occupied())
+	var route: Array[Vector2i] = map.path_beside(hero.cell, cell, in_the_way())
 	if route.is_empty():
 		say(Language.t("Da kommst du nicht hin."))
 		return false
@@ -1019,9 +1028,10 @@ func walk(route: Array[Vector2i], run: bool) -> bool:
 	view.wandering = false
 	var duration: float = RUN_TIME if run and not sneaking else WALK_TIME
 	for cell: Vector2i in route:
-		if cell in occupied():
+		if cell in in_the_way():
 			break
 		_open_if_door(cell)
+		_change_places(cell)
 		await _glide(hero, cell, duration)
 		state.cell = hero.cell
 		if not view.wandering: # Whoever looks around while walking keeps the view.
@@ -1042,6 +1052,13 @@ func walk(route: Array[Vector2i], run: bool) -> bool:
 		mode = Mode.WALKING
 	mode = Mode.EXPLORE
 	return hero.cell == route[route.size() - 1]
+
+
+## Whoever of the party stands on this cell takes the one the hero is leaving.
+func _change_places(cell: Vector2i) -> void:
+	var friend: Unit = unit_at(cell)
+	if friend != null and friend != hero and friend.alive():
+		_glide(friend, hero.cell, WALK_TIME)
 
 
 func _companions_follow() -> void:
@@ -1146,7 +1163,7 @@ func _try_lock(object: Dictionary) -> bool:
 	var lock: Dictionary = object["lock"]
 	var skill_name: String = Language.t(Rules.SKILLS[lock["skill"]]["name"])
 	if lock.has("key") and state.count(lock["key"]) > 0:
-		say(Language.t("%s: Es piept freundlich. Offen.") % object["name"])
+		say((Language.t("%s: Der Schlüssel passt. Offen.") if lock["skill"] == "locks" else Language.t("%s: Es piept freundlich. Offen.")) % object["name"])
 		_open_object(object)
 		return true
 	if justice.keeps_off(object):

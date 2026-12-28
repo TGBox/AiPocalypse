@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.208.1
+
+- 2026-12-28 (7682e25): fix(world): let companions change places with the hero instead of blocking narrow rooms
+
 ## SemVer v0.208.0
 
-- 2026-12-28 (5258cec): docs(i18n): use the same place names in every English text
+- 2026-12-28 (d10cf76): docs(i18n): use the same place names in every English text
 - 2026-12-28 (e752970): feat(story): add rumours and endings about the people who died
 
 ## SemVer v0.207.0
