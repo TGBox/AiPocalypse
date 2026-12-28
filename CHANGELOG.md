@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.178.0
+
+- 2026-12-28 (f3aabd4): feat(ui): Kompass, Tasten und mittlere Maustaste drehen die Kamera
+
 ## SemVer v0.177.0
 
-- 2026-12-28 (5ba497a): feat(world): Karte lÃ¤sst sich in vier Richtungen drehen
+- 2026-12-28 (db45d00): feat(world): Karte lÃ¤sst sich in vier Richtungen drehen
 
 ## SemVer v0.176.0
 

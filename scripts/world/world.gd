@@ -19,6 +19,8 @@ const VICTIM_STANDING: int = -12
 ## Killing these is no loss to anybody.
 const OUTLAWS: Array[String] = ["blaese", "rosi", "eberhard"]
 const EDGE: float = 5.0
+## Way of the mouse with the middle button held that turns the camera by a quarter.
+const TURN_DRAG: float = 110.0
 const EARSHOT: int = 12
 const TALK_PAUSE: float = 3.0
 const RUMOR_CHANCE: float = 0.4
@@ -46,6 +48,7 @@ var combat_hud: CombatHud = null
 var level_notice: LevelNotice = LevelNotice.new()
 var chapter_card: ChapterCard = ChapterCard.new()
 var tracker: QuestTracker = null
+var compass: Compass = Compass.new()
 ## The backpack next to the picture. Only visible on wide screens.
 var side_pack: SidePack = SidePack.new()
 
@@ -56,6 +59,7 @@ var _speaker_look: Dictionary = {}
 var _dialog_object: Dictionary = {}
 var _redirect: Vector2i = Vector2i(-1, -1)
 var _hover: Vector2i = Vector2i(-1, -1)
+var _dragged: float = 0.0
 var _city: TravelMap = null
 var _city_target: String = ""
 var _watched: int = -1
@@ -85,6 +89,8 @@ func _ready() -> void:
 	combat_hud = CombatHud.new(view)
 	combat_hud.focused.connect(func(unit: Unit) -> void: view.center_on(Vector2(unit.cell)))
 	floats.add_sibling(combat_hud)
+	combat_hud.add_sibling(compass)
+	compass.turned.connect(_turn_camera)
 	combat_hud.add_sibling(level_notice)
 	combat_hud.add_sibling(chapter_card)
 	tracker = QuestTracker.new(view)
@@ -105,7 +111,7 @@ func _ready() -> void:
 ## A wide window has room for the backpack on the right. Everything else stays left of it.
 func _arrange() -> void:
 	var side: float = WideLayout.side_width(size.x)
-	for part: Control in [view, bar, windows, dialog_panel, floats, combat_hud, level_notice, chapter_card, tracker]:
+	for part: Control in [view, bar, windows, dialog_panel, floats, combat_hud, level_notice, chapter_card, tracker, compass]:
 		part.offset_right = -side
 	side_pack.visible = side > 0.0
 	side_pack.position = Vector2(size.x - side, 0)
@@ -703,6 +709,13 @@ func _unhandled_input(event: InputEvent) -> void:
 			click(cell, event.double_click or event.shift_pressed)
 		elif event.button_index == MOUSE_BUTTON_RIGHT:
 			_right_click(cell, event.position)
+		elif event.button_index == MOUSE_BUTTON_MIDDLE:
+			_dragged = 0.0
+	elif event is InputEventMouseMotion and event.button_mask & MOUSE_BUTTON_MASK_MIDDLE:
+		_dragged += event.relative.x
+		if absf(_dragged) > TURN_DRAG:
+			_turn_camera(signi(int(_dragged)))
+			_dragged = 0.0
 	elif event is InputEventKey and event.pressed and not event.echo:
 		_key((event as InputEventKey).keycode)
 
@@ -713,9 +726,21 @@ func _key(code: Key) -> void:
 		KEY_ESCAPE: "menu", KEY_SPACE: "weapon", KEY_F: "mode", KEY_Q: "swap", KEY_L: "reload",
 		KEY_ENTER: "end_turn", KEY_KP_ENTER: "end_turn", KEY_F6: "quicksave", KEY_F7: "quickload", KEY_HOME: "center",
 		KEY_TAB: "next_enemy", KEY_F1: "help", KEY_T: "track", KEY_W: "walls",
+		KEY_Y: "turn_left", KEY_X: "turn_right",
 	}
 	if actions.has(code):
 		_on_action(actions[code])
+
+
+## Looks at everything from another side. Possible at any time, even while somebody walks.
+func _turn_camera(quarters: int) -> void:
+	if state == null or mode in [Mode.CITY, Mode.WINDOW]:
+		return
+	view.rotate_view(quarters)
+	view.route.clear()
+	_hover = Vector2i(-1, -1)
+	compass.queue_redraw()
+	AudioManager.play("click")
 
 
 func click(cell: Vector2i, run: bool = false) -> void:
@@ -1066,6 +1091,9 @@ func _state_changed() -> void:
 
 
 func _on_action(action: String) -> void:
+	if action in ["turn_left", "turn_right"]:
+		_turn_camera(-1 if action == "turn_left" else 1)
+		return
 	if not mode in [Mode.EXPLORE, Mode.COMBAT]:
 		return
 	if battle != null:
