@@ -33,11 +33,12 @@
       "text": "Rosis Beute. Zuunterst liegt das Trinkgeld von sehr vielen Leuten, die es nicht geben wollten.",
       "loot": {"pfandbon": 38, "muni_naegel": 20, "most": 1},
       "lock": {
-        "skill": "mechanics",
+        "skill": "locks",
         "min": 55,
         "text": "Die Kasse verlangt einen Storno. Rosi hat schon einmal jemanden storniert."
       },
-      "karma": -1
+      "karma": -1,
+      "owner": "rosi"
     },
     {
       "id": "wuehltisch",
@@ -45,7 +46,8 @@
       "prop": "chest",
       "name": "Wühltisch",
       "text": "Handschuhe, zwei zum Preis von einem. In manchen steckt noch was.",
-      "loot": {"pfandbon": 4, "wundspray": 1}
+      "loot": {"pfandbon": 4, "wundspray": 1},
+      "owner": "rosi"
     },
     {
       "id": "tuer_apotheke",
@@ -54,7 +56,7 @@
       "name": "Löwen-Apotheke",
       "text": "„Notdienst.“ Die Klingel ist mit dem Finger durchgedrückt. Der Finger ist noch dran, der Rest hat aufgegeben.",
       "lock": {
-        "skill": "mechanics",
+        "skill": "locks",
         "min": 40,
         "text": "Von innen verriegelt. Jemand wollte hier wirklich nicht gestört werden."
       }
@@ -75,7 +77,7 @@
       "name": "Giftschrank",
       "text": "„Nur für besondere Kundschaft.“ Es gab offenbar viel davon.",
       "loot": {"wundspray": 2, "most": 1, "pfandbon": 9},
-      "lock": {"skill": "mechanics", "min": 55, "text": "Drei Riegel und ein Totenkopf. Der Totenkopf ist echt."}
+      "lock": {"skill": "locks", "min": 55, "text": "Drei Riegel und ein Totenkopf. Der Totenkopf ist echt."}
     },
     {
       "id": "geiger",
@@ -149,7 +151,7 @@
       "text": "Von innen zerkratzt. Man sollte sich merken, wo man seine Kinder abstellt.",
       "loot": {"pfandbon": 17, "muni_schrot": 4, "akku": 2},
       "lock": {
-        "skill": "mechanics",
+        "skill": "locks",
         "min": 45,
         "text": "Der Schlüssel steckt. Leider in jemandem, den du nicht kennst."
       }

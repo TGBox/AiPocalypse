@@ -57,7 +57,8 @@
       "prop": "locker",
       "name": "Archivschrank „Lebenserwartung“",
       "text": "Der einzige Schrank im Raum, der mehrfach geöffnet wurde. Von innen.",
-      "loot": {"afa_tabelle": 1, "pfandbon": 22, "akku": 3}
+      "loot": {"afa_tabelle": 1, "pfandbon": 22, "akku": 3},
+      "lock": {"skill": "locks", "min": 55, "text": "Innen sind mehr Kratzer als außen."}
     },
     {
       "id": "terminal2",

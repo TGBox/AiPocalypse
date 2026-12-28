@@ -156,7 +156,12 @@
       "prop": "locker",
       "name": "Personalarchiv, Buchstabe L",
       "text": "Dreitausend Akten. Die meisten enden im selben Monat. Eine endet vor zwei Jahren.",
-      "loot": {"akte_lina": 1, "pfandbon": 12}
+      "loot": {"akte_lina": 1, "pfandbon": 12},
+      "lock": {
+        "skill": "locks",
+        "min": 40,
+        "text": "„Vertraulich.“ Alle, vor denen es geheim gehalten wurde, stehen drin. Unter Abgänge."
+      }
     },
     {
       "id": "kopierer",
@@ -173,7 +178,7 @@
       "text": "Ein Tresor hinter einem Bild vom Tresor.",
       "loot": {"pfandbon": 90, "akku": 6, "muni_schrot": 8, "buch_waffen": 1},
       "lock": {
-        "skill": "mechanics",
+        "skill": "locks",
         "min": 65,
         "text": "Vierzehnstellig. Jeder Vorstand kannte eine Ziffer, und keiner traute den anderen."
       }
@@ -184,7 +189,12 @@
       "prop": "desk",
       "name": "Vorzimmer",
       "text": "„Bin kurz weg.“ Der Zettel liegt unter einer Hand. Kurz war sie wirklich weg.",
-      "loot": {"kaffee": 2, "wundspray": 3}
+      "loot": {"kaffee": 2, "wundspray": 3},
+      "lock": {
+        "skill": "locks",
+        "min": 30,
+        "text": "Eine Schublade mit Schloss. Der Schlüssel ist an einer Kette, die Kette an einem Hals, der Hals nicht mehr hier."
+      }
     }
   ],
   "units": [

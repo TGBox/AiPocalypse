@@ -126,7 +126,7 @@
       "name": "Briefkasten",
       "text": "Nächste Leerung: 14.10.2071. Der Schlitz ist mit einer Hand verstopft. Sie hält einen Liebesbrief. Man hat ihn nicht losgelassen.",
       "loot": {"pfandbon": 5, "muni_klammern": 10},
-      "lock": {"skill": "mechanics", "min": 45, "text": "Die Hand hält von innen fest."},
+      "lock": {"skill": "locks", "min": 45, "text": "Die Hand hält von innen fest."},
       "lore": "umfrage"
     },
     {
@@ -161,11 +161,12 @@
       "text": "Beweisstücke aus siebzig Jahren. Neunzig Prozent davon sind Zähne. Alle beschriftet.",
       "loot": {"muni_klammern": 24, "wundspray": 1, "pfandbon": 14},
       "lock": {
-        "skill": "mechanics",
+        "skill": "locks",
         "min": 50,
         "text": "Ein Vorhängeschloss. Daran hängt noch die Hand des letzten Einbrechers, als Beweisstück."
       },
-      "karma": -2
+      "karma": -2,
+      "owner": "rau"
     },
     {
       "id": "fahndung",
@@ -189,7 +190,8 @@
       "name": "Kühltheke",
       "text": "Rote, Leberkäse, Schinken. Alles hat einen Namen, und es ist der einer Wurst. Du bist kurz gerührt.",
       "loot": {"rotewurst": 2},
-      "karma": -2
+      "karma": -2,
+      "owner": "zwerger"
     },
     {
       "id": "schild_fischer",

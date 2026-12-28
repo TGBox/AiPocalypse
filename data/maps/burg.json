@@ -28,7 +28,14 @@
       "prop": "locker",
       "name": "Aktenschrank",
       "text": "Das Totenbuch der Burg, 2071 bis heute. Der Band von heute ist schon aufgeschlagen.",
-      "loot": {"pfandbon": 12, "kaffee": 1}
+      "loot": {"pfandbon": 12, "kaffee": 1},
+      "owner": "schaeuffele",
+      "karma": -1,
+      "lock": {
+        "skill": "locks",
+        "min": 30,
+        "text": "Ein Schreibtischschloss. Es schützt die Toten vor der Neugier und die Kaffeedose vor Maier."
+      }
     },
     {
       "id": "tuer_pumpe",

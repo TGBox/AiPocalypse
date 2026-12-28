@@ -31,8 +31,9 @@
       "name": "Opferstock",
       "text": "„Batterien, Goldzähne, Kleingeld.“ Es klappert. Das meiste sind keine Batterien.",
       "loot": {"akku": 5, "pfandbon": 14},
-      "lock": {"skill": "mechanics", "min": 55, "text": "Drei Schlösser und ein strafender Schädel obendrauf."},
-      "karma": -3
+      "lock": {"skill": "locks", "min": 55, "text": "Drei Schlösser und ein strafender Schädel obendrauf."},
+      "karma": -3,
+      "owner": "ohm"
     },
     {
       "id": "chorgestuehl",

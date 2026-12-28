@@ -40,7 +40,7 @@
       "name": "Notfallkiste",
       "text": "Plombe von 2070. Der Notfall war pünktlich, der Schlüssel nicht. Er hängt am Skelett daneben, um den Hals. Falscher Schlüssel.",
       "loot": {"besen": 1, "muni_klammern": 16, "vesper": 2, "muni_naegel": 12},
-      "lock": {"skill": "mechanics", "min": 35, "text": "Das Schloss klemmt, aus Prinzip."}
+      "lock": {"skill": "locks", "min": 35, "text": "Das Schloss klemmt, aus Prinzip."}
     },
     {
       "id": "ausgang",

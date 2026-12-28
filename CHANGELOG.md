@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.204.0
+
+- 2026-12-28 (f24a1d3): feat(maps): lock doors, chests and cupboards that nobody would leave open
+
 ## SemVer v0.203.0
 
-- 2026-12-28 (9c1baf9): feat(world): let people see thefts and killings, flee, help or ask for damages
+- 2026-12-28 (b7dab4b): feat(world): let people see thefts and killings, flee, help or ask for damages
 
 ## SemVer v0.202.0
 

@@ -74,7 +74,9 @@
       "prop": "locker",
       "name": "Plattenschrank",
       "text": "Dreitausend Schlager. In jedem zweiten stirbt jemand an der Liebe. Die Leute hatten damals Zeit für so etwas.",
-      "loot": {"kaffee": 1, "akku": 3, "vesper": 1}
+      "loot": {"kaffee": 1, "akku": 3, "vesper": 1},
+      "owner": "rolf",
+      "karma": -1
     },
     {
       "id": "leitstellentuer",
@@ -96,7 +98,12 @@
       "prop": "chest",
       "name": "Kiste „Nicht abgeholt“",
       "text": "Schuhe, Brillen und eine Trompete. In der Trompete steckt noch ein halbes Solo.",
-      "loot": {"pfandbon": 24, "muni_klammern": 20, "muni_schrot": 4, "wundspray": 2}
+      "loot": {"pfandbon": 24, "muni_klammern": 20, "muni_schrot": 4, "wundspray": 2},
+      "lock": {
+        "skill": "locks",
+        "min": 50,
+        "text": "Ein Schloss ohne Schlüsselloch, dann doch mit. Das Loch ist neu und hat Zahnabdrücke."
+      }
     },
     {
       "id": "hoerer",

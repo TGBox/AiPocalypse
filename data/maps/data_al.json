@@ -75,7 +75,13 @@
       "name": "Medizinschrank",
       "text": "Alles beschriftet. „Gegen Schmerz“, „Gegen Fieber“, „Gegen Onkel Dieter“.",
       "loot": {"wundspray": 3, "pflaster": 2},
-      "karma": -2
+      "karma": -2,
+      "owner": "cem",
+      "lock": {
+        "skill": "locks",
+        "min": 45,
+        "text": "Kindersicher. Erwachsene haben bisher auch nicht überzeugt."
+      }
     },
     {
       "id": "schale",
@@ -106,7 +112,9 @@
       "prop": "locker",
       "name": "Teeküche",
       "text": "„Wer den letzten Kaffee nimmt, kocht neuen.“ Eine Unterschriftenliste von 2071. Alle haben sich daran gehalten.",
-      "loot": {"kaffee": 2, "vesper": 1}
+      "loot": {"kaffee": 2, "vesper": 1},
+      "owner": "wurster",
+      "karma": -1
     },
     {
       "id": "alter_rechner",

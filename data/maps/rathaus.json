@@ -39,7 +39,7 @@
       "prop": "door",
       "name": "Tür zum Archiv",
       "text": "„Zutritt nur für Mitarbeiter und Erben.“ Drinnen raschelt es. Es sind vermutlich die Erben.",
-      "lock": {"skill": "mechanics", "min": 50, "text": "Verschlossen. Von innen, was dich nachdenklich macht."}
+      "lock": {"skill": "locks", "min": 50, "text": "Verschlossen. Von innen, was dich nachdenklich macht."}
     },
     {
       "id": "registratur",
