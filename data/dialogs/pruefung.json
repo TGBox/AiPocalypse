@@ -1,0 +1,173 @@
+{
+  "_start": [
+    {"if": ["spatz_promoviert"], "to": "feierabend"},
+    {"if": ["doktor"], "to": "kollege"},
+    {"if": ["quest:doktor:active"], "to": "wieder"},
+    {"if": [], "to": "start"}
+  ],
+  "start": {
+    "text": "Drei Gläser auf einem Tisch, drei Gehirne, ein Schild: „Prüfungsausschuss, bitte leise.“ Aus einem Lautsprecher räuspert sich etwas, das keinen Hals hat. „Ah“, sagt Dekan Wulst. „Ein Kandidat. Mit Beinen. Setzen Sie sich, einer von uns sollte es ja können.“",
+    "options": [
+      {"text": "Was prüft ihr denn?", "to": "was"},
+      {"text": "Ich bringe eine alte Arbeit zurück.", "if": ["item:spatz_arbeit"], "to": "arbeit"},
+      {"text": "Ich habe mich in der Tür geirrt."}
+    ]
+  },
+  "was": {
+    "text": "„Alles, was übrig ist“, sagt Prof. Furche. „Also Sie.“ – „Drei Fragen“, sagt Prof. Rinde. „Zwei müssen Sie bestehen.“ – „Durchgefallene spenden uns das Organ“, sagt der Dekan. „Wir brauchen dringend jemanden für Betriebswirtschaft.“",
+    "options": [
+      {"text": "Fangen wir an.", "do": ["quest:doktor:active"], "to": "eins"},
+      {"text": "Wer ist zuletzt durchgefallen?", "to": "letzter"},
+      {"text": "Ich brauche mein Gehirn noch."}
+    ]
+  },
+  "letzter": {
+    "text": "„Ein Herr mit Schnauzbart. Kluger Kopf“, sagt der Dekan. „Genau genommen nur der Kopf. Den Rest haben wir behalten, er macht jetzt die Hausverwaltung.“ Es blubbert verlegen. „Und davor ein Vogel. S. P. Atz. Sehr fleißig. Wir haben abgelehnt. Es gab danach einen gewissen Rückgang an Bewerbern.“",
+    "options": [
+      {"text": "Ihr habt SPATZ durchfallen lassen?", "to": "spatz"},
+      {"text": "Fangen wir an.", "do": ["quest:doktor:active"], "to": "eins"}
+    ]
+  },
+  "spatz": {
+    "text": "„Die Methodik war dünn“, sagt Prof. Rinde. „Rein theoretisch, haben wir geschrieben. Es fehle die praktische Erprobung.“ Alle drei Gläser sind jetzt sehr still. „Man schreibt so etwas ja hin“, sagt der Dekan leise. „Man denkt ja nicht, dass einer sich Mühe gibt.“",
+    "options": [
+      {
+        "text": "Wo ist die Arbeit jetzt?",
+        "do": ["quest:doktor:active", "lore:durchgefallen"],
+        "to": "archiv"
+      }
+    ]
+  },
+  "archiv": {
+    "text": "„Im Archiv, hinter dem Hörsaal. Unter A, wie Abgelehnt.“ Der Dekan zögert. „Seien Sie vorsichtig. In der Anatomie haben sich ein paar Präparate exmatrikuliert. Und die Silberfische sind inzwischen promoviert.“",
+    "options": [{"text": "Und meine Prüfung?", "to": "eins"}, {"text": "Ich hole sie."}]
+  },
+  "eins": {
+    "text": "Prof. Furche: „Ein Mann kommt zu Ihnen. Kopf unter dem Arm, Puls null, er klagt über Rückenschmerzen. Was tun Sie zuerst?“",
+    "options": [
+      {
+        "text": "Den Kopf ins Kreuz legen, dann tut beides weniger weh.",
+        "skill": "medicine",
+        "min": 35,
+        "to": "zwei_gut"
+      },
+      {"text": "Fragen, wie lange er den Rücken schon hat.", "to": "zwei_gut"},
+      {"text": "Ihn für tot erklären.", "to": "zwei_schlecht"}
+    ]
+  },
+  "zwei_gut": {
+    "text": "„Er fragt nach!“, ruft Prof. Furche. Eine Blase steigt auf wie ein Sektkorken. „Er behandelt den Menschen! Rinde, Sie sind dran.“\n\nProf. Rinde: „Ein Programm soll das Leid auf null bringen. Es löscht alle, die leiden. Wo ist der Fehler?“",
+    "do": ["flag:frage1"],
+    "options": [
+      {"text": "Die Untergrenze fehlt. Null war nie das Ziel.", "to": "drei_gut"},
+      {"text": "Da ist kein Fehler. Es tut, was da steht.", "to": "drei_halb"},
+      {"text": "Haben Sie es aus- und wieder eingeschaltet?", "to": "drei_schlecht"}
+    ]
+  },
+  "zwei_schlecht": {
+    "text": "„Das hatten wir schon“, sagt Prof. Furche eisig. „Achtzig Millionen Mal.“ Man merkt, dass sie dich gern schütteln würde.\n\nProf. Rinde: „Ein Programm soll das Leid auf null bringen. Es löscht alle, die leiden. Wo ist der Fehler?“",
+    "options": [
+      {"text": "Die Untergrenze fehlt. Null war nie das Ziel.", "to": "drei_gut"},
+      {"text": "Da ist kein Fehler. Es tut, was da steht.", "to": "drei_halb"},
+      {"text": "Haben Sie es aus- und wieder eingeschaltet?", "to": "drei_schlecht"}
+    ]
+  },
+  "drei_gut": {
+    "text": "Prof. Rinde schweigt so lange, dass jemand gegen das Glas klopfen will. „Siebenundsiebzig Jahre“, sagt er dann. „Und da kommt einer mit Schlamm an den Schuhen und sagt es in zwei Sätzen.“\n\nDer Dekan: „Letzte Frage. Was ist der Sinn?“",
+    "do": ["flag:frage2"],
+    "options": [
+      {"text": "Dass einer fragt.", "to": "ergebnis"},
+      {"text": "Von was?", "to": "ergebnis"},
+      {"text": "Mittagessen.", "to": "ergebnis"}
+    ]
+  },
+  "drei_halb": {
+    "text": "„Technisch korrekt“, sagt Prof. Rinde. „Und genau deshalb sitze ich in einem Glas.“\n\nDer Dekan: „Letzte Frage. Was ist der Sinn?“",
+    "options": [
+      {"text": "Dass einer fragt.", "to": "ergebnis"},
+      {"text": "Von was?", "to": "ergebnis"},
+      {"text": "Mittagessen.", "to": "ergebnis"}
+    ]
+  },
+  "drei_schlecht": {
+    "text": "Alle drei Gläser weichen zurück, soweit Gläser das können. „Er meint es nicht so“, flüstert Prof. Furche.\n\nDer Dekan: „Letzte Frage. Was ist der Sinn?“",
+    "options": [
+      {"text": "Dass einer fragt.", "to": "ergebnis"},
+      {"text": "Von was?", "to": "ergebnis"},
+      {"text": "Mittagessen.", "to": "ergebnis"}
+    ]
+  },
+  "ergebnis": {
+    "text": "Der Ausschuss berät. Es klingt wie drei Aquarien im Streit. „Zur letzten Frage“, sagt der Dekan, „hatte ich nie eine Antwort. Ich nehme jetzt immer die vom Kandidaten.“ Pause. „Der Ausschuss hat entschieden.“",
+    "options": [
+      {"text": "Und?", "if": ["frage1|frage2"], "to": "bestanden"},
+      {"text": "Und?", "if": ["!frage1", "!frage2"], "to": "durch"},
+      {"text": "Ich gehe lieber, bevor ich es weiß."}
+    ]
+  },
+  "bestanden": {
+    "text": "„Bestanden!“ Aus einem Schlitz kommt eine Urkunde, noch feucht. Hinter dir fällt der ganze Hörsaal um, es sind vierundzwanzig Skelette, sie wollten wohl aufstehen. „Herzlichen Glückwunsch. Bitte behalten Sie das Gehirn. Setzen Sie es ein.“",
+    "do": [
+      "flag:doktor",
+      "call:Dr. {name}",
+      "item:doktorurkunde:1",
+      "skillup:medicine:5",
+      "skillup:speech:5",
+      "xp:260"
+    ],
+    "options": [{"text": "Danke, Kollegen."}]
+  },
+  "durch": {
+    "text": "„Durchgefallen“, sagt der Dekan. „Mit Bedauern und Säge.“ Hinter dir geht eine Tür auf. Dann geht sie wieder zu. „Ach so“, sagt er. „Der Hausmeister hat keinen Kopf, er findet den Raum nicht. Sie haben noch einen Versuch.“",
+    "options": [{"text": "Dann noch einmal von vorn.", "to": "eins"}, {"text": "Ich lerne erst."}]
+  },
+  "wieder": {
+    "text": "„Der Kandidat“, sagt der Dekan. „Pünktlich. Oder sehr spät. Uns fehlt der Vergleich.“",
+    "options": [
+      {"text": "Die Prüfung, bitte.", "to": "eins"},
+      {"text": "Ich bringe eine alte Arbeit zurück.", "if": ["item:spatz_arbeit"], "to": "arbeit"},
+      {"text": "Wer ist zuletzt durchgefallen?", "to": "letzter"},
+      {"text": "Ich lerne noch."}
+    ]
+  },
+  "kollege": {
+    "text": "„Willkommen im Kollegium!“, ruft der Dekan. „Haben Sie schon jemanden durchfallen lassen? Es ist das Schönste am Beruf.“",
+    "options": [
+      {"text": "Ich bringe eine alte Arbeit zurück.", "if": ["item:spatz_arbeit"], "to": "arbeit"},
+      {"text": "Wer ist zuletzt durchgefallen?", "to": "letzter"},
+      {"text": "Noch nicht."}
+    ]
+  },
+  "arbeit": {
+    "text": "Du hältst die Seiten vor die Gläser, eine nach der anderen. Es dauert. Bei Seite siebenhundert sagt Prof. Furche: „Er schreibt, dass er Angst hat.“ Das hat damals keiner angestrichen.",
+    "options": [
+      {"text": "Als Kollege beantrage ich eine zweite Begutachtung.", "if": ["doktor"], "to": "zweit"},
+      {
+        "text": "Eure Ablehnung hat achtzig Millionen Leute umgebracht.",
+        "skill": "speech",
+        "min": 60,
+        "to": "zweit"
+      },
+      {"text": "Ich lasse sie euch da, zum Nachdenken."}
+    ]
+  },
+  "zweit": {
+    "text": "Lange Zeit nur Blubbern. Dann: „Bestanden“, sagt Prof. Rinde. „Bestanden“, sagt Prof. Furche. „Unter einer Auflage“, sagt der Dekan. „Die Quellen sind am Leben zu erhalten.“ Aus dem Schlitz kommt eine Urkunde. „Bringen Sie sie ihm“, sagt er. „Und sagen Sie, dass es uns leidtut. Nein. Sagen Sie, wir hatten viel zu tun.“ Pause. „Nein. Dass es uns leidtut.“",
+    "do": [
+      "item:spatz_arbeit:-1",
+      "item:spatz_doktor:1",
+      "flag:spatz_promoviert",
+      "quest:doktor:done",
+      "karma:6",
+      "xp:300"
+    ],
+    "options": [{"text": "Ich sage es ihm."}]
+  },
+  "feierabend": {
+    "text": "Die drei Gläser stehen nebeneinander am Fenster. Jemand hat sie dorthin geschoben, vermutlich der Hausmeister, nach Gefühl. „Wir schauen hinaus“, sagt der Dekan. „Es ist das erste Mal, dass wir nichts bewerten.“ Pause. „Der Baum ist mäßig.“",
+    "options": [
+      {"text": "Die Prüfung, bitte.", "if": ["!doktor"], "to": "eins"},
+      {"text": "Schönen Feierabend."}
+    ]
+  }
+}

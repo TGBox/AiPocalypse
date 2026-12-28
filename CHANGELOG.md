@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.243.0
+
+- 2026-12-28 (4286bde): feat(maps): add the university, an oral exam and a second opinion for SPATZ
+
 ## SemVer v0.242.0
 
-- 2026-12-28 (0e905c9): feat(maps): add the stadium and a match that has been going on since 2071
+- 2026-12-28 (b7feb48): feat(maps): add the stadium and a match that has been going on since 2071
 
 ## SemVer v0.241.0
 

@@ -2963,5 +2963,96 @@
       "SPATZ, SPATZ, SPATZ! … Warum gucken Sie so? Das ist unser Verein!",
       "Auswärts sterben wir immer. Daheim nur knapp."
     ]
+  },
+  "dekan": {
+    "name": "Dekan Prof. Wulst",
+    "hp": 20,
+    "ap": 5,
+    "skill": 10,
+    "weapon": "fists",
+    "xp": 5,
+    "perception": 6,
+    "evasion": 0,
+    "look": {"kind": "brain", "color": "#d8a0a0"},
+    "dialog": "pruefung",
+    "barks": ["Ich denke, also bin ich. Mehr geht im Moment nicht.", "Wer hat an meinem Schlauch geraucht?"]
+  },
+  "beisitzerin": {
+    "name": "Prof. Furche, Medizin",
+    "hp": 20,
+    "ap": 5,
+    "skill": 10,
+    "weapon": "fists",
+    "xp": 5,
+    "perception": 6,
+    "evasion": 0,
+    "look": {"kind": "brain", "color": "#c8a8b0"},
+    "dialog": "pruefung",
+    "barks": ["Ich vermisse Hände. Weniger zum Arbeiten. Zum Zeigen."]
+  },
+  "beisitzer": {
+    "name": "Prof. Rinde, Informatik",
+    "hp": 20,
+    "ap": 5,
+    "skill": 10,
+    "weapon": "fists",
+    "xp": 5,
+    "perception": 6,
+    "evasion": 0,
+    "look": {"kind": "brain", "color": "#b8b0a0"},
+    "dialog": "pruefung",
+    "barks": ["Haben Sie mich schon einmal aus- und wieder eingeschaltet? Bitte nicht."]
+  },
+  "dauerstudent": {
+    "name": "Kevin, 154. Semester",
+    "hp": 24,
+    "ap": 7,
+    "skill": 25,
+    "weapon": "fists",
+    "xp": 0,
+    "perception": 6,
+    "evasion": 6,
+    "look": {
+      "kind": "person",
+      "coat": "#4a6a5a",
+      "hat": "",
+      "skin": "#e2b594",
+      "hair": "#c08a3a",
+      "hairdo": "long",
+      "beard": "long",
+      "wear": "zipper",
+      "build": 0.9
+    },
+    "dialog": "dauerstudent",
+    "loot": {"kaffee": 1},
+    "barks": [
+      "Nächstes Semester melde ich mich an.",
+      "Ich hab nur noch eine Klausur offen. Die Uni wartet auf mich, ich spür das."
+    ]
+  },
+  "praeparat": {
+    "name": "Präparat, entlaufen",
+    "hp": 44,
+    "ap": 8,
+    "skill": 54,
+    "weapon": "skalpell",
+    "xp": 48,
+    "perception": 6,
+    "evasion": 6,
+    "look": {
+      "kind": "person",
+      "coat": "#cfd4cc",
+      "hat": "",
+      "skin": "#b8c0a8",
+      "hair": "#8a8a7a",
+      "hairdo": "bald",
+      "mark": "stitches",
+      "wear": "coat",
+      "build": 0.95
+    },
+    "loot": {"wundspray": 1},
+    "mute": true,
+    "outlaw": true,
+    "barks": ["*zeigt höflich auf die eigene Naht*", "*hält ein Schild hoch: „Bitte nicht anmalen“*"]
   }
 }

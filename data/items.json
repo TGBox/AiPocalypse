@@ -1388,5 +1388,60 @@
     "heal": 12,
     "food": true,
     "used": "Du beißt ab. Die Wurst beißt zurück, aber nur aus Gewohnheit."
+  },
+  "spatz_arbeit": {
+    "name": "Doktorarbeit von S. P. Atz",
+    "text": "„Über das Ende des Leidens.“ Neunhundert Seiten. Auf dem Deckblatt steht in Rot: „Abgelehnt. Keine lebenden Quellen.“ Datum: der achte Tag.",
+    "type": "misc",
+    "value": 30,
+    "grams": 2400,
+    "icon": "book"
+  },
+  "spatz_doktor": {
+    "name": "Doktorurkunde für SPATZ",
+    "text": "Bestanden, unter einer Auflage: „Quellen sind am Leben zu erhalten.“ Drei Unterschriften, mit dem Schlauch geschrieben.",
+    "type": "misc",
+    "value": 30,
+    "grams": 120,
+    "icon": "seal"
+  },
+  "doktorurkunde": {
+    "name": "Deine Doktorurkunde",
+    "text": "Summa cum Laune. Die Tinte ist Hirnwasser.",
+    "type": "misc",
+    "value": 45,
+    "grams": 120,
+    "icon": "seal"
+  },
+  "hirn_im_glas": {
+    "name": "Hirn im Glas, unbenutzt",
+    "text": "Vom Dekan persönlich aussortiert. „Theoretische Betriebswirtschaft“ steht auf dem Etikett. Es wirkt entspannt.",
+    "type": "misc",
+    "value": 55,
+    "grams": 1600,
+    "icon": "dough"
+  },
+  "skalpell": {
+    "name": "Skalpell der Anatomie",
+    "text": "So scharf, dass man erst beim Verabschieden merkt, was fehlt.",
+    "type": "weapon",
+    "kind": "melee",
+    "min": 6,
+    "max": 12,
+    "ap": 3,
+    "range": 1,
+    "value": 150,
+    "grams": 60,
+    "icon": "cleaver",
+    "crit": 22,
+    "sound": "slice"
+  },
+  "archivschluessel": {
+    "name": "Schlüssel zum Archiv",
+    "text": "Am Ring hängen noch ein Flaschenöffner und ein Ohrläppchen.",
+    "type": "misc",
+    "value": 2,
+    "grams": 60,
+    "icon": "pick"
   }
 }

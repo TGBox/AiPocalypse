@@ -1693,5 +1693,42 @@
         "text": "SCHIRI 2000 ist kaputt. Niemand kann das Spiel mehr beenden. Beide Mannschaften haben den Anstoß wiederholt."
       }
     ]
+  },
+  "doktor": {
+    "title": "Mündliche Prüfung",
+    "notes": [
+      {
+        "text": "In der Universität am Oberen Eselsberg tagt noch immer der Prüfungsausschuss: drei Gehirne in Gläsern. Sie haben 2071 eine Doktorarbeit abgelehnt. Der Kandidat hieß S. P. Atz."
+      },
+      {
+        "if": ["spatz_promoviert"],
+        "text": "SPATZ hat bestanden, mit einer Auflage. Jemand müsste ihm die Urkunde bringen."
+      }
+    ],
+    "steps": [
+      {
+        "text": "Besteh die mündliche Prüfung bei Dekan Wulst in der Universität. Zwei von drei Gehirnen müssen nicken, sinngemäß.",
+        "done": "doktor|spatz_promoviert",
+        "at": {"map": "uni", "unit": "dekan"}
+      },
+      {
+        "text": "Such im Archiv der Universität die abgelehnte Arbeit von S. P. Atz. Im Archiv lebt etwas zwischen den Regalen.",
+        "done": "item:spatz_arbeit|spatz_promoviert",
+        "at": {"map": "uni", "object": "schrank_a"}
+      },
+      {
+        "text": "Leg dem Prüfungsausschuss die Arbeit von S. P. Atz noch einmal vor.",
+        "done": "spatz_promoviert",
+        "at": {"map": "uni", "unit": "dekan"},
+        "if": ["item:spatz_arbeit"]
+      }
+    ],
+    "outcomes": [
+      {
+        "if": ["dekan_tot"],
+        "state": "failed",
+        "text": "Dekan Wulst ist tot. Er war der Letzte, der noch jemanden durchfallen lassen konnte. An der Universität haben seitdem alle bestanden, es ist nur keiner da."
+      }
+    ]
   }
 }

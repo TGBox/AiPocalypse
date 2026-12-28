@@ -70,6 +70,14 @@
       "entry": "region",
       "open": true,
       "text": "Ein Dorf mit Kirche, Rathaus und Tankstelle. Nur die Kirche wird nicht mehr ausgeraubt."
+    },
+    "uni": {
+      "name": "Universität, Oberer Eselsberg",
+      "at": [285, 135],
+      "map": "uni",
+      "entry": "region",
+      "open": true,
+      "text": "Die Forschung geht weiter. Sie hat nur keine Hände mehr."
     }
   },
   "woods": [

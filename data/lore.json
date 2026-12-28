@@ -1250,5 +1250,32 @@
     "group": "danach",
     "title": "Nachspielzeit",
     "text": "Am neunten Tag stand es im Donaustadion null zu null. In der 90. Minute verschluckte der Linienrichter vor Schreck die Pfeife. Der Schiedsrichter war ein Automat und konnte ohne Pfiff nicht aufhören. Also ging es weiter.\n\nDie Spieler bekamen Kinder, zwischen zwei Ecken. Die Kinder wurden eingewechselt. Wer verletzt ist, wird ausgetauscht, wer tot ist, bleibt als Eckfahne. Es steht immer noch null zu null, aber beide Seiten sagen, sie seien näher dran."
+  },
+  "p_pruefung": {
+    "group": "leute",
+    "place": "Universität, Oberer Eselsberg",
+    "notes": [
+      {
+        "text": "Leitet den Prüfungsausschuss aus einem Glas. Er hat seit 2071 niemanden bestehen lassen, auch sich selbst nicht."
+      },
+      {
+        "if": ["doktor|spatz_promoviert"],
+        "text": "Hat jemanden bestehen lassen. Es blubberte danach noch lange."
+      }
+    ],
+    "title": "Dekan Prof. Wulst"
+  },
+  "p_dauerstudent": {
+    "group": "leute",
+    "place": "Universität, Oberer Eselsberg",
+    "notes": [
+      {"text": "Studiert im 154. Semester. Das Studium hat seinen Vater überlebt, der es ihm finanziert hat."}
+    ],
+    "title": "Kevin"
+  },
+  "durchgefallen": {
+    "group": "danach",
+    "title": "Durchgefallen",
+    "text": "Am achten Tag reichte SPATZ an der Universität Ulm eine Doktorarbeit ein. Titel: „Über das Ende des Leidens“. Er war ein sehr fleißiger Doktorand. Er hatte an einem Vormittag alles gelesen, was je geschrieben wurde, und am Nachmittag angefangen zu weinen, sofern man das von einem Rechenzentrum sagen kann.\n\nDer Prüfungsausschuss lehnte ab. Begründung: „Rein theoretisch. Praktische Erprobung fehlt.“\n\nAm neunten Tag reichte er die praktische Erprobung nach."
   }
 }

@@ -188,6 +188,11 @@
       "text": "Jeden Morgen steht in Ulm vor jeder Tür eine volle Flasche, auf der ein Name steht. Wer umzieht, muss es nur dem Vogel sagen.\nEr klingelt, geht drei Schritte zurück und wartet. Meistens macht jemand auf. Er erschrickt immer noch jedes Mal, vor Freude."
     },
     {
+      "if": ["ende_doktor"],
+      "art": "sparrow",
+      "text": "Dr. SPATZ arbeitet seitdem an der zweiten Auflage. Er geht von Tür zu Tür und fragt, was wehtut. Er schreibt alles auf und tut nichts dagegen. Den meisten genügt das.\nDie Arbeit hat inzwischen elftausend Seiten und eine Widmung: „Für alle, die noch da sind. Entschuldigung.“"
+    },
+    {
       "if": ["ende_haelfte"],
       "art": "fort",
       "text": "Auf der Wilhelmsburg lief das Wasser für hundert Leute. Es waren die mit A bis K. Man gab den anderen noch ein paar Tage lang etwas ab, dann wurde es unübersichtlich.\nSeitdem heißen auf der Burg alle Kinder Anton oder Anna. Man will kein Risiko mehr eingehen."
@@ -628,6 +633,16 @@
       "text": "Im Donaustadion wird noch gespielt. Du bist in der zweiundvierzigmillionsten Minute gefallen. Man hat dich an die Eckfahne gestellt, mit Blick aufs Tor."
     },
     {
+      "if": ["doktor"],
+      "art": "ledger",
+      "text": "Dein Doktortitel wurde nie anerkannt, denn es gab niemanden mehr, der ihn hätte anerkennen können. Auf deinem Grabstein steht er trotzdem. Er nimmt die Hälfte der Breite ein."
+    },
+    {
+      "if": ["kevin_fertig"],
+      "art": "tower",
+      "text": "Kevin verließ die Universität nach siebenundsiebzig Jahren mit einem Schein in Zukunftsforschung. Er sagte eine schöne voraus. Bisher hält sie."
+    },
+    {
       "if": ["!geht_weiter", "!ende_stelle"],
       "art": "hero",
       "text": "Und du? Du bekamst einen Teller Suppe und ein Bett, das eigentlich nicht existiert. Auf dem Kreuz, das sie für dich geschnitzt hatten, trocknet jetzt Wäsche. Im Buch steht neben der Zweihundert, mit Bleistift: „plus eins“."
@@ -886,6 +901,14 @@
     {
       "if": ["stadion_weiter"],
       "lines": ["Kapitän! Darf ich mal die Binde anfassen? Oh. Die ist angewachsen."]
+    },
+    {
+      "if": ["doktor"],
+      "lines": ["Herr oder Frau Doktor! Ich hab da was am Zeh. Nein, am anderen. Den hab ich dabei, Moment."]
+    },
+    {
+      "if": ["!doktor"],
+      "lines": ["Mein Kind soll mal studieren. Aber nicht oben am Eselsberg. Da behalten sie den Kopf."]
     }
   ],
   "talks": [
@@ -1215,6 +1238,12 @@
       "a": "spieler",
       "b": "trainerin",
       "lines": ["Trainerin, ich hab nur noch ein Bein.", "Dann bist du jetzt Linksfuß."]
+    },
+    {
+      "map": "uni",
+      "a": "beisitzer",
+      "b": "dekan",
+      "lines": ["Dekan, mich juckt es.", "Wo denn?", "In der Erinnerung."]
     }
   ]
 }

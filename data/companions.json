@@ -42,7 +42,8 @@
       "altheim": "Ein Dorf mit einer Schranke. Endlich jemand, der weiß, wie man wohnt.",
       "brotmuseum": "Vierzig Jahre ein Brot anschauen. Ich hätte wenigstens Marmelade danebengestellt.",
       "theater": "Vierzig Zuschauer und keiner redet. So stelle ich mir Nachbarn vor.",
-      "stadion": "Zwanzigtausend Plätze und nur neunzehn Leute. Endlich ein Stadion, in dem ich es aushalte."
+      "stadion": "Zwanzigtausend Plätze und nur neunzehn Leute. Endlich ein Stadion, in dem ich es aushalte.",
+      "uni": "Drei Gehirne auf einem Tisch, und sie streiten sich trotzdem, wer oben sitzt."
     },
     "warn": "Ich sag’s einmal: So geh ich nicht mehr lang mit.",
     "leave": "Ich geh zurück an mein Tor. Da weiß ich wenigstens, vor wem ich zusperre.",
@@ -123,7 +124,8 @@
       "altheim": "Neunzehn Lümmel und keiner sitzt gerade. Gib mir zehn Minuten und einen Schemel.",
       "brotmuseum": "Eine Schlange ohne Ende und vorn gibt es nichts. Das ist kein Museum, das ist eine Religion.",
       "theater": "Zu meiner Zeit hat man im Theater wenigstens gehustet.",
-      "stadion": "Siebenundsiebzig Jahre rennen und kein Tor. Meine Ehe war kürzer und genauso."
+      "stadion": "Siebenundsiebzig Jahre rennen und kein Tor. Meine Ehe war kürzer und genauso.",
+      "uni": "Studiert und in Essig eingelegt. Bei uns hieß das Gurke."
     },
     "warn": "Kind, ich bin zu alt, um mich zu ärgern. Also ärger mich nicht.",
     "leave": "Ich hab schon mal einen stehen lassen. Das geht ganz leicht. Man dreht sich nur nicht um.",
@@ -179,7 +181,8 @@
       "altheim": "Hier wollte ich einmal klingeln. Eine Frau hat gerufen. Ich habe mir die Hände gewaschen und bin gegangen.",
       "brotmuseum": "Oskar stand auf meiner Liste. Ich habe ihn liegen lassen. Er hatte so lange gewartet.",
       "theater": "Darf ich mich setzen? Ich wollte schon immer irgendwo sitzen, wo mich keiner fürchtet.",
-      "stadion": "Hier hat nie einer Zeit zum Sterben. Ich wurde vom Platz gestellt."
+      "stadion": "Hier hat nie einer Zeit zum Sterben. Ich wurde vom Platz gestellt.",
+      "uni": "Der Junge auf der Treppe steht seit siebenundsiebzig Jahren auf meiner Liste. Unter „kommt gleich“."
     },
     "warn": "Ich habe schon einmal gekündigt. Es war gar nicht so schwer.",
     "leave": "Hiermit kündige ich. Erneut. Man bekommt Übung.",
@@ -307,7 +310,8 @@
       "altheim": "An der Tankstelle nimmt man Blut ab, ohne Termin. Das ist sehr niederschwellig. Zu niederschwellig.",
       "brotmuseum": "Vierzehn Fälle von Unterernährung und einer von Oskar. Bitte, können wir hier helfen?",
       "theater": "Ich habe bei vierzig Personen den Puls gesucht. Danach habe ich leise mitgeklatscht.",
-      "stadion": "Bitte dehnt euch vorher. Und nehmt die Säge aus dem Sanitätskasten."
+      "stadion": "Bitte dehnt euch vorher. Und nehmt die Säge aus dem Sanitätskasten.",
+      "uni": "In der Anatomie winkt jemand. Es ist nur eine Hand. Ich habe zurückgewinkt."
     },
     "warn": "Ich mache mir Sorgen. Nicht um mich. Setzen Sie sich bitte einmal kurz hin.",
     "leave": "Ich glaube, ich helfe Ihnen gerade nicht. Ich warte in Neu-Ulm, bis Sie wieder Sie sind. Der Termin bleibt offen.",
@@ -358,7 +362,8 @@
       "altheim": "Selbstbedienung. Bei uns in Florida hätten sie wenigstens gefragt, ob ich eine Kundenkarte habe.",
       "brotmuseum": "In Florida ist das Brot auch aus Gips. Nur sagt es dir da keiner.",
       "theater": "Reihe sieben, Platz vier lacht über meine Witze. Endlich jemand.",
-      "stadion": "In Florida wäre hier wenigstens Werbung dazwischen."
+      "stadion": "In Florida wäre hier wenigstens Werbung dazwischen.",
+      "uni": "Die haben Rechner aus Gehirn. Lokal, ohne Netz. Ehrlich, das ist sauberer als mein Setup."
     },
     "warn": "Ich bin aus Florida, ich halte viel aus. Aber du gibst dir gerade Mühe.",
     "leave": "Ich gehe zurück. Ich habe schon einmal siebenundsiebzig Jahre gewartet, ich kann das.",

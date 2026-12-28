@@ -189,7 +189,7 @@ func test_talks_happen_between_people_on_the_same_map() -> bool:
 
 
 func test_every_ending_has_its_slide() -> bool:
-	for ending: String in ["amt", "afa", "urlaub", "stecker", "gewalt", "stelle", "beschluss", "anruf", "retoure", "flaschen", "haelfte"]:
+	for ending: String in ["amt", "afa", "urlaub", "stecker", "gewalt", "stelle", "beschluss", "anruf", "retoure", "flaschen", "haelfte", "doktor"]:
 		var state: GameState = GameState.create(Content.load_file("heroes")["heroes"][0])
 		state.flags["ende_" + ending] = true
 		var known: bool = false

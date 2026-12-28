@@ -11,6 +11,7 @@
   "passiert": {
     "text": "„Der Doktor hat gesagt, er nimmt nur das Schlechte heraus. Als er fertig war, war das hier der gute Teil.“ Er seufzt eine Blase. „Der Rest von mir läuft noch herum. Er arbeitet. Er hat Karriere gemacht.“",
     "options": [
+      {"text": "Wo war das?", "to": "uni"},
       {"text": "Dich an der Nase kratzen?", "do": ["karma:2", "xp:40"], "to": "kratzen"},
       {"text": "Hast du etwas gesehen?", "to": "gesehen"}
     ]
@@ -24,6 +25,13 @@
     "options": [
       {"text": "Dich an der Nase kratzen?", "do": ["karma:2", "xp:40"], "to": "kratzen"},
       {"text": "Gute Nacht."}
+    ]
+  },
+  "uni": {
+    "text": "„In der Universität, oben am Eselsberg. Mündliche Prüfung. Ich wurde gefragt, was der Sinn ist, und habe gesagt: Rückgrat.“ Er schaut nach unten, wo nichts ist. „Seitdem macht mein Rückgrat dort die Flure.“",
+    "options": [
+      {"text": "Ich grüße ihn von dir.", "do": ["flag:kopf_uni"]},
+      {"text": "Dich an der Nase kratzen?", "do": ["karma:2", "xp:40"], "to": "kratzen"}
     ]
   }
 }
