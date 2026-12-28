@@ -991,5 +991,15 @@
     "icon": "book",
     "crit": 5,
     "sound": "punch"
+  },
+  "buch_funk": {
+    "name": "„Funken für Schweigsame“",
+    "text": "Zweihundert Seiten, die meisten leer. Elektronik +6 beim Lesen.",
+    "type": "aid",
+    "value": 70,
+    "grams": 500,
+    "icon": "book",
+    "effect": "skillup:electronics:6",
+    "used": "Du liest. Rauschen ist demnach nur jemand, der noch überlegt."
   }
 }

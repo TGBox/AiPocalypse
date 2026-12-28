@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.160.0
+
+- 2026-12-28 (02cfe53): feat(content): Rolf Regen und die Leitstelle des Abholdienstes
+
 ## SemVer v0.159.0
 
-- 2026-12-28 (3f4b8ad): feat(world): Sendemast mit Flugwarnlicht
+- 2026-12-28 (3da7b93): feat(world): Sendemast mit Flugwarnlicht
 
 ## SemVer v0.158.0
 

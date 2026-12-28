@@ -1943,5 +1943,47 @@
     "armor": {"block": 1, "absorb": 15},
     "look": {"kind": "silverfish", "color": "#8f9aa6"},
     "barks": ["*raschelt in einem Kapitel*", "*verdaut hörbar ein Vorwort*"]
+  },
+  "rolf": {
+    "name": "Rolf Regen, Wetter",
+    "hp": 30,
+    "ap": 6,
+    "skill": 36,
+    "weapon": "fists",
+    "xp": 0,
+    "look": {
+      "kind": "person",
+      "coat": "#3f6a7a",
+      "hat": "",
+      "skin": "#d8a982",
+      "hair": "#c9a35a",
+      "glasses": true,
+      "hairdo": "curls",
+      "wear": "tie"
+    },
+    "dialog": "rolf",
+    "barks": [
+      "Und nun das Wetter: Es ist welches.",
+      "Aus Südwest ziehen Kränze auf. Zum Abend hin vereinzelt Drohnen."
+    ]
+  },
+  "leitstelle": {
+    "name": "Die Leitstelle",
+    "hp": 85,
+    "ap": 8,
+    "skill": 60,
+    "weapon": "formularwerfer",
+    "xp": 130,
+    "machine": true,
+    "perception": 8,
+    "evasion": 4,
+    "armor": {"block": 3, "absorb": 30},
+    "look": {"kind": "desk", "color": "#6f7f6a"},
+    "dialog": "leitstelle",
+    "loot": {"akku": 6, "schrott": 2, "pfandbon": 30},
+    "barks": [
+      "Leitstelle Abholdienst. Bitte bleiben Sie liegen.",
+      "Wagen neun, da bewegt sich noch einer. Wagen neun, bitte Geduld."
+    ]
   }
 }
