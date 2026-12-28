@@ -88,7 +88,7 @@ func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), Color(0.02, 0.02, 0.02))
 	draw_set_transform(_stage.position)
 	draw_rect(FRAME.grow(6), Color(0.20, 0.16, 0.11))
-	draw_string(UiKit.body_font(), Vector2(940, 706), "Klick: weiter   Esc: überspringen", HORIZONTAL_ALIGNMENT_RIGHT, 320, 16, Color(0.45, 0.40, 0.30))
+	draw_string(UiKit.body_font(), Vector2(940, 706), Language.t("Klick: weiter   Esc: überspringen"), HORIZONTAL_ALIGNMENT_RIGHT, 320, 16, Color(0.45, 0.40, 0.30))
 
 
 func _draw_picture() -> void:

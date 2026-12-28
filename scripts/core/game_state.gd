@@ -320,11 +320,11 @@ func consume(id: String) -> String:
 	var parts: PackedStringArray = PackedStringArray([str(data.get("used", ""))])
 	if data.has("heal"):
 		if int(hero["hp"]) >= max_hp() and injuries.is_empty() and not data.has("effect"):
-			return "Du bist kerngesund. Den Doktor wird das traurig machen."
+			return Language.t("Du bist kerngesund. Den Doktor wird das traurig machen.")
 		var amount: int = heal(healing(id))
-		parts.append("+%d TP." % amount)
+		parts.append(Language.t("+%d TP.") % amount)
 		if not data.get("food", false) and not injuries.is_empty():
-			parts.append("%s ist wieder zu gebrauchen." % {"arms": "Der Arm", "legs": "Das Bein", "head": "Die Sicht"}[injuries.pop_back()])
+			parts.append(Language.t("%s ist wieder zu gebrauchen.") % {"arms": Language.t("Der Arm"), "legs": Language.t("Das Bein"), "head": Language.t("Die Sicht")}[injuries.pop_back()])
 	add_item(id, -1)
 	if data.has("effect"):
 		var message: String = apply(str(data["effect"]))
@@ -420,13 +420,13 @@ func apply(effect: String) -> String:
 			flags.erase(part[1])
 		"xp":
 			var leveled: bool = gain_xp(int(part[1]))
-			var line: String = "Du erhältst %s Erfahrungspunkte." % part[1]
-			return line + (" Stufe %d erreicht!" % level() if leveled else "")
+			var line: String = Language.t("Du erhältst %s Erfahrungspunkte.") % part[1]
+			return line + (Language.t(" Stufe %d erreicht!") % level() if leveled else "")
 		"item":
 			return _apply_item(part[1], int(part[2]) if part.size() > 2 else 1)
 		"karma":
 			karma += int(part[1])
-			return "Dein Leumund %s." % ("steigt" if int(part[1]) > 0 else "sinkt")
+			return Language.t("Dein Leumund steigt.") if int(part[1]) > 0 else Language.t("Dein Leumund sinkt.")
 		"rep":
 			return change_standing(part[1], int(part[2]))
 		"add":
@@ -435,37 +435,37 @@ func apply(effect: String) -> String:
 			Company.shift(self, part[1], int(part[2]))
 		"water":
 			water_bonus += int(part[1])
-			return "Das Wasser der Burg reicht %s Tage länger." % part[1]
+			return Language.t("Das Wasser der Burg reicht %s Tage länger.") % part[1]
 		"quest":
 			return set_quest(part[1], part[2])
 		"lore":
 			if learn(part[1]):
-				return "Neu in der Chronik: %s." % Content.lore(part[1])["title"]
+				return Language.t("Neu in der Chronik: %s.") % Content.lore(part[1])["title"]
 		"place":
 			if not part[1] in known_places:
 				known_places.append(part[1])
-				return "Neuer Ort auf der Karte: %s." % Content.place(part[1])["name"]
+				return Language.t("Neuer Ort auf der Karte: %s.") % Content.place(part[1])["name"]
 		"heal":
 			heal(max_hp() if part[1] == "full" else int(part[1]))
 			if part[1] == "full":
 				injuries.clear()
-			return "Du fühlst dich besser."
+			return Language.t("Du fühlst dich besser.")
 		"hurt":
 			hero["hp"] = maxi(1, int(hero["hp"]) - int(part[1]))
-			return "Du verlierst %s Trefferpunkte." % part[1]
+			return Language.t("Du verlierst %s Trefferpunkte.") % part[1]
 		"rewind":
 			minutes = maxi(START_MINUTE, minutes - int(part[1]) * 60)
-			return "Es ist auf einmal %s Stunden früher." % part[1]
+			return Language.t("Es ist auf einmal %s Stunden früher.") % part[1]
 		"skillup":
 			hero["trained"][part[1]] = int(hero["trained"].get(part[1], 0)) + int(part[2])
-			return "%s +%s." % [Rules.SKILLS[part[1]]["name"], part[2]]
+			return "%s +%s." % [Language.t(Rules.SKILLS[part[1]]["name"]), part[2]]
 	return ""
 
 
 func _apply_item(id: String, amount: int) -> String:
 	add_item(id, amount)
 	var name: String = str(Content.item(id).get("name", id))
-	var prefix: String = "Erhalten" if amount > 0 else "Abgegeben"
+	var prefix: String = Language.t("Erhalten") if amount > 0 else Language.t("Abgegeben")
 	return "%s: %s%s." % [prefix, name, "" if absi(amount) == 1 else " × %d" % absi(amount)]
 
 
@@ -484,12 +484,12 @@ func set_quest(id: String, new_state: String) -> String:
 	var title: String = str(Content.quest(id).get("title", id))
 	match new_state:
 		"done":
-			return "Mission erledigt: %s." % title
+			return Language.t("Mission erledigt: %s.") % title
 		"failed":
-			return "Mission gescheitert: %s." % title
+			return Language.t("Mission gescheitert: %s.") % title
 		"active":
-			return "Neue Mission: %s." % title
-	return "Mission aktualisiert: %s." % title
+			return Language.t("Neue Mission: %s.") % title
+	return Language.t("Mission aktualisiert: %s.") % title
 
 
 ## Latest matching note of a quest, chosen by its conditions.
@@ -546,8 +546,8 @@ func change_standing(faction: String, amount: int) -> String:
 	_shift(faction, amount)
 	_shift(rival, -roundi(amount / 2.0))
 	return "%s: %s (%s). %s: %s." % [
-		Content.faction(faction)["short"], "Ansehen steigt" if amount > 0 else "Ansehen sinkt", standing_title(faction).to_lower(),
-		Content.faction(rival)["short"], "verärgert" if amount > 0 else "schadenfroh",
+		Content.faction(faction)["short"], Language.t("Ansehen steigt") if amount > 0 else Language.t("Ansehen sinkt"), standing_title(faction).to_lower(),
+		Content.faction(rival)["short"], Language.t("verärgert") if amount > 0 else Language.t("schadenfroh"),
 	]
 
 
@@ -602,7 +602,7 @@ func day() -> int:
 
 func clock_text() -> String:
 	var of_day: int = minutes % MINUTES_PER_DAY
-	return "Tag %d, %02d:%02d" % [day(), floori(of_day / 60.0), of_day % 60]
+	return Language.t("Tag %d, %02d:%02d") % [day(), floori(of_day / 60.0), of_day % 60]
 
 
 func hour() -> int:

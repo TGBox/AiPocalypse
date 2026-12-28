@@ -19,15 +19,15 @@ const KEYS: Array[Array] = [
 
 
 func _init() -> void:
-	super("Steuerung", Vector2(1000, 640))
+	super(Language.t("Steuerung"), Vector2(1000, 640))
 	var column: VBoxContainer = add_monitor(content)
 	for group: Array in KEYS:
-		column.add_child(UiKit.headline(group[0], 24))
+		column.add_child(UiKit.headline(Language.t(group[0]), 24))
 		for entry: Array in group[1]:
 			var line: HBoxContainer = UiKit.row(12)
-			var key: Label = UiKit.label(entry[0], 22, UiKit.AMBER)
+			var key: Label = UiKit.label(Language.t(entry[0]), 22, UiKit.AMBER)
 			key.custom_minimum_size.x = 300
 			line.add_child(key)
-			line.add_child(UiKit.wrapped(entry[1], 22))
+			line.add_child(UiKit.wrapped(Language.t(entry[1]), 22))
 			column.add_child(line)
-	content.add_child(UiKit.wrapped("Wer weglaufen will, läuft über den Kartenrand. Wer liegen bleibt, wird durchsucht.", 21, UiKit.PAPER))
+	content.add_child(UiKit.wrapped(Language.t("Wer weglaufen will, läuft über den Kartenrand. Wer liegen bleibt, wird durchsucht."), 21, UiKit.PAPER))

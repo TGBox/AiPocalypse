@@ -21,9 +21,9 @@ func _init() -> void:
 	offset_left = offset_right - AREA.x
 	offset_bottom = -InterfaceBar.BAR_HEIGHT - 8
 	offset_top = offset_bottom - AREA.y
-	_add_button("Y", -1, Vector2(0, 16), "Kamera nach links drehen (Y)")
-	_add_button("X", 1, Vector2(116, 16), "Kamera nach rechts drehen (X)")
-	_home = UiKit.key_button("Zur Figur", "H", func() -> void: home_requested.emit(), "Kamera zurück zu dir")
+	_add_button("Y", -1, Vector2(0, 16), Language.t("Kamera nach links drehen (Y)"))
+	_add_button("X", 1, Vector2(116, 16), Language.t("Kamera nach rechts drehen (X)"))
+	_home = UiKit.key_button(Language.t("Zur Figur"), "H", func() -> void: home_requested.emit(), Language.t("Kamera zurück zu dir"))
 	_home.position = Vector2(0, -HOME_HEIGHT - 6)
 	_home.size = Vector2(AREA.x, HOME_HEIGHT)
 	_home.visible = false

@@ -79,7 +79,7 @@ func _footer() -> HBoxContainer:
 	if _tall:
 		_load_meter.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		return footer
-	var tip: Label = UiKit.label("Doppelklick: anlegen oder benutzen", 19, Color(0.70, 0.64, 0.50))
+	var tip: Label = UiKit.label(Language.t("Doppelklick: anlegen oder benutzen"), 19, Color(0.70, 0.64, 0.50))
 	tip.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	tip.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	footer.add_child(tip)
@@ -102,8 +102,8 @@ func refresh() -> void:
 	for id: String in _shelf.arrange(_state.items):
 		_list.add_child(_line(id))
 	if _list.get_child_count() == 0:
-		_list.add_child(UiKit.wrapped("Nichts davon dabei. Der Nächste, der umfällt, hat vielleicht was.", 22, UiKit.GREEN_DIM))
-	_load.text = "Last %d von %d kg    Pfandbons %d" % [_state.weight(), _state.carry_limit(), _state.count("pfandbon")]
+		_list.add_child(UiKit.wrapped(Language.t("Nichts davon dabei. Der Nächste, der umfällt, hat vielleicht was."), 22, UiKit.GREEN_DIM))
+	_load.text = Language.t("Last %d von %d kg    Pfandbons %d") % [_state.weight(), _state.carry_limit(), _state.count("pfandbon")]
 	_load_meter.set_value(_state.weight(), _state.carry_limit(), UiKit.RED if _state.overloaded() else UiKit.GREEN)
 	_show_life()
 	_show_detail()
@@ -114,26 +114,26 @@ func _show_life() -> void:
 	var life: int = int(_state.hero["hp"])
 	var full: int = _state.max_hp()
 	var color: Color = UiKit.GREEN if life * 2 > full else UiKit.AMBER if life * 4 > full else UiKit.RED
-	_life.text = "Leben %d / %d" % [life, full]
+	_life.text = Language.t("Leben %d / %d") % [life, full]
 	_life.add_theme_color_override("font_color", color)
 	_life_meter.set_value(life, full, color)
 	_life_meter.preview = 0.0
 	var data: Dictionary = Content.item(_selected)
 	if not data.has("heal") or _state.count(_selected) <= 0:
-		_life_note.text = "unverletzt" if life >= full else ""
+		_life_note.text = Language.t("unverletzt") if life >= full else ""
 		return
 	var gained: int = mini(full - life, _state.healing(_selected))
 	_life_meter.preview = float(life + gained) / full
-	_life_note.text = ("voll" if _tall else "voll, nichts zu heilen") if gained <= 0 else ("+%d" % gained if _tall else "+%d, danach %d" % [gained, life + gained])
+	_life_note.text = (Language.t("voll") if _tall else Language.t("voll, nichts zu heilen")) if gained <= 0 else ("+%d" % gained if _tall else Language.t("+%d, danach %d") % [gained, life + gained])
 
 
 func _show_slots() -> void:
 	UiKit.clear(_slots)
-	for entry: Array in [["In der Hand", "weapon"], ["Im Gürtel", "second"], ["Am Leib", "armor"]]:
+	for entry: Array in [[Language.t("In der Hand"), "weapon"], [Language.t("Im Gürtel"), "second"], [Language.t("Am Leib"), "armor"]]:
 		var id: String = str(_state.hero[entry[1]])
 		var button: Button = UiKit.button("", func() -> void:
 			if id != "" and _state.count(id) > 0:
-				_select(id), str(Content.item(id).get("name", "")) if id != "" else "Leer")
+				_select(id), str(Content.item(id).get("name", "")) if id != "" else Language.t("Leer"))
 		button.custom_minimum_size = Vector2(0, 92)
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		var caption: Label = UiKit.label(entry[0], 18, UiKit.PAPER)
@@ -179,10 +179,10 @@ func _quick_use(id: String) -> void:
 
 func _slot_note(id: String) -> String:
 	if _state.hero["weapon"] == id:
-		return "  [Hand]"
+		return Language.t("  [Hand]")
 	if _state.hero["second"] == id:
-		return "  [Gürtel]"
-	return "  [angelegt]" if _state.hero["armor"] == id else ""
+		return Language.t("  [Gürtel]")
+	return Language.t("  [angelegt]") if _state.hero["armor"] == id else ""
 
 
 func _select(id: String) -> void:
@@ -193,7 +193,7 @@ func _select(id: String) -> void:
 func _show_detail() -> void:
 	UiKit.clear(_detail)
 	if _selected == "" or _state.count(_selected) <= 0:
-		_detail.add_child(UiKit.wrapped("Wähle %s etwas aus. Alles hier hat jemandem gehört, der es nicht mehr braucht." % ("oben" if _tall else "links"), 23))
+		_detail.add_child(UiKit.wrapped(Language.t("Wähle %s etwas aus. Alles hier hat jemandem gehört, der es nicht mehr braucht.") % (Language.t("oben") if _tall else Language.t("links")), 23))
 		return
 	var data: Dictionary = Content.item(_selected)
 	var top: HBoxContainer = UiKit.row(12)
@@ -208,15 +208,15 @@ func _show_detail() -> void:
 	var buttons: HBoxContainer = UiKit.row()
 	match str(data["type"]):
 		"weapon":
-			var hand: Button = UiKit.button("In die Hand", _equip)
+			var hand: Button = UiKit.button(Language.t("In die Hand"), _equip)
 			hand.disabled = _state.hero["weapon"] == _selected
 			buttons.add_child(hand)
 		"armor":
-			buttons.add_child(UiKit.button("Ablegen" if _state.hero["armor"] == _selected else "Anlegen", _equip))
+			buttons.add_child(UiKit.button(Language.t("Ablegen") if _state.hero["armor"] == _selected else Language.t("Anlegen"), _equip))
 		"aid":
-			buttons.add_child(UiKit.button("Benutzen", func() -> void: used.emit(_selected)))
+			buttons.add_child(UiKit.button(Language.t("Benutzen"), func() -> void: used.emit(_selected)))
 	if not data.get("keep", false) and data["type"] != "money":
-		var drop: Button = UiKit.button("Wegwerfen", func() -> void: _drop())
+		var drop: Button = UiKit.button(Language.t("Wegwerfen"), func() -> void: _drop())
 		buttons.add_child(drop)
 		_drop_button = drop
 	_detail.add_child(buttons)
@@ -235,7 +235,7 @@ func _equip() -> void:
 func _drop() -> void:
 	if not _drop_asked:
 		_drop_asked = true
-		_drop_button.text = "Wirklich?"
+		_drop_button.text = Language.t("Wirklich?")
 		UiKit.light_up(_drop_button, true)
 		return
 	_state.add_item(_selected, -1)

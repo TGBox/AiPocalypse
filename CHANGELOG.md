@@ -1,8 +1,38 @@
 # Changelog
 
+## SemVer v0.196.0
+
+- 2026-12-28 (600c88b): docs: describe both languages and how to add texts
+- 2026-12-28 (8a2ed12): test(language): find missing translations, lost placeholders and translated ids
+- 2026-12-28 (bcebb92): feat(ui): switch between German and English on the title screen and in the menu
+
+## SemVer v0.195.0
+
+- 2026-12-28 (4f4d593): feat(language): translate all dialogs into English
+
+## SemVer v0.194.0
+
+- 2026-12-28 (dd1c09b): feat(language): translate places, missions and the chronicle into English
+
+## SemVer v0.193.0
+
+- 2026-12-28 (bfa81d1): feat(language): translate items, people and factions into English
+
+## SemVer v0.192.0
+
+- 2026-12-28 (1d6b645): feat(language): translate the interface and the rules into English
+
+## SemVer v0.191.0
+
+- 2026-12-28 (aae2415): refactor(world): send the messages of the running game through the language
+- 2026-12-28 (93bed61): refactor(ui): send the texts of all windows through the language
+- 2026-12-28 (b99329b): refactor(core): send the texts of rules and state through the language
+- 2026-12-28 (5d32b82): feat(language): look up texts in a table of the chosen language
+
 ## SemVer v0.190.2
 
-- 2026-12-28 (a890d45): fix(dialogs): match the skill of a check to what the hero does
+- 2026-12-28 (258858e): Merge pull request #11 from TGBox/feature/raeumliche-figuren
+- 2026-12-28 (14011b5): fix(dialogs): match the skill of a check to what the hero does
 
 ## SemVer v0.190.1
 

@@ -36,18 +36,18 @@ func _init(title: String, state: GameState, other: Dictionary, trading: bool) ->
 	_footer = UiKit.wrapped("", 20, UiKit.PAPER)
 	footer.add_child(_footer)
 	if not trading:
-		footer.add_child(UiKit.button("Alles nehmen", _take_all))
+		footer.add_child(UiKit.button(Language.t("Alles nehmen"), _take_all))
 	content.add_child(footer)
 	refresh()
 
 
 func refresh() -> void:
 	_explain(_shown)
-	_fill(_mine, "Dein Rucksack", _state.items, true)
+	_fill(_mine, Language.t("Dein Rucksack"), _state.items, true)
 	_fill(_theirs, _other_name, _other, false)
-	var text: String = "Traglast %d von %d kg." % [_state.weight(), _state.carry_limit()]
+	var text: String = Language.t("Traglast %d von %d kg.") % [_state.weight(), _state.carry_limit()]
 	if _trading:
-		text = "Du hast %d Bons, dein Gegenüber %d. Klick verkauft oder kauft ein Stück, mit Umschalt zehn. " % [_state.count("pfandbon"), int(_other.get("pfandbon", 0))] + text
+		text = Language.t("Du hast %d Bons, dein Gegenüber %d. Klick verkauft oder kauft ein Stück, mit Umschalt zehn. ") % [_state.count("pfandbon"), int(_other.get("pfandbon", 0))] + text
 	_footer.text = text
 
 
@@ -69,7 +69,7 @@ func _fill(column: VBoxContainer, title: String, items: Dictionary, mine: bool) 
 		if _trading:
 			allowed = not data.get("keep", false) or not mine
 			var price: int = _state.sell_price(id) if mine else _state.buy_price(id)
-			price_text = "%d" % price if allowed else "nie"
+			price_text = "%d" % price if allowed else Language.t("nie")
 			poor = allowed and price > (int(_other.get("pfandbon", 0)) if mine else _state.count("pfandbon"))
 		elif mine:
 			allowed = not data.get("keep", false)
@@ -84,7 +84,7 @@ func _fill(column: VBoxContainer, title: String, items: Dictionary, mine: bool) 
 		line.add_child(UiKit.label(" ", 20))
 		column.add_child(line)
 	if column.get_child_count() == 1:
-		column.add_child(UiKit.label("Nichts davon da.", 21, UiKit.GREEN_DIM))
+		column.add_child(UiKit.label(Language.t("Nichts davon da."), 21, UiKit.GREEN_DIM))
 
 
 func _price_label(text: String, poor: bool) -> Label:
@@ -99,7 +99,7 @@ func _explain(id: String) -> void:
 	_shown = id
 	UiKit.clear(_info)
 	if id == "":
-		_info.add_child(UiKit.wrapped("Fahr mit der Maus über etwas, um zu erfahren, was es kann und wem es fehlt.", 22, UiKit.AMBER))
+		_info.add_child(UiKit.wrapped(Language.t("Fahr mit der Maus über etwas, um zu erfahren, was es kann und wem es fehlt."), 22, UiKit.AMBER))
 		return
 	var data: Dictionary = Content.item(id)
 	var left: VBoxContainer = UiKit.column(2)

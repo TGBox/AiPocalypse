@@ -12,9 +12,9 @@ var _note: Label = null
 func _init(current: String, picked: Callable) -> void:
 	_picked = picked
 	add_theme_constant_override("separation", 10)
-	add_child(UiKit.label("Gegner", 22, UiKit.PAPER))
+	add_child(UiKit.label(Language.t("Gegner"), 22, UiKit.PAPER))
 	for id: String in Rules.DIFFICULTIES:
-		var button: Button = UiKit.button(str(Rules.DIFFICULTIES[id]["name"]), _choose.bind(id))
+		var button: Button = UiKit.button(Language.t(Rules.DIFFICULTIES[id]["name"]), _choose.bind(id))
 		_buttons[id] = button
 		add_child(button)
 	_note = UiKit.wrapped("", 19, UiKit.PAPER)
@@ -31,6 +31,6 @@ func _choose(id: String) -> void:
 
 func _show(id: String) -> void:
 	_chosen = id
-	_note.text = str(Rules.DIFFICULTIES[id]["text"])
+	_note.text = Language.t(Rules.DIFFICULTIES[id]["text"])
 	for key: String in _buttons:
 		UiKit.light_up(_buttons[key], key == id)

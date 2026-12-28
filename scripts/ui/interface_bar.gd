@@ -85,10 +85,10 @@ func _build_buttons() -> void:
 	grid.add_theme_constant_override("h_separation", 5)
 	grid.add_theme_constant_override("v_separation", 3)
 	for entry: Array in [
-		["Rucksack", "I", "inventory", "Ansehen, anlegen, benutzen"], ["Werte", "C", "character", "Werte und Fertigkeiten"],
-		["Missionen", "M", "quests", "Alle Missionen, wie weit sie sind und welche du verfolgst"], ["Notizen", "R", "registry", "Uhr, Rast, Begleitung, Leute und Chronik"],
-		["Schleichen", "S", "sneak", "Langsamer, leiser, schwerer zu sehen"], ["Wände", "W", "walls", "Hohe Wände flach legen, um in die Ecken zu sehen"],
-		["Kampf", "A", "combat", "Jemanden angreifen, der noch nichts ahnt"], ["Menü", "Esc", "menu", "Speichern, Laden, Lautstärke, Hilfe"],
+		[Language.t("Rucksack"), "I", "inventory", Language.t("Ansehen, anlegen, benutzen")], [Language.t("Werte"), "C", "character", Language.t("Werte und Fertigkeiten")],
+		[Language.t("Missionen"), "M", "quests", Language.t("Alle Missionen, wie weit sie sind und welche du verfolgst")], [Language.t("Notizen"), "R", "registry", Language.t("Uhr, Rast, Begleitung, Leute und Chronik")],
+		[Language.t("Schleichen"), "S", "sneak", Language.t("Langsamer, leiser, schwerer zu sehen")], [Language.t("Wände"), "W", "walls", Language.t("Hohe Wände flach legen, um in die Ecken zu sehen")],
+		[Language.t("Kampf"), "A", "combat", Language.t("Jemanden angreifen, der noch nichts ahnt")], [Language.t("Menü"), Language.t("Esc"), "menu", Language.t("Speichern, Laden, Lautstärke, Hilfe")],
 	]:
 		var id: String = entry[2]
 		var button: Button = UiKit.key_button(entry[0], entry[1], func() -> void: action.emit(id), entry[3])
@@ -109,7 +109,7 @@ func _low_buttons() -> Theme:
 
 
 func _build_weapon() -> void:
-	_weapon_button = UiKit.button("", func() -> void: action.emit("weapon"), "Linksklick: zielen (Leertaste)\nRechtsklick: Angriffsart wechseln (F)")
+	_weapon_button = UiKit.button("", func() -> void: action.emit("weapon"), Language.t("Linksklick: zielen (Leertaste)\nRechtsklick: Angriffsart wechseln (F)"))
 	_weapon_button.position = Vector2(686, 32)
 	_weapon_button.size = Vector2(228, 104)
 	_weapon_button.gui_input.connect(func(event: InputEvent) -> void:
@@ -128,11 +128,11 @@ func _build_weapon() -> void:
 	_weapon_mode = UiKit.label("", 20, UiKit.AMBER)
 	_weapon_mode.position = Vector2(10, 79)
 	_weapon_button.add_child(_weapon_mode)
-	var swap: Button = UiKit.key_button("Tauschen", "Q", func() -> void: action.emit("swap"), "Zweitwaffe aus dem Gürtel nehmen")
+	var swap: Button = UiKit.key_button(Language.t("Tauschen"), "Q", func() -> void: action.emit("swap"), Language.t("Zweitwaffe aus dem Gürtel nehmen"))
 	swap.position = Vector2(920, 32)
 	swap.size = Vector2(92, 50)
 	_fixed.add_child(swap)
-	_reload = UiKit.key_button("Laden", "L", func() -> void: action.emit("reload"), "Magazin nachladen")
+	_reload = UiKit.key_button(Language.t("Laden|Waffe"), "L", func() -> void: action.emit("reload"), Language.t("Magazin nachladen"))
 	_reload.position = Vector2(920, 86)
 	_reload.size = Vector2(92, 50)
 	_fixed.add_child(_reload)
@@ -145,7 +145,7 @@ func _build_life() -> void:
 	_fixed.add_child(plate)
 	var column: VBoxContainer = UiKit.column(1)
 	plate.add_child(column)
-	column.add_child(UiKit.label("Leben", 19, UiKit.GREEN))
+	column.add_child(UiKit.label(Language.t("Leben"), 19, UiKit.GREEN))
 	_hp = UiKit.label("", 27, UiKit.AMBER)
 	column.add_child(_hp)
 	_hp_meter = Meter.create(Vector2(90, 12), 1, 1, UiKit.GREEN)
@@ -177,10 +177,10 @@ func _build_clock() -> void:
 	_fixed.add_child(_level_box)
 	_combat_box = UiKit.column(4)
 	_combat_box.position = Vector2(1140, 67)
-	_end_turn = UiKit.key_button("Zug beenden", "", func() -> void: action.emit("end_turn"), "Eingabetaste")
+	_end_turn = UiKit.key_button(Language.t("Zug beenden"), "", func() -> void: action.emit("end_turn"), Language.t("Eingabetaste"))
 	_end_turn.custom_minimum_size = Vector2(122, 36)
 	_combat_box.add_child(_end_turn)
-	var leave: Button = UiKit.key_button("Aufhören", "", func() -> void: action.emit("end_combat"), "Kampf verlassen, wenn niemand in der Nähe ist")
+	var leave: Button = UiKit.key_button(Language.t("Aufhören"), "", func() -> void: action.emit("end_combat"), Language.t("Kampf verlassen, wenn niemand in der Nähe ist"))
 	leave.custom_minimum_size = Vector2(122, 30)
 	leave.add_theme_font_size_override("font_size", 15)
 	_combat_box.add_child(leave)
@@ -207,9 +207,9 @@ func refresh(hero: Unit, state: GameState, mode_text: String, combat: bool, hero
 	_hp.add_theme_color_override("font_color", life)
 	_hp_meter.set_value(hero.hp, hero.max_hp, life)
 	var hurt: bool = not state.injuries.is_empty()
-	_evasion.text = Wounds.describe(state.injuries) if hurt else "Ausweich. %d" % hero.evasion
+	_evasion.text = Wounds.describe(state.injuries) if hurt else Language.t("Ausweich. %d") % hero.evasion
 	_evasion.add_theme_color_override("font_color", UiKit.RED if hurt else UiKit.GREEN)
-	_evasion.tooltip_text = "Rasten, ein Wundspray oder der Doktor helfen." if hurt else "Zieht Gegnern so viele Prozent vom Treffen ab."
+	_evasion.tooltip_text = Language.t("Rasten, ein Wundspray oder der Doktor helfen.") if hurt else Language.t("Zieht Gegnern so viele Prozent vom Treffen ab.")
 	_refresh_clock(state)
 	_weapon_name.text = str(hero.weapon.get("name", ""))
 	_weapon_icon.show_item(hero.weapon_id)
@@ -240,15 +240,15 @@ func _refresh_clock(state: GameState) -> void:
 	var days: int = state.water_days_left()
 	var flowing: bool = state.flags.has("wasser_fliesst")
 	_clock.text = state.clock_text()
-	_clock.tooltip_text = "Wetter: %s" % Atmosphere.describe(state)
+	_clock.tooltip_text = Language.t("Wetter: %s") % Atmosphere.describe(state)
 	_weather = Atmosphere.weather(state)
 	_dark = Atmosphere.is_dark(state.minutes)
-	_water.text = "Wasser: fließt" if flowing else "Wasser: %d %s" % [days, "Tag" if days == 1 else "Tage"]
+	_water.text = Language.t("Wasser: fließt") if flowing else Language.t("Wasser: %d %s") % [days, Language.t("Tag") if days == 1 else Language.t("Tage")]
 	_water.add_theme_color_override("font_color", UiKit.RED if days <= 3 and not flowing else UiKit.PAPER)
 	_water_meter.set_value(1.0 if flowing else float(days), 1.0 if flowing else 20.0, UiKit.WATER if days > 3 or flowing else UiKit.RED)
 	var level: int = state.level()
 	var from: int = Rules.xp_for_level(level)
-	_level.text = "Stufe %d" % level
+	_level.text = Language.t("Stufe %d") % level
 	_level_meter.set_value(int(state.hero["xp"]) - from, Rules.xp_for_level(level + 1) - from, UiKit.AMBER)
 
 

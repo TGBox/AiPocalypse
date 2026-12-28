@@ -164,7 +164,7 @@ static func _room(item: CanvasItem, area: Rect2, art: String, time: float) -> vo
 				item.draw_line(Vector2(530, y - 4), Vector2(590, y - 6), Color(0.30, 0.22, 0.14), 3.0)
 			item.draw_set_transform(area.position + area.size * Vector2(0.5, 0.6), -0.18, Vector2.ONE)
 			item.draw_rect(Rect2(-190, -36, 380, 72), Color(0.70, 0.12, 0.08), false, 6.0)
-			item.draw_string(UiKit.head_font(), Vector2(-172, 22), "ABGESCHRIEBEN", HORIZONTAL_ALIGNMENT_CENTER, 344, 54, Color(0.70, 0.12, 0.08))
+			item.draw_string(UiKit.head_font(), Vector2(-172, 22), Language.t("ABGESCHRIEBEN"), HORIZONTAL_ALIGNMENT_CENTER, 344, 54, Color(0.70, 0.12, 0.08))
 		"plug":
 			item.draw_rect(Rect2(270, 130, 260, 210), Color(0.70, 0.66, 0.56))
 			item.draw_circle(Vector2(400, 235), 82, Color(0.55, 0.52, 0.44))

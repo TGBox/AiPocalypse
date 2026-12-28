@@ -30,10 +30,10 @@ func _draw() -> void:
 		draw_circle(Vector2(14, 14), 5.0, UiKit.RED)
 	var time: int = int(PerfLog.seconds)
 	var newest: Dictionary = PerfLog.last_second
-	draw_string(font, Vector2(26, 20), "Protokoll %d:%02d   F9 beendet" % [floori(time / 60.0), time % 60], HORIZONTAL_ALIGNMENT_LEFT, -1, 19, UiKit.AMBER)
+	draw_string(font, Vector2(26, 20), Language.t("Protokoll %d:%02d   F9 beendet") % [floori(time / 60.0), time % 60], HORIZONTAL_ALIGNMENT_LEFT, -1, 19, UiKit.AMBER)
 	if not newest.is_empty():
-		draw_string(font, Vector2(10, 39), "%.0f Bilder/s, längstes %.0f ms" % [newest["fps"], newest["worst"]], HORIZONTAL_ALIGNMENT_LEFT, -1, 19, UiKit.GREEN)
-		draw_string(font, Vector2(10, 56), "Logik %.1f  Zeichnen %.1f  Grafik %.1f" % [newest["logic"], newest["draw"], newest["render"]], HORIZONTAL_ALIGNMENT_LEFT, -1, 18, UiKit.PAPER)
+		draw_string(font, Vector2(10, 39), Language.t("%.0f Bilder/s, längstes %.0f ms") % [newest["fps"], newest["worst"]], HORIZONTAL_ALIGNMENT_LEFT, -1, 19, UiKit.GREEN)
+		draw_string(font, Vector2(10, 56), Language.t("Logik %.1f  Zeichnen %.1f  Grafik %.1f") % [newest["logic"], newest["draw"], newest["render"]], HORIZONTAL_ALIGNMENT_LEFT, -1, 18, UiKit.PAPER)
 	var floor_line: float = AREA.y - 6.0
 	for index: int in PerfLog.recent.size():
 		var frame: float = PerfLog.recent[index]

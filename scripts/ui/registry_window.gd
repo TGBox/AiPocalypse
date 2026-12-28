@@ -20,7 +20,7 @@ var _detail: VBoxContainer = null
 
 
 func _init(state: GameState, may_rest: bool) -> void:
-	super("Notizbuch", Vector2(1200, 670))
+	super(Language.t("Notizbuch"), Vector2(1200, 670))
 	_state = state
 	_may_rest = may_rest
 	content.add_child(_tabs)
@@ -45,11 +45,11 @@ func show_page(page: String) -> void:
 
 func _tab_title(page: String) -> String:
 	if page in ["now", "groups"]:
-		return PAGES[page]
+		return Language.t(PAGES[page])
 	if page == "company":
-		return "%s (%d von %d)" % [PAGES[page], Company.party_size(_state), Rules.companion_limit(_state.attribute("presence"))]
+		return Language.t("%s (%d von %d)") % [Language.t(PAGES[page]), Company.party_size(_state), Rules.companion_limit(_state.attribute("presence"))]
 	var people: bool = page == "people"
-	return "%s (%d von %d)" % [PAGES[page], _known(people).size(), _all(people).size()]
+	return Language.t("%s (%d von %d)") % [Language.t(PAGES[page]), _known(people).size(), _all(people).size()]
 
 
 func _all(people: bool) -> Array:
@@ -94,7 +94,7 @@ func _add_line(id: String, text: String, color: Color) -> void:
 func _list_people() -> void:
 	var known: Array = _known(true)
 	if known.is_empty():
-		_detail.add_child(UiKit.wrapped("Noch niemand. Red mit den Leuten, solange sie antworten.", 23))
+		_detail.add_child(UiKit.wrapped(Language.t("Noch niemand. Red mit den Leuten, solange sie antworten."), 23))
 		return
 	if not _selected.get("people", "") in known:
 		_selected["people"] = known[0]
@@ -123,7 +123,7 @@ func _show_person(id: String) -> void:
 	words.add_child(UiKit.label(str(person["place"]), 21, UiKit.PAPER))
 	words.add_child(UiKit.wrapped(_state.latest_note(person["notes"]), 24))
 	if _state.flags.has(type + "_tot"):
-		words.add_child(UiKit.label("Verstorben.", 22, UiKit.RED))
+		words.add_child(UiKit.label(Language.t("Verstorben."), 22, UiKit.RED))
 	top.add_child(words)
 	_detail.add_child(top)
 
@@ -131,8 +131,8 @@ func _show_person(id: String) -> void:
 func _list_company() -> void:
 	var present: Array = _state.companions.keys()
 	if present.is_empty():
-		_detail.add_child(_headline("Du gehst allein"))
-		_detail.add_child(UiKit.wrapped("Niemand hält dir den Rücken frei, und niemand sagt dir, was du falsch machst. In Ulm und um Ulm herum gibt es ein paar, die mitkämen. Manche nur, wenn man fragt.", 23))
+		_detail.add_child(_headline(Language.t("Du gehst allein")))
+		_detail.add_child(UiKit.wrapped(Language.t("Niemand hält dir den Rücken frei, und niemand sagt dir, was du falsch machst. In Ulm und um Ulm herum gibt es ein paar, die mitkämen. Manche nur, wenn man fragt."), 23))
 		return
 	if not _selected.get("company", "") in present:
 		_selected["company"] = present[0]
@@ -160,22 +160,22 @@ func _show_companion(id: String) -> void:
 	facts.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	facts.add_child(_headline(unit.name))
 	facts.add_child(UiKit.wrapped(str(words["about"]), 22))
-	facts.add_child(UiKit.wrapped("Leben %d von %d · Treffsicherheit %d · AP %d" % [mini(int(_state.companions[id]), unit.max_hp), unit.max_hp, unit.skill(), unit.max_ap], 21, UiKit.PAPER))
-	facts.add_child(UiKit.wrapped("Vertrauen %d: %s" % [Company.trust(_state, id), Company.trust_title(_state, id)], 21, _trust_color(id)))
+	facts.add_child(UiKit.wrapped(Language.t("Leben %d von %d · Treffsicherheit %d · AP %d") % [mini(int(_state.companions[id]), unit.max_hp), unit.max_hp, unit.skill(), unit.max_ap], 21, UiKit.PAPER))
+	facts.add_child(UiKit.wrapped(Language.t("Vertrauen %d: %s") % [Company.trust(_state, id), Company.trust_title(_state, id)], 21, _trust_color(id)))
 	top.add_child(facts)
 	_detail.add_child(top)
-	_detail.add_child(UiKit.wrapped("Mag: %s" % words["likes"], 21))
-	_detail.add_child(UiKit.wrapped("Hasst: %s" % words["hates"], 21))
-	_detail.add_child(UiKit.wrapped("Ab %d Vertrauen: +%d Treffsicherheit und +%d AP. Bei 0 ist Schluss." % [Company.CLOSE, Company.CLOSE_SKILL, Company.CLOSE_AP], 20, UiKit.PAPER))
+	_detail.add_child(UiKit.wrapped(Language.t("Mag: %s") % words["likes"], 21))
+	_detail.add_child(UiKit.wrapped(Language.t("Hasst: %s") % words["hates"], 21))
+	_detail.add_child(UiKit.wrapped(Language.t("Ab %d Vertrauen: +%d Treffsicherheit und +%d AP. Bei 0 ist Schluss.") % [Company.CLOSE, Company.CLOSE_SKILL, Company.CLOSE_AP], 20, UiKit.PAPER))
 	var gifts: Dictionary = words.get("gift", {})
 	for skill: String in gifts:
-		_detail.add_child(UiKit.wrapped("Hilft dir: %s +%d" % [Rules.SKILLS[skill]["name"], int(gifts[skill])], 21, UiKit.AMBER))
-	var order: Button = UiKit.button("Befehl: %s" % ("Halt dich zurück" if Company.careful(_state, id) else "Greif an"), func() -> void:
+		_detail.add_child(UiKit.wrapped(Language.t("Hilft dir: %s +%d") % [Language.t(Rules.SKILLS[skill]["name"]), int(gifts[skill])], 21, UiKit.AMBER))
+	var order: Button = UiKit.button(Language.t("Befehl: %s") % (Language.t("Halt dich zurück") if Company.careful(_state, id) else Language.t("Greif an")), func() -> void:
 		Company.toggle_order(_state, id)
 		_refresh())
 	order.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	_detail.add_child(order)
-	_detail.add_child(UiKit.wrapped("Wer sich zurückhalten soll, flieht bei weniger als %d %% Leben." % roundi(Company.WOUNDED_SHARE * 100), 20, UiKit.GREEN_DIM))
+	_detail.add_child(UiKit.wrapped(Language.t("Wer sich zurückhalten soll, flieht bei weniger als %d %% Leben.") % roundi(Company.WOUNDED_SHARE * 100), 20, UiKit.GREEN_DIM))
 
 
 ## Every group with its bar. The middle of the bar means that nobody knows you.
@@ -189,11 +189,11 @@ func _list_groups() -> void:
 		_list.add_child(UiKit.wrapped(_state.standing_title(id), 20, _standing_color(id)))
 	var shown: Dictionary = groups[_selected["groups"]]
 	_detail.add_child(_headline(str(shown["name"])))
-	_detail.add_child(UiKit.label("Sitz: %s" % shown["place"], 21, UiKit.PAPER))
+	_detail.add_child(UiKit.label(Language.t("Sitz: %s") % shown["place"], 21, UiKit.PAPER))
 	_detail.add_child(UiKit.wrapped(str(shown["text"]), 23))
 	_detail.add_child(UiKit.label("", 6))
-	_detail.add_child(UiKit.wrapped("Ansehen: %d. %s" % [_state.standing(_selected["groups"]), _standing_meaning(_selected["groups"])], 22, UiKit.PAPER))
-	_detail.add_child(UiKit.wrapped("Verfeindet mit: %s. Wer dem einen hilft, verärgert den anderen." % groups[shown["rival"]]["name"], 21, UiKit.RED))
+	_detail.add_child(UiKit.wrapped(Language.t("Ansehen: %d. %s") % [_state.standing(_selected["groups"]), _standing_meaning(_selected["groups"])], 22, UiKit.PAPER))
+	_detail.add_child(UiKit.wrapped(Language.t("Verfeindet mit: %s. Wer dem einen hilft, verärgert den anderen.") % groups[shown["rival"]]["name"], 21, UiKit.RED))
 
 
 func _standing_color(id: String) -> Color:
@@ -204,14 +204,14 @@ func _standing_color(id: String) -> Color:
 func _standing_meaning(id: String) -> String:
 	var points: int = _state.standing(id)
 	if points <= GameState.HATED:
-		return "Ihre Leute schießen auf dich, sobald sie dich sehen."
+		return Language.t("Ihre Leute schießen auf dich, sobald sie dich sehen.")
 	if points <= GameState.DISLIKED:
-		return "Sie verlangen höhere Preise und reden schlecht über dich."
+		return Language.t("Sie verlangen höhere Preise und reden schlecht über dich.")
 	if points >= GameState.FRIEND:
-		return "Große Rabatte, Hilfe unterwegs und Dinge, die sonst niemand bekommt."
+		return Language.t("Große Rabatte, Hilfe unterwegs und Dinge, die sonst niemand bekommt.")
 	if points >= GameState.LIKED:
-		return "Sie geben Rabatt und helfen dir manchmal unterwegs."
-	return "Sie haben noch keine Meinung. Das ändert sich meistens schnell."
+		return Language.t("Sie geben Rabatt und helfen dir manchmal unterwegs.")
+	return Language.t("Sie haben noch keine Meinung. Das ändert sich meistens schnell.")
 
 
 func _list_chronicle() -> void:
@@ -220,7 +220,7 @@ func _list_chronicle() -> void:
 		_selected["chronicle"] = known.back() if not known.is_empty() else ""
 	for group: String in GROUPS:
 		var members: Array = _all(false).filter(func(id: String) -> bool: return Content.lore(id)["group"] == group)
-		_list.add_child(UiKit.label(GROUPS[group], 20, UiKit.PAPER))
+		_list.add_child(UiKit.label(Language.t(GROUPS[group]), 20, UiKit.PAPER))
 		var hidden: int = 0
 		for id: String in members:
 			if id in known:
@@ -228,9 +228,9 @@ func _list_chronicle() -> void:
 			else:
 				hidden += 1
 		if hidden > 0:
-			_list.add_child(UiKit.label("  %d noch nicht gefunden" % hidden, 19, UiKit.GREEN_DIM))
+			_list.add_child(UiKit.label(Language.t("  %d noch nicht gefunden") % hidden, 19, UiKit.GREEN_DIM))
 	if known.is_empty():
-		_detail.add_child(UiKit.wrapped("Noch leer. Lies, was an den Wänden steht, und frag die Leute, wie es angefangen hat.", 23))
+		_detail.add_child(UiKit.wrapped(Language.t("Noch leer. Lies, was an den Wänden steht, und frag die Leute, wie es angefangen hat."), 23))
 		return
 	var page: Dictionary = Content.lore(_selected["chronicle"])
 	_detail.add_child(_headline(str(page["title"])))
@@ -248,22 +248,22 @@ func _headline(text: String) -> Label:
 func _show_situation() -> void:
 	_list.add_child(UiKit.label(_state.clock_text(), 28, UiKit.AMBER))
 	var flowing: bool = _state.flags.has("wasser_fliesst")
-	_list.add_child(UiKit.label("Wasser: fließt" if flowing else "Wasser: %d Tage" % _state.water_days_left(), 24))
+	_list.add_child(UiKit.label(Language.t("Wasser: fließt") if flowing else Language.t("Wasser: %d Tage") % _state.water_days_left(), 24))
 	_list.add_child(Meter.create(Vector2(0, 14), 1.0 if flowing else float(_state.water_days_left()), 1.0 if flowing else 20.0, UiKit.WATER))
-	_list.add_child(UiKit.wrapped("Lebende auf der Burg: %d" % _state.residents, 21, UiKit.GREEN if _state.residents == GameState.RESIDENTS else UiKit.RED))
-	_list.add_child(UiKit.wrapped("Leumund: %s" % _state.karma_title(), 21))
+	_list.add_child(UiKit.wrapped(Language.t("Lebende auf der Burg: %d") % _state.residents, 21, UiKit.GREEN if _state.residents == GameState.RESIDENTS else UiKit.RED))
+	_list.add_child(UiKit.wrapped(Language.t("Leumund: %s") % _state.karma_title(), 21))
 	var total: int = 0
 	for type: String in _state.kills:
 		total += int(_state.kills[type])
-	_list.add_child(UiKit.label("Auf dem Gewissen: %d" % total, 21))
+	_list.add_child(UiKit.label(Language.t("Auf dem Gewissen: %d") % total, 21))
 
 
 func _show_beds() -> void:
-	_detail.add_child(_headline("Warten und rasten"))
+	_detail.add_child(_headline(Language.t("Warten und rasten")))
 	if not _may_rest:
-		_detail.add_child(UiKit.wrapped("Hier rastet man nur einmal.", 20, UiKit.GREEN_DIM))
+		_detail.add_child(UiKit.wrapped(Language.t("Hier rastet man nur einmal."), 20, UiKit.GREEN_DIM))
 		return
-	for entry: Array in [["Eine Stunde warten", 1], ["Vier Stunden rasten", 4], ["Bis zum nächsten Morgen", 0]]:
+	for entry: Array in [[Language.t("Eine Stunde warten"), 1], [Language.t("Vier Stunden rasten"), 4], [Language.t("Bis zum nächsten Morgen"), 0]]:
 		var hours: int = entry[1]
 		if hours == 0:
 			hours = posmod(8 - _state.hour(), 24)
@@ -271,4 +271,4 @@ func _show_beds() -> void:
 		_detail.add_child(UiKit.screen_button("> " + str(entry[0]), func() -> void:
 			close()
 			rest.emit(hours)))
-	_detail.add_child(UiKit.wrapped("Rasten heilt. Auf der Burg trinken sie solange weiter.", 19, UiKit.GREEN_DIM))
+	_detail.add_child(UiKit.wrapped(Language.t("Rasten heilt. Auf der Burg trinken sie solange weiter."), 19, UiKit.GREEN_DIM))

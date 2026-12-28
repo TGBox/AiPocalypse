@@ -11,11 +11,16 @@ static func load_file(path: String) -> Dictionary:
 		var raw: String = FileAccess.get_file_as_string("res://data/%s.json" % path)
 		var parsed: Variant = JSON.parse_string(raw)
 		if parsed is Dictionary:
-			_cache[path] = parsed
+			_cache[path] = parsed if Language.current == Language.GERMAN else Language.translate(parsed)
 		else:
 			push_error("Inhalt fehlt oder ist kein JSON-Objekt: %s" % path)
 			_cache[path] = {}
 	return _cache[path]
+
+
+## Needed after a change of the language.
+static func forget() -> void:
+	_cache.clear()
 
 
 static func exists(path: String) -> bool:

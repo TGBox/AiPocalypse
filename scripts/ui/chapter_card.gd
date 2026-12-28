@@ -35,7 +35,7 @@ func refresh(state: GameState, covered: bool) -> void:
 	if covered or chapter.is_empty() or int(state.counters.get("kapitel", 0)) >= int(chapter["number"]):
 		return
 	state.counters["kapitel"] = int(chapter["number"])
-	_number.text = "Kapitel %d" % chapter["number"]
+	_number.text = Language.t("Kapitel %d") % chapter["number"]
 	_title.text = str(chapter["title"])
 	_text.text = str(chapter["text"])
 	AudioManager.play("knell")

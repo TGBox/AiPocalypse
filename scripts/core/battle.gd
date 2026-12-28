@@ -197,15 +197,15 @@ func why_not(attacker: Unit, target: Unit, part: String = "", burst: bool = fals
 	if attacker.uses_gun():
 		var shots: int = int(attacker.weapon["burst"]["shots"]) if burst else 1
 		if attacker.loaded < shots:
-			return "Magazin leer"
+			return Language.t("Magazin leer")
 		if distance > attacker.reach() * 2:
-			return "Außer Reichweite"
+			return Language.t("Außer Reichweite")
 		if not map.sees(attacker.cell, target.cell):
-			return "Keine Sichtlinie"
+			return Language.t("Keine Sichtlinie")
 	elif distance > attacker.reach():
-		return "Zu weit weg"
+		return Language.t("Zu weit weg")
 	if attacker.ap < attack_cost(attacker, part, burst):
-		return "Zu wenig Aktionspunkte"
+		return Language.t("Zu wenig Aktionspunkte")
 	return ""
 
 

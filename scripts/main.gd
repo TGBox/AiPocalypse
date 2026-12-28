@@ -8,6 +8,7 @@ var _screen: Control = null
 
 
 func _ready() -> void:
+	Language.load_choice()
 	WallSight.load_choice()
 	theme = UiKit.theme()
 	show_title()
@@ -26,6 +27,7 @@ func show_title() -> void:
 	title.continue_game.connect(func() -> void: load_slot(SaveStore.latest()))
 	title.load_game.connect(_show_load_window)
 	title.help_requested.connect(func() -> void: add_child(HelpWindow.new()))
+	title.language_changed.connect(show_title)
 	title.quit_game.connect(func() -> void: get_tree().quit())
 	_switch(title)
 

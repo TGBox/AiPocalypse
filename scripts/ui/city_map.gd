@@ -24,8 +24,8 @@ func _draw_land() -> void:
 		PackedVector2Array([Vector2(520, 300), Vector2(480, 390), Vector2(455, 470)]),
 	]:
 		draw_polyline(street, Color(0.66, 0.57, 0.40), 7.0)
-	draw_string(UiKit.body_font(), Vector2(640, 565), "Neu-Ulm (Ausland)", HORIZONTAL_ALIGNMENT_LEFT, -1, 24, Color(INK, 0.7))
-	draw_string(UiKit.body_font(), Vector2(60, 650), "Donautal: Betreten nur einmal möglich", HORIZONTAL_ALIGNMENT_LEFT, -1, 22, Color(INK, 0.7))
+	draw_string(UiKit.body_font(), Vector2(640, 565), Language.t("Neu-Ulm (Ausland)"), HORIZONTAL_ALIGNMENT_LEFT, -1, 24, Color(INK, 0.7))
+	draw_string(UiKit.body_font(), Vector2(60, 650), Language.t("Donautal: Betreten nur einmal möglich"), HORIZONTAL_ALIGNMENT_LEFT, -1, 22, Color(INK, 0.7))
 
 
 func _draw_landmark(place: String, at: Vector2) -> void:

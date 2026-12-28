@@ -26,7 +26,7 @@ func _init(window_title: String, window_size: Vector2, closable: bool = true) ->
 	caption.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header.add_child(caption)
 	if closable:
-		header.add_child(UiKit.button("Schließen", close))
+		header.add_child(UiKit.button(Language.t("Schließen"), close))
 	column.add_child(header)
 	content.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	column.add_child(content)

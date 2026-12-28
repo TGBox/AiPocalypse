@@ -31,37 +31,37 @@ func _build(id: String) -> void:
 	add_child(tiles)
 	match type:
 		"weapon":
-			tiles.add_child(_tile("Schaden", "%d–%d" % [int(data["min"]), int(data["max"])], _change(data, ["min", "max"], 0.5), UiKit.AMBER))
-			tiles.add_child(_tile("Kosten", "%d AP" % int(data["ap"]), _change(data, ["ap"], -1.0)))
-			tiles.add_child(_tile("Reichweite", str(int(data["range"])), _change(data, ["range"], 1.0)))
+			tiles.add_child(_tile(Language.t("Schaden"), "%d–%d" % [int(data["min"]), int(data["max"])], _change(data, ["min", "max"], 0.5), UiKit.AMBER))
+			tiles.add_child(_tile(Language.t("Kosten"), Language.t("%d AP") % int(data["ap"]), _change(data, ["ap"], -1.0)))
+			tiles.add_child(_tile(Language.t("Reichweite"), str(int(data["range"])), _change(data, ["range"], 1.0)))
 			if data.has("magazine") and not data.get("natural", false):
-				tiles.add_child(_tile("Magazin", str(int(data["magazine"])), 0.0))
+				tiles.add_child(_tile(Language.t("Magazin"), str(int(data["magazine"])), 0.0))
 			if data.has("ammo"):
 				add_child(_ammo_line(data["ammo"]))
 			if data.has("burst"):
-				add_child(_note("Dauerfeuer", "%d Schuss für %d AP" % [int(data["burst"]["shots"]), int(data["burst"]["ap"])]))
+				add_child(_note(Language.t("Dauerfeuer"), Language.t("%d Schuss für %d AP") % [int(data["burst"]["shots"]), int(data["burst"]["ap"])]))
 			if data.get("ignores_armor", false):
-				add_child(_note("Besonders", "geht durch die Panzerung von Maschinen"))
+				add_child(_note(Language.t("Besonders"), Language.t("geht durch die Panzerung von Maschinen")))
 			elif int(data.get("crit", 0)) > 0:
-				add_child(_note("Besonders", "+%d %% kritische Treffer" % int(data["crit"])))
+				add_child(_note(Language.t("Besonders"), Language.t("+%d %% kritische Treffer") % int(data["crit"])))
 		"armor":
-			tiles.add_child(_tile("Schutz", str(int(data["block"])), _change(data, ["block"], 1.0), UiKit.AMBER))
-			tiles.add_child(_tile("Schluckt", "%d %%" % int(data["absorb"]), _change(data, ["absorb"], 1.0)))
-			tiles.add_child(_tile("Ausweichen", "+%d" % int(data["evasion"]), _change(data, ["evasion"], 1.0)))
+			tiles.add_child(_tile(Language.t("Schutz"), str(int(data["block"])), _change(data, ["block"], 1.0), UiKit.AMBER))
+			tiles.add_child(_tile(Language.t("Schluckt"), "%d %%" % int(data["absorb"]), _change(data, ["absorb"], 1.0)))
+			tiles.add_child(_tile(Language.t("Ausweichen"), "+%d" % int(data["evasion"]), _change(data, ["evasion"], 1.0)))
 		"aid":
 			if data.has("heal"):
-				tiles.add_child(_tile("Heilt", "%d TP" % _state.healing(id), 0.0, UiKit.AMBER))
+				tiles.add_child(_tile(Language.t("Heilt"), Language.t("%d TP") % _state.healing(id), 0.0, UiKit.AMBER))
 		"ammo":
-			tiles.add_child(_tile("Dabei", str(_state.count(id)), 0.0, UiKit.AMBER))
-			add_child(_note("Passt in", ", ".join(_weapons_for(id))))
-	tiles.add_child(_tile("Gewicht", _weight_text(int(data["grams"])), _change(data, ["grams"], -0.001) if not _current.is_empty() else 0.0, UiKit.GREEN))
-	tiles.add_child(_tile("Wert", str(int(data["value"])), 0.0, UiKit.GREEN))
+			tiles.add_child(_tile(Language.t("Dabei"), str(_state.count(id)), 0.0, UiKit.AMBER))
+			add_child(_note(Language.t("Passt in"), ", ".join(_weapons_for(id))))
+	tiles.add_child(_tile(Language.t("Gewicht"), _weight_text(int(data["grams"])), _change(data, ["grams"], -0.001) if not _current.is_empty() else 0.0, UiKit.GREEN))
+	tiles.add_child(_tile(Language.t("Wert"), str(int(data["value"])), 0.0, UiKit.GREEN))
 	if not _current.is_empty():
-		add_child(UiKit.label("Kleine Zahlen: Unterschied zu %s" % _current["name"], 18, UiKit.GREEN_DIM))
+		add_child(UiKit.label(Language.t("Kleine Zahlen: Unterschied zu %s") % _current["name"], 18, UiKit.GREEN_DIM))
 
 
 static func _weight_text(grams: int) -> String:
-	return "%d g" % grams if grams < 1000 else ("%.1f kg" % (grams / 1000.0)).replace(".", ",")
+	return "%d g" % grams if grams < 1000 else Language.decimal("%.1f kg" % (grams / 1000.0))
 
 
 static func _weapons_for(ammo: String) -> PackedStringArray:
@@ -94,7 +94,7 @@ func _tile(caption: String, value: String, change: float, color: Color = UiKit.P
 	number.add_theme_font_override("font", UiKit.head_font())
 	line.add_child(number)
 	if absf(change) >= 0.05:
-		var text: String = ("%+.1f" % change).trim_suffix(".0").replace(".", ",")
+		var text: String = Language.decimal(("%+.1f" % change).trim_suffix(".0"))
 		var note: Label = UiKit.label(("▲ " if change > 0.0 else "▼ ") + text.trim_prefix("+").trim_prefix("-"), 18, BETTER if change > 0.0 else WORSE)
 		line.add_child(note)
 	return frame
@@ -102,9 +102,9 @@ func _tile(caption: String, value: String, change: float, color: Color = UiKit.P
 
 func _ammo_line(ammo: String) -> Control:
 	var amount: int = _state.count(ammo)
-	var line: HBoxContainer = _note("Munition", str(Content.item(ammo)["name"]), UiKit.AMBER)
+	var line: HBoxContainer = _note(Language.t("Munition"), str(Content.item(ammo)["name"]), UiKit.AMBER)
 	line.add_child(ItemIcon.create(ammo, Vector2(44, 28)))
-	line.add_child(UiKit.label("%d dabei" % amount if amount > 0 else "keine dabei", 22, BETTER if amount > 0 else WORSE))
+	line.add_child(UiKit.label(Language.t("%d dabei") % amount if amount > 0 else Language.t("keine dabei"), 22, BETTER if amount > 0 else WORSE))
 	return line
 
 
