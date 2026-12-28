@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.233.0
+
+- 2026-12-28 (34ba3bf): feat(ui): give things in the new places their own pictures
+
 ## SemVer v0.232.0
 
-- 2026-12-28 (cfd8070): feat(ui): draw landmarks for six new places on the maps
+- 2026-12-28 (18196d2): feat(ui): draw landmarks for six new places on the maps
 
 ## SemVer v0.231.0
 
