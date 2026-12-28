@@ -4,7 +4,7 @@
     "options": [
       {"text": "Der Zunft helfen.", "do": ["ambush:grenz_zunft"]},
       {"text": "Dem Zoll helfen.", "do": ["ambush:grenz_zoll"]},
-      {"text": "Den Sarg aufmachen.", "skill": "speech", "min": 35, "to": "auf"},
+      {"text": "Hat den Toten eigentlich mal jemand gefragt?", "skill": "speech", "min": 35, "to": "auf"},
       {"text": "Leise vorbeigehen."}
     ]
   },

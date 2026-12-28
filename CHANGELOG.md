@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.190.2
+
+- 2026-12-28 (a890d45): fix(dialogs): match the skill of a check to what the hero does
+
 ## SemVer v0.190.1
 
-- 2026-12-28 (e8f2fc2): fix(dialogs): open the stuck drawer in the archive with mechanics instead of bluffing
+- 2026-12-28 (1a8c40d): fix(dialogs): open the stuck drawer in the archive with mechanics instead of bluffing
 
 ## SemVer v0.190.0
 

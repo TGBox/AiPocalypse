@@ -30,7 +30,7 @@
     "options": [
       {
         "text": "Dann mach sie zu Wärtern. Du brauchst Personal.",
-        "skill": "office",
+        "skill": "speech",
         "min": 45,
         "do": ["flag:gehege_leitung", "flag:waerter_frei", "quest:gehege:done", "karma:3", "xp:150"],
         "to": "leitung"

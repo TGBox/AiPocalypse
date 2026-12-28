@@ -4,7 +4,7 @@
     "options": [
       {"text": "Den Mönchen helfen.", "do": ["ambush:bus_stecker"]},
       {"text": "Der Frühschicht helfen.", "do": ["ambush:bus_werk"]},
-      {"text": "Den Fahrplan vorlesen, bis alle müde sind.", "skill": "office", "min": 35, "to": "plan"},
+      {"text": "Ich bin der Fahrdienstleiter. Ich verlese jetzt den Fahrplan.", "skill": "office", "min": 35, "to": "plan"},
       {"text": "Weitergehen."}
     ]
   },

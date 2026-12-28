@@ -6,9 +6,9 @@
     "options": [
       {"text": "Abbrechen.", "skill": "electronics", "min": 45, "do": ["xp:70"], "to": "ab"},
       {
-        "text": "„Später erinnern“ anklicken. Sehr viel später.",
-        "skill": "office",
-        "min": 40,
+        "text": "Die Uhr verstellen und „Später erinnern“ anklicken. Sehr viel später.",
+        "skill": "electronics",
+        "min": 30,
         "do": ["xp:70"],
         "to": "spaeter"
       },

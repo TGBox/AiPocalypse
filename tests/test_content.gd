@@ -43,6 +43,23 @@ func test_dialog_links_and_effects_exist() -> bool:
 	return _complain(problems)
 
 
+## Nobody can be talked into anything by a cupboard. The tower is an exception, a monk listens there.
+func test_things_are_never_talked_to() -> bool:
+	var problems: PackedStringArray = PackedStringArray()
+	for map_id: String in _ids("maps"):
+		for object: Dictionary in Content.map(map_id).get("objects", []):
+			if not object.has("dialog") or object["dialog"] == "turm":
+				continue
+			var dialog: Dictionary = Content.dialog(object["dialog"])
+			for node_id: String in dialog:
+				if node_id == "_start":
+					continue
+				for option: Dictionary in dialog[node_id]["options"]:
+					if str(option.get("skill", "")) in ["speech", "office", "barter"]:
+						problems.append("%s#%s: %s" % [object["dialog"], node_id, option["text"]])
+	return _complain(problems)
+
+
 func _check_effects(effects: Array, where: String, problems: PackedStringArray) -> void:
 	for raw: Variant in effects:
 		var part: PackedStringArray = str(raw).split(":")
