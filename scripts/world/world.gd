@@ -88,7 +88,7 @@ func _ready() -> void:
 	combat_hud.add_sibling(level_notice)
 	combat_hud.add_sibling(chapter_card)
 	tracker = QuestTracker.new(view)
-	tracker.opened.connect(_on_action.bind("registry"))
+	tracker.opened.connect(_on_action.bind("quests"))
 	tracker.switched.connect(_on_action.bind("track"))
 	combat_hud.add_sibling(tracker)
 	level_notice.opened.connect(_on_action.bind("character"))
@@ -709,7 +709,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _key(code: Key) -> void:
 	var actions: Dictionary = {
-		KEY_I: "inventory", KEY_C: "character", KEY_R: "registry", KEY_S: "sneak", KEY_A: "combat",
+		KEY_I: "inventory", KEY_C: "character", KEY_R: "registry", KEY_M: "quests", KEY_S: "sneak", KEY_A: "combat",
 		KEY_ESCAPE: "menu", KEY_SPACE: "weapon", KEY_F: "mode", KEY_Q: "swap", KEY_L: "reload",
 		KEY_ENTER: "end_turn", KEY_KP_ENTER: "end_turn", KEY_F6: "quicksave", KEY_F7: "quickload", KEY_HOME: "center",
 		KEY_TAB: "next_enemy", KEY_F1: "help", KEY_T: "track", KEY_W: "walls",
@@ -1081,8 +1081,11 @@ func _on_action(action: String) -> void:
 			var may_rest: bool = battle == null and not units.any(func(unit: Unit) -> bool: return unit.alive() and unit.side == Unit.Team.HOSTILE)
 			var registry: RegistryWindow = RegistryWindow.new(state, may_rest)
 			registry.rest.connect(rest)
-			registry.tracked.connect(refresh)
 			open_window(registry)
+		"quests":
+			var missions: QuestWindow = QuestWindow.new(state)
+			missions.tracked.connect(refresh)
+			open_window(missions)
 		"track":
 			state.track_next_quest()
 			AudioManager.play("click")

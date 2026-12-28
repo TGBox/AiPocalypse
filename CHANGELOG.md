@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.176.0
+
+- 2026-12-28 (754fe5a): feat(ui): Eigenes MenÃ¼ fÃ¼r alle Missionen mit Fortschritt und Auswahl
+
 ## SemVer v0.175.0
 
-- 2026-12-28 (d4818ea): feat(quests): Fortschritt und Ort jeder Mission berechnet
+- 2026-12-28 (a50c629): feat(quests): Fortschritt und Ort jeder Mission berechnet
 
 ## SemVer v0.174.0
 

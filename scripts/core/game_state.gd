@@ -484,12 +484,12 @@ func set_quest(id: String, new_state: String) -> String:
 	var title: String = str(Content.quest(id).get("title", id))
 	match new_state:
 		"done":
-			return "Aufgabe erledigt: %s." % title
+			return "Mission erledigt: %s." % title
 		"failed":
-			return "Aufgabe gescheitert: %s." % title
+			return "Mission gescheitert: %s." % title
 		"active":
-			return "Neue Aufgabe: %s." % title
-	return "Aufgabe aktualisiert: %s." % title
+			return "Neue Mission: %s." % title
+	return "Mission aktualisiert: %s." % title
 
 
 ## Latest matching note of a quest, chosen by its conditions.

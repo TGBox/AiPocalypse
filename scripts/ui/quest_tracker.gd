@@ -48,12 +48,12 @@ func _init(world_view: WorldView) -> void:
 	_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_title.clip_text = true
 	head.add_child(_title)
-	_switch = UiKit.button("T", func() -> void: switched.emit(), "Andere Aufgabe verfolgen (T)")
+	_switch = UiKit.button("T", func() -> void: switched.emit(), "Andere Mission verfolgen (T)")
 	head.add_child(_switch)
 	lines.add_child(_chapter)
 	lines.add_child(head)
 	lines.add_child(_step)
-	_panel.tooltip_text = "Notizbuch öffnen (R)"
+	_panel.tooltip_text = "Alle Missionen ansehen (M)"
 	_panel.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	_panel.gui_input.connect(func(event: InputEvent) -> void:
 		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
