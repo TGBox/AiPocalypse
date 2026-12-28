@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.236.0
+
+- 2026-12-28 (865e267): feat(world): let things and people come and go while the hero watches
+
 ## SemVer v0.235.0
 
-- 2026-12-28 (adc4efb): feat(ui): add display cases, goals and a hearth that can be lit
+- 2026-12-28 (dfc5912): feat(ui): add display cases, goals and a hearth that can be lit
 
 ## SemVer v0.234.0
 

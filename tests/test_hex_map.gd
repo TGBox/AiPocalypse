@@ -66,3 +66,13 @@ func test_cells_are_found_from_every_side() -> bool:
 func test_four_quarters_make_a_full_turn() -> bool:
 	var cell: Vector2 = Vector2(3, -5)
 	return HexGrid.turned(HexGrid.turned(cell, 1), 3) == cell and HexGrid.turned(cell, 4) == cell and HexGrid.turned(cell, -1) == HexGrid.turned(cell, 3)
+
+
+## Things that turn up later stand in the way like all others, and leave a free cell behind.
+func test_things_can_come_and_go() -> bool:
+	var map: HexMap = _map([".....", ".....", "....."])
+	map.place_object({"id": "tor", "at": [2, 1], "prop": "crate", "name": "", "text": ""})
+	if map.object_at(Vector2i(2, 1)).is_empty() or not map.blocked(Vector2i(2, 1)):
+		return false
+	map.remove_object(map.object_at(Vector2i(2, 1)))
+	return map.object_at(Vector2i(2, 1)).is_empty() and not map.blocked(Vector2i(2, 1))

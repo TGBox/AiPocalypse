@@ -35,7 +35,7 @@ const STEP_LOUDNESS: float = -13.0
 const TEARING_DAMAGE: int = 14
 const STEP_SOUNDS: Dictionary = {"wood": "step_wood", "dirt": "step_dirt", "metal": "step_metal"}
 ## Endings after which SPATZ is still sitting there.
-const SPARROW_STAYS: Array[String] = ["amt", "gewalt", "beschluss", "anruf", "retoure", "haelfte", "flaschen"]
+const SPARROW_STAYS: Array[String] = ["amt", "gewalt", "beschluss", "anruf", "retoure", "haelfte", "flaschen", "doktor"]
 const SILENT_KINDS: Array[String] = ["drone", "pigeon", "vacuum"]
 
 var state: GameState = null
@@ -228,6 +228,27 @@ func _restore_objects() -> void:
 			map.set_open(object, true)
 
 
+## Things and people of a "live" map come and go as soon as their conditions change.
+func _catch_up() -> void:
+	var saved: Dictionary = state.map_state()
+	for object: Dictionary in map.objects.duplicate():
+		if not state.check_all(object.get("if", [])):
+			map.remove_object(object)
+			view.remove_prop(HexMap.to_cell(object["at"]))
+	for raw: Dictionary in Content.map(map.id)["objects"]:
+		var present: bool = map.objects.any(func(object: Dictionary) -> bool: return object["id"] == raw["id"])
+		if not present and not raw["id"] in saved["gone"] and state.check_all(raw.get("if", [])):
+			map.place_object(raw.duplicate(true))
+			view.show_object(map.objects.back())
+	for spec: Dictionary in map.def.get("units", []):
+		var there: Array[Unit] = units.filter(func(unit: Unit) -> bool: return unit.id == str(spec["id"]) and unit.side != Unit.Team.PARTY)
+		if there.is_empty():
+			_appear(spec["id"])
+		elif there[0].alive() and not state.check_all(spec.get("if", [])):
+			units.erase(there[0])
+			view.remove_unit(there[0])
+
+
 ## Beds with "asleep" have somebody in them until that flag is set.
 func _tuck_in() -> void:
 	for object: Dictionary in map.objects:
@@ -257,12 +278,19 @@ func _spawn(spec: Dictionary) -> void:
 		unit.side = Unit.Team.HOSTILE
 	unit.is_spared = Fate.is_protected(state, type)
 	Rules.toughen(unit, state.difficulty)
-	if spec.has("weak_if") and state.check_all(spec["weak_if"]):
-		Rules.weaken(unit)
+	_soften(unit, spec)
 	if (saved["dead"] as Dictionary).has(unit.id):
 		unit.hp = 0
 		unit.cell = HexMap.to_cell(saved["dead"][unit.id])
 	units.append(unit)
+
+
+## Somebody has prepared this fight and it shows, for one in a place or for a whole kind.
+func _soften(unit: Unit, spec: Dictionary = {}) -> void:
+	for data: Dictionary in [spec, Content.unit(unit.type)]:
+		if data.has("weak_if") and state.check_all(data["weak_if"]):
+			Rules.weaken(unit)
+			return
 
 
 ## Enemies of a place, or a whole kind of them, that have no quarrel with the hero any more.
@@ -272,7 +300,7 @@ func _is_calm(data: Dictionary) -> bool:
 
 ## Whoever has just been given a reason lowers the weapon, but not a group the hero attacked.
 func _calm_down() -> void:
-	for spec: Dictionary in map.def["units"]:
+	for spec: Dictionary in map.def.get("units", []):
 		if spec.get("side", "") != "hostile" or not (_is_calm(spec) or _is_calm(Content.unit(spec["type"]))):
 			continue
 		for unit: Unit in units:
@@ -459,13 +487,15 @@ func _start_encounter(id: String) -> void:
 
 
 func _place_strangers(types: Array, middle: Vector2i, friendly: bool) -> void:
+	var before: int = units.size()
 	for index: int in types.size():
 		var unit: Unit = Unit.from_type(str(types[index]))
-		unit.id = "%s%d" % ["hilfe" if friendly else "begegnung", index]
+		unit.id = "%s%d" % ["hilfe" if friendly else "begegnung", before + index]
 		unit.group = "hilfe" if friendly else "begegnung"
 		unit.side = Unit.Team.PARTY if friendly else Unit.Team.HOSTILE
 		unit.is_guest = friendly
 		Rules.toughen(unit, state.difficulty)
+		_soften(unit)
 		var spread: Vector2i = Vector2i(_rng.randi_range(-3, 2), _rng.randi_range(-4, 4))
 		unit.cell = map.free_cell_near(middle + spread, occupied())
 		unit.home = unit.cell
@@ -1588,10 +1618,13 @@ func _on_option(chosen: Dictionary) -> void:
 	if not option.has("to"):
 		dialog_panel.hide()
 		mode = Mode.EXPLORE if _city == null else Mode.CITY
+	var place: HexMap = map
 	for effect: Variant in option.get("do", []):
 		_run_effect(str(effect))
 	if option.has("to"):
 		_show_node(option["to"])
+	elif map == place and battle == null and map.def.get("live", false):
+		_catch_up()
 	elif _city != null and mode == Mode.CITY:
 		_city.set_process(true)
 	_state_changed()
@@ -2257,8 +2290,8 @@ func _wake_spared() -> void:
 ## What a map does when a group is beaten: "goals" with the group, conditions and effects.
 func _check_battle_goals() -> void:
 	for goal: Dictionary in map.def.get("goals", []):
-		var beaten: bool = not units.any(func(unit: Unit) -> bool: return unit.group == goal["group"] and unit.side != Unit.Team.PARTY and unit.alive())
-		if beaten and state.check_all(goal.get("if", [])):
+		var group: Array[Unit] = units.filter(func(unit: Unit) -> bool: return unit.group == goal["group"] and unit.side != Unit.Team.PARTY)
+		if not group.is_empty() and not group.any(func(unit: Unit) -> bool: return unit.alive()) and state.check_all(goal.get("if", [])):
 			for effect: Variant in goal["do"]:
 				_run_effect(str(effect))
 	var gang_left: bool = units.any(func(unit: Unit) -> bool: return unit.group == "metzger" and unit.alive())
