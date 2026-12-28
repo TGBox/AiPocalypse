@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.155.0
+
+- 2026-12-28 (c6cdf1b): feat(companions): Webbi begleitet dich und kommentiert die Reise
+
 ## SemVer v0.154.0
 
-- 2026-12-28 (cff5ded): feat(content): Data-AL in Neu-Ulm mit Webbi, Lore und Rettungsaufgabe
+- 2026-12-28 (b1ad6b1): feat(content): Data-AL in Neu-Ulm mit Webbi, Lore und Rettungsaufgabe
 
 ## SemVer v0.153.0
 

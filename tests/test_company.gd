@@ -83,3 +83,14 @@ func test_company_survives_saving() -> bool:
 	Company.toggle_order(state, "hilde")
 	var loaded: GameState = GameState.from_dict(JSON.parse_string(JSON.stringify(state.to_dict())))
 	return Company.trust(loaded, "hilde") == 47 and Company.careful(loaded, "hilde")
+
+
+func test_webbi_helps_without_taking_a_place() -> bool:
+	var state: GameState = _state_with("kerstin")
+	var before: int = state.skill("medicine")
+	state.companions["webbi"] = 999
+	return Company.party_size(state) == 1 and state.skill("medicine") > before and Company.has_room(state, "webbi")
+
+
+func test_only_software_has_a_backup() -> bool:
+	return Company.has_backup("webbi") and not Company.has_backup("hilde")

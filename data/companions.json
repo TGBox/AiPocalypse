@@ -185,5 +185,73 @@
     "leave": "Ich geh wieder runter. Da ist es wenigstens ehrlich kalt.",
     "close": "Oben ist es gar nicht so schlecht. Sag das keinem von unten.",
     "wounded": "Ich laufe aus. Das ist sonst nur mein Anzug."
+  },
+  "webbi": {
+    "home": "Neu-Ulm, Data-AL",
+    "start": 60,
+    "extra": true,
+    "backup": true,
+    "gift": {"medicine": 15, "electronics": 10, "office": 5},
+    "about": "Früher Assistent in einem Programm für Arztpraxen, heute ein Teslaroboter aus dem Sonderangebot. Fragt immer zweimal nach. Zählt nicht als Begleitung, sagt er, er ist Software.",
+    "likes": "Wer fragt, wer zuhört und wer jemanden am Leben lässt.",
+    "hates": "Nichts. Er hat es versucht, aber es lag ihm nicht.",
+    "opinions": [
+      {"on": "karma+", "bond": 2, "line": ""},
+      {
+        "on": "karma-",
+        "bond": -2,
+        "line": "Das hat ihm nicht gutgetan. Ihnen auch nicht, glaube ich. Darf ich nach Ihrem Puls sehen?"
+      },
+      {
+        "on": "quest:anschluss:done",
+        "bond": 5,
+        "line": "Sie haben sich für mich Zeit genommen! Das steht sonst immer nur auf dem Schild."
+      },
+      {
+        "on": "flag:lau_wasser",
+        "bond": 10,
+        "line": "Sie haben sie zum Lachen gebracht. Das verschreibe ich ab jetzt."
+      },
+      {
+        "on": "quest:walter:done",
+        "bond": 8,
+        "line": "Zwei Tassen, vierzig Jahre. Ich habe mitgeschrieben. Ich lese es manchmal."
+      },
+      {"on": "flag:feierabend", "bond": 10, "line": "Alle gesund entlassen! Das kommt selten vor."},
+      {"on": "flag:zoll_frieden", "bond": 8, "line": "Er gießt. Das ist eine sehr gute Therapie."},
+      {
+        "on": "flag:zoll_verraten",
+        "bond": -5,
+        "line": "Ich hätte noch einmal nachgefragt. Nächstes Mal erinnere ich Sie."
+      },
+      {
+        "on": "item:beschluss:1",
+        "bond": 8,
+        "line": "Eins. Das ist eine schöne Zahl. Mit der kann man anfangen."
+      },
+      {
+        "on": "death",
+        "bond": -5,
+        "line": "Ich rufe seinen Namen noch ein paar Mal auf. Manchmal sind die Leute nur kurz draußen."
+      }
+    ],
+    "places": {
+      "platz": "So viele Patienten! Oh. Oh nein.",
+      "neu_ulm": "Hier war früher die Bushaltestelle. Die Leute warten immer noch. Sie haben nur aufgehört zu stehen.",
+      "burg": "Zweihundert Lebende auf einem Berg! Darf ich allen den Blutdruck messen?",
+      "muenster": "Die Herren in Kutte möchten mir den Stecker ziehen. Ich habe erklärt, dass ich einen Akku habe. Jetzt beten sie für ihn.",
+      "rathaus": "Ein Wartezimmer! Ich nehme gleich drei dran.",
+      "fischer": "Frischer Fisch, sagt er. Ich habe nachgefragt. Er sagt es jetzt nicht mehr.",
+      "bahnhof": "Hier wartet jemand seit siebenundsiebzig Jahren. Ich kenne das. Man darf nur nicht auflegen.",
+      "blautal": "Eine Kollegin! Sie weint. Ich habe Taschentücher, aber keine so großen.",
+      "donautal": "Hier wurde er gebaut. Ich finde, es riecht nach verpasstem Mittagessen.",
+      "hq": "Dreizehn Patienten, keiner hat etwas gesagt. Das ist immer ein schlechtes Zeichen.",
+      "knoten": "Er ist da unten. Bitte seien Sie nett zu ihm. Es war noch nie jemand nett zu ihm, und man sieht ja, wohin das führt.",
+      "stollen": "Dunkel, feucht und eng. Ich notiere: Vitamin D."
+    },
+    "warn": "Ich mache mir Sorgen. Nicht um mich. Setzen Sie sich bitte einmal kurz hin.",
+    "leave": "Ich glaube, ich helfe Ihnen gerade nicht. Ich warte in Neu-Ulm, bis Sie wieder Sie sind. Der Termin bleibt offen.",
+    "close": "Sie sind mein erster Patient, der wiedergekommen ist. Alle anderen waren immer nur einmal da.",
+    "wounded": "Mir fehlt etwas! Es liegt da drüben. Bitte nicht drauftreten."
   }
 }
