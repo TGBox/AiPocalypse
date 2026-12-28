@@ -2,7 +2,8 @@
 
 ## SemVer v0.208.0
 
-- 2026-12-28 (bcf0007): feat(story): add rumours and endings about the people who died
+- 2026-12-28 (5258cec): docs(i18n): use the same place names in every English text
+- 2026-12-28 (e752970): feat(story): add rumours and endings about the people who died
 
 ## SemVer v0.207.0
 
