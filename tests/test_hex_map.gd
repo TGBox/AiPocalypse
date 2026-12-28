@@ -45,3 +45,24 @@ func test_open_doors_can_be_seen_through() -> bool:
 	var closed: bool = map.opaque(Vector2i(2, 0))
 	map.set_open(door, true)
 	return closed and not map.opaque(Vector2i(2, 0)) and not map.blocked(Vector2i(2, 0))
+
+
+## Turning the camera must not change where a click lands, nor what a map looks like to its people.
+func test_cells_are_found_from_every_side() -> bool:
+	var ok: bool = true
+	for turn: int in 4:
+		HexGrid.turn = turn
+		for x: int in range(-6, 7):
+			for y: int in range(-6, 7):
+				var cell: Vector2i = Vector2i(x, y)
+				if HexGrid.to_cell(HexGrid.to_pixel(Vector2(cell))) != cell:
+					ok = false
+		if HexGrid.to_pixel(Vector2(HexGrid.seen_as(Vector2i(1, 0)))) != Vector2(16, 12):
+			ok = false
+	HexGrid.turn = 0
+	return ok
+
+
+func test_four_quarters_make_a_full_turn() -> bool:
+	var cell: Vector2 = Vector2(3, -5)
+	return HexGrid.turned(HexGrid.turned(cell, 1), 3) == cell and HexGrid.turned(cell, 4) == cell and HexGrid.turned(cell, -1) == HexGrid.turned(cell, 3)

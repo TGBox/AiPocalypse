@@ -2,7 +2,8 @@
 
 ## SemVer v0.179.0
 
-- 2026-12-28 (2f648a0): feat(combat): KÃ¶rperteile anvisieren mit V, Fadenkreuz und eigenem Knopf
+- 2026-12-28 (81df821): test: Gedrehte Karte und KÃ¶rperteile geprÃ¼ft
+- 2026-12-28 (82a0cea): feat(combat): KÃ¶rperteile anvisieren mit V, Fadenkreuz und eigenem Knopf
 
 ## SemVer v0.178.0
 
