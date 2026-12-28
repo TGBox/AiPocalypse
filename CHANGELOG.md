@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.192.0
+
+- 2026-12-28 (c782623): feat(language): translate the interface and the rules into English
+
 ## SemVer v0.191.0
 
-- 2026-12-28 (789ff9c): refactor(world): send the messages of the running game through the language
+- 2026-12-28 (aae2415): refactor(world): send the messages of the running game through the language
 - 2026-12-28 (93bed61): refactor(ui): send the texts of all windows through the language
 - 2026-12-28 (b99329b): refactor(core): send the texts of rules and state through the language
 - 2026-12-28 (5d32b82): feat(language): look up texts in a table of the chosen language
