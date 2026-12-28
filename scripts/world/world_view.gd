@@ -57,6 +57,7 @@ var _lamps: Array[PointLight2D] = []
 
 func _init() -> void:
 	Prop.flat = false
+	HexGrid.turn = 0
 	stretch = true
 	stretch_shrink = PIXEL_SIZE
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -223,8 +224,29 @@ func center_on(cell: Vector2, instantly: bool = false) -> void:
 func scroll(offset: Vector2) -> void:
 	_camera.position_smoothing_enabled = false
 	_camera.position += offset / PIXEL_SIZE
-	var limit: Vector2 = Vector2(map.size.x + map.size.y, map.size.x + map.size.y) * Vector2(16, 12)
-	_camera.position = _camera.position.clamp(Vector2(-map.size.y * 16.0, 0), Vector2(map.size.x * 16.0, limit.y))
+	var limits: Rect2 = Rect2(HexGrid.to_pixel(Vector2.ZERO), Vector2.ZERO)
+	for corner: Vector2i in [Vector2i(map.size.x, 0), Vector2i(0, map.size.y), map.size]:
+		limits = limits.expand(HexGrid.to_pixel(Vector2(corner)))
+	_camera.position = _camera.position.clamp(limits.position, limits.end)
+
+
+## Turns the picture by quarters around the spot in its middle.
+func rotate_view(quarters: int) -> void:
+	var middle: Vector2 = HexGrid.to_ground(_camera.position)
+	HexGrid.turn = posmod(HexGrid.turn + quarters, 4)
+	_camera.position = HexGrid.to_pixel(middle)
+	_camera.reset_smoothing()
+	_ground.queue_redraw()
+	_effects.clear()
+	for prop: Prop in _props.values():
+		prop.position = HexGrid.to_pixel(Vector2(prop.cell))
+		prop.queue_redraw()
+	for unit_view: UnitView in _views.values():
+		unit_view.ground = unit_view.ground
+	if _hero != null:
+		reveal_around(_hero)
+	modulate = Color(0.35, 0.35, 0.35)
+	create_tween().tween_property(self, "modulate", Color.WHITE, 0.2)
 
 
 func shake(amount: float) -> void:
@@ -326,14 +348,14 @@ func add_stain(unit: Unit, amount: float) -> void:
 	var color: Color = Color(0.05, 0.05, 0.06) if unit.is_machine else Color(0.36, 0.05, 0.03)
 	var foot: Vector2 = HexGrid.to_pixel(Vector2(unit.cell))
 	for i: int in clampi(roundi(amount * 0.6), 2, 9):
-		stains.append({"at": foot + Vector2(randf_range(-13, 13), randf_range(-7, 7)), "size": randf_range(0.8, 1.2 + amount * 0.14), "color": Color(color, randf_range(0.45, 0.8))})
+		stains.append({"at": HexGrid.to_ground(foot + Vector2(randf_range(-13, 13), randf_range(-7, 7))), "size": randf_range(0.8, 1.2 + amount * 0.14), "color": Color(color, randf_range(0.45, 0.8))})
 	while stains.size() > MAX_STAINS:
 		stains.pop_front()
 
 
 func _draw_marks() -> void:
 	for stain: Dictionary in stains:
-		_marks.draw_set_transform(stain["at"], 0.0, Vector2(1.0, 0.55))
+		_marks.draw_set_transform(HexGrid.to_pixel(stain["at"]), 0.0, Vector2(1.0, 0.55))
 		_marks.draw_circle(Vector2.ZERO, stain["size"], stain["color"])
 	_marks.draw_set_transform(Vector2.ZERO)
 	for i: int in route.size():

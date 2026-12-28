@@ -130,12 +130,12 @@ func reset_conditions() -> void:
 
 
 func face(target: Vector2i) -> void:
-	var direction: Vector2 = HexGrid.to_pixel(Vector2(target - cell))
+	var direction: Vector2 = HexGrid.flat(Vector2(target - cell))
 	if direction.is_zero_approx():
 		return
 	var best: float = -INF
 	for i: int in HexGrid.DIRECTIONS.size():
-		var match_value: float = HexGrid.to_pixel(Vector2(HexGrid.DIRECTIONS[i])).normalized().dot(direction.normalized())
+		var match_value: float = HexGrid.flat(Vector2(HexGrid.DIRECTIONS[i])).normalized().dot(direction.normalized())
 		if match_value > best:
 			best = match_value
 			facing = i

@@ -44,7 +44,10 @@ func _draw_cell(cell: Vector2i) -> void:
 		return
 	var kind: String = map.floor_kind(cell)
 	var base: Color = COLORS[kind]
-	base = base.darkened(clampf(0.12 + _stains.get_noise_2d(center.x, center.y * 1.3) * 0.7, 0.0, 0.5))
+	# Dirt and planks stay where they are on the map when the camera turns.
+	var still: Vector2 = HexGrid.flat(Vector2(cell))
+	var across: Vector2 = Vector2(-1, 1) if HexGrid.turn % 2 == 1 else Vector2.ONE
+	base = base.darkened(clampf(0.12 + _stains.get_noise_2d(still.x, still.y * 1.3) * 0.7, 0.0, 0.5))
 	base = base.lightened(Painter.noise(cell) * 0.05)
 	draw_colored_polygon(Painter.diamond(center, 1.03), base)
 	var dark: Color = base.darkened(0.3)
@@ -66,8 +69,8 @@ func _draw_cell(cell: Vector2i) -> void:
 				draw_line(center + Vector2(-8, -2), center + Vector2(6, 4), light, 1.0)
 		"wood":
 			for i: int in 3:
-				var shift: Vector2 = Vector2(-16, 12) * (i / 3.0 - 0.5)
-				draw_line(center + shift - Vector2(8, 6), center + shift + Vector2(8, 6), dark, 1.0)
+				var shift: Vector2 = Vector2(-16, 12) * across * (i / 3.0 - 0.5)
+				draw_line(center + shift - Vector2(8, 6) * across, center + shift + Vector2(8, 6) * across, dark, 1.0)
 			if Painter.noise(cell, 2) > 0.6:
 				draw_rect(Rect2(center + Vector2(-2, -1), Vector2(1, 1)), dark.darkened(0.4))
 		"metal":
@@ -86,8 +89,8 @@ func _draw_cell(cell: Vector2i) -> void:
 	if map.symbol(cell) == "=":
 		draw_colored_polygon(Painter.diamond(center, 1.0), Color(0.40, 0.30, 0.20))
 		for i: int in 4:
-			var offset: Vector2 = Vector2(16, 12) * (i / 4.0 - 0.4)
-			draw_line(center + offset + Vector2(8, -6), center + offset - Vector2(8, -6), Color(0.24, 0.17, 0.11), 1.0)
+			var offset: Vector2 = Vector2(16, 12) * across * (i / 4.0 - 0.4)
+			draw_line(center + offset + Vector2(8, -6) * across, center + offset - Vector2(8, -6) * across, Color(0.24, 0.17, 0.11), 1.0)
 	_draw_dirt(cell, center, kind)
 
 

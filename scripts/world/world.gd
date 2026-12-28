@@ -937,7 +937,7 @@ func _glide(unit: Unit, cell: Vector2i, duration: float) -> void:
 	unit_view.walking = true
 	_play_step(unit, duration)
 	var tween: Tween = unit_view.create_tween()
-	tween.tween_property(unit_view, "position", HexGrid.to_pixel(Vector2(cell)), duration)
+	tween.tween_property(unit_view, "ground", Vector2(cell), duration)
 	if unit.is_hero:
 		tween.parallel().tween_callback(view.reveal_around.bind(unit)).set_delay(duration * 0.5)
 	await tween.finished
