@@ -1,8 +1,13 @@
 # Changelog
 
+## SemVer v0.191.0
+
+- 2026-12-28 (289d15f): feat(language): look up texts in a table of the chosen language
+
 ## SemVer v0.190.2
 
-- 2026-12-28 (a890d45): fix(dialogs): match the skill of a check to what the hero does
+- 2026-12-28 (258858e): Merge pull request #11 from TGBox/feature/raeumliche-figuren
+- 2026-12-28 (14011b5): fix(dialogs): match the skill of a check to what the hero does
 
 ## SemVer v0.190.1
 
