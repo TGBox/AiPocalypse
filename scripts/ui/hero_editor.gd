@@ -178,6 +178,29 @@ func _refresh() -> void:
 		watcher.call()
 
 
+## What the chosen quirks add to one value.
+func _quirk_bonus(kind: String) -> int:
+	var total: int = 0
+	for id: Variant in _choice["traits"]:
+		total += int(Content.load_file("perks")["traits"][id]["effects"].get(kind, 0))
+	return total
+
+
+## The skill as the game will start with it: main subject and quirks included.
+func _starting_skill(id: String) -> int:
+	var attributes: Dictionary = {}
+	for key: String in Rules.ATTRIBUTES:
+		attributes[key] = clampi(int(_choice["attributes"][key]) + _quirk_bonus("attribute:" + key), Rules.ATTRIBUTE_MIN, Rules.ATTRIBUTE_MAX)
+	var value: int = Rules.base_skill(attributes, id) + _quirk_bonus("skill:" + id)
+	return clampi(value + (Rules.TAG_BONUS if id in _choice["tags"] else 0), 0, Rules.SKILL_MAX)
+
+
+## " (+15)" behind a value that quirks change.
+func _quirk_note(kind: String) -> String:
+	var amount: int = _quirk_bonus(kind)
+	return "" if amount == 0 else "  (%s %s)" % [Language.t("Marotte"), StatSheet.signed(amount)]
+
+
 func _points_left() -> int:
 	var used: int = 0
 	for id: String in Rules.ATTRIBUTES:
@@ -318,7 +341,9 @@ func _fill_attributes(column: VBoxContainer, note: Label) -> void:
 		value.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		row.add_child(value)
 		row.add_child(_step_button("+", id, 1))
-		_watchers.append(func() -> void: value.text = str(int(_choice["attributes"][id])))
+		_watchers.append(func() -> void:
+			value.text = str(int(_choice["attributes"][id]))
+			label.text = Language.t(Rules.ATTRIBUTES[id]["name"]) + _quirk_note("attribute:" + id))
 		row.mouse_filter = Control.MOUSE_FILTER_STOP
 		_explain(row, note, "%s: %s" % [Language.t(Rules.ATTRIBUTES[id]["name"]), Language.t(Rules.ATTRIBUTES[id]["text"])], Language.t(VALUE_HINT))
 		column.add_child(row)
@@ -352,7 +377,7 @@ func _fill_tags(column: VBoxContainer, note: Label) -> void:
 		_explain(button, note, "%s: %s" % [Language.t(Rules.SKILLS[id]["name"]), Language.t(Rules.SKILLS[id]["text"])], Language.t(VALUE_HINT))
 		_watchers.append(func() -> void:
 			var chosen: bool = id in _choice["tags"]
-			button.text = "%s %s  %d %%" % ["[x]" if chosen else "[ ]", Language.t(Rules.SKILLS[id]["name"]), Rules.base_skill(_choice["attributes"], id) + (Rules.TAG_BONUS if chosen else 0)]
+			button.text = "%s %s  %d %%%s" % ["[x]" if chosen else "[ ]", Language.t(Rules.SKILLS[id]["name"]), _starting_skill(id), _quirk_note("skill:" + id)]
 			button.add_theme_color_override("font_color", Color.WHITE if chosen else UiKit.GREEN))
 		column.add_child(button)
 
