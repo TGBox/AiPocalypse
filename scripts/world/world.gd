@@ -939,7 +939,7 @@ func use_object(object: Dictionary) -> void:
 	elif object.has("exit"):
 		leave_through(object["exit"])
 	elif object.has("dialog"):
-		start_dialog(object["dialog"], object["name"], {}, object)
+		start_dialog(object["dialog"], object["name"], object.get("look", {}), object)
 	elif object.has("loot"):
 		say(str(object["text"]))
 		_open_loot(object["id"], object["name"], object["loot"], int(object.get("karma", 0)))

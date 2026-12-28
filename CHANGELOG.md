@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.156.0
+
+- 2026-12-28 (920f9ba): feat(world): GegenstÃ¤nde, die reden, haben ein Gesicht
+
 ## SemVer v0.155.0
 
-- 2026-12-28 (c6cdf1b): feat(companions): Webbi begleitet dich und kommentiert die Reise
+- 2026-12-28 (544284d): feat(companions): Webbi begleitet dich und kommentiert die Reise
 
 ## SemVer v0.154.0
 
