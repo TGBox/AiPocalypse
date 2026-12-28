@@ -2,7 +2,8 @@
 
 ## SemVer v0.191.0
 
-- 2026-12-28 (787a68c): refactor(core): send the texts of rules and state through the language
+- 2026-12-28 (4286ff0): refactor(ui): send the texts of all windows through the language
+- 2026-12-28 (b99329b): refactor(core): send the texts of rules and state through the language
 - 2026-12-28 (5d32b82): feat(language): look up texts in a table of the chosen language
 
 ## SemVer v0.190.2

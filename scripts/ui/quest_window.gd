@@ -20,7 +20,7 @@ var _follow: Button = null
 
 
 func _init(state: GameState) -> void:
-	super("Missionen", Vector2(1200, 670))
+	super(Language.t("Missionen"), Vector2(1200, 670))
 	_state = state
 	content.add_child(_tabs)
 	var columns: HBoxContainer = UiKit.row(10)
@@ -31,7 +31,7 @@ func _init(state: GameState) -> void:
 	_detail = add_monitor(columns, 1.5)
 	var footer: HBoxContainer = UiKit.row(12)
 	content.add_child(footer)
-	footer.add_child(UiKit.wrapped("Der Pfeil im Spiel zeigt immer zur verfolgten Mission. Doppelklick in der Liste geht auch.", 20, UiKit.PAPER))
+	footer.add_child(UiKit.wrapped(Language.t("Der Pfeil im Spiel zeigt immer zur verfolgten Mission. Doppelklick in der Liste geht auch."), 20, UiKit.PAPER))
 	_follow = UiKit.button("", func() -> void: follow(_selected))
 	_follow.custom_minimum_size.x = 260
 	footer.add_child(_follow)
@@ -58,7 +58,7 @@ func show_filter(wanted: String) -> void:
 	_filter = wanted
 	UiKit.clear(_tabs)
 	for id: String in FILTERS:
-		var tab: Button = UiKit.button("%s (%d)" % [FILTERS[id], missions(id).size()], show_filter.bind(id))
+		var tab: Button = UiKit.button("%s (%d)" % [Language.t(FILTERS[id]), missions(id).size()], show_filter.bind(id))
 		tab.custom_minimum_size.x = 140
 		UiKit.light_up(tab, id == wanted)
 		_tabs.add_child(tab)
@@ -90,7 +90,7 @@ func _fill_list(found: Array[String]) -> void:
 	UiKit.clear(_list)
 	_entries.clear()
 	if found.is_empty():
-		_list.add_child(UiKit.wrapped("Noch nichts. Geduld, in Ulm geht immer etwas schief.", 22))
+		_list.add_child(UiKit.wrapped(Language.t("Noch nichts. Geduld, in Ulm geht immer etwas schief."), 22))
 	for id: String in found:
 		var entry: Entry = Entry.new(id)
 		entry.pressed.connect(select.bind(id))
@@ -101,7 +101,7 @@ func _fill_list(found: Array[String]) -> void:
 		_list.add_child(entry)
 	var unknown: int = Content.load_file("quests").size() - _state.quests.size()
 	if _filter == "" and unknown > 0:
-		_list.add_child(UiKit.wrapped("%d weitere hat dir noch niemand aufgehalst." % unknown, 19, UiKit.GREEN_DIM))
+		_list.add_child(UiKit.wrapped(Language.t("%d weitere hat dir noch niemand aufgehalst.") % unknown, 19, UiKit.GREEN_DIM))
 
 
 # --- One mission --------------------------------------------------------------
@@ -110,7 +110,7 @@ func _show_mission(id: String) -> void:
 	UiKit.clear(_detail)
 	(_detail.get_parent() as ScrollContainer).scroll_vertical = 0
 	var active: bool = _state.quest_state(id) == "active"
-	_follow.text = "Wird verfolgt" if id == _state.tracked and active else "Diese Mission verfolgen"
+	_follow.text = Language.t("Wird verfolgt") if id == _state.tracked and active else Language.t("Diese Mission verfolgen")
 	_follow.disabled = not active or id == _state.tracked
 	if id == "":
 		return
@@ -122,25 +122,25 @@ func _show_mission(id: String) -> void:
 	if not chapter.is_empty():
 		_add_chapters(id, chapter)
 	if not active:
-		_add_steps(id, "So ist es gelaufen")
+		_add_steps(id, Language.t("So ist es gelaufen"))
 		return
 	_detail.add_child(UiKit.wrapped(_state.quest_note(id), 22))
 	var place: String = QuestGuide.place_of(_state, id)
 	if place != "":
-		_detail.add_child(UiKit.wrapped("Weiter geht es hier: %s" % place, 21, UiKit.WATER))
-	_add_steps(id, "Schritte")
+		_detail.add_child(UiKit.wrapped(Language.t("Weiter geht es hier: %s") % place, 21, UiKit.WATER))
+	_add_steps(id, Language.t("Schritte"))
 
 
 func _progress_row(id: String) -> HBoxContainer:
 	var status: String = _state.quest_state(id)
 	var line: HBoxContainer = UiKit.row(12)
-	line.add_child(UiKit.label(STATES[status], 21, UiKit.GREEN if status == "done" else COLORS[status]))
+	line.add_child(UiKit.label(Language.t(STATES[status]), 21, UiKit.GREEN if status == "done" else COLORS[status]))
 	var progress: Vector2i = QuestGuide.progress(_state, id)
 	var bar: Meter = Meter.create(Vector2(0, 14), progress.x, progress.y, COLORS[status])
 	bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	line.add_child(bar)
-	line.add_child(UiKit.label("%d von %d Schritten" % [progress.x, progress.y], 21, UiKit.PAPER))
+	line.add_child(UiKit.label(Language.t("%d von %d Schritten") % [progress.x, progress.y], 21, UiKit.PAPER))
 	return line
 
 
@@ -153,11 +153,11 @@ func _add_chapters(id: String, chapter: Dictionary) -> void:
 	path.finished = finished
 	_detail.add_child(path)
 	if not finished:
-		_detail.add_child(UiKit.wrapped("Kapitel %d von %d: %s" % [chapter["number"], chapter["count"], chapter["title"]], 23, UiKit.PAPER))
+		_detail.add_child(UiKit.wrapped(Language.t("Kapitel %d von %d: %s") % [chapter["number"], chapter["count"], chapter["title"]], 23, UiKit.PAPER))
 		_detail.add_child(UiKit.wrapped(str(chapter["text"]), 21))
 	var past: Array = (Content.quest(id)["chapters"] as Array).slice(0, chapter["count"] if finished else chapter["number"] - 1)
 	for index: int in past.size():
-		_detail.add_child(UiKit.wrapped("Kapitel %d, geschafft: %s" % [index + 1, past[index]["title"]], 20, UiKit.GREEN_DIM.lightened(0.1)))
+		_detail.add_child(UiKit.wrapped(Language.t("Kapitel %d, geschafft: %s") % [index + 1, past[index]["title"]], 20, UiKit.GREEN_DIM.lightened(0.1)))
 	_detail.add_child(UiKit.label("", 4))
 
 
@@ -177,7 +177,7 @@ func _add_steps(id: String, caption: String) -> void:
 		_detail.add_child(line)
 		var inner: String = step["sub"]
 		if not done and inner != "" and _state.quest_state(inner) == "active":
-			var jump: Button = UiKit.screen_button("> Dazu gehört: %s" % Content.quest(inner)["title"], _open.bind(inner), UiKit.AMBER, 20)
+			var jump: Button = UiKit.screen_button(Language.t("> Dazu gehört: %s") % Content.quest(inner)["title"], _open.bind(inner), UiKit.AMBER, 20)
 			_detail.add_child(jump)
 
 
@@ -223,10 +223,10 @@ class Entry:
 		_title.add_theme_color_override("font_color", COLORS[status])
 		var words: PackedStringArray = []
 		if id == GameState.MAIN_QUEST:
-			words.append("Hauptmission")
+			words.append(Language.t("Hauptmission"))
 		if followed:
-			words.append("wird verfolgt")
-		words.append("%d von %d" % [progress.x, progress.y] if status == "active" else str(FILTERS[status]).to_lower())
+			words.append(Language.t("wird verfolgt"))
+		words.append(Language.t("%d von %d") % [progress.x, progress.y] if status == "active" else Language.t(FILTERS[status]).to_lower())
 		_note.text = ", ".join(words)
 		_gauge.set_value(progress.x, progress.y, COLORS[status])
 		var frame: Color = UiKit.AMBER if selected else UiKit.GREEN_DIM.darkened(0.4)

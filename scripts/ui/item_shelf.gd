@@ -40,10 +40,10 @@ func _show() -> void:
 	UiKit.clear(_tabs)
 	UiKit.clear(_sorts)
 	for i: int in FILTERS.size():
-		_add_tab(_tabs, FILTERS[i][0], i == filter, func() -> void: filter = i)
-	_sorts.add_child(UiKit.label("Nach" if _narrow else "Sortiert nach", 19, UiKit.PAPER))
+		_add_tab(_tabs, Language.t(FILTERS[i][0]), i == filter, func() -> void: filter = i)
+	_sorts.add_child(UiKit.label(Language.t("Nach") if _narrow else Language.t("Sortiert nach"), 19, UiKit.PAPER))
 	for i: int in SORTS.size():
-		_add_tab(_sorts, SORTS[i][0], i == sorting, func() -> void: sorting = i)
+		_add_tab(_sorts, Language.t(SORTS[i][0]), i == sorting, func() -> void: sorting = i)
 
 
 func _add_tab(row: HBoxContainer, text: String, chosen: bool, choose: Callable) -> void:
@@ -89,7 +89,7 @@ static func headline_value(id: String, state: GameState) -> String:
 		"weapon":
 			return "%d–%d" % [int(data["min"]), int(data["max"])]
 		"armor":
-			return "Schutz %d" % int(data["block"])
+			return Language.t("Schutz %d") % int(data["block"])
 		"aid":
-			return "+%d TP" % state.healing(id) if data.has("heal") else ""
+			return Language.t("+%d TP") % state.healing(id) if data.has("heal") else ""
 	return ""

@@ -49,7 +49,7 @@ func _init() -> void:
 	_notice = UiKit.wrapped("", 21, UiKit.AMBER)
 	_notice.max_lines_visible = 2
 	footer.add_child(_notice)
-	footer.add_child(UiKit.label("Tasten 1 bis 9 antworten", 19, Color(0.70, 0.64, 0.50)))
+	footer.add_child(UiKit.label(Language.t("Tasten 1 bis 9 antworten"), 19, Color(0.70, 0.64, 0.50)))
 	column.add_child(footer)
 
 
@@ -61,7 +61,7 @@ func show_node(speaker: String, look: Dictionary, node: Dictionary, state: GameS
 	_portrait.show_look(look)
 	_text.text = str(node["text"]).replace("{name}", str(state.hero["name"]))
 	_text.scroll_to_line(0)
-	_portrait.talking = clampf(_text.text.length() / 45.0, 1.0, 5.0) if "„" in _text.text else 0.0
+	_portrait.talking = clampf(_text.text.length() / 45.0, 1.0, 5.0) if "“" in _text.text else 0.0
 	UiKit.clear(_options)
 	_visible_options.clear()
 	for raw: Variant in node["options"]:
@@ -80,13 +80,13 @@ func _add_option(option: Dictionary, state: GameState) -> void:
 	_visible_options.append(option)
 	var tag: String = ""
 	if option.has("skill"):
-		tag = "[%s %d] " % [Rules.SKILLS[option["skill"]]["name"], int(option["min"])]
+		tag = "[%s %d] " % [Language.t(Rules.SKILLS[option["skill"]]["name"]), int(option["min"])]
 	elif state.option_price(option) > 0:
-		tag = "[%d %s] " % [state.option_price(option), "Bon" if state.option_price(option) == 1 else "Bons"]
+		tag = "[%d %s] " % [state.option_price(option), Language.t("Bon") if state.option_price(option) == 1 else Language.t("Bons")]
 	var allowed: bool = state.option_allowed(option)
 	var line: String = "%d. %s%s" % [_visible_options.size(), tag, option["text"]]
 	if not allowed and option.has("skill"):
-		line += " (du hast %d)" % state.skill(str(option["skill"]))
+		line += Language.t(" (du hast %d)") % state.skill(str(option["skill"]))
 	var color: Color = UiKit.AMBER if option.has("skill") else UiKit.GREEN
 	var button: Button = UiKit.screen_button(line, func() -> void:
 		_notice.text = ""

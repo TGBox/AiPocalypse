@@ -29,7 +29,7 @@ var _buttons: Dictionary = {}
 
 
 func _init(battle: Battle, attacker: Unit, targets: Array[Unit], target: Unit) -> void:
-	super("Körperteil anvisieren", Vector2(820, 560))
+	super(Language.t("Körperteil anvisieren"), Vector2(820, 560))
 	_battle = battle
 	_attacker = attacker
 	_targets = targets
@@ -70,7 +70,7 @@ func _target_row() -> HBoxContainer:
 	_name.clip_text = true
 	line.add_child(_name)
 	if _targets.size() > 1:
-		line.add_child(UiKit.button("Nächstes Ziel (Tab)", next_target))
+		line.add_child(UiKit.button(Language.t("Nächstes Ziel (Tab)"), next_target))
 	return line
 
 
@@ -87,21 +87,21 @@ func choose(part: String) -> void:
 
 
 func _show_target() -> void:
-	_name.text = "%s, %d von %d TP" % [_target.name, _target.hp, _target.max_hp]
+	_name.text = Language.t("%s, %d von %d TP") % [_target.name, _target.hp, _target.max_hp]
 	_life.set_value(_target.hp, _target.max_hp, UiKit.RED)
 	for index: int in PARTS.size():
 		var part: String = PARTS[index]
 		var button: Button = _buttons[part]
-		button.text = "%d  %s  %d %%\n%s" % [index + 1, part_name(part), _battle.chance(_attacker, _target, part), EFFECTS[part]]
+		button.text = "%d  %s  %d %%\n%s" % [index + 1, part_name(part), _battle.chance(_attacker, _target, part), Language.t(EFFECTS[part])]
 		button.disabled = _battle.why_not(_attacker, _target, part) != ""
 	var reason: String = _battle.why_not(_attacker, _target, "torso")
 	var cost: int = Battle.attack_cost(_attacker, "torso", false)
-	_note.text = "Kostet %d von deinen %d AP. Klick auf den Körperteil oder drück die Zahl." % [cost, _attacker.ap] if reason == "" else "Geht gerade nicht: %s. Ein gezielter Angriff kostet %d AP, du hast %d." % [reason, cost, _attacker.ap]
+	_note.text = Language.t("Kostet %d von deinen %d AP. Klick auf den Körperteil oder drück die Zahl.") % [cost, _attacker.ap] if reason == "" else Language.t("Geht gerade nicht: %s. Ein gezielter Angriff kostet %d AP, du hast %d.") % [reason, cost, _attacker.ap]
 	_note.add_theme_color_override("font_color", UiKit.PAPER if reason == "" else UiKit.RED.lightened(0.2))
 
 
 func part_name(part: String) -> String:
-	return Rules.BODY_PARTS[part]["machine" if _target.is_machine else "person"]
+	return Language.t(Rules.BODY_PARTS[part]["machine" if _target.is_machine else "person"])
 
 
 func _unhandled_key_input(event: InputEvent) -> void:

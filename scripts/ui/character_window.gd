@@ -13,7 +13,7 @@ var _hint: Label = null
 
 
 func _init(state: GameState) -> void:
-	super("Steckbrief: %s" % state.hero["name"], Vector2(1140, 640))
+	super(Language.t("Steckbrief: %s") % state.hero["name"], Vector2(1140, 640))
 	_state = state
 	var columns: HBoxContainer = UiKit.row(12)
 	columns.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -21,7 +21,7 @@ func _init(state: GameState) -> void:
 	_left = add_monitor(columns, 0.85)
 	_middle = add_monitor(columns, 1.1)
 	_right = add_monitor(columns, 1.1)
-	_hint = UiKit.wrapped("Fahr mit der Maus über einen Wert, um mehr zu erfahren.", 20, UiKit.PAPER)
+	_hint = UiKit.wrapped(Language.t("Fahr mit der Maus über einen Wert, um mehr zu erfahren."), 20, UiKit.PAPER)
 	_hint.custom_minimum_size.y = 48
 	content.add_child(_hint)
 	refresh()
@@ -52,27 +52,27 @@ func _pair(name: String, value: String, hint: String, color: Color = UiKit.GREEN
 
 func _fill_attributes() -> void:
 	for id: String in Rules.ATTRIBUTES:
-		var data: Dictionary = Rules.ATTRIBUTES[id]
+		var data: Dictionary = Language.translate(Rules.ATTRIBUTES[id])
 		_left.add_child(_pair(data["name"], str(_state.attribute(id)), data["text"]))
 	_left.add_child(UiKit.label("", 10))
 	var level: int = _state.level()
-	_left.add_child(_pair("Stufe", str(level), "Alle zwei Stufen darfst du eine Eigenheit wählen. Man wird ja wunderlich."))
-	_left.add_child(_pair("Erfahrung", "%d / %d" % [int(_state.hero["xp"]), Rules.xp_for_level(level + 1)], "Erfahrung gibt es für Kämpfe, Missionen und kluge Sätze."))
-	_left.add_child(_pair("Trefferpunkte", "%d / %d" % [int(_state.hero["hp"]), _state.max_hp()], "Bei null kommt Pfand-Paule und nimmt die Schuhe."))
-	_left.add_child(_pair("Aktionspunkte", str(_state.max_ap()), "So viel schaffst du in einem Zug."))
-	_left.add_child(_pair("Ausweichen", str(_state.evasion()), "Zieht Gegnern so viele Prozent vom Treffen ab."))
-	_left.add_child(_pair("Kritisch", "%d %%" % (_state.attribute("luck") + _state.bonus("crit")), "Chance auf Treffer, über die man noch auf der Beerdigung spricht."))
-	_left.add_child(_pair("Leumund", _state.karma_title(), "Was die Stadt über dich sagt, wenn du nicht im Raum bist."))
+	_left.add_child(_pair(Language.t("Stufe"), str(level), Language.t("Alle zwei Stufen darfst du eine Eigenheit wählen. Man wird ja wunderlich.")))
+	_left.add_child(_pair(Language.t("Erfahrung"), "%d / %d" % [int(_state.hero["xp"]), Rules.xp_for_level(level + 1)], Language.t("Erfahrung gibt es für Kämpfe, Missionen und kluge Sätze.")))
+	_left.add_child(_pair(Language.t("Trefferpunkte"), "%d / %d" % [int(_state.hero["hp"]), _state.max_hp()], Language.t("Bei null kommt Pfand-Paule und nimmt die Schuhe.")))
+	_left.add_child(_pair(Language.t("Aktionspunkte"), str(_state.max_ap()), Language.t("So viel schaffst du in einem Zug.")))
+	_left.add_child(_pair(Language.t("Ausweichen"), str(_state.evasion()), Language.t("Zieht Gegnern so viele Prozent vom Treffen ab.")))
+	_left.add_child(_pair(Language.t("Kritisch"), "%d %%" % (_state.attribute("luck") + _state.bonus("crit")), Language.t("Chance auf Treffer, über die man noch auf der Beerdigung spricht.")))
+	_left.add_child(_pair(Language.t("Leumund"), _state.karma_title(), Language.t("Was die Stadt über dich sagt, wenn du nicht im Raum bist.")))
 
 
 func _fill_skills() -> void:
 	var points: int = int(_state.hero["points"])
 	if points > 0:
-		_middle.add_child(UiKit.headline("▲ %d Punkte zu verteilen" % points, 25))
+		_middle.add_child(UiKit.headline(Language.t("▲ %d Punkte zu verteilen") % points, 25))
 	else:
-		_middle.add_child(UiKit.label("Fertigkeiten, keine freien Punkte", 22, UiKit.GREEN_DIM))
+		_middle.add_child(UiKit.label(Language.t("Fertigkeiten, keine freien Punkte"), 22, UiKit.GREEN_DIM))
 	for id: String in Rules.SKILLS:
-		var data: Dictionary = Rules.SKILLS[id]
+		var data: Dictionary = Language.translate(Rules.SKILLS[id])
 		var tagged: bool = id in _state.hero["tags"]
 		var line: HBoxContainer = UiKit.row()
 		var name: Label = UiKit.label(("• " if tagged else "  ") + str(data["name"]), 23, Color.WHITE if tagged else UiKit.GREEN)
@@ -82,7 +82,7 @@ func _fill_skills() -> void:
 		if points > 0:
 			line.add_child(_train_button("+1", id, 1))
 			line.add_child(_train_button("+5", id, 5))
-		_middle.add_child(_with_hint(line, str(data["text"]) + (" Hauptfach: Jeder Punkt zählt doppelt." if tagged else "")))
+		_middle.add_child(_with_hint(line, str(data["text"]) + (Language.t(" Hauptfach: Jeder Punkt zählt doppelt.") if tagged else "")))
 
 
 func _train_button(text: String, id: String, times: int) -> Button:
@@ -106,20 +106,20 @@ func _fill_perks() -> void:
 		var words: VBoxContainer = UiKit.column(0)
 		words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		words.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		words.add_child(UiKit.label("Marotte", 18, UiKit.GREEN_DIM.lightened(0.2)))
+		words.add_child(UiKit.label(Language.t("Marotte"), 18, UiKit.GREEN_DIM.lightened(0.2)))
 		words.add_child(UiKit.wrapped(str(data["name"]), 21))
 		line.add_child(words)
 		_right.add_child(_with_hint(line, "%s. %s" % [Rules.effect_text(data["effects"]), data["text"]]))
 	for id: Variant in _state.hero["perks"]:
 		var data: Dictionary = catalog["perks"][id]
-		_right.add_child(_with_hint(UiKit.label("Eigenheit: %s" % data["name"], 21), data["text"]))
+		_right.add_child(_with_hint(UiKit.label(Language.t("Eigenheit: %s") % data["name"], 21), data["text"]))
 	if int(_state.hero["perk_picks"]) <= 0:
-		_right.add_child(UiKit.wrapped("Eigenheiten wählst du auf den Stufen 2, 4, 6 und so weiter.", 20, UiKit.GREEN_DIM))
+		_right.add_child(UiKit.wrapped(Language.t("Eigenheiten wählst du auf den Stufen 2, 4, 6 und so weiter."), 20, UiKit.GREEN_DIM))
 
 
 ## One card per perk. A click takes it.
 func _offer_perks(perks: Dictionary) -> void:
-	_right.add_child(UiKit.headline("▲ Wähle eine neue Eigenheit", 25))
+	_right.add_child(UiKit.headline(Language.t("▲ Wähle eine neue Eigenheit"), 25))
 	for id: String in _state.available_perks():
 		var data: Dictionary = perks[id]
 		var card: PanelContainer = UiKit.panel(UiKit.box(Color(0.15, 0.12, 0.04), UiKit.AMBER, 1, 6))

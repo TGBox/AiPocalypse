@@ -23,7 +23,7 @@ var _time: float = 0.0
 func _init() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_button = UiKit.button("", func() -> void: opened.emit(), "Werte öffnen (C)")
+	_button = UiKit.button("", func() -> void: opened.emit(), Language.t("Werte öffnen (C)"))
 	_button.set_anchors_preset(Control.PRESET_TOP_RIGHT)
 	_button.offset_left = -326
 	_button.offset_right = -12
@@ -60,9 +60,9 @@ static func open_choices(state: GameState) -> PackedStringArray:
 	var points: int = int(state.hero["points"])
 	var perks: int = int(state.hero["perk_picks"])
 	if perks > 0 and not state.available_perks().is_empty():
-		out.append("Neue Eigenheit wählen!" if perks == 1 else "%d neue Eigenheiten wählen!" % perks)
+		out.append(Language.t("Neue Eigenheit wählen!") if perks == 1 else Language.t("%d neue Eigenheiten wählen!") % perks)
 	if points > 0:
-		out.append("%d Punkt%s verteilen" % [points, "" if points == 1 else "e"])
+		out.append((Language.t("%d Punkt verteilen") if points == 1 else Language.t("%d Punkte verteilen")) % points)
 	return out
 
 
@@ -76,7 +76,7 @@ func refresh(state: GameState, fighting: bool, covered: bool) -> void:
 	_level = state.level()
 	var choices: PackedStringArray = open_choices(state)
 	_button.visible = not choices.is_empty() and not fighting
-	_button_title.text = "▲ Stufe %d" % state.level()
+	_button_title.text = Language.t("▲ Stufe %d") % state.level()
 	_button_text.text = "\n".join(choices)
 	if _waiting and not covered:
 		_waiting = false
@@ -84,8 +84,8 @@ func refresh(state: GameState, fighting: bool, covered: bool) -> void:
 
 
 func _celebrate(level: int, choices: PackedStringArray) -> void:
-	_banner_title.text = "STUFE %d" % level
-	_banner_text.text = "Du lebst noch und hast daraus gelernt.\n%s\nTaste C" % "  ·  ".join(choices)
+	_banner_title.text = Language.t("STUFE %d") % level
+	_banner_text.text = Language.t("Du lebst noch und hast daraus gelernt.\n%s\nTaste C") % "  ·  ".join(choices)
 	_banner.modulate.a = 0.0
 	_banner.show()
 	var tween: Tween = create_tween()

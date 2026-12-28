@@ -105,7 +105,7 @@ func marker() -> Vector2:
 ## "3 Std." until the place is reached, or "hier" when standing on it.
 func duration_text(place: String) -> String:
 	var minutes: float = _position.distance_to(place_position(place)) * _pace()
-	return "hier" if minutes < 5.0 else "%d Min." % roundi(minutes) if minutes < 60.0 else "%.1f Std." % (minutes / 60.0)
+	return Language.t("hier") if minutes < 5.0 else Language.t("%d Min.") % roundi(minutes) if minutes < 60.0 else Language.t("%.1f Std.") % (minutes / 60.0)
 
 
 func _pace() -> float:
@@ -115,13 +115,13 @@ func _pace() -> float:
 func _process(delta: float) -> void:
 	for place: String in _durations:
 		(_durations[place] as Label).text = duration_text(place)
-	var text: String = "%s, %s\nWasser: %s\n\n" % [_state.clock_text(), Atmosphere.describe(_state), "fließt" if _state.flags.has("wasser_fliesst") else "%d Tage" % _state.water_days_left()]
+	var text: String = Language.t("%s, %s\nWasser: %s\n\n") % [_state.clock_text(), Atmosphere.describe(_state), Language.t("fließt") if _state.flags.has("wasser_fliesst") else Language.t("%d Tage") % _state.water_days_left()]
 	if _hover != "":
-		text += "%s\n%s\n\nWeg: %s" % [_plan["places"][_hover]["name"], _plan["places"][_hover]["text"], duration_text(_hover)]
+		text += Language.t("%s\n%s\n\nWeg: %s") % [_plan["places"][_hover]["name"], _plan["places"][_hover]["text"], duration_text(_hover)]
 	elif _target != "":
-		text += "Unterwegs nach: %s" % _plan["places"][_target]["name"]
+		text += Language.t("Unterwegs nach: %s") % _plan["places"][_target]["name"]
 	else:
-		text += "%s%s" % ["" if _step.is_empty() else "Dein Ziel:\n%s\n\n" % _step["text"], _plan["hint"]]
+		text += "%s%s" % ["" if _step.is_empty() else Language.t("Dein Ziel:\n%s\n\n") % _step["text"], _plan["hint"]]
 	_info.text = text
 	if _point != NOWHERE:
 		_walk(delta)

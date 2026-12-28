@@ -48,12 +48,12 @@ func _init(world_view: WorldView) -> void:
 	_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_title.clip_text = true
 	head.add_child(_title)
-	_switch = UiKit.button("T", func() -> void: switched.emit(), "Andere Mission verfolgen (T)")
+	_switch = UiKit.button("T", func() -> void: switched.emit(), Language.t("Andere Mission verfolgen (T)"))
 	head.add_child(_switch)
 	lines.add_child(_chapter)
 	lines.add_child(head)
 	lines.add_child(_step)
-	_panel.tooltip_text = "Alle Missionen ansehen (M)"
+	_panel.tooltip_text = Language.t("Alle Missionen ansehen (M)")
 	_panel.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	_panel.gui_input.connect(func(event: InputEvent) -> void:
 		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
@@ -68,7 +68,7 @@ func refresh(state: GameState) -> void:
 	_panel.visible = state.quest_state(state.tracked) == "active"
 	var chapter: Dictionary = QuestGuide.chapter(state, state.tracked)
 	_chapter.visible = not chapter.is_empty()
-	_chapter.text = "Hauptmission, Kapitel %d von %d" % [chapter.get("number", 0), chapter.get("count", 0)]
+	_chapter.text = Language.t("Hauptmission, Kapitel %d von %d") % [chapter.get("number", 0), chapter.get("count", 0)]
 	_title.text = str(chapter.get("title", Content.quest(state.tracked).get("title", "")))
 	_step.text = str(step.get("text", state.quest_note(state.tracked)))
 	_switch.visible = state.active_quests().size() > 1
