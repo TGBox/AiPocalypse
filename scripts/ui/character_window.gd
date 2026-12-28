@@ -101,7 +101,15 @@ func _fill_perks() -> void:
 		_offer_perks(catalog["perks"])
 	for id: Variant in _state.hero["traits"]:
 		var data: Dictionary = catalog["traits"][id]
-		_right.add_child(_with_hint(UiKit.label("Marotte: %s" % data["name"], 21), data["text"]))
+		var line: HBoxContainer = UiKit.row(10)
+		line.add_child(TraitPicture.create(str(id), Vector2(120, 65)))
+		var words: VBoxContainer = UiKit.column(0)
+		words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		words.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		words.add_child(UiKit.label("Marotte", 18, UiKit.GREEN_DIM.lightened(0.2)))
+		words.add_child(UiKit.wrapped(str(data["name"]), 21))
+		line.add_child(words)
+		_right.add_child(_with_hint(line, "%s. %s" % [Rules.effect_text(data["effects"]), data["text"]]))
 	for id: Variant in _state.hero["perks"]:
 		var data: Dictionary = catalog["perks"][id]
 		_right.add_child(_with_hint(UiKit.label("Eigenheit: %s" % data["name"], 21), data["text"]))

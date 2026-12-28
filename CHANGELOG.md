@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.170.0
+
+- 2026-12-28 (92ab340): feat(perks): Jede Marotte hat ein bewegtes Bild und zeigt ihre Wirkung kurz
+
 ## SemVer v0.169.0
 
-- 2026-12-28 (e402064): feat(characters): Viel mehr Auswahl beim Aussehen, von hinten nach vorn gezeichnet
+- 2026-12-28 (f33a57d): feat(characters): Viel mehr Auswahl beim Aussehen, von hinten nach vorn gezeichnet
 
 ## SemVer v0.168.0
 

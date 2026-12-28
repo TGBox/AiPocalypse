@@ -24,6 +24,12 @@ const SKILLS: Dictionary = {
 	"survival": {"name": "Überleben", "from": ["strength", "perception"], "text": "Begegnungen unterwegs vermeiden. Riechen, wer hier schon wen gegessen hat."},
 }
 
+## Bonuses that belong to neither an attribute nor a skill.
+const EFFECT_NAMES: Dictionary = {
+	"crit": " % kritische Treffer", "absorb": " % Panzerung", "sequence": "Reihenfolge im Kampf",
+	"ap": "Aktionspunkt", "hp": "Trefferpunkte", "points": "Punkte je Stufe",
+}
+
 const ATTRIBUTE_BASE: int = 5
 const ATTRIBUTE_MIN: int = 1
 const ATTRIBUTE_MAX: int = 10
@@ -69,6 +75,28 @@ const BODY_PARTS: Dictionary = {
 static func base_skill(attributes: Dictionary, skill: String) -> int:
 	var sources: Array = SKILLS[skill]["from"]
 	return 5 + 3 * (int(attributes[sources[0]]) + int(attributes[sources[1]]))
+
+
+## What a set of bonuses does, one entry each: {"text": "+15 Nahkampf", "good": true}.
+static func effect_lines(effects: Dictionary) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for kind: String in effects:
+		var amount: int = int(effects[kind])
+		var target: String = kind.get_slice(":", 1)
+		if kind == "drama":
+			out.append({"text": "Blutigere Tode", "good": true})
+			continue
+		var name: String = str(EFFECT_NAMES.get(kind, ""))
+		if kind.begins_with("skill:"):
+			name = SKILLS[target]["name"]
+		elif kind.begins_with("attribute:"):
+			name = ATTRIBUTES[target]["name"]
+		out.append({"text": "%s%d%s" % ["+" if amount > 0 else "−", absi(amount), name if name.begins_with(" %") else " " + name], "good": amount > 0})
+	return out
+
+
+static func effect_text(effects: Dictionary) -> String:
+	return ", ".join(effect_lines(effects).map(func(line: Dictionary) -> String: return line["text"]))
 
 
 static func max_hp(strength: int, level: int) -> int:
