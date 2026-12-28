@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.180.0
+
+- 2026-12-28 (d2f8302): feat(core): Protokollmodus schreibt Bildzeiten, Ruckler und Ereignisse mit
+
 ## SemVer v0.179.0
 
-- 2026-12-28 (ef8ff57): docs: Kamera und Anvisieren in der README
+- 2026-12-28 (34226e9): docs: Kamera und Anvisieren in der README
 - 2026-12-28 (964a443): test: Gedrehte Karte und KÃ¶rperteile geprÃ¼ft
 - 2026-12-28 (82a0cea): feat(combat): KÃ¶rperteile anvisieren mit V, Fadenkreuz und eigenem Knopf
 
