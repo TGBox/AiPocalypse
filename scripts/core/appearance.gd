@@ -3,7 +3,7 @@ extends RefCounted
 
 ## Everything a player can choose about the looks of the own hero.
 ## Each row changes one key of the look data. Rows with "colors" offer colors, the others
-## offer [name, value] pairs. PersonArt and PersonPortrait know how to draw every value.
+## offer [name, value] pairs. PersonModel knows how to build every value.
 
 const NO_HAT: String = "none"
 

@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.190.0
+
+- 2026-12-28 (83fe5d6): feat(figures): walk, attack and fall with frames of the solid models
+
 ## SemVer v0.189.0
 
-- 2026-12-28 (10dacda): feat(ui): show talking heads from the same models as the map
+- 2026-12-28 (1ab7433): feat(ui): show talking heads from the same models as the map
 
 ## SemVer v0.188.0
 
