@@ -2,7 +2,8 @@
 
 ## SemVer v0.245.0
 
-- 2026-12-28 (4c925de): test(content): make sure one-time things and calm conditions can be reached
+- 2026-12-28 (f56517d): docs: list the new places and their conditions
+- 2026-12-28 (748bd10): test(content): make sure one-time things and calm conditions can be reached
 - 2026-12-28 (dd3a10d): feat(maps): add the lion-man cave and people the machines cannot see
 
 ## SemVer v0.244.0

@@ -73,7 +73,9 @@ Im Kampf hat jede Figur Aktionspunkte (AP) für Schritte, Angriffe und Gegenstä
 - **Breite Bildschirme:** Auf Ultrawide-Monitoren (21:9 und breiter) wächst das Bild zur Seite, und der Rucksack bleibt rechts dauerhaft offen.
 - **Hauptmission:** Sechs Wege zu SPATZ, von der amtlichen Beschwerde bis zur Zustellung im Sarg. Welche Spur du verfolgst, wählst du im Missionsmenü (`M`). Manche Entscheidung verbaut einen Weg und öffnet einen anderen, und elf Enden warten.
 - **Überraschungen:** Gespräche, Begegnungen und Funde fallen in jedem Spiel anders aus. Was passiert, steht für ein Spiel fest, neu laden ändert nichts.
-- **Umland:** Vom Stadtrand führt eine zweite Karte nach Neu-Ulm, ins Blautal, ins Donautal, zum Kloster Wiblingen, zum Sender Ermingen, zur Klinik am Eselsberg und in den Tiergarten. Unbekanntes Land ist schwarz, bis man dort war.
+- **Umland:** Vom Stadtrand führt eine zweite Karte nach Neu-Ulm, ins Blautal, ins Donautal, zum Kloster Wiblingen, zum Sender Ermingen, zur Klinik am Eselsberg, in den Tiergarten, zur Universität, nach Altheim/Alb und zur Löwenmensch-Höhle. Unbekanntes Land ist schwarz, bis man dort war.
+- **Orte in der Stadt:** Museum Brot und Kunst, Theater Ulm und Donaustadion haben eigene Karten und Missionen. Darunter verbinden die Gänge der Bundesfestung acht Orte miteinander.
+- **Orte, die sich ändern:** Karten mit `"live": true` lassen Dinge und Leute sofort kommen und gehen, wenn sich ihre `if`-Bedingung ändert. `calm_if` an Einheiten beendet Feindschaft, `weak_if` schwächt sie.
 - **Gruppen:** Vier Gruppen merken sich, wem du hilfst. Freunde öffnen Türen und geben Rabatt, Feinde schießen.
 - **Begleitung:** Sechs Leute und Geräte gehen mit, haben eine Meinung zu deinen Taten und können sterben. Verarzten geht mit Rechtsklick.
 - **Folgen:** Fast jeder kann sterben, und Missionen, Gespräche und Enden richten sich danach. Wer etwas sieht, hilft, flieht oder erzählt es weiter. Nur wer für die Hauptmission noch gebraucht wird, ist geschützt.
