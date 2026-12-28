@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.148.0
+
+- 2026-12-28 (78da1bd): feat(quests): Hauptmission in Kapitel gliedern und ankÃ¼ndigen
+
 ## SemVer v0.147.0
 
-- 2026-12-28 (7659887): feat(world): Leute erst auftreten lassen, wenn ihre Bedingung stimmt
+- 2026-12-28 (51d4fd6): feat(world): Leute erst auftreten lassen, wenn ihre Bedingung stimmt
 
 ## SemVer v0.146.4
 

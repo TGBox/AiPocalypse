@@ -115,6 +115,9 @@ func _show_quest(id: String) -> void:
 		return
 	var active: bool = _state.quest_state(id) == "active"
 	_detail.add_child(_headline(str(Content.quest(id).get("title", id))))
+	var chapter: Dictionary = QuestGuide.chapter(_state, id)
+	if not chapter.is_empty():
+		_detail.add_child(UiKit.label("Hauptmission, Kapitel %d von %d: %s" % [chapter["number"], chapter["count"], chapter["title"]], 22, UiKit.PAPER))
 	if active:
 		_detail.add_child(UiKit.wrapped(_state.quest_note(id), 22))
 		_detail.add_child(UiKit.label("", 6))

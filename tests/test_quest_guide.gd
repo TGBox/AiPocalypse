@@ -93,3 +93,11 @@ func test_old_saves_without_notebook_still_load() -> bool:
 	data.erase("tracked")
 	var state: GameState = GameState.from_dict(data)
 	return state.tracked == "wasser" and state.lore.is_empty()
+
+
+func test_chapters_of_the_main_quest_follow_the_story() -> bool:
+	var state: GameState = _state()
+	var first: Dictionary = QuestGuide.chapter(state, GameState.MAIN_QUEST)
+	state.flags["finale"] = true
+	var last: Dictionary = QuestGuide.chapter(state, GameState.MAIN_QUEST)
+	return first["number"] == 1 and last["number"] == last["count"] and QuestGuide.chapter(state, "hand").is_empty()

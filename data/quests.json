@@ -1,6 +1,6 @@
 {
   "wasser": {
-    "title": "Zweihundert Leichen, die noch atmen",
+    "title": "Wer hier tot ist",
     "notes": [
       {
         "text": "SPATZ hat die ganze Wilhelmsburg für tot erklärt und das Wasser abgestellt, denn Tote trinken nicht. Der Totenschein liegt im Rathaus beim Leichenbeschauer. Hol ihn, bevor er stimmt."
@@ -90,6 +90,23 @@
         "text": "Geh nach Hause auf die Wilhelmsburg.",
         "done": "nie",
         "at": {"map": "burg", "unit": "schaeuffele"}
+      }
+    ],
+    "chapters": [
+      {
+        "title": "Zweihundert Leichen, die noch atmen",
+        "until": "heidrun_ok|finale",
+        "text": "SPATZ hat die ganze Burg für tot erklärt. Es hat nur noch keiner umfallen wollen."
+      },
+      {
+        "title": "Knoten 12",
+        "until": "finale",
+        "text": "Unter dem Stadthaus sitzt ein goldener Vogel und zählt Tote. Er ist bei M."
+      },
+      {
+        "title": "Nach Hause",
+        "until": "nie",
+        "text": "Auf der Wilhelmsburg wartet eine Suppe. Vielleicht wartet auch jemand daneben."
       }
     ]
   },

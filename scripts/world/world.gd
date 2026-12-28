@@ -44,6 +44,7 @@ var sneaking: bool = false
 var floats: FloatLayer = null
 var combat_hud: CombatHud = null
 var level_notice: LevelNotice = LevelNotice.new()
+var chapter_card: ChapterCard = ChapterCard.new()
 var tracker: QuestTracker = null
 
 var _texts: Dictionary = Content.texts()
@@ -83,6 +84,7 @@ func _ready() -> void:
 	combat_hud.focused.connect(func(unit: Unit) -> void: view.center_on(Vector2(unit.cell)))
 	floats.add_sibling(combat_hud)
 	combat_hud.add_sibling(level_notice)
+	combat_hud.add_sibling(chapter_card)
 	tracker = QuestTracker.new(view)
 	tracker.opened.connect(_on_action.bind("registry"))
 	tracker.switched.connect(_on_action.bind("track"))
@@ -405,6 +407,7 @@ func refresh() -> void:
 	floats.wounded = battle.fighters.filter(func(unit: Unit) -> bool: return unit.alive()) if battle != null else ([] as Array[Unit])
 	combat_hud.refresh(battle, hero, hero_turn, attack_mode == "burst")
 	level_notice.refresh(state, battle != null, mode in [Mode.WINDOW, Mode.CITY])
+	chapter_card.refresh(state, battle != null or mode in [Mode.WINDOW, Mode.CITY])
 	_refresh_tracker()
 	for unit: Unit in units:
 		var unit_view: UnitView = view.view_of(unit)

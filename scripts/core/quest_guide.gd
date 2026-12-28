@@ -38,6 +38,16 @@ static func next_step(state: GameState, quest: String) -> Dictionary:
 	return step
 
 
+## The chapter a long quest has reached, as {"number", "count", "title", "text"}. Empty for short quests.
+static func chapter(state: GameState, quest: String) -> Dictionary:
+	var chapters: Array = Content.quest(quest).get("chapters", [])
+	for index: int in chapters.size():
+		var entry: Dictionary = chapters[index] as Dictionary
+		if index == chapters.size() - 1 or not state.check(str(entry["until"])):
+			return {"number": index + 1, "count": chapters.size(), "title": entry["title"], "text": entry["text"]}
+	return {}
+
+
 static func _fill(state: GameState, text: String) -> String:
 	return text.format({"lore": mini(8, state.documents_known())})
 
