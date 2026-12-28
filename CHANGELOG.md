@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.213.1
+
+- 2026-12-28 (3cda2bd): fix(world): search all bodies on one cell instead of only the upper one
+
 ## SemVer v0.213.0
 
-- 2026-12-28 (8392cd4): feat(editor): count quirks into the starting values
+- 2026-12-28 (b3ecb49): feat(editor): count quirks into the starting values
 
 ## SemVer v0.212.0
 
