@@ -2,7 +2,8 @@
 
 ## SemVer v0.184.0
 
-- 2026-12-28 (883fa46): feat(ui): Startbildschirm mit MÃ¼nster, SPATZ und Lagerfeuer
+- 2026-12-28 (a8246c5): test: Verschobene Karte geprÃ¼ft
+- 2026-12-28 (d989cc9): feat(ui): Startbildschirm mit MÃ¼nster, SPATZ und Lagerfeuer
 
 ## SemVer v0.183.0
 
