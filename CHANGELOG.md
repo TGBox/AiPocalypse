@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.231.0
+
+- 2026-12-28 (e3cc430): feat(ui): add figures and icons for the places around the city
+
 ## SemVer v0.230.0
 
-- 2026-12-28 (d4f5920): feat(world): let places calm their guards and react to a won fight
+- 2026-12-28 (8dfb884): feat(world): let places calm their guards and react to a won fight
 
 ## SemVer v0.229.1
 
