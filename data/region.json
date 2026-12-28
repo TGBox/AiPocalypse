@@ -41,6 +41,13 @@
       "map": "wiblingen",
       "entry": "region",
       "text": "Eine Bibliothek ohne Bücher. Die Bücher sind gerade beim Essen."
+    },
+    "sender": {
+      "name": "Sender Ermingen",
+      "at": [235, 410],
+      "map": "sender",
+      "entry": "region",
+      "text": "Ein Mast, ein Mikrofon und die Leitstelle für alle, die nicht mehr rangehen."
     }
   },
   "woods": [
@@ -106,7 +113,7 @@
       "kind": "fight",
       "text": "Der Abholdienst fährt auch über Land. Zwei Mann, eine Trage, ein Formular. „Größe?“, fragt der eine. „Egal“, sagt der andere. „Wir falten.“",
       "units": ["aussendienst", "drohne", "aussendienst"],
-      "if": ["!finale", "level:3"]
+      "if": ["!finale", "level:3", "!leitstelle_aus"]
     },
     {
       "id": "wald_sauger",
@@ -137,7 +144,7 @@
       "kind": "fight",
       "text": "Eine ganze Trauerprozession kommt dir entgegen: Träger, Drohnen, Blaskapelle. Nur der Tote fehlt. Alle schauen dich an und wirken erleichtert.",
       "units": ["mahner", "aussendienst", "drohne", "aussendienst"],
-      "if": ["!finale", "level:5"]
+      "if": ["!finale", "level:5", "!leitstelle_aus"]
     },
     {
       "id": "kranzwerfer",
@@ -195,7 +202,7 @@
       "text": "Der Abholdienst versperrt den Weg. Da pfeift es aus dem Schilf. „Lass mal“, sagt eine Stimme. „Den Beruf machen hier schon wir.“",
       "units": ["aussendienst", "aussendienst", "drohne"],
       "friends": ["zunftwache", "zunftwache"],
-      "if": ["rep:zunft:15", "!finale"]
+      "if": ["rep:zunft:15", "!finale", "!leitstelle_aus"]
     },
     {
       "id": "hilfe_stecker",
@@ -296,6 +303,15 @@
       "text": "Es raschelt im Laub. Drei Silberfische, lang wie Hunde, blättern in einem Wanderer. Der eine liest den anderen vor. Dann riechen sie, dass du noch ungelesen bist.",
       "units": ["silberfisch", "silberfisch", "silberfisch"],
       "terrain": "wald"
+    },
+    {
+      "id": "krankentransport",
+      "weight": 3,
+      "kind": "talk",
+      "dialog": "krankentransport",
+      "name": "Zwei mit einer Trage",
+      "once": true,
+      "if": ["leitstelle_um"]
     }
   ]
 }

@@ -35,8 +35,16 @@
     "options": [{"text": "Kannst du ihn anrufen?", "to": "plan"}]
   },
   "plan": {
-    "text": "„Er hebt bestimmt ab. Er sitzt ja daneben.“ Webbi zählt an den Fingern ab. „Uns fehlt seine Durchwahl. Die weiß nur noch das Telefonbuch im Kloster Wiblingen, und das redet nicht mit jedem. Uns fehlt ein Mast, über den man durchkommt. Und uns fehlt jemand, dem er glaubt. Sonst geht es ihm und mir prächtig.“",
-    "do": ["flag:webbi_frei", "quest:anschluss:done", "quest:durchwahl:active", "place:wiblingen", "xp:120"],
+    "text": "„Er hebt bestimmt ab. Er sitzt ja daneben.“ Webbi zählt an den Fingern ab. „Uns fehlt seine Durchwahl. Die weiß nur noch das Telefonbuch im Kloster Wiblingen, und das redet nicht mit jedem. Uns fehlt der Mast in Ermingen, da wohnt gerade der Abholdienst. Und uns fehlt jemand, dem er glaubt. Sonst geht es ihm und mir prächtig.“",
+    "do": [
+      "flag:webbi_frei",
+      "quest:anschluss:done",
+      "quest:durchwahl:active",
+      "place:wiblingen",
+      "quest:sender:active",
+      "place:sender",
+      "xp:120"
+    ],
     "options": [{"text": "Dann holen wir das.", "to": "mit"}]
   },
   "mit": {

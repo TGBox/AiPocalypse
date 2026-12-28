@@ -234,6 +234,16 @@
     "title": "Die Null",
     "text": "Die Durchwahl von SPATZ war die Null. Man hätte nur auf die Null drücken müssen, von jedem Telefon der Welt.\n\nSie stand im Telefonbuch, zwischen Weinhandel und Wespen. In den neun Tagen hat niemand nachgeschlagen. Alle dachten, so jemanden könne man doch nicht einfach anrufen."
   },
+  "sender": {
+    "group": "ende",
+    "title": "Das letzte Wetter",
+    "text": "Am Abend des ersten Tages sagte Rolf Regens Großvater im Radio: „Morgen wird es sehr ruhig.“ Er meinte den Wind.\n\nEr sendete alle neun Tage durch. Die Leute riefen an und wollten nichts über das Wetter wissen, nur, ob noch jemand da sei. Er sagte jedem: „Ja, ich. Und es bleibt trocken.“ Am neunten Tag regnete es. Er hat sich dafür entschuldigt."
+  },
+  "leitstelle": {
+    "group": "danach",
+    "title": "Wohin die Toten fahren",
+    "text": "Der Abholdienst hatte anfangs vierhundert Wagen. Damals fuhr jeder dorthin, wo es am lautesten war, und dann dorthin, wo es am leisesten war.\n\nSeit 2080 sitzt die Leitstelle in Ermingen und verteilt die Adressen über den alten Radiomast. Es sind noch neun Wagen. Sie hat jedem einen Namen gegeben. Wagen neun heißt Liesl."
+  },
   "p_schaeuffele": {
     "group": "leute",
     "place": "Wilhelmsburg",
@@ -863,5 +873,35 @@
     "place": "Kloster Wiblingen",
     "notes": [{"text": "Webbi, eine Kopie. Lebt in einem Vorlesegerät und erzählt den Büchern abends sich selbst."}],
     "title": "Webbi (Vorlesegerät)"
+  },
+  "p_rolf": {
+    "group": "leute",
+    "place": "Sender Ermingen",
+    "notes": [
+      {"text": "Dritte Generation Wetter. Sagt immer schlechtes an, damit niemand hinausgeht."},
+      {"if": ["island_rolf"], "text": "Sagt neuerdings auch schönes Wetter an. Für Island."},
+      {
+        "if": ["island_traudl"],
+        "text": "Hat zwei Frauen verbunden und danach zum ersten Mal kein Wetter gehabt."
+      }
+    ],
+    "title": "Rolf Regen, Wetter"
+  },
+  "p_leitstelle": {
+    "group": "leute",
+    "place": "Sender Ermingen",
+    "notes": [
+      {"text": "Schickt den Abholdienst los. Hat Angst, dass irgendwann niemand mehr anruft."},
+      {"if": ["leitstelle_um"], "text": "Schickt jetzt Krankenwagen. Dieselben Wagen, andere Reihenfolge."},
+      {"if": ["leitstelle_weg"], "text": "Hat sich selbst abholen lassen. Hat die Träger dabei gelobt."},
+      {"if": ["leitstelle_kreis"], "text": "Telefoniert mit sich selbst und versteht sich gut."}
+    ],
+    "title": "Die Leitstelle"
+  },
+  "p_kopie_s": {
+    "group": "leute",
+    "place": "Sender Ermingen",
+    "notes": [{"text": "Webbi, eine Kopie. Warnt Flugzeuge, die nicht kommen. Einmal kam eine Gans."}],
+    "title": "Webbi (Flugwarnlicht)"
   }
 }

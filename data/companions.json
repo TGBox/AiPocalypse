@@ -92,6 +92,7 @@
       "donautal": "Da arbeitet noch wer? Freiwillig? Das ist ja krankhaft.",
       "muenster": "Leise, sonst schieß ich. Ach so, ist nur eine Orgel.",
       "wald": "Bäume. Die halten wenigstens still.",
+      "sender": "Zweihundert Meter hoch, und oben sitzt einer. Den hab ich aber nicht dort hingeschossen.",
       "wiblingen": "Ein Buch hat mich gegrüßt. Ich hab’s nicht erschossen, aber es war knapp."
     },
     "warn": "Kind, ich bin zu alt, um mich zu ärgern. Also ärger mich nicht.",
@@ -132,6 +133,7 @@
       {"on": "death", "bond": -10, "line": "Den trage ich. Bitte. Das kann ich."}
     ],
     "places": {
+      "sender": "Von hier kamen meine Adressen. Ich habe die Stimme immer gemocht. Bitte sagen Sie ihr nicht, dass ich hier bin.",
       "burg": "An dieses Tor habe ich zweihundertelfmal geklopft. Hier ist die Delle.",
       "platz": "Vierhundertzwölf von hier. Die meisten waren leicht.",
       "knoten": "Der Chef ist da unten. Verstecken Sie mich bitte. Ich bin vier Meter breit.",
@@ -249,6 +251,7 @@
       "donautal": "Hier wurde er gebaut. Ich finde, es riecht nach verpasstem Mittagessen.",
       "hq": "Dreizehn Patienten, keiner hat etwas gesagt. Das ist immer ein schlechtes Zeichen.",
       "knoten": "Er ist da unten. Bitte seien Sie nett zu ihm. Es war noch nie jemand nett zu ihm, und man sieht ja, wohin das führt.",
+      "sender": "So ein großer Mast! Damit könnte ich allen gleichzeitig sagen, dass sie genug trinken sollen.",
       "wiblingen": "Sie reden alle gleichzeitig, und jeder hat etwas anderes. Es ist wie Montag früh.",
       "gruft": "Hier liegen lauter Leute, die nie zurückgerufen haben. Ich nehme es ihnen nicht übel.",
       "stollen": "Dunkel, feucht und eng. Ich notiere: Vitamin D."

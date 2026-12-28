@@ -1,0 +1,74 @@
+{
+  "_start": [
+    {"if": ["quest:island:done"], "to": "danach"},
+    {"if": ["sender_frei"], "to": "frei"},
+    {"if": ["traf_rolf"], "to": "wieder"},
+    {"if": [], "to": "start"}
+  ],
+  "start": {
+    "text": "„… und zum Abend hin vereinzelt Drohnen. Das war das Wetter.“ Der Mann schaltet das Mikrofon aus und sieht dich an, als wärst du ein Tiefdruckgebiet. „Regen. Rolf Regen. Dritte Generation Wetter. Sie sind live. Also, am Leben, meine ich.“",
+    "do": ["flag:traf_rolf"],
+    "options": [
+      {"text": "Wer hört dir zu?", "to": "wer"},
+      {"text": "Was ist mit dem Mast los?", "to": "mast"},
+      {"text": "Wie wird das Wetter?", "to": "wetter"},
+      {"text": "Weitersenden."}
+    ]
+  },
+  "wetter": {
+    "text": "„Schlechter. Es wird immer schlechter, dann stimmt es wenigstens. Mein Vater hat einmal Sonne angesagt. Da sind alle hinausgegangen.“ Er dreht das Foto auf dem Pult um. „Zwölf Hörer hatten wir vorher.“",
+    "options": [{"text": "Und jetzt?", "to": "wer"}]
+  },
+  "wer": {
+    "text": "„Zwei. Einer davon antwortet nicht mehr, aber sein Radio ist an, das sehe ich an der Nadel. Der andere ist eine Frau in Island. Sie liest abends Kochrezepte. Ich sage ihr, ob es bei uns regnet.“ Er wird rot. „Sie weiß es nicht. Ich kann sie hören, aber sie mich nicht. Der Mast ist besetzt.“",
+    "do": ["lore:sender"],
+    "options": [{"text": "Besetzt? Von wem?", "to": "mast"}]
+  },
+  "mast": {
+    "text": "„Der Abholdienst. Seit 2080. Die Leitstelle sitzt drüben im Betonhaus und funkt den ganzen Tag Adressen. Jeder Tote in Ulm geht über diesen Mast. Manche auch schon vorher.“ Er schluckt. „Mich hat sie nie geholt. Sie sagt, sie mag meine Stimme.“",
+    "do": ["quest:sender:active", "lore:leitstelle"],
+    "options": [{"text": "Dann rede ich mit ihr.", "to": "rat"}, {"text": "Und die Wachen?", "to": "rat"}]
+  },
+  "rat": {
+    "text": "„Vor der Tür stehen welche. Wer sie reden lässt, kommt vielleicht vorbei. Und eins noch.“ Er zeigt auf das Pult. „Wenn der Mast frei ist, kommen Sie an dieses Pult. Dann kann man damit die ganze Welt anrufen. Das wären dann ungefähr drei Leute.“",
+    "options": [{"text": "Bis gleich."}]
+  },
+  "wieder": {
+    "text": "„Heute mit Wind aus Südwest“, sagt Rolf. „Er riecht nach Leitstelle. Seien Sie bitte vorsichtig. Ich müsste Sie sonst vorlesen.“",
+    "options": [{"text": "Wie war das mit dem Mast?", "to": "mast"}, {"text": "Bis gleich."}]
+  },
+  "frei": {
+    "text": "„Man hört nichts“, flüstert Rolf. „Hören Sie? Der Funk ist leer. Zum ersten Mal, seit ich lebe, fällt in Ulm gerade niemand um.“",
+    "options": [
+      {"text": "Was ist mit der Frau in Island?", "if": ["!quest:island:active"], "to": "island"},
+      {
+        "text": "Traudl Bopp sagt, sie kommt heute Abend ans Mikrofon.",
+        "if": ["traudl_bereit"],
+        "to": "gespraech"
+      },
+      {"text": "Senden Sie etwas Schönes."}
+    ]
+  },
+  "island": {
+    "text": "„Jetzt würde sie mich hören. Ich habe achtzehn Jahre geübt, was ich sage.“ Er macht den Mund auf und wieder zu. „Es gibt da noch jemanden. Im Fischerviertel, Traudl Bopp. Deren Mann hat ihr vierzig Jahre lang geantwortet. ‚Hier Ulm. Klingt lecker.‘ Es gehört sich, dass sie zuerst spricht. Fragen Sie sie?“",
+    "do": ["quest:island:active"],
+    "options": [
+      {"text": "Ich frage sie."},
+      {"text": "Sprechen Sie selbst, Rolf.", "skill": "speech", "min": 45, "to": "selbst"}
+    ]
+  },
+  "selbst": {
+    "text": "Er räuspert sich achtzehn Jahre weg. „Hallo“, sagt er. „Hier ist das Wetter.“ Es rauscht sehr lange. Dann sagt eine Frauenstimme: „Endlich. Und? Regnet es bei euch?“ Rolf legt das Gesicht aufs Pult. „Ja“, sagt er. „Es regnet.“ Draußen scheint die Sonne.",
+    "do": ["flag:island_rolf", "quest:island:done", "karma:2", "xp:120", "item:buch_funk:1"],
+    "options": [{"text": "Leise gehen."}]
+  },
+  "gespraech": {
+    "text": "Er schaltet sie zusammen. Es knackt. „Hier Ulm“, sagt Traudl. „Der Heinz ist im Frühjahr gestorben. Ich wollte nur sagen, er mochte keinen Dill.“ Rauschen. Dann, auf Deutsch, mit viel Nebel darin: „Ich weiß. Man hat es gehört. Er hat immer ganz kurz gezögert.“\n\nDann reden sie drei Stunden lang über Kartoffeln. Rolf sagt danach kein Wetter an. Er sagt nur: „Schön war es heute.“",
+    "do": ["flag:island_traudl", "quest:island:done", "karma:4", "xp:180", "item:buch_funk:1"],
+    "options": [{"text": "Leise gehen."}]
+  },
+  "danach": {
+    "text": "„Hoch über Island“, sagt Rolf und strahlt. „Hier vereinzelt auch.“",
+    "options": [{"text": "Das hört man gern."}]
+  }
+}

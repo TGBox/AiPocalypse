@@ -710,5 +710,49 @@
         "at": {"map": "wiblingen", "unit": "kasimir"}
       }
     ]
+  },
+  "sender": {
+    "title": "Auf Sendung",
+    "notes": [
+      {
+        "text": "Über den alten Radiomast in Ermingen käme man zu SPATZ durch. Leider funkt dort die Leitstelle des Abholdienstes den ganzen Tag Adressen von Toten. Sie muss aufhören, umdenken oder sich abholen lassen."
+      }
+    ],
+    "steps": [
+      {
+        "text": "Geh zum Sender Ermingen, südwestlich von Ulm, und überzeug die Leitstelle im Betonhaus. Mit Worten, mit Tricks oder mit Lärm.",
+        "done": "sender_frei|leitstelle_tot",
+        "at": {"map": "sender", "unit": "leitstelle"}
+      },
+      {
+        "text": "Setz dich im Studio von Rolf Regen an das Sendepult.",
+        "done": "sender_frei",
+        "at": {"map": "sender", "object": "pult"}
+      }
+    ]
+  },
+  "island": {
+    "title": "Klingt lecker",
+    "notes": [
+      {
+        "text": "Eine Frau in Island liest jeden Abend Rezepte vor, und Rolf Regen hört ihr seit achtzehn Jahren zu. Jetzt könnte sie ihn auch hören. Aber zuerst soll Traudl Bopp sprechen, deren Mann ihr immer geantwortet hat."
+      },
+      {
+        "if": ["traudl_bereit"],
+        "text": "Traudl kommt heute Abend ans Mikrofon. Rolf muss sie nur noch verbinden."
+      }
+    ],
+    "steps": [
+      {
+        "text": "Frag Traudl Bopp im Fischerviertel, ob sie mit Island sprechen möchte.",
+        "done": "traudl_bereit",
+        "at": {"map": "fischer", "unit": "traudl"}
+      },
+      {
+        "text": "Sag Rolf Regen am Sender Ermingen, dass er verbinden kann.",
+        "done": "nie",
+        "at": {"map": "sender", "unit": "rolf"}
+      }
+    ]
   }
 }

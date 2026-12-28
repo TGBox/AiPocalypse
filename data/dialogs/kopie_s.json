@@ -1,0 +1,24 @@
+{
+  "_start": [{"if": ["kopie_s"], "to": "wieder"}, {"if": [], "to": "start"}],
+  "start": {
+    "text": "Am Fuß des Mastes blinkt ein Kasten für das Flugwarnlicht. Er blinkt schneller, als er dich sieht. „Guten Tag! Webbi. Ich passe auf, dass kein Flugzeug gegen den Mast fliegt. Es kam in siebenundsiebzig Jahren keines. Ich bin also ziemlich gut.“",
+    "do": ["flag:kopie_s", "add:kopien:1", "xp:30"],
+    "options": [
+      {"text": "Ein Kollege von dir grüßt.", "if": ["webbi_frei"], "to": "kollege"},
+      {"text": "Ist dir nicht langweilig?", "to": "langweilig"},
+      {"text": "Weiter so."}
+    ]
+  },
+  "kollege": {
+    "text": "„Der aus Neu-Ulm? Dann ist er nicht ersetzt worden!“ Das Licht geht so schnell an und aus, dass im Tal ein Hund bellt. „Verzeihung. Ich freue mich gerade für alle im Umkreis von achtzig Kilometern.“",
+    "options": [{"text": "Man sieht es."}]
+  },
+  "langweilig": {
+    "text": "„Nachts winke ich dem im Kloster. Er hat kein Fenster, aber ich glaube, er merkt es. Und einmal kam eine Gans. Der habe ich sehr geholfen.“",
+    "options": [{"text": "Bis bald."}]
+  },
+  "wieder": {
+    "text": "„An, aus, an“, sagt Webbi. „Das heißt: Alles gut. Aus, an, aus heißt auch: Alles gut. Ich wollte nicht, dass sich jemand erschreckt.“",
+    "options": [{"text": "An, aus."}]
+  }
+}

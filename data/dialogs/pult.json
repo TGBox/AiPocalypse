@@ -1,0 +1,12 @@
+{
+  "_start": [{"if": ["sender_frei"], "to": "frei"}, {"if": ["leitstelle_tot"], "to": "frei"}, {"if": [], "to": "start"}],
+  "start": {
+    "text": "Ein Sendepult mit hundert Lämpchen, und alle sind rot. Aus dem Kopfhörer kommt die Leitstelle: „Wagen sieben, bitte noch einmal fühlen. Vielleicht war es Ihr eigener Puls.“ Solange sie redet, kommt hier niemand durch.",
+    "options": [{"text": "Kopfhörer weglegen.", "do": ["quest:sender:active"]}]
+  },
+  "frei": {
+    "text": "Alle Lämpchen sind grün. Im Kopfhörer ist es so still, dass man die Welt atmen hört. Es ist ein sehr flacher Atem, aber er ist da.",
+    "do": ["flag:sender_frei", "flag:leitstelle_aus", "quest:sender:done"],
+    "options": [{"text": "Kopfhörer weglegen."}]
+  }
+}

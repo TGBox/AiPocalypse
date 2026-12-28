@@ -1,0 +1,174 @@
+{
+  "name": "Sender Ermingen",
+  "floor": "grass",
+  "tint": "#a9b8a0",
+  "music": "umland",
+  "place": "sender",
+  "sky": true,
+  "floors": [
+    {"rect": [18, 14, 12, 10], "kind": "slab"},
+    {"rect": [21, 24, 5, 12], "kind": "dirt"},
+    {"rect": [6, 17, 13, 3], "kind": "dirt"},
+    {"rect": [29, 17, 8, 3], "kind": "dirt"},
+    {"rect": [4, 13, 9, 9], "kind": "wood"},
+    {"rect": [34, 12, 9, 11], "kind": "metal"}
+  ],
+  "entries": {"region": [23, 33], "pult": [8, 17]},
+  "exits": [{"rect": [18, 35, 11, 1], "to": "region"}],
+  "objects": [
+    {
+      "id": "mast",
+      "at": [23, 17],
+      "prop": "mast",
+      "name": "Der Mast",
+      "text": "Zweihundert Meter Stahl. Ganz oben sitzt ein Techniker, seit 2071. Er wollte nur kurz etwas festschrauben. Es ist sehr fest."
+    },
+    {
+      "id": "kopie_s",
+      "at": [26, 20],
+      "prop": "terminal",
+      "name": "Schaltkasten für das Flugwarnlicht",
+      "text": "Er blinkt dich an.",
+      "dialog": "kopie_s",
+      "look": {"kind": "android", "color": "#b9c4c9", "badge": true}
+    },
+    {
+      "id": "studiotuer",
+      "at": [13, 18],
+      "prop": "door",
+      "name": "Studio",
+      "text": "„Achtung, Sendung! Bitte nur leise sterben.“"
+    },
+    {
+      "id": "pult",
+      "at": [7, 15],
+      "prop": "radio",
+      "name": "Sendepult",
+      "text": "Hundert Lämpchen, ein Mikrofon und ein Kopfhörer, in dem schon jemand atmet.",
+      "dialog": "pult"
+    },
+    {
+      "id": "wetterkarte",
+      "at": [11, 13],
+      "prop": "board",
+      "name": "Wetterkarte",
+      "text": "Eine Karte von Süddeutschland, mit Magneten. Sonne, Wolke, Kranz. Von den Sonnen fehlen alle bis auf eine. Sie klebt über Ermingen und hat einen Zettel: „Bitte nicht verwenden.“"
+    },
+    {
+      "id": "schallplatten",
+      "at": [5, 17],
+      "prop": "locker",
+      "name": "Plattenschrank",
+      "text": "Dreitausend Schlager. In jedem zweiten stirbt jemand an der Liebe. Die Leute hatten damals Zeit für so etwas.",
+      "loot": {"kaffee": 1, "akku": 3, "vesper": 1}
+    },
+    {
+      "id": "leitstellentuer",
+      "at": [33, 18],
+      "prop": "door",
+      "name": "Betonhaus",
+      "text": "„Leitstelle. Lebende bitte klingeln, Tote bitte liegen bleiben.“"
+    },
+    {
+      "id": "wagenliste",
+      "at": [35, 22],
+      "prop": "board",
+      "name": "Wagenliste",
+      "text": "Neun Wagen, mit Strichlisten. Wagen drei hat die meisten. Darunter steht ein kleines Lob und ein Kuchenrezept."
+    },
+    {
+      "id": "fundkiste",
+      "at": [41, 22],
+      "prop": "chest",
+      "name": "Kiste „Nicht abgeholt“",
+      "text": "Schuhe, Brillen und eine Trompete. In der Trompete steckt noch ein halbes Solo.",
+      "loot": {"pfandbon": 24, "muni_klammern": 20, "muni_schrot": 4, "wundspray": 2}
+    },
+    {
+      "id": "hoerer",
+      "at": [12, 30],
+      "prop": "corpse",
+      "name": "Ein treuer Hörer",
+      "text": "Er liegt im Gras mit einem Kofferradio auf der Brust. Es läuft noch. Er war Hörer Nummer eins von zweien.",
+      "solid": false,
+      "loot": {"akku": 2, "pfandbon": 5}
+    },
+    {
+      "id": "techniker_schuh",
+      "at": [25, 18],
+      "prop": "corpse",
+      "name": "Ein Schuh",
+      "text": "Er ist von ganz oben gefallen. Der andere ist noch dort, mit dem Techniker.",
+      "solid": false,
+      "loot": {"schrott": 1}
+    }
+  ],
+  "units": [
+    {"id": "rolf0", "type": "rolf", "at": [8, 16], "facing": 2},
+    {"id": "leitstelle0", "type": "leitstelle", "at": [39, 16], "facing": 2},
+    {
+      "id": "aussendienst0",
+      "type": "aussendienst",
+      "at": [30, 19],
+      "group": "wache",
+      "side": "hostile",
+      "calm_if": ["sender_frei"]
+    },
+    {
+      "id": "aussendienst1",
+      "type": "aussendienst",
+      "at": [28, 22],
+      "group": "wache",
+      "side": "hostile",
+      "calm_if": ["sender_frei"]
+    },
+    {
+      "id": "drohne0",
+      "type": "drohne",
+      "at": [27, 15],
+      "group": "wache",
+      "side": "hostile",
+      "calm_if": ["sender_frei"]
+    },
+    {"id": "sauger0", "type": "sauger", "at": [36, 29], "group": "wiese", "side": "hostile"},
+    {"id": "maeher0", "type": "maeher", "at": [39, 31], "group": "wiese", "side": "hostile"}
+  ],
+  "rows": [
+    "..............................................",
+    ".................T....T........T...........T..",
+    ".....T.TT....TT..........T..........T.....u...",
+    "...u......T.......T...T...wT...Tu........TT...",
+    "...T...uT.T....TT......T...T.....TT.T...u.....",
+    "......uT...T....T.....TT.............w........",
+    "..............T............T........u.........",
+    ".T......T.T...T...T...........w..........w....",
+    "...TT....T...........T..T....w...........T....",
+    "...TTu.......T.T.T...T.T......................",
+    "..............................................",
+    ".................................qqqqqqqqqqq..",
+    "...HHHHHHHHHHH...................q.rrr..rrrq..",
+    "...Hkk.......H...ffffffffffffff..q.........q..",
+    "...H.........H...f............f..q....n....q..",
+    "...H.........H...f............f..q........rq..",
+    "...H.........H...f..........L.f..q........rq..",
+    "...H.........H...................q.........q..",
+    "...H.......................................q..",
+    "...H.....s...H...................q.........q..",
+    "...H.....tt..H.L.................q........rq..",
+    "...HB........H...f............f..q........rq..",
+    "...HHHHHHHHHHH...f..L.........fb.q.........q..",
+    ".................f............f..qqqqqqqqqqq..",
+    ".................ffff.....fffff...............",
+    "..............................................",
+    "..w....TT.....T...............................",
+    "...T.............................aa...........",
+    "............................aa................",
+    "...T..T.....................................T.",
+    "..T...T.......................................",
+    ".T.T.T........................................",
+    "....T.......................................T.",
+    "......T.......................................",
+    "......T..T....................................",
+    ".............................................."
+  ]
+}

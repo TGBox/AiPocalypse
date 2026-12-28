@@ -1,0 +1,17 @@
+{
+  "start": {
+    "text": "Zwei vom Abholdienst halten an. Sie haben die Trage dabei und ein neues Schild: „Krankentransport.“ Sie sehen dich an, als wärst du der erste Schultag. „Wir müssen Sie das jetzt fragen“, sagt der eine und liest ab: „Tut. Es. Irgendwo. Weh?“",
+    "options": [
+      {"text": "Ja, eigentlich überall.", "do": ["heal:full", "karma:1"], "to": "ja"},
+      {"text": "Nein, danke.", "to": "nein"}
+    ]
+  },
+  "ja": {
+    "text": "Sie verbinden dich gründlich, nur an den Rändern etwas eckig. „Und jetzt nicht sterben, ja?“, sagt der andere. „Das wäre unser erster.“ Sie winken noch, als du schon hinter dem Hügel bist.",
+    "options": [{"text": "Zurückwinken."}]
+  },
+  "nein": {
+    "text": "Sie schreiben „nichts“ in ein Heft und machen einen Haken. Dann stehen sie da und wissen nicht weiter. „Früher“, sagt der eine, „kam jetzt der Deckel.“",
+    "options": [{"text": "Schönen Tag noch.", "do": ["xp:20"]}]
+  }
+}
