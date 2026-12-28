@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.182.1
+
+- 2026-12-28 (0ce2c6f): perf(world): Boden als ein einziges Netz zeichnen
+
 ## SemVer v0.182.0
 
-- 2026-12-28 (689ab35): feat(ui): Protokoll im MenÃ¼ und in der Hilfe, mit F9
+- 2026-12-28 (1c9e49a): feat(ui): Protokoll im MenÃ¼ und in der Hilfe, mit F9
 
 ## SemVer v0.181.0
 
