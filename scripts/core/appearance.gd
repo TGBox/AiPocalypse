@@ -29,19 +29,19 @@ const PAGES: Array[Dictionary] = [
 			["Zwei Zöpfe", "pigtails"], ["Pferdeschwanz", "tail"], ["Dutt", "bun"], ["Locken", "curls"], ["Filzlocken", "dreads"], ["Halb rasiert", "sidecut"], ["Irokese", "mohawk"], ["Glatze", "bald"],
 		]},
 		{"key": "hair", "name": "Haarfarbe", "colors": ["#1f1813", "#38281c", "#4a3826", "#6b4a2c", "#6b2f1c", "#a4502a", "#c07a2e", "#c99a4a", "#e3cc8e", "#8c877c", "#c9c6bd", "#7a4a8a", "#3f7a86", "#5c8a3c", "#b83a5a"]},
-		{"key": "beard", "name": "Bart", "options": [["Keiner", false], ["Stoppeln", "stubble"], ["Schnauzer", "moustache"], ["Zwirbelbart", "handlebar"], ["Kinnbart", "goatee"], ["Koteletten", "sideburns"], ["Vollbart", true], ["Rauschebart", "long"]]},
+		{"key": "beard", "name": "Bart", "options": [["Keiner", false], ["Stoppeln", "stubble"], ["Schnauzer", "moustache"], ["Zwirbelbart", "handlebar"], ["Kinnbart", "goatee"], ["Konturenbart", "outline"], ["Koteletten", "sideburns"], ["Vollbart", true], ["Rauschebart", "long"]]},
 	]},
 	{"name": "Kleidung", "rows": [
 		{"key": "wear", "name": "Oberteil", "options": [
 			["Hemd", ""], ["Hosenträger", "suspenders"], ["Mantel", "coat"], ["Kleid", "skirt"], ["Schlips", "tie"], ["Schal", "scarf"], ["Uniform", "uniform"], ["Lumpen", "rags"],
-			["Lederjacke", "leather"], ["Kapuzenpulli", "hoodie"], ["Ringelpulli", "stripes"], ["Arztkittel", "labcoat"], ["Poncho", "poncho"],
+			["Lederjacke", "leather"], ["Kapuzenpulli", "hoodie"], ["Pulloverjacke", "zipper"], ["Ringelpulli", "stripes"], ["Arztkittel", "labcoat"], ["Poncho", "poncho"],
 		]},
 		{"key": "coat", "name": "Farbe", "colors": ["#a86a2c", "#c29a3c", "#6b3a34", "#a03c30", "#4d6242", "#2f5a4a", "#46566b", "#2f4a78", "#6a5876", "#a8607a", "#3f3f3c", "#6b6455", "#9a9284", "#d0c8b4"]},
 		{"key": "scarf", "name": "Zweitfarbe", "colors": ["#a0402c", "#d0a03a", "#5c7a4a", "#3f7a86", "#3a4a78", "#7a4a8a", "#26241f", "#d8d2c0"]},
 		{"key": "trousers", "name": "Hose", "colors": ["#3d3830", "#24221f", "#5a4630", "#7a6a4a", "#34445a", "#4a5a40", "#5a3430", "#8a8478"]},
 	]},
 	{"name": "Zubehör", "rows": [
-		{"key": "hatkind", "name": "Kopfbedeckung", "options": [["Keine", NO_HAT], ["Schiebermütze", "cap"], ["Hut", "brim"], ["Zylinder", "top"], ["Pudelmütze", "beanie"], ["Kopftuch", "kerchief"], ["Stirnband", "band"], ["Helm", "helmet"], ["Kochmütze", "cook"], ["Nudelsieb", "sieve"], ["Verkehrshütchen", "cone"]]},
+		{"key": "hatkind", "name": "Kopfbedeckung", "options": [["Keine", NO_HAT], ["Schiebermütze", "cap"], ["Baseballcap", "baseball"], ["Hut", "brim"], ["Zylinder", "top"], ["Pudelmütze", "beanie"], ["Kopftuch", "kerchief"], ["Stirnband", "band"], ["Helm", "helmet"], ["Kochmütze", "cook"], ["Nudelsieb", "sieve"], ["Verkehrshütchen", "cone"]]},
 		{"key": "hat", "name": "Farbe", "colors": ["#3a3a30", "#26262a", "#6b4a2c", "#8a3b2a", "#d8662a", "#c29a3c", "#4d6242", "#34506a", "#6a5876", "#9a9a9a", "#d8d2c0"]},
 		{"key": "extra", "name": "Schmuck", "options": [["Keiner", ""], ["Ohrring", "earring"], ["Kette aus Zähnen", "teeth"], ["Friedhofsblume", "flower"], ["Orden", "medal"], ["Patronengurt", "bandolier"], ["Quietscheente", "duck"]]},
 	]},

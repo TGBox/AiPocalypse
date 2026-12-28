@@ -642,5 +642,8 @@
   "%s ist kaputt. In %s wacht gerade eine Kopie auf und fragt, was fehlt.": "%s is broken. In %s a copy is just waking up and asking what is wrong.",
   "%s ist tot. %s wartet vergeblich.": "%s is dead. %s waits in vain.",
   "Der Metzgerturm ist still. Nur der Fleischwolf dreht sich noch, aus Gewohnheit.": "The butcher’s tower is quiet. Only the mincer is still turning, out of habit.",
-  "Der Spatz liegt still. Hinter ihm steckt noch das Kabel in der Steckdose, und daneben ist ein Handrad.": "The Sparrow lies still. The cable behind it is still in the socket, and next to it is a hand wheel."
+  "Der Spatz liegt still. Hinter ihm steckt noch das Kabel in der Steckdose, und daneben ist ein Handrad.": "The Sparrow lies still. The cable behind it is still in the socket, and next to it is a hand wheel.",
+  "Konturenbart": "Outline beard",
+  "Pulloverjacke": "Zip-up hoodie",
+  "Baseballcap": "Baseball cap"
 }

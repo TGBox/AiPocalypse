@@ -201,6 +201,13 @@ func _add_clothes() -> void:
 				_m.limb(Vector3(1.2 * side, 35.2, front + 0.2), Vector3(1.3 * side, 31.6, front + 0.3), 0.3, 0.35, FigureModel.LINEN, Finish.CLOTH)
 			_m.use_group(_torso)
 			_m.paint_block(Vector3(0, 25.6, 5), Vector3(3.0, 1.6, 4), dark)
+		"zipper":
+			_m.ring(Vector3(0, 36.6, -1.0), 3.2, 1.5, _coat.lightened(0.06), Finish.CLOTH)
+			_m.use_group(_torso)
+			_m.paint_ball(Vector3(0, 35.6, 4), Vector3(1.7, 2.6, 5), FigureModel.LINEN)
+			_m.paint_block(Vector3(0, 27.0, 5), Vector3(0.28, 6.0, 4), FigureModel.STEEL, Finish.METAL)
+			for side: float in [-1.0, 1.0]:
+				_m.paint_limb(Vector3(3.8 * side, 27.8, front), Vector3(2.4 * side, 24.6, front), 0.35, dark)
 		"stripes":
 			for i: int in 4:
 				_m.paint_block(Vector3(0, 24.8 + i * 3.4, 0), Vector3(12, 0.8, 9), _second)
@@ -622,6 +629,14 @@ func _add_beard(head: int) -> void:
 					_m.limb(Vector3(1.9 * side, -1.7, 3.1), Vector3(2.8 * side, -0.4, 3.2), 0.42, 0.15, _hair, Finish.HAIR, Join.SOFT, 0.3)
 		"goatee":
 			_m.limb(Vector3(0, -3.2, 3.0), Vector3(0, -5.2, 3.6), 0.95, 0.3, _hair, Finish.HAIR)
+		"outline":
+			_m.ball(Vector3(0, -3.5, 2.7), Vector3(1.3, 0.6, 0.9), _hair, Finish.HAIR)
+			_m.limb(Vector3(0, -2.6, 3.5), Vector3(0, -3.4, 3.4), 0.36, 0.5, _hair, Finish.HAIR)
+			for side: float in [-1.0, 1.0]:
+				_m.limb(Vector3(0.1 * side, -1.3, 3.75), Vector3(1.55 * side, -1.6, 3.2), 0.36, 0.36, _hair, Finish.HAIR)
+				_m.limb(Vector3(1.55 * side, -1.6, 3.2), Vector3(1.3 * side, -3.3, 2.9), 0.36, 0.5, _hair, Finish.HAIR)
+				_m.limb(Vector3(1.2 * side, -3.6, 2.6), Vector3(2.75 * side, -1.9, 0.9), 0.5, 0.36, _hair, Finish.HAIR)
+				_m.limb(Vector3(2.75 * side, -1.9, 0.9), Vector3(3.15 * side, 0.6, 0.3), 0.36, 0.22, _hair, Finish.HAIR)
 		"sideburns":
 			for side: float in [-1.0, 1.0]:
 				_m.limb(Vector3(2.9 * side, 0.6, 1.0), Vector3(2.4 * side, -2.4, 1.8), 0.7, 0.8, _hair, Finish.HAIR)
@@ -699,6 +714,12 @@ func _add_hat() -> void:
 			_m.block(Vector3(0, -3.4, 0), Vector3(8, 5.4, 8), 0.1, color, Finish.CLOTH, Join.CUT, 0.2)
 			_m.ring(Vector3(0, 2.4, -0.5), 3.55, 0.75, color.lightened(0.16), Finish.CLOTH)
 			_m.ball(Vector3(0, 7.2, -0.6), Vector3.ONE * 1.5, color.lightened(0.35), Finish.HAIR)
+		"baseball":
+			_m.ball(Vector3(0, 2.4, -0.5), Vector3(3.9, 3.7, 4.0), color)
+			_m.block(Vector3(0, -2.6, 0), Vector3(8, 4.6, 8), 0.1, color, Finish.CLOTH, Join.CUT, 0.2)
+			_m.ball(Vector3(0, 2.2, 5.4), Vector3(2.8, 0.4, 3.6), color.darkened(0.3), Finish.CLOTH)
+			_m.ball(Vector3(0, 6.1, -0.5), Vector3.ONE * 0.45, color.darkened(0.3), Finish.CLOTH)
+			_m.paint_ball(Vector3(0, 3.9, 3.0), Vector3(1.1, 0.9, 1.4), color.lightened(0.6))
 		"band":
 			_m.ring(Vector3(0, 2.5, -0.5), 3.65, 0.55, color, Finish.CLOTH)
 			_m.limb(Vector3(0.6, 2.2, -4.2), Vector3(1.6, -1.6, -5.4), 0.6, 0.4, color.darkened(0.15), Finish.CLOTH)
