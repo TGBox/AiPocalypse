@@ -2,7 +2,8 @@
 
 ## SemVer v0.172.0
 
-- 2026-12-28 (0293b2b): feat(ui): Breite Bildschirme bekommen mehr Bild, und der Rucksack bleibt daneben offen
+- 2026-12-28 (1739049): test: Platz fÃ¼r den Rucksack auf breiten Bildschirmen geprÃ¼ft
+- 2026-12-28 (69f92a0): feat(ui): Breite Bildschirme bekommen mehr Bild, und der Rucksack bleibt daneben offen
 
 ## SemVer v0.171.0
 
