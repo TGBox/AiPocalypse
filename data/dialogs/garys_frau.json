@@ -1,5 +1,10 @@
 {
-  "_start": [{"if": ["garys_frau_kennt"], "to": "wieder"}, {"if": [], "to": "start"}],
+  "_start": [
+    {"if": ["gary_tot", "gary_fix"], "to": "fertig"},
+    {"if": ["gary_tot"], "to": "trauer"},
+    {"if": ["garys_frau_kennt"], "to": "wieder"},
+    {"if": [], "to": "start"}
+  ],
   "start": {
     "text": "„Sie haben ihn mir aufgetaut“, sagt sie und drückt dir die Hand. Ihre ist noch sehr kalt und sehr fest. „Danke. Wie ich heiße, soll er Ihnen selbst sagen. Er sagt es so, als hätte er es gerade erst erfahren.“",
     "do": ["flag:garys_frau_kennt"],
@@ -34,5 +39,25 @@
   "gut": {
     "text": "„Das macht mir jetzt Sorgen“, sagt sie, und dann lacht sie, und irgendwo im Haus dreht jemand die Heizung noch eine Stufe höher.",
     "options": [{"text": "Bis bald."}]
+  },
+  "trauer": {
+    "text": "Garys Frau hat drei Mäntel an die Wand gehängt und einen Haken frei gelassen. „Um sieben gibt es Essen“, sagt sie. „Ich decke für zwei. Fragen Sie bitte nicht.“",
+    "options": [
+      {"text": "Ich habe seinen Laptop.", "if": ["item:garys_laptop"], "to": "laptop"},
+      {"text": "Er war der Ruhigste von uns allen.", "to": "ruhigster"},
+      {"text": "Leise gehen."}
+    ]
+  },
+  "laptop": {
+    "text": "„Dann an seinen Platz damit. Der mit dem Kaktus.“ Sie krempelt drei Ärmel hoch. „Ich habe siebenundsiebzig Jahre über diese Zeile nachgedacht. Es gab da drin sonst nicht viel.“",
+    "options": [{"text": "Gehen wir."}]
+  },
+  "ruhigster": {
+    "text": "„Ja“, sagt sie. „Einmal hat er mich angerufen und gesagt: ‚Schatz, nicht erschrecken.‘ Da stand er in einem Alligator. Nicht neben einem.“ Sie lacht. Es dauert eine Weile, bis sie wieder aufhört, und dann ist es kein Lachen mehr.",
+    "options": [{"text": "Bis bald."}]
+  },
+  "fertig": {
+    "text": "Auf Garys Schreibtisch stehen jetzt ein Kaktus, ein Kranz und ein halbes Brot. „Es läuft“, sagt seine Frau. „Er hätte dreimal auf Holz geklopft.“ Sie klopft dreimal auf Holz.",
+    "options": [{"text": "Mitklopfen."}]
   }
 }

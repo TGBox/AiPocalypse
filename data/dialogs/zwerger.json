@@ -28,10 +28,19 @@
   "woher": {
     "text": "„Aus dem Keller. Es heißt Ludwig.“ Unter dem Boden grunzt etwas sehr Großes. „Er lässt nach. Aber er wächst immer wieder nach. Ich frage nicht, was SPATZ damals ins Futter getan hat, und Ludwig fragt nicht, wo sein Hintern ist.“",
     "do": ["xp:20", "lore:ludwig"],
-    "options": [{"text": "Ich nehme trotzdem etwas.", "do": ["trade:metzgerei"]}, {"text": "Grüße an Ludwig."}]
+    "options": [
+      {"text": "Ich nehme trotzdem etwas.", "do": ["trade:metzgerei"]},
+      {"text": "Grüße an Ludwig."}
+    ]
   },
   "innung": {
     "text": "„Bläse? Der nennt sich Metzger. Bei dem ist die Kundschaft Laufkundschaft, bis sie es nicht mehr ist.“ Sie lehnt sich vor. „Schauen Sie mal ganz unten in sein Wurstfass. Aber nicht nach dem Essen. Und nicht kopfüber.“",
-    "options": [{"text": "Was haben Sie da?", "do": ["trade:metzgerei"]}, {"text": "Danke für den Hinweis."}]
+    "options": [{"text": "Was haben Sie da?", "do": ["trade:metzgerei"]}, {"text": "Danke für den Hinweis."}],
+    "alt": [
+      {
+        "if": ["blaese_tot"],
+        "text": "„Der Bläse? Der ist jetzt selber Auslage. Im Metzgerturm.“ Sie wischt die Theke, obwohl sie sauber ist. „Schauen Sie trotzdem einmal ganz unten in sein Wurstfass. Da liegen Leute, die sollte jemand begraben. Und zwar nicht noch einmal in Darm.“"
+      }
+    ]
   }
 }

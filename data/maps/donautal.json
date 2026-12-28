@@ -99,7 +99,12 @@
       "prop": "chest",
       "name": "Kiste „Fundsachen“",
       "text": "Was den Abgeholten aus den Taschen fiel. Schlüssel, Knöpfe, ein Liebesbrief mit der Aufschrift „falls ich zurückkomme“.",
-      "loot": {"pfandbon": 14, "akku": 4, "schrott": 2, "firmenausweis": 1}
+      "loot": {"pfandbon": 14, "akku": 4, "schrott": 2, "firmenausweis": 1},
+      "lock": {
+        "skill": "locks",
+        "min": 45,
+        "text": "Drei Riegel. Man bekommt seine Sachen zurück, sobald man wieder da ist. Es war noch keiner wieder da."
+      }
     },
     {
       "id": "chefaufzug",
@@ -109,7 +114,7 @@
       "text": "Ein Aufzug mit Teppich. Die Anzeige sagt „14“. Es gibt nur drei Stockwerke, aber vierzehn Vorstände.",
       "exit": {"map": "hq", "entry": "aufzug"},
       "lock": {
-        "skill": "mechanics",
+        "skill": "electronics",
         "min": 55,
         "key": "firmenausweis",
         "text": "„Bitte Ausweis vorhalten.“ Der Schlitz ist an den Rändern etwas zerkratzt. Von Fingernägeln."

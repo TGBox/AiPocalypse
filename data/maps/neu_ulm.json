@@ -40,11 +40,12 @@
       "text": "Beschlagnahmt: ein Gebiss, neun Urnen (unverzollt), ein Onkel (geringfügig).",
       "loot": {"zollstempel": 1, "pfandbon": 18, "muni_klammern": 20},
       "lock": {
-        "skill": "mechanics",
+        "skill": "locks",
         "min": 45,
         "text": "Bayerisches Sicherheitsschloss. Es jodelt, wenn man es falsch dreht."
       },
-      "karma": -2
+      "karma": -2,
+      "owner": "gruber"
     },
     {
       "id": "stamm1",
@@ -137,7 +138,8 @@
       "name": "Opferstock",
       "text": "„Für die Beerdigung derer, die sich keine leisten können.“ Er ist voll. Das spricht für die Leute. Er ist nur mit einem Haken zu. Das spricht für die Leute noch mehr.",
       "loot": {"pfandbon": 26},
-      "karma": -4
+      "karma": -4,
+      "owner": "resi"
     },
     {
       "id": "schild_ulm",

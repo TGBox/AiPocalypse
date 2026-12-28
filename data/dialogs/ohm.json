@@ -31,7 +31,10 @@
   "turm": {
     "text": "„Einhunderteinundsechzig Meter dreiundfünfzig. Der höchste Kirchturm der Welt. Dann kam Barcelona, und dann kam ein Sturm und nahm uns die Spitze. Sie fiel auf einen Trauzug. Die Braut hat noch geworfen. Den Strauß haben wir.“\n\n„Dort hinten sitzt Delegat Jordi. Eine Maschine. Er misst seit achtundfünfzig Jahren nach und grinst. Bring uns den Rekord zurück, und du bekommst das Siegel.“",
     "do": ["quest:turm:active"],
-    "options": [{"text": "Wie hoch ist Barcelona?", "to": "hoehe"}, {"text": "Ich sehe, was sich machen lässt."}]
+    "options": [
+      {"text": "Wie hoch ist Barcelona?", "to": "hoehe"},
+      {"text": "Ich sehe, was sich machen lässt."}
+    ]
   },
   "hoehe": {
     "text": "„Hundertzweiundsiebzig und ein halber.“ Eine der Sicherungen an ihrer Kette knackt. „Wir müssten zwölf Meter höher bauen. Wir haben es mit Knochen versucht. Man kommt auf neun Meter, dann werden die Oberschenkel knapp.“",
@@ -126,7 +129,14 @@
   },
   "werk_aus": {
     "text": "Ohm fällt auf die Knie. Es knackt, aber das ist die Reliquie. „Dunkel“, flüstert sie. „Ganz dunkel. Und was machen sie jetzt?“ Sie zählen durch, sagst du. Ohm nickt langsam. „So haben wir auch angefangen.“",
-    "do": ["flag:ohm_werk", "quest:schicht:done", "rep:stecker:25", "item:pfandbon:70", "item:akku:8", "xp:140"],
+    "do": [
+      "flag:ohm_werk",
+      "quest:schicht:done",
+      "rep:stecker:25",
+      "item:pfandbon:70",
+      "item:akku:8",
+      "xp:140"
+    ],
     "options": [{"text": "Gezogen sei der Stecker."}]
   },
   "feier": {

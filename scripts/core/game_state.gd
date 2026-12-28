@@ -13,6 +13,7 @@ const REAL_WATER_DAYS: int = 8
 const CLAIMED_WATER_DAYS: int = 20
 const DEATHS_PER_DAY: int = 12
 const RESIDENTS: int = 200
+const OLD_GAME_PICKS: int = 8
 const MIN_RESIDENTS: int = 23
 const REPUTATION_LIMIT: int = 100
 ## Standing with a group: below the first they shoot on sight, above the last you belong to them.
@@ -59,6 +60,10 @@ var trading_with: String = ""
 var injuries: Array = []
 ## One of Rules.DIFFICULTIES, can be changed at any time.
 var difficulty: String = Rules.DEFAULT_DIFFICULTY
+## Crimes that somebody has seen, by area: {"theft": value, "assault": victims, "murder": victims}.
+var wanted: Dictionary = {}
+## Victims nobody saw dying, by map. They are found on the next visit.
+var unsolved: Dictionary = {}
 var finished: bool = false
 ## Decides which weather this game gets.
 var weather_seed: int = 0
@@ -89,7 +94,7 @@ static func create(choice: Dictionary) -> GameState:
 	}
 	state.items = {
 		"dienstpistole": 1, "besen": 1, "warnweste": 1, "muni_klammern": 24,
-		"wundspray": 3, "pfandbon": 25, "vesper": 1,
+		"wundspray": 3, "pfandbon": 25, "vesper": 1, "dietrich": 6,
 	}
 	state.weather_seed = randi()
 	state.hero["hp"] = state.max_hp()
@@ -494,7 +499,8 @@ func set_quest(id: String, new_state: String) -> String:
 
 ## Latest matching note of a quest, chosen by its conditions.
 func quest_note(id: String) -> String:
-	return latest_note(Content.quest(id).get("notes", []))
+	var epilogue: String = Fate.epilogue(self, id)
+	return epilogue if epilogue != "" else latest_note(Content.quest(id).get("notes", []))
 
 
 ## Quests still open, the main quest first.
@@ -669,7 +675,7 @@ func to_dict() -> Dictionary:
 		"finished": finished, "tracked": tracked, "lore": lore,
 		"reputation": reputation, "counters": counters, "water_bonus": water_bonus,
 		"bonds": bonds, "orders": orders, "offended": offended, "injuries": injuries, "difficulty": difficulty,
-		"weather_seed": weather_seed,
+		"weather_seed": weather_seed, "wanted": wanted, "unsolved": unsolved,
 	}
 
 
@@ -708,6 +714,19 @@ static func from_dict(data: Dictionary) -> GameState:
 	state.injuries = data.get("injuries", [])
 	state.difficulty = data.get("difficulty", Rules.DEFAULT_DIFFICULTY)
 	state.water_bonus = int(data.get("water_bonus", 0))
+	state.wanted = data.get("wanted", {})
+	state.unsolved = data.get("unsolved", {})
+	if not data.has("wanted"):
+		state._hand_out_picks()
 	if data.has("region_position"):
 		state.region_position = Vector2(float(data["region_position"][0]), float(data["region_position"][1]))
 	return state
+
+
+## Games from before there were locks to pick would otherwise find no pick anywhere.
+func _hand_out_picks() -> void:
+	add_item("dietrich", OLD_GAME_PICKS)
+	for id: String in shops:
+		var stock: Dictionary = Content.load_file("shops")[id]["stock"]
+		if stock.has("dietrich"):
+			shops[id]["dietrich"] = int(stock["dietrich"])

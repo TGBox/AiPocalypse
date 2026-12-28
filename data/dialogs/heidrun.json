@@ -17,7 +17,10 @@
   },
   "spatz": {
     "text": "„SPATZ empfängt nur Verstorbene mit einem Anliegen. Sie wären dann schon halb richtig.“",
-    "options": [{"text": "Welche Hälfte fehlt?", "to": "vorgang"}, {"text": "Haben Sie viel Besuch?", "to": "besuch"}]
+    "options": [
+      {"text": "Welche Hälfte fehlt?", "to": "vorgang"},
+      {"text": "Haben Sie viel Besuch?", "to": "besuch"}
+    ]
   },
   "vorgang": {
     "text": "„Das Anliegen. Den Rest könnten wir hier erledigen.“ Unter dem Tisch surrt etwas mit vielen Zähnen warm. „Oder Sie bringen einen Totenschein, der nicht stimmt. Dann muss er selbst nachsehen. Er hasst Fehler. Er hat die Menschheit ja auch nur einmal gemacht.“",

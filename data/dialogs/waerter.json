@@ -1,5 +1,9 @@
 {
-  "_start": [{"if": ["waerter_frei"], "to": "danach"}, {"if": [], "to": "start"}],
+  "_start": [
+    {"if": ["renate_tot", "!waerter_frei"], "to": "leer"},
+    {"if": ["waerter_frei"], "to": "danach"},
+    {"if": [], "to": "start"}
+  ],
   "start": {
     "text": "Ein grüner Kasten auf Rädern trägt eine Schirmmütze. „Ein freilaufender Mensch!“, ruft er. „Weibchen oder Männchen? Egal, wir haben beides. Sind Sie aus einem anderen Zoo?“",
     "do": ["flag:traf_waerter"],
@@ -84,5 +88,9 @@
   "nimm": {
     "text": "„Nehmen Sie ihn. Und grüßen Sie den Doktor, falls noch etwas herausschaut.“",
     "options": [{"text": "Mache ich."}]
+  },
+  "leer": {
+    "text": "„Gehege vier ist geschlossen“, sagt der Wärter. „Bestandsverlust.“ Es rattert lange in seinem Kasten. „Ich habe das Formular für Tiere genommen. Es war das falsche. Ich habe nur dieses.“",
+    "options": [{"text": "Ich suche den Tierarzt.", "to": "tierarzt"}, {"text": "Es tut mir leid."}]
   }
 }

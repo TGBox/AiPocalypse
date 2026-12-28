@@ -16,7 +16,8 @@ const SKILLS: Dictionary = {
 	"guns": {"name": "Schusswaffen", "from": ["agility", "perception"], "text": "Alles, was vorne lauter ist als hinten."},
 	"melee": {"name": "Nahkampf", "from": ["strength", "agility"], "text": "Besen, Fäuste, Spätzlepressen. Man lernt die Leute näher kennen."},
 	"sneak": {"name": "Schleichen", "from": ["agility", "luck"], "text": "Maschinen bemerken dich später. Tote gar nicht."},
-	"mechanics": {"name": "Mechanik", "from": ["strength", "intellect"], "text": "Schlösser, Pumpen, Dinge mit Schrauben."},
+	"mechanics": {"name": "Mechanik", "from": ["strength", "intellect"], "text": "Pumpen, Prothesen, Dinge mit Schrauben."},
+	"locks": {"name": "Schlossknacken", "from": ["agility", "perception"], "text": "Türen, Truhen und fremde Taschen. Alles, was jemand aus gutem Grund zugemacht hat."},
 	"electronics": {"name": "Elektronik", "from": ["perception", "intellect"], "text": "Dinge ohne Schrauben."},
 	"medicine": {"name": "Medizin", "from": ["intellect", "perception"], "text": "Wundspray wirkt stärker. Du weißt, welche Organe man doppelt hat."},
 	"speech": {"name": "Überreden", "from": ["presence", "perception"], "text": "Menschen und Maschinen zu Dingen bewegen, die ihnen nicht nützen."},
@@ -29,6 +30,7 @@ const SKILLS: Dictionary = {
 const EFFECT_NAMES: Dictionary = {
 	"crit": " % kritische Treffer", "absorb": " % Panzerung", "sequence": "Reihenfolge im Kampf",
 	"ap": "Aktionspunkt", "hp": "Trefferpunkte", "points": "Punkte je Stufe",
+	"lock_ease": "Gefühl für Schlösser", "pick_care": " % haltbarere Dietriche", "pocket": " % beim Taschendiebstahl",
 }
 
 const ATTRIBUTE_BASE: int = 5

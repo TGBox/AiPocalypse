@@ -1,0 +1,69 @@
+{
+  "areas": {
+    "burg": {"in": "auf der Wilhelmsburg", "maps": ["burg"]},
+    "stadt": {"in": "rund um den Münsterplatz", "maps": ["platz", "bahnhof", "rathaus", "stadthaus"]},
+    "muenster": {"in": "im Münster", "maps": ["muenster"]},
+    "fischer": {"in": "im Fischerviertel", "maps": ["fischer"]},
+    "neu_ulm": {"in": "in Neu-Ulm", "maps": ["neu_ulm", "data_al"]},
+    "blautal": {"in": "im Blautal", "maps": ["blautal"]},
+    "donautal": {"in": "im Donautal", "maps": ["donautal"]},
+    "kloster": {"in": "im Kloster Wiblingen", "maps": ["wiblingen", "gruft"]},
+    "sender": {"in": "am Sender Ermingen", "maps": ["sender"]},
+    "klinik": {"in": "in der Klinik am Eselsberg", "maps": ["klinik"]},
+    "tiergarten": {"in": "im Tiergarten", "maps": ["tiergarten"]}
+  },
+  "pockets": [
+    {"pfandbon": 4, "vesper": 1},
+    {"pfandbon": 9},
+    {"pfandbon": 3, "dietrich": 2},
+    {"pfandbon": 6, "kaffee": 1},
+    {"pfandbon": 2, "muni_klammern": 6},
+    {"pfandbon": 7, "schrott": 1},
+    {"pfandbon": 5, "dietrich": 1, "most": 1}
+  ],
+  "keep_off": [
+    "Finger weg! Das gehört {owner}.",
+    "Das Schloss ist zu, damit du draußen bleibst. Es funktioniert, wie man sieht.",
+    "Der Letzte, der hier gestochert hat, liegt jetzt drin."
+  ],
+  "caught": {
+    "text": "„Das da in deiner Tasche.“ {watcher} zeigt hin, ohne zu blinzeln. „Das gehört {owner}. Und {owner} lebt noch. Das ist der ganze Unterschied zwischen Plündern und Stehlen.“",
+    "return": "Zurücklegen. Meine Hand war vor mir hier.",
+    "pay": "Dann kaufe ich es eben.",
+    "bluff": "Ich mache Inventur. Im Auftrag der Toten.",
+    "refuse": "Das habe ich schon vergessen. Vergiss du es auch."
+  },
+  "caught_owner": {
+    "text": "„Das da in deiner Tasche.“ {watcher} zeigt hin, ohne zu blinzeln. „Das ist meins. Und ich lebe noch. Das ist der ganze Unterschied zwischen Plündern und Stehlen.“",
+    "return": "Zurücklegen. Meine Hand war vor mir hier.",
+    "pay": "Dann kaufe ich es eben.",
+    "bluff": "Ich mache Inventur. Im Auftrag der Toten.",
+    "refuse": "Das habe ich schon vergessen. Vergiss du es auch."
+  },
+  "pocket": {
+    "text": "Deine Hand steckt in der Tasche von {watcher}. Darauf liegt jetzt die Hand von {watcher}. So stehen sonst nur Paare. Oder Leute kurz vor einer Beerdigung.",
+    "return": "Verzeihung. Ich dachte, das wäre meine Tasche.",
+    "pay": "Schmerzensgeld?",
+    "bluff": "Ich taste nur nach dem Puls. Er ist noch da. Glückwunsch.",
+    "refuse": "Dann eben ohne Händchenhalten."
+  },
+  "returned": "Du gibst alles zurück. {watcher} zählt nach. Zweimal. Danach auch die eigenen Finger.",
+  "kept": "{watcher} nickt langsam und wünscht dir ein langes Leben. Es klingt wie eine Frist.",
+  "refused": "{watcher} merkt sich dein Gesicht. Und deine Größe, für den Schreiner.",
+  "unseen": "Niemand hat etwas gesehen. Außer dir, und du schweigst.",
+  "wanted": {
+    "theft": "„Halt.“ {watcher} stellt sich dir in den Weg. „{area} fehlen Sachen, seit du da warst. Das macht {fine} Bons. Oder du wäschst einen Tag lang unsere Leichen. Sie beschweren sich schon.“",
+    "assault": "„Halt.“ {watcher} mustert dich. „{area} läuft jemand mit einem Loch herum, das vorher nicht da war. {fine} Bons Schmerzensgeld. Oder {days} Tage Leichen waschen, damit du siehst, wohin so etwas führt.“",
+    "murder": "„Halt.“ {watcher} hat schon etwas Schweres in der Hand. „{area} haben wir jemanden begraben, und der Grabstein zeigt auf dich. {fine} Bons Blutgeld für die Angehörigen. Oder {days} Tage Gräber schaufeln. Auf welcher Seite der Schaufel, darfst du dir aussuchen.“",
+    "pay": "Bezahlen.",
+    "serve": "Gib mir die Schaufel. ({days} Tage)",
+    "serve_one": "Gib mir den Schwamm. (1 Tag)",
+    "excuse": "Das war Notwehr. Nur etwas früher als üblich.",
+    "fight": "Dann hol mich doch.",
+    "leave": "Ich gehe ja schon.",
+    "paid": "{watcher} streicht deinen Namen durch. Auf der Liste, nicht auf dem Stein.",
+    "served": "Danach riechst du nach Lilien und weißt mehr über Zehen, als du je wolltest. Deine Schuld ist abgetragen, Schaufel für Schaufel.",
+    "excused": "{watcher} denkt lange nach und findet den Fehler nicht. Du gehst, bevor sich das ändert."
+  },
+  "no_trade": "Solange du hier gesucht wirst, verkauft dir niemand etwas. Nicht einmal einen Sarg."
+}

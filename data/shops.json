@@ -16,7 +16,7 @@
       "lodenmantel": 1,
       "werkzeug": 1,
       "buch_waffen": 1,
-      "dackelherz": 1
+      "dackelherz": 1, "dietrich": 14
     }
   },
   "doktor": {"name": "Doktor Schupf", "stock": {"pfandbon": 60, "wundspray": 10, "kaffee": 3, "most": 4}},
@@ -29,7 +29,7 @@
       "muni_naegel": 50,
       "akku": 12,
       "langhefter": 1,
-      "stromabnehmer": 1,
+      "stromabnehmer": 1, "dietrich": 12,
       "aussendienstweste": 1,
       "pruefgeraet": 1,
       "maultasche": 4,
@@ -75,7 +75,7 @@
       "muni_naegel": 60,
       "muni_klammern": 40,
       "wundspray": 5,
-      "laserpointer": 1,
+      "laserpointer": 1, "dietrich": 10,
       "werkzeug": 1
     }
   },

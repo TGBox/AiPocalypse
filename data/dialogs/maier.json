@@ -1,5 +1,9 @@
 {
-  "_start": [{"if": ["!wahrheit"], "to": "start"}, {"if": ["dry:1"], "to": "trocken"}, {"if": [], "to": "wieder"}],
+  "_start": [
+    {"if": ["!wahrheit"], "to": "start"},
+    {"if": ["dry:1"], "to": "trocken"},
+    {"if": [], "to": "wieder"}
+  ],
   "start": {
     "text": "Maier klopft gegen die Pumpe, und sie klopft zurück. „Sie sind das Los, oder? Glückwunsch. Beileid. Darf ich Ihre Stiefel haben, wenn es schiefgeht? Der Letzte hatte achtunddreißig, das drückt.“",
     "options": [

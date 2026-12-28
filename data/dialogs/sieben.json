@@ -26,10 +26,16 @@
     "text": "„Herr Wiedmann, Hausmeister. Abgeholt am sechsten Tag. Empfänger: Familie, Wilhelmsburg. Das Tor war zu. Ich habe geklopft. Ich habe siebenundsiebzig Jahre lang immer wieder geklopft, dann hat man auf mich geschossen, und ich dachte: Vielleicht ein andermal.“",
     "do": ["quest:retoure:active"],
     "options": [
-      {"text": "Auf der Burg gräbt ein Gustl Wiedmann.", "if": ["gustl_kennt"], "to": "mit"},
+      {"text": "Auf der Burg gräbt ein Gustl Wiedmann.", "if": ["gustl_kennt", "!gustl_tot"], "to": "mit"},
       {"text": "Das Tor ist jetzt offen.", "if": ["kerstin_tor"], "to": "mit"},
       {"text": "Ich gehe dort wieder hin. Komm mit.", "to": "mit"},
       {"text": "Viel Glück damit."}
+    ],
+    "alt": [
+      {
+        "if": ["gustl_tot"],
+        "text": "„Herr Wiedmann, Hausmeister. Abgeholt am sechsten Tag. Empfänger: Familie, Wilhelmsburg. Ich habe geklopft. Ich habe siebenundsiebzig Jahre lang immer wieder geklopft.“ Er lauscht. „Jetzt lebt dort keine Familie Wiedmann mehr, sagt man. Ich hätte lauter klopfen sollen.“"
+      }
     ]
   },
   "mit": {

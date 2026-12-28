@@ -17,7 +17,10 @@
   },
   "vater": {
     "text": "„Mein Papa. Er sagt mir jeden Morgen, er hätte schon getrunken.“ Sie stellt die Eimer ab. „Er hat Lippen wie ein altes Fensterbrett. Ich sage ihm jeden Morgen, dass ich ihm glaube. So sind wir halt. Wir verdursten beide aus Höflichkeit.“",
-    "options": [{"text": "Hat er dir gesagt, wie lange das Wasser reicht?", "to": "acht"}, {"text": "Ich beeile mich."}]
+    "options": [
+      {"text": "Hat er dir gesagt, wie lange das Wasser reicht?", "to": "acht"},
+      {"text": "Ich beeile mich."}
+    ]
   },
   "acht": {
     "text": "„Ich trage es, ich weiß, was es wiegt.“ Sie hebt den linken Eimer an. „Der hier war letzte Woche schwerer. Zwanzig Tage.“ Sie lacht kurz. „Reden Sie mit Papa. Laut sagt es keiner. Beim letzten Mal, als es jemand laut gesagt hat, gab es Gulasch.“",
@@ -33,7 +36,13 @@
   },
   "danke": {
     "text": "„Sie haben mit der Direktorin geredet. Sie hat heute früh zum ersten Mal selbst Eimer getragen.“ Vroni senkt die Stimme. „Einen halben. Dann hat sie geweint und behauptet, das sei Schweiß. Papa hat gesagt, das wäre Verschwendung.“",
-    "options": [{"text": "Halte durch."}]
+    "options": [{"text": "Halte durch."}],
+    "alt": [
+      {
+        "if": ["schaeuffele_tot"],
+        "text": "„Die Direktorin hat zum ersten Mal selbst Eimer getragen.“ Vroni senkt die Stimme. „Einen halben. Und dann hat sie jemand umgebracht.“ Sie schaut auf die Eimer. „Die zweite Hälfte trage jetzt wieder ich.“"
+      }
+    ]
   },
   "trauer": {
     "text": "Sie trägt immer noch zwei Eimer. Sie sind leer. „Er hat gesagt, er hätte schon getrunken“, sagt sie. „Und ich habe gesagt, ich glaube ihm.“",

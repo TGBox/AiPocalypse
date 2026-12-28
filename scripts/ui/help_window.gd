@@ -12,6 +12,10 @@ const KEYS: Array[Array] = [
 		["Klick auf Gegner", "angreifen"], ["Klick auf den Boden", "laufen, kostet AP"], ["V", "Körperteil anvisieren: Kopf, Rumpf, Arme, Weichteile, Beine"], ["F", "einzeln, gezielt, Dauerfeuer"], ["Leertaste", "zielen, auch auf Unbeteiligte"], ["Rechtsklick auf Begleiter", "verarzten"],
 		["Q, L", "Waffe tauschen, nachladen"], ["Tab", "nächster Gegner"], ["Eingabe", "Zug beenden"],
 	]],
+	["Verbotenes", [
+		["Verschlossenes", "mit Dietrichen knacken: den Dietrich ausrichten, dann drehen. Klemmt es, loslassen, sonst bricht er"], ["Rechtsklick auf Leute", "bestehlen, am besten schleichend und ohne Zuschauer"],
+		["Fremdes Eigentum", "steht unter der Maus. Wer zusieht, will es zurück oder ruft die Wache"], ["Aufhören", "die Waffe senken, wenn du angefangen hast. Vergessen wird es trotzdem nicht"],
+	]],
 	["Fenster", [
 		["I, C, R", "Rucksack, Werte, Notizbuch"], ["M", "alle Missionen, Fortschritt und Auswahl"], ["T", "nächste Mission verfolgen"], ["1 bis 9", "im Gespräch antworten"], ["F6, F7", "schnell speichern, schnell laden"], ["F11", "Vollbild"], ["F9", "Leistung protokollieren, noch einmal zum Beenden"], ["Esc", "schließen, Menü"],
 	]],

@@ -21,7 +21,9 @@
       "Wer hat meinen Sarg als Wäscheständer benutzt?",
       "Zweihundert. Ich zähle jeden Abend. Morgens noch einmal, mit Spiegel.",
       "Sterben können Sie nach Feierabend."
-    ]
+    ],
+    "needed": ["!auftrag"],
+    "spared_text": "Die Direktorin zuckt nicht einmal. Sie hat noch einen Auftrag für dich, und vorher stirbt sie aus Prinzip nicht."
   },
   "maier": {
     "name": "Maier",
@@ -49,6 +51,7 @@
   },
   "kerstin": {
     "name": "Kerstin",
+    "guard": true,
     "hp": 42,
     "ap": 8,
     "skill": 60,
@@ -118,7 +121,12 @@
       "build": 1.05
     },
     "dialog": "paule",
-    "barks": ["Schuhe! Fast neu! Einer mit Inhalt!", "Gebisse, das Stück drei Bons! Anprobieren kostet nichts!"]
+    "barks": [
+      "Schuhe! Fast neu! Einer mit Inhalt!",
+      "Gebisse, das Stück drei Bons! Anprobieren kostet nichts!"
+    ],
+    "keeps": [{"item": "erwins_hand", "if": ["quest:hand:active"]}],
+    "wares": "paule"
   },
   "doktor": {
     "name": "Doktor Schupf",
@@ -141,7 +149,8 @@
     "barks": [
       "Der Nächste! Oder was von ihm übrig ist!",
       "Wer hat hier eine Niere liegen lassen? Sie ist noch gut! Ich zähle bis drei!"
-    ]
+    ],
+    "wares": "doktor"
   },
   "kehrwart": {
     "name": "Kehrwart 3000",
@@ -210,8 +219,15 @@
       "build": 1.05
     },
     "dialog": "ohm",
-    "barks": ["Gezogen sei der Stecker.", "Bruder Volt ist gestern vom Turm gegangen. Er war immer schon ungeduldig."],
-    "faction": "stecker"
+    "barks": [
+      "Gezogen sei der Stecker.",
+      "Bruder Volt ist gestern vom Turm gegangen. Er war immer schon ungeduldig."
+    ],
+    "faction": "stecker",
+    "keeps": [
+      {"item": "siegel_muenster", "if": ["!ohm_siegel"]},
+      {"item": "hauptsicherung", "if": ["quest:schicht:active"]}
+    ]
   },
   "jordi": {
     "name": "Delegat Jordi",
@@ -268,7 +284,8 @@
       "build": 0.9
     },
     "dialog": "naegele",
-    "barks": ["Achtzehn. Ich bin die Achtzehn. Südseite.", "Liegt da schon einer? Nein. Gut."]
+    "barks": ["Achtzehn. Ich bin die Achtzehn. Südseite.", "Liegt da schon einer? Nein. Gut."],
+    "keeps": [{"item": "wartenummer", "if": ["!naegele_tausch"]}]
   },
   "schachtel": {
     "name": "Zunftmeisterin Schachtel",
@@ -290,8 +307,13 @@
       "hairdo": "long"
     },
     "dialog": "schachtel",
-    "barks": ["Fluss ist Fluss. Was drin schwimmt, gehört uns.", "Wer in die Donau fällt, zahlt Kurtaxe. Oder treibt."],
-    "faction": "zunft"
+    "barks": [
+      "Fluss ist Fluss. Was drin schwimmt, gehört uns.",
+      "Wer in die Donau fällt, zahlt Kurtaxe. Oder treibt."
+    ],
+    "faction": "zunft",
+    "keeps": [{"item": "siegel_zunft", "if": ["!schachtel_siegel"]}],
+    "wares": "schachtel"
   },
   "berblinger": {
     "name": "Alba Berblinger",
@@ -341,10 +363,12 @@
     "barks": [
       "Das Haus ist gerade. Ulm ist schief.",
       "Suppe rutscht nach links! Mitgehen! Die Augen nicht mitessen, die gehören zum Service!"
-    ]
+    ],
+    "wares": "wirt"
   },
   "blaese": {
     "name": "Metzgermeister Bläse",
+    "outlaw": true,
     "hp": 48,
     "ap": 8,
     "skill": 64,
@@ -366,10 +390,14 @@
     },
     "dialog": "blaese",
     "loot": {"hackbeil": 1, "pfandbon": 35, "kassenbuch": 1},
-    "barks": ["Garantiert Fleisch! Welches, ist Betriebsgeheimnis!", "Bei uns kommt nichts weg! Und niemand!"]
+    "barks": [
+      "Garantiert Fleisch! Welches, ist Betriebsgeheimnis!",
+      "Bei uns kommt nichts weg! Und niemand!"
+    ]
   },
   "metzger": {
     "name": "Innungsgeselle",
+    "outlaw": true,
     "hp": 27,
     "ap": 7,
     "skill": 42,
@@ -392,6 +420,7 @@
   },
   "metzger_gewehr": {
     "name": "Innungsgesellin",
+    "outlaw": true,
     "hp": 28,
     "ap": 7,
     "skill": 46,
@@ -429,6 +458,7 @@
   },
   "rau": {
     "name": "Hauptwachtmeisterin Rau",
+    "guard": true,
     "hp": 44,
     "ap": 7,
     "skill": 58,
@@ -457,6 +487,7 @@
   },
   "zwerger": {
     "name": "Frau Zwerger",
+    "guard": true,
     "hp": 34,
     "ap": 7,
     "skill": 45,
@@ -478,10 +509,12 @@
       "Schwein. Wirklich nur Schwein. Warum weinen dann alle?",
       "Darf’s ein bisschen mehr sein? Früher war das eine harmlose Frage.",
       "Wir haben hier noch nie jemanden verarbeitet. Man muss das inzwischen dazusagen."
-    ]
+    ],
+    "wares": "metzgerei"
   },
   "rosi": {
     "name": "Rabatt-Rosi",
+    "outlaw": true,
     "hp": 36,
     "ap": 7,
     "skill": 50,
@@ -502,7 +535,10 @@
     },
     "dialog": "rosi",
     "loot": {"kelle": 1, "dienstpistole": 1, "pfandbon": 22, "muni_klammern": 16},
-    "barks": ["Heute zwanzig Prozent auf alles, was noch zuckt!", "Umtausch nur mit Kassenzettel und beiden Händen."]
+    "barks": [
+      "Heute zwanzig Prozent auf alles, was noch zuckt!",
+      "Umtausch nur mit Kassenzettel und beiden Händen."
+    ]
   },
   "zugchef": {
     "name": "Zugchef Bimmel",
@@ -557,7 +593,10 @@
     "armor": {"block": 0, "absorb": 10},
     "look": {"kind": "drone", "color": "#6d7f8c"},
     "loot": {"akku": 1},
-    "barks": ["Ihr Kranz ist da. Sie leben noch. Das korrigieren wir.", "In stiller Anteilnahme. Bitte stillhalten."]
+    "barks": [
+      "Ihr Kranz ist da. Sie leben noch. Das korrigieren wir.",
+      "In stiller Anteilnahme. Bitte stillhalten."
+    ]
   },
   "taube": {
     "name": "Aastaube",
@@ -574,6 +613,7 @@
   },
   "aussendienst": {
     "name": "Abholdienst",
+    "outlaw": true,
     "hp": 32,
     "ap": 8,
     "skill": 52,
@@ -608,6 +648,7 @@
   },
   "pluenderer": {
     "name": "Plünderer",
+    "outlaw": true,
     "hp": 28,
     "ap": 7,
     "skill": 44,
@@ -633,6 +674,7 @@
   },
   "pluenderin": {
     "name": "Plünderin",
+    "outlaw": true,
     "hp": 30,
     "ap": 8,
     "skill": 46,
@@ -656,6 +698,7 @@
   },
   "spatz": {
     "name": "SPATZ, Prunkgehäuse",
+    "outlaw": true,
     "hp": 89,
     "ap": 10,
     "skill": 61,
@@ -842,7 +885,10 @@
       "apron": true
     },
     "flees": true,
-    "barks": ["Rüben! Mit Charakter! Manche mit Zähnen!", "Zwölf Jahre! Und einmal hatte ich ein Preisschild am Zeh!"],
+    "barks": [
+      "Rüben! Mit Charakter! Manche mit Zähnen!",
+      "Zwölf Jahre! Und einmal hatte ich ein Preisschild am Zeh!"
+    ],
     "wanders": false,
     "dialog": "gerda"
   },
@@ -909,7 +955,10 @@
       "scarf": "#e0b030"
     },
     "flees": true,
-    "barks": ["Mindestens haltbar bis Freitag! Oh. Entschuldigung.", "Stempel gefällig? Tut nur beim ersten Mal weh."],
+    "barks": [
+      "Mindestens haltbar bis Freitag! Oh. Entschuldigung.",
+      "Stempel gefällig? Tut nur beim ersten Mal weh."
+    ],
     "wanders": true,
     "dialog": "basti"
   },
@@ -999,7 +1048,10 @@
       "wear": "scarf"
     },
     "flees": true,
-    "barks": ["Hier ist besetzt. Er kommt gleich. In Augsburg.", "Wir sind früher viel gereist. Bis zum Kiosk."],
+    "barks": [
+      "Hier ist besetzt. Er kommt gleich. In Augsburg.",
+      "Wir sind früher viel gereist. Bis zum Kiosk."
+    ],
     "wanders": false,
     "dialog": "lotte"
   },
@@ -1022,7 +1074,10 @@
       "trousers": "#22252c"
     },
     "flees": true,
-    "barks": ["Um neun. Es ist immer noch vor neun.", "Ich habe mich dreimal rasiert. Einmal davon den Koffer."],
+    "barks": [
+      "Um neun. Es ist immer noch vor neun.",
+      "Ich habe mich dreimal rasiert. Einmal davon den Koffer."
+    ],
     "wanders": true,
     "dialog": "kraemer"
   },
@@ -1066,7 +1121,10 @@
       "build": 1.2
     },
     "flees": true,
-    "barks": ["Kauen Sie langsam. Dann merken Sie es früher.", "Ich sitze gerade. Das Haus soll sich schämen."],
+    "barks": [
+      "Kauen Sie langsam. Dann merken Sie es früher.",
+      "Ich sitze gerade. Das Haus soll sich schämen."
+    ],
     "wanders": false,
     "dialog": "anni"
   },
@@ -1190,7 +1248,14 @@
     "skill": 25,
     "weapon": "fists",
     "xp": 0,
-    "look": {"kind": "person", "coat": "#5a4f7a", "hat": "", "skin": "#d8a982", "hair": "#8a3b22", "robe": true},
+    "look": {
+      "kind": "person",
+      "coat": "#5a4f7a",
+      "hat": "",
+      "skin": "#d8a982",
+      "hair": "#8a3b22",
+      "robe": true
+    },
     "flees": true,
     "barks": ["Das war mein Magen. Mein Magen piept.", "Gezogen sei der … Benno, nicht jetzt!"],
     "wanders": true,
@@ -1214,7 +1279,10 @@
       "beard": true
     },
     "flees": false,
-    "barks": ["Aaaaaaaa. Und die Tenöre bitte liegen bleiben.", "Der Bass war heute sehr tief. Etwa zwei Meter."],
+    "barks": [
+      "Aaaaaaaa. Und die Tenöre bitte liegen bleiben.",
+      "Der Bass war heute sehr tief. Etwa zwei Meter."
+    ],
     "wanders": false,
     "dialog": "phase",
     "faction": "stecker"
@@ -1313,6 +1381,7 @@
   },
   "gruber": {
     "name": "Zollhauptmann Gruber",
+    "guard": true,
     "hp": 44,
     "ap": 7,
     "skill": 60,
@@ -1357,10 +1426,15 @@
     },
     "dialog": "resi",
     "faction": "freistaat",
-    "barks": ["Oans, zwoa, der ist schon steif!", "Der Stammtisch zahlt nicht mehr, aber er bröselt auch weniger."]
+    "barks": [
+      "Oans, zwoa, der ist schon steif!",
+      "Der Stammtisch zahlt nicht mehr, aber er bröselt auch weniger."
+    ],
+    "wares": "biergarten"
   },
   "zoellner": {
     "name": "Zöllner",
+    "guard": true,
     "hp": 34,
     "ap": 7,
     "skill": 50,
@@ -1381,10 +1455,14 @@
     "faction": "freistaat",
     "wanders": true,
     "loot": {"muni_klammern": 10, "pfandbon": 6},
-    "barks": ["Mir san mir. Sonst ist auch keiner mehr da.", "Haben Sie etwas zu verzollen? Einen Onkel vielleicht?"]
+    "barks": [
+      "Mir san mir. Sonst ist auch keiner mehr da.",
+      "Haben Sie etwas zu verzollen? Einen Onkel vielleicht?"
+    ]
   },
   "zoellnerin": {
     "name": "Zöllnerin",
+    "guard": true,
     "hp": 32,
     "ap": 8,
     "skill": 52,
@@ -1412,6 +1490,7 @@
   },
   "hilde": {
     "name": "Oma Hilde",
+    "guard": true,
     "hp": 30,
     "ap": 7,
     "skill": 66,
@@ -1470,7 +1549,10 @@
       "hairdo": "curls"
     },
     "dialog": "linus",
-    "barks": ["Oben gibt es zu viel Luft. Die ist doch gebraucht.", "Unter Wasser schreit wenigstens keiner."]
+    "barks": [
+      "Oben gibt es zu viel Luft. Die ist doch gebraucht.",
+      "Unter Wasser schreit wenigstens keiner."
+    ]
   },
   "hanna": {
     "name": "Müllerin Hanna Blank",
@@ -1491,10 +1573,15 @@
       "wear": "skirt"
     },
     "dialog": "hanna",
-    "barks": ["Er hat wieder am Tor gescharrt und „Schatz“ gesagt.", "Das Mehl ist von heute. Fragt nicht, wer."]
+    "barks": [
+      "Er hat wieder am Tor gescharrt und „Schatz“ gesagt.",
+      "Das Mehl ist von heute. Fragt nicht, wer."
+    ],
+    "wares": "muehle"
   },
   "eberhard": {
     "name": "Eberhard",
+    "outlaw": true,
     "hp": 62,
     "ap": 8,
     "skill": 54,
@@ -1509,6 +1596,8 @@
   },
   "keiler": {
     "name": "Albkeiler",
+    "mute": true,
+    "outlaw": true,
     "hp": 36,
     "ap": 8,
     "skill": 50,
@@ -1602,6 +1691,7 @@
   },
   "werkschutz": {
     "name": "Werkschutz",
+    "guard": true,
     "hp": 36,
     "ap": 8,
     "skill": 54,
@@ -1672,6 +1762,7 @@
   },
   "steckerwache": {
     "name": "Steckerzieher-Wache",
+    "guard": true,
     "hp": 36,
     "ap": 7,
     "skill": 50,
@@ -1694,6 +1785,7 @@
   },
   "zunftwache": {
     "name": "Zunftwache",
+    "guard": true,
     "hp": 36,
     "ap": 7,
     "skill": 52,
@@ -1719,6 +1811,7 @@
   },
   "kranzwerfer": {
     "name": "Kranzwerfer",
+    "outlaw": true,
     "hp": 50,
     "ap": 7,
     "skill": 52,
@@ -1734,6 +1827,7 @@
   },
   "sprecher": {
     "name": "Der Sprecher",
+    "outlaw": true,
     "hp": 70,
     "ap": 8,
     "skill": 58,
@@ -1765,7 +1859,9 @@
       "Was fehlt Ihnen? Und wie lange schon?",
       "Der Nächste, bitte! Also Sie. Es ist sonst keiner da.",
       "Ich habe Ihnen die Tür aufgehalten. Schon seit gestern."
-    ]
+    ],
+    "needed": ["!webbi_frei"],
+    "spared_text": "„Was fehlt Ihnen?“, fragt Webbi und schaut in den Lauf. Ohne ihn ruft hier nie wieder jemand irgendwo an. Du steckst die Waffe weg."
   },
   "cem": {
     "name": "Dr. Cem Aksoy",
@@ -1789,7 +1885,8 @@
     "barks": [
       "Nicht erschrecken, das ist nicht Ihr Blut. Ach, doch.",
       "Bitte tief einatmen. Und jetzt weiter so, möglichst lange."
-    ]
+    ],
+    "wares": "praxis"
   },
   "wurster": {
     "name": "Herr Wurster",
@@ -1925,7 +2022,14 @@
     "xp": 0,
     "wanders": true,
     "flees": true,
-    "look": {"kind": "person", "coat": "#6a5a4a", "hat": "", "skin": "#d9a982", "hair": "#6a4a2a", "robe": true},
+    "look": {
+      "kind": "person",
+      "coat": "#6a5a4a",
+      "hat": "",
+      "skin": "#d9a982",
+      "hair": "#6a4a2a",
+      "robe": true
+    },
     "barks": [
       "Man nehme drei Eier. Mehr habe ich vergessen, seit ich gefallen bin.",
       "Kapitel vier. Darin stirbt der Hund. Tut mir leid, ich sage es immer gleich.",
@@ -1970,6 +2074,7 @@
   },
   "leitstelle": {
     "name": "Die Leitstelle",
+    "outlaw": true,
     "hp": 85,
     "ap": 8,
     "skill": 60,
@@ -2008,6 +2113,7 @@
   },
   "waerter": {
     "name": "Der Wärter",
+    "guard": true,
     "hp": 58,
     "ap": 7,
     "skill": 50,
@@ -2042,7 +2148,10 @@
       "wear": "rags"
     },
     "dialog": "renate",
-    "barks": ["Winken Sie ruhig. Wir winken zurück, das steht im Vertrag.", "Der Jupp denkt heute wieder sehr schön."]
+    "barks": [
+      "Winken Sie ruhig. Wir winken zurück, das steht im Vertrag.",
+      "Der Jupp denkt heute wieder sehr schön."
+    ]
   },
   "jupp": {
     "name": "Jupp, Primat",
@@ -2062,10 +2171,14 @@
       "wear": "rags",
       "build": 1.15
     },
-    "barks": ["Ich sitze hier und denke. Das mögen die Leute.", "Morgens Nüsse, abends Nüsse. Dazwischen Applaus."]
+    "barks": [
+      "Ich sitze hier und denke. Das mögen die Leute.",
+      "Morgens Nüsse, abends Nüsse. Dazwischen Applaus."
+    ]
   },
   "pinguin": {
     "name": "Pinguin",
+    "mute": true,
     "hp": 9,
     "ap": 8,
     "skill": 20,
@@ -2141,7 +2254,9 @@
     "barks": [
       "Moment mal. Moment mal. Ich hätte es nur lauter sagen müssen.",
       "Barfuß geht es. Man merkt wenigstens, worauf man tritt."
-    ]
+    ],
+    "needed": ["!leitung_frei", "!aufzug_schacht"],
+    "spared_text": "„Moment mal“, sagt Halm. Du wartest. Er ist der Einzige, dem SPATZ noch zuhört, und du hast nur den einen."
   },
   "gary": {
     "name": "Gary",
@@ -2150,13 +2265,9 @@
     "skill": 58,
     "weapon": "tonnendeckel",
     "xp": 0,
-    "spared": true,
     "perception": 7,
     "evasion": 10,
-    "armor": {
-      "block": 2,
-      "absorb": 20
-    },
+    "armor": {"block": 2, "absorb": 20},
     "look": {
       "kind": "person",
       "coat": "#4b5660",
@@ -2195,13 +2306,13 @@
       "wear": "scarf"
     },
     "dialog": "garys_frau",
-    "barks": [
-      "Nur noch ein Mantel. Dann bin ich so weit.",
-      "Um sieben gibt es Essen."
-    ]
+    "barks": ["Nur noch ein Mantel. Dann bin ich so weit.", "Um sieben gibt es Essen."],
+    "spared_text": "Sie sieht die Waffe an, dann dich, dann wieder die Waffe. Siebenundsiebzig Jahre Kühlkammer haben sie nicht geschafft. Du steckst die Waffe weg und entschuldigst dich."
   },
   "alligator": {
     "name": "Alligator",
+    "mute": true,
+    "outlaw": true,
     "hp": 80,
     "ap": 8,
     "skill": 52,
@@ -2209,21 +2320,10 @@
     "xp": 60,
     "perception": 5,
     "evasion": 4,
-    "armor": {
-      "block": 3,
-      "absorb": 20
-    },
-    "look": {
-      "kind": "croc",
-      "color": "#5b6440"
-    },
+    "armor": {"block": 3, "absorb": 20},
+    "look": {"kind": "croc", "color": "#5b6440"},
     "dialog": "alligator",
-    "loot": {
-      "garys_laptop": 1
-    },
-    "barks": [
-      "*sonnt sich mit Nachdruck*",
-      "*blinzelt, einmal pro Stunde*"
-    ]
+    "loot": {"garys_laptop": 1},
+    "barks": ["*sonnt sich mit Nachdruck*", "*blinzelt, einmal pro Stunde*"]
   }
 }

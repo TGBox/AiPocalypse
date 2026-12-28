@@ -17,6 +17,7 @@ static func steps(state: GameState, quest: String) -> Array[Dictionary]:
 		var done: bool = state.quest_state(quest) == "done" or state.check(step["done"])
 		if not done and not state.check_all(step.get("if", [])) or done and step.has("if"):
 			continue
+		step = Fate.version(state, step)
 		out.append({"text": _fill(state, step["text"]), "done": done, "at": step.get("at", {}), "sub": step.get("sub", "")})
 		if not done:
 			break

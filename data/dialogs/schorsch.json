@@ -9,7 +9,10 @@
   },
   "warum": {
     "text": "„Ich falle nicht, ich springe. Unten liegt mein Boot. Und im Boot liegt mein Lottoschein von 2071.“ Er wringt seinen Bart aus. „Also, der von meinem Opa. Sechs Richtige! Sie haben ihn ausgezahlt bekommen wollen, da war die Welt zu Ende. So ein Pech muss man erst mal erben.“",
-    "options": [{"text": "Was willst du heute mit dem Geld?", "to": "geld"}, {"text": "Viel Glück beim Tauchen."}]
+    "options": [
+      {"text": "Was willst du heute mit dem Geld?", "to": "geld"},
+      {"text": "Viel Glück beim Tauchen."}
+    ]
   },
   "geld": {
     "text": "„Welches Geld? Ich will nur wissen, ob es stimmt. Opa hat viel erzählt. Wenn der Schein stimmt, stimmt vielleicht auch das mit den Erdbeeren.“",

@@ -1,5 +1,9 @@
 {
-  "_start": [{"if": ["turm_fertig"], "to": "hoch"}, {"if": ["klemme_kennt"], "to": "wieder"}, {"if": [], "to": "start"}],
+  "_start": [
+    {"if": ["turm_fertig"], "to": "hoch"},
+    {"if": ["klemme_kennt"], "to": "wieder"},
+    {"if": [], "to": "start"}
+  ],
   "start": {
     "text": "Eine Nonne sitzt mit einem Klemmbrett neben der Turmtreppe und macht Striche in zwei Spalten. „Schwester Klemme. Hinauf vierzig, herunter neununddreißig. Einer fehlt mir immer.“",
     "do": ["flag:klemme_kennt"],

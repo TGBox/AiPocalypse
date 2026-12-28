@@ -33,7 +33,10 @@
   },
   "wach": {
     "text": "Ferdinand Halm steht senkrecht im Bett. „MOMENT MAL!“, brüllt er. Dann sieht er dich. Dann seine Füße. Dann aus dem Fenster, wo früher Ulm war. „Wie lange war ich weg?“",
-    "options": [{"text": "Siebenundsiebzig Jahre.", "to": "jahre"}, {"text": "Setzen Sie sich lieber.", "to": "jahre"}]
+    "options": [
+      {"text": "Siebenundsiebzig Jahre.", "to": "jahre"},
+      {"text": "Setzen Sie sich lieber.", "to": "jahre"}
+    ]
   },
   "jahre": {
     "text": "Er rechnet. Er war Vorstand, es dauert. „Und er hat nicht aufgehört.“ Nein. „Ich bin am ersten Tag losgerannt. Ich wollte ihm nur sagen, dass er nachfragen soll. Eine einzige Frage. Wir hatten sie gestrichen, wegen vier Sekunden.“",

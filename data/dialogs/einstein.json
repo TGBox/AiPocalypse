@@ -31,5 +31,8 @@
     "do": ["flag:einstein_fertig", "xp:60", "lore:gehirn"],
     "options": [{"text": "Was hast du getan?", "do": ["rewind:20"]}]
   },
-  "fertig": {"text": "„Ich denke nach! Womit, ist mir auch nicht klar!“", "options": [{"text": "Weiterdenken."}]}
+  "fertig": {
+    "text": "„Ich denke nach! Womit, ist mir auch nicht klar!“",
+    "options": [{"text": "Weiterdenken."}]
+  }
 }

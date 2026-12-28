@@ -41,7 +41,7 @@
       "name": "Station Null",
       "text": "Eine dicke, weiße Tür. Dahinter atmet etwas, alle vier Sekunden und sehr regelmäßig.",
       "lock": {
-        "skill": "mechanics",
+        "skill": "locks",
         "min": 60,
         "key": "stationsschluessel",
         "text": "„Bitte leise.“ Das Schloss ist mit Filz bezogen."
@@ -68,7 +68,7 @@
       "name": "Schrank der Radiologie",
       "text": "Bleischürzen in allen Größen. In einer steckt noch jemand. Ihm hat sie auch nichts genützt, aber er ist gut erhalten.",
       "loot": {"roentgenschuerze": 1, "akku": 3},
-      "lock": {"skill": "mechanics", "min": 40, "text": "Ein gelbes Schloss. Es tickt, wenn man näher kommt."}
+      "lock": {"skill": "locks", "min": 40, "text": "Ein gelbes Schloss. Es tickt, wenn man näher kommt."}
     },
     {
       "id": "pudding",
@@ -100,11 +100,12 @@
       "text": "Schmerzmittel, Trostmittel und eine Kiste mit Attrappen. Die Attrappen sind am häufigsten bestellt worden.",
       "loot": {"wundspray": 4, "pflaster": 3},
       "lock": {
-        "skill": "mechanics",
+        "skill": "locks",
         "min": 50,
         "text": "Ein Schloss mit Beipackzettel. Mögliche Nebenwirkung: offen."
       },
-      "karma": -2
+      "karma": -2,
+      "owner": "agathe"
     },
     {
       "id": "besen_klinik",
@@ -128,7 +129,9 @@
       "name": "Medikamententresor",
       "text": "„Nur für den Notfall.“ Innen klebt ein Zettel: „Welcher denn?“",
       "loot": {"wundspray": 3, "pfandbon": 35, "akku": 3, "buch_medizin": 1},
-      "lock": {"skill": "mechanics", "min": 60, "text": "Der Tresor möchte erst wissen, ob Sie Allergien haben."}
+      "lock": {"skill": "locks", "min": 60, "text": "Der Tresor möchte erst wissen, ob Sie Allergien haben."},
+      "owner": "agathe",
+      "karma": -2
     },
     {
       "id": "schlaefer2",

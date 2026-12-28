@@ -22,6 +22,12 @@
     "options": [
       {"text": "Ich hole die Kelle.", "do": ["quest:zug:active"], "to": "auftrag"},
       {"text": "Ich habe gerade selbst einen Todesfall. Meinen."}
+    ],
+    "alt": [
+      {
+        "if": ["ott_tot"],
+        "text": "„Ohne rote Kelle keine Abfahrt. Und die hat mir diese Rosi aus dem Kaufhaus weggenommen. Sie wollte sie als Fliegenklatsche.“ Er wird leiser. „Frau Ott wollte einmal fahren. Jetzt ist sie ohne mich los. Ich würde ihr gern hinterherfahren, nur ein Stück.“"
+      }
     ]
   },
   "auftrag": {
@@ -56,7 +62,15 @@
   "abfahrt": {
     "text": "Er hebt die Kelle. Es ist sehr still. Dann löst jemand die Bremse, und der Zug rollt. Vier Meter weit. Frau Ott klatscht. „So schnell!“, sagt sie, lehnt sich zurück und hört auf. Sie lächelt dabei. Der ganze Wagen beneidet sie.",
     "do": ["remove:ott"],
-    "options": [{"text": "Wohin ist sie gefahren?", "do": ["item:pfandbon:35", "item:kaffee:1"], "to": "danach"}]
+    "options": [
+      {"text": "Wohin ist sie gefahren?", "do": ["item:pfandbon:35", "item:kaffee:1"], "to": "danach"}
+    ],
+    "alt": [
+      {
+        "if": ["ott_tot"],
+        "text": "Er hebt die Kelle. Es ist sehr still. Dann löst jemand die Bremse, und der Zug rollt. Vier Meter weit, mit Frau Ott auf ihrem Platz, die Hände im Schoß. „So schnell“, sagt Bimmel für sie, weil sie es nicht mehr kann. Dann nimmt er die Mütze ab."
+      }
+    ]
   },
   "danach": {
     "text": "„Der erste pünktliche Halt in der Geschichte dieses Bahnhofs“, sagt Bimmel und putzt sich die Nase mit dem Fahrplan. „Nächste Abfahrt in Kürze.“",

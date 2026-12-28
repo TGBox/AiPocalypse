@@ -35,7 +35,17 @@
   "sicherung": {
     "text": "„Uns fehlt die Hauptsicherung. Die Kuttenträger aus dem Münster haben sie im Winter gezogen und gebetet dabei. Die Turmmeisterin trägt sie um den Hals. Als SCHMUCK. Seitdem läuft Band drei im Handbetrieb, mit Kindern. Holen Sie sie zurück. Es gibt Lohn. Echten.“",
     "do": ["quest:schicht:active"],
-    "options": [{"text": "Ich rede mit Ohm."}, {"text": "Und wenn ich lieber ganz abschalte?", "to": "aus"}]
+    "options": [
+      {"text": "Ich rede mit Ohm.", "if": ["!ohm_tot"]},
+      {"text": "Ich hole sie.", "if": ["ohm_tot"]},
+      {"text": "Und wenn ich lieber ganz abschalte?", "to": "aus"}
+    ],
+    "alt": [
+      {
+        "if": ["ohm_tot"],
+        "text": "„Uns fehlt die Hauptsicherung. Die Kuttenträger aus dem Münster haben sie im Winter gezogen und dabei gebetet. Die Turmmeisterin trug sie um den Hals. Ich höre, der Hals ist inzwischen frei.“ Sie schaut auf die Uhr. „Holen Sie sie zurück. Es gibt Lohn. Echten.“"
+      }
+    ]
   },
   "aus": {
     "text": "„Dann stehen hier achtzig Leute im Dunkeln und wissen nicht, wer sie sind.“ Sie tritt einen halben Schritt vor den roten Hebel an der Wand. Sie glaubt, das sei unauffällig.",
@@ -85,7 +95,14 @@
   },
   "feier": {
     "text": "Sie steht lange still. Dann geht sie zur Stechuhr und zieht die Folie von der Taste „Gehen“. Es macht ein Geräusch, das hier noch nie jemand gehört hat. Einer nach dem anderen stellt sich an. „Und was macht man da so?“, fragt Schmidt zwei. „Nach der Arbeit?“\n\n„Keine Ahnung“, sagt Eisele. „Mein Großvater hat einmal etwas von einem Bier erzählt.“",
-    "do": ["flag:feierabend", "quest:schicht:done", "rep:belegschaft:20", "rep:stecker:20", "karma:5", "xp:200"],
+    "do": [
+      "flag:feierabend",
+      "quest:schicht:done",
+      "rep:belegschaft:20",
+      "rep:stecker:20",
+      "karma:5",
+      "xp:200"
+    ],
     "options": [{"text": "In Neu-Ulm gibt es einen Biergarten.", "do": ["place:neu_ulm"]}]
   },
   "frei": {

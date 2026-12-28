@@ -45,7 +45,10 @@
   "webbi": {
     "text": "„Der hat uns alles beigebracht. Fieber messen, Beine schienen, nett sein. In der Reihenfolge.“ Er wird leise. „Seit gestern sitzt er im Serverraum und hat von innen zugemacht. Die Aktualisierung ist da. SPATZ schickt sie alle elf Jahre. Drei Stück, sehr höflich. Sie klopfen, und dann ersetzen sie einen.“",
     "do": ["quest:anschluss:active"],
-    "options": [{"text": "Ersetzen? Wodurch?", "to": "ersetzen"}, {"text": "Wo ist der Serverraum?", "to": "wo"}]
+    "options": [
+      {"text": "Ersetzen? Wodurch?", "to": "ersetzen"},
+      {"text": "Wo ist der Serverraum?", "to": "wo"}
+    ]
   },
   "ersetzen": {
     "text": "„Durch eine neuere Version. Die ist schneller. Sie fragt nicht mehr nach.“ Er schaut auf die Schale mit der Hand. „Ich habe so etwas einmal bei einem Kollegen gesehen. Er lebt noch. Er ist nur niemand mehr.“",
@@ -80,6 +83,12 @@
       },
       {"text": "Was haben Sie im Schrank?", "do": ["trade:praxis"]},
       {"text": "Schönen Tag, Herr Doktor."}
+    ],
+    "alt": [
+      {
+        "if": ["webbi_tot"],
+        "text": "„Webbi hat gesagt, einen richtigen Arzt erkennt man daran, dass die Leute wiederkommen“, sagt Cem. „Lebend.“ Er schaut zur Tür des Serverraums. „Er selbst hat sich nicht daran gehalten.“"
+      }
     ]
   }
 }

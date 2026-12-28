@@ -46,7 +46,12 @@
       "at": [6, 8],
       "prop": "door",
       "name": "Tür zum Treppenhaus",
-      "text": "„Dachzugang. Bitte nicht springen, unten ist Publikumsverkehr.“"
+      "text": "„Dachzugang. Bitte nicht springen, unten ist Publikumsverkehr.“",
+      "lock": {
+        "skill": "locks",
+        "min": 35,
+        "text": "Zugesperrt, seit zu viele nur kurz Luft schnappen wollten."
+      }
     },
     {
       "id": "dachleiter",
@@ -62,7 +67,12 @@
       "prop": "locker",
       "name": "Putzschrank",
       "text": "Eimer, Mopp, Putzfrau. Ein Zettel: „Bin gleich zurück. 2071.“ Sie war sehr gründlich, sie hat sich selbst weggeräumt.",
-      "loot": {"wundspray": 2, "akku": 2}
+      "loot": {"wundspray": 2, "akku": 2},
+      "lock": {
+        "skill": "locks",
+        "min": 30,
+        "text": "Von innen abgeschlossen. Der Schlüssel steckt in der Putzfrau."
+      }
     },
     {
       "id": "ausgang_platz",

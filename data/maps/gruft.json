@@ -45,8 +45,13 @@
       "name": "Klosterschatz",
       "text": "Ein Kelch, ein Zahn der heiligen Ursula und ein Bibliotheksausweis, der wohl auch heilig ist.",
       "loot": {"pfandbon": 48, "akku": 4, "wundspray": 2},
-      "lock": {"skill": "mechanics", "min": 45, "text": "Ein Schloss von 1750. Es hat schon Schweden ausgesperrt."},
-      "karma": -2
+      "lock": {
+        "skill": "locks",
+        "min": 45,
+        "text": "Ein Schloss von 1750. Es hat schon Schweden ausgesperrt."
+      },
+      "karma": -2,
+      "owner": "anselm"
     },
     {
       "id": "kerzenkiste",
@@ -54,7 +59,9 @@
       "prop": "chest",
       "name": "Kerzenkiste",
       "text": "Kerzen, Zündhölzer und ein halber Silberfisch. Die andere Hälfte sucht ihn.",
-      "loot": {"muni_naegel": 24, "muni_schrot": 4, "wundspray": 1}
+      "loot": {"muni_naegel": 24, "muni_schrot": 4, "wundspray": 1},
+      "owner": "anselm",
+      "karma": -1
     }
   ],
   "units": [

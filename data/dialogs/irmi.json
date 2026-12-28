@@ -20,7 +20,16 @@
   },
   "polizei": {
     "text": "„Die Rau hat einen Umriss gezeichnet. Drei. Sie sucht jemanden, der hingeht. Bisher sind alle nur bis zur Tür gekommen, da hängen sie jetzt.“ Sie sieht dich an. „Bringen Sie mir den Schal mit, wenn Sie gehen. Er hatte ja recht. Er war wirklich zu kurz.“",
-    "options": [{"text": "Ich rede mit Rau."}]
+    "options": [
+      {"text": "Ich rede mit Rau.", "if": ["!rau_tot"]},
+      {"text": "Ich bringe ihn mit.", "if": ["rau_tot"]}
+    ],
+    "alt": [
+      {
+        "if": ["rau_tot"],
+        "text": "„Die Rau hat einen Umriss gezeichnet. Drei. Jetzt hat jemand um sie selbst einen gezeichnet, aber nur einen.“ Sie zieht die Tüte glatt. „Dann geht wohl keiner mehr ins Kaufhaus. Außer Ihnen. Bringen Sie mir den Schal mit?“"
+      }
+    ]
   },
   "wieder": {
     "text": "„S ist heute etwas unruhig“, sagt Irmi und streicht über das kleinste Paket. „Es sind die Tauben. Er war nie gern an der Luft.“",

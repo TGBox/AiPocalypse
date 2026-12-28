@@ -2,11 +2,17 @@
   "_start": [{"if": ["quest:zug:done"], "to": "danach"}, {"if": [], "to": "start"}],
   "start": {
     "text": "„Ist hier noch frei?“, fragt eine Frau, obwohl sie selbst sitzt. „Lotte Zeh. Ich halte den Platz für meinen Mann. Er steigt in Augsburg zu.“",
-    "options": [{"text": "Wie lange ist er schon in Augsburg?", "to": "augsburg"}, {"text": "Hier ist noch frei."}]
+    "options": [
+      {"text": "Wie lange ist er schon in Augsburg?", "to": "augsburg"},
+      {"text": "Hier ist noch frei."}
+    ]
   },
   "augsburg": {
     "text": "„Seit 2098. Er ist hingelaufen, um zu fragen, ob dort noch jemand lebt. Er hat mir einen Brief geschickt, mit einer Brieftaube, einer echten: Ja. Zwei. Und sie streiten.“ Sie faltet den Brief wieder zusammen. „Dann kam noch ein Brief, von den beiden. Er war ein netter Mann, stand darin. Sie hätten sich seinetwegen vertragen.“",
-    "options": [{"text": "Und Sie warten trotzdem.", "to": "trotzdem"}, {"text": "Es tut mir leid.", "do": ["karma:1"]}]
+    "options": [
+      {"text": "Und Sie warten trotzdem.", "to": "trotzdem"},
+      {"text": "Es tut mir leid.", "do": ["karma:1"]}
+    ]
   },
   "trotzdem": {
     "text": "„Ich weiß, dass er tot ist. Ich bin alt, nicht blöd.“ Sie klopft auf den leeren Platz. „Aber wer nicht wartet, kann ja auch gleich nach Hause gehen. Und da wartet nun wirklich keiner.“",

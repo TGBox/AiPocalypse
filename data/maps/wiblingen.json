@@ -40,7 +40,13 @@
       "name": "Kasten für Buchspenden",
       "text": "„Bitte nur lebende Exemplare.“",
       "loot": {"pfandbon": 16, "vesper": 2},
-      "karma": -2
+      "karma": -2,
+      "owner": "walburga",
+      "lock": {
+        "skill": "locks",
+        "min": 35,
+        "text": "Ein Klosterschloss. Es verzeiht viel, aber nicht sofort."
+      }
     },
     {
       "id": "leihtheke",

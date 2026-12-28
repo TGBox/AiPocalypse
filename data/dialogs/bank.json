@@ -7,7 +7,10 @@
   ],
   "start": {
     "text": "Auf der Bank am Wasser sitzt ein Skelett mit Wanderhut. In der Brusttasche steckt ein Foto von einer Frau mit Gewehr. Hinten steht drauf: „Sie wird gleich hier sein.“ Der Platz neben ihm ist abgewischt.",
-    "options": [{"text": "Das Foto ansehen.", "do": ["lore:walter"], "to": "foto"}, {"text": "Den Hut geraderücken."}]
+    "options": [
+      {"text": "Das Foto ansehen.", "do": ["lore:walter"], "to": "foto"},
+      {"text": "Den Hut geraderücken."}
+    ]
   },
   "foto": {
     "text": "Die Frau schaut nicht in die Kamera, sondern ins Zielfernrohr. Sie trägt eine Brille, dick wie Flaschenboden. Unten in der Ecke, mit Bleistift: „Hilde, Neu-Ulm.“ Dahinter ein Fragezeichen, dahinter ein Ausrufezeichen.",

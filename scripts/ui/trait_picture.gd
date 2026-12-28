@@ -43,6 +43,7 @@ func _draw() -> void:
 		"abitur": _draw_studies()
 		"gluecklos": _draw_lucky()
 		"drastisch": _draw_mess()
+		"vorbelastet": _draw_burglar()
 	draw_set_transform(Vector2.ZERO)
 	for y: int in range(0, int(size.y), 3):
 		draw_line(Vector2(0, y), Vector2(size.x, y), Color(0, 0, 0, 0.16), 1.0)
@@ -53,6 +54,7 @@ func _sky() -> Color:
 	return {
 		"kehrwoche": Color(0.30, 0.27, 0.22), "bruddler": Color(0.34, 0.20, 0.14), "vereinsmeier": Color(0.17, 0.30, 0.29), "flink": Color(0.55, 0.36, 0.17),
 		"kaltmamsell": Color(0.24, 0.26, 0.33), "abitur": Color(0.19, 0.25, 0.22), "gluecklos": Color(0.60, 0.48, 0.26), "drastisch": Color(0.25, 0.05, 0.06),
+		"vorbelastet": Color(0.10, 0.13, 0.22),
 	}.get(quirk, Color(0.2, 0.2, 0.2))
 
 
@@ -349,3 +351,32 @@ func _draw_mess() -> void:
 		draw_circle(Vector2(20 + i * 40, 132), 12, INK)
 	_shape([64, 120, 82, 104, 100, 104, 118, 120], Color(0.20, 0.26, 0.40))
 	draw_line(Vector2(91, 104), Vector2(91, 130), INK, 2.0)
+
+
+## A coffin at night. Somebody works on the lock from outside, somebody else helps from inside.
+func _draw_burglar() -> void:
+	draw_circle(Vector2(202, 26), 15, Color(0.93, 0.90, 0.74))
+	draw_circle(Vector2(196, 22), 13, Color(0.10, 0.13, 0.22))
+	draw_rect(Rect2(0, 108, 240, 22), Color(0.13, 0.17, 0.12))
+	_shape([92, 112, 80, 62, 100, 40, 212, 40, 226, 62, 214, 112], WOOD.darkened(0.25))
+	_shape([98, 106, 88, 64, 104, 47, 208, 47, 218, 64, 208, 106], WOOD)
+	for i: int in 3:
+		draw_line(Vector2(96, 60 + i * 15), Vector2(212, 60 + i * 15), WOOD.darkened(0.2), 1.5)
+	draw_line(Vector2(160, 51), Vector2(160, 80), WOOD.darkened(0.55), 5.0)
+	draw_line(Vector2(149, 60), Vector2(171, 60), WOOD.darkened(0.55), 5.0)
+	draw_rect(Rect2(92, 74, 22, 24), Color(0.68, 0.52, 0.24))
+	draw_circle(Vector2(103, 83), 4, INK)
+	_shape([101, 84, 105, 84, 107, 94, 99, 94], INK)
+	var work: float = sin(_time * 5.0)
+	var peek: float = clampf(sin(_time * 0.9) * 3.0, 0.0, 1.0)
+	for i: int in 4:
+		_limb([182 + i * 8, 48, 182 + i * 8, 48 - 13.0 * peek], 6.0, BONE)
+	_limb([20, 116, 34, 84, 58, 76], 22.0, INK)
+	draw_circle(Vector2(42, 56), 17, SKIN)
+	_shape([24, 52, 60, 52, 60, 62, 24, 62], INK)
+	_shape([23, 48, 28, 34, 54, 32, 61, 46], Color(0.22, 0.24, 0.30))
+	draw_circle(Vector2(49, 57), 3.4, Color.WHITE)
+	draw_circle(Vector2(50 + peek, 57 - peek * 1.5), 1.7, INK)
+	_limb([48, 82, 70, 92 + work, 84, 87 + work * 2.0], 9.0, Color(0.16, 0.17, 0.22))
+	draw_circle(Vector2(85, 87 + work * 2.0), 5.5, SKIN)
+	draw_line(Vector2(87, 86 + work * 2.0), Vector2(103, 86), STEEL, 2.5)

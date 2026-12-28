@@ -44,7 +44,13 @@
       "name": "Taucherkiste",
       "text": "Flossen, eine Lampe und ein Block, auf dem man unter Wasser schreiben kann. Auf jeder Seite steht „Lina?“.",
       "loot": {"muni_naegel": 30, "akku": 3, "wundspray": 1},
-      "karma": -2
+      "karma": -2,
+      "owner": "linus",
+      "lock": {
+        "skill": "locks",
+        "min": 40,
+        "text": "Ein Schloss, das auch unter Wasser hält. Es wurde lange nicht mehr geöffnet. Das hat Gründe."
+      }
     },
     {
       "id": "muehltuer",
@@ -66,7 +72,8 @@
       "prop": "chest",
       "name": "Mehlkiste",
       "text": "Das Mehl ist etwas zu weiß. Es ist zum Glück nur Kreide. Und ein Zeh.",
-      "loot": {"vesper": 2, "maultasche": 1}
+      "loot": {"vesper": 2, "maultasche": 1},
+      "owner": "hanna"
     },
     {
       "id": "wanderer",

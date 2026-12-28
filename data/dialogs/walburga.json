@@ -23,12 +23,24 @@
   },
   "telefonbuch2": {
     "text": "„Das sagt der Atlas auch.“ Hinter ihr fällt der Hamlet um. Zwei Kochbücher klatschen.",
-    "options": [{"text": "Haben Sie auch ein Telefonbuch?", "to": "telefonbuch"}, {"text": "Ich lasse Sie lesen."}]
+    "options": [
+      {"text": "Haben Sie auch ein Telefonbuch?", "to": "telefonbuch"},
+      {"text": "Ich lasse Sie lesen."}
+    ]
   },
   "telefonbuch": {
     "text": "„Bruder Anselm. Ulm und Umgebung, Ausgabe 2071, vollständig.“ Ihr Gesicht wird schmal. „Er ist unten in der Gruft. Seit drei Wochen. Er sagt, wenn er schon hunderttausend Tote im Kopf hat, will er sie ihnen wenigstens persönlich vorlesen.“",
     "do": ["quest:durchwahl:active"],
-    "options": [{"text": "Dann gehe ich hinunter.", "to": "gruft"}, {"text": "Hunderttausend?", "to": "hundert"}]
+    "options": [
+      {"text": "Dann gehe ich hinunter.", "to": "gruft"},
+      {"text": "Hunderttausend?", "to": "hundert"}
+    ],
+    "alt": [
+      {
+        "if": ["anselm_tot"],
+        "text": "„Bruder Anselm. Ulm und Umgebung, Ausgabe 2071, vollständig.“ Ihr Gesicht wird schmal. „Er liegt unten in der Gruft. Er war immer gern dort. Nur sonst kam er danach wieder herauf.“"
+      }
+    ]
   },
   "hundert": {
     "text": "„Jeder Name eine Nummer. Er ruft sie alle an, im Kopf. Es nimmt nie jemand ab.“ Sie bekreuzigt sich und dann das Regal. „Die Weltgeschichte hatte es leichter. Da weiß man vorher, dass es schlecht ausgeht.“",
@@ -40,7 +52,13 @@
   },
   "wieder": {
     "text": "„Anselm ist noch unten. Man hört ihn durch die Heizung. Heute früh war er bei Schmid, mit d. Es gibt vier Arten von Schmid, und alle sind tot.“",
-    "options": [{"text": "Wer sind die Leute hier?", "to": "leute"}, {"text": "Ich bin schon unterwegs."}]
+    "options": [{"text": "Wer sind die Leute hier?", "to": "leute"}, {"text": "Ich bin schon unterwegs."}],
+    "alt": [
+      {
+        "if": ["anselm_tot"],
+        "text": "„Man hört ihn nicht mehr durch die Heizung“, sagt Walburga. „Er war gerade bei Schmid, mit d. Jetzt weiß niemand, wie es ausgeht.“"
+      }
+    ]
   },
   "danach": {
     "text": "„Er schläft“, flüstert Walburga. „Zum ersten Mal seit Jahren. Er hat im Traum eine Nummer gewählt, und jemand hat abgenommen. Er hat gelächelt. Er hat dann aufgelegt, aus Schreck.“",

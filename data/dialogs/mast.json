@@ -1,5 +1,9 @@
 {
-  "_start": [{"if": ["item:spitze"], "to": "weg"}, {"if": ["mast_ab"], "to": "weg"}, {"if": [], "to": "start"}],
+  "_start": [
+    {"if": ["item:spitze"], "to": "weg"},
+    {"if": ["mast_ab"], "to": "weg"},
+    {"if": [], "to": "start"}
+  ],
   "start": {
     "text": "Auf dem Dach steht ein Fahnenmast und klappert im Wind. Dreizehn Meter Teleskoprohr, vier Schrauben. Daneben ein Liegestuhl mit einem Skelett darin. Sonnencreme, Sonnenbrille, 2071. Es hat den Weltuntergang mit Lichtschutzfaktor fünfzig verbracht.",
     "options": [

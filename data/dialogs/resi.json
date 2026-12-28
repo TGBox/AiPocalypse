@@ -12,7 +12,10 @@
   },
   "tot": {
     "text": "„Seit 2098. Pilzpfanne.“ Sie wischt dem Huber den Mund ab. „Ich hab’s erst nach drei Tagen gemerkt. Die haben vorher auch nicht viel gesagt. Und weißt du was? Die bestellen weiter. Ich stell es hin, und in der Früh ist es weg.“",
-    "options": [{"text": "Wer trinkt es?", "to": "trinkt"}, {"text": "Zeig mir die Karte.", "do": ["trade:biergarten"]}]
+    "options": [
+      {"text": "Wer trinkt es?", "to": "trinkt"},
+      {"text": "Zeig mir die Karte.", "do": ["trade:biergarten"]}
+    ]
   },
   "trinkt": {
     "text": "„Das ist die Frage, die in diesem Lokal keiner stellt.“ Hinter ihr rülpst jemand. Es sitzt niemand hinter ihr, der das noch könnte.",
@@ -24,6 +27,20 @@
       {"text": "Wo im Donautal?", "do": ["place:donautal"]},
       {"text": "Zeig mir die Karte.", "do": ["trade:biergarten"]},
       {"text": "Danke, Resi."}
+    ],
+    "alt": [
+      {
+        "if": ["gruber_tot", "hilde_tot"],
+        "text": "„Der Gruber ist tot. Die Oma Hilde ist tot. Es ist so ruhig, dass man die Donau hört, und die sagt nichts Nettes. Nur im Donautal brennt noch Licht. Da gehen Leute zur Arbeit. Freiwillig! Mir läuft’s kalt runter.“"
+      },
+      {
+        "if": ["gruber_tot"],
+        "text": "„Der Gruber ist tot, und keiner weiß, wen man jetzt um Erlaubnis fragt, ihn zu begraben. Drüben am Zaun sitzt die Oma Hilde und schießt auf alles, was schneller läuft als sie. Also auf alles. Und im Donautal brennt noch Licht. Da gehen Leute zur Arbeit. Freiwillig! Mir läuft’s kalt runter.“"
+      },
+      {
+        "if": ["hilde_tot"],
+        "text": "„Der Gruber gießt nachts ein Grab, das ihm nicht gehört. Die Oma Hilde ist tot. Die Tauben haben heute eine Ehrenrunde geflogen, oder sie haben gefeiert. Und im Donautal brennt noch Licht. Da gehen Leute zur Arbeit. Freiwillig! Mir läuft’s kalt runter.“"
+      }
     ]
   },
   "wieder": {

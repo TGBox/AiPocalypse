@@ -54,8 +54,9 @@
       "name": "Zunfttruhe",
       "text": "Mit Seilen gesichert und mit einem abgetrennten Finger als Warnung. Er hat noch einen Ehering. Zwei sogar.",
       "loot": {"muni_schrot": 4, "akku": 3, "pfandbon": 18},
-      "lock": {"skill": "mechanics", "min": 60, "text": "Seemannsknoten aus Stahl."},
-      "karma": -3
+      "lock": {"skill": "locks", "min": 60, "text": "Seemannsknoten aus Stahl."},
+      "karma": -3,
+      "owner": "schachtel"
     },
     {
       "id": "tuer_turm",
@@ -81,10 +82,11 @@
       "text": "Riecht nach Pökelsalz und schlechtem Gewissen.",
       "loot": {"pfandbon": 45, "kassenbuch": 1, "fristlose": 1, "muni_schrot": 8},
       "lock": {
-        "skill": "mechanics",
+        "skill": "locks",
         "min": 60,
         "text": "Zahlenschloss. Die Zahl ist vermutlich ein Gewicht. Du hoffst, ein Hund."
-      }
+      },
+      "owner": "blaese"
     },
     {
       "id": "flugapparat",
@@ -122,7 +124,14 @@
       "prop": "chest",
       "name": "Kiste am Steg",
       "text": "Gefangen heute: drei Meter Kupferkabel, ein Stiefel, noch ein Stiefel, der Rest.",
-      "loot": {"muni_klammern": 14, "maultasche": 1, "schrott": 2}
+      "loot": {"muni_klammern": 14, "maultasche": 1, "schrott": 2},
+      "owner": "schorsch",
+      "karma": -1,
+      "lock": {
+        "skill": "locks",
+        "min": 25,
+        "text": "Ein Fahrradschloss. Das Fahrrad liegt in der Donau, der Radler auch."
+      }
     },
     {
       "id": "grenze",

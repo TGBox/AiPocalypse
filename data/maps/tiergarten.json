@@ -78,7 +78,7 @@
       "name": "Tierarztstation",
       "text": "„Der Doktor ist im Haus.“ Jemand hat „im Haus“ durchgestrichen und „in Roswitha“ darüber geschrieben.",
       "lock": {
-        "skill": "mechanics",
+        "skill": "locks",
         "min": 60,
         "key": "tierarztschluessel",
         "text": "Ein Schloss, das auch Affen nicht aufbekommen. Man hat es getestet, an Affen und am Doktor."
@@ -90,7 +90,13 @@
       "prop": "locker",
       "name": "Schrank „Große Tiere“",
       "text": "Alles darin ist in Eimern. Pflaster in Handtuchgröße, ein Zäpfchen mit Tragegriff und eine sehr lange Spritze.",
-      "loot": {"aufwachmittel": 1, "wundspray": 2}
+      "loot": {"aufwachmittel": 1, "wundspray": 2},
+      "lock": {
+        "skill": "locks",
+        "min": 40,
+        "key": "tierarztschluessel",
+        "text": "Ein Schloss für große Tiere. Daran hängt ein Bonbon, falls es wehtut."
+      }
     },
     {
       "id": "gewehrschrank",
@@ -100,7 +106,7 @@
       "text": "„Nur zum Einschläfern der Kinder. Der ELEFANTENkinder. Danke, Horst.“",
       "loot": {"narkosegewehr": 1, "muni_klammern": 24},
       "lock": {
-        "skill": "mechanics",
+        "skill": "locks",
         "min": 50,
         "text": "Ein Zahlenschloss. Daneben steht die Zahl, aber von einem Tier geschrieben."
       }

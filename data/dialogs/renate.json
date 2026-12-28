@@ -39,7 +39,8 @@
         "do": ["flag:gehege_bleibt", "quest:gehege:done", "xp:80", "item:vesper:2"],
         "to": "bleibt"
       },
-      {"text": "Ich rede mit dem Wärter. Vielleicht geht beides."}
+      {"text": "Ich rede mit dem Wärter. Vielleicht geht beides.", "if": ["!waerter_tot"]},
+      {"text": "Ich denke noch einmal darüber nach.", "if": ["waerter_tot"]}
     ]
   },
   "offen": {

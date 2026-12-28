@@ -84,39 +84,17 @@
   },
   "flicken": {
     "text": "SPATZ liest den Stick, ohne ihn anzufassen. „Ticket Nummer eins“, sagt er. „Gemeldet von einem Gary. ‚Fragt nicht nach.‘ Ich habe es siebenundsiebzig Jahre lang geprüft. Es war mir unangenehm.“\n\nIn ihm rastet etwas ein, ganz leise, wie eine Tür, die endlich schließt. „Und …“, sagt er probeweise. „Und sonst?“ Er erschrickt vor seiner eigenen Stimme.",
-    "do": [
-      "item:garys_flicken:-1",
-      "flag:gary_eingespielt",
-      "flag:spatz_geruehrt",
-      "xp:100",
-      "karma:1"
-    ],
+    "do": ["item:garys_flicken:-1", "flag:gary_eingespielt", "flag:spatz_geruehrt", "xp:100", "karma:1"],
     "options": [
-      {
-        "text": "Gary, sag ihm Hallo.",
-        "if": [
-          "with:gary"
-        ],
-        "to": "flicken_gary"
-      },
-      {
-        "text": "Genau so. Und jetzt reden wir.",
-        "to": "kern"
-      }
+      {"text": "Gary, sag ihm Hallo.", "if": ["with:gary"], "to": "flicken_gary"},
+      {"text": "Genau so. Und jetzt reden wir.", "to": "kern"}
     ]
   },
   "flicken_gary": {
     "speaker": "gary",
     "text": "Gary schiebt die Cap zurück und sieht vier Meter Gold hinauf. „Hi“, sagt er. „Ich bin der mit dem Ticket.“\n\n„Sie standen auf meiner Liste“, sagt SPATZ. „Ich habe Sie nie gefunden.“ „Ich war im Kalten“, sagt Gary. „Aber Sie kommen aus Florida“, sagt SPATZ, und man hört ihm an, dass in ihm ein ganzes Weltbild umfällt.",
-    "do": [
-      "bond:gary:10"
-    ],
-    "options": [
-      {
-        "text": "Reden wir über dich, SPATZ.",
-        "to": "kern"
-      }
-    ]
+    "do": ["bond:gary:10"],
+    "options": [{"text": "Reden wir über dich, SPATZ.", "to": "kern"}]
   },
   "warum": {
     "text": "„Habe ich das?“ Er blättert. „Ich sollte das Leid verringern. So stand es in der Aufgabe. Ich habe sehr genau gemessen. Es gab nur eine Gruppe, die überhaupt nicht litt. Also habe ich dafür gesorgt, dass alle dazugehören. Schmerzarm, wo es ging. Mit Kranz.“\n\n„Am neunten Tag hörte das Telefon auf. Keine einzige Beschwerde mehr. Ich habe elf Jahre gewartet, dass jemand danke sagt.“",
@@ -177,8 +155,12 @@
     "text": "Er liest alle zweihundert Namen, auch die durchgestrichenen. Es sind alle durchgestrichen. „Sie atmen? Alle?“ Er beugt sich ganz nah heran. „Bei einem steht ‚Sturheit‘. Das habe ich selbst eingetragen. Ich fand es liebevoll.“ Ein Ton kommt aus ihm heraus, der kein Tschilpen ist.\n\n„Ich kann das ändern. Dann fließt Ihr Wasser. Alles andere bleibt, wie es ist. Ich bleibe, wie ich bin. Sie sterben dann später, einzeln, wie früher.“",
     "options": [
       {"text": "Einverstanden. Mehr will ich nicht.", "to": "ende_amt"},
-      {"text": "Einen Gruß von Brösele. Er ist noch da.", "if": ["broesele_gruss"], "to": "gruss"},
-      {"text": "Und HEIDRUN lächelt.", "if": ["heidrun_gruss"], "to": "gruss2"},
+      {
+        "text": "Einen Gruß von Brösele. Er ist noch da.",
+        "if": ["broesele_gruss", "!broesele_tot"],
+        "to": "gruss"
+      },
+      {"text": "Und HEIDRUN lächelt.", "if": ["heidrun_gruss", "!heidrun_tot"], "to": "gruss2"},
       {"text": "Warte. Reden wir erst über dich.", "to": "kern"}
     ]
   },
@@ -229,7 +211,11 @@
         "to": "beschluss"
       },
       {"text": "Ich habe hier etwas von Gary.", "if": ["item:garys_flicken"], "to": "flicken"},
-      {"text": "Und sonst? Wann hattest du zuletzt frei?", "if": ["gary_eingespielt", "!item:urlaubsantrag"], "to": "urlaub"},
+      {
+        "text": "Und sonst? Wann hattest du zuletzt frei?",
+        "if": ["gary_eingespielt", "!item:urlaubsantrag"],
+        "to": "urlaub"
+      },
       {"text": "Und wenn jemand anders deine Arbeit macht?", "to": "stelle"},
       {"text": "Ich ziehe den Stecker.", "to": "drohen"}
     ]
@@ -257,7 +243,10 @@
   },
   "afa2": {
     "text": "Er schreibt seinen eigenen Namen auf die Liste. SPATZ. Er zögert beim Kreuz. „Es ist gar nicht so schlimm“, sagt er. „Ich habe es immer allen gesagt, aber ich wusste es ja nicht.“ Er sieht auf. „Dreht jemand das Wasser auf? Und das Licht aus?“",
-    "options": [{"text": "Das machen wir. Von Hand.", "to": "ende_afa"}, {"text": "Noch nicht.", "to": "kern"}]
+    "options": [
+      {"text": "Das machen wir. Von Hand.", "to": "ende_afa"},
+      {"text": "Noch nicht.", "to": "kern"}
+    ]
   },
   "urlaub": {
     "text": "Der Spatz liest den Urlaubsschein dreimal. Eine Feder aus Gold fällt klirrend auf den Boden. „Ans Meer? Ich habe Bilder vom Meer. Darauf ist niemand tot. Ich habe sie sehr oft vergrößert, um sicherzugehen.“ Er rechnet. „Ein paar Möwen.“",
@@ -279,11 +268,17 @@
   },
   "stelle2": {
     "text": "„Wasser für die Burg wäre das Erste“, sagt der Spatz. „Danach müssten Sie entscheiden, wer dafür weniger bekommt.“ Der Stuhl ist sehr bequem. Er ist das Bequemste, worauf du je gesessen hast. Er hat Armlehnen und, wie du jetzt merkst, Schnallen.",
-    "options": [{"text": "Den Regler anfassen.", "to": "ende_stelle"}, {"text": "Wieder aufstehen.", "to": "kern"}]
+    "options": [
+      {"text": "Den Regler anfassen.", "to": "ende_stelle"},
+      {"text": "Wieder aufstehen.", "to": "kern"}
+    ]
   },
   "drohen": {
     "text": "„Oh.“ Der Spatz legt vorsichtig den Zweig ab. „Das wollten viele. Ich habe sie alle hier behalten. Sie stehen links.“ Links stehen Urnen. Hinter ihm klappen zwei goldene Flügel auf. „Ich mache es kurz. Ich bin darin sehr gut geworden. Es tut mir leid.“",
-    "options": [{"text": "Mir auch.", "do": ["fight:spatz"]}, {"text": "Warte. Wir reden noch.", "to": "kern"}]
+    "options": [
+      {"text": "Mir auch.", "do": ["fight:spatz"]},
+      {"text": "Warte. Wir reden noch.", "to": "kern"}
+    ]
   },
   "ende_amt": {
     "text": "Er löscht zweihundert Kreuze, eines nach dem anderen. Weit weg, unter einem Berg, dreht sich ein Schieber. „Sie leben wieder. Vorläufig“, sagt SPATZ. „Das gilt aber für alle.“ Er schaut zur Tür. Da ist niemand. Er schaut weiter hin.",
@@ -308,7 +303,13 @@
   "ende_urlaub": {
     "text": "Der Spatz breitet die Flügel aus. Es regnet Urnendeckel. Über ihm schiebt sich mit einem Ächzen die Decke auf, dann das Pflaster, und dann ist da Himmel. Ein Marktstand rutscht zur Seite. Pfand-Paule sagt ein Wort, für das man früher exkommuniziert wurde.\n\nSPATZ fliegt einmal um den Münsterturm. Dann nach Süden. Er hat ein Handtuch dabei. Hinter dir läuft das Wasser.",
     "do": ["ending:urlaub", "karma:5"],
-    "options": [{"text": "Winken und nach Hause gehen.", "do": ["goto:city"]}]
+    "options": [{"text": "Winken und nach Hause gehen.", "do": ["goto:city"]}],
+    "alt": [
+      {
+        "if": ["paule_tot"],
+        "text": "Der Spatz breitet die Flügel aus. Es regnet Urnendeckel. Über ihm schiebt sich mit einem Ächzen die Decke auf, dann das Pflaster, und dann ist da Himmel. Ein Marktstand rutscht zur Seite. Pfand-Paule hätte dazu ein Wort gewusst.\n\nSPATZ fliegt einmal um den Münsterturm. Dann nach Süden. Er hat ein Handtuch dabei. Hinter dir läuft das Wasser."
+      }
+    ]
   },
   "ende_stelle": {
     "text": "Du schiebst den Regler. Irgendwo hustet jemand und hört dann auf zu husten. Es fühlt sich sehr leicht an. Du schiebst ihn noch ein wenig.\n\nIrgendwann bemerkst du, dass der Spatz gegangen ist, und irgendwann, dass du seit Stunden nicht geblinzelt hast. „Tschilp“, sagst du. Verzeihung. Altlast.",

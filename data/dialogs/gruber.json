@@ -17,7 +17,10 @@
   },
   "amtlich": {
     "text": "„Selbsteinfuhr.“ Er blättert. „Das ist frei, solange Sie selbst laufen. Fallen Sie hier um, wird es teuer, und zwar für den, der Sie findet. Fallen Sie also bitte in Richtung Ulm.“",
-    "options": [{"text": "Was kostet ein Toter denn?", "to": "tarif"}, {"text": "Ich falle in Richtung Ulm."}]
+    "options": [
+      {"text": "Was kostet ein Toter denn?", "to": "tarif"},
+      {"text": "Ich falle in Richtung Ulm."}
+    ]
   },
   "staat": {
     "text": "„Der letzte.“ Er sagt es ohne Stolz, wie einer, der gern Verstärkung hätte. „Als alles aufhörte, saßen neun Beamte im Keller und haben abgestimmt, ob es Bayern noch gibt. Neun zu null. Seitdem gibt es uns. Man muss nur jeden Morgen aufstehen und es sagen.“",

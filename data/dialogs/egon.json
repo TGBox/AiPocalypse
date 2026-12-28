@@ -1,5 +1,10 @@
 {
-  "_start": [{"if": ["flug_ok"], "to": "verloren"}, {"if": ["flug_nass"], "to": "gewonnen"}, {"if": [], "to": "start"}],
+  "_start": [
+    {"if": ["berblinger_tot", "!flug_ok", "!flug_nass"], "to": "tot"},
+    {"if": ["flug_ok"], "to": "verloren"},
+    {"if": ["flug_nass"], "to": "gewonnen"},
+    {"if": [], "to": "start"}
+  ],
   "start": {
     "text": "Ein Mann mit Bleistift hinter jedem Ohr führt ein dickes Buch. „Egon Rapp, Wetten aller Art. Wann stürzt sie ab, wie weit kommt sie, wer findet welchen Teil. Seit 1811 im Familienbesitz.“",
     "options": [
@@ -29,5 +34,9 @@
   "gewonnen": {
     "text": "„Flussmitte“, sagt Egon und schreibt es ein. Seine Hand ist nicht ganz ruhig. „Die Donau gewinnt. Drei Bons verloren. Nächstes Mal.“",
     "options": [{"text": "Nächstes Mal."}]
+  },
+  "tot": {
+    "text": "„Alba Berblinger. Am Boden gestorben, vor dem Start.“ Egon blättert lange. „Das stand nicht einmal zur Auswahl. Dann gewinnt die Bank.“ Er sieht nicht aus wie jemand, der gewonnen hat. „Ich hatte heimlich auf drüben gesetzt.“",
+    "options": [{"text": "Mein Beileid, Egon."}]
   }
 }

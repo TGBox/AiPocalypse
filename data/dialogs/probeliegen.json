@@ -22,6 +22,9 @@
   },
   "zehn": {
     "text": "„Undankbar“, sagt er. „Kratzen von innen. Die ganze Politur im Eimer.“",
-    "options": [{"text": "Einmal probeliegen.", "do": ["rest:3"], "to": "gelegen"}, {"text": "Ich muss weiter."}]
+    "options": [
+      {"text": "Einmal probeliegen.", "do": ["rest:3"], "to": "gelegen"},
+      {"text": "Ich muss weiter."}
+    ]
   }
 }

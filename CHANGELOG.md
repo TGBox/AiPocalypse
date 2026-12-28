@@ -1,8 +1,59 @@
 # Changelog
 
+## SemVer v0.210.1
+
+- 2026-12-28 (4850e16): fix(world): keep the action menu on people who walk on, translate the paid fine
+
+## SemVer v0.210.0
+
+- 2026-12-28 (49a6f20): feat(help): explain locks, pockets and surrender
+
+## SemVer v0.209.0
+
+- 2026-12-28 (981702f): feat(law): keep a murderer from chatting on, give the vet's cupboard a key
+
+## SemVer v0.208.1
+
+- 2026-12-28 (aaf79f5): fix(world): let companions change places with the hero instead of blocking narrow rooms
+
+## SemVer v0.208.0
+
+- 2026-12-28 (d10cf76): docs(i18n): use the same place names in every English text
+- 2026-12-28 (e752970): feat(story): add rumours and endings about the people who died
+
+## SemVer v0.207.0
+
+- 2026-12-28 (afc4c51): feat(dialogs): let conversations take the dead into account, Gary's wife included
+
+## SemVer v0.206.0
+
+- 2026-12-28 (2e4f2ef): feat(quests): change or end quests when the person they need is dead
+
+## SemVer v0.205.0
+
+- 2026-12-28 (6750f5a): feat(fate): protect people the main quest still needs, let everyone else die, Gary included
+
+## SemVer v0.204.0
+
+- 2026-12-28 (49f8599): style(data): bring the content files into one format
+- 2026-12-28 (905d46c): feat(maps): lock doors, chests and cupboards that nobody would leave open
+
+## SemVer v0.203.0
+
+- 2026-12-28 (b7dab4b): feat(world): let people see thefts and killings, flee, help or ask for damages
+
+## SemVer v0.202.0
+
+- 2026-12-28 (f75696e): feat(law): add owners, fines and what people carry in their pockets
+
+## SemVer v0.201.0
+
+- 2026-12-28 (b548946): feat(skills): add lockpicking with a minigame, picks, a quirk and three perks
+
 ## SemVer v0.200.0
 
-- 2026-12-28 (08727c8): feat(finale): let Gary's patch weaken SPATZ and open a way to talk
+- 2026-12-28 (3275a5c): Merge pull request #13 from TGBox/feature/gary
+- 2026-12-28 (11720e8): feat(finale): let Gary's patch weaken SPATZ and open a way to talk
 
 ## SemVer v0.199.0
 

@@ -1,6 +1,7 @@
 {
   "_start": [
     {"if": ["quest:hand:active", "!hand_tipp"], "to": "hand"},
+    {"if": ["paule_tot"], "to": "witwe"},
     {"if": ["gerda_kennt"], "to": "wieder"},
     {"if": [], "to": "start"}
   ],
@@ -28,7 +29,10 @@
   "geschieden": {"text": "„Er schnarcht.“", "options": [{"text": "Verstehe."}]},
   "rueben": {
     "text": "„Reihe sieben, Familie Hägele. Kräftige Leute, das schmeckt man.“ Sie hält dir eine hin. Sie hat ungefähr ein Gesicht. „Die da schaut wie der Opa. Die verkaufe ich nicht.“",
-    "options": [{"text": "Du warst mit Pfand-Paule verheiratet?", "to": "paule"}, {"text": "Ich überlege es mir."}]
+    "options": [
+      {"text": "Du warst mit Pfand-Paule verheiratet?", "to": "paule"},
+      {"text": "Ich überlege es mir."}
+    ]
   },
   "hand": {
     "text": "„Eine Hand mit Ehering? Links?“ Gerda verdreht die Augen. „Die benutzt Paule als Briefbeschwerer. Er hat nie einen Brief bekommen, aber wenn, dann läge er sehr fest.“",
@@ -38,5 +42,14 @@
   "wieder": {
     "text": "„Heute im Angebot: Rüben. Morgen: dieselben Rüben, aber nachdenklicher.“",
     "options": [{"text": "Du warst mit Pfand-Paule verheiratet?", "to": "paule"}, {"text": "Bis morgen."}]
+  },
+  "witwe": {
+    "text": "„Zwölf Jahre war ich mit ihm verheiratet und dann lange geschieden“, sagt Gerda und sortiert Rüben nach Größe. „Und jetzt bin ich doch noch seine Witwe.“ Die kleinste legt sie zur Seite. „Hat er die Schuhe noch an?“",
+    "options": [{"text": "Ja.", "to": "schuhe_an"}, {"text": "Nein.", "to": "schuhe_aus"}]
+  },
+  "schuhe_an": {"text": "„Dann ist er der Erste“, sagt sie.", "options": [{"text": "Mein Beileid, Gerda."}]},
+  "schuhe_aus": {
+    "text": "„Recht so“, sagt sie. „Er hätte dasselbe getan.“",
+    "options": [{"text": "Mein Beileid, Gerda."}]
   }
 }

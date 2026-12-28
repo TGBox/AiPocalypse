@@ -18,7 +18,10 @@
   "andere": {
     "text": "„Abgelaufen.“ Er dreht den Stempel in der Hand. „Seitdem sage ich allen ein schönes, spätes Datum. Sie dürfen mich ruhig fragen, ob das stimmt. Aber dann kostet es fünf.“",
     "do": ["karma:1"],
-    "options": [{"text": "Ich frage lieber nicht."}, {"text": "Hier sind fünf. Stimmt es?", "price": 5, "to": "stimmt"}]
+    "options": [
+      {"text": "Ich frage lieber nicht."},
+      {"text": "Hier sind fünf. Stimmt es?", "price": 5, "to": "stimmt"}
+    ]
   },
   "stimmt": {
     "text": "„Nein“, sagt Basti. „Aber die Leute gehen danach aufrechter. Und wer aufrecht geht, stolpert seltener über die, die schon liegen.“",

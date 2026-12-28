@@ -21,7 +21,13 @@
   },
   "zunft": {
     "text": "„Nebenan, das Haus mit dem Fisch und dem Kabel. Frag nach der Schachtel. Sag nicht ‚alte‘ davor. Der Letzte, der das gesagt hat, ist jetzt eine Boje. Eine gute. Er nickt, wenn Schiffe kommen.“",
-    "options": [{"text": "Danke für den Hinweis."}]
+    "options": [{"text": "Danke für den Hinweis."}],
+    "alt": [
+      {
+        "if": ["schachtel_tot"],
+        "text": "„Nebenan, das Haus mit dem Fisch und dem Kabel. Aber die Schachtel ist tot.“ Er poliert ein Glas, bis es schreit. „Die Boje hat heute früh aufgehört zu nicken. Ich glaube, sie grinst.“"
+      }
+    ]
   },
   "hoert": {
     "text": "„Die Innung im Metzgerturm nimmt Schutzgeld. Dafür kriegst du Wurst. Man muss sie essen, während sie zuschauen.“ Er schüttelt sich. „Meine Tante schwört, sie hat in ihrer einen Sarggriff gefunden. Und oben auf der Bastei will wieder eine fliegen. Die Fischer haben den Haken schon geölt.“",

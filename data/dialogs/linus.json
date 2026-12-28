@@ -77,7 +77,10 @@
   },
   "meer": {
     "text": "„Eis“, sagt Linus. „Am Meer.“ Er nickt. Er nickt sehr lange. „Welche Sorten?“",
-    "options": [{"text": "Zitrone. Und eine blaue.", "to": "sorten"}, {"text": "Das stand nicht dabei.", "to": "sorten"}]
+    "options": [
+      {"text": "Zitrone. Und eine blaue.", "to": "sorten"},
+      {"text": "Das stand nicht dabei.", "to": "sorten"}
+    ]
   },
   "sorten": {
     "text": "„Sie hasst Eis“, sagt er freundlich. Er weiß es also. Und du weißt, dass er es weiß. „Danke“, sagt er trotzdem und schreibt auf seinen Block: „Lina. Meer.“ Diesmal ohne Fragezeichen.",

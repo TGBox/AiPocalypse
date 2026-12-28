@@ -20,7 +20,10 @@
   },
   "warum": {
     "text": "„Weil es hier zählt.“ Sie zeigt nach drüben. „Mir fehlt nur Stoff für die Flächen. Leicht, reißfest, wasserdicht. Leichentücher tragen nicht, das wissen wir jetzt. Regenschirme wären ideal. Im Rathaus gibt es ein Fundbüro. Da liegt, was die Toten nicht mehr abgeholt haben.“",
-    "options": [{"text": "Ich bringe dir welche.", "do": ["quest:flug:active"]}, {"text": "Bleib lieber am Boden."}]
+    "options": [
+      {"text": "Ich bringe dir welche.", "do": ["quest:flug:active"]},
+      {"text": "Bleib lieber am Boden."}
+    ]
   },
   "warten": {
     "text": "„Kein Stoff, kein Flug. Ich hab schon mal mein Testament gemacht. Ich vermache alles der Schwerkraft, sie holt es sich ja sowieso.“",
