@@ -1,8 +1,13 @@
 # Changelog
 
+## SemVer v0.185.0
+
+- 2026-12-28 (f928a60): feat(figures): add a shader that photographs soft solid models
+
 ## SemVer v0.184.0
 
-- 2026-12-28 (1e08a7a): docs: Karte verschieben in der README
+- 2026-12-28 (433b25c): Merge pull request #10 from TGBox/feature/kamera-und-startbild
+- 2026-12-28 (cb05e18): docs: Karte verschieben in der README
 - 2026-12-28 (d96ed8d): test: Verschobene Karte geprÃ¼ft
 - 2026-12-28 (d989cc9): feat(ui): Startbildschirm mit MÃ¼nster, SPATZ und Lagerfeuer
 
