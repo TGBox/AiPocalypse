@@ -23,6 +23,12 @@ var hover: Vector2i = Vector2i(-1, -1):
 			_highlight(hover, Color.WHITE)
 			hover = value
 			_highlight(hover, HOVER_LIGHT)
+## Walls are cut down to their foundations.
+var flat: bool = false:
+	set(value):
+		if value != flat:
+			flat = value
+			_cut_walls()
 var route: Array[Vector2i] = []
 var route_affordable: int = -1
 var threats: Array[Unit] = []
@@ -44,11 +50,13 @@ var _views: Dictionary = {}
 var _fresh: bool = true
 var _glow: GradientTexture2D = GradientTexture2D.new()
 var _shake: float = 0.0
+var _hero: Unit = null
 ## Lamps of the town, they only burn when it gets dark.
 var _lamps: Array[PointLight2D] = []
 
 
 func _init() -> void:
+	Prop.flat = false
 	stretch = true
 	stretch_shrink = PIXEL_SIZE
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -265,6 +273,7 @@ func _process(delta: float) -> void:
 
 ## Walls in front of the hero turn transparent.
 func reveal_around(hero: Unit) -> void:
+	_hero = hero
 	var view: UnitView = view_of(hero)
 	if view == null:
 		return
@@ -275,7 +284,18 @@ func reveal_around(hero: Unit) -> void:
 			continue
 		var offset: Vector2 = prop.position - view.position
 		var hides: bool = offset.y > 2.0 and offset.y < (138.0 if prop.kind == "house" else 92.0) and absf(offset.x) < 58.0
+		if flat:
+			hides = prop.gives_way()
 		prop.modulate.a = FADE_ALPHA if hides else 1.0
+
+
+func _cut_walls() -> void:
+	Prop.flat = flat
+	for prop: Prop in _props.values():
+		if prop.is_wall():
+			prop.queue_redraw()
+	if _hero != null:
+		reveal_around(_hero)
 
 
 func add_beam(from: Unit, to: Unit, hit: bool, color: Color) -> void:

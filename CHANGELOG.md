@@ -1,8 +1,13 @@
 # Changelog
 
+## SemVer v0.173.0
+
+- 2026-12-28 (0918c2f): feat(world): Hohe WÃ¤nde lassen sich flach legen, mit Alt oder dauerhaft mit W
+
 ## SemVer v0.172.0
 
-- 2026-12-28 (932f8eb): docs: Eigene Figur und breite Bildschirme in der README
+- 2026-12-28 (f83caa0): Merge pull request #8 from TGBox/feature/figur-und-breitbild
+- 2026-12-28 (4dbf49b): docs: Eigene Figur und breite Bildschirme in der README
 - 2026-12-28 (c03dfad): test: Platz fÃ¼r den Rucksack auf breiten Bildschirmen geprÃ¼ft
 - 2026-12-28 (69f92a0): feat(ui): Breite Bildschirme bekommen mehr Bild, und der Rucksack bleibt daneben offen
 

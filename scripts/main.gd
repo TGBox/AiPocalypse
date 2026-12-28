@@ -8,6 +8,7 @@ var _screen: Control = null
 
 
 func _ready() -> void:
+	WallSight.load_choice()
 	theme = UiKit.theme()
 	show_title()
 
