@@ -1131,5 +1131,40 @@
     "value": 22,
     "grams": 1400,
     "icon": "rope"
+  },
+  "goldzahn": {
+    "name": "Goldzahn",
+    "text": "Achtzehn Karat, eine Wurzel, kein Besitzer. Er beißt auf Münzen, um zu prüfen, ob sie echt sind.",
+    "type": "misc",
+    "value": 35,
+    "grams": 5,
+    "icon": "tooth"
+  },
+  "trauerschirm": {
+    "name": "Regenschirm des Bestatters",
+    "text": "Schwarz, stabil, mit Spitze. Bei Beerdigungen hält er trocken, davor sorgt er für welche.",
+    "type": "weapon",
+    "kind": "melee",
+    "min": 6,
+    "max": 12,
+    "ap": 4,
+    "range": 2,
+    "value": 75,
+    "grams": 900,
+    "icon": "umbrella",
+    "crit": 8,
+    "sound": "punch"
+  },
+  "bademantel": {
+    "name": "Bademantel der Verstorbenen",
+    "text": "Frottee, Hotelqualität, am Rücken offen wie im Sarg üblich. Niemand schießt gern auf jemanden im Bademantel. Man zögert.",
+    "type": "armor",
+    "value": 65,
+    "grams": 1100,
+    "icon": "vest",
+    "block": 1,
+    "absorb": 10,
+    "evasion": 6,
+    "look": "coat"
   }
 }

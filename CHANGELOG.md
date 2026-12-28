@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.227.0
+
+- 2026-12-28 (a4b9122): feat(items): add a gold tooth, a bathrobe and an umbrella
+
 ## SemVer v0.226.0
 
-- 2026-12-28 (2e83efb): feat(dialogs): let encounters and side quests take unexpected turns
+- 2026-12-28 (860dadd): feat(dialogs): let encounters and side quests take unexpected turns
 
 ## SemVer v0.225.0
 

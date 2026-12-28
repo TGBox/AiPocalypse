@@ -135,6 +135,10 @@ func _draw() -> void:
 			for i: int in 4:
 				draw_arc(Vector2(-3 + i * 2, 0), 8.0 - i * 0.6, 0.0, TAU, 20, Color(0.74, 0.60, 0.36).darkened(0.12 * (i % 2)), 2.0)
 			draw_polyline(PackedVector2Array([Vector2(8, 4), Vector2(14, 8), Vector2(18, 6)]), Color(0.74, 0.60, 0.36), 2.0)
+		"tooth":
+			var gold: Color = Color(0.92, 0.72, 0.22)
+			draw_colored_polygon(PackedVector2Array([Vector2(-9, -8), Vector2(-3, -10), Vector2(0, -8), Vector2(3, -10), Vector2(9, -8), Vector2(8, 1), Vector2(5, 11), Vector2(2, 3), Vector2(-2, 3), Vector2(-5, 11), Vector2(-8, 1)]), gold)
+			draw_line(Vector2(-5, -6), Vector2(-6, 0), gold.lightened(0.6), 2.0)
 		"twig":
 			draw_line(Vector2(-16, 4), Vector2(16, -4), Color(0.85, 0.65, 0.20), 2.0)
 			draw_line(Vector2(0, 0), Vector2(6, -8), Color(0.85, 0.65, 0.20), 2.0)
