@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.189.0
+
+- 2026-12-28 (10dacda): feat(ui): show talking heads from the same models as the map
+
 ## SemVer v0.188.0
 
-- 2026-12-28 (f3db1e1): feat(figures): add the studio that turns models into cached frames
+- 2026-12-28 (8a69534): feat(figures): add the studio that turns models into cached frames
 
 ## SemVer v0.187.0
 
