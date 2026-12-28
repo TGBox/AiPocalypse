@@ -20,7 +20,10 @@ const MOUTHS: int = 3
 
 var look: Dictionary = {}
 var talking: float = 0.0
+## Part of the conversation, because some scenes change on the way.
+var node: String = "start"
 
+var _painter: ScenePainter = ScenePainter.new()
 var _time: float = 0.0
 var _picture: FigureStudio.Picture = null
 var _whose: int = 0
@@ -32,8 +35,9 @@ func _init() -> void:
 	clip_contents = true
 
 
-func show_look(new_look: Dictionary) -> void:
+func show_look(new_look: Dictionary, new_node: String = "start") -> void:
 	look = new_look
+	node = new_node
 	queue_redraw()
 
 
@@ -47,7 +51,13 @@ func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), Color(0.10, 0.11, 0.09))
 	for i: int in 9:
 		draw_rect(Rect2(0, i * size.y / 9.0, size.x, size.y / 18.0), Color(0.13, 0.13, 0.10))
-	if look.has("kind"):
+	if look.has("scene"):
+		_painter.time = _time
+		_painter.talking = talking > 0.0
+		_painter.begin(self, size, _sharpness())
+		SceneBook.draw(str(look["scene"]), node, _painter)
+		_painter.finish()
+	elif look.has("kind"):
 		_draw_figure()
 	else:
 		draw_set_transform_matrix(_base())

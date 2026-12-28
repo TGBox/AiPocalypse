@@ -1165,7 +1165,7 @@ func use_object(object: Dictionary) -> void:
 func _read(object: Dictionary) -> void:
 	var page: Dictionary = Content.lore(object["lore"])
 	tracker.tell(Language.t("Neu in der Chronik: %s") % page["title"])
-	_show_note(page["title"], page["text"], [{"text": Language.t("Ins Notizbuch damit."), "do": ["search:" + str(object["id"])]}])
+	_show_note(page["title"], page["text"], [{"text": Language.t("Ins Notizbuch damit."), "do": ["search:" + str(object["id"])]}], SceneBook.look_for({}, str(object["lore"])))
 
 
 ## Whatever has been emptied in an older game counts as open.
@@ -1472,7 +1472,7 @@ func start_dialog(id: String, speaker: String, look: Dictionary, object: Diction
 	PerfProbe.mark("Gespräch", speaker)
 	state.learn("p_" + id)
 	_speaker = speaker
-	_speaker_look = look
+	_speaker_look = SceneBook.look_for(look, id)
 	_dialog_object = object
 	mode = Mode.WINDOW
 	_show_node(state.start_node(_dialog))
@@ -1497,13 +1497,13 @@ func _show_node(id: String) -> void:
 		var other: Dictionary = Content.unit(node["speaker"])
 		_speaker = other["name"]
 		_speaker_look = other["look"]
-	dialog_panel.show_node(_speaker, _speaker_look, node, state)
+	dialog_panel.show_node(_speaker, _speaker_look, node, state, id)
 
 
-func _show_note(title: String, text: String, options: Array) -> void:
+func _show_note(title: String, text: String, options: Array, look: Dictionary = {}) -> void:
 	_dialog = {"start": {"text": text, "options": options}}
 	_speaker = title
-	_speaker_look = {}
+	_speaker_look = look
 	_dialog_object = {}
 	mode = Mode.WINDOW
 	_show_node("start")

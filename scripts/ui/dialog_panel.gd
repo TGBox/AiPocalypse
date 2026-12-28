@@ -53,12 +53,12 @@ func _init() -> void:
 	column.add_child(footer)
 
 
-func show_node(speaker: String, look: Dictionary, node: Dictionary, state: GameState) -> void:
+func show_node(speaker: String, look: Dictionary, node: Dictionary, state: GameState, part: String = "start") -> void:
 	if not visible:
 		_notice.text = ""
 	show()
 	_name.text = speaker
-	_portrait.show_look(look)
+	_portrait.show_look(look, part)
 	_text.text = Fate.line(state, node).replace("{name}", str(state.hero["name"]))
 	_text.scroll_to_line(0)
 	_portrait.talking = clampf(_text.text.length() / 45.0, 1.0, 5.0) if "“" in _text.text else 0.0

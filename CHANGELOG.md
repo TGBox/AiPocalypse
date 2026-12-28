@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.216.0
+
+- 2026-12-28 (afa7ae0): feat(portrait): show Gary's van, beds, pumps and other things while talking
+
 ## SemVer v0.215.0
 
-- 2026-12-28 (3401cdf): feat(figures): add skeletons, seated people and solid props
+- 2026-12-28 (81612aa): feat(figures): add skeletons, seated people and solid props
 
 ## SemVer v0.214.0
 

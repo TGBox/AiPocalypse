@@ -1,0 +1,18 @@
+class_name SceneBook
+extends RefCounted
+
+## Knows which picture belongs to which dialog or page of the chronicle.
+## A look like {"scene": "kuehlwagen"} shows a scene instead of a face.
+
+
+static func has(id: String) -> bool:
+	return ThingScenes.IDS.has(id)
+
+
+## Whoever has a face keeps it, everything else gets the scene with that name, if there is one.
+static func look_for(look: Dictionary, id: String) -> Dictionary:
+	return {"scene": id} if look.is_empty() and has(id) else look
+
+
+static func draw(id: String, node: String, painter: ScenePainter) -> void:
+	ThingScenes.draw(id, node, painter)
