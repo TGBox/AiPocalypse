@@ -14,11 +14,13 @@ const TYPE_ORDER: Array[String] = ["weapon", "ammo", "armor", "aid", "money", "m
 var filter: int = 0
 var sorting: int = 0
 
+var _narrow: bool = false
 var _tabs: HBoxContainer = UiKit.row(4)
 var _sorts: HBoxContainer = UiKit.row(4)
 
 
-func _init(one_row: bool) -> void:
+func _init(one_row: bool, narrow: bool = false) -> void:
+	_narrow = narrow
 	add_theme_constant_override("separation", 5)
 	if one_row:
 		var line: HBoxContainer = UiKit.row(16)
@@ -39,7 +41,7 @@ func _show() -> void:
 	UiKit.clear(_sorts)
 	for i: int in FILTERS.size():
 		_add_tab(_tabs, FILTERS[i][0], i == filter, func() -> void: filter = i)
-	_sorts.add_child(UiKit.label("Sortiert nach", 19, UiKit.PAPER))
+	_sorts.add_child(UiKit.label("Nach" if _narrow else "Sortiert nach", 19, UiKit.PAPER))
 	for i: int in SORTS.size():
 		_add_tab(_sorts, SORTS[i][0], i == sorting, func() -> void: sorting = i)
 
@@ -49,9 +51,11 @@ func _add_tab(row: HBoxContainer, text: String, chosen: bool, choose: Callable) 
 		choose.call()
 		_show()
 		changed.emit())
-	tab.add_theme_font_size_override("font_size", 16)
+	tab.add_theme_font_size_override("font_size", 14 if _narrow else 16)
 	tab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	UiKit.light_up(tab, chosen)
+	if _narrow:
+		tab.clip_text = true
 	row.add_child(tab)
 
 

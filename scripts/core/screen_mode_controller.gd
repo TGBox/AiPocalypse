@@ -1,6 +1,7 @@
 extends Node
 
-## Manages switching between windowed and fullscreen mode (F11 / Alt+Enter).
+## Manages switching between windowed and fullscreen mode (F11 / Alt+Enter), and lets the
+## picture grow sideways when the window is wider than 16:9.
 
 signal screen_mode_changed(is_fullscreen: bool)
 
@@ -13,6 +14,9 @@ var _has_windowed_position: bool = false
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	get_window().size_changed.connect(_fit_picture)
+	_open_wide()
+	_fit_picture()
 	if DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_WINDOWED:
 		_remember_window_geometry()
 
@@ -53,6 +57,24 @@ func set_fullscreen(enabled: bool) -> void:
 		if _has_windowed_position:
 			DisplayServer.window_set_position(_windowed_position)
 	screen_mode_changed.emit(enabled)
+
+
+## Narrower windows keep their black bars, wider ones show more.
+func _fit_picture() -> void:
+	var window: Window = get_window()
+	window.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_KEEP_HEIGHT if WideLayout.is_wide(Vector2(window.size)) else Window.CONTENT_SCALE_ASPECT_KEEP
+
+
+## On an ultrawide screen the first window already has the shape of the screen.
+func _open_wide() -> void:
+	if DisplayServer.get_name() == "headless" or Engine.is_embedded_in_editor() or DisplayServer.window_get_mode() != DisplayServer.WINDOW_MODE_WINDOWED:
+		return
+	var area: Rect2i = DisplayServer.screen_get_usable_rect(DisplayServer.window_get_current_screen())
+	if not WideLayout.is_ultrawide(Vector2(area.size)):
+		return
+	var size: Vector2i = WideLayout.window_for(area.size)
+	DisplayServer.window_set_size(size)
+	DisplayServer.window_set_position(area.position + (area.size - size) / 2)
 
 
 func _remember_window_geometry() -> void:

@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.172.0
+
+- 2026-12-28 (0293b2b): feat(ui): Breite Bildschirme bekommen mehr Bild, und der Rucksack bleibt daneben offen
+
 ## SemVer v0.171.0
 
-- 2026-12-28 (66f3730): test: Aussehen und Wirkung der Marotten geprÃ¼ft
+- 2026-12-28 (e07fa62): test: Aussehen und Wirkung der Marotten geprÃ¼ft
 - 2026-12-28 (72ce327): feat(ui): Eigene Figur auf drei Seiten mit Vorschau, die Liste springt nicht mehr nach oben
 
 ## SemVer v0.170.0

@@ -14,7 +14,10 @@ var _time: float = 0.0
 func _init() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	var column: VBoxContainer = UiKit.column(10)
-	column.position = Vector2(880, 330)
+	column.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	column.offset_left = -400
+	column.offset_right = -120
+	column.offset_top = 330
 	add_child(column)
 	var latest: int = SaveStore.latest()
 	for entry: Array in [["Weiterspielen", continue_game, latest >= 0], ["Neues Spiel", new_game, true], ["Laden", load_game, latest >= 0], ["Beenden", quit_game, true]]:

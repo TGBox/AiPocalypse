@@ -15,8 +15,7 @@ func _init(title: String, window_size: Vector2, closable: bool = true) -> void:
 	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(shade)
 	var frame: PanelContainer = UiKit.panel(UiKit.metal_box(16))
-	frame.position = (Vector2(1280, 720) - window_size) / 2.0
-	frame.size = window_size
+	UiKit.center(frame, window_size)
 	add_child(frame)
 	var column: VBoxContainer = UiKit.column(10)
 	frame.add_child(column)

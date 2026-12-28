@@ -9,6 +9,8 @@ signal interrupted(encounter: Dictionary)
 
 const SPEED: float = 95.0
 const PAPER: Rect2 = Rect2(30, 30, 880, 660)
+## The table below the plan reaches this far to both sides on wide screens.
+const TABLE: float = 2000.0
 const INK: Color = Color(0.24, 0.17, 0.10)
 const NIGHT_CHANCE: int = 8
 const NOWHERE: Vector2 = Vector2(-1, -1)
@@ -39,7 +41,7 @@ func _init(state: GameState, plan_name: String, start: Vector2) -> void:
 	_position = start
 	_step = QuestGuide.next_step(state, state.tracked)
 	_rng.randomize()
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	UiKit.center(self, WideLayout.BASE)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	var side: PanelContainer = UiKit.panel(UiKit.screen_box(16))
 	side.position = Vector2(930, 40)
@@ -206,7 +208,7 @@ func _click_land(_at: Vector2) -> void:
 
 
 func _draw() -> void:
-	draw_rect(Rect2(Vector2.ZERO, size), Color(0.13, 0.10, 0.07))
+	draw_rect(Rect2(Vector2.ZERO, size).grow_individual(TABLE, 0, TABLE, 0), Color(0.13, 0.10, 0.07))
 	draw_rect(PAPER, Color(0.55, 0.46, 0.31))
 	for i: int in 90:
 		var spot: Vector2 = PAPER.position + Vector2(Painter.noise(Vector2i(i, 31)) * 860, Painter.noise(Vector2i(i, 32)) * 640)

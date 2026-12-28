@@ -180,6 +180,15 @@ static func scroll(content: Control) -> ScrollContainer:
 	return out
 
 
+## Keeps a control of fixed size in the middle of its parent, however wide that is.
+static func center(control: Control, fixed: Vector2) -> void:
+	control.set_anchors_preset(Control.PRESET_CENTER)
+	control.offset_left = -fixed.x / 2.0
+	control.offset_right = fixed.x / 2.0
+	control.offset_top = -fixed.y / 2.0
+	control.offset_bottom = fixed.y / 2.0
+
+
 static func clear(node: Node) -> void:
 	for child: Node in node.get_children():
 		node.remove_child(child)

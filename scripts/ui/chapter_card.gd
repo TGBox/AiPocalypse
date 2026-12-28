@@ -16,8 +16,11 @@ func _init() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var column: VBoxContainer = UiKit.column(4)
-	column.position = Vector2(190, 336)
+	column.set_anchors_preset(Control.PRESET_CENTER_TOP)
 	column.custom_minimum_size = Vector2(900, HEIGHT)
+	column.offset_left = -450
+	column.offset_right = 450
+	column.offset_top = 336
 	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	for label: Label in [_number, _title, _text]:
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

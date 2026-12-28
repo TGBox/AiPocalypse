@@ -46,6 +46,8 @@ var combat_hud: CombatHud = null
 var level_notice: LevelNotice = LevelNotice.new()
 var chapter_card: ChapterCard = ChapterCard.new()
 var tracker: QuestTracker = null
+## The backpack next to the picture. Only visible on wide screens.
+var side_pack: SidePack = SidePack.new()
 
 var _texts: Dictionary = Content.texts()
 var _dialog: Dictionary = {}
@@ -93,10 +95,27 @@ func _ready() -> void:
 	bar.action.connect(_on_action)
 	dialog_panel.chosen.connect(_on_option)
 	dialog_panel.hide()
+	side_pack.used.connect(_use_item)
+	side_pack.changed.connect(_state_changed)
+	add_child(side_pack)
+	resized.connect(_arrange)
+	_arrange()
+
+
+## A wide window has room for the backpack on the right. Everything else stays left of it.
+func _arrange() -> void:
+	var side: float = WideLayout.side_width(size.x)
+	for part: Control in [view, bar, windows, dialog_panel, floats, combat_hud, level_notice, chapter_card, tracker]:
+		part.offset_right = -side
+	side_pack.visible = side > 0.0
+	side_pack.position = Vector2(size.x - side, 0)
+	side_pack.size = Vector2(side, size.y)
+	side_pack.refresh()
 
 
 func begin(new_state: GameState) -> void:
 	state = new_state
+	side_pack.show_state(state)
 	enter_map(state.map_id, state.cell)
 	say("Alt zeigt alles, was sich anfassen lässt. Rechtsklick zeigt, wie. F1 erklärt den Rest.", UiKit.AMBER)
 
@@ -412,6 +431,9 @@ func refresh() -> void:
 		return
 	_tuck_in()
 	var hero_turn: bool = battle != null and mode == Mode.COMBAT
+	if battle != null:
+		state.store_hero_unit(hero)
+	side_pack.refresh()
 	bar.refresh(hero, state, attack_label(), battle != null, hero_turn, armed, sneaking)
 	_refresh_sky()
 	view.threats = battle.enemies_of(hero) if battle != null else ([] as Array[Unit])
@@ -478,6 +500,7 @@ func attack_label() -> String:
 
 
 func _process(delta: float) -> void:
+	side_pack.set_usable(mode in [Mode.EXPLORE, Mode.WALKING, Mode.COMBAT])
 	if state == null or map == null or mode in [Mode.CITY, Mode.WINDOW]:
 		floats.hint = ""
 		floats.names = false
@@ -1118,16 +1141,20 @@ func _open_inventory() -> void:
 	var window: InventoryWindow = InventoryWindow.new(state)
 	window.changed.connect(_state_changed)
 	window.used.connect(func(id: String) -> void:
-		if battle != null:
-			if hero.ap < Rules.ITEM_COST:
-				say("Zu wenig Aktionspunkte.")
-				return
-			hero.ap -= Rules.ITEM_COST
-		AudioManager.play("eat" if Content.item(id).get("food", false) or id == "kaffee" else "spray" if id == "wundspray" else "bag")
-		say(state.consume(id))
-		_state_changed()
+		_use_item(id)
 		window.refresh())
 	open_window(window)
+
+
+func _use_item(id: String) -> void:
+	if battle != null:
+		if hero.ap < Rules.ITEM_COST:
+			say("Zu wenig Aktionspunkte.")
+			return
+		hero.ap -= Rules.ITEM_COST
+	AudioManager.play("eat" if Content.item(id).get("food", false) or id == "kaffee" else "spray" if id == "wundspray" else "bag")
+	say(state.consume(id))
+	_state_changed()
 
 
 func _open_menu() -> void:

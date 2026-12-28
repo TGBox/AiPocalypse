@@ -24,8 +24,11 @@ func _init() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_button = UiKit.button("", func() -> void: opened.emit(), "Werte öffnen (C)")
-	_button.position = Vector2(954, 12)
-	_button.size = Vector2(314, 96)
+	_button.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	_button.offset_left = -326
+	_button.offset_right = -12
+	_button.offset_top = 12
+	_button.offset_bottom = 108
 	_button_title.position = Vector2(14, 6)
 	_button_text.position = Vector2(14, 38)
 	for label: Label in [_button_title, _button_text]:
@@ -39,7 +42,11 @@ func _init() -> void:
 		column.add_child(label)
 	_banner.add_child(column)
 	_banner.custom_minimum_size = Vector2(560, 150)
-	_banner.position = Vector2(360, 150)
+	_banner.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	_banner.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_banner.offset_left = -280
+	_banner.offset_right = 280
+	_banner.offset_top = 150
 	_banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_banner)

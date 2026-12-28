@@ -90,7 +90,7 @@ func _draw() -> void:
 		var top: Vector2 = view.to_screen(unit_view.position + Vector2(0, -50)) - Vector2(0, float(entry["rise"]))
 		var size: Vector2 = font.get_multiline_string_size(str(entry["text"]), HORIZONTAL_ALIGNMENT_CENTER, 260, 21)
 		var area: Rect2 = Rect2(top - Vector2(130, size.y), Vector2(260, size.y))
-		area.position.x = clampf(area.position.x, 4, 1016)
+		area.position.x = clampf(area.position.x, 4, view.size.x - 264.0)
 		for other: Rect2 in used:
 			if area.intersects(other):
 				area.position.y = other.position.y - size.y
@@ -103,6 +103,6 @@ func _draw() -> void:
 	if hint != "":
 		var mouse: Vector2 = get_local_mouse_position() + Vector2(20, 28)
 		var width: float = font.get_string_size(hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 21).x
-		mouse.x = minf(mouse.x, 1270 - width)
+		mouse.x = minf(mouse.x, size.x - 10.0 - width)
 		draw_string_outline(font, mouse, hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 21, 6, Color.BLACK)
 		draw_string(font, mouse, hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 21, hint_color)

@@ -25,7 +25,9 @@ func _build(id: String) -> void:
 	var worn: String = str(_state.hero[type]) if type in ["weapon", "armor"] else ""
 	if worn != "" and worn != id:
 		_current = Content.item(worn)
-	var tiles: HBoxContainer = UiKit.row(6)
+	var tiles: HFlowContainer = HFlowContainer.new()
+	tiles.add_theme_constant_override("h_separation", 6)
+	tiles.add_theme_constant_override("v_separation", 6)
 	add_child(tiles)
 	match type:
 		"weapon":
@@ -111,5 +113,5 @@ func _note(caption: String, text: String, color: Color = UiKit.PAPER) -> HBoxCon
 	var left: Label = UiKit.label(caption, 20, UiKit.GREEN)
 	left.custom_minimum_size.x = 92
 	line.add_child(left)
-	line.add_child(UiKit.label(text, 22, color))
+	line.add_child(UiKit.wrapped(text, 22, color))
 	return line
