@@ -127,6 +127,10 @@ func _draw() -> void:
 			draw_rect(Rect2(-11, -2, 9, 8), Color(0.45, 0.30, 0.20))
 			draw_circle(Vector2(5, 1), 6, metal.darkened(0.3))
 			draw_circle(Vector2(5, 1), 2, dark)
+		"pick":
+			draw_polyline(PackedVector2Array([Vector2(-17, 5), Vector2(6, -3), Vector2(13, -4), Vector2(16, -8)]), metal, 2.0)
+			draw_polyline(PackedVector2Array([Vector2(-15, 9), Vector2(8, 2), Vector2(14, 5)]), metal.darkened(0.2), 2.0)
+			draw_circle(Vector2(-17, 7), 3, Color(0.55, 0.36, 0.19))
 		"twig":
 			draw_line(Vector2(-16, 4), Vector2(16, -4), Color(0.85, 0.65, 0.20), 2.0)
 			draw_line(Vector2(0, 0), Vector2(6, -8), Color(0.85, 0.65, 0.20), 2.0)

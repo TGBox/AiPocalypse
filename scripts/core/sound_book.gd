@@ -12,7 +12,7 @@ const VARIANTS: Dictionary = {
 	"shot": 3, "boom": 2, "rifle": 2, "nail": 4, "zap": 3, "swing": 3, "punch": 3, "slice": 3,
 	"blower": 2, "wreath": 2, "flesh": 4, "clank": 4, "fall": 2, "scrap": 2, "splat": 2,
 	"open": 2, "bag": 2, "reload": 2, "bons": 2, "eat": 2, "spray": 1, "miss": 3,
-	"click": 3, "type": 4, "alarm": 1, "thunder": 3, "level": 1, "knell": 1,
+	"click": 3, "rattle": 4, "snap": 2, "type": 4, "alarm": 1, "thunder": 3, "level": 1, "knell": 1,
 }
 
 var _rng: RandomNumberGenerator = null
@@ -91,6 +91,10 @@ func sound(id: String) -> SoundClip:
 			return _clip(4.2).ring(0.0, _bell(130.8, 1.3), 0.45, 0.006).ring(1.8, _bell(130.8, 1.1), 0.25, 0.006).finish(0.55)
 		"level":
 			return _clip(1.7).ring(0.0, _mallet(392.0), 0.5, 0.004).ring(0.14, _mallet(493.9), 0.5, 0.004).ring(0.28, _mallet(587.3), 0.55, 0.004).ring(0.46, _mallet(784.0), 0.5, 0.004).finish(0.40)
+		"rattle":
+			return _clip(0.12).ring(0.0, [[_near(540.0), 0.30, 0.010], [_near(910.0), 0.14, 0.008]], 0.8, 0.002).ring(0.045, [[_near(610.0), 0.24, 0.010]], 0.7, 0.002).noise(0.0, 0.05, 1700.0, 900.0, 0.12, 0.002, 0.008).finish(0.20)
+		"snap":
+			return _clip(0.34).noise(0.0, 0.03, 3600.0, 1500.0, 0.6, 0.001, 0.006).ring(0.002, [[_near(1240.0), 0.30, 0.050], [_near(1870.0), 0.14, 0.036]], 0.7).ring(0.13, [[_near(1510.0), 0.12, 0.030]], 0.5).finish(0.34)
 		"type":
 			return _clip(0.05).noise(0.0, 0.03, _near(1500.0), 700.0, 0.4, 0.002, 0.006, SoundClip.Pass.BAND, 0.9).tone(0.0, 0.03, _near(210.0), 160.0, 0.3, 0.002, 0.008).finish(0.13)
 	return _clip(0.09).ring(0.0, [[_near(330.0), 0.5, 0.012], [_near(560.0), 0.18, 0.007]], 1.0, 0.003).noise(0.0, 0.02, 1400.0, 800.0, 0.15, 0.002, 0.005).finish(0.24)

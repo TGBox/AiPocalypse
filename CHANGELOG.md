@@ -1,8 +1,13 @@
 # Changelog
 
+## SemVer v0.201.0
+
+- 2026-12-28 (5cf5153): feat(skills): add lockpicking with a minigame, picks, a quirk and three perks
+
 ## SemVer v0.200.0
 
-- 2026-12-28 (08727c8): feat(finale): let Gary's patch weaken SPATZ and open a way to talk
+- 2026-12-28 (3275a5c): Merge pull request #13 from TGBox/feature/gary
+- 2026-12-28 (11720e8): feat(finale): let Gary's patch weaken SPATZ and open a way to talk
 
 ## SemVer v0.199.0
 

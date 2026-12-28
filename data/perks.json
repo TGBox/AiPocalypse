@@ -39,6 +39,11 @@
       "name": "Hang zur Schweinerei",
       "text": "Um dich herum sterben alle auffällig theatralisch. Sonst passiert nichts. Es reicht.",
       "effects": {"drama": 1}
+    },
+    "vorbelastet": {
+      "name": "Erblich vorbelastet",
+      "text": "Deine Mutter war Einbrecherin, dein Vater lag im Safe. Dein Gesicht hängt seit der Taufe in drei Revieren.",
+      "effects": {"skill:locks": 20, "lock_ease": 5, "skill:speech": -15}
     }
   },
   "perks": {
@@ -90,6 +95,23 @@
       "name": "Frankensteins Bastelkeller",
       "text": "Mechanik, Elektronik und Medizin +12. Es ist alles dasselbe, nur unterschiedlich feucht.",
       "effects": {"skill:mechanics": 12, "skill:electronics": 12, "skill:medicine": 12}
+    },
+    "schluesseldienst": {
+      "name": "Schlüsseldienst für Grüfte",
+      "text": "Schlossknacken +15. Bisher hat sich nur ein Bewohner beschwert, und der war selbst am meisten überrascht.",
+      "effects": {"skill:locks": 15}
+    },
+    "ruhig": {
+      "name": "Fremdes Feingefühl",
+      "text": "Dietriche halten doppelt so lange, und jedes Schloss hat mehr Spielraum. Deine ruhigen Hände gehörten vorher einer Uhrmacherin.",
+      "effects": {"pick_care": 100, "lock_ease": 7},
+      "if": ["skill:locks:40"]
+    },
+    "langfinger": {
+      "name": "Langfinger",
+      "text": "Taschendiebstahl +20 %. Du hast einen Finger mehr als andere. Er steckt noch in seinem Handschuh.",
+      "effects": {"pocket": 20},
+      "if": ["attribute:agility:5"]
     },
     "scharf": {
       "name": "Schützenverein",

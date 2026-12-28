@@ -303,6 +303,14 @@
     "grams": 40,
     "icon": "ammo"
   },
+  "dietrich": {
+    "name": "Dietrich",
+    "text": "Aus Haarnadeln gebogen. Die Vorbesitzerin hatte zum Schluss keine Haare mehr und fand das in Ordnung.",
+    "type": "misc",
+    "value": 4,
+    "grams": 5,
+    "icon": "pick"
+  },
   "akku": {
     "name": "Einheitsakku",
     "text": "Passt in alles, seit 2041. Auch in Herzschrittmacher. Daher stammt dieser.",

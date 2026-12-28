@@ -363,7 +363,7 @@ func _traits_page() -> Control:
 	var column: VBoxContainer = UiKit.column(8)
 	var note: Label = UiKit.wrapped(Language.t(TRAIT_HINT), 21, UiKit.PAPER)
 	var grid: GridContainer = GridContainer.new()
-	grid.columns = 4
+	grid.columns = 5
 	grid.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	grid.add_theme_constant_override("h_separation", 10)
 	grid.add_theme_constant_override("v_separation", 10)
@@ -381,7 +381,7 @@ func _trait_card(id: String, data: Dictionary, note: Label) -> Button:
 	var card: Button = UiKit.button("", func() -> void: _toggle(_choice["traits"], id, Rules.TRAIT_MAX))
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	card.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	card.custom_minimum_size = Vector2(200, 196)
+	card.custom_minimum_size = Vector2(170, 196)
 	_explain(card, note, "%s: %s" % [data["name"], data["text"]], Language.t(TRAIT_HINT))
 	var column: VBoxContainer = UiKit.column(2)
 	column.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 6)
@@ -395,7 +395,7 @@ func _trait_card(id: String, data: Dictionary, note: Label) -> Button:
 	name.add_theme_constant_override("line_spacing", -2)
 	column.add_child(name)
 	for line: Dictionary in Rules.effect_lines(data["effects"]):
-		column.add_child(UiKit.label(str(line["text"]), 19, ItemFacts.BETTER if line["good"] else ItemFacts.WORSE))
+		column.add_child(UiKit.label(str(line["text"]), 17, ItemFacts.BETTER if line["good"] else ItemFacts.WORSE))
 	for part: Node in column.get_children():
 		(part as Control).mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_watchers.append(func() -> void:

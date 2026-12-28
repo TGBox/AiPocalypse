@@ -89,7 +89,7 @@ static func create(choice: Dictionary) -> GameState:
 	}
 	state.items = {
 		"dienstpistole": 1, "besen": 1, "warnweste": 1, "muni_klammern": 24,
-		"wundspray": 3, "pfandbon": 25, "vesper": 1,
+		"wundspray": 3, "pfandbon": 25, "vesper": 1, "dietrich": 6,
 	}
 	state.weather_seed = randi()
 	state.hero["hp"] = state.max_hp()
