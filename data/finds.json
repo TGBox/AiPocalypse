@@ -145,7 +145,7 @@
     },
     {
       "id": "flinte",
-      "for": ["locker", "chest", "crate", "desk", "mailbox", "vending"],
+      "for": ["locker", "chest", "crate", "desk", "mailbox"],
       "if": ["level:2"],
       "art": "flinte",
       "text": "Unter einem Stapel gebügelter Taschentücher liegt eine Schrotflinte. Sie ist auch gebügelt. Am Abzug hängt ein Schildchen: „Für Besuch“.",
@@ -197,7 +197,7 @@
     },
     {
       "id": "handschrift",
-      "for": ["locker", "chest", "crate", "desk", "mailbox", "vending"],
+      "for": ["locker", "chest", "crate", "desk", "mailbox"],
       "art": "zettel2",
       "text": "Obenauf liegt ein Zettel in deiner Handschrift: „War schon hier. Hab dir was übrig gelassen. Geh NICHT nach links.“ Du warst noch nie hier. Du schaust nach links. Da ist nur eine Wand mit einem Fleck in deiner Größe.",
       "loot": {"wundspray": 2, "dietrich": 2, "muni_klammern": 10}
@@ -309,21 +309,21 @@
     },
     {
       "id": "zettel_platz",
-      "for": ["corpse", "locker", "chest", "crate", "desk", "mailbox", "vending"],
+      "for": ["corpse", "locker", "chest", "crate", "desk", "mailbox"],
       "art": "karte",
       "text": "Ein Zettel mit einem Kreuz: „Für schlechte Zeiten vergraben. Münsterplatz, im großen Blumenkübel ganz im Süden. PS: Falls die schlechten Zeiten schon da sind: Entschuldigung, ich war nicht schnell genug.“",
       "options": [{"text": "Einstecken und nachsehen.", "do": ["quest:schatz_platz:active"]}]
     },
     {
       "id": "zettel_muenster",
-      "for": ["corpse", "locker", "chest", "crate", "desk", "mailbox", "vending"],
+      "for": ["corpse", "locker", "chest", "crate", "desk", "mailbox"],
       "art": "karte",
       "text": "Eine Beichte auf Klopapier: „Ich habe es nicht ausgegeben. Es liegt im Münster, links hinter den Bänken, unter dem losen Stein. Vergib mir, denn ich weiß, wer ihn mir auf den Fuß gelegt hat.“",
       "options": [{"text": "Einstecken und nachsehen.", "do": ["quest:schatz_muenster:active"]}]
     },
     {
       "id": "zettel_neu_ulm",
-      "for": ["corpse", "locker", "chest", "crate", "desk", "mailbox", "vending"],
+      "for": ["corpse", "locker", "chest", "crate", "desk", "mailbox"],
       "art": "karte",
       "text": "Eine Quittung über ein Grab in Neu-Ulm, bezahlt bis 2170, auf den Namen „Leer“. Auf der Rückseite: „Nicht hineinlegen. Hineingreifen.“",
       "options": [{"text": "Einstecken und nachsehen.", "do": ["quest:schatz_neu_ulm:active"]}]

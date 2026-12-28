@@ -11,6 +11,18 @@
     "options": [
       {"text": "Und er bleibe gezogen.", "to": "gruss"},
       {"text": "Welcher Stecker?", "to": "stecker"},
+      {"text": "Im Donautal ist das Licht aus.", "if": ["werk_aus", "!ohm_werk"], "to": "werk_aus"},
+      {
+        "text": "Die Frühschicht hat Feierabend.",
+        "if": ["feierabend", "!ohm_werk"],
+        "do": ["flag:ohm_werk", "xp:40"],
+        "to": "feier"
+      },
+      {
+        "text": "Zeigen Sie mir den Weg zum Kabel.",
+        "if": ["werk_aus", "!stecker_weg", "!knoten_da"],
+        "to": "weg"
+      },
       {"text": "Ich brauche Ihr Siegel. Unter einen Totenschein.", "to": "siegel"}
     ]
   },
@@ -55,6 +67,18 @@
       {"text": "Wie hoch war Barcelona noch mal?", "to": "hoehe"},
       {"text": "Was, wenn es Jordi nicht mehr gäbe?", "to": "jordi_weg"},
       {"text": "Ich arbeite daran."},
+      {"text": "Im Donautal ist das Licht aus.", "if": ["werk_aus", "!ohm_werk"], "to": "werk_aus"},
+      {
+        "text": "Die Frühschicht hat Feierabend.",
+        "if": ["feierabend", "!ohm_werk"],
+        "do": ["flag:ohm_werk", "xp:40"],
+        "to": "feier"
+      },
+      {
+        "text": "Zeigen Sie mir den Weg zum Kabel.",
+        "if": ["werk_aus", "!stecker_weg", "!knoten_da"],
+        "to": "weg"
+      },
       {
         "text": "Delegat Jordi ist verschrottet. Kein Zeuge, kein Barcelona.",
         "if": ["jordi_tot", "!turm_fertig"],

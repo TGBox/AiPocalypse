@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.229.1
+
+- 2026-12-28 (2fef8d8): fix(dialogs): let Ohm and Schachtel listen even before the first favour
+
 ## SemVer v0.229.0
 
-- 2026-12-28 (0a17a59): feat(world): make the first finds worthwhile and later ones surprising
+- 2026-12-28 (d64fa38): feat(world): make the first finds worthwhile and later ones surprising
 
 ## SemVer v0.228.0
 

@@ -12,6 +12,17 @@
       {"text": "Ich brauche Ihr Zunftsiegel.", "to": "siegel"},
       {"text": "Was fischt man hier?", "to": "fischen"},
       {"text": "Wie kommt man unter das Stadthaus, ohne zu klingeln?", "if": ["!spur_fluss"], "to": "rohr"},
+      {"text": "Hier ist Grubers Stempel.", "if": ["item:zollstempel"], "to": "stempel"},
+      {
+        "text": "Bringt mich durch das Rohr zu SPATZ.",
+        "if": ["spur_fluss", "!zunft_fahrt", "!knoten_da", "!zoll_stempel"],
+        "to": "fahrt"
+      },
+      {
+        "text": "Bringt mich durch das Rohr zu SPATZ.",
+        "if": ["spur_fluss", "!zunft_fahrt", "!knoten_da", "zoll_stempel"],
+        "to": "los"
+      },
       {"text": "Dann bleibe ich stehen."}
     ]
   },
@@ -41,6 +52,17 @@
       {"text": "Tipps?", "to": "tipp"},
       {"text": "Zeigen Sie mir Ihre Ware.", "do": ["trade:schachtel"]},
       {"text": "Wie kommt man unter das Stadthaus, ohne zu klingeln?", "if": ["!spur_fluss"], "to": "rohr"},
+      {"text": "Hier ist Grubers Stempel.", "if": ["item:zollstempel"], "to": "stempel"},
+      {
+        "text": "Bringt mich durch das Rohr zu SPATZ.",
+        "if": ["spur_fluss", "!zunft_fahrt", "!knoten_da", "!zoll_stempel"],
+        "to": "fahrt"
+      },
+      {
+        "text": "Bringt mich durch das Rohr zu SPATZ.",
+        "if": ["spur_fluss", "!zunft_fahrt", "!knoten_da", "zoll_stempel"],
+        "to": "los"
+      },
       {"text": "Bin schon unterwegs."}
     ]
   },
@@ -70,7 +92,7 @@
         "if": ["!quest:zoll:done", "!item:zollstempel"],
         "to": "zoll"
       },
-      {"text": "Hier ist Grubers Stempel.", "if": ["item:zollstempel", "quest:zoll:active"], "to": "stempel"},
+      {"text": "Hier ist Grubers Stempel.", "if": ["item:zollstempel"], "to": "stempel"},
       {"text": "Ich hätte gern etwas gegen Welse.", "if": ["rep:zunft:35", "!harpune_da"], "to": "harpune"},
       {
         "text": "Ich möchte mich mit der Zunft vertragen.",
