@@ -62,6 +62,8 @@ Im Kampf hat jede Figur Aktionspunkte (AP) für Schritte, Angriffe und Gegenstä
 
 ### Was es sonst noch gibt
 
+- **Eigene Figur:** Über 20 Merkmale vom Glasauge bis zum Nudelsieb, mit Vorschau. Acht Marotten mit Bild, jede hilft und schadet.
+- **Breite Bildschirme:** Auf Ultrawide-Monitoren (21:9 und breiter) wächst das Bild zur Seite, und der Rucksack bleibt rechts dauerhaft offen.
 - **Hauptmission:** Sieben Kapitel, vom Totenschein der Burg bis zu einem Anruf, auf den SPATZ seit 77 Jahren wartet. Das Notizbuch zeigt Kapitel und nächsten Schritt.
 - **Umland:** Vom Stadtrand führt eine zweite Karte nach Neu-Ulm, ins Blautal, ins Donautal, zum Kloster Wiblingen, zum Sender Ermingen, zur Klinik am Eselsberg und in den Tiergarten. Unbekanntes Land ist schwarz, bis man dort war.
 - **Gruppen:** Vier Gruppen merken sich, wem du hilfst. Freunde öffnen Türen und geben Rabatt, Feinde schießen.
@@ -69,7 +71,7 @@ Im Kampf hat jede Figur Aktionspunkte (AP) für Schritte, Angriffe und Gegenstä
 - **Schwierigkeit:** Drei Stufen, jederzeit im Menü umstellbar.
 - **Tag, Nacht und Wetter:** Nachts und bei Nebel treffen ferne Schüsse schlechter, dafür sieht man dich später. Laternen helfen. Bei Gewitter sucht sich der Blitz Metall.
 
-Der `ScreenModeController` merkt sich beim Wechsel in den Vollbildmodus automatisch die vorherige Fenstergröße (Standard: `1280x720`) und Position und stellt diese beim Zurückwechseln sauber wieder her.
+Der `ScreenModeController` merkt sich beim Wechsel in den Vollbildmodus automatisch die vorherige Fenstergröße (Standard: `1280x720`) und Position und stellt diese beim Zurückwechseln sauber wieder her. Ist das Fenster breiter als 16:9, zeigt er mehr Bild statt schwarzer Balken. Auf Ultrawide-Monitoren startet das Fenster schon im Format des Bildschirms.
 
 ---
 
