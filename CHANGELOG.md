@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.218.0
+
+- 2026-12-28 (46480fb): feat(portrait): draw every find that ends up in the chronicle
+
 ## SemVer v0.217.0
 
-- 2026-12-28 (1c07ebd): feat(portrait): draw every encounter on the road
+- 2026-12-28 (f4af823): feat(portrait): draw every encounter on the road
 
 ## SemVer v0.216.0
 
