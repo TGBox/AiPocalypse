@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.202.0
+
+- 2026-12-28 (6634dbd): feat(law): add owners, fines and what people carry in their pockets
+
 ## SemVer v0.201.0
 
-- 2026-12-28 (5cf5153): feat(skills): add lockpicking with a minigame, picks, a quirk and three perks
+- 2026-12-28 (b548946): feat(skills): add lockpicking with a minigame, picks, a quirk and three perks
 
 ## SemVer v0.200.0
 

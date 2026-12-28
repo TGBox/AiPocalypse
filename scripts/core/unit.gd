@@ -21,6 +21,12 @@ var is_machine: bool = false
 var is_guest: bool = false
 ## Never dies and cannot be attacked. Gets knocked out at worst and stands up after the fight.
 var is_spared: bool = false
+## Comes running when somebody is attacked or robbed.
+var is_guard: bool = false
+## Nobody presses charges for them.
+var is_outlaw: bool = false
+## Animals and the like, who see everything and tell nothing.
+var is_mute: bool = false
 var cell: Vector2i = Vector2i.ZERO
 var home: Vector2i = Vector2i.ZERO
 var facing: int = 0
@@ -75,6 +81,9 @@ static func from_type(unit_type: String) -> Unit:
 	unit.faction = data.get("faction", "")
 	unit.is_machine = data.get("machine", false)
 	unit.is_spared = data.get("spared", false)
+	unit.is_guard = data.get("guard", false)
+	unit.is_outlaw = data.get("outlaw", false)
+	unit.is_mute = data.get("mute", false)
 	unit.look = data.get("look", {})
 	unit.barks = data.get("barks", [])
 	unit.max_hp = int(data.get("hp", 25))

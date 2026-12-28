@@ -31,6 +31,25 @@
     {"from": 14, "title": "Darf auf jede Beerdigung"},
     {"from": 26, "title": "Lebende Legende. Lebend!"}
   ],
+  "alarm": {
+    "help": [
+      "Weg von {t}!",
+      "Dich leg ich daneben!",
+      "Jetzt reicht’s! Die Leichen reichen auch!",
+      "Das war {t}! Das wird jetzt persönlich!"
+    ],
+    "flee": [
+      "Mörder! Hilfe! Und zwar in dieser Reihenfolge!",
+      "Ich habe nichts gesehen! Ich sehe es nur immer noch!",
+      "Nicht mich! Ich schmecke nicht!",
+      "Das erzähle ich allen!"
+    ],
+    "known": "{area} weiß jetzt jeder, was du getan hast. Und zeigt die Stelle her.",
+    "known_murder": "{area} weiß jetzt jeder, wen du getötet hast. Es wird schon gesammelt, für den Kranz und für dich.",
+    "unknown": "Niemand hat es gesehen. Niemand, der noch etwas sagen könnte.",
+    "found": "Während du weg warst, wurde jemand gefunden: {t}. Man rätselt, wer so etwas tut. Man fragt sogar dich.",
+    "surrender": "Du lässt die Waffe sinken. Die anderen auch, aber langsamer und mit mehr Zähnen."
+  },
   "combat": {
     "hit": [
       "{a} trifft {t} mit {w}: {d} Schaden.",

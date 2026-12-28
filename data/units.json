@@ -49,6 +49,7 @@
   },
   "kerstin": {
     "name": "Kerstin",
+    "guard": true,
     "hp": 42,
     "ap": 8,
     "skill": 60,
@@ -345,6 +346,7 @@
   },
   "blaese": {
     "name": "Metzgermeister Bläse",
+    "outlaw": true,
     "hp": 48,
     "ap": 8,
     "skill": 64,
@@ -370,6 +372,7 @@
   },
   "metzger": {
     "name": "Innungsgeselle",
+    "outlaw": true,
     "hp": 27,
     "ap": 7,
     "skill": 42,
@@ -392,6 +395,7 @@
   },
   "metzger_gewehr": {
     "name": "Innungsgesellin",
+    "outlaw": true,
     "hp": 28,
     "ap": 7,
     "skill": 46,
@@ -429,6 +433,7 @@
   },
   "rau": {
     "name": "Hauptwachtmeisterin Rau",
+    "guard": true,
     "hp": 44,
     "ap": 7,
     "skill": 58,
@@ -457,6 +462,7 @@
   },
   "zwerger": {
     "name": "Frau Zwerger",
+    "guard": true,
     "hp": 34,
     "ap": 7,
     "skill": 45,
@@ -482,6 +488,7 @@
   },
   "rosi": {
     "name": "Rabatt-Rosi",
+    "outlaw": true,
     "hp": 36,
     "ap": 7,
     "skill": 50,
@@ -574,6 +581,7 @@
   },
   "aussendienst": {
     "name": "Abholdienst",
+    "outlaw": true,
     "hp": 32,
     "ap": 8,
     "skill": 52,
@@ -608,6 +616,7 @@
   },
   "pluenderer": {
     "name": "Plünderer",
+    "outlaw": true,
     "hp": 28,
     "ap": 7,
     "skill": 44,
@@ -633,6 +642,7 @@
   },
   "pluenderin": {
     "name": "Plünderin",
+    "outlaw": true,
     "hp": 30,
     "ap": 8,
     "skill": 46,
@@ -656,6 +666,7 @@
   },
   "spatz": {
     "name": "SPATZ, Prunkgehäuse",
+    "outlaw": true,
     "hp": 89,
     "ap": 10,
     "skill": 61,
@@ -1313,6 +1324,7 @@
   },
   "gruber": {
     "name": "Zollhauptmann Gruber",
+    "guard": true,
     "hp": 44,
     "ap": 7,
     "skill": 60,
@@ -1361,6 +1373,7 @@
   },
   "zoellner": {
     "name": "Zöllner",
+    "guard": true,
     "hp": 34,
     "ap": 7,
     "skill": 50,
@@ -1385,6 +1398,7 @@
   },
   "zoellnerin": {
     "name": "Zöllnerin",
+    "guard": true,
     "hp": 32,
     "ap": 8,
     "skill": 52,
@@ -1412,6 +1426,7 @@
   },
   "hilde": {
     "name": "Oma Hilde",
+    "guard": true,
     "hp": 30,
     "ap": 7,
     "skill": 66,
@@ -1495,6 +1510,7 @@
   },
   "eberhard": {
     "name": "Eberhard",
+    "outlaw": true,
     "hp": 62,
     "ap": 8,
     "skill": 54,
@@ -1509,6 +1525,8 @@
   },
   "keiler": {
     "name": "Albkeiler",
+    "mute": true,
+    "outlaw": true,
     "hp": 36,
     "ap": 8,
     "skill": 50,
@@ -1602,6 +1620,7 @@
   },
   "werkschutz": {
     "name": "Werkschutz",
+    "guard": true,
     "hp": 36,
     "ap": 8,
     "skill": 54,
@@ -1672,6 +1691,7 @@
   },
   "steckerwache": {
     "name": "Steckerzieher-Wache",
+    "guard": true,
     "hp": 36,
     "ap": 7,
     "skill": 50,
@@ -1694,6 +1714,7 @@
   },
   "zunftwache": {
     "name": "Zunftwache",
+    "guard": true,
     "hp": 36,
     "ap": 7,
     "skill": 52,
@@ -1719,6 +1740,7 @@
   },
   "kranzwerfer": {
     "name": "Kranzwerfer",
+    "outlaw": true,
     "hp": 50,
     "ap": 7,
     "skill": 52,
@@ -1734,6 +1756,7 @@
   },
   "sprecher": {
     "name": "Der Sprecher",
+    "outlaw": true,
     "hp": 70,
     "ap": 8,
     "skill": 58,
@@ -1970,6 +1993,7 @@
   },
   "leitstelle": {
     "name": "Die Leitstelle",
+    "outlaw": true,
     "hp": 85,
     "ap": 8,
     "skill": 60,
@@ -2008,6 +2032,7 @@
   },
   "waerter": {
     "name": "Der Wärter",
+    "guard": true,
     "hp": 58,
     "ap": 7,
     "skill": 50,
@@ -2066,6 +2091,7 @@
   },
   "pinguin": {
     "name": "Pinguin",
+    "mute": true,
     "hp": 9,
     "ap": 8,
     "skill": 20,
@@ -2202,6 +2228,8 @@
   },
   "alligator": {
     "name": "Alligator",
+    "mute": true,
+    "outlaw": true,
     "hp": 80,
     "ap": 8,
     "skill": 52,

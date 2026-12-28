@@ -670,5 +670,15 @@
   "Kein Dietrich mehr. Händler haben welche, und Tote tragen oft Haarnadeln.": "No picks left. Traders sell them, and dead people often wear hairpins.",
   "Ein Stift gibt nach. Der nächste ist enger.": "One pin gives way. The next one is tighter.",
   "Abgebrochen. Das Stück bleibt im Schloss, bei den anderen.": "Snapped. The piece stays in the lock, with the others.",
-  "Offen.": "Open."
+  "Offen.": "Open.",
+  "Taschen von %s": "%s’s pockets",
+  "Ein Griff je Klick. Schleichen hilft, Zuschauer nicht. Schweres und Teures wird schneller vermisst.": "One grab per click. Sneaking helps, an audience doesn’t. Heavy and precious things are missed sooner.",
+  "Nur noch Fussel und ein Zahn. Der Zahn gehört jemand anderem.": "Nothing left but fluff and a tooth. The tooth belongs to somebody else.",
+  "gehört %s": "belongs to %s",
+  ", %s schaut her": ", %s is watching",
+  "Gehört %s. Gerade schaut niemand her.": "Belongs to %s. Nobody is looking right now.",
+  "%s schreibt keine Anzeige.": "%s will not be pressing charges.",
+  " (verschlossen)": " (locked)",
+  "Bestehlen": "Pickpocket",
+  "%s ist offen.": "%s is open."
 }
