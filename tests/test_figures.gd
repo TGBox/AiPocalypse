@@ -1,0 +1,82 @@
+extends RefCounted
+
+## The solid figures: every look and every creature can be built, and nothing is too large for the shader.
+
+
+func _check(model: FigureModel) -> bool:
+	return model.count > 0 and model.count < FigureModel.MAX_SHAPES and model.data.size() == model.count * FigureModel.ROWS
+
+
+func test_every_look_can_be_built() -> bool:
+	for row: Dictionary in Appearance.rows():
+		for value: Variant in Appearance.values(row):
+			var look: Dictionary = Appearance.default_look()
+			look[row["key"]] = value
+			if not _check(PersonModel.build(look, "rifle", {}, true)):
+				return false
+	return true
+
+
+func test_every_unit_has_a_model_for_every_movement() -> bool:
+	var types: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/units.json"))
+	for id: String in types:
+		var look: Dictionary = types[id]["look"]
+		if look["kind"] != "person" and not CreatureModel.KINDS.has(look["kind"]):
+			return false
+		for what: String in ["idle0", "walk3", "strike1", "strike2", "ready", "wave1", "fall3", "down", "part6"]:
+			if not _check(UnitView.build_model(look, "sword", what, false, true)):
+				return false
+		if not _check(Portrait.build_model(look, "talk2")) or not _check(Portrait.build_model(look, "blink")):
+			return false
+	return true
+
+
+func test_every_weapon_can_be_held() -> bool:
+	var look: Dictionary = Appearance.default_look()
+	var bare: int = PersonModel.build(look, "fist").count
+	for icon: String in PersonModel.FIREARMS + PersonModel.POLES + ["cleaver", "press", "book"]:
+		if PersonModel.build(look, icon).count <= bare:
+			return false
+	return true
+
+
+func test_pieces_come_to_rest_on_the_ground() -> bool:
+	var model: FigureModel = UnitView.build_model(Appearance.default_look(), "fist", "part6", false, false)
+	for i: int in model.count:
+		var kind: int = roundi(model.data[i * FigureModel.ROWS].w)
+		if kind == FigureModel.Shape.BALL and model.data[i * FigureModel.ROWS].y > 12.0:
+			return false
+	return true
+
+
+func test_figures_turn_with_the_camera() -> bool:
+	var unit: Unit = Unit.new()
+	unit.look = Appearance.default_look()
+	var view: UnitView = UnitView.create(unit)
+	var before: float = view.yaw()
+	HexGrid.turn = 2
+	var after: float = view.yaw()
+	HexGrid.turn = 0
+	view.free()
+	return is_equal_approx(absf(angle_difference(before, after)), PI)
+
+
+func test_movements_follow_each_other() -> bool:
+	var unit: Unit = Unit.new()
+	unit.look = Appearance.default_look()
+	var view: UnitView = UnitView.create(unit)
+	var seen: Array[String] = [view.movement()]
+	view.walking = true
+	seen.append(view.movement())
+	view.strike = 1.0
+	seen.append(view.movement())
+	view.fallen = 1.0
+	seen.append(view.movement())
+	view.torn = true
+	seen.append(view.movement())
+	view.free()
+	return seen[0].begins_with("idle") and seen[1].begins_with("walk") and seen.slice(2) == ["strike1", "fall3", "part6"]
+
+
+func test_nothing_is_photographed_without_a_screen() -> bool:
+	return DisplayServer.get_name() != "headless" or FigureStudio.idle() and FigureStudio.picture("x", Callable(), 0.0, 1.0, Vector2i.ONE, Vector2i.ZERO) == null
