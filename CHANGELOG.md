@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.186.0
+
+- 2026-12-28 (e53a5fb): feat(figures): build every person as a solid model
+
 ## SemVer v0.185.0
 
-- 2026-12-28 (f928a60): feat(figures): add a shader that photographs soft solid models
+- 2026-12-28 (b1e3d9a): feat(figures): add a shader that photographs soft solid models
 
 ## SemVer v0.184.0
 
