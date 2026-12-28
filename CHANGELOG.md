@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.239.0
+
+- 2026-12-28 (1070af2): feat(items): add the three missing parts of the lion-man and well-aged mammoth
+
 ## SemVer v0.238.0
 
-- 2026-12-28 (92e7eeb): feat(maps): put a signpost to the cave in Altheim
+- 2026-12-28 (9149f51): feat(maps): put a signpost to the cave in Altheim
 
 ## SemVer v0.237.1
 

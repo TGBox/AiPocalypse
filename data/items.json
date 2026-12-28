@@ -1215,5 +1215,59 @@
     "value": 2,
     "grams": 30,
     "icon": "pick"
+  },
+  "loewe_ohr": {
+    "name": "Ohr aus Elfenbein",
+    "text": "Ein Löwenohr, vierzigtausend Jahre alt. Im Museum lag es unter „Gebäck, ungenießbar“. Es hört noch zu.",
+    "type": "misc",
+    "value": 60,
+    "grams": 30,
+    "icon": "ivory"
+  },
+  "loewe_arm": {
+    "name": "Arm aus Elfenbein",
+    "text": "Mit sieben Kerben. Die Universität hat elf Doktorarbeiten darüber geschrieben. Keine erwähnt, dass es ein Arm ist.",
+    "type": "misc",
+    "value": 60,
+    "grams": 70,
+    "icon": "ivory"
+  },
+  "faustkeil": {
+    "name": "Faustkeil, Modell 1",
+    "text": "Seit vierzigtausend Jahren ohne Update. Startet sofort.",
+    "type": "weapon",
+    "kind": "melee",
+    "min": 7,
+    "max": 14,
+    "ap": 3,
+    "range": 1,
+    "value": 130,
+    "grams": 1100,
+    "icon": "flint",
+    "crit": 16,
+    "sound": "punch"
+  },
+  "baerenfell": {
+    "name": "Bärenfell mit Bärenresten",
+    "text": "Warm, schwer und noch leicht beleidigt. Drohnen halten dich darin für Landschaft.",
+    "type": "armor",
+    "value": 210,
+    "grams": 5200,
+    "icon": "vest",
+    "block": 3,
+    "absorb": 24,
+    "evasion": 3,
+    "look": "coat"
+  },
+  "rohes_mammut": {
+    "name": "Mammut, gut abgehangen",
+    "text": "Aus dem Eis, Jahrgang unbekannt. Schmeckt nach Teppich und nach Anfang.",
+    "type": "aid",
+    "value": 18,
+    "grams": 600,
+    "icon": "sausage",
+    "heal": 20,
+    "food": true,
+    "used": "Du kaust. Du kaust weiter. Irgendwann kaut es zurück."
   }
 }
