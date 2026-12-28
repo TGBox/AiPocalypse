@@ -13,6 +13,7 @@ Ulm, 2148. Die KI SPATZ sollte das Leiden verringern und hat festgestellt, dass 
 - **Dimension:** 2D, isometrisch auf einem Hexraster
 - **Renderer:** Forward+ (Desktop Vulkan / D3D12 / Metal)
 - **Bild und Ton:** vollständig im Code gezeichnet und erzeugt, keine Binär-Assets außer zwei Schriften
+- **Sprachen:** Deutsch und Englisch, umschaltbar auf dem Startbildschirm und im Menü
 - **Tests:** Eingebauter Headless-SceneTree-Testrunner (`tests/run_tests.gd`)
 
 ---
@@ -58,7 +59,7 @@ godot --path .
 | `Tab` | Im Kampf den nächsten Gegner zeigen |
 | `Enter` | Zug beenden |
 | `1` bis `9` | Antwort im Gespräch |
-| `Esc` | Menü mit Speichern, Laden und Lautstärke |
+| `Esc` | Menü mit Speichern, Laden, Lautstärke und Sprache |
 | `F1` | Steuerung auf einer Seite |
 | `F6` / `F7` | Schnellspeichern / Schnellladen |
 | `F9` | Leistung protokollieren, noch einmal `F9` beendet die Aufzeichnung (auch im Menü) |
@@ -90,6 +91,7 @@ AiPocalypse/
 │   └── materials/                # Shader für das alte 256-Farben-Bild
 ├── data/                         # Der ganze Inhalt als JSON
 │   ├── dialogs/                  # Ein Gespräch pro Datei
+│   ├── en/                       # Englische Übersetzung, eine Tabelle pro Bereich
 │   ├── maps/                     # Karten als Zeichenraster mit Objekten und Figuren
 │   └── *.json                    # Gegenstände, Figuren, Aufgaben, Läden, Stadtplan, Texte
 ├── scenes/
@@ -111,6 +113,18 @@ AiPocalypse/
 - **Musik:** `data/music.json` enthält Noten (`A4 1.5` ist ein Ton mit anderthalb Schlägen, `-` eine Pause), `scripts/core/composer.gd` spielt sie auf erfundenen Instrumenten.
 - **Aussehen:** `look` in `data/units.json` bestimmt Frisur, Hut, Kleidung und Körperbau, `scripts/world/person_model.gd` baut danach ein räumliches Modell. `scripts/world/figure_studio.gd` fotografiert es für die Karte und für das Porträt.
 - `tests/test_content.gd` findet tote Verweise, unbekannte Gegenstände und Gespräche ohne Ausgang.
+
+### Texte und Sprachen
+
+Alle Texte entstehen auf Deutsch, im Code und in `data/`. Der deutsche Text ist zugleich der Schlüssel zur Übersetzung: `data/en/*.json` enthält Paare wie `"Schließen": "Close"`.
+
+- **Neuer Text im Code:** in `Language.t("…")` einpacken und in `data/en/code.json` übersetzen. Konstanten bleiben deutsch und werden dort eingepackt, wo sie angezeigt werden.
+- **Neuer Text in `data/`:** in der Tabelle des Bereichs übersetzen, zum Beispiel `data/en/dialogs.json` für Gespräche. `Content` tauscht die Texte beim Laden aus.
+- **Geänderter Text:** auch den Schlüssel in der Tabelle anpassen, sonst bleibt der Text im englischen Spiel deutsch.
+- **Doppelte Bedeutung:** eine Notiz hinter einen Strich setzen, etwa `Language.t("Laden|Waffe")`. Angezeigt wird sie nie.
+- `tests/test_language.gd` nennt jeden Text ohne Übersetzung und jeden verlorenen Platzhalter.
+
+Beim ersten Start entscheidet die Sprache des Betriebssystems, danach die eigene Wahl.
 
 ---
 

@@ -2,7 +2,8 @@
 
 ## SemVer v0.196.0
 
-- 2026-12-28 (82181c5): test(language): find missing translations, lost placeholders and translated ids
+- 2026-12-28 (600c88b): docs: describe both languages and how to add texts
+- 2026-12-28 (8a2ed12): test(language): find missing translations, lost placeholders and translated ids
 - 2026-12-28 (bcebb92): feat(ui): switch between German and English on the title screen and in the menu
 
 ## SemVer v0.195.0
