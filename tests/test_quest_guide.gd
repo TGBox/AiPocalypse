@@ -123,3 +123,24 @@ func test_chapters_of_the_main_quest_follow_the_story() -> bool:
 	state.flags["finale"] = true
 	var last: Dictionary = QuestGuide.chapter(state, GameState.MAIN_QUEST)
 	return first["number"] == 1 and last["number"] == last["count"] and QuestGuide.chapter(state, "hand").is_empty()
+
+
+func test_progress_grows_from_nothing_to_everything() -> bool:
+	for id: String in Content.load_file("quests"):
+		var state: GameState = _state()
+		state.set_quest(id, "active")
+		var early: Vector2i = QuestGuide.progress(state, id)
+		if early.x >= early.y:
+			print("  finished too early: ", id, " ", early)
+			return false
+		state.quests[id] = "done"
+		var late: Vector2i = QuestGuide.progress(state, id)
+		if late.x != late.y:
+			print("  never finished: ", id, " ", late)
+			return false
+	return true
+
+
+func test_place_names_where_the_quest_goes_on() -> bool:
+	var state: GameState = _state()
+	return QuestGuide.place_of(state, "wasser") == Content.map("burg")["name"] and QuestGuide.place_of(state, "dackel") == ""

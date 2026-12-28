@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.175.0
+
+- 2026-12-28 (d4818ea): feat(quests): Fortschritt und Ort jeder Mission berechnet
+
 ## SemVer v0.174.0
 
-- 2026-12-28 (6941b83): test: Flache WÃ¤nde geprÃ¼ft
+- 2026-12-28 (f13e01f): test: Flache WÃ¤nde geprÃ¼ft
 - 2026-12-28 (bde483e): feat(ui): WÃ¤nde als Knopf in der Leiste und als Einstellung im MenÃ¼
 
 ## SemVer v0.173.0
