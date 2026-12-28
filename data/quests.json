@@ -3,7 +3,7 @@
     "title": "Wer hier tot ist",
     "notes": [
       {
-        "text": "SPATZ hat die ganze Wilhelmsburg für tot erklärt und das Wasser abgestellt, denn Tote trinken nicht. Der Totenschein liegt im Rathaus beim Leichenbeschauer. Hol ihn, bevor er stimmt."
+        "text": "SPATZ hat die ganze Wilhelmsburg für tot erklärt und das Wasser abgestellt, denn Tote trinken nicht. Er sitzt tief unter dem Stadthaus. Wie du zu ihm kommst, ist deine Sache. Der offizielle Weg fängt mit eurem Totenschein im Rathaus an."
       },
       {
         "if": ["item:antrag"],
@@ -45,6 +45,10 @@
         "if": ["leitung_frei"],
         "text": "SPATZ ist drangegangen. Er möchte das nicht am Telefon besprechen. Der Aufzug im Stadthaus fährt wieder."
       },
+      {
+        "if": ["knoten_da"],
+        "text": "Du bist unten. SPATZ sitzt in der letzten Halle. Man kann mit ihm reden, ihn abschalten oder ihn etwas fragen, woran er seit siebenundsiebzig Jahren nicht gedacht hat."
+      },
       {"if": ["finale"], "text": "Es ist entschieden. Geh nach Hause, auf die Wilhelmsburg."}
     ],
     "steps": [
@@ -68,7 +72,8 @@
             "if": ["broesele_tot"],
             "text": "Durchsuch im Rathaus den toten Leichenbeschauer Brösele nach dem Totenschein der Burg."
           }
-        ]
+        ],
+        "lead": "dienst"
       },
       {
         "text": "Besorg das Siegel des Münsters bei Turmmeisterin Ohm.",
@@ -77,10 +82,16 @@
         "sub": "turm",
         "variants": [
           {
+            "if": ["sicherung_zurueck", "!eisele_tot"],
+            "text": "Ohm redet nicht mehr mit dir. Frag Schichtleiterin Eisele im Werk Donautal, ob sie zufällig ein Siegel vom Münster hat.",
+            "at": {"map": "donautal", "unit": "eisele"}
+          },
+          {
             "if": ["ohm_tot"],
             "text": "Nimm der toten Turmmeisterin Ohm im Münster das Siegel ab. Sie braucht keins mehr."
           }
-        ]
+        ],
+        "lead": "dienst"
       },
       {
         "text": "Besorg das Zunftsiegel bei Zunftmeisterin Schachtel im Fischerviertel.",
@@ -89,14 +100,20 @@
         "sub": "innung",
         "variants": [
           {
+            "if": ["zoll_verraten", "!gruber_tot"],
+            "text": "Schachtel hat für dich keinen Stuhl mehr. Lass dir das Zunftsiegel von Zollhauptmann Gruber in Neu-Ulm geben. Er hat es beschlagnahmt.",
+            "at": {"map": "neu_ulm", "unit": "gruber"}
+          },
+          {
             "if": ["schachtel_tot"],
             "text": "Nimm der toten Zunftmeisterin Schachtel im Fischerviertel das Siegel ab. Sie hält es noch ziemlich fest."
           }
-        ]
+        ],
+        "lead": "dienst"
       },
       {
         "text": "Bring Totenschein und beide Siegel zu Brösele ins Rathaus.",
-        "done": "item:bescheinigung|item:bescheinigung|heidrun_ok|finale|anschluss_tot",
+        "done": "item:bescheinigung|heidrun_ok|finale|anschluss_tot",
         "at": {"map": "rathaus", "unit": "broesele"},
         "variants": [
           {
@@ -104,27 +121,31 @@
             "text": "Drück am Stempelkarussell im Rathaus selbst den Stempel „Lebt noch“.",
             "at": {"map": "rathaus", "object": "stempelkissen"}
           }
-        ]
+        ],
+        "lead": "dienst"
       },
       {
         "text": "Zeig den widerrufenen Totenschein HEIDRUN am Empfang im Stadthaus.",
         "done": "heidrun_ok|heidrun_tot|anschluss_tot|finale",
-        "at": {"map": "stadthaus", "unit": "heidrun"}
+        "at": {"map": "stadthaus", "unit": "heidrun"},
+        "lead": "dienst"
       },
       {
         "text": "Such bei HEIDRUN im Stadthaus den Aufzug zum Knoten 12.",
-        "done": "anschluss_tot|leitung_frei|aufzug_schacht|finale|spatz_tot",
-        "at": {"map": "stadthaus", "object": "aufzug"}
+        "done": "anschluss_tot|leitung_frei|finale|spatz_tot",
+        "at": {"map": "stadthaus", "object": "aufzug"},
+        "lead": "dienst"
       },
       {
         "text": "Geh nach Neu-Ulm zur Softwarefirma Data-AL und such Webbi im Serverraum.",
-        "done": "webbi_frei|leitung_frei|aufzug_schacht|finale|spatz_tot",
+        "done": "webbi_frei|leitung_frei|finale|spatz_tot",
         "at": {"map": "data_al", "unit": "webbi"},
-        "sub": "anschluss"
+        "sub": "anschluss",
+        "lead": "dienst"
       },
       {
         "text": "Besorg im Kloster Wiblingen die Durchwahl von SPATZ.",
-        "done": "item:durchwahl|leitung_frei|aufzug_schacht|finale|spatz_tot",
+        "done": "item:durchwahl|leitung_frei|finale|spatz_tot",
         "at": {"map": "wiblingen", "unit": "walburga"},
         "sub": "durchwahl",
         "variants": [
@@ -138,32 +159,105 @@
             "text": "Durchsuch den toten Bruder Anselm in der Gruft von Wiblingen nach der Durchwahl von SPATZ.",
             "at": {"map": "gruft", "unit": "anselm"}
           }
-        ]
+        ],
+        "lead": "dienst"
       },
       {
         "text": "Bring am Sender Ermingen den Funkmast frei.",
-        "done": "sender_frei|leitung_frei|aufzug_schacht|finale|spatz_tot",
+        "done": "sender_frei|leitung_frei|finale|spatz_tot",
         "at": {"map": "sender", "unit": "leitstelle"},
-        "sub": "sender"
+        "sub": "sender",
+        "lead": "dienst"
       },
       {
         "text": "Setz dich im Studio am Sender Ermingen ans Sendepult und hör, wer noch da ist.",
-        "done": "klinik_ruf|halm_wach|leitung_frei|aufzug_schacht|finale|spatz_tot",
-        "at": {"map": "sender", "object": "pult"}
+        "done": "klinik_ruf|halm_wach|leitung_frei|finale|spatz_tot",
+        "at": {"map": "sender", "object": "pult"},
+        "lead": "dienst"
       },
       {
         "text": "Weck in der Klinik am Eselsberg den Mann ohne Schuhe.",
-        "done": "halm_wach|leitung_frei|aufzug_schacht|finale|spatz_tot",
+        "done": "halm_wach|leitung_frei|finale|spatz_tot",
         "at": {"map": "klinik", "object": "bett_halm"},
-        "sub": "vierzehnter"
+        "sub": "vierzehnter",
+        "lead": "dienst"
       },
       {
         "text": "Ruf SPATZ an, vom Sendepult in Ermingen aus.",
-        "done": "leitung_frei|aufzug_schacht|finale|spatz_tot",
-        "at": {"map": "sender", "object": "pult"}
+        "done": "leitung_frei|finale|spatz_tot",
+        "at": {"map": "sender", "object": "pult"},
+        "lead": "dienst"
       },
       {
-        "text": "Fahr mit dem Aufzug hinter HEIDRUN zum Knoten 12. SPATZ wartet auf dich.",
+        "text": "Besorg ein Seil. Pfand-Paule auf dem Münsterplatz verkauft eins, Schachtel im Fischerviertel auch. Wer schwindelfrei ist und Mechanik kann, spart es sich.",
+        "done": "item:seil|skill:mechanics:65|aufzug_schacht",
+        "lead": "schacht",
+        "at": {"map": "platz", "unit": "paule"},
+        "variants": [
+          {
+            "if": ["paule_tot"],
+            "text": "Nimm dem toten Pfand-Paule das Seil ab. Er hätte dir noch einen guten Preis gemacht."
+          }
+        ]
+      },
+      {
+        "text": "Komm im Stadthaus zum Aufzug: durch die Schleuse neben HEIDRUN, oder über das Treppenhaus aufs Dach und durch den Lüftungskanal. Dann den Schacht hinunter.",
+        "done": "aufzug_schacht",
+        "lead": "schacht",
+        "at": {"map": "stadthaus", "object": "aufzug"}
+      },
+      {
+        "text": "Such im Werk Donautal das Depot des Abholdienstes. Dort steht ein offener Sarg auf Schienen, der noch niemanden hat.",
+        "done": "geliefert",
+        "lead": "sarg",
+        "at": {"map": "donautal", "object": "versandsarg"}
+      },
+      {
+        "text": "Heb im Münster die Bodenplatte neben dem leeren Sockel an. Oder leg im Werk Donautal den Hauptschalter um, dann zeigt dir Ohm den Weg selbst.",
+        "done": "stecker_weg|platte_offen|gruft_unten",
+        "lead": "gruft",
+        "at": {"map": "muenster", "object": "bodenplatte"},
+        "variants": [
+          {
+            "if": ["werk_aus", "!ohm_tot"],
+            "text": "Sag Turmmeisterin Ohm im Münster, dass im Donautal das Licht aus ist. Sie zeigt dir den Weg hinunter.",
+            "at": {"map": "muenster", "unit": "ohm"}
+          }
+        ]
+      },
+      {
+        "text": "Steig unter der Bodenplatte im Münster in den Gang hinunter.",
+        "done": "gruft_unten",
+        "lead": "gruft",
+        "at": {"map": "muenster", "object": "bodenplatte"}
+      },
+      {
+        "text": "Hol Grubers Zollstempel aus dem Zollhaus in Neu-Ulm und bring ihn Zunftmeisterin Schachtel, dann fährt sie dich. Oder tauch am Steg im Fischerviertel selbst in das Rohr.",
+        "done": "zunft_fahrt|fluss_unten",
+        "lead": "fluss",
+        "at": {"map": "fischer", "unit": "schachtel"},
+        "variants": [
+          {
+            "if": ["schachtel_tot"],
+            "text": "Schachtel fährt niemanden mehr. Tauch am Steg im Fischerviertel selbst in das Rohr.",
+            "at": {"map": "fischer", "object": "boot"}
+          }
+        ]
+      },
+      {
+        "text": "Steig am Steg im Fischerviertel in das Boot.",
+        "done": "fluss_unten",
+        "lead": "fluss",
+        "at": {"map": "fischer", "object": "boot"}
+      },
+      {
+        "text": "Bring Zollhauptmann Gruber in Neu-Ulm das Fahrtenbuch der Zunft aus dem Boot im Fischerviertel. Danach bitte ihn um Amtshilfe.",
+        "done": "raeumung_los|gruber_tot",
+        "lead": "raeumung",
+        "at": {"map": "neu_ulm", "unit": "gruber"}
+      },
+      {
+        "text": "Steh vor SPATZ und bring es zu Ende. Er sitzt ganz unten in Knoten 12.",
         "done": "finale|spatz_tot",
         "at": {"map": "knoten", "unit": "spatz"}
       },
@@ -187,28 +281,39 @@
     "chapters": [
       {
         "title": "Zweihundert Leichen, die noch atmen",
-        "until": "heidrun_ok|anschluss_tot|finale",
-        "text": "SPATZ hat die ganze Burg für tot erklärt. Es hat nur noch keiner umfallen wollen."
+        "until": "heidrun_ok|anschluss_tot|knoten_da|finale",
+        "text": "SPATZ hat die ganze Burg für tot erklärt. Es hat nur noch keiner umfallen wollen.",
+        "lead": "dienst"
       },
       {
         "title": "Kein Anschluss",
-        "until": "webbi_frei|leitung_frei|aufzug_schacht|finale",
-        "text": "Der Aufzug fährt erst, wenn jemand anruft. Seit siebenundsiebzig Jahren klingelt nichts."
+        "until": "webbi_frei|leitung_frei|finale",
+        "text": "Der Aufzug fährt erst, wenn jemand anruft. Seit siebenundsiebzig Jahren klingelt nichts.",
+        "lead": "dienst"
       },
       {
         "title": "Die Durchwahl",
-        "until": "klinik_ruf|halm_wach|leitung_frei|aufzug_schacht|finale",
-        "text": "Eine Nummer, ein Mast und jemand, dem er glaubt. Die Nummer kennt nur noch das Telefonbuch. Es ist katholisch."
+        "until": "klinik_ruf|halm_wach|leitung_frei|finale",
+        "text": "Eine Nummer, ein Mast und jemand, dem er glaubt. Die Nummer kennt nur noch das Telefonbuch. Es ist katholisch.",
+        "lead": "dienst"
       },
       {
         "title": "Der Vierzehnte",
-        "until": "halm_wach|leitung_frei|aufzug_schacht|finale",
-        "text": "Vierzehn Stühle, dreizehn Leichen. Einer ist losgelaufen. Er schläft nur."
+        "until": "halm_wach|leitung_frei|finale",
+        "text": "Vierzehn Stühle, dreizehn Leichen. Einer ist losgelaufen. Er schläft nur.",
+        "lead": "dienst"
       },
       {
         "title": "Es klingelt",
-        "until": "leitung_frei|aufzug_schacht|finale",
-        "text": "Eine einzige Taste. Jeder hätte sie drücken können. Es war nur keiner mehr da."
+        "until": "leitung_frei|finale",
+        "text": "Eine einzige Taste. Jeder hätte sie drücken können. Es war nur keiner mehr da.",
+        "lead": "dienst"
+      },
+      {
+        "title": "Auf eigene Faust",
+        "until": "knoten_da|finale",
+        "not_lead": "dienst",
+        "text": "Es gibt viele Wege unter die Erde. Die meisten sind nur in eine Richtung gedacht."
       },
       {
         "title": "Knoten 12",
@@ -219,6 +324,50 @@
         "title": "Nach Hause",
         "until": "nie",
         "text": "Auf der Wilhelmsburg wartet eine Suppe. Vielleicht wartet auch jemand daneben."
+      }
+    ],
+    "leads_over": "knoten_da|finale|spatz_tot",
+    "leads": [
+      {
+        "id": "dienst",
+        "title": "Der Dienstweg",
+        "text": "Totenschein holen, zwei Siegel darunter, damit zu HEIDRUN ins Stadthaus und bei SPATZ anrufen. Der längste Weg, aber man muss unterwegs niemanden hinlegen. Sich selbst auch nicht."
+      },
+      {
+        "id": "schacht",
+        "title": "Der Schacht",
+        "if": ["spur_schacht|anschluss_tot"],
+        "text": "Hinter HEIDRUN geht es vierzig Meter in die Tiefe. Der Aufzug fährt nicht, aber der Schacht ist ja noch da. Ein Seil wäre gut. Eins, an dem noch keiner hängt."
+      },
+      {
+        "id": "sarg",
+        "title": "Als Lieferung",
+        "if": ["spur_sarg"],
+        "text": "Der Abholdienst schickt die Toten vom Depot im Werk Donautal aus zu SPATZ. Im Sarg, frei Haus. Ob sie wirklich tot sind, prüft unterwegs keiner."
+      },
+      {
+        "id": "gruft",
+        "title": "Unter dem Münster",
+        "if": ["spur_gruft"],
+        "closed": "sicherung_zurueck",
+        "text": "Neben dem leeren Sockel im Münster liegt eine Bodenplatte. Darunter führt ein Gang zu SPATZ, und zwar genau in seinen Rücken. Turmmeisterin Ohm öffnet ihn nur jemandem, der im Donautal das Licht ausgemacht hat.",
+        "closed_text": "Seit du der Belegschaft ihr Licht zurückgegeben hast, stehen zwölf Mönche auf der Platte und singen."
+      },
+      {
+        "id": "fluss",
+        "title": "Durch das Rohr",
+        "if": ["spur_fluss"],
+        "closed": "zoll_verraten",
+        "text": "SPATZ zieht sein Wasser aus der Donau, durch ein Rohr, in das ein Boot passt. Die Zunft kennt die Öffnung. Sie fährt dich hin, wenn drüben keiner mehr einen Stempel hat. Wer sehr gut ohne Luft auskommt, taucht selbst.",
+        "closed_text": "Seit Gruber das Fahrtenbuch hat, liegt die Donau unter bayerischer Aufsicht. Im Rohr hängt ein Netz. Es ist gut gefüllt."
+      },
+      {
+        "id": "raeumung",
+        "title": "Zwangsräumung",
+        "if": ["spur_raeumung"],
+        "closed": "zoll_stempel|zoll_frieden|gruber_tot",
+        "text": "Der Freistaat Neu-Ulm führt Krieg nur mit Grund und Stempel. SPATZ lagert Tote, ohne sie zu verzollen, das ist der Grund. Wenn Gruber das Fahrtenbuch der Zunft bekommt, hat er auch die Hände frei.",
+        "closed_text": "In Neu-Ulm marschiert keiner mehr. Es fehlt am Stempel, an der Lust oder an Gruber."
       }
     ]
   },
@@ -360,6 +509,11 @@
         "if": ["ohm_tot", "item:siegel_muenster"],
         "state": "done",
         "text": "Turmmeisterin Ohm zählt keine Sekunden mehr, und wie hoch der Turm ist, war ihr zuletzt egal. Das Siegel hast du ihr abgenommen. Es war noch warm."
+      },
+      {
+        "if": ["sicherung_zurueck"],
+        "state": "failed",
+        "text": "Ohm redet nicht mehr mit dir. Wie hoch der Turm ist, lässt sie jetzt jemand anderen herausfinden, und zwar im Fallen. Ein Siegel vom Münster soll noch im Werk Donautal herumliegen, frag Eisele."
       }
     ]
   },
@@ -404,6 +558,11 @@
         "if": ["schachtel_tot", "item:siegel_zunft"],
         "state": "done",
         "text": "Zunftmeisterin Schachtel wollte die Metzger loswerden. Jetzt sind die Metzger sie los. Das Siegel hast du trotzdem."
+      },
+      {
+        "if": ["zoll_verraten", "!gruber_tot"],
+        "state": "failed",
+        "text": "Schachtel hat jetzt andere Sorgen als Metzger. Vor ihrem Haus steht der Zoll. Das Siegel, das du von ihr wolltest, liegt bei Gruber."
       }
     ]
   },

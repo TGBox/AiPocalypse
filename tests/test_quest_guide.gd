@@ -144,3 +144,70 @@ func test_progress_grows_from_nothing_to_everything() -> bool:
 func test_place_names_where_the_quest_goes_on() -> bool:
 	var state: GameState = _state()
 	return QuestGuide.place_of(state, "wasser") == Content.map("burg")["name"] and QuestGuide.place_of(state, "dackel") == ""
+
+
+# --- Leads --------------------------------------------------------------------
+
+func _on_the_road() -> GameState:
+	var state: GameState = _state()
+	state.flags["auftrag"] = true
+	state.flags["stollen_frei"] = true
+	return state
+
+
+func _lead_ids(state: GameState, closed: bool = false) -> Array:
+	return QuestGuide.leads(state, "wasser").filter(func(entry: Dictionary) -> bool: return entry["closed"] == closed).map(func(entry: Dictionary) -> String: return entry["id"])
+
+
+func test_leads_appear_when_somebody_talks_about_them() -> bool:
+	var state: GameState = _on_the_road()
+	var before: Array = _lead_ids(state)
+	state.flags["spur_sarg"] = true
+	return before == ["dienst"] and _lead_ids(state) == ["dienst", "sarg"] and QuestGuide.lead_of(state, "wasser") == "dienst"
+
+
+## Every way can be chosen at any time, and the next step turns with it.
+func test_every_lead_goes_somewhere_else() -> bool:
+	var state: GameState = _on_the_road()
+	for raw: Dictionary in Content.quest("wasser")["leads"]:
+		state.flags["spur_" + str(raw["id"])] = true
+	var targets: Dictionary = {}
+	for id: String in _lead_ids(state):
+		state.lead = id
+		var step: Dictionary = QuestGuide.next_step(state, "wasser")
+		if step.is_empty() or QuestGuide.lead_of(state, "wasser") != id:
+			print("  no step on the way ", id)
+			return false
+		targets[step["at"]] = true
+	return targets.size() == 6 and state.lead == "raeumung"
+
+
+func test_helping_one_group_closes_the_way_of_the_other() -> bool:
+	for pair: Array in [["sicherung_zurueck", "gruft"], ["zoll_verraten", "fluss"], ["zoll_stempel", "raeumung"]]:
+		var state: GameState = _on_the_road()
+		state.flags["spur_" + str(pair[1])] = true
+		state.lead = pair[1]
+		state.flags[pair[0]] = true
+		if not pair[1] in _lead_ids(state, true) or QuestGuide.lead_of(state, "wasser") != "dienst":
+			print("  still open: ", pair)
+			return false
+	return true
+
+
+## Whoever has arrived only has the rest of the story in front of them, whichever way it was.
+func test_arriving_ends_the_search_for_a_way() -> bool:
+	var state: GameState = _on_the_road()
+	state.flags["spur_sarg"] = true
+	state.lead = "sarg"
+	var alone: Dictionary = QuestGuide.chapter(state, "wasser")
+	state.flags["geliefert"] = true
+	state.flags["knoten_da"] = true
+	var below: Dictionary = QuestGuide.chapter(state, "wasser")
+	var step: Dictionary = QuestGuide.next_step(state, "wasser")
+	return alone["number"] == 1 and step["at"]["unit"] == "spatz" and below["number"] < below["count"] and below["page"] == 7
+
+
+func test_a_followed_lead_survives_saving() -> bool:
+	var state: GameState = _on_the_road()
+	state.lead = "gruft"
+	return GameState.from_dict(JSON.parse_string(JSON.stringify(state.to_dict()))).lead == "gruft"

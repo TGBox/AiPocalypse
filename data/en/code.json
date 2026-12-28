@@ -806,5 +806,15 @@
   "Schwager": "In-laws",
   "Lebt noch": "Still alive",
   "PREISE": "PRICES",
-  "AUSGABE": "COUNTER"
+  "AUSGABE": "COUNTER",
+  "Es gibt sicher noch andere Wege. Hör dich um.": "There must be other ways. Ask around.",
+  "Spur: %s. Andere Spuren: %d (M)": "Lead: %s. Other leads: %d (M)",
+  "Spuren, freie Wahl": "Leads, take your pick",
+  "%s, verbaut: %s": "%s, blocked: %s",
+  "Wer sich umhört, findet weitere.": "Ask around and you will find more.",
+  "An: SPATZ": "To: SPATZ",
+  "aus Holz": "of wood",
+  "Du": "You",
+  "Dieser Weg ist zu: %s": "This way is closed: %s",
+  "Neue Spur zu SPATZ: %s (M)": "New lead to SPATZ: %s (M)"
 }

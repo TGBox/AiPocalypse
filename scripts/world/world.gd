@@ -34,6 +34,8 @@ const CELLS_PER_MINUTE: int = 6
 const STEP_LOUDNESS: float = -13.0
 const TEARING_DAMAGE: int = 14
 const STEP_SOUNDS: Dictionary = {"wood": "step_wood", "dirt": "step_dirt", "metal": "step_metal"}
+## Endings after which SPATZ is still sitting there.
+const SPARROW_STAYS: Array[String] = ["amt", "gewalt", "beschluss", "anruf", "retoure", "haelfte", "flaschen"]
 const SILENT_KINDS: Array[String] = ["drone", "pigeon", "vacuum"]
 
 var state: GameState = null
@@ -552,8 +554,24 @@ func _refresh_sky() -> void:
 		_weather = weather
 
 
+## New ways to the goal are news, and so is one that has just been closed.
+func _tell_leads() -> void:
+	if QuestGuide.leads_over(state, GameState.MAIN_QUEST):
+		return
+	for entry: Dictionary in QuestGuide.leads(state, GameState.MAIN_QUEST):
+		var key: String = "spur_%s_%s" % ["verbaut" if entry["closed"] else "gemeldet", entry["id"]]
+		if state.flags.has(key):
+			continue
+		state.flags[key] = true
+		if entry["closed"]:
+			tracker.tell(Language.t("Dieser Weg ist zu: %s") % entry["title"])
+		elif state.flags.has("auftrag"):
+			tracker.tell(Language.t("Neue Spur zu SPATZ: %s (M)") % entry["title"])
+
+
 ## Points the tracker at the next step, or at the exit that leads there.
 func _refresh_tracker() -> void:
+	_tell_leads()
 	tracker.visible = battle == null and mode != Mode.CITY
 	tracker.refresh(state)
 	tracker.goal = Vector2i(-1, -1)
@@ -1509,7 +1527,9 @@ func _show_note(title: String, text: String, options: Array, look: Dictionary = 
 	_show_node("start")
 
 
-func _on_option(option: Dictionary) -> void:
+## An option can turn out differently than expected, see "twists".
+func _on_option(chosen: Dictionary) -> void:
+	var option: Dictionary = Fate.version(state, chosen, "twists")
 	AudioManager.play("click")
 	var price: int = state.option_price(option)
 	if price > 0:
@@ -1561,6 +1581,8 @@ func _run_effect(effect: String) -> void:
 				if object["id"] == part[1]:
 					use_object(object)
 		"goto":
+			if _city != null and not part[1] in QuestGuide.PLANS: # Carried off on the way.
+				_close_city()
 			if part[1] in QuestGuide.PLANS:
 				_store_party()
 				open_plan(part[1])
@@ -2200,7 +2222,7 @@ func _decide_ending(id: String) -> void:
 	settle_time()
 	state.flags["wasser_fliesst"] = true
 	_gain("xp:300")
-	if not id in ["amt", "gewalt", "beschluss", "anruf"]:
+	if not id in SPARROW_STAYS:
 		_remove_units("spatz")
 
 

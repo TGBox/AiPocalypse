@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.222.0
+
+- 2026-12-28 (80d172e): feat(quests): let the hero choose between several leads to SPATZ
+
 ## SemVer v0.221.0
 
-- 2026-12-28 (c8ba540): feat(ui): draw the new ways down to SPATZ
+- 2026-12-28 (01352b7): feat(ui): draw the new ways down to SPATZ
 
 ## SemVer v0.220.0
 
