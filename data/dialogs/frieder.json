@@ -52,9 +52,22 @@
   "wieder": {
     "text": "„Immer noch tot. Es wird aber besser.“",
     "options": [
-      {"text": "Ich fühle dir mal den Puls.", "skill": "medicine", "min": 35, "to": "puls"},
+      {
+        "text": "Ich fühle dir mal den Puls.",
+        "skill": "medicine",
+        "min": 35,
+        "to": "puls",
+        "twists": [{"if": ["chance:frieder_puls:45"], "to": "kein_puls"}]
+      },
       {"text": "Wie ist das noch mal passiert?", "to": "passiert"},
       {"text": "Ruhe sanft."}
+    ]
+  },
+  "kein_puls": {
+    "text": "Du hältst sein Handgelenk. Nichts. Du suchst weiter oben, am Hals, hinter dem Ohr. Nichts. Frieder strahlt. „Ich habe es doch gesagt!“ Hinter ihm fällt eine Taube um.",
+    "options": [
+      {"text": "Das war mein eigener Daumen. Noch einmal.", "to": "puls"},
+      {"text": "Mein Beileid."}
     ]
   }
 }

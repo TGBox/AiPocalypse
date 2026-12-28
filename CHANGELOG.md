@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.226.0
+
+- 2026-12-28 (2e83efb): feat(dialogs): let encounters and side quests take unexpected turns
+
 ## SemVer v0.225.0
 
-- 2026-12-28 (7b23062): feat(dialogs): let the unexpected come up before a conversation
+- 2026-12-28 (71807c2): feat(dialogs): let the unexpected come up before a conversation
 
 ## SemVer v0.224.0
 

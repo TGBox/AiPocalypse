@@ -4,7 +4,13 @@
     "options": [
       {"text": "Der Zunft helfen.", "do": ["ambush:grenz_zunft"]},
       {"text": "Dem Zoll helfen.", "do": ["ambush:grenz_zoll"]},
-      {"text": "Hat den Toten eigentlich mal jemand gefragt?", "skill": "speech", "min": 35, "to": "auf"},
+      {
+        "text": "Hat den Toten eigentlich mal jemand gefragt?",
+        "skill": "speech",
+        "min": 35,
+        "to": "auf",
+        "twists": [{"if": ["chance:streit_leer:45"], "to": "leer"}]
+      },
       {"text": "Leise vorbeigehen."}
     ]
   },
@@ -12,5 +18,12 @@
     "text": "Darin liegt ein alter Mann und schläft. „Endlich“, sagt er. „Ich wollte nur nach Neu-Ulm und hatte keine Lust zu laufen.“ Alle vier sehen sich an. Dann tragen sie ihn hinüber, gemeinsam, weil es jetzt ums Prinzip geht.",
     "do": ["xp:70", "karma:2", "rep:zunft:6", "rep:freistaat:6"],
     "options": [{"text": "Gute Reise."}]
+  },
+  "leer": {
+    "text": "Alle vier halten inne. Dann machen sie den Deckel auf. Der Sarg ist voller Schmuggelware: Most, Patronen, ein halbes Schwein in einem Taufkleid. Jetzt will ihn keiner je gesehen haben. Vier Leute pfeifen und schauen in vier Richtungen.",
+    "options": [
+      {"text": "Dann erbe ich.", "do": ["item:most:2", "item:muni_schrot:8", "item:rotewurst:1", "xp:60"]},
+      {"text": "Ich habe auch nichts gesehen.", "do": ["rep:zunft:8", "rep:freistaat:8", "xp:60"]}
+    ]
   }
 }

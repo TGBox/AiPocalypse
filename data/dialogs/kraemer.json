@@ -15,7 +15,13 @@
   "tasche": {
     "text": "„Vertraulich. Seit drei Generationen hat keiner hineingesehen.“ Er drückt sie an sich. Etwas darin raschelt. „Manchmal glaube ich, dass darin steht, wozu ich da bin.“",
     "options": [
-      {"text": "Dann sieh nach.", "skill": "speech", "min": 35, "to": "oeffnen"},
+      {
+        "text": "Dann sieh nach.",
+        "skill": "speech",
+        "min": 35,
+        "to": "oeffnen",
+        "twists": [{"if": ["chance:kraemer_schmatz:45"], "to": "biss"}]
+      },
       {
         "text": "Ich bin vom Vorstand. Ich nehme das Protokoll entgegen.",
         "skill": "office",
@@ -45,5 +51,9 @@
     "text": "„Im Donautal, ganz oben. Mein Großvater hat immer gesagt, sie seien noch in der Sitzung.“ Er überlegt. „Wenn Sie dort sind, sagen Sie bitte, dass Krämer einen Einwand hatte. Er kommt nur etwas spät.“",
     "do": ["place:donautal", "quest:null:active"],
     "options": [{"text": "Das sage ich ihnen."}]
+  },
+  "biss": {
+    "text": "Er schiebt die Hand hinein und wird sehr still. „Da ist noch eine“, sagt er. Er zieht sie heraus, sie hält seine fest, sie ist kalt und trägt dieselbe Uhr. „Großvater“, sagt Krämer. „Er hat wohl auch einmal nachgesehen.“",
+    "options": [{"text": "Und darunter?", "to": "oeffnen"}]
   }
 }

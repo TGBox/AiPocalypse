@@ -3,7 +3,11 @@
     "text": "Mitten auf der Straße steht eine lange Tafel, weiß gedeckt. Zwölf Leute in Schwarz essen Streuselkuchen. Am Kopfende sitzt der Verstorbene, mit Serviette. „Setzen Sie sich!“, ruft die Witwe. „Er hat sowieso nie aufgegessen!“",
     "options": [
       {"text": "Ein Stück Kuchen nehmen.", "do": ["heal:20", "xp:30"], "to": "kuchen"},
-      {"text": "Dem Verstorbenen das Beileid aussprechen.", "to": "beileid"},
+      {
+        "text": "Dem Verstorbenen das Beileid aussprechen.",
+        "to": "beileid",
+        "twists": [{"if": ["chance:schmaus_antwort:45"], "to": "antwortet"}]
+      },
       {"text": "Ihn genauer ansehen.", "skill": "medicine", "min": 35, "to": "lebt"},
       {"text": "Weitergehen."}
     ]
@@ -30,5 +34,26 @@
   "aufruhr": {
     "text": "Es wird sehr still. Die Witwe legt die Gabel weg und nimmt das Messer. „Nicht mehr lange, Herbert“, sagt sie. „Das Büfett ist bezahlt.“ Sie steckt dir fünfzehn Bons zu. Du verstehst, wofür.",
     "options": [{"text": "Sehr schnell weitergehen."}]
+  },
+  "antwortet": {
+    "text": "„Mein Beileid“, sagst du. „Danke“, sagt der Verstorbene mit vollem Mund. Zwölf Gabeln bleiben stehen. Die Witwe schaut ihn an, dann den Kuchen, dann das Messer. „Heinz“, sagt sie. „Ich habe vierzig Leute eingeladen.“",
+    "options": [
+      {
+        "text": "Er hat nichts gesagt. Das war ich.",
+        "do": [
+          "karma:2",
+          "xp:50",
+          "item:pfandbon:12",
+          "say:Heinz nickt dir dankbar zu und stirbt weiter. Beim Gehen steckt dir jemand unter dem Tisch zwölf Bons zu."
+        ]
+      },
+      {
+        "text": "Ich wollte gerade gehen.",
+        "do": [
+          "xp:30",
+          "say:Hinter dir wird es laut und dann sehr schnell wieder leise. Es war dann doch eine schöne Beerdigung."
+        ]
+      }
+    ]
   }
 }

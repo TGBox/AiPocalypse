@@ -36,7 +36,8 @@
         "text": "Einem Mönch erzählen, das sei eine Prüfung, und ihn schrauben lassen.",
         "skill": "office",
         "min": 45,
-        "to": "geschafft"
+        "to": "geschafft",
+        "twists": [{"if": ["chance:turm_moench:45"], "to": "moench"}]
       },
       {"text": "Wieder runter. Ohne Worte."}
     ]
@@ -49,5 +50,9 @@
   "oben": {
     "text": "Oben steht jetzt der höchste Kirchturm der Welt. Die Stufen sind trotzdem dieselben.",
     "options": [{"text": "Unten bleiben."}]
+  },
+  "moench": {
+    "text": "Der Mönch schraubt mit Hingabe. Er schraubt den Mast fest, dann das Geländer, dann, aus Versehen, sich selbst. „Es ist eine schöne Aussicht“, sagt er, als er es merkt. „Man bringt mir ja das Essen.“",
+    "options": [{"text": "Bestimmt.", "to": "geschafft"}]
   }
 }

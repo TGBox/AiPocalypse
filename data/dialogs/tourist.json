@@ -2,7 +2,11 @@
   "start": {
     "text": "Ein Bot mit Fähnchen führt eine Reisegruppe. Die Gruppe besteht aus vier Skeletten in Regenjacken an einer Schnur. „Und hier sehen Sie: noch jemanden! Er hat sogar noch Haut! Winken Sie bitte!“ Die Skelette klappern.",
     "options": [
-      {"text": "Winken.", "do": ["karma:1", "xp:20"]},
+      {
+        "text": "Winken.",
+        "do": ["karma:1", "xp:20"],
+        "twists": [{"if": ["chance:tourist_platz:45"], "to": "platz"}]
+      },
       {"text": "Wohin geht die Tour?", "to": "tour"},
       {"text": "Weitergehen."}
     ]
@@ -21,6 +25,21 @@
         ]
       },
       {"text": "Weitergehen."}
+    ]
+  },
+  "platz": {
+    "text": "Der Bot bleibt stehen und zählt nach. „Vier. Gebucht waren fünf.“ An der Schnur ist noch eine Schlaufe frei. Sie hat deine Größe. „Die Reise ist bereits bezahlt!“, ruft er herzlich.",
+    "options": [
+      {"text": "Ich hätte gern mein Geld zurück.", "do": ["item:pfandbon:25", "xp:50"]},
+      {
+        "text": "Ein Stück mitlaufen.",
+        "do": [
+          "time:90",
+          "xp:60",
+          "heal:15",
+          "say:Es ist eine schöne Führung. Du erfährst alles über Ulm bis 2071, und zweimal klappert jemand, wenn es lustig wird."
+        ]
+      }
     ]
   }
 }
