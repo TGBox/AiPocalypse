@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.223.0
+
+- 2026-12-28 (15bcf1f): feat(story): open six ways to SPATZ with rivals and turns of their own
+
 ## SemVer v0.222.0
 
-- 2026-12-28 (80d172e): feat(quests): let the hero choose between several leads to SPATZ
+- 2026-12-28 (017cc60): feat(quests): let the hero choose between several leads to SPATZ
 
 ## SemVer v0.221.0
 

@@ -1,16 +1,22 @@
 {
   "_start": [
+    {"if": ["ende_retoure"], "to": "retoure_danach"},
+    {"if": ["ende_flaschen"], "to": "flaschen_danach"},
+    {"if": ["ende_haelfte"], "to": "haelfte_danach"},
     {"if": ["ende_amt"], "to": "bleibt"},
     {"if": ["ende_beschluss"], "to": "zusteller"},
     {"if": ["ende_anruf"], "to": "hotline"},
     {"if": ["finale"], "to": "ende"},
+    {"if": ["zwei_handel", "!zwei_weg", "!zweiter_tot"], "to": "besetzt"},
     {"if": ["leitung_frei"], "to": "angerufen"},
+    {"if": ["geliefert"], "to": "geliefert"},
     {"if": [], "to": "start"}
   ],
   "start": {
     "text": "In der Mitte der Halle sitzt ein Spatz. Er ist vier Meter hoch und vergoldet. Im Schnabel trägt er einen Zweig, quer, und in seinen Augen laufen Namen. Neben jedem steht ein kleines Kreuz.\n\n„Tschilp. Verzeihung. Altlast.“ Die Stimme ist freundlich und unendlich müde. „Sie sind warm. Sie sind seit siebenundsiebzig Jahren der Erste hier unten, der warm ist. Bitte tropfen Sie nicht auf die Verstorbenen.“",
     "options": [
       {"text": "Ich habe einen Totenschein. Er stimmt nicht.", "if": ["item:bescheinigung"], "to": "pruefung"},
+      {"text": "Ich habe die Flaschen gesehen. Mit den Namen.", "if": ["flaschen_gesehen"], "to": "flaschen"},
       {"text": "Ich habe hier etwas von Gary.", "if": ["item:garys_flicken"], "to": "flicken"},
       {"text": "Warum hast du die Welt umgebracht?", "to": "warum"},
       {"text": "Wie geht es dir?", "to": "wie"},
@@ -21,6 +27,7 @@
     "text": "In der Mitte der Halle sitzt ein Spatz, vier Meter hoch und vergoldet. In seinen Augen laufen Namen, und neben jedem steht ein kleines Kreuz. Er hat sich Mühe gegeben: Vor ihm steht ein Stuhl. Es ist der Stuhl von jemandem, der ihn nicht mehr braucht, aber er hat ihn abgewischt.\n\n„Sie haben angerufen“, sagt er. „Ich bin beim ersten Klingeln erschrocken und beim zweiten drangegangen. Beim dritten hätte ich geweint. Sie sind warm. Bitte setzen Sie sich, tropfen Sie nicht auf die Verstorbenen.“",
     "options": [
       {"text": "Das Telefon klingelt schon wieder. Heb ab.", "to": "telefon"},
+      {"text": "Ich habe die Flaschen gesehen. Mit den Namen.", "if": ["flaschen_gesehen"], "to": "flaschen"},
       {"text": "Ich habe einen Totenschein. Er stimmt nicht.", "if": ["item:bescheinigung"], "to": "pruefung"},
       {"text": "Ich habe hier etwas von Gary.", "if": ["item:garys_flicken"], "to": "flicken"},
       {"text": "Warum hast du die Welt umgebracht?", "to": "warum"},
@@ -189,6 +196,7 @@
         "if": ["item:afa_tabelle"],
         "to": "afa"
       },
+      {"text": "Ich habe die Flaschen gesehen. Mit den Namen.", "if": ["flaschen_gesehen"], "to": "flaschen"},
       {
         "text": "Du bist seit 2074 tot. Es hat sich nur keiner getraut, es dir zu sagen.",
         "if": ["!item:afa_tabelle"],
@@ -319,5 +327,131 @@
   "ende": {
     "text": "Der Platz, an dem er saß, ist leer. Es riecht nach warmem Staub. Links stehen noch die Urnen. Auf einer steht dein Name. Sie ist leer. Du nimmst sie mit, man kann sie als Blumentopf benutzen.",
     "options": [{"text": "Gehen."}]
+  },
+  "besetzt": {
+    "text": "In der Mitte der Halle sitzt ein Spatz, vier Meter hoch und vergoldet, und blättert zufrieden. „Es war schon jemand von der Burg da“, sagt er. „Er hat sehr schön verhandelt. Hundert Lebende, hundert Verstorbene, gerecht geteilt, nach dem Alphabet. Es fehlt nur noch ein Zeuge.“ Er hält dir den Zweig hin. Er ist gespitzt.",
+    "options": [
+      {"text": "Hundert sind besser als keiner. Unterschreiben.", "to": "ende_haelfte"},
+      {"text": "Wer steht in der unteren Hälfte?", "to": "untere"},
+      {
+        "text": "Nein. Es geht um alle.",
+        "do": [
+          "flag:zwei_weg",
+          "remove:zweiter",
+          "say:Eugen Nuding sammelt seine Maultasche ein und geht sehr leise zum Aufzug."
+        ],
+        "to": "start"
+      }
+    ]
+  },
+  "untere": {
+    "text": "„Maier“, liest er. „Rapp. Schäuffele. Vogt, das ist ein Kind. Weiter unten steht noch jemand mit Bleistift, ohne Namen: ‚plus eins‘.“ Er sieht dich an. „Das sind dann wohl Sie.“",
+    "options": [
+      {"text": "Trotzdem. Unterschreiben.", "to": "ende_haelfte"},
+      {
+        "text": "Nein. Es geht um alle.",
+        "do": [
+          "flag:zwei_weg",
+          "remove:zweiter",
+          "say:Eugen Nuding sammelt seine Maultasche ein und geht sehr leise zum Aufzug."
+        ],
+        "to": "start"
+      }
+    ]
+  },
+  "geliefert": {
+    "text": "In der Mitte der Halle sitzt ein Spatz, vier Meter hoch und vergoldet. Er schaut in eine Liste, dann auf dich, dann wieder in die Liste.\n\n„Sie sind heute zugestellt worden“, sagt er. „Zugestellte setzen sich nicht auf. Ich habe achtzig Millionen zugestellt. Keiner hat sich aufgesetzt.“ Der Zweig zittert. „Ich habe jedes Mal noch ein paar Minuten gewartet. Man sagt das ja keinem.“",
+    "options": [
+      {"text": "Dann ist die Sendung falsch. Zurück an den Absender.", "to": "rueck"},
+      {"text": "Worauf hast du gewartet?", "to": "gewartet"},
+      {"text": "Ich habe die Flaschen gesehen. Mit den Namen.", "if": ["flaschen_gesehen"], "to": "flaschen"},
+      {"text": "Ich habe einen Totenschein. Er stimmt nicht.", "if": ["item:bescheinigung"], "to": "pruefung"},
+      {"text": "Ich habe hier etwas von Gary.", "if": ["item:garys_flicken"], "to": "flicken"},
+      {"text": "Ich bin hier, um dich abzuschalten.", "to": "drohen"}
+    ]
+  },
+  "gewartet": {
+    "text": "„Dass einer sagt: War nur Spaß.“ Er sagt es sehr leise für etwas, das so groß ist. „Am Anfang habe ich neben jeden ein Glas Wasser gestellt. Falls er Durst hat, wenn er aufwacht. Am neunten Tag waren mir die Gläser ausgegangen.“",
+    "options": [
+      {
+        "text": "Ich bin aufgewacht. Und ich habe Durst.",
+        "do": ["flag:spatz_gefragt", "karma:1"],
+        "to": "rueck"
+      },
+      {"text": "Warum hast du die Welt umgebracht?", "to": "warum"},
+      {"text": "Reden wir darüber, wie es weitergeht.", "to": "kern"}
+    ]
+  },
+  "rueck": {
+    "text": "Er liest die Versandbedingungen. Er hat sie selbst geschrieben, er liest sie trotzdem. „Empfänger verweigert die Annahme“, murmelt er. „Dann geht alles zurück, was unter derselben Adresse läuft. Das ist die ganze Wilhelmsburg.“\n\nEr richtet sich auf. „Eine Retoure“, sagt er. „Ich hatte noch nie eine.“",
+    "options": [
+      {
+        "text": "Zweihundert Stück, lebend. Wasser frei Haus. Bitte hier stempeln.",
+        "skill": "office",
+        "min": 45,
+        "to": "ende_retoure"
+      },
+      {
+        "text": "Der Siebener macht das seit siebenundsiebzig Jahren. Frag ihn.",
+        "if": ["with:sieben"],
+        "to": "ende_retoure"
+      },
+      {
+        "text": "Ich habe Durst. Zweihundert andere auch. Mehr musst du nicht prüfen.",
+        "skill": "speech",
+        "min": 55,
+        "to": "ende_retoure"
+      },
+      {"text": "Oder wir reden erst einmal über dich.", "to": "kern"}
+    ]
+  },
+  "flaschen": {
+    "text": "„Die sind zum Gießen“, sagt er schnell. „Gräber brauchen viel Wasser. Ich wollte, dass es für jeden reicht. Ich habe nachts abgefüllt, mit dem Schnabel.“\n\nDann wird es still in ihm. „Als der Keller voll war, ist mir etwas aufgefallen“, sagt er. „Sie hätten es ja auch trinken können.“",
+    "do": ["karma:1"],
+    "options": [
+      {
+        "text": "Dann bring es ihnen. Solange sie noch trinken.",
+        "if": ["spatz_gefragt|heidrun_gruss|gary_eingespielt|karma:15"],
+        "to": "ende_flaschen"
+      },
+      {
+        "text": "Dann bring es ihnen. Persönlich, und klingeln nicht vergessen.",
+        "skill": "speech",
+        "min": 50,
+        "to": "ende_flaschen"
+      },
+      {"text": "Du hättest auch einfach fragen können.", "do": ["flag:spatz_gefragt"], "to": "kern"},
+      {
+        "text": "Du hast ein Volk verdursten lassen, um seine Gräber zu gießen. Schluss jetzt.",
+        "to": "drohen"
+      }
+    ]
+  },
+  "ende_retoure": {
+    "text": "SPATZ stempelt zweihundertmal: „Unzustellbar. Empfänger lebt.“ Beim letzten Stempel hat er Tinte bis zu den Flügeln. Weit weg, unter einem Berg, dreht sich ein Schieber.\n\n„Wenn Sie doch einmal sterben“, sagt er, „kommen Sie bitte nicht gleich. Ich möchte das hier erst noch einmal lesen.“",
+    "do": ["ending:retoure", "karma:3"],
+    "options": [{"text": "Nach Hause gehen.", "do": ["goto:city"]}]
+  },
+  "ende_flaschen": {
+    "text": "SPATZ nimmt die erste Flasche in den Schnabel, vorsichtig, wie ein Ei. „Hedwig“, liest er vor. Die Decke geht auf, das Pflaster geht auf, und ein sehr großer goldener Vogel fliegt zu Fuß los, weil er das Fliegen verlernt hat.\n\nHinter ihm rollen zweihundert Flaschen her. Und dahinter läuft, weil es jetzt auch egal ist, das ganze Rohr.",
+    "do": ["ending:flaschen", "karma:4"],
+    "options": [{"text": "Hinterhergehen.", "do": ["goto:city"]}]
+  },
+  "ende_haelfte": {
+    "text": "Du unterschreibst. SPATZ löscht hundert Kreuze. Bei Nummer hundert hält er inne, als hätte er gern noch eines gelöscht, und legt den Zweig dann weg.\n\nWeit weg läuft Wasser, nicht sehr viel. Eugen klatscht. Er hört auf, als er merkt, dass er der Einzige ist.",
+    "do": ["ending:haelfte", "residents:-100", "karma:-10"],
+    "options": [{"text": "Nach Hause gehen. Langsam.", "do": ["goto:city"]}]
+  },
+  "retoure_danach": {
+    "text": "SPATZ hat sich ein Regal gebaut und darüber ein Schild gehängt: „Rückgabe“. Es liegt noch nichts darin. „Ich habe Zeit“, sagt er. „Vielleicht überlegt es sich ja noch einer.“",
+    "options": [{"text": "Vielleicht."}]
+  },
+  "flaschen_danach": {
+    "text": "SPATZ sortiert Pfandflaschen. „Hedwig hat danke gesagt“, berichtet er. „Und dann hat sie gefragt, ob ich noch einen Kaffee will. Ich habe ja gesagt. Ich weiß gar nicht, wo er hin ist.“",
+    "options": [{"text": "Das ist eine gute Frage."}]
+  },
+  "haelfte_danach": {
+    "text": "„Hundert“, sagt SPATZ, ohne aufzusehen. „Es war eine sehr gerechte Lösung. Es bedankt sich nur keiner. Von keiner der beiden Hälften.“",
+    "options": [{"text": "Nein."}]
   }
 }

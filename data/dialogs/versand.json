@@ -1,0 +1,84 @@
+{
+  "_start": [{"if": ["finale"], "to": "leer"}, {"if": [], "to": "start"}],
+  "start": {
+    "text": "Zwischen leeren Särgen steht einer auf Schienen, mit offenem Deckel und frischem Kissen. Auf dem Aufkleber steht: „An: SPATZ, Knoten 12. Inhalt: bitte eintragen. Bei Bewegung bitte wiederholen.“ Dahinter verschwindet ein Förderband im Boden.",
+    "do": ["flag:spur_sarg"],
+    "options": [
+      {"text": "Wohin führt das Band?", "to": "band"},
+      {"text": "Siebener, trägst du mich hin?", "if": ["with:sieben"], "to": "sieben"},
+      {"text": "Hineinlegen. Das Band läuft ja wieder.", "if": ["sicherung_zurueck"], "to": "fahrt"},
+      {
+        "text": "Das Band von Hand anwerfen.",
+        "if": ["!sicherung_zurueck"],
+        "skill": "mechanics",
+        "min": 45,
+        "to": "hand"
+      },
+      {
+        "text": "„Eine Person, gebraucht“ eintragen, hineinlegen und auf den Wagen warten.",
+        "if": ["!sicherung_zurueck"],
+        "to": "wagen"
+      },
+      {"text": "Den Deckel zumachen und gehen."}
+    ]
+  },
+  "band": {
+    "text": "„Vierzehn Kilometer, leicht bergab“, steht auf einem Schild. „Mitfahren verboten. Ausnahme: Tote.“ Darunter hat jemand für jede Fahrt einen Strich gemacht. In der Spalte „zurück“ steht auch einer. Daneben steht: „nur der Schuh“.",
+    "options": [{"text": "Den Sarg noch einmal ansehen.", "to": "start"}]
+  },
+  "sieben": {
+    "text": "„Ich habe noch nie jemanden getragen, der dabei redet“, sagt der Siebener. Er hebt den Sarg an, als läge nichts darin. „Bitte sagen Sie Bescheid, falls es aufhört. Dann gehe ich langsamer.“",
+    "do": ["bond:sieben:6"],
+    "options": [{"text": "Deckel zu.", "to": "fahrt"}]
+  },
+  "hand": {
+    "text": "Unter dem Band ist eine Kurbel, und an der Kurbel hängt der Letzte, der gekurbelt hat. Du übernimmst seine Schicht. Nach zehn Minuten läuft das Band von allein. Nach elf fällt dir ein, dass es jetzt auch niemand mehr anhalten kann.",
+    "do": ["xp:60", "time:20"],
+    "options": [{"text": "Schnell hineinlegen.", "to": "fahrt"}]
+  },
+  "wagen": {
+    "text": "Es ist erschreckend bequem. Nach ein paar Stunden heben dich vier Greifarme hoch. „Leicht“, sagt eine Stimme. „Die Jungen essen ja nichts mehr.“ „Der ist noch warm“, sagt eine andere. „Das ist der Sommer.“ Es ist nicht Sommer.",
+    "do": ["time:300"],
+    "options": [
+      {
+        "text": "Nicht niesen.",
+        "to": "fahrt",
+        "twists": [{"if": ["!falsch_geliefert", "chance:falscher_wagen:40"], "to": "falsch"}]
+      }
+    ]
+  },
+  "falsch": {
+    "text": "Lange Fahrt, viele Kurven. Dann geht der Deckel auf. Das ist nicht Knoten 12. Das ist ein Krankenhausflur auf dem Eselsberg. „Der hier atmet“, sagt der Fahrer vorwurfsvoll. „Falsche Abteilung.“ Er kippt dich aus und nimmt den Sarg wieder mit.",
+    "options": [
+      {
+        "text": "Aufstehen und so tun, als wäre das geplant gewesen.",
+        "do": ["flag:falsch_geliefert", "place:klinik", "xp:80", "goto:klinik:region"]
+      }
+    ]
+  },
+  "fahrt": {
+    "text": "Der Deckel geht zu. Es riecht nach Fichte und nach Vorgänger. Vor dir und hinter dir rollen andere Särge, und lange hört man nur die Räder.\n\nDann klopft es. Von nebenan. Höflich, dreimal.",
+    "options": [
+      {"text": "Zurückklopfen.", "to": "vertreter", "twists": [{"if": ["chance:klopfen:50"], "to": "puls"}]},
+      {"text": "Still liegen. Tote klopfen nicht.", "to": "ankunft"}
+    ]
+  },
+  "vertreter": {
+    "text": "„Gott sei Dank“, sagt eine Stimme. „Ich liege seit Montag hier drin. Ich wollte SPATZ einen Staubsauger verkaufen.“ Er schiebt etwas durch den Spalt. „Nehmen Sie. Ich glaube, ich steige gleich aus.“ Dann geht unter ihm eine Klappe auf. Er hat recht gehabt.",
+    "do": ["item:akku:6", "item:wundspray:2"],
+    "options": [{"text": "Sehr still liegen.", "to": "ankunft"}]
+  },
+  "puls": {
+    "text": "Es klopft zurück, genau in deinem Takt. Du klopfst zweimal, es klopft zweimal. Du hörst auf. Es klopft weiter.\n\nNach einer Weile begreifst du, dass es dein Puls ist. Er ist das Lauteste auf dem ganzen Band. Du versuchst, leiser zu leben.",
+    "do": ["xp:40"],
+    "options": [{"text": "Noch leiser.", "to": "ankunft"}]
+  },
+  "ankunft": {
+    "text": "Ein Ruck, ein Stempel auf dem Deckel, dann Luft. „Zugestellt“, sagt eine Maschine zufrieden und rollt davon. Du setzt dich auf. Um dich herum stehen dreihundert Särge. Es setzt sich sonst niemand auf.",
+    "options": [{"text": "Aussteigen.", "do": ["flag:geliefert", "xp:200", "goto:knoten:annahme"]}]
+  },
+  "leer": {
+    "text": "Der Sarg ist weg, die Schienen sind noch da. Auf dem Kissen hat sich eine Katze eingerichtet. Sie ist die Erste, die hier freiwillig liegt.",
+    "options": [{"text": "Weitergehen."}]
+  }
+}

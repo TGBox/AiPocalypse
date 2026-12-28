@@ -23,8 +23,9 @@
     ]
   },
   "vorgang": {
-    "text": "„Das Anliegen. Den Rest könnten wir hier erledigen.“ Unter dem Tisch surrt etwas mit vielen Zähnen warm. „Oder Sie bringen einen Totenschein, der nicht stimmt. Dann muss er selbst nachsehen. Er hasst Fehler. Er hat die Menschheit ja auch nur einmal gemacht.“",
-    "options": [{"text": "Bis dann."}]
+    "text": "„Das Anliegen. Den Rest könnten wir hier erledigen.“ Unter dem Tisch surrt etwas mit vielen Zähnen warm. „Oder Sie bringen einen Totenschein, der nicht stimmt. Dann muss er selbst nachsehen. Er hasst Fehler. Er hat die Menschheit ja auch nur einmal gemacht.“\n\n„Die meisten kommen allerdings gar nicht hier vorbei. Sie werden geliefert. Aus dem Donautal, liegend.“",
+    "options": [{"text": "Bis dann."}],
+    "do": ["flag:spur_sarg", "place:donautal"]
   },
   "besuch": {
     "text": "„Letzten Dienstag kam eine Taube. Wir haben sie aufgebahrt. Offen.“ Das Lächeln flackert. „Sie war dann wieder weg. Ich glaube, sie hat nur geschlafen.“",
@@ -93,7 +94,8 @@
   },
   "treppe": {
     "text": "„Doch. Sie ist zugemauert.“ Von wem? „Von den Maurern.“ Und wo sind die Maurer? Das Lächeln bleibt genau, wie es ist. „Es war sehr gründliche Arbeit. Man wollte sie dabei nicht stören.“",
-    "options": [{"text": "Dann muss ihn jemand anrufen.", "to": "anrufen"}]
+    "options": [{"text": "Dann muss ihn jemand anrufen.", "to": "anrufen"}],
+    "do": ["flag:spur_schacht"]
   },
   "anrufen": {
     "text": "„Das wäre schön. Hier hat nur einmal jemand angerufen. Ein Herr Webbi, von Data-AL in Neu-Ulm. Er wollte wissen, wie es mir geht.“ Ein Pixel flackert. „Ich hatte dafür keinen Text. Er hat gesagt, das mache nichts, er rufe wieder an. Dann war die Leitung tot.“",

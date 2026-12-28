@@ -1,0 +1,28 @@
+{
+  "start": {
+    "text": "Vier Träger, ein offener Sarg, ein Strauß. Keiner schießt. Der Vorderste klappt eine Karte auf. „SPATZ bittet um Ihren Besuch“, liest er. „Er hat nachgerechnet, Sie müssten seit Tagen tot sein. Er möchte gern wissen, was er falsch gemacht hat.“",
+    "options": [
+      {"text": "Dann bringt mich hin.", "to": "hin"},
+      {"text": "Und wenn ich nicht komme?", "to": "nicht"},
+      {"text": "Kämpfen.", "do": ["ambush:abholung"]}
+    ]
+  },
+  "nicht": {
+    "text": "„Dann kommt er zu Ihnen. Das dauert länger, er muss erst das Stadthaus ausziehen.“ Der Träger hält dir den Strauß hin. Die Karte daran ist handgeschrieben, sehr klein, wie mit einem Schnabel: „Es eilt nicht. Bei mir eilt nie etwas.“",
+    "options": [
+      {"text": "Bringt mich hin.", "to": "hin"},
+      {"text": "Sagt ihm, ich habe noch zu tun.", "to": "tun"}
+    ]
+  },
+  "tun": {
+    "text": "„Er auch“, sagt der Träger. „Wegen allen anderen.“ Sie lassen dir den Strauß da und eine Flasche. Dann tragen sie den leeren Sarg nach Hause, im Gleichschritt, und du hättest schwören können, dass einer seufzt.",
+    "do": ["item:most:1", "item:wundspray:1", "flag:spur_sarg", "place:donautal", "xp:40"],
+    "options": [{"text": "Weitergehen."}]
+  },
+  "hin": {
+    "text": "Der Sarg ist gepolstert. Jemand hat ein Kissen dazugelegt und darauf gestickt: „Fast geschafft.“ Sie tragen dich so vorsichtig, dass du zweimal einschläfst. Beim zweiten Mal decken sie dich zu, bis über das Gesicht.\n\nDann geht es abwärts. Sehr lange.",
+    "options": [
+      {"text": "Aussteigen.", "do": ["flag:geliefert", "flag:eingeladen", "xp:150", "goto:knoten:annahme"]}
+    ]
+  }
+}

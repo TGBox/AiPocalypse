@@ -94,6 +94,14 @@
       "text": "Eine Tür. Sie weiß, was sie will."
     },
     {
+      "id": "versandsarg",
+      "at": [50, 25],
+      "prop": "coffin",
+      "name": "Offener Sarg auf Schienen",
+      "text": "Er wartet.",
+      "dialog": "versand"
+    },
+    {
       "id": "depotkiste",
       "at": [55, 29],
       "prop": "chest",

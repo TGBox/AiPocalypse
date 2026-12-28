@@ -178,17 +178,32 @@
       "text": "Man kann SPATZ jetzt anrufen. Es ist die Null. Er fragt, was fehlt, und dann fragt er: „Und sonst?“ Meistens dauert es lang. Er hat in Ulm noch niemanden geheilt und noch niemanden beendet.\nEine Frau mit einem Knie ruft jeden Dienstag an. Das Knie ist schlimmer geworden. Ihr geht es besser."
     },
     {
+      "if": ["ende_retoure"],
+      "art": "sparrow",
+      "text": "SPATZ hat seitdem eine Abteilung für Rückgaben. Er wartet jeden Tag bis sechs, ob jemand kommt und sagt: War nur Spaß.\nDie Wilhelmsburg bekam zweihundert Aufkleber: „Unzustellbar, Empfänger lebt.“ Die meisten tragen ihn noch. Bei Hedwig klebt er auf dem Suppentopf."
+    },
+    {
+      "if": ["ende_flaschen"],
+      "art": "sparrow",
+      "text": "Jeden Morgen steht in Ulm vor jeder Tür eine volle Flasche, auf der ein Name steht. Wer umzieht, muss es nur dem Vogel sagen.\nEr klingelt, geht drei Schritte zurück und wartet. Meistens macht jemand auf. Er erschrickt immer noch jedes Mal, vor Freude."
+    },
+    {
+      "if": ["ende_haelfte"],
+      "art": "fort",
+      "text": "Auf der Wilhelmsburg lief das Wasser für hundert Leute. Es waren die mit A bis K. Man gab den anderen noch ein paar Tage lang etwas ab, dann wurde es unübersichtlich.\nSeitdem heißen auf der Burg alle Kinder Anton oder Anna. Man will kein Risiko mehr eingehen."
+    },
+    {
       "if": ["ende_stelle"],
       "art": "office",
       "text": "Du hast die Stelle angenommen. Die Burg bekam ihr Wasser, pünktlich und auf den Liter genau.\nNiemand hat dich je wiedergesehen. Aber im Herbst kamen die ersten Kränze. Sie waren sehr geschmackvoll."
     },
     {
-      "if": ["!dry:1", "!schaeuffele_tot"],
+      "if": ["!dry:1", "!schaeuffele_tot", "!ende_haelfte"],
       "art": "fort",
       "text": "Auf der Wilhelmsburg ist niemand verdurstet. Alle zweihundert waren da, um sich über die Suppe zu beschweren. In den elf Särgen wächst jetzt Schnittlauch."
     },
     {
-      "if": ["!dry:1", "schaeuffele_tot"],
+      "if": ["!dry:1", "schaeuffele_tot", "!ende_haelfte"],
       "art": "fort",
       "text": "Auf der Wilhelmsburg ist niemand verdurstet. Gestorben sind nur die, die dir begegnet sind. Alle anderen beschweren sich über die Suppe. In den Särgen wächst jetzt Schnittlauch, in einem nicht."
     },
@@ -343,9 +358,34 @@
       "text": "Dienstags und freitags ist der Zoll in Neu-Ulm nachts geschlossen. Dann hört man Ruder auf der Donau und leises Singen. An manchen Freitagen singt am bayerischen Ufer einer mit."
     },
     {
-      "if": ["zoll_verraten", "!gruber_tot"],
+      "if": ["zoll_verraten", "!gruber_tot", "!raeumung_los"],
       "art": "river",
       "text": "Der Fluss blieb dicht. In Neu-Ulm stapeln sich die beschlagnahmten Toten bis unters Dach des Zollhauses. Gruber hat neun Fenster zugemauert und schläft in Uniform. Seite vierzig hat er nie gelesen."
+    },
+    {
+      "if": ["raeumung_los", "!gruber_tot"],
+      "art": "river",
+      "text": "Knoten 12 gehört jetzt zu Bayern. Gruber hat neben den Urnen einen Schreibtisch aufgestellt und verzollt nach. Er ist bei Aalen, Albert. Es sind achtzig Millionen, er rechnet mit Überstunden.\nGesehen hat man ihn noch nie so glücklich."
+    },
+    {
+      "if": ["zwei_heim"],
+      "art": "fort",
+      "text": "Eugen Nuding war als Erster wieder zu Hause und hat allen erzählt, dass du das machst. Es hat ihm keiner geglaubt. Er hat fünfzig Bons darauf gewettet und besitzt jetzt die halbe Burg."
+    },
+    {
+      "if": ["zwei_reue"],
+      "art": "fort",
+      "text": "Eugen Nuding hat niemandem gesagt, wie er für einen Nachmittag hieß. Er führt auf der Burg die Wasserliste. Sie ist nicht mehr alphabetisch."
+    },
+    {
+      "if": ["zwei_da", "!zweiter_tot"],
+      "art": "fort",
+      "text": "Eugen Nuding hat sich in Regal vier so gut erholt, dass er jetzt jedes Jahr zwei Wochen dort verbringt. Er nennt es Urlaub. Er nimmt ein Kissen mit."
+    },
+    {
+      "if": ["zwei_leiche"],
+      "art": "hero",
+      "text": "Im Knoten 12 liegt Eugen Nuding, Los Nummer zwei, unter deinem Namen. Im Buch der Burg bist du deshalb gestorben, ordentlich, mit Datum. Du bekommst zweimal im Jahr Blumen. Du hast ihnen nie gesagt, für wen sie sind."
     },
     {
       "if": ["zoll_stempel"],

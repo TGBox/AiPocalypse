@@ -326,6 +326,32 @@
       "name": "Zwei mit einer Trage",
       "once": true,
       "if": ["leitstelle_um"]
+    },
+    {
+      "id": "zweites_los",
+      "weight": 9,
+      "kind": "talk",
+      "dialog": "zweiter",
+      "name": "Los Nummer zwei",
+      "once": true,
+      "if": ["stollen_frei", "day:2", "!knoten_da", "!finale", "!zweiter_tot"]
+    },
+    {
+      "id": "einladung",
+      "weight": 9,
+      "kind": "talk",
+      "dialog": "einladung",
+      "name": "Eine Einladung",
+      "once": true,
+      "if": ["day:3", "level:3", "!knoten_da", "!finale", "!leitstelle_aus", "chance:einladung:55"],
+      "look": {"kind": "guard", "color": "#4a5a66"}
+    },
+    {
+      "id": "abholung",
+      "weight": 0,
+      "kind": "fight",
+      "text": "„Dann eben ohne Kissen“, sagt der Vorderste und klappt den Sarg wieder zu. Er wirkt gekränkt. Sein Laser wirkt nicht gekränkt.",
+      "units": ["aussendienst", "drohne", "aussendienst"]
     }
   ]
 }

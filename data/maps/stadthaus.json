@@ -29,7 +29,7 @@
       "name": "Aufzug zum Knoten 12",
       "text": "Zwei Knöpfe: „Erdgeschoss“ und „Unter der Erde“. Traglast: acht Personen oder zwanzig Urnen.",
       "dialog": "aufzug",
-      "way": {"map": "knoten", "if": ["leitung_frei|aufzug_schacht|finale"]}
+      "way": {"map": "knoten", "if": ["leitung_frei|aufzug_schacht|knoten_da|finale"]}
     },
     {
       "id": "prospekt",

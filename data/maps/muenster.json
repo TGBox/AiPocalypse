@@ -41,7 +41,7 @@
       "prop": "shelf",
       "name": "Chorgestühl",
       "text": "Geschnitzte Köpfe von Philosophen. Einer ist nicht geschnitzt. Er fällt nur auf, weil er am gesündesten aussieht.",
-      "once": ["xp:15"],
+      "once": ["xp:15", "flag:spur_gruft"],
       "once_text": "Der echte Kopf hat einen alten Schaltplan der Innenstadt im Mund. Unter dem Stadthaus ist ein Raum eingezeichnet, neben dem ein Totenkopf lacht."
     },
     {
@@ -51,6 +51,14 @@
       "name": "Leerer Sockel",
       "text": "„Der Ulmer Spatz.“ Die Figur fehlt. Auf dem Boden Kratzspuren von Krallen, rückwärts. Er wollte wohl nicht mit.",
       "lore": "spatzfigur"
+    },
+    {
+      "id": "bodenplatte",
+      "at": [22, 11],
+      "prop": "hatch",
+      "name": "Bodenplatte mit Totenkopf",
+      "text": "Sie lacht. Sie ist die Einzige hier.",
+      "dialog": "krypta"
     },
     {
       "id": "portal_innen",

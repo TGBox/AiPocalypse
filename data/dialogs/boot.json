@@ -1,12 +1,24 @@
 {
   "_start": [
+    {"if": ["zoll_verraten"], "to": "weg"},
     {"if": ["item:fahrtenbuch|quest:zoll:done"], "to": "leer"},
     {"if": ["quest:zoll:active"], "to": "suche"},
     {"if": [], "to": "start"}
   ],
   "start": {
     "text": "Ein flaches Holzboot. „Bis Wien, einfache Fahrt.“ Unter der Bank liegt ein Buch in Ölzeug, daneben eine Laterne und ein Paar Schuhe, die niemand vermisst.",
-    "options": [{"text": "Das Buch ansehen.", "to": "suche"}, {"text": "Nichts anfassen."}]
+    "options": [
+      {"text": "Das Buch ansehen.", "to": "suche"},
+      {"text": "Einsteigen. Egon hat schon die Ruder in der Hand.", "if": ["zunft_fahrt"], "to": "fahrt"},
+      {
+        "text": "Unter dem Steg tauchen, dem Sog nach.",
+        "if": ["spur_fluss", "!zoll_verraten"],
+        "skill": "survival",
+        "min": 55,
+        "to": "tauchen"
+      },
+      {"text": "Nichts anfassen."}
+    ]
   },
   "suche": {
     "text": "Es ist das Fahrtenbuch der Zunft. Jede Nacht zwei Boote. Vorn stehen Namen, hinten das Gewicht, dazwischen, was jeder gern gesungen hat.",
@@ -26,6 +38,14 @@
         "text": "Einstecken. Alle sehen hin.",
         "do": ["item:fahrtenbuch:1", "quest:zoll:active", "rep:zunft:-12"]
       },
+      {"text": "Einsteigen. Egon hat schon die Ruder in der Hand.", "if": ["zunft_fahrt"], "to": "fahrt"},
+      {
+        "text": "Unter dem Steg tauchen, dem Sog nach.",
+        "if": ["spur_fluss", "!zoll_verraten"],
+        "skill": "survival",
+        "min": 55,
+        "to": "tauchen"
+      },
       {"text": "Zurücklegen."}
     ]
   },
@@ -35,6 +55,49 @@
   },
   "leer": {
     "text": "Das Boot schaukelt. Unter der Bank liegt jetzt nur noch die Laterne. Sie ist noch warm.",
+    "options": [
+      {"text": "Einsteigen. Egon hat schon die Ruder in der Hand.", "if": ["zunft_fahrt"], "to": "fahrt"},
+      {
+        "text": "Unter dem Steg tauchen, dem Sog nach.",
+        "if": ["spur_fluss", "!zoll_verraten"],
+        "skill": "survival",
+        "min": 55,
+        "to": "tauchen"
+      },
+      {"text": "Weitergehen."}
+    ]
+  },
+  "tauchen": {
+    "text": "Der Sog nimmt dich mit, ohne zu fragen. Das Rohr ist rund, schwarz und voller Leute, die denselben Einfall hatten. Einer hält dich kurz am Ärmel fest. Er meint es nicht so. Er treibt nur.",
+    "do": ["hurt:8", "xp:60"],
+    "options": [{"text": "Luft anhalten.", "to": "kammer"}]
+  },
+  "fahrt": {
+    "text": "Egon rudert, Schorsch hält die Laterne, und keiner sagt ein Wort. Im Rohr ist die Decke so niedrig, dass alle liegen müssen. „Das kann man gar nicht früh genug üben“, flüstert Schorsch.\n\nAm Rand sitzen Tote in einer Reihe, nass und ordentlich gekämmt. Egon grüßt jeden mit Namen.",
+    "options": [{"text": "Zurückgrüßen, sicher ist sicher.", "to": "kammer"}],
+    "alt": [
+      {
+        "if": ["egon_tot|schorsch_tot"],
+        "text": "Zwei Leute von der Zunft rudern, und keiner sagt ein Wort. Im Rohr ist die Decke so niedrig, dass alle liegen müssen. „Das kann man gar nicht früh genug üben“, flüstert einer.\n\nAm Rand sitzen Tote in einer Reihe, nass und ordentlich gekämmt. Die Ruderer grüßen jeden mit Namen."
+      }
+    ]
+  },
+  "kammer": {
+    "text": "Dann wird es weit. Vor dir liegt ein Keller, so groß wie der Münsterplatz, und er ist voller Flaschen. Tausende, alle randvoll, alle beschriftet. Auf der nächsten steht „Hedwig“, auf der daneben „Maier“. Auf einer steht dein Name.\n\nSPATZ hat euch das Wasser gar nicht weggenommen. Er hebt es auf. Fürs Grab, zum Gießen.",
+    "do": ["flag:flaschen_gesehen"],
+    "options": [
+      {
+        "text": "Die eigene Flasche austrinken.",
+        "do": ["heal:full", "flag:fluss_unten", "xp:160", "goto:knoten:rohr"]
+      },
+      {
+        "text": "Alles stehen lassen und weitergehen.",
+        "do": ["flag:fluss_unten", "xp:160", "goto:knoten:rohr"]
+      }
+    ]
+  },
+  "weg": {
+    "text": "Wo das Boot lag, liegt jetzt eine Quittung im Wasser: „Beschlagnahmt, ein Kahn, drei Insassen, davon null lebend.“ Daneben steht ein Zöllner und schaut den Fluss an, als hätte der sich gerade bewegt.",
     "options": [{"text": "Weitergehen."}]
   }
 }

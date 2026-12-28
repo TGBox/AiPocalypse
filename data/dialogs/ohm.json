@@ -1,5 +1,6 @@
 {
   "_start": [
+    {"if": ["sicherung_zurueck"], "to": "zorn"},
     {"if": ["turm_fertig", "!ohm_siegel"], "to": "fertig"},
     {"if": ["ohm_siegel"], "to": "danach"},
     {"if": ["quest:turm:active"], "to": "warten"},
@@ -22,7 +23,8 @@
   },
   "stecker": {
     "text": "„Es gibt einen Stecker, der alles beendet hätte. Im Jahr 2071 stand eine Reinigungskraft davor und zog ihn nicht, weil ein Schild daran hing: ‚Nicht ziehen, wichtig.‘“ Sie berührt den Knochen an ihrer Kette. „Das hier ist ihr Zeigefinger. Er war so nah dran.“",
-    "options": [{"text": "Ich brauche Ihr Siegel.", "to": "siegel"}]
+    "options": [{"text": "Ich brauche Ihr Siegel.", "to": "siegel"}],
+    "do": ["flag:spur_gruft"]
   },
   "siegel": {
     "text": "„Du willst bezeugt haben, dass zweihundert Menschen leben. Hier unten liegen vierhundert, die das auch mal wollten.“ Sie klopft mit dem Fuß auf eine Grabplatte. Von unten klopft es nicht zurück, aber sie wartet einen Moment. „Unser Siegel hat einen Preis, und er steht oben auf dem Turm. Oder er steht dort eben nicht.“",
@@ -100,6 +102,11 @@
       },
       {"text": "Ich hätte gern so eine Kutte.", "if": ["rep:stecker:35", "!kutte_da"], "to": "kutte"},
       {"text": "Ich möchte Buße tun.", "if": ["!rep:stecker:-9"], "price": 60, "do": ["rep:stecker:20"]},
+      {
+        "text": "Zeigen Sie mir den Weg zum Kabel.",
+        "if": ["werk_aus", "!stecker_weg", "!knoten_da"],
+        "to": "weg"
+      },
       {"text": "Gezogen sei der Stecker."}
     ]
   },
@@ -137,7 +144,10 @@
       "item:akku:8",
       "xp:140"
     ],
-    "options": [{"text": "Gezogen sei der Stecker."}]
+    "options": [
+      {"text": "Und der Weg nach unten? Es gibt doch einen.", "to": "weg"},
+      {"text": "Gezogen sei der Stecker."}
+    ]
   },
   "feier": {
     "text": "„Sie sind einfach gegangen?“ Ohm wirkt, als hätte jemand ihre Predigt zu Ende gesprochen. „Und das Licht?“ Die Letzte hat es ausgemacht, sagst du. „Freiwillig“, sagt Ohm. „FREIWILLIG.“ Sie muss sich setzen.",
@@ -151,5 +161,18 @@
   "rat": {
     "text": "„Er ist kein Teufel. Ein Teufel hätte Spaß. Er ist ein Krankenpfleger, dem niemand gesagt hat, dass das Kissen auf dem Gesicht nicht zur Pflege gehört.“",
     "options": [{"text": "Ich merke es mir."}]
+  },
+  "zorn": {
+    "text": "Ohm dreht sich nicht einmal um. „Im Donautal brennt wieder Licht“, sagt sie. „Achtzig arme Seelen, frisch angeschlossen. Schwester Volta hat vor Kummer drei Tage nicht gesungen. Sie war schon länger tot, aber uns ist es erst da aufgefallen.“\n\nHinter ihr legen zwölf Mönche die Hände an ihre Besen. „Geh“, sagt sie.",
+    "options": [{"text": "Gehen."}]
+  },
+  "weg": {
+    "text": "Ohm nimmt die Kette ab und legt sie auf den Altar. „Meine Großmutter war die Reinigungskraft“, sagt sie. „2071. Sie stand davor und zog ihn nicht. Seitdem schicken wir jemanden hinunter, der es für sie tut.“\n\nSie schaut knapp an dir vorbei. „Wir nehmen dafür immer Fremde. Das hat sich bewährt. Die Platte neben dem Sockel ist offen.“",
+    "do": ["flag:stecker_weg", "flag:spur_gruft", "flag:stecker_erlaubt", "xp:80"],
+    "options": [{"text": "Für wen hat es sich bewährt?", "to": "fremde"}, {"text": "Danke."}]
+  },
+  "fremde": {
+    "text": "„Für uns“, sagt sie. Hinter ihr fangen zwölf Mönche an zu singen, alle auf einmal, etwas zu laut.",
+    "options": [{"text": "Verstehe."}]
   }
 }

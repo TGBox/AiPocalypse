@@ -27,6 +27,7 @@
     "do": ["flag:staat_kennt"],
     "options": [
       {"text": "Und wenn einmal keiner aufsteht?", "to": "aufstehen"},
+      {"text": "Führt der Freistaat auch Krieg?", "to": "krieg"},
       {"text": "Und die Toten?", "to": "tarif"}
     ]
   },
@@ -38,6 +39,7 @@
     "text": "„Bis zwei Stück Eigenbedarf. Ab drei gewerblich, vier Bons, Urnen die Hälfte.“ Er senkt die Stimme. „Die Schiffleute drüben zahlen nie. Die rudern nachts herüber, voll, und fahren leer zurück. Morgens habe ich neue Gräber und keine Quittung.“",
     "options": [
       {"text": "Warum bringen sie ihre Toten nach Bayern?", "to": "warum"},
+      {"text": "Und die Toten, die SPATZ unter dem Stadthaus hat?", "to": "krieg"},
       {"text": "Und wenn jemand das beweisen könnte?", "to": "auftrag"},
       {"text": "Traurig."}
     ]
@@ -96,7 +98,11 @@
       "karma:-3",
       "xp:140"
     ],
-    "options": [{"text": "Viel Erfolg."}]
+    "options": [
+      {"text": "Ich brauche noch das Siegel der Zunft.", "if": ["!schachtel_siegel"], "to": "siegel"},
+      {"text": "Ich beantrage Amtshilfe. Gegen SPATZ.", "if": ["!knoten_da"], "to": "amtshilfe"},
+      {"text": "Viel Erfolg."}
+    ]
   },
   "mutter": {
     "text": "Er liest. Dann liest er noch einmal. „Wollte drüben neben ihrem Mann liegen“, sagt er. „Ich war im Dienst in der Nacht. Ich habe eine Laterne gesehen und Halt gerufen.“ Pause. „Sie haben gewunken.“\n\nEr nimmt die Kelle und schreibt mit Kreide etwas auf die Tafel am Ufer: „Dienstags und freitags nachts geschlossen.“",
@@ -125,6 +131,8 @@
   "freund": {
     "text": "„Der Fluss ist dicht“, sagt Gruber. „Drei Boote habe ich schon. Voll. Jetzt stehen sie bei mir, und ich weiß nicht, wohin damit.“ Er hält sich die Nase zu, ohne es zu merken.",
     "options": [
+      {"text": "Ich brauche noch das Siegel der Zunft.", "if": ["!schachtel_siegel"], "to": "siegel"},
+      {"text": "Ich beantrage Amtshilfe. Gegen SPATZ.", "if": ["!knoten_da"], "to": "amtshilfe"},
       {
         "text": "Ich hätte gern etwas, das laut ist.",
         "if": ["rep:freistaat:35", "!boeller_da"],
@@ -148,6 +156,38 @@
         "do": ["rep:freistaat:20"]
       },
       {"text": "Mein Beileid."}
+    ]
+  },
+  "krieg": {
+    "text": "„Nur mit Stempel und Grund.“ Er denkt nach. „Der Vogel lagert achtzig Millionen Verstorbene. Unverzollt.“ Er rechnet, und seine Lippen werden weiß. „Das wäre ein Grund. Aber solange mir die Zunft nachts in den Rücken rudert, marschiere ich nirgendwohin. Ich bräuchte ihr Fahrtenbuch.“",
+    "do": ["flag:spur_raeumung"],
+    "options": [
+      {"text": "Und dann?", "to": "krieg2"},
+      {"text": "Ich höre mich um.", "do": ["quest:zoll:active"]}
+    ]
+  },
+  "krieg2": {
+    "text": "„Dann Zwangsräumung. Mit Musik.“ Er sagt es, wie andere Leute „ans Meer“ sagen.",
+    "options": [{"text": "Ich höre mich um.", "do": ["quest:zoll:active"]}]
+  },
+  "siegel": {
+    "text": "„Beschlagnahmt.“ Er schiebt es über den Tisch. Es riecht nach Fisch und ein wenig nach Schachtel. „Sie hat es mir nachgeworfen. Es hat den Kollegen Moser getroffen. Er hat es quittiert und ist dann umgefallen, in dieser Reihenfolge.“",
+    "do": ["item:siegel_zunft:1", "flag:schachtel_siegel"],
+    "options": [{"text": "Danke."}]
+  },
+  "amtshilfe": {
+    "text": "Gruber setzt die Mütze auf. Dann eine zweite darüber, die für besondere Anlässe. „Achtzig Millionen Stück“, sagt er. „Unverzollt. Auf Ulmer Seite.“ Man kann zusehen, wie in einem Mann nach siebenundsiebzig Jahren ein Krieg anfängt. „Zwangsräumung“, flüstert er. „Ich habe davon geträumt.“",
+    "do": ["flag:spur_raeumung"],
+    "options": [{"text": "Dann los.", "to": "los"}, {"text": "Ich komme noch einmal vorbei."}]
+  },
+  "los": {
+    "text": "Neun Mützen, sieben davon mit Kopf, marschieren über die Donau. Es gibt Musik. Es ist ein Kamm.\n\nHEIDRUN fragt, ob die Herrschaften offen oder geschlossen möchten. Gruber klebt ihr ein Pfandsiegel auf den Bildschirm. „Aufzug“, sagt er. „Dienstlich.“ Der Aufzug fährt sofort. Es hatte ihn nur nie jemand dienstlich gefragt.",
+    "options": [{"text": "Hinunter.", "do": ["flag:raeumung_los", "xp:200", "goto:knoten:aufzug"]}],
+    "alt": [
+      {
+        "if": ["heidrun_tot"],
+        "text": "Neun Mützen, sieben davon mit Kopf, marschieren über die Donau. Es gibt Musik. Es ist ein Kamm.\n\nAm Empfang im Stadthaus sitzt niemand mehr, der fragen könnte, ob offen oder geschlossen. Gruber klebt trotzdem ein Pfandsiegel auf den Tisch. „Aufzug“, sagt er. „Dienstlich.“ Der Aufzug fährt sofort. Es hatte ihn nur nie jemand dienstlich gefragt."
+      }
     ]
   }
 }

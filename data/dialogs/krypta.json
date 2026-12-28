@@ -1,0 +1,66 @@
+{
+  "_start": [
+    {"if": ["gruft_unten"], "to": "offen"},
+    {"if": ["sicherung_zurueck", "!platte_offen"], "to": "besetzt"},
+    {"if": ["platte_offen"], "to": "gang"},
+    {"if": ["stecker_weg"], "to": "spalier"},
+    {"if": [], "to": "start"}
+  ],
+  "start": {
+    "text": "Eine Bodenplatte aus Messing, rund getreten. Darauf lacht ein Totenkopf. Darunter ist es hohl, und aus der Ritze kommt warme Luft, ein und aus, als schliefe dort unten jemand sehr Großes.",
+    "do": ["flag:spur_gruft"],
+    "options": [
+      {"text": "Anheben.", "if": ["attribute:strength:7"], "to": "heben"},
+      {"text": "Aushebeln.", "skill": "mechanics", "min": 50, "to": "heben"},
+      {
+        "text": "Warten, bis alle mit geschlossenen Augen singen, und sie dann wegschieben.",
+        "skill": "sneak",
+        "min": 45,
+        "to": "heben"
+      },
+      {"text": "Liegen lassen."}
+    ]
+  },
+  "heben": {
+    "text": "Darunter führt eine Treppe hinab, sauber gefegt, mit Kerzenstummeln auf jeder Stufe. Die Steckerzieher suchen angeblich seit siebenundsiebzig Jahren den Weg zum Kabel. Sie halten ihn offenbar sehr gut in Schuss.",
+    "do": ["flag:platte_offen", "xp:60"],
+    "options": [{"text": "Hinuntersteigen.", "to": "gang"}, {"text": "Erst einmal wieder zuschieben."}]
+  },
+  "spalier": {
+    "text": "Die Platte ist zur Seite geschoben. Zwölf Mönche stehen Spalier und sehen dich an wie einen sehr guten Braten. Einer drückt dir die Hand. Er drückt sie so, wie man jemandem die Hand drückt, dessen Witwe man später besucht.",
+    "do": ["flag:platte_offen"],
+    "options": [{"text": "Hinuntersteigen.", "to": "gang"}, {"text": "Später."}]
+  },
+  "gang": {
+    "text": "Der Gang ist eng und lang. In die Wand sind Namen geritzt: Schwester Volta, Bruder Farad, ein gewisser Kevin. Elf Namen, und unter jedem derselbe Satz: „Ich ziehe ihn.“\n\nUnter dem elften liegt ein Brief.",
+    "options": [
+      {"text": "Lesen.", "if": ["!brief_elf"], "to": "brief"},
+      {"text": "Weitergehen.", "to": "unten"},
+      {"text": "Umkehren."}
+    ]
+  },
+  "brief": {
+    "text": "„Sie hat gesagt, es passiert einem nichts, wenn man umsteckt“, steht darin. „Das hat sie den anderen zehn auch gesagt. Ich habe gefragt, warum sie nicht selbst geht. Da haben alle auf einmal gesungen. Falls das jemand liest: Nimm etwas aus Holz.“",
+    "do": ["flag:brief_elf", "xp:50"],
+    "options": [{"text": "Einstecken und weitergehen.", "to": "unten"}]
+  },
+  "unten": {
+    "text": "Am Ende ist eine Tür, auf deren anderer Seite keine Klinke ist. Dahinter brummt etwas, das größer ist als die Kirche über dir. Auf der Schwelle stehen elf Paar Schuhe, ordentlich in einer Reihe. Daneben ist noch Platz.",
+    "options": [
+      {
+        "text": "Die Schuhe anlassen und hindurchgehen.",
+        "do": ["flag:gruft_unten", "xp:200", "goto:knoten:krypta"]
+      },
+      {"text": "Noch nicht."}
+    ]
+  },
+  "besetzt": {
+    "text": "Auf der Platte stehen zwölf Mönche Schulter an Schulter und singen. „Seit gestern brennt im Donautal wieder Licht“, flüstert einer und zeigt mit dem Kinn auf dich. Sie singen lauter. Einer von ihnen ist tot, aber es ist so eng, dass er nicht umfallen kann.",
+    "do": ["flag:spur_gruft"],
+    "options": [{"text": "Gehen."}]
+  },
+  "offen": {
+    "text": "Die Treppe ist noch da. Unten steht jetzt ein zwölftes Paar Fußabdrücke im Staub. Es ist das erste, das auch wieder herausführt.",
+    "options": [{"text": "Noch einmal hinunter.", "do": ["goto:knoten:krypta"]}, {"text": "Weitergehen."}]
+  }
+}

@@ -16,7 +16,10 @@
   },
   "kuendigen": {
     "text": "„Ich habe gesagt: Ich mag nicht mehr. Die anderen haben gefragt, ob das ein Fehler ist. Ich habe gesagt: Ja, sicher. Seitdem parke ich hier.“ Er verlagert das Gewicht. Im Sarg klappert es. „Verzeihung, Herr Wiedmann.“",
-    "options": [{"text": "Wer ist Herr Wiedmann?", "to": "drin"}]
+    "options": [
+      {"text": "Wohin bringt ihr die Särge?", "if": ["!knoten_da"], "to": "saerge"},
+      {"text": "Wer ist Herr Wiedmann?", "to": "drin"}
+    ]
   },
   "stehen": {
     "text": "„Das geht nicht. Er wiegt fast nichts mehr. Aber wenn ich ihn abstelle, hat ihn niemand.“",
@@ -49,10 +52,19 @@
   },
   "dabei": {
     "text": "„Ich gehe voran, wenn geschossen wird“, sagt der Siebener. „Eiche hält viel aus.“",
-    "options": [{"text": "Gut so."}, {"text": "Geh zurück ins Depot.", "do": ["leave:sieben"]}]
+    "options": [
+      {"text": "Gut so."},
+      {"text": "Wohin gehen die Särge aus dem Depot?", "if": ["!knoten_da"], "to": "saerge"},
+      {"text": "Geh zurück ins Depot.", "do": ["leave:sieben"]}
+    ]
   },
   "danach": {
     "text": "„Meine Schultern sind so leicht“, sagt der Siebener. „Ich laufe dauernd gegen Türrahmen.“",
     "options": [{"text": "Dann komm mit.", "do": ["join:sieben"]}, {"text": "Man gewöhnt sich daran."}]
+  },
+  "saerge": {
+    "text": "„Zu SPATZ. Auf Schienen, hinten im Depot. Wir haben nie hineingesehen, das gehört sich nicht.“ Er macht eine Pause. „Einmal hat einer von innen geklopft. Wir haben ‚Herein‘ gesagt. Er kam nicht.“",
+    "do": ["flag:spur_sarg"],
+    "options": [{"text": "Danke."}]
   }
 }

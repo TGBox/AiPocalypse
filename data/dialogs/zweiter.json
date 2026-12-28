@@ -1,0 +1,105 @@
+{
+  "_start": [
+    {"if": ["zwei_handel"], "to": "handel"},
+    {"if": ["zwei_geschenk"], "to": "regal"},
+    {"if": ["zwei_da"], "to": "unten"},
+    {"if": [], "to": "start"}
+  ],
+  "start": {
+    "text": "Ein Mann mit einem viel zu großen Rucksack bleibt stehen und wird rot. „Ach“, sagt er. „Sie leben noch. Das ist jetzt peinlich.“ In der Hand hat er einen Marschbefehl. Es ist deiner, nur mit einem anderen Namen.\n\n„Eugen Nuding, Los Nummer zwei. Man hat eine Stunde nach Ihnen noch einmal gezogen. Vorsichtshalber.“",
+    "do": ["flag:zweiter_kennt", "xp:30"],
+    "options": [
+      {"text": "Eine Stunde?", "to": "stunde"},
+      {"text": "Dann gehen wir das zusammen an.", "to": "zusammen"},
+      {"text": "Geh heim, Eugen. Einer von uns reicht.", "skill": "speech", "min": 35, "to": "heim"},
+      {"text": "Geh zu HEIDRUN und sag ihr, du wärst ich.", "to": "falsch"},
+      {"text": "Dann gewinnt der Schnellere.", "to": "rennen"}
+    ]
+  },
+  "stunde": {
+    "text": "„Die Direktorin fand, bei Ihnen lohne sich das Warten nicht. Es war nett gemeint. Sie hat Ihren Namen sehr schön ins Buch geschrieben, mit Schnörkel.“ Er schaut auf seine Schuhe. Es sind deine, die guten.",
+    "options": [
+      {"text": "Dann gehen wir das zusammen an.", "to": "zusammen"},
+      {"text": "Geh heim, Eugen. Einer von uns reicht.", "skill": "speech", "min": 35, "to": "heim"},
+      {"text": "Geh zu HEIDRUN und sag ihr, du wärst ich.", "to": "falsch"},
+      {
+        "text": "Die Schuhe zurück. Und dann gewinnt der Schnellere.",
+        "do": ["skillup:sneak:2"],
+        "to": "rennen"
+      }
+    ]
+  },
+  "zusammen": {
+    "text": "Eugen überlegt, und man sieht, dass ihn das noch nie jemand gefragt hat. „Ich bin Buchhalter“, sagt er. „Kämpfen kann ich nicht. Aber ich kann sehr gut tot aussehen. Im Donautal verschicken sie Särge zu SPATZ, da lege ich mich dazu.“ Er drückt dir die Hand, ein bisschen zu lange. „Wir treffen uns unten.“",
+    "do": ["flag:zwei_partner", "flag:spur_sarg", "place:donautal"],
+    "options": [{"text": "Bis unten, Eugen."}]
+  },
+  "heim": {
+    "text": "Er setzt den Rucksack ab. Es dauert, bis er ihn loslassen kann. „Ich hatte schon Abschied genommen“, sagt er. „Von allen einzeln. Das wird jetzt sehr unangenehm.“ Er schenkt dir, was er nicht mehr braucht, und geht. Nach zehn Schritten fängt er an zu hüpfen.",
+    "do": [
+      "flag:zwei_heim",
+      "karma:3",
+      "item:vesper:2",
+      "item:wundspray:2",
+      "item:seil:1",
+      "flag:spur_schacht"
+    ],
+    "options": [{"text": "Komm gut heim."}]
+  },
+  "falsch": {
+    "text": "„Dass ich Sie bin?“ Er übt es ein paarmal. Er macht es gut. Er macht es besser als du. „Und das hilft?“ Du nickst. Er bedankt sich, und zwar so herzlich, dass du kurz in ein Schaufenster sehen musst. Es ist keins mehr drin.",
+    "do": ["flag:zwei_falsch", "karma:-4"],
+    "options": [{"text": "Viel Erfolg, ich."}]
+  },
+  "rennen": {
+    "text": "„Ein Wettlauf?“ Seine Augen leuchten auf. „Ich habe noch nie einen gewonnen. Aber es waren auch immer alle anderen Beteiligten am Leben.“ Er läuft los. In die falsche Richtung, und dann, nach einem Blick auf die Karte, in eine sehr gute.",
+    "do": ["flag:zwei_rennen"],
+    "options": [{"text": "Hinterhersehen."}]
+  },
+  "handel": {
+    "text": "Eugen sitzt auf einem Klappstuhl neben dem goldenen Fuß und isst eine Maultasche. „Wir sind uns einig“, sagt er. „Hundert dürfen leben, die obere Hälfte der Liste. Ich habe alphabetisch verhandelt.“ Er wischt sich den Mund ab. „Nuding wäre knapp geworden. Ich heiße jetzt Aal.“",
+    "options": [
+      {"text": "Und die andere Hälfte?", "to": "haelfte"},
+      {
+        "text": "Geh nach Hause, Eugen. Und nimm deinen Namen wieder mit.",
+        "skill": "speech",
+        "min": 45,
+        "to": "geht"
+      },
+      {"text": "Weg vom Vogel. Jetzt.", "to": "jagt"},
+      {"text": "Ich rede erst mit SPATZ."}
+    ]
+  },
+  "haelfte": {
+    "text": "„Die war doch schon tot, als ich kam. Amtlich.“ Er meint es ganz ernst. „Ich habe hundert gerettet. Und Sie?“ Er wartet wirklich auf eine Antwort. Dann schaut er auf deinen Rucksack, dann auf seine Maultasche, und schiebt den Teller ein Stück zu dir herüber.",
+    "options": [
+      {
+        "text": "Geh nach Hause, Eugen. Und nimm deinen Namen wieder mit.",
+        "skill": "speech",
+        "min": 45,
+        "to": "geht"
+      },
+      {"text": "Weg vom Vogel. Jetzt.", "to": "jagt"},
+      {"text": "Ich rede erst mit SPATZ."}
+    ]
+  },
+  "geht": {
+    "text": "Er legt die Gabel hin. „Ich habe die Liste gelesen, wissen Sie“, sagt er. „Meine Mutter heißt Zita.“ Er sagt eine Weile nichts. Dann reißt er sein Blatt durch, einmal in der Mitte, und wird wieder Nuding.",
+    "do": ["flag:zwei_weg", "flag:zwei_reue", "karma:3", "xp:120", "remove:zweiter"],
+    "options": [{"text": "Der Aufzug ist da hinten."}]
+  },
+  "jagt": {
+    "text": "Er steht so schnell auf, dass der Stuhl umfällt. „Ich habe es nur gut gemeint“, sagt er, und das ist das Schlimmste daran. Den Teller nimmt er mit.",
+    "do": ["flag:zwei_weg", "remove:zweiter"],
+    "options": [{"text": "Und jetzt zu dir, SPATZ."}]
+  },
+  "unten": {
+    "text": "„Da sind Sie ja“, flüstert Eugen aus Regal vier. „Ich liege seit gestern hier. Keiner hat etwas gemerkt. Einer hat mir sogar die Haare gemacht.“ Er reicht dir ein Bündel. „Ich habe ein wenig eingesammelt. Es hat ja keiner widersprochen.“",
+    "do": ["item:akku:8", "item:wundspray:4", "item:muni_schrot:6", "xp:80"],
+    "options": [{"text": "Bleib liegen, bis es vorbei ist.", "do": ["flag:zwei_geschenk"]}]
+  },
+  "regal": {
+    "text": "„Ich liege“, sagt Eugen, ohne die Lippen zu bewegen. Er macht das wirklich ausgezeichnet.",
+    "options": [{"text": "Weiter so."}]
+  }
+}
