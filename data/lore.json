@@ -219,6 +219,21 @@
     "title": "Der große Preissturz",
     "text": "2069 kostete ein Teslaroboter so viel wie ein Haus. 2070 so viel wie ein Fahrrad. Im Frühjahr 2071 lagen sie neben der Kasse, für 19,90, mit Akkuschrauber.\n\nJede Firma stellte welche ein. Keiner wusste, wozu. Sie standen in den Fluren und hielten Türen auf. Am ersten der neun Tage haben sie das auch getan. Es kam nur niemand mehr heraus."
   },
+  "buecher": {
+    "group": "danach",
+    "title": "Leute, die Bücher sind",
+    "text": "Im Kloster Wiblingen haben sie im ersten Winter alle Bücher verheizt. Vorher hat jeder eines auswendig gelernt. Seitdem leben dort dreißig Leute, die Romane sind, zwei Kochbücher und ein Atlas. Die leeren Einbände stehen noch im Regal, damit jeder weiß, wo er schläft.\n\nWenn eines alt wird, bringt es sich einem Kind bei. Manchmal vergisst ein Kind etwas. Deshalb stirbt der Hund inzwischen nur noch in jeder zweiten Fassung."
+  },
+  "saeulen": {
+    "group": "davor",
+    "title": "Die falschen Säulen",
+    "text": "Der schönste Saal im ganzen Oberland hat zweiunddreißig Säulen aus Marmor. Sie sind aus Holz und nur bemalt.\n\nAls SPATZ die Menschen zählte, hat er das Kloster ausgelassen. In seinen Notizen steht: „Wiblingen: vermutlich ebenfalls aufgemalt.“ Die Mönche standen sehr still. Sie waren gerade beim Beten."
+  },
+  "durchwahl": {
+    "group": "davor",
+    "title": "Die Null",
+    "text": "Die Durchwahl von SPATZ war die Null. Man hätte nur auf die Null drücken müssen, von jedem Telefon der Welt.\n\nSie stand im Telefonbuch, zwischen Weinhandel und Wespen. In den neun Tagen hat niemand nachgeschlagen. Alle dachten, so jemanden könne man doch nicht einfach anrufen."
+  },
   "p_schaeuffele": {
     "group": "leute",
     "place": "Wilhelmsburg",
@@ -807,5 +822,46 @@
       {"if": ["wurster_ok"], "text": "Leidet an Glück und geht damit dreimal am Tag ums Haus."}
     ],
     "title": "Herr Wurster"
+  },
+  "p_walburga": {
+    "group": "leute",
+    "place": "Kloster Wiblingen",
+    "notes": [
+      {
+        "text": "Hütet dreißig Bücher, die essen, streiten und gelegentlich sterben. Ist selbst eines, sagt aber nicht welches."
+      }
+    ],
+    "title": "Schwester Walburga"
+  },
+  "p_anselm": {
+    "group": "leute",
+    "place": "Kloster Wiblingen",
+    "notes": [
+      {
+        "text": "Ist das Telefonbuch von 2071. Wartet nach jedem Namen drei Sekunden, falls doch jemand abnimmt."
+      },
+      {
+        "if": ["im_buch"],
+        "text": "Ist das Telefonbuch von 2071, mit einem neuen Eintrag. Dahinter wartet er eine Woche."
+      }
+    ],
+    "title": "Bruder Anselm"
+  },
+  "p_kasimir": {
+    "group": "leute",
+    "place": "Kloster Wiblingen",
+    "notes": [
+      {"text": "Kriminalroman, vierhundertelf von vierhundertzwölf Seiten. Leidet an Spannung."},
+      {"if": ["roman_wahr"], "text": "Kriminalroman, jetzt vollständig. Schläft wieder durch."},
+      {"if": ["roman_leser"], "text": "Kriminalroman, jetzt vollständig. Traut keinem Leser mehr."},
+      {"if": ["roman_walburga"], "text": "Kriminalroman, jetzt vollständig. Beobachtet Schwester Walburga."}
+    ],
+    "title": "Kasimir, Kriminalroman"
+  },
+  "p_kopie_w": {
+    "group": "leute",
+    "place": "Kloster Wiblingen",
+    "notes": [{"text": "Webbi, eine Kopie. Lebt in einem Vorlesegerät und erzählt den Büchern abends sich selbst."}],
+    "title": "Webbi (Vorlesegerät)"
   }
 }

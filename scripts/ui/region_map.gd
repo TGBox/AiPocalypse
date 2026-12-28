@@ -114,3 +114,8 @@ func _draw_landmark(place: String, at: Vector2) -> void:
 				var tall: float = 10.0 + i * 5.0
 				draw_rect(Rect2(at + Vector2(-15 + i * 10, 12 - tall), Vector2(8, tall)), INK)
 			draw_line(at + Vector2(9, -3), at + Vector2(9, -16), INK, 2.0)
+		"wiblingen":
+			for x: float in [-11.0, 7.0]:
+				draw_rect(Rect2(at + Vector2(x, -10), Vector2(5, 22)), INK)
+				draw_circle(at + Vector2(x + 2.5, -11), 4.0, INK)
+			draw_rect(Rect2(at + Vector2(-7, -2), Vector2(15, 14)), Color(INK, 0.8))

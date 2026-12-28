@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.158.0
+
+- 2026-12-28 (f030889): feat(content): Kloster Wiblingen mit Gruft, Telefonbuch und Krimi ohne Ende
+
 ## SemVer v0.157.0
 
-- 2026-12-28 (af12cc1): feat(content): BÃ¼cherleute, Silberfische und schwere LektÃ¼re
+- 2026-12-28 (a344290): feat(content): BÃ¼cherleute, Silberfische und schwere LektÃ¼re
 
 ## SemVer v0.156.0
 

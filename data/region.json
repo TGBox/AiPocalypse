@@ -34,6 +34,13 @@
       "at_place": "umland",
       "open": true,
       "text": "Von hier sieht man nur den Turm. Das ist der freundlichste Blick auf Ulm."
+    },
+    "wiblingen": {
+      "name": "Kloster Wiblingen",
+      "at": [455, 590],
+      "map": "wiblingen",
+      "entry": "region",
+      "text": "Eine Bibliothek ohne Bücher. Die Bücher sind gerade beim Essen."
     }
   },
   "woods": [
@@ -274,6 +281,21 @@
       "once": true,
       "terrain": "wald"
     },
-    {"id": "radler", "weight": 2, "kind": "talk", "dialog": "radler", "name": "Ausflügler", "once": true}
+    {"id": "radler", "weight": 2, "kind": "talk", "dialog": "radler", "name": "Ausflügler", "once": true},
+    {
+      "id": "rabatt",
+      "weight": 2,
+      "kind": "fight",
+      "text": "Drei Teslaroboter stehen am Straßenrand und halten eine Tür auf. Es ist eine Autotür. Das Auto fehlt. „Nach Ihnen“, sagt der erste und kommt sehr schnell näher.",
+      "units": ["rabattroboter", "rabattroboter", "rabattroboter"]
+    },
+    {
+      "id": "silberfische",
+      "weight": 2,
+      "kind": "fight",
+      "text": "Es raschelt im Laub. Drei Silberfische, lang wie Hunde, blättern in einem Wanderer. Der eine liest den anderen vor. Dann riechen sie, dass du noch ungelesen bist.",
+      "units": ["silberfisch", "silberfisch", "silberfisch"],
+      "terrain": "wald"
+    }
   ]
 }

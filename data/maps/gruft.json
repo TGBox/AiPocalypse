@@ -1,0 +1,99 @@
+{
+  "name": "Gruft von Wiblingen",
+  "floor": "slab",
+  "tint": "#8d93a0",
+  "music": "tief",
+  "dark": true,
+  "place": "wiblingen",
+  "floors": [],
+  "entries": {"treppe": [4, 5]},
+  "exits": [],
+  "objects": [
+    {
+      "id": "gruft_hoch",
+      "at": [3, 3],
+      "prop": "stairs",
+      "name": "Treppe nach oben",
+      "text": "Oben sagt jemand „Sein oder Nichtsein“. Hier unten hat man sich entschieden.",
+      "exit": {"map": "wiblingen", "entry": "gruft"}
+    },
+    {
+      "id": "sarkophag0",
+      "at": [7, 17],
+      "prop": "altar",
+      "name": "Sarkophag von Abt Modestus",
+      "text": "„Er liebte die Stille.“ Seit drei Wochen liest ihm jemand das Telefonbuch vor. Der Deckel hat einen Riss. Er war gestern noch nicht da."
+    },
+    {
+      "id": "sarkophag1",
+      "at": [12, 18],
+      "prop": "altar",
+      "name": "Sarkophag ohne Namen",
+      "text": "Der Deckel liegt schief. Innen ist ein Kissen, zwei Decken und eine Tasse. Bruder Anselm schläft hier. Er sagt, man hat seine Ruhe."
+    },
+    {
+      "id": "sarkophag2",
+      "at": [26, 20],
+      "prop": "altar",
+      "name": "Doppelsarkophag",
+      "text": "Ein Abt und sein Bibliothekar. Sie haben sich fünfzig Jahre lang um einen Rückgabetermin gestritten."
+    },
+    {
+      "id": "kirchenschatz",
+      "at": [32, 5],
+      "prop": "chest",
+      "name": "Klosterschatz",
+      "text": "Ein Kelch, ein Zahn der heiligen Ursula und ein Bibliotheksausweis, der wohl auch heilig ist.",
+      "loot": {"pfandbon": 48, "akku": 4, "wundspray": 2},
+      "lock": {"skill": "mechanics", "min": 45, "text": "Ein Schloss von 1750. Es hat schon Schweden ausgesperrt."},
+      "karma": -2
+    },
+    {
+      "id": "kerzenkiste",
+      "at": [5, 8],
+      "prop": "chest",
+      "name": "Kerzenkiste",
+      "text": "Kerzen, Zündhölzer und ein halber Silberfisch. Die andere Hälfte sucht ihn.",
+      "loot": {"muni_naegel": 24, "muni_schrot": 4, "wundspray": 1}
+    }
+  ],
+  "units": [
+    {"id": "silberfisch0", "type": "silberfisch", "at": [18, 8], "group": "g1", "side": "hostile"},
+    {"id": "silberfisch1", "type": "silberfisch", "at": [20, 6], "group": "g1", "side": "hostile"},
+    {"id": "silberfisch2", "type": "silberfisch", "at": [9, 21], "group": "g2", "side": "hostile"},
+    {"id": "silberfisch3", "type": "silberfisch", "at": [12, 23], "group": "g2", "side": "hostile"},
+    {"id": "silberfisch4", "type": "silberfisch", "at": [7, 16], "group": "g2", "side": "hostile"},
+    {"id": "silberfisch5", "type": "silberfisch", "at": [29, 8], "group": "g3", "side": "hostile"},
+    {"id": "anselm0", "type": "anselm", "at": [29, 22], "facing": 2}
+  ],
+  "rows": [
+    "                                    ",
+    " ##########  ############           ",
+    " #........#  #....g.....#  ######## ",
+    " #........####..........#  #......# ",
+    " #..............p....p..####...c..# ",
+    " #..........u...p....p............# ",
+    " #................................# ",
+    " #........####....................# ",
+    " #......w.#  #..........####......# ",
+    " ##########  #.....u....#  #......# ",
+    "             #..........#  ######## ",
+    "             ####....####           ",
+    "                #....############## ",
+    "   ##############....#............# ",
+    "   #............#....#.L..........# ",
+    "   #.g............................# ",
+    "   #..............u...............# ",
+    "   #.........................u....# ",
+    "   #............######............# ",
+    "   #............#    #............# ",
+    "   #...u........#    #............# ",
+    "   #............#    #............# ",
+    "   #..........w.#    #............# ",
+    "   #.cc.........#    #............# ",
+    "   #............#    #..w........g# ",
+    "   ##############    #............# ",
+    "                     ############## ",
+    "                                    "
+  ]
+}

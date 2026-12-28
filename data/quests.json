@@ -667,5 +667,48 @@
         "at": {"map": "data_al", "unit": "webbi"}
       }
     ]
+  },
+  "durchwahl": {
+    "title": "Das Telefonbuch",
+    "notes": [
+      {
+        "text": "SPATZ hat eine Durchwahl, und sie stand in genau einem Telefonbuch. Es heißt Bruder Anselm, lebt im Kloster Wiblingen und sitzt gerade in der Gruft, um den Toten ihre Nummern vorzulesen."
+      }
+    ],
+    "steps": [
+      {
+        "text": "Frag Schwester Walburga im Kloster Wiblingen, südlich von Ulm, nach dem Telefonbuch.",
+        "done": "traf_walburga|item:durchwahl",
+        "at": {"map": "wiblingen", "unit": "walburga"}
+      },
+      {
+        "text": "Geh durch den Kreuzgang in die Gruft und lass dir von Bruder Anselm die Durchwahl von SPATZ geben.",
+        "done": "item:durchwahl",
+        "at": {"map": "gruft", "unit": "anselm"}
+      }
+    ]
+  },
+  "roman": {
+    "title": "Der Mörder war",
+    "notes": [
+      {
+        "text": "Kasimir ist ein Kriminalroman, aber ihm fehlt die letzte Seite. Die Frau, die sie auswendig konnte, ist mitten im Satz gestorben. Ein zweites Buch hatte jemand mit in die Klinik auf dem Eselsberg genommen."
+      },
+      {
+        "if": ["item:letzte_seite"],
+        "text": "Du hast die letzte Seite. Kasimir wartet im Kloster Wiblingen, und mit ihm dreißig andere Bücher."
+      }
+    ],
+    "steps": [
+      {
+        "text": "Such in der Klinik am Eselsberg nach der letzten Seite. Jemand hat sie dort am Bett gehabt.",
+        "done": "item:letzte_seite"
+      },
+      {
+        "text": "Bring Kasimir im Kloster Wiblingen die letzte Seite. Was du vorliest, ist deine Sache.",
+        "done": "nie",
+        "at": {"map": "wiblingen", "unit": "kasimir"}
+      }
+    ]
   }
 }

@@ -1,0 +1,58 @@
+{
+  "_start": [{"if": ["quest:durchwahl:done"], "to": "danach"}, {"if": [], "to": "start"}],
+  "start": {
+    "text": "Ein Mönch sitzt auf einem Sarkophag und liest von innen vor. „Schmid, Walter. Schmidt, Agnes. Schmidt, Albert.“ Bei jedem Namen wartet er drei Sekunden. Es sind sehr höfliche drei Sekunden.",
+    "do": ["quest:durchwahl:active"],
+    "options": [
+      {"text": "Bruder Anselm? Ich brauche eine Nummer.", "to": "nummer"},
+      {"text": "Warum wartest du nach jedem Namen?", "to": "warten"},
+      {"text": "Weitergehen."}
+    ]
+  },
+  "warten": {
+    "text": "„Damit er abnehmen kann.“ Er sagt es, als wäre es selbstverständlich. „Ich habe hundertvierzehntausend Nummern im Kopf. Bei zweien habe ich gedacht, da wäre etwas. Es war beide Male mein eigener Magen.“",
+    "options": [{"text": "Ich brauche eine Nummer.", "to": "nummer"}]
+  },
+  "nummer": {
+    "text": "„Gern. Ich kann aber nur von vorn. Es ist wie ein Lied.“ Er holt Luft. „Abele, Abt, Achatz, Ackermann, Adä …“",
+    "options": [
+      {"text": "Zuhören. Bis L wie Längsdenker.", "do": ["time:420", "karma:2", "xp:40"], "to": "zuhoeren"},
+      {"text": "Webbi, hör du mit. Du bist schneller.", "if": ["with:webbi"], "to": "webbi"},
+      {"text": "Stopp. Gelbe Seiten. Rubrik: Weltuntergang.", "skill": "speech", "min": 40, "to": "gelb"},
+      {"text": "Später."}
+    ]
+  },
+  "zuhoeren": {
+    "text": "Du setzt dich dazu. Nach zwei Stunden ist er bei F, und du kennst ganze Straßen. Nach fünf Stunden weinst du bei einer Familie Kübler, weil sie elf Einträge hatten. Nach sieben Stunden sagt er: „Längsdenker.“ Und dann nichts mehr.",
+    "options": [{"text": "Und die Nummer?", "to": "null"}]
+  },
+  "webbi": {
+    "text": "Webbi setzt sich neben ihn, sehr nah. „Lesen Sie so schnell, wie Sie denken“, sagt er. „Ich komme mit. Und wenn Sie wollen, warte ich bei jedem.“ Anselm liest. Es dauert neun Minuten, und danach hat er rote Augen und Webbi den Arm um ihn.\n\n„Kübler“, sagt Webbi leise. „Elf Einträge. Die hatten alle am selben Tag Geburtstag, aus Prinzip.“",
+    "options": [{"text": "Und Längsdenker?", "do": ["bond:webbi:4"], "to": "null"}]
+  },
+  "gelb": {
+    "text": "Er blättert in sich. Man sieht es an den Augen. „Weltuntergang, siehe: Kundendienst. Kundendienst, siehe: Längsdenker AG.“ Er blinzelt. „Das stand die ganze Zeit da. Zwischen Weinhandel und Wespen.“",
+    "options": [{"text": "Und die Nummer?", "to": "null"}]
+  },
+  "null": {
+    "text": "„Längsdenker AG, Kundendienst, Durchwahl: null.“ Er schreibt es auf, und seine Hand zittert. „Einfach die Null. Jeder hätte ihn anrufen können. Jeder. Man hätte nur auf die Null drücken müssen.“\n\nDarunter steht noch etwas, ganz klein. „Wenn Sie ihn nicht erreichen: F. Halm, privat. Jederzeit.“",
+    "do": ["item:durchwahl:1", "quest:durchwahl:done", "xp:160", "lore:durchwahl"],
+    "options": [{"text": "Danke, Anselm. Geh nach oben, schlafen.", "to": "danach"}]
+  },
+  "danach": {
+    "text": "„Ich bin jetzt bei Z“, sagt Anselm. „Zwiebel, Gertrud. Danach kommt nichts mehr. Ich habe Angst vor danach.“ Er überlegt. „Darf ich Ihre Nummer haben? Nur, damit es weitergeht.“",
+    "options": [
+      {
+        "text": "Ich habe kein Telefon. Trag mich trotzdem ein.",
+        "if": ["!im_buch"],
+        "do": ["flag:im_buch", "karma:2", "xp:40"],
+        "to": "eintrag"
+      },
+      {"text": "Alles Gute, Anselm."}
+    ]
+  },
+  "eintrag": {
+    "text": "Er schließt die Augen und trägt dich ein. Es dauert. „So“, sagt er. „Sie sind der erste neue Eintrag seit siebenundsiebzig Jahren. Hinter Ihrem Namen warte ich nicht drei Sekunden. Hinter Ihrem Namen warte ich eine ganze Woche.“",
+    "options": [{"text": "Das ist nett. Glaube ich."}]
+  }
+}
