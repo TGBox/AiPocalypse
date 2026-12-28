@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.159.0
+
+- 2026-12-28 (3f4b8ad): feat(world): Sendemast mit Flugwarnlicht
+
 ## SemVer v0.158.0
 
-- 2026-12-28 (f030889): feat(content): Kloster Wiblingen mit Gruft, Telefonbuch und Krimi ohne Ende
+- 2026-12-28 (a0a8cff): feat(content): Kloster Wiblingen mit Gruft, Telefonbuch und Krimi ohne Ende
 
 ## SemVer v0.157.0
 
