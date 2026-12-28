@@ -1759,7 +1759,7 @@
     "perception": 8,
     "evasion": 9,
     "armor": {"block": 2, "absorb": 25},
-    "look": {"kind": "android", "color": "#e4e9ec", "badge": "Webbi"},
+    "look": {"kind": "webbi", "color": "#eef0f1"},
     "dialog": "webbi",
     "barks": [
       "Was fehlt Ihnen? Und wie lange schon?",

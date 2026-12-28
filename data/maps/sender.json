@@ -44,7 +44,7 @@
       "name": "Schaltkasten für das Flugwarnlicht",
       "text": "Er blinkt dich an.",
       "dialog": "kopie_s",
-      "look": {"kind": "android", "color": "#b9c4c9", "badge": "Webbi"}
+      "look": {"kind": "webbi", "color": "#eef0f1"}
     },
     {
       "id": "studiotuer",

@@ -438,7 +438,7 @@
     {
       "if": ["webbi_tot"],
       "art": "ruin",
-      "text": "Bei Data-AL geht die Tür noch immer von selbst auf. Es fragt aber keiner mehr, was fehlt. Dr. Aksoy hat das Namensschild behalten. Er trägt es innen am Kittel."
+      "text": "Bei Data-AL geht die Tür noch immer von selbst auf. Es fragt aber keiner mehr, was fehlt. Dr. Aksoy hat das Stethoskop behalten. Er trägt es unter dem Kittel, auf der linken Seite."
     },
     {
       "if": ["geht_weiter"],

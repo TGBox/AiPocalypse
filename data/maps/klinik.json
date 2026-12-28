@@ -250,7 +250,7 @@
       "name": "Beatmungsmaschine",
       "text": "Ein Schrank mit zwölf Schläuchen. Er atmet, und zwölf Leute machen mit.",
       "dialog": "kopie_k",
-      "look": {"kind": "android", "color": "#b9c4c9", "badge": "Webbi"}
+      "look": {"kind": "webbi", "color": "#eef0f1"}
     }
   ],
   "units": [

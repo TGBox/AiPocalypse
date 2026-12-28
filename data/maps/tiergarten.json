@@ -33,7 +33,7 @@
       "name": "Audioführer",
       "text": "Ein Hörer an einem Ständer. Er begrüßt schon einmal den Boden.",
       "dialog": "kopie_t",
-      "look": {"kind": "android", "color": "#b9c4c9", "badge": "Webbi"}
+      "look": {"kind": "webbi", "color": "#eef0f1"}
     },
     {
       "id": "gehegetor",

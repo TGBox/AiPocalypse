@@ -6,7 +6,7 @@
     {"if": [], "to": "start"}
   ],
   "start": {
-    "text": "Zwischen den Serverschränken steht ein Teslaroboter mit Namensschild. Am Rücken klebt noch das Preisetikett, dreimal durchgestrichen. Er hat einen Arm um einen alten Rechner gelegt, wie um jemanden, der friert.\n\n„Guten Tag! Ich bin Webbi. Haben Sie einen Termin? Das macht nichts. Was fehlt Ihnen?“",
+    "text": "Zwischen den Serverschränken steht ein Teslaroboter, weiß und rund wie ein frisch bezogenes Kissen. Um den Hals hängt ein Stethoskop, auf dem großen schwarzen Gesicht leuchten zwei lachende Augen. Am Rücken klebt noch das Preisetikett, dreimal durchgestrichen. Er hat einen Arm um einen alten Rechner gelegt, wie um jemanden, der friert.\n\n„Guten Tag! Ich bin Webbi. Haben Sie einen Termin? Das macht nichts. Was fehlt Ihnen?“",
     "options": [
       {"text": "Zweihundert Leute verdursten, und SPATZ geht nicht ans Telefon.", "to": "fehlt"},
       {"text": "Mir fehlt nichts.", "to": "nichts"},
@@ -94,7 +94,7 @@
     ]
   },
   "heidrun": {
-    "text": "„Sie hat noch daran gedacht?“ Webbi freut sich so, dass ein Lämpchen platzt. „Sagen Sie ihr: ‚Geht so.‘ Das stimmt fast immer, und es klingt, als hätte man überlegt. Danach fragt man: ‚Und sonst?‘ Dann kommt es heraus.“",
+    "text": "„Sie hat noch daran gedacht?“ Webbi freut sich so, dass seine Augen zwei ganz schmale Bögen werden. „Sagen Sie ihr: ‚Geht so.‘ Das stimmt fast immer, und es klingt, als hätte man überlegt. Danach fragt man: ‚Und sonst?‘ Dann kommt es heraus.“",
     "options": [{"text": "Ich richte es aus."}]
   },
   "termin": {
