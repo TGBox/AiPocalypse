@@ -4,9 +4,14 @@ extends Control
 ## Small compass rose above the bar with one button for each way to turn the camera.
 
 signal turned(quarters: int)
+signal home_requested
 
 const AREA: Vector2 = Vector2(156, 66)
+const HOME_HEIGHT: float = 36.0
 const ROSE: Vector2 = Vector2(78, 34)
+
+
+var _home: Button = null
 
 
 func _init() -> void:
@@ -18,6 +23,17 @@ func _init() -> void:
 	offset_top = offset_bottom - AREA.y
 	_add_button("Y", -1, Vector2(0, 16), "Kamera nach links drehen (Y)")
 	_add_button("X", 1, Vector2(116, 16), "Kamera nach rechts drehen (X)")
+	_home = UiKit.key_button("Zur Figur", "H", func() -> void: home_requested.emit(), "Kamera zurück zu dir")
+	_home.position = Vector2(0, -HOME_HEIGHT - 6)
+	_home.size = Vector2(AREA.x, HOME_HEIGHT)
+	_home.visible = false
+	UiKit.light_up(_home, true)
+	add_child(_home)
+
+
+## The way back, as soon as the hero is out of the picture.
+func show_home(away: bool) -> void:
+	_home.visible = away
 
 
 func _add_button(key: String, quarters: int, at: Vector2, tooltip: String) -> void:

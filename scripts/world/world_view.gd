@@ -31,6 +31,8 @@ var flat: bool = false:
 		if value != flat:
 			flat = value
 			_cut_walls()
+## The player has moved the picture by hand.
+var wandering: bool = false
 var route: Array[Vector2i] = []
 var route_affordable: int = -1
 var threats: Array[Unit] = []
@@ -222,6 +224,7 @@ func _light_windows(lit: bool) -> void:
 # --- Camera and picking -------------------------------------------------------
 
 func center_on(cell: Vector2, instantly: bool = false) -> void:
+	wandering = false
 	_camera.position = HexGrid.to_pixel(cell) + Vector2(0, -12)
 	_camera.position_smoothing_enabled = not instantly
 	_camera.position_smoothing_speed = 6.0
@@ -229,13 +232,15 @@ func center_on(cell: Vector2, instantly: bool = false) -> void:
 		_camera.reset_smoothing()
 
 
+## Moves the picture away from the hero. It stays there until somebody centers it again.
 func scroll(offset: Vector2) -> void:
+	if _camera.position_smoothing_enabled:
+		_camera.position = _camera.get_screen_center_position() # Otherwise it would jump to where it was heading.
 	_camera.position_smoothing_enabled = false
+	wandering = true
 	_camera.position += offset / PIXEL_SIZE
-	var limits: Rect2 = Rect2(HexGrid.to_pixel(Vector2.ZERO), Vector2.ZERO)
-	for corner: Vector2i in [Vector2i(map.size.x, 0), Vector2i(0, map.size.y), map.size]:
-		limits = limits.expand(HexGrid.to_pixel(Vector2(corner)))
-	_camera.position = _camera.position.clamp(limits.position, limits.end)
+	# Kept inside the map itself, its corners would only show darkness.
+	_camera.position = HexGrid.to_pixel(HexGrid.to_ground(_camera.position).clamp(Vector2.ZERO, Vector2(map.size)))
 
 
 ## Turns the picture by quarters around the spot in its middle.
@@ -273,6 +278,11 @@ func to_world(screen: Vector2) -> Vector2:
 
 func to_screen(world: Vector2) -> Vector2:
 	return (world - _camera.get_screen_center_position()) * PIXEL_SIZE + size / 2.0
+
+
+## True if the cell is in the picture, with some distance to its edge.
+func shows(cell: Vector2i) -> bool:
+	return Rect2(Vector2.ZERO, size).grow(-24.0).has_point(to_screen(HexGrid.to_pixel(Vector2(cell))))
 
 
 ## Cell below the mouse. Clicking a figure or an object counts as clicking its cell.

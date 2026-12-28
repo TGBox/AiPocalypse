@@ -18,7 +18,10 @@ const NAMED_VICTIM_KARMA: int = -5
 const VICTIM_STANDING: int = -12
 ## Killing these is no loss to anybody.
 const OUTLAWS: Array[String] = ["blaese", "rosi", "eberhard"]
-const EDGE: float = 5.0
+const EDGE: float = 12.0
+const SCROLL_SPEED: float = 760.0
+## A held right mouse button moves the map after this distance. Less than that is a plain right click.
+const GRAB_DISTANCE: float = 6.0
 ## Way of the mouse with the middle button held that turns the camera by a quarter.
 const TURN_DRAG: float = 110.0
 const EARSHOT: int = 12
@@ -60,6 +63,8 @@ var _dialog_object: Dictionary = {}
 var _redirect: Vector2i = Vector2i(-1, -1)
 var _hover: Vector2i = Vector2i(-1, -1)
 var _dragged: float = 0.0
+var _grabbed: bool = false
+var _grab_length: float = 0.0
 ## The next attack asks for a body part, whatever the kind of attack is.
 var _aim_once: bool = false
 var _city: TravelMap = null
@@ -95,6 +100,7 @@ func _ready() -> void:
 	combat_hud.aimed.connect(_aim_at)
 	combat_hud.add_sibling(compass)
 	compass.turned.connect(_turn_camera)
+	compass.home_requested.connect(_on_action.bind("center"))
 	combat_hud.add_sibling(level_notice)
 	combat_hud.add_sibling(chapter_card)
 	tracker = QuestTracker.new(view)
@@ -145,7 +151,7 @@ func begin(new_state: GameState) -> void:
 	state = new_state
 	side_pack.show_state(state)
 	enter_map(state.map_id, state.cell)
-	say("Alt zeigt alles, was sich anfassen lässt, und legt die Wände flach. Rechtsklick zeigt, wie. F1 erklärt den Rest.", UiKit.AMBER)
+	say("Alt zeigt alles, was sich anfassen lässt, und legt die Wände flach. Rechtsklick zeigt, wie. Rechts halten und ziehen verschiebt die Karte. F1 erklärt den Rest.", UiKit.AMBER)
 
 
 func say(text: String, color: Color = UiKit.GREEN) -> void:
@@ -546,6 +552,7 @@ func _process(delta: float) -> void:
 		return
 	floats.names = Input.is_key_pressed(KEY_ALT)
 	_scroll(delta)
+	compass.show_home(view.wandering and not view.shows(hero.cell))
 	_update_hover()
 	if mode in [Mode.EXPLORE, Mode.WALKING]:
 		_continue_talk(delta)
@@ -569,7 +576,7 @@ func _scroll(delta: float) -> void:
 		elif mouse.y > size.y - EDGE:
 			direction.y += 1.0
 	if not direction.is_zero_approx():
-		view.scroll(direction * 620.0 * delta)
+		view.scroll(direction * SCROLL_SPEED * (2.0 if Input.is_key_pressed(KEY_SHIFT) else 1.0) * delta)
 
 
 func _update_hover() -> void:
@@ -751,9 +758,18 @@ func _unhandled_input(event: InputEvent) -> void:
 		if event.button_index == MOUSE_BUTTON_LEFT:
 			click(cell, event.double_click or event.shift_pressed)
 		elif event.button_index == MOUSE_BUTTON_RIGHT:
-			_right_click(cell, event.position)
+			_grabbed = true
+			_grab_length = 0.0
 		elif event.button_index == MOUSE_BUTTON_MIDDLE:
 			_dragged = 0.0
+	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT:
+		if _grabbed and _grab_length < GRAB_DISTANCE:
+			_right_click(view.pick(event.position), event.position)
+		_grabbed = false
+	elif event is InputEventMouseMotion and _grabbed and event.button_mask & MOUSE_BUTTON_MASK_RIGHT:
+		_grab_length += event.relative.length()
+		if _grab_length >= GRAB_DISTANCE:
+			view.scroll(-event.relative)
 	elif event is InputEventMouseMotion and event.button_mask & MOUSE_BUTTON_MASK_MIDDLE:
 		_dragged += event.relative.x
 		if absf(_dragged) > TURN_DRAG:
@@ -767,7 +783,7 @@ func _key(code: Key) -> void:
 	var actions: Dictionary = {
 		KEY_I: "inventory", KEY_C: "character", KEY_R: "registry", KEY_M: "quests", KEY_S: "sneak", KEY_A: "combat",
 		KEY_ESCAPE: "menu", KEY_SPACE: "weapon", KEY_F: "mode", KEY_Q: "swap", KEY_L: "reload",
-		KEY_ENTER: "end_turn", KEY_KP_ENTER: "end_turn", KEY_F6: "quicksave", KEY_F7: "quickload", KEY_HOME: "center",
+		KEY_ENTER: "end_turn", KEY_KP_ENTER: "end_turn", KEY_F6: "quicksave", KEY_F7: "quickload", KEY_HOME: "center", KEY_H: "center",
 		KEY_TAB: "next_enemy", KEY_F1: "help", KEY_T: "track", KEY_W: "walls", KEY_V: "aim",
 		KEY_Y: "turn_left", KEY_X: "turn_right",
 	}
@@ -958,6 +974,7 @@ func walk(route: Array[Vector2i], run: bool) -> bool:
 		say("Du trägst zu viel. Deine Knie schreiben schon ihr Testament.", UiKit.RED)
 		run = false
 	mode = Mode.WALKING
+	view.wandering = false
 	var duration: float = RUN_TIME if run and not sneaking else WALK_TIME
 	for cell: Vector2i in route:
 		if cell in occupied():
@@ -965,7 +982,8 @@ func walk(route: Array[Vector2i], run: bool) -> bool:
 		_open_if_door(cell)
 		await _glide(hero, cell, duration)
 		state.cell = hero.cell
-		view.center_on(Vector2(hero.cell))
+		if not view.wandering: # Whoever looks around while walking keeps the view.
+			view.center_on(Vector2(hero.cell))
 		_companions_follow()
 		_cells += 1
 		if _cells % CELLS_PER_MINUTE == 0:

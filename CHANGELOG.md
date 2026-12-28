@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.183.0
+
+- 2026-12-28 (960aae5): feat(world): Karte mit der rechten Maustaste verschieben, Knopf zurÃ¼ck zur Figur
+
 ## SemVer v0.182.2
 
-- 2026-12-28 (47d362d): docs: Leistung protokollieren in der README
+- 2026-12-28 (845f827): docs: Leistung protokollieren in der README
 - 2026-12-28 (aee0e14): test: Protokoll und Bodennetz geprÃ¼ft
 - 2026-12-28 (25dd076): perf(world): Nur bewegte und sichtbare Dinge neu zeichnen
 
