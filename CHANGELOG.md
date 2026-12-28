@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.174.0
+
+- 2026-12-28 (00a6d1b): feat(ui): WÃ¤nde als Knopf in der Leiste und als Einstellung im MenÃ¼
+
 ## SemVer v0.173.0
 
-- 2026-12-28 (0918c2f): feat(world): Hohe WÃ¤nde lassen sich flach legen, mit Alt oder dauerhaft mit W
+- 2026-12-28 (e75ccca): feat(world): Hohe WÃ¤nde lassen sich flach legen, mit Alt oder dauerhaft mit W
 
 ## SemVer v0.172.0
 

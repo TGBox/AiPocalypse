@@ -80,20 +80,32 @@ func _stretch() -> void:
 func _build_buttons() -> void:
 	var grid: GridContainer = GridContainer.new()
 	grid.columns = 2
+	grid.theme = _low_buttons()
 	grid.position = Vector2(446, 12)
 	grid.add_theme_constant_override("h_separation", 5)
-	grid.add_theme_constant_override("v_separation", 5)
+	grid.add_theme_constant_override("v_separation", 3)
 	for entry: Array in [
 		["Rucksack", "I", "inventory", "Ansehen, anlegen, benutzen"], ["Werte", "C", "character", "Werte und Fertigkeiten"],
 		["Notizen", "R", "registry", "Aufgaben, Uhr und Rast"], ["Schleichen", "S", "sneak", "Langsamer, leiser, schwerer zu sehen"],
+		["Wände", "W", "walls", "Hohe Wände flach legen, um in die Ecken zu sehen"],
 		["Kampf", "A", "combat", "Jemanden angreifen, der noch nichts ahnt"], ["Menü", "Esc", "menu", "Speichern, Laden, Lautstärke, Hilfe"],
 	]:
 		var id: String = entry[2]
 		var button: Button = UiKit.key_button(entry[0], entry[1], func() -> void: action.emit(id), entry[3])
-		button.custom_minimum_size = Vector2(112, 38)
+		button.custom_minimum_size = Vector2(112, 30)
 		grid.add_child(button)
 		_buttons[id] = button
 	_fixed.add_child(grid)
+
+
+## Four rows of buttons fit into the bar only with less air around their words.
+func _low_buttons() -> Theme:
+	var out: Theme = UiKit.theme()
+	for style: String in ["normal", "hover", "pressed", "disabled"]:
+		var box: StyleBoxFlat = out.get_stylebox(style, "Button") as StyleBoxFlat
+		box.content_margin_top = 2
+		box.content_margin_bottom = 2
+	return out
 
 
 func _build_weapon() -> void:
@@ -211,6 +223,7 @@ func refresh(hero: Unit, state: GameState, mode_text: String, combat: bool, hero
 	_reload.disabled = not hero.weapon.has("ammo") or hero.loaded >= int(hero.weapon["magazine"])
 	UiKit.light_up(_weapon_button, armed)
 	UiKit.light_up(_buttons["sneak"], sneaking)
+	UiKit.light_up(_buttons["walls"], WallSight.mode == WallSight.ALWAYS)
 	UiKit.light_up(_end_turn, hero_turn)
 	_end_turn.disabled = not hero_turn
 	_points_free = int(state.hero["points"]) > 0 or int(state.hero["perk_picks"]) > 0
