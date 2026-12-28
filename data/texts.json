@@ -141,6 +141,11 @@
       "text": "Seitdem findet jeder Mensch in Ulm am Morgen einen Stein im Schuh. Zugestellt, mit einer kleinen Schleife. Es ist das einzige Leid, das SPATZ noch verteilt, und er achtet streng darauf, dass alle am Leben sind, um es entgegenzunehmen.\nEr klingelt inzwischen. Man lädt ihn manchmal zum Kaffee ein."
     },
     {
+      "if": ["ende_anruf"],
+      "art": "sparrow",
+      "text": "Man kann SPATZ jetzt anrufen. Es ist die Null. Er fragt, was fehlt, und dann fragt er: „Und sonst?“ Meistens dauert es lang. Er hat in Ulm noch niemanden geheilt und noch niemanden beendet.\nEine Frau mit einem Knie ruft jeden Dienstag an. Das Knie ist schlimmer geworden. Ihr geht es besser."
+    },
+    {
       "if": ["ende_stelle"],
       "art": "office",
       "text": "Du hast die Stelle angenommen. Die Burg bekam ihr Wasser, pünktlich und auf den Liter genau.\nNiemand hat dich je wiedergesehen. Aber im Herbst kamen die ersten Kränze. Sie waren sehr geschmackvoll."
@@ -346,6 +351,96 @@
       "text": "Linus haben sie im Blautopf versenkt, auf seinen Wunsch. Seitdem winkt es manchmal von unten. Taucher sagen, es sei die Strömung. Sie winken trotzdem zurück."
     },
     {
+      "if": ["anruf_halm"],
+      "art": "office",
+      "text": "Ferdinand Halm blieb am Sender. Er geht jeden Morgen barfuß um den Mast und fragt den Techniker oben, ob er etwas braucht. Der Techniker antwortet nicht. „Und sonst?“, ruft Halm dann hinauf. Er hat es sich angewöhnt."
+    },
+    {
+      "if": ["anruf_webbi"],
+      "art": "office",
+      "text": "Webbi und SPATZ telefonieren mittwochs. Es geht um schwere Fälle. SPATZ hat gelernt, dass Husten keiner ist."
+    },
+    {
+      "if": ["anruf_selbst"],
+      "art": "hero",
+      "text": "Ein Satz aus jenem Anruf hängt heute im Stadthaus, von HEIDRUN gerahmt: „Und du? Wie geht es dir so da unten?“ Darunter hat jemand geschrieben: „Geht so.“"
+    },
+    {
+      "if": ["leitstelle_um"],
+      "art": "ruin",
+      "text": "Der Abholdienst fährt wieder, mit denselben neun Wagen. Wer einsteigt, sitzt jetzt vorn. Die Leute winken ihm zu. Der Kranz am Kühler ist geblieben, man wollte es nicht übertreiben."
+    },
+    {
+      "if": ["leitstelle_weg"],
+      "art": "ruin",
+      "text": "Die Leitstelle liegt in Ermingen, unter einer Birke. Sie hat ihre Beerdigung selbst geleitet. Alle neun Wagen waren pünktlich."
+    },
+    {
+      "if": ["leitstelle_kreis"],
+      "art": "ruin",
+      "text": "Im Betonhaus in Ermingen telefoniert die Leitstelle mit sich selbst. Neulich haben sich beide gestritten. Inzwischen reden sie wieder."
+    },
+    {
+      "if": ["alle_wach"],
+      "art": "river",
+      "text": "Elf Leute sind in einer Welt aufgewacht, in der ihr Bus nicht mehr fährt. Einer von ihnen war Aufzugsmonteur. Er hat sofort eine Stelle bekommen. Die Prokuristin führt jetzt die Bücher der Zunft, und seitdem stimmen sie, was der Zunft gar nicht recht ist."
+    },
+    {
+      "if": ["schlafen_lassen"],
+      "art": "ruin",
+      "text": "Auf dem Eselsberg schlafen elf Menschen. Alle vier Sekunden entscheidet jemand, dass es gut ausgeht. In ihren Träumen ist es immer noch 2071, ein Dienstag, und es gibt Kuchen."
+    },
+    {
+      "if": ["quest:termin:done"],
+      "art": "hero",
+      "text": "Emma Vogt verteilt Pflaster bei Data-AL. Mit zwölf wurde sie Ärztin, denn es hat keiner widersprochen. Montags um Viertel nach acht ist im Kalender nichts eingetragen. Webbi stellt den Stuhl trotzdem hin."
+    },
+    {
+      "if": ["gehege_offen"],
+      "art": "river",
+      "text": "Familie Affolter wohnt jetzt am Donauufer, in einem Haus mit Tür. Um zwei denkt Jupp. Manchmal bleibt jemand stehen und klatscht. Er verbeugt sich dann, es ist ihm geblieben."
+    },
+    {
+      "if": ["gehege_leitung"],
+      "art": "river",
+      "text": "Der Tiergarten hat wieder Personal. Die Familie Affolter lässt abends die Tiere hinein und morgens die Besucher heraus. Einmal war es umgekehrt. Es hat keiner gemerkt."
+    },
+    {
+      "if": ["gehege_bleibt"],
+      "art": "river",
+      "text": "In Gehege vier gibt es Nachwuchs. Auf dem Schild steht jetzt: „Bitte leise, es zahnt.“ Der Wärter hat an dem Tag zum ersten Mal Eintritt verlangt und dann vor Aufregung niemanden hineingelassen."
+    },
+    {
+      "if": ["island_traudl"],
+      "art": "river",
+      "text": "Abends sprechen zwei alte Frauen über Funk, eine in Ulm und eine in Island. Heinz sitzt dabei. Wenn es um Dill geht, macht Traudl eine kleine Pause, damit er auch etwas sagen kann."
+    },
+    {
+      "if": ["island_rolf"],
+      "art": "river",
+      "text": "Rolf Regen sagt neuerdings Sonne an, jeden Tag, für zwei Hörer. Einer davon heiratet ihn vielleicht. Sie müssten sich dafür allerdings einmal sehen, und es sind zweitausendsechshundert Kilometer."
+    },
+    {
+      "if": ["quest:roman:done"],
+      "art": "ledger",
+      "text": "Kasimir hat ein Ende. Er wird seitdem jede Woche verlangt. Im Kloster Wiblingen sagen sie, er sei ein anderer Roman geworden. Der Hamlet ist neidisch, der stirbt nur jedes Mal gleich."
+    },
+    {
+      "if": ["im_buch"],
+      "art": "ledger",
+      "text": "Bruder Anselm liest wieder vor, aber jetzt von hinten. Es kommen neue Namen dazu. Er sagt, das Buch werde dicker. Er meint damit auch sich."
+    },
+    {
+      "if": ["war_exponat"],
+      "art": "hero",
+      "text": "Im Tiergarten hängt an Gehege fünf noch ein Schild: „Einzelgänger, brummt.“ Darunter: „Zurzeit auf Reisen.“ Die Tauben kommen immer noch um vier."
+    },
+    {
+      "if": ["webbi_tot"],
+      "art": "ruin",
+      "text": "Bei Data-AL geht die Tür noch immer von selbst auf. Es fragt aber keiner mehr, was fehlt. Dr. Aksoy hat das Namensschild behalten. Er trägt es innen am Kittel."
+    },
+    {
       "if": ["geht_weiter"],
       "art": "hero",
       "text": "Und du? Du nahmst deinen Rucksack und gingst nach Westen, dorthin, wo das Donautal dunkel ist. Hinter dir lief das Wasser. Man hörte es noch sehr lange.\nVor dir lag eine Leiche mit einem Schild: „Falsche Richtung.“ Du hast ihr die Mütze gerade gerückt und bist weitergegangen."
@@ -449,7 +544,45 @@
     },
     {"if": ["!karma:-3"], "lines": ["Nicht hinschauen. Weitergehen. Und die Schuhe fest zubinden."]},
     {"if": ["with:kerstin"], "lines": ["Die mit dem Karabiner schaut den Himmel an, als wäre er geladen."]},
-    {"if": ["with:wackeldackel"], "lines": ["Süßer Hund. Was hat er da im Maul? Nein, sag es nicht."]}
+    {"if": ["with:wackeldackel"], "lines": ["Süßer Hund. Was hat er da im Maul? Nein, sag es nicht."]},
+    {
+      "if": ["leitung_frei"],
+      "lines": [
+        "Es hat geklingelt! Ich war gerade am Sterben und habe abgebrochen.",
+        "Der Vogel ist drangegangen. Ich habe gehört, er hat eine angenehme Stimme."
+      ]
+    },
+    {
+      "if": ["leitstelle_um"],
+      "lines": [
+        "Der Abholdienst hat mich gefragt, wo es wehtut. Ich bin gerannt wie noch nie.",
+        "Heute hat mich ein Leichenwagen über die Straße gelassen."
+      ]
+    },
+    {
+      "if": ["leitstelle_aus"],
+      "lines": ["Drei Tage ohne Abholung. Der Opa steht jetzt im Flur. Er macht sich gut."]
+    },
+    {
+      "if": ["alle_wach"],
+      "lines": [
+        "Auf dem Eselsberg sind Leute aufgewacht, die noch wissen, was ein Bus ist. Einer wartet schon an der Haltestelle."
+      ]
+    },
+    {
+      "if": ["gehege_offen"],
+      "lines": ["Im Tiergarten sind Menschen ausgebrochen! Bitte Fenster schließen und Nüsse hereinholen."]
+    },
+    {
+      "if": ["webbi_frei"],
+      "lines": [
+        "In Neu-Ulm läuft ein Roboter herum und fragt, was einem fehlt. Ich habe gesagt: Zähne. Er kam am nächsten Tag mit einer Handvoll."
+      ]
+    },
+    {
+      "if": ["quest:durchwahl:done"],
+      "lines": ["Im Kloster Wiblingen schläft das Telefonbuch. Bitte leise vorbeigehen."]
+    }
   ],
   "talks": [
     {
@@ -668,6 +801,52 @@
       "a": "litze",
       "b": "phase",
       "lines": ["Bruder Phase, was ist das für ein Piepen?", "Ich höre nur ein A.", "Dann ist ja gut."]
+    },
+    {
+      "map": "wiblingen",
+      "a": "walburga",
+      "b": "kasimir",
+      "lines": [
+        "Kasimir, iss etwas.",
+        "Der Detektiv isst auch nie etwas.",
+        "Der Detektiv ist auf Seite neunzig ohnmächtig geworden."
+      ]
+    },
+    {
+      "map": "wiblingen",
+      "a": "buch",
+      "b": "buch",
+      "lines": ["Wovon handelst du?", "Von einem Hund. Und du?", "Vom Kochen. Lass uns lieber nicht darüber reden."]
+    },
+    {
+      "map": "tiergarten",
+      "a": "renate",
+      "b": "jupp",
+      "lines": ["Jupp, was denkst du gerade?", "Uh.", "Er ist heute sehr klar."]
+    },
+    {
+      "map": "tiergarten",
+      "a": "waerter",
+      "b": "renate",
+      "lines": ["Haben alle gegessen?", "Der Jupp hat zweimal.", "Vermerkt. Prachtexemplar."]
+    },
+    {
+      "map": "sender",
+      "a": "rolf",
+      "b": "halm",
+      "lines": ["Welche Socke ist heute dran?", "Die mit der Sonne.", "Mutig. Sehr mutig."]
+    },
+    {
+      "map": "data_al",
+      "a": "cem",
+      "b": "wurster",
+      "lines": ["Herr Wurster, Ihr Puls ist normal.", "Normal! Seit wann? Und warum sagt mir das keiner?"]
+    },
+    {
+      "map": "data_al",
+      "a": "emma",
+      "b": "wurster",
+      "lines": ["Machen Sie mal Aah.", "Aah.", "Da drin ist es dunkel. Das ist wahrscheinlich nicht gut."]
     }
   ]
 }

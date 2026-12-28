@@ -22,6 +22,16 @@
       {"on": "flag:zoll_frieden", "bond": 10, "line": "Er hat eine Gießkanne. Ich muss was im Auge haben."},
       {"on": "quest:rosi:done", "bond": 8, "line": "Eine weniger, die uns nach Gewicht verkauft."},
       {"on": "flag:turm_gewalt", "bond": -10, "line": "Der hat nur gemessen. Gemessen!"},
+      {
+        "on": "flag:leitstelle_aus",
+        "bond": 10,
+        "line": "Der Abholdienst fährt nicht mehr. Ich weiß gar nicht, wohin mit meinen Nächten."
+      },
+      {
+        "on": "flag:leitung_frei",
+        "bond": 10,
+        "line": "Er ist einfach drangegangen. Siebenundsiebzig Jahre, und er geht einfach dran."
+      },
       {"on": "death", "bond": -15, "line": "Noch einer für die zweite Reihe. Ich such einen schönen Platz."}
     ],
     "places": {
@@ -83,6 +93,16 @@
         "line": "Fünf Metzger, und du redest. Ich hatte sie schon alle im Visier."
       },
       {"on": "flag:feierabend", "bond": 8, "line": "Feierabend! Dass ich das noch erlebe."},
+      {
+        "on": "quest:island:done",
+        "bond": 10,
+        "line": "Man muss reden, solange noch einer antwortet. Sag ich ja immer. Sag ich seit neulich."
+      },
+      {
+        "on": "flag:gehege_bleibt",
+        "bond": -6,
+        "line": "Nüsse und Applaus. Ich hätte denen die Tür aufgeschossen."
+      },
       {"on": "death", "bond": -8, "line": "Der war doch noch jung. Alle sind sie jung."}
     ],
     "places": {
@@ -132,6 +152,12 @@
         "bond": 6,
         "line": "Jetzt weiß man wenigstens, wen ich alles getragen habe."
       },
+      {
+        "on": "flag:leitstelle_um",
+        "bond": 15,
+        "line": "Lebende. Vorne sitzend. Ich habe nicht gewusst, dass die Wagen Fenster haben."
+      },
+      {"on": "flag:leitstelle_weg", "bond": -8, "line": "Sie hat mir immer eine gute Schicht gewünscht."},
       {"on": "death", "bond": -10, "line": "Den trage ich. Bitte. Das kann ich."}
     ],
     "places": {

@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.166.0
+
+- 2026-12-28 (23a5e8d): feat(content): Achtes Ende, SPATZ geht wieder ans Telefon
+
 ## SemVer v0.165.0
 
-- 2026-12-28 (3e3492b): feat(content): Anruf bei SPATZ vom Sendepult aus, mit Nachtruhe
+- 2026-12-28 (6fc5962): feat(content): Anruf bei SPATZ vom Sendepult aus, mit Nachtruhe
 
 ## SemVer v0.164.0
 

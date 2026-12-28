@@ -1791,7 +1791,7 @@ func _decide_ending(id: String) -> void:
 	settle_time()
 	state.flags["wasser_fliesst"] = true
 	_gain("xp:300")
-	if not id in ["amt", "gewalt", "beschluss"]:
+	if not id in ["amt", "gewalt", "beschluss", "anruf"]:
 		_remove_units("spatz")
 
 
