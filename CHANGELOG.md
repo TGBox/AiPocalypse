@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.221.0
+
+- 2026-12-28 (c8ba540): feat(ui): draw the new ways down to SPATZ
+
 ## SemVer v0.220.0
 
-- 2026-12-28 (3fb49c2): feat(items): sell a rope for the lift shaft
+- 2026-12-28 (6d2b612): feat(items): sell a rope for the lift shaft
 
 ## SemVer v0.219.0
 
