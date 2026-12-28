@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.167.0
+
+- 2026-12-28 (d27e56a): feat(quests): Hauptmission Ã¼ber sieben Kapitel bis zum Anruf
+
 ## SemVer v0.166.0
 
-- 2026-12-28 (23a5e8d): feat(content): Achtes Ende, SPATZ geht wieder ans Telefon
+- 2026-12-28 (6e33585): feat(content): Achtes Ende, SPATZ geht wieder ans Telefon
 
 ## SemVer v0.165.0
 

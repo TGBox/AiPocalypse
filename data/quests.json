@@ -26,8 +26,24 @@
         "text": "Die Burg ist nicht mehr tot. Zeig das HEIDRUN am Empfang im Stadthaus."
       },
       {
-        "if": ["eingereicht"],
-        "text": "HEIDRUN hat dich in den Knoten 12 geschickt, tief unter das Stadthaus. SPATZ will nachsehen, ob du wirklich noch warm bist."
+        "if": ["anschluss_tot"],
+        "text": "Der Aufzug zu SPATZ fährt nur, wenn jemand anruft. Seit dem neunten Tag ruft niemand mehr an. In Neu-Ulm, bei Data-AL, soll es einen Webbi geben, der sich mit Telefonen auskennt und mit Leuten."
+      },
+      {
+        "if": ["webbi_frei"],
+        "text": "Webbi weiß, wie man SPATZ anruft: mit seiner Durchwahl aus dem Kloster Wiblingen, über den Mast in Ermingen und mit jemandem, dem er glaubt."
+      },
+      {
+        "if": ["klinik_ruf"],
+        "text": "In der Klinik am Eselsberg schläft der vierzehnte Vorstand. Er ist damals losgelaufen, um SPATZ aufzuhalten. Mit „Moment mal“."
+      },
+      {
+        "if": ["halm_wach", "item:durchwahl", "sender_frei"],
+        "text": "Durchwahl, Mast und ein Mann ohne Schuhe. Es ist alles da. Jetzt muss nur noch jemand auf die Null drücken."
+      },
+      {
+        "if": ["leitung_frei"],
+        "text": "SPATZ ist drangegangen. Er möchte das nicht am Telefon besprechen. Der Aufzug im Stadthaus fährt wieder."
       },
       {"if": ["finale"], "text": "Es ist entschieden. Geh nach Hause, auf die Wilhelmsburg."}
     ],
@@ -44,40 +60,79 @@
       },
       {
         "text": "Hol im Rathaus beim Leichenbeschauer Brösele den Totenschein der Burg.",
-        "done": "item:antrag|item:bescheinigung|heidrun_ok|finale",
+        "done": "item:antrag|item:bescheinigung|heidrun_ok|finale|anschluss_tot",
         "at": {"map": "rathaus", "unit": "broesele"},
         "sub": "nummer"
       },
       {
         "text": "Besorg das Siegel des Münsters bei Turmmeisterin Ohm.",
-        "done": "item:siegel_muenster|item:bescheinigung|heidrun_ok|finale",
+        "done": "item:siegel_muenster|item:bescheinigung|heidrun_ok|finale|anschluss_tot",
         "at": {"map": "muenster", "unit": "ohm"},
         "sub": "turm"
       },
       {
         "text": "Besorg das Zunftsiegel bei Zunftmeisterin Schachtel im Fischerviertel.",
-        "done": "item:siegel_zunft|item:bescheinigung|heidrun_ok|finale",
+        "done": "item:siegel_zunft|item:bescheinigung|heidrun_ok|finale|anschluss_tot",
         "at": {"map": "fischer", "unit": "schachtel"},
         "sub": "innung"
       },
       {
         "text": "Drück am Stempelkarussell im Rathaus selbst den Stempel „Lebt noch“.",
-        "done": "item:bescheinigung|item:bescheinigung|heidrun_ok|finale",
+        "done": "item:bescheinigung|item:bescheinigung|heidrun_ok|finale|anschluss_tot",
         "at": {"map": "rathaus", "object": "stempelkissen"},
         "if": ["broesele_tot"]
       },
       {
         "text": "Bring Totenschein und beide Siegel zu Brösele ins Rathaus.",
-        "done": "item:bescheinigung|item:bescheinigung|heidrun_ok|finale",
+        "done": "item:bescheinigung|item:bescheinigung|heidrun_ok|finale|anschluss_tot",
         "at": {"map": "rathaus", "unit": "broesele"}
       },
       {
         "text": "Zeig den widerrufenen Totenschein HEIDRUN am Empfang im Stadthaus.",
-        "done": "heidrun_ok|finale",
+        "done": "heidrun_ok|heidrun_tot|anschluss_tot|finale",
         "at": {"map": "stadthaus", "unit": "heidrun"}
       },
       {
-        "text": "Fahr mit dem Aufzug hinter HEIDRUN zum Knoten 12 und stell SPATZ zur Rede.",
+        "text": "Such bei HEIDRUN im Stadthaus den Aufzug zum Knoten 12.",
+        "done": "anschluss_tot|leitung_frei|aufzug_schacht|finale|spatz_tot",
+        "at": {"map": "stadthaus", "object": "aufzug"}
+      },
+      {
+        "text": "Geh nach Neu-Ulm zur Softwarefirma Data-AL und such Webbi im Serverraum.",
+        "done": "webbi_frei|leitung_frei|aufzug_schacht|finale|spatz_tot",
+        "at": {"map": "data_al", "unit": "webbi"},
+        "sub": "anschluss"
+      },
+      {
+        "text": "Besorg im Kloster Wiblingen die Durchwahl von SPATZ.",
+        "done": "item:durchwahl|leitung_frei|aufzug_schacht|finale|spatz_tot",
+        "at": {"map": "wiblingen", "unit": "walburga"},
+        "sub": "durchwahl"
+      },
+      {
+        "text": "Bring am Sender Ermingen den Funkmast frei.",
+        "done": "sender_frei|leitung_frei|aufzug_schacht|finale|spatz_tot",
+        "at": {"map": "sender", "unit": "leitstelle"},
+        "sub": "sender"
+      },
+      {
+        "text": "Setz dich im Studio am Sender Ermingen ans Sendepult und hör, wer noch da ist.",
+        "done": "klinik_ruf|halm_wach|leitung_frei|aufzug_schacht|finale|spatz_tot",
+        "at": {"map": "sender", "object": "pult"}
+      },
+      {
+        "text": "Weck in der Klinik am Eselsberg den Mann ohne Schuhe.",
+        "done": "halm_wach|leitung_frei|aufzug_schacht|finale|spatz_tot",
+        "at": {"map": "klinik", "object": "bett_halm"},
+        "sub": "vierzehnter"
+      },
+      {
+        "text": "Ruf SPATZ an, vom Sendepult in Ermingen aus.",
+        "done": "leitung_frei|aufzug_schacht|finale|spatz_tot",
+        "at": {"map": "sender", "object": "pult"}
+      },
+      {
+        "text": "Fahr mit dem Aufzug hinter HEIDRUN zum Knoten 12. SPATZ wartet auf dich.",
         "done": "finale|spatz_tot",
         "at": {"map": "knoten", "unit": "spatz"}
       },
@@ -95,13 +150,33 @@
     "chapters": [
       {
         "title": "Zweihundert Leichen, die noch atmen",
-        "until": "heidrun_ok|finale",
+        "until": "heidrun_ok|anschluss_tot|finale",
         "text": "SPATZ hat die ganze Burg für tot erklärt. Es hat nur noch keiner umfallen wollen."
+      },
+      {
+        "title": "Kein Anschluss",
+        "until": "webbi_frei|leitung_frei|aufzug_schacht|finale",
+        "text": "Der Aufzug fährt erst, wenn jemand anruft. Seit siebenundsiebzig Jahren klingelt nichts."
+      },
+      {
+        "title": "Die Durchwahl",
+        "until": "klinik_ruf|halm_wach|leitung_frei|aufzug_schacht|finale",
+        "text": "Eine Nummer, ein Mast und jemand, dem er glaubt. Die Nummer kennt nur noch das Telefonbuch. Es ist katholisch."
+      },
+      {
+        "title": "Der Vierzehnte",
+        "until": "halm_wach|leitung_frei|aufzug_schacht|finale",
+        "text": "Vierzehn Stühle, dreizehn Leichen. Einer ist losgelaufen. Er schläft nur."
+      },
+      {
+        "title": "Es klingelt",
+        "until": "leitung_frei|aufzug_schacht|finale",
+        "text": "Eine einzige Taste. Jeder hätte sie drücken können. Es war nur keiner mehr da."
       },
       {
         "title": "Knoten 12",
         "until": "finale",
-        "text": "Unter dem Stadthaus sitzt ein goldener Vogel und zählt Tote. Er ist bei M."
+        "text": "Unter dem Stadthaus sitzt ein goldener Vogel und hat Angst vor einem Telefon."
       },
       {
         "title": "Nach Hause",
