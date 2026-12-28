@@ -2,13 +2,15 @@ class_name ExchangeWindow
 extends GameWindow
 
 ## Two lists side by side with a common filter and order. Used for looting and for trading.
+## Several bodies on one spot are listed below each other, each with its own belongings.
 
 signal changed
 
 var _state: GameState = null
 var _other: Dictionary = {}
 var _trading: bool = false
-var _other_name: String = ""
+## [{"name": "Konrad", "items": {…}}], the first one is _other.
+var _piles: Array[Dictionary] = []
 var _mine: VBoxContainer = null
 var _theirs: VBoxContainer = null
 var _footer: Label = null
@@ -17,11 +19,11 @@ var _info: HBoxContainer = UiKit.row(14)
 var _shelf: ItemShelf = ItemShelf.new(true)
 
 
-func _init(title: String, state: GameState, other: Dictionary, trading: bool) -> void:
+func _init(title: String, state: GameState, other: Dictionary, trading: bool, more: Array[Dictionary] = []) -> void:
 	super(title, Vector2(1200, 690))
 	_state = state
 	_other = other
-	_other_name = title
+	_piles.assign([{"name": title, "items": other}] if more.is_empty() else more)
 	_trading = trading
 	_shelf.changed.connect(refresh)
 	content.add_child(_shelf)
@@ -43,17 +45,20 @@ func _init(title: String, state: GameState, other: Dictionary, trading: bool) ->
 
 func refresh() -> void:
 	_explain(_shown)
-	_fill(_mine, Language.t("Dein Rucksack"), _state.items, true)
-	_fill(_theirs, _other_name, _other, false)
+	UiKit.clear(_mine)
+	UiKit.clear(_theirs)
+	_fill(_mine, Language.t("Dein Rucksack"), _state.items, true, _other)
+	for pile: Dictionary in _piles:
+		_fill(_theirs, pile["name"], pile["items"], false, pile["items"])
 	var text: String = Language.t("Traglast %d von %d kg.") % [_state.weight(), _state.carry_limit()]
 	if _trading:
 		text = Language.t("Du hast %d Bons, dein Gegenüber %d. Klick verkauft oder kauft ein Stück, mit Umschalt zehn. ") % [_state.count("pfandbon"), int(_other.get("pfandbon", 0))] + text
 	_footer.text = text
 
 
-func _fill(column: VBoxContainer, title: String, items: Dictionary, mine: bool) -> void:
-	UiKit.clear(column)
+func _fill(column: VBoxContainer, title: String, items: Dictionary, mine: bool, other: Dictionary) -> void:
 	column.add_child(UiKit.headline(title, 22))
+	var above: int = column.get_child_count()
 	for id: String in _shelf.arrange(items):
 		if _trading and id == "pfandbon":
 			continue
@@ -73,7 +78,7 @@ func _fill(column: VBoxContainer, title: String, items: Dictionary, mine: bool) 
 			poor = allowed and price > (int(_other.get("pfandbon", 0)) if mine else _state.count("pfandbon"))
 		elif mine:
 			allowed = not data.get("keep", false)
-		var button: Button = UiKit.screen_button(text, _move.bind(id, mine), Color(0.80, 0.42, 0.30) if poor else UiKit.GREEN, 22)
+		var button: Button = UiKit.screen_button(text, _move.bind(id, mine, other), Color(0.80, 0.42, 0.30) if poor else UiKit.GREEN, 22)
 		button.mouse_entered.connect(_explain.bind(id))
 		button.disabled = not allowed
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -83,7 +88,7 @@ func _fill(column: VBoxContainer, title: String, items: Dictionary, mine: bool) 
 			line.add_child(_price_label(price_text, poor))
 		line.add_child(UiKit.label(" ", 20))
 		column.add_child(line)
-	if column.get_child_count() == 1:
+	if column.get_child_count() == above:
 		column.add_child(UiKit.label(Language.t("Nichts davon da."), 21, UiKit.GREEN_DIM))
 
 
@@ -120,49 +125,51 @@ func _explain(id: String) -> void:
 	_info.add_child(facts)
 
 
-func _move(id: String, from_me: bool) -> void:
+func _move(id: String, from_me: bool, other: Dictionary) -> void:
 	for i: int in 10 if Input.is_key_pressed(KEY_SHIFT) else 1:
-		if not _move_one(id, from_me):
+		if not _move_one(id, from_me, other):
 			break
 	AudioManager.play("bons" if _trading else "bag")
 	changed.emit()
 	refresh()
 
 
-func _move_one(id: String, from_me: bool) -> bool:
+func _move_one(id: String, from_me: bool, other: Dictionary) -> bool:
 	if from_me:
 		if _state.count(id) <= 0:
 			return false
 		if _trading:
 			var income: int = _state.sell_price(id)
-			if int(_other.get("pfandbon", 0)) < income:
+			if int(other.get("pfandbon", 0)) < income:
 				return false
-			_other["pfandbon"] = int(_other["pfandbon"]) - income
+			other["pfandbon"] = int(other["pfandbon"]) - income
 			_state.add_item("pfandbon", income)
 		_state.add_item(id, -1)
-		_other[id] = int(_other.get(id, 0)) + 1
+		other[id] = int(other.get(id, 0)) + 1
 		return true
-	if int(_other.get(id, 0)) <= 0:
+	if int(other.get(id, 0)) <= 0:
 		return false
 	if _trading:
 		var price: int = _state.buy_price(id)
 		if _state.count("pfandbon") < price:
 			return false
 		_state.add_item("pfandbon", -price)
-		_other["pfandbon"] = int(_other.get("pfandbon", 0)) + price
-	_take(id, 1)
+		other["pfandbon"] = int(other.get("pfandbon", 0)) + price
+	_take(id, 1, other)
 	return true
 
 
-func _take(id: String, amount: int) -> void:
-	_other[id] = int(_other[id]) - amount
-	if int(_other[id]) <= 0:
-		_other.erase(id)
+func _take(id: String, amount: int, other: Dictionary) -> void:
+	other[id] = int(other[id]) - amount
+	if int(other[id]) <= 0:
+		other.erase(id)
 	_state.add_item(id, amount)
 
 
 func _take_all() -> void:
-	for id: String in _other.keys():
-		_take(id, int(_other[id]))
+	for pile: Dictionary in _piles:
+		var items: Dictionary = pile["items"]
+		for id: String in items.keys():
+			_take(id, int(items[id]), items)
 	changed.emit()
 	close()

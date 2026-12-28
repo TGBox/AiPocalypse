@@ -42,6 +42,9 @@ func _init(title: String, lock: Dictionary, state: GameState, rng: RandomNumberG
 	if owner_note != "":
 		side.add_child(UiKit.wrapped(owner_note, 21, UiKit.RED.lightened(0.25)))
 	side.add_child(_facts)
+	for kind: String in ["lock_ease", "pick_care"]:
+		if state.bonus(kind) != 0:
+			side.add_child(UiKit.wrapped("%s: %s.%s" % [StatSheet.name_of(kind), StatSheet.shown(state, kind), StatSheet.source_text(state, kind)], 19, ItemFacts.BETTER))
 	side.add_child(UiKit.label(Language.t("Was der Dietrich noch aushält"), 19, UiKit.GREEN_DIM.lightened(0.2)))
 	_meter = Meter.create(Vector2(220, 18), 100, 100, UiKit.GREEN)
 	side.add_child(_meter)

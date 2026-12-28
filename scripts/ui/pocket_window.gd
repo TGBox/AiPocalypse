@@ -10,13 +10,15 @@ var _chance: Callable
 var _list: VBoxContainer = null
 
 
-## The callable gives the chance in percent for the id of an item.
-func _init(victim: String, store: Dictionary, chance: Callable) -> void:
+## The callable gives the chance in percent for the id of an item. The note names what helps.
+func _init(victim: String, store: Dictionary, chance: Callable, note: String = "") -> void:
 	super(Language.t("Taschen von %s") % victim, Vector2(720, 520))
 	_store = store
 	_chance = chance
 	_list = add_monitor(content)
 	content.add_child(UiKit.wrapped(Language.t("Ein Griff je Klick. Schleichen hilft, Zuschauer nicht. Schweres und Teures wird schneller vermisst."), 21, UiKit.PAPER))
+	if note != "":
+		content.add_child(UiKit.wrapped(note, 20, ItemFacts.BETTER))
 	refresh()
 
 

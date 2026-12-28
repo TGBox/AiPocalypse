@@ -5,6 +5,7 @@ extends SceneTree
 
 const TEST_SCRIPTS: Array[String] = [
 	"res://tests/test_rules.gd",
+	"res://tests/test_stat_sheet.gd",
 	"res://tests/test_locks.gd",
 	"res://tests/test_law.gd",
 	"res://tests/test_fate.gd",

@@ -24,3 +24,17 @@ func test_new_level_leaves_something_to_choose() -> bool:
 	var quiet: bool = LevelNotice.open_choices(state).is_empty()
 	state.gain_xp(Rules.xp_for_level(2))
 	return quiet and LevelNotice.open_choices(state).size() == 2
+
+
+func test_two_bodies_on_one_spot_keep_their_own_things() -> bool:
+	var state: GameState = GameState.create(Content.load_file("heroes")["heroes"][0])
+	var first: Dictionary = {"vesper": 1}
+	var second: Dictionary = {"wundspray": 2}
+	var before: Array[int] = [state.count("vesper"), state.count("wundspray")]
+	var window: ExchangeWindow = ExchangeWindow.new("", state, first, false, [{"name": "A", "items": first}, {"name": "B", "items": second}] as Array[Dictionary])
+	window._move_one("wundspray", false, second)
+	var apart: bool = first == {"vesper": 1} and second == {"wundspray": 1}
+	window._take_all()
+	var taken: bool = first.is_empty() and second.is_empty() and state.count("vesper") == before[0] + 1 and state.count("wundspray") == before[1] + 2
+	window.free()
+	return apart and taken

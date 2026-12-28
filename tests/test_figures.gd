@@ -80,3 +80,40 @@ func test_movements_follow_each_other() -> bool:
 
 func test_nothing_is_photographed_without_a_screen() -> bool:
 	return DisplayServer.get_name() != "headless" or FigureStudio.idle() and FigureStudio.picture("x", Callable(), 0.0, 1.0, Vector2i.ONE, Vector2i.ZERO) == null
+
+
+func test_every_look_of_an_encounter_has_a_portrait() -> bool:
+	for encounter: Dictionary in Content.load_file("city")["encounters"]:
+		if encounter.has("look") and not (Portrait.FRAMING.has(encounter["look"]["kind"]) and _check(Portrait.build_model(encounter["look"], "talk2"))):
+			return false
+	return true
+
+
+## Nobody should talk to an empty screen, unless it really is one.
+func test_every_conversation_has_a_picture() -> bool:
+	const REAL_SCREENS: Array[String] = ["aktualisierung", "protokoll", "neunter_tag", "webbi"]
+	for file: String in ["city", "region"]:
+		for encounter: Dictionary in Content.load_file(file)["encounters"]:
+			if encounter["kind"] != "talk":
+				continue
+			var id: String = str(encounter["dialog"])
+			if not encounter.has("look") and not Content.unit(id).has("look") and not SceneBook.has(id):
+				printerr("Encounter without a picture: " + id)
+				return false
+	for map: String in DirAccess.get_files_at("res://data/maps"):
+		for object: Dictionary in Content.map(map.get_basename()).get("objects", []):
+			var id: String = str(object.get("dialog", object.get("lore", "")))
+			if id != "" and not object.has("look") and not REAL_SCREENS.has(id) and not SceneBook.has(id):
+				printerr("Object without a picture: %s in %s" % [id, map])
+				return false
+	return true
+
+
+func test_skeletons_and_things_fit_into_a_model() -> bool:
+	for posture: String in BonesModel.POSES:
+		if not _check(BonesModel.build({"coat": "#5a4a3a", "trousers": "#33302f", "shoes": "#2a1c12", "hat": "#4a3a28", "hatkind": "brim", "glasses": true}, posture)):
+			return false
+	for kind: String in ThingModel.KINDS:
+		if not _check(ThingModel.build(kind, Color.WHITE)):
+			return false
+	return _check(BonesModel.build_skull({"hat": "#d8a020", "hatkind": "helmet"}))

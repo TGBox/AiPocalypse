@@ -1,8 +1,45 @@
 # Changelog
 
+## SemVer v0.218.0
+
+- 2026-12-28 (46480fb): feat(portrait): draw every find that ends up in the chronicle
+
+## SemVer v0.217.0
+
+- 2026-12-28 (f4af823): feat(portrait): draw every encounter on the road
+
+## SemVer v0.216.0
+
+- 2026-12-28 (d356861): feat(portrait): show Gary's van, beds, pumps and other things while talking
+
+## SemVer v0.215.0
+
+- 2026-12-28 (81612aa): feat(figures): add skeletons, seated people and solid props
+
+## SemVer v0.214.0
+
+- 2026-12-28 (9344a8f): feat(portrait): show the severed head in its pickle jar
+
+## SemVer v0.213.1
+
+- 2026-12-28 (60fb485): fix(world): search all bodies on one cell instead of only the upper one
+
+## SemVer v0.213.0
+
+- 2026-12-28 (b3ecb49): feat(editor): count quirks into the starting values
+
+## SemVer v0.212.0
+
+- 2026-12-28 (63d66fe): feat(ui): show bonuses with their source and what a new perk will change
+
+## SemVer v0.211.0
+
+- 2026-12-28 (c6b5a60): feat(skills): add a sheet with every value a perk can change
+
 ## SemVer v0.210.1
 
-- 2026-12-28 (4850e16): fix(world): keep the action menu on people who walk on, translate the paid fine
+- 2026-12-28 (77be39d): Merge pull request #14 from TGBox/feature/folgen
+- 2026-12-28 (1a1c375): fix(world): keep the action menu on people who walk on, translate the paid fine
 
 ## SemVer v0.210.0
 

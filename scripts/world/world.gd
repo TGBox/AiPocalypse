@@ -298,6 +298,11 @@ func unit_at(cell: Vector2i) -> Unit:
 	return body
 
 
+## Everybody who died on this cell, in the order of the unit list.
+func bodies_at(cell: Vector2i) -> Array[Unit]:
+	return units.filter(func(unit: Unit) -> bool: return unit.cell == cell and not unit.alive())
+
+
 func find_unit(type: String) -> Unit:
 	for unit: Unit in units:
 		if unit.type == type:
@@ -407,7 +412,7 @@ func _on_city_arrived(place: String) -> void:
 func _on_encounter(encounter: Dictionary) -> void:
 	if encounter["kind"] == "talk":
 		state.flags["traf_" + str(encounter["id"])] = true
-		var look: Dictionary = Content.unit(str(encounter["dialog"])).get("look", {})
+		var look: Dictionary = encounter.get("look", Content.unit(str(encounter["dialog"])).get("look", {}))
 		start_dialog(encounter["dialog"], encounter["name"], look, {})
 		return
 	var plan: String = _city.area
@@ -418,7 +423,7 @@ func _on_encounter(encounter: Dictionary) -> void:
 	_place_strangers(encounter["units"], entry_cell(scene, "feind"), false)
 	_place_strangers(encounter.get("friends", []), entry_cell(scene, "city") + Vector2i(4, 0), true)
 	say(encounter["text"], UiKit.AMBER)
-	_show_note(Language.t("Unterwegs"), encounter["text"], [{"text": Language.t("Kämpfen"), "do": ["fight:begegnung"]}, {"text": Language.t("Weglaufen"), "skill": "survival", "min": 45, "do": ["goto:" + plan]}])
+	_show_note(Language.t("Unterwegs"), encounter["text"], [{"text": Language.t("Kämpfen"), "do": ["fight:begegnung"]}, {"text": Language.t("Weglaufen"), "skill": "survival", "min": 45, "do": ["goto:" + plan]}], Content.unit(str(encounter["units"][0])).get("look", {}))
 
 
 ## Starts an encounter by name, for example after taking sides in a conversation.
@@ -652,8 +657,9 @@ func hint_for(cell: Vector2i) -> String:
 				return "%s, %s: %s" % [unit.name, condition, reason]
 			return "%s, %s: %d %%" % [unit.name, condition, battle.chance(hero, unit, "", burst)]
 		return unit.name if unit.side != Unit.Team.HOSTILE else "%s, %s" % [unit.name, condition]
-	if unit != null and not unit.is_hero:
-		return unit.name + Language.t(" (tot)") if not unit.is_machine else unit.name + Language.t(" (Schrott)")
+	var bodies: Array[Unit] = bodies_at(cell)
+	if not bodies.is_empty():
+		return ", ".join(bodies.map(func(body: Unit) -> String: return body.name + (Language.t(" (Schrott)") if body.is_machine else Language.t(" (tot)"))))
 	var object: Dictionary = map.object_at(cell)
 	if not object.is_empty():
 		var note: String = justice.owner_hint(object)
@@ -880,11 +886,15 @@ func _right_click(cell: Vector2i, at: Vector2) -> void:
 				actions.append({"id": "rob", "text": Language.t("Bestehlen")})
 			if _is_companion(unit):
 				actions.append_array(_companion_actions(unit))
-	elif not object.is_empty():
+	elif not object.is_empty() and (unit == null or bodies_at(cell).is_empty()):
 		title = object.get("name", "")
 		actions.append({"id": "look", "text": Language.t("Ansehen")})
 		if mode == Mode.EXPLORE:
 			actions.append({"id": "use", "text": Language.t("Benutzen")})
+	if unit != null and unit.alive() and mode == Mode.EXPLORE:
+		for body: Unit in bodies_at(cell).slice(0, 1): # Somebody stands on top of it.
+			title = body.name if title == "" else title
+			actions.append({"id": "search", "text": Language.t("Am Boden durchsuchen")})
 	if actions.is_empty():
 		if battle != null:
 			armed = true
@@ -905,6 +915,9 @@ func _menu_action(id: String, cell: Vector2i, unit: Unit) -> void:
 				say(str(map.object_at(cell).get("text", "")))
 		"use":
 			click(cell if unit == null else unit.cell)
+		"search":
+			if await walk_beside(cell, false):
+				_search_bodies(cell)
 		"attack":
 			if mode == Mode.EXPLORE:
 				_attack_from_peace(unit)
@@ -992,6 +1005,8 @@ func _go_and_use(cell: Vector2i, run: bool) -> void:
 		elif await walk_beside(cell, run):
 			hero.face(cell)
 			_meet(unit)
+	elif unit != null and not bodies_at(cell).is_empty():
+		_search_bodies(cell)
 	elif not object.is_empty() and (map.blocked(cell) or not map.is_door(object)):
 		if await walk_beside(cell, run):
 			hero.face(cell)
@@ -1002,7 +1017,7 @@ func _go_and_use(cell: Vector2i, run: bool) -> void:
 
 func _meet(unit: Unit) -> void:
 	if not unit.alive():
-		_search_body(unit)
+		_search_bodies(unit.cell)
 	elif unit.side == Unit.Team.HOSTILE:
 		_attack_from_peace(unit)
 	elif unit.dialog != "" and not justice.refuses_to_chat(unit):
@@ -1150,7 +1165,7 @@ func use_object(object: Dictionary) -> void:
 func _read(object: Dictionary) -> void:
 	var page: Dictionary = Content.lore(object["lore"])
 	tracker.tell(Language.t("Neu in der Chronik: %s") % page["title"])
-	_show_note(page["title"], page["text"], [{"text": Language.t("Ins Notizbuch damit."), "do": ["search:" + str(object["id"])]}])
+	_show_note(page["title"], page["text"], [{"text": Language.t("Ins Notizbuch damit."), "do": ["search:" + str(object["id"])]}], SceneBook.look_for({}, str(object["lore"])))
 
 
 ## Whatever has been emptied in an older game counts as open.
@@ -1242,8 +1257,17 @@ func _leave_wares(unit: Unit) -> void:
 	stock.clear()
 
 
-func _search_body(unit: Unit) -> void:
-	_open_loot("unit_" + unit.id, unit.name, store_of_body(unit))
+## All bodies of a cell at once. The upper one would hide the others for good.
+func _search_bodies(cell: Vector2i) -> void:
+	var piles: Array[Dictionary] = []
+	for unit: Unit in bodies_at(cell):
+		piles.append({"name": unit.name, "items": store_of_body(unit)})
+	if piles.is_empty():
+		return
+	AudioManager.play("bag")
+	var window: ExchangeWindow = ExchangeWindow.new(" + ".join(piles.map(func(pile: Dictionary) -> String: return pile["name"])), state, piles[0]["items"], false, piles)
+	window.changed.connect(_state_changed)
+	open_window(window)
 
 
 # --- Windows ------------------------------------------------------------------
@@ -1448,7 +1472,7 @@ func start_dialog(id: String, speaker: String, look: Dictionary, object: Diction
 	PerfProbe.mark("Gespräch", speaker)
 	state.learn("p_" + id)
 	_speaker = speaker
-	_speaker_look = look
+	_speaker_look = SceneBook.look_for(look, id)
 	_dialog_object = object
 	mode = Mode.WINDOW
 	_show_node(state.start_node(_dialog))
@@ -1473,13 +1497,13 @@ func _show_node(id: String) -> void:
 		var other: Dictionary = Content.unit(node["speaker"])
 		_speaker = other["name"]
 		_speaker_look = other["look"]
-	dialog_panel.show_node(_speaker, _speaker_look, node, state)
+	dialog_panel.show_node(_speaker, _speaker_look, node, state, id)
 
 
-func _show_note(title: String, text: String, options: Array) -> void:
+func _show_note(title: String, text: String, options: Array, look: Dictionary = {}) -> void:
 	_dialog = {"start": {"text": text, "options": options}}
 	_speaker = title
-	_speaker_look = {}
+	_speaker_look = look
 	_dialog_object = {}
 	mode = Mode.WINDOW
 	_show_node("start")

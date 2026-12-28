@@ -144,9 +144,14 @@ func onlookers(victim: Unit) -> int:
 func open_pockets(unit: Unit) -> void:
 	var store: Dictionary = world.store_of_body(unit)
 	var window: PocketWindow = PocketWindow.new(unit.name, store, func(id: String) -> int:
-		return Law.pocket_chance(world.state, unit, id, world.sneaking, onlookers(unit)))
+		return Law.pocket_chance(world.state, unit, id, world.sneaking, onlookers(unit)), _pocket_note())
 	window.reached.connect(func(id: String) -> void: _reach(unit, store, id, window))
 	world.open_window(window)
+
+
+func _pocket_note() -> String:
+	var sources: String = StatSheet.source_text(world.state, "pocket")
+	return "" if sources == "" else "%s: %s.%s" % [StatSheet.name_of("pocket"), StatSheet.shown(world.state, "pocket"), sources]
 
 
 func _reach(unit: Unit, store: Dictionary, id: String, window: PocketWindow) -> void:

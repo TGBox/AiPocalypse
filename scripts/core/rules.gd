@@ -30,7 +30,13 @@ const SKILLS: Dictionary = {
 const EFFECT_NAMES: Dictionary = {
 	"crit": " % kritische Treffer", "absorb": " % Panzerung", "sequence": "Reihenfolge im Kampf",
 	"ap": "Aktionspunkt", "hp": "Trefferpunkte", "points": "Punkte je Stufe",
-	"lock_ease": "Gefühl für Schlösser", "pick_care": " % haltbarere Dietriche", "pocket": " % beim Taschendiebstahl",
+	"lock_ease": "° Spiel im Schloss", "pick_care": " % haltbarere Dietriche", "pocket": " % beim Taschendiebstahl",
+	"evasion": "Ausweichen", "block": "abgeprallter Schaden", "carry": "Kilo Traglast",
+	"discount": " % Nachlass", "travel": " % kürzere Wege",
+}
+## Bonuses that are simply there or not.
+const EFFECT_SWITCHES: Dictionary = {
+	"drama": "Blutigere Tode", "food": "Essen heilt doppelt", "fast_reload": "Schnelleres Nachladen",
 }
 
 const ATTRIBUTE_BASE: int = 5
@@ -86,15 +92,15 @@ static func effect_lines(effects: Dictionary) -> Array[Dictionary]:
 	for kind: String in effects:
 		var amount: int = int(effects[kind])
 		var target: String = kind.get_slice(":", 1)
-		if kind == "drama":
-			out.append({"text": Language.t("Blutigere Tode"), "good": true})
+		if EFFECT_SWITCHES.has(kind):
+			out.append({"text": Language.t(EFFECT_SWITCHES[kind]), "good": true})
 			continue
 		var name: String = Language.t(EFFECT_NAMES.get(kind, ""))
 		if kind.begins_with("skill:"):
 			name = Language.t(SKILLS[target]["name"])
 		elif kind.begins_with("attribute:"):
 			name = Language.t(ATTRIBUTES[target]["name"])
-		out.append({"text": "%s%d%s" % ["+" if amount > 0 else "−", absi(amount), name if name.begins_with(" %") else " " + name], "good": amount > 0})
+		out.append({"text": "%s%d%s" % ["+" if amount > 0 else "−", absi(amount), name if name[0] in " °" else " " + name], "good": amount > 0})
 	return out
 
 

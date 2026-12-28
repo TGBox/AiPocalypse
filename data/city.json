@@ -141,7 +141,7 @@
       "name": "Eine Trauergesellschaft",
       "once": true
     },
-    {"id": "kopf", "weight": 2, "kind": "talk", "dialog": "kopf", "name": "Ein Gurkenglas", "once": true},
+    {"id": "kopf", "weight": 2, "kind": "talk", "dialog": "kopf", "name": "Ein Gurkenglas", "once": true, "look": {"kind": "jar", "skin": "#d9bfa0", "hair": "#6b3f24", "hairdo": "bald", "eyes": "wide", "iris": "#5a7a8a", "brows": "thick", "mouth": "gap", "nose": "broad", "mark": "stitches", "beard": "moustache"}},
     {
       "id": "probeliegen",
       "weight": 2,
