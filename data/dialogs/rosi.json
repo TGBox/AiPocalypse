@@ -26,7 +26,8 @@
         "text": "Als Leichenbeschauer kann ich Ihnen das bescheinigen.",
         "skill": "office",
         "min": 40,
-        "to": "ohr"
+        "to": "ohr",
+        "twists": [{"if": ["chance:rosi_unterschrift:45"], "to": "schein"}]
       },
       {"text": "Bar.", "to": "kampf"},
       {"text": "Ich überlege es mir noch."}
@@ -79,5 +80,9 @@
   "kampf": {
     "text": "„Räumungsverkauf!“, brüllt Rosi. Irgendwo klingelt fröhlich eine Kasse.",
     "options": [{"text": "Kämpfen.", "do": ["fight:rabatt"]}]
+  },
+  "schein": {
+    "text": "Du schreibst den Totenschein auf einen Kassenzettel. Rosi liest ihn, legt sich hin und faltet die Hände. „Man fühlt sich gleich leichter“, sagt sie. Dann klingelt die Kasse, und sie steht wieder auf. „Aber die Kundschaft!“",
+    "options": [{"text": "Tote dürfen offen haben. Ich brauche nur einen Beweis.", "to": "ohr"}]
   }
 }

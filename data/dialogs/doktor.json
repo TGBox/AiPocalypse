@@ -2,7 +2,13 @@
   "start": {
     "text": "Doktor Schupf desinfiziert sich die Hände, dann das Skalpell und dann, nach kurzem Nachdenken, dich. „Wo tut es weh? Nein, warten Sie. Wo tut es nicht weh? Das ist der Teil, den ich kaufen würde.“",
     "options": [
-      {"text": "Flicken Sie mich zusammen.", "price": 15, "do": ["heal:full", "time:60"], "to": "geflickt"},
+      {
+        "text": "Flicken Sie mich zusammen.",
+        "price": 15,
+        "do": ["heal:full", "time:60"],
+        "to": "geflickt",
+        "twists": [{"if": ["chance:doktor_extra:40"], "do": ["heal:full", "time:60"], "to": "extra"}]
+      },
       {"text": "Was haben Sie auf Lager?", "do": ["trade:doktor"]},
       {"text": "Können Sie bezeugen, dass ich lebe?", "to": "leben"},
       {"text": "Schon wieder gut."}
@@ -15,5 +21,15 @@
   "leben": {
     "text": "„Im Moment? Ja. Aber ich unterschreibe so etwas nicht mehr. Die Quote war verheerend.“ Er zeigt auf eine Wand voller Dankeskarten. Sie sind alle vom Friedhofsgärtner.",
     "options": [{"text": "Schade.", "to": "start"}]
+  },
+  "extra": {
+    "text": "„So. Alles wieder dran.“ Er zählt nach. „Und eins mehr. Das lag hier noch.“ Du fragst, was es ist. Er weiß es nicht, aber es schlägt im Takt, und du riechst jetzt Regen, bevor er kommt.",
+    "options": [
+      {"text": "Drin lassen.", "do": ["skillup:survival:4"]},
+      {
+        "text": "Wieder herausnehmen, bitte.",
+        "do": ["item:pfandbon:15", "say:Er kauft es dir ab. Fünfzehn Bons, für dich ist es Neuware."]
+      }
+    ]
   }
 }

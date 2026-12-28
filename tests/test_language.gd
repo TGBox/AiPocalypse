@@ -16,7 +16,7 @@ func _complain(problems: PackedStringArray) -> bool:
 
 ## Ids are written in small ASCII letters, everything else is something to read.
 func _is_id(text: String) -> bool:
-	var id: RegEx = RegEx.create_from_string("^[a-z0-9_:+\\-.#, ><=!]*$")
+	var id: RegEx = RegEx.create_from_string("^[a-z0-9_:+\\-.#, ><=!|]*$")
 	return id.search(text) != null
 
 

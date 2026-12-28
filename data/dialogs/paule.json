@@ -7,6 +7,7 @@
       {"text": "Zeig mir deine Ware.", "do": ["trade:paule"]},
       {"text": "Ich brauche einen Totenschein. Unseren.", "to": "leben"},
       {"text": "Wer hat hier das Sagen?", "to": "sagen"},
+      {"text": "Wie kommt man zu SPATZ, ohne zu sterben?", "if": ["!knoten_da", "!paule_wege"], "to": "wege"},
       {"text": "Später."}
     ]
   },
@@ -22,6 +23,7 @@
         "to": "hand"
       },
       {"text": "Hast du Neuigkeiten?", "to": "neu"},
+      {"text": "Wie kommt man zu SPATZ, ohne zu sterben?", "if": ["!knoten_da", "!paule_wege"], "to": "wege"},
       {"text": "Später."}
     ]
   },
@@ -73,5 +75,17 @@
   "neu2": {
     "text": "„In dem weißen Haus sitzt eine Empfangsdame mit einem Bildschirm als Gesicht. Sie fragt dich, ob du offen oder geschlossen aufgebahrt werden willst. Sag nichts. Der Letzte hat ‚weiß nicht‘ gesagt, da haben sie halb und halb gemacht. In ihrer Schublade liegt der Ausweis für unten.“",
     "options": [{"text": "Halb und halb?", "do": ["xp:10"]}]
+  },
+  "wege": {
+    "text": "„Ohne?“ Er kratzt sich unter dem Hut. „Da kenn ich nur einen, und der war vorher schon tot. Der Abholdienst bringt die Särge direkt hin, vom Depot draußen im Donautal. Da hat sich mal einer dazugelegt. Und die im Münster haben auch was unterm Teppich, die singen immer so laut, wenn man danach fragt.“\n\nEr beugt sich vor. „Und wenn du kletterst: Seil hätt ich da. Fast neu. Der Knoten ist noch vom Vorbesitzer.“",
+    "do": [
+      "flag:paule_wege",
+      "flag:spur_sarg",
+      "flag:spur_gruft",
+      "flag:spur_schacht",
+      "place:donautal",
+      "xp:20"
+    ],
+    "options": [{"text": "Zeig mir deine Ware.", "do": ["trade:paule"]}, {"text": "Danke, Paule."}]
   }
 }

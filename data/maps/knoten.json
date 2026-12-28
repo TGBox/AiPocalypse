@@ -6,14 +6,51 @@
   "dark": true,
   "place": "platz",
   "floors": [],
-  "entries": {"aufzug": [4, 6]},
+  "entries": {"aufzug": [4, 6], "annahme": [32, 22], "krypta": [12, 36], "rohr": [6, 24]},
   "exits": [],
   "arrivals": [
     {
       "id": "flicken",
       "if": ["gary_fix", "!finale"],
       "do": ["say:Tief unten hustet etwas Goldenes. Garys Flicken wirkt: SPATZ hält weniger aus."]
-    }
+    },
+    {"id": "da", "do": ["flag:knoten_da"]},
+    {
+      "id": "zwei_schnell",
+      "if": ["zwei_rennen", "chance:zwei_schnell:60"],
+      "do": ["flag:zwei_handel", "appear:zweiter0"]
+    },
+    {
+      "id": "zwei_untreu",
+      "if": ["zwei_partner", "!chance:zwei_treu:65"],
+      "do": ["flag:zwei_handel", "appear:zweiter0"]
+    },
+    {
+      "id": "zwei_treu",
+      "if": ["zwei_partner", "chance:zwei_treu:65"],
+      "do": [
+        "flag:zwei_da",
+        "appear:zweiter1",
+        "say:Aus einem Regal für Verstorbene winkt eine Hand. Sie gehört Eugen Nuding, und sie ist noch warm."
+      ]
+    },
+    {
+      "id": "zwei_leiche",
+      "if": ["zwei_falsch|zwei_rennen", "!chance:zwei_schnell:60"],
+      "do": [
+        "flag:zwei_leiche",
+        "say:Im Regal neben dem Eingang liegt Eugen Nuding, Los Nummer zwei. Am Zeh hängt ein Zettel. Darauf steht dein Name."
+      ]
+    },
+    {
+      "id": "zwei_leiche2",
+      "if": ["zwei_falsch", "chance:zwei_schnell:60"],
+      "do": [
+        "flag:zwei_leiche",
+        "say:Im Regal neben dem Eingang liegt Eugen Nuding, Los Nummer zwei. Am Zeh hängt ein Zettel. Darauf steht dein Name."
+      ]
+    },
+    {"id": "raeumung", "if": ["raeumung_los", "!finale"], "do": ["wave:raeumung"]}
   ],
   "objects": [
     {
@@ -104,7 +141,7 @@
       "at": [20, 6],
       "group": "k1",
       "side": "hostile",
-      "calm_if": ["knoten_frei"]
+      "calm_if": ["knoten_frei|geliefert"]
     },
     {
       "id": "aussendienst1",
@@ -112,7 +149,7 @@
       "at": [24, 9],
       "group": "k1",
       "side": "hostile",
-      "calm_if": ["knoten_frei"]
+      "calm_if": ["knoten_frei|geliefert"]
     },
     {
       "id": "drohne0",
@@ -120,7 +157,7 @@
       "at": [18, 10],
       "group": "k1",
       "side": "hostile",
-      "calm_if": ["knoten_frei"]
+      "calm_if": ["knoten_frei|geliefert"]
     },
     {
       "id": "mahner0",
@@ -128,7 +165,7 @@
       "at": [30, 6],
       "group": "k2",
       "side": "hostile",
-      "calm_if": ["knoten_frei"]
+      "calm_if": ["knoten_frei|geliefert"]
     },
     {"id": "sauger0", "type": "sauger", "at": [8, 20], "group": "k3", "side": "hostile"},
     {"id": "sauger1", "type": "sauger", "at": [12, 20], "group": "k3", "side": "hostile"},
@@ -139,7 +176,7 @@
       "at": [34, 17],
       "group": "k4",
       "side": "hostile",
-      "calm_if": ["knoten_frei"]
+      "calm_if": ["knoten_frei|geliefert"]
     },
     {
       "id": "aussendienst3",
@@ -147,7 +184,7 @@
       "at": [39, 21],
       "group": "k4",
       "side": "hostile",
-      "calm_if": ["knoten_frei"]
+      "calm_if": ["knoten_frei|geliefert"]
     },
     {
       "id": "taube0",
@@ -155,7 +192,7 @@
       "at": [35, 21],
       "group": "k4",
       "side": "hostile",
-      "calm_if": ["knoten_frei"]
+      "calm_if": ["knoten_frei|geliefert"]
     },
     {
       "id": "taube1",
@@ -163,9 +200,11 @@
       "at": [33, 22],
       "group": "k4",
       "side": "hostile",
-      "calm_if": ["knoten_frei"]
+      "calm_if": ["knoten_frei|geliefert"]
     },
-    {"id": "spatz0", "type": "spatz", "at": [23, 34], "facing": 4, "weak_if": ["gary_fix"]}
+    {"id": "spatz0", "type": "spatz", "at": [23, 34], "facing": 4, "weak_if": ["gary_fix"]},
+    {"id": "zweiter0", "type": "zweiter", "at": [25, 33], "if": ["zwei_handel", "!zwei_weg"]},
+    {"id": "zweiter1", "type": "zweiter", "at": [34, 22], "if": ["zwei_da"]}
   ],
   "rows": [
     "                                              ",
@@ -208,5 +247,12 @@
     "          #..........................#        ",
     "          ############################        ",
     "                                              "
-  ]
+  ],
+  "waves": {
+    "raeumung": {
+      "at": [18, 6],
+      "units": ["aussendienst", "drohne", "drohne"],
+      "friends": [{"if": [], "units": ["zoellner", "zoellnerin", "zoellner"]}]
+    }
+  }
 }

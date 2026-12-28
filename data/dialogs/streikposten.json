@@ -8,7 +8,8 @@
         "text": "Ich bin der Fahrdienstleiter. Ich verlese jetzt den Fahrplan.",
         "skill": "office",
         "min": 35,
-        "to": "plan"
+        "to": "plan",
+        "twists": [{"if": ["chance:plan_echt:45"], "to": "echt"}]
       },
       {"text": "Weitergehen."}
     ]
@@ -17,5 +18,14 @@
     "text": "Bei der dritten Fußnote schläft der erste Mönch ein. Bei der siebten der Bus. Du deckst alle zu. Es ist das friedlichste Bild, das diese Straße je gesehen hat. Man muss nur wissen, dass sie atmen.",
     "do": ["xp:70", "karma:2", "rep:stecker:6", "rep:belegschaft:6"],
     "options": [{"text": "Auf Zehenspitzen gehen."}]
+  },
+  "echt": {
+    "text": "„Na endlich“, sagt der Bus und fährt los. Er hatte also doch einen Motor. Die Mönche hängen vorn dran, die Frühschicht hinten, und alle schreien, die einen vor Angst, die anderen vor Pünktlichkeit. Auf der Straße liegt, was dabei heruntergefallen ist. Das meiste ist kein Körperteil.",
+    "options": [
+      {
+        "text": "Aufsammeln, was keine Finger hat.",
+        "do": ["item:akku:3", "item:pfandbon:16", "item:vesper:1", "xp:70"]
+      }
+    ]
   }
 }

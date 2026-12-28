@@ -1,8 +1,58 @@
 # Changelog
 
+## SemVer v0.229.1
+
+- 2026-12-28 (237e68e): docs: explain leads, chance and surprises
+- 2026-12-28 (0f2cad9): fix(dialogs): let Ohm and Schachtel listen even before the first favour
+
+## SemVer v0.229.0
+
+- 2026-12-28 (d64fa38): feat(world): make the first finds worthwhile and later ones surprising
+
+## SemVer v0.228.0
+
+- 2026-12-28 (021e206): feat(ui): draw what turns up in cupboards and pockets
+
+## SemVer v0.227.0
+
+- 2026-12-28 (16ff383): feat(items): add a gold tooth, a bathrobe and an umbrella
+
+## SemVer v0.226.0
+
+- 2026-12-28 (860dadd): feat(dialogs): let encounters and side quests take unexpected turns
+
+## SemVer v0.225.0
+
+- 2026-12-28 (71807c2): feat(dialogs): let the unexpected come up before a conversation
+
+## SemVer v0.224.0
+
+- 2026-12-28 (749ced7): feat(world): show on the maps who has won and who has lost
+
+## SemVer v0.223.0
+
+- 2026-12-28 (ceda2df): feat(story): open six ways to SPATZ with rivals and turns of their own
+
+## SemVer v0.222.0
+
+- 2026-12-28 (017cc60): feat(quests): let the hero choose between several leads to SPATZ
+
+## SemVer v0.221.0
+
+- 2026-12-28 (01352b7): feat(ui): draw the new ways down to SPATZ
+
+## SemVer v0.220.0
+
+- 2026-12-28 (6d2b612): feat(items): sell a rope for the lift shaft
+
+## SemVer v0.219.0
+
+- 2026-12-28 (6769081): feat(rules): let seeded chance answer questions about a game
+
 ## SemVer v0.218.0
 
-- 2026-12-28 (46480fb): feat(portrait): draw every find that ends up in the chronicle
+- 2026-12-28 (2e6e16d): Merge pull request #15 from TGBox/feature/bilder
+- 2026-12-28 (60ed608): feat(portrait): draw every find that ends up in the chronicle
 
 ## SemVer v0.217.0
 

@@ -124,7 +124,8 @@ func _show_mission(id: String) -> void:
 	if not active:
 		_add_steps(id, Language.t("So ist es gelaufen"))
 		return
-	_detail.add_child(UiKit.wrapped(_state.quest_note(id), 22))
+	_detail.add_child(UiKit.wrapped(_note(id), 22))
+	_add_leads(id)
 	var place: String = QuestGuide.place_of(_state, id)
 	if place != "":
 		_detail.add_child(UiKit.wrapped(Language.t("Weiter geht es hier: %s") % place, 21, UiKit.WATER))
@@ -155,10 +156,44 @@ func _add_chapters(id: String, chapter: Dictionary) -> void:
 	if not finished:
 		_detail.add_child(UiKit.wrapped(Language.t("Kapitel %d von %d: %s") % [chapter["number"], chapter["count"], chapter["title"]], 23, UiKit.PAPER))
 		_detail.add_child(UiKit.wrapped(str(chapter["text"]), 21))
-	var past: Array = (Content.quest(id)["chapters"] as Array).slice(0, chapter["count"] if finished else chapter["number"] - 1)
+	var past: Array = QuestGuide.chapters(_state, id).slice(0, chapter["count"] if finished else chapter["number"] - 1)
 	for index: int in past.size():
 		_detail.add_child(UiKit.wrapped(Language.t("Kapitel %d, geschafft: %s") % [index + 1, past[index]["title"]], 20, UiKit.GREEN_DIM.lightened(0.1)))
 	_detail.add_child(UiKit.label("", 4))
+
+
+## The notes of the main mission follow the papers. Whoever goes another way reads about that one.
+func _note(id: String) -> String:
+	if not QuestGuide.leads_over(_state, id):
+		var way: String = QuestGuide.lead_of(_state, id)
+		var known: Array[Dictionary] = QuestGuide.leads(_state, id)
+		if not known.is_empty() and way != known[0]["id"]:
+			return known.filter(func(entry: Dictionary) -> bool: return entry["id"] == way)[0]["text"]
+	return _state.quest_note(id)
+
+
+## Every known way to the goal. One click follows it, and the arrow turns with it.
+func _add_leads(id: String) -> void:
+	if QuestGuide.leads_over(_state, id):
+		return
+	_detail.add_child(UiKit.label("", 4))
+	_detail.add_child(UiKit.headline(Language.t("Spuren, freie Wahl"), 21, UiKit.PAPER))
+	var way: String = QuestGuide.lead_of(_state, id)
+	for entry: Dictionary in QuestGuide.leads(_state, id):
+		if entry["closed"]:
+			_detail.add_child(UiKit.wrapped(Language.t("%s, verbaut: %s") % [entry["title"], entry["text"]], 19, UiKit.RED))
+			continue
+		var chosen: bool = entry["id"] == way
+		_detail.add_child(UiKit.screen_button(("► " if chosen else "> ") + str(entry["title"]), _take_lead.bind(id, entry["id"]), UiKit.AMBER if chosen else UiKit.GREEN, 21))
+		if not chosen:
+			_detail.add_child(UiKit.wrapped(str(entry["text"]), 19, UiKit.GREEN_DIM.lightened(0.1)))
+	_detail.add_child(UiKit.wrapped(Language.t("Wer sich umhört, findet weitere."), 19, UiKit.PAPER))
+
+
+func _take_lead(id: String, lead: String) -> void:
+	_state.lead = lead
+	tracked.emit()
+	select(id)
 
 
 ## What to do now stands on top, the past below.

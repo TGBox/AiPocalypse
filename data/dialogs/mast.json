@@ -9,6 +9,7 @@
     "options": [
       {"text": "Abschrauben.", "skill": "mechanics", "min": 35, "to": "ab"},
       {"text": "Umwerfen und dann schrauben.", "if": ["attribute:strength:6"], "to": "ab"},
+      {"text": "In den Lüftungskanal steigen. Er führt nach unten.", "to": "kanal"},
       {"text": "Die Aussicht reicht mir."}
     ]
   },
@@ -19,6 +20,16 @@
   },
   "weg": {
     "text": "Vier Löcher im Dach und ein Skelett mit neuer Aussicht.",
-    "options": [{"text": "Wieder hinunter."}]
+    "options": [
+      {"text": "In den Lüftungskanal steigen. Er führt nach unten.", "to": "kanal"},
+      {"text": "Wieder hinunter."}
+    ]
+  },
+  "kanal": {
+    "text": "Der Kanal ist eng, dunkel und bewohnt. Auf halber Strecke liegt ein Monteur, den Schraubenzieher noch zwischen den Zähnen. Du musst über ihn hinweg. Er hält sehr still, das muss man ihm lassen.\n\nDahinter sieht man Licht. Es ist der Raum mit dem Aufzug, auf der anderen Seite der Schleuse.",
+    "options": [
+      {"text": "Weiterkriechen.", "do": ["time:20", "xp:60", "flag:spur_schacht", "goto:stadthaus:aufzug"]},
+      {"text": "Rückwärts wieder hinaus."}
+    ]
   }
 }

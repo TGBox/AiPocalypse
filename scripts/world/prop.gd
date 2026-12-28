@@ -21,7 +21,7 @@ const WALLS: Dictionary = {
 }
 const STUMP_HEIGHT: float = 7.0
 ## Things with a long side. They are mirrored when the camera looks along the other axis.
-const TURNING: Array[String] = ["pew", "chair", "bed", "fence", "sandbags", "stairs", "boat", "glider", "wreck", "shelf", "server", "vending", "locker", "altar", "socket", "corpse", "dogwreck", "clock", "van"]
+const TURNING: Array[String] = ["pew", "chair", "bed", "fence", "sandbags", "stairs", "boat", "glider", "wreck", "shelf", "server", "vending", "locker", "altar", "socket", "corpse", "dogwreck", "clock", "van", "coffin"]
 const ANIMATED: Array[String] = ["candles", "server", "terminal", "socket", "altar", "lamp", "clock", "display", "radio", "ticket", "mast"]
 const LIGHTS: Dictionary = {
 	"lamp": Color(1.0, 0.82, 0.5), "candles": Color(1.0, 0.7, 0.35), "terminal": Color(0.4, 1.0, 0.5),
@@ -179,6 +179,13 @@ func _draw_kind(tone: float, base: Vector2) -> void:
 			Painter.box(self, base + (Vector2(6, -14) if _hidden(Vector2i(0, -1)) or object.get("sleeping", false) else Vector2(-6, -5)), Vector2(0.6, 0.3), 2, Color(0.72, 0.70, 0.62))
 			if object.get("sleeping", false):
 				_draw_sleeper(tone)
+		"coffin":
+			Painter.box(self, base, Vector2(0.75, 1.55), 4, Color(0.30, 0.31, 0.32))
+			Painter.box(self, base + Vector2(0, -4), Vector2(0.62, 1.4), 11, Color(0.44, 0.28, 0.16))
+			draw_set_transform(base + Vector2(0, -15))
+			draw_colored_polygon(PackedVector2Array([Vector2(8, -6), Vector2(13, -2), Vector2(-9, 13), Vector2(-14, 9)]), Color(0.80, 0.76, 0.68))
+			draw_colored_polygon(PackedVector2Array([Vector2(7, -4), Vector2(11, -1), Vector2(6, 3), Vector2(2, 0)]), Color(0.93, 0.92, 0.88))
+			draw_set_transform(Vector2.ZERO)
 		"door", "gate": _draw_door()
 		"locker":
 			Painter.box(self, base, Vector2(0.7, 0.8), 38, Color(0.33, 0.40, 0.38))
@@ -220,6 +227,13 @@ func _draw_kind(tone: float, base: Vector2) -> void:
 			Painter.box(self, base, Vector2(0.9, 0.9), 6, Color(0.45, 0.43, 0.40))
 			Painter.box(self, base + Vector2(0, -6), Vector2(0.65, 0.65), 20, Color(0.50, 0.48, 0.44))
 			Painter.panel(self, base + Vector2(0, -4), true, 0.35, 0.8, 5, 14, Color(0.55, 0.42, 0.18))
+		"planter":
+			Painter.box(self, base, Vector2(0.85, 0.85), 14, Color(0.52, 0.34, 0.25))
+			Painter.box(self, base + Vector2(0, -12), Vector2(0.7, 0.7), 2, Color(0.20, 0.14, 0.10))
+			for i: int in 7:
+				var stem: Vector2 = base + Vector2(-15 + i * 5, -15 + (i % 3) * 2)
+				draw_line(stem, stem + Vector2(-3 + (i * 5) % 7, -9 - i % 3 * 4), Color(0.42, 0.34, 0.18), 1.5)
+				draw_circle(stem + Vector2(-3 + (i * 5) % 7, -9 - i % 3 * 4), 1.8, Color(0.50, 0.20, 0.16))
 		"mailbox":
 			Painter.box(self, base, Vector2(0.5, 0.5), 28, Color(0.74, 0.58, 0.14))
 			Painter.panel(self, base + Vector2(0, -3), true, 0.35, 0.68, 14, 16, Color(0.1, 0.1, 0.1))

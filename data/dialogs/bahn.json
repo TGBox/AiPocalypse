@@ -2,7 +2,11 @@
   "start": {
     "text": "Eine Straßenbahn der Linie 1 steht mit offenen Türen da. „Nächster Halt: Friedhof“, sagt der Lautsprecher. „Endstation für alle.“ Vorn sitzt der Fahrer. Er ist sehr dünn geworden. Hinten drängeln sich die Fahrgäste und fallen seit siebenundsiebzig Jahren nicht um, weil keiner Platz dafür hat.",
     "options": [
-      {"text": "Einsteigen.", "to": "innen"},
+      {
+        "text": "Einsteigen.",
+        "to": "innen",
+        "twists": [{"if": ["chance:bahn_kontrolle:40"], "to": "kontrolle"}]
+      },
       {
         "text": "Den Stromabnehmer vom Dach schrauben.",
         "skill": "mechanics",
@@ -17,6 +21,16 @@
     "options": [
       {"text": "Die Tasche nehmen.", "do": ["item:muni_klammern:15", "item:akku:2", "item:vesper:1", "xp:20"]},
       {"text": "Dem Fahrer zunicken und gehen.", "do": ["karma:1", "xp:20"]}
+    ]
+  },
+  "kontrolle": {
+    "text": "Du drückst dich hinein. Ein Fahrgast fällt um, und dann, sehr langsam, alle anderen, bis vorn zum Fahrer. Siebenundsiebzig Jahre, und du warst einer zu viel. Unter der letzten Reihe kommt eine Tasche zum Vorschein, an der niemand mehr hängt. Oder nur noch ein bisschen.",
+    "options": [
+      {
+        "text": "Die Tasche nehmen und aufräumen.",
+        "do": ["time:60", "item:pfandbon:21", "item:wundspray:1", "karma:1", "xp:40"]
+      },
+      {"text": "Die Tasche nehmen und gehen.", "do": ["item:pfandbon:21", "item:wundspray:1"]}
     ]
   }
 }

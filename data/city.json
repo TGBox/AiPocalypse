@@ -141,7 +141,27 @@
       "name": "Eine Trauergesellschaft",
       "once": true
     },
-    {"id": "kopf", "weight": 2, "kind": "talk", "dialog": "kopf", "name": "Ein Gurkenglas", "once": true, "look": {"kind": "jar", "skin": "#d9bfa0", "hair": "#6b3f24", "hairdo": "bald", "eyes": "wide", "iris": "#5a7a8a", "brows": "thick", "mouth": "gap", "nose": "broad", "mark": "stitches", "beard": "moustache"}},
+    {
+      "id": "kopf",
+      "weight": 2,
+      "kind": "talk",
+      "dialog": "kopf",
+      "name": "Ein Gurkenglas",
+      "once": true,
+      "look": {
+        "kind": "jar",
+        "skin": "#d9bfa0",
+        "hair": "#6b3f24",
+        "hairdo": "bald",
+        "eyes": "wide",
+        "iris": "#5a7a8a",
+        "brows": "thick",
+        "mouth": "gap",
+        "nose": "broad",
+        "mark": "stitches",
+        "beard": "moustache"
+      }
+    },
     {
       "id": "probeliegen",
       "weight": 2,
@@ -158,6 +178,39 @@
       "name": "Ein Wanderer",
       "once": true,
       "if": ["turm_fertig"]
+    },
+    {
+      "id": "zweites_los",
+      "weight": 9,
+      "kind": "talk",
+      "dialog": "zweiter",
+      "name": "Los Nummer zwei",
+      "once": true,
+      "if": ["stollen_frei", "day:2", "!knoten_da", "!finale", "!zweiter_tot"]
+    },
+    {
+      "id": "einladung",
+      "weight": 9,
+      "kind": "talk",
+      "dialog": "einladung",
+      "name": "Eine Einladung",
+      "once": true,
+      "if": [
+        "day:3",
+        "level:3",
+        "!knoten_da",
+        "!finale",
+        "!leitstelle_aus",
+        "chance:einladung:55|einladung_offen"
+      ],
+      "look": {"kind": "guard", "color": "#4a5a66"}
+    },
+    {
+      "id": "abholung",
+      "weight": 0,
+      "kind": "fight",
+      "text": "„Dann eben ohne Kissen“, sagt der Vorderste und klappt den Sarg wieder zu. Er wirkt gekränkt. Sein Laser wirkt nicht gekränkt.",
+      "units": ["aussendienst", "drohne", "aussendienst"]
     }
   ]
 }

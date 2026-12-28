@@ -2,7 +2,12 @@
   "start": {
     "text": "Ein Paar in Fahrradkleidung überholt dich. Sie treten im Takt, sie klingeln, sie grüßen. Die Räder sind Elektroräder. Die Fahrer sind seit 2071 tot und festgeschnallt, damit es im Urlaub keinen Streit gibt.",
     "options": [
-      {"text": "Zurückgrüßen.", "do": ["xp:20", "karma:1"], "to": "gruss"},
+      {
+        "text": "Zurückgrüßen.",
+        "do": ["xp:20", "karma:1"],
+        "to": "gruss",
+        "twists": [{"if": ["chance:radler_halt:45"], "to": "halt"}]
+      },
       {
         "text": "Die Akkus ausbauen.",
         "skill": "mechanics",
@@ -20,5 +25,20 @@
   "akku": {
     "text": "Die Räder rollen aus. Er kippt nach links, sie nach rechts. Es ist das erste Mal, dass die beiden verschiedene Wege gehen.",
     "options": [{"text": "Weitergehen."}]
+  },
+  "halt": {
+    "text": "Sie bremsen. Beide, gleichzeitig, mit Handzeichen. Das Rad stellt den Ständer aus, und der Mann beugt sich zu dir, weil der Gurt nachgibt. In seiner Hand steckt eine Karte: „Bitte ein Foto von uns beiden.“ Der Fotoapparat hängt ihr um den Hals.",
+    "options": [
+      {
+        "text": "Knipsen.",
+        "do": [
+          "karma:2",
+          "xp:40",
+          "say:Es blitzt. Auf dem Bild lächeln sie, das kann man ihnen nicht nehmen. Zum Dank fällt aus der Satteltasche ein Vesper.",
+          "item:vesper:2"
+        ]
+      },
+      {"text": "Den Fotoapparat behalten.", "do": ["item:schrott:3", "item:akku:1", "karma:-2"]}
+    ]
   }
 }

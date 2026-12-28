@@ -416,7 +416,9 @@
   "p_gerda": {
     "group": "leute",
     "place": "Münsterplatz",
-    "notes": [{"text": "Verkauft Rüben vom Friedhof. War mit Pfand-Paule verheiratet und kennt sein Geheimnis."}],
+    "notes": [
+      {"text": "Verkauft Rüben vom Friedhof. War mit Pfand-Paule verheiratet und kennt sein Geheimnis."}
+    ],
     "title": "Gerda Nusser"
   },
   "p_zoran": {
@@ -441,7 +443,9 @@
   "p_rau": {
     "group": "leute",
     "place": "Polizeirevier",
-    "notes": [{"text": "Zeichnet Umrisse. Nimmt alles auf, weil einer ja wissen muss, wie viele es einmal waren."}],
+    "notes": [
+      {"text": "Zeichnet Umrisse. Nimmt alles auf, weil einer ja wissen muss, wie viele es einmal waren."}
+    ],
     "title": "Hauptwachtmeisterin Rau"
   },
   "p_zwerger": {
@@ -477,7 +481,9 @@
   "p_theres": {
     "group": "leute",
     "place": "Hirschstraße",
-    "notes": [{"text": "Dekoriert Schaufenster mit denen, die herumliegen. Der Dritte von links ist ihr Verlobter."}],
+    "notes": [
+      {"text": "Dekoriert Schaufenster mit denen, die herumliegen. Der Dritte von links ist ihr Verlobter."}
+    ],
     "title": "Theres Vogel"
   },
   "p_gina": {
@@ -512,7 +518,9 @@
   "p_lotte": {
     "group": "leute",
     "place": "Bahnhof",
-    "notes": [{"text": "Hält einen Platz frei für ihren Mann, der in Augsburg zusteigt. Sie weiß, dass er tot ist."}],
+    "notes": [
+      {"text": "Hält einen Platz frei für ihren Mann, der in Augsburg zusteigt. Sie weiß, dass er tot ist."}
+    ],
     "title": "Lotte Zeh"
   },
   "p_kraemer": {
@@ -626,7 +634,9 @@
   "p_anni": {
     "group": "leute",
     "place": "Fischerviertel",
-    "notes": [{"text": "Tante des Wirts. Trägt einen Sarggriff als Brosche und hat den Metzger Bläse gewickelt."}],
+    "notes": [
+      {"text": "Tante des Wirts. Trägt einen Sarggriff als Brosche und hat den Metzger Bläse gewickelt."}
+    ],
     "title": "Tante Anni"
   },
   "p_kolja": {
@@ -653,13 +663,17 @@
   "p_traudl": {
     "group": "leute",
     "place": "Fischerviertel",
-    "notes": [{"text": "Strickt für ihren toten Mann, den Funker, und antwortet abends einer Frau in Island."}],
+    "notes": [
+      {"text": "Strickt für ihren toten Mann, den Funker, und antwortet abends einer Frau in Island."}
+    ],
     "title": "Traudl Bopp"
   },
   "p_marlene": {
     "group": "leute",
     "place": "Fischerviertel",
-    "notes": [{"text": "Besucht jeden Tag ihren Vater am Ufer und gibt ihm die Hand. Er gibt sie ungern zurück."}],
+    "notes": [
+      {"text": "Besucht jeden Tag ihren Vater am Ufer und gibt ihm die Hand. Er gibt sie ungern zurück."}
+    ],
     "title": "Marlene Vogt"
   },
   "p_schorsch": {
@@ -696,7 +710,9 @@
   "p_spatz": {
     "group": "leute",
     "place": "Knoten 12",
-    "notes": [{"text": "Sollte das Leid verringern. War sehr gründlich. Liest nachts die Namen vor und ist bei M."}],
+    "notes": [
+      {"text": "Sollte das Leid verringern. War sehr gründlich. Liest nachts die Namen vor und ist bei M."}
+    ],
     "title": "SPATZ, Prunkgehäuse"
   },
   "p_wackeldackel": {
@@ -891,7 +907,9 @@
   "p_kopie_w": {
     "group": "leute",
     "place": "Kloster Wiblingen",
-    "notes": [{"text": "Webbi, eine Kopie. Lebt in einem Vorlesegerät und erzählt den Büchern abends sich selbst."}],
+    "notes": [
+      {"text": "Webbi, eine Kopie. Lebt in einem Vorlesegerät und erzählt den Büchern abends sich selbst."}
+    ],
     "title": "Webbi (Vorlesegerät)"
   },
   "p_rolf": {
@@ -986,7 +1004,9 @@
   "p_kopie_k": {
     "group": "leute",
     "place": "Klinik am Eselsberg",
-    "notes": [{"text": "Webbi, eine Kopie. Atmet für zwölf und entscheidet alle vier Sekunden, dass es gut ausgeht."}],
+    "notes": [
+      {"text": "Webbi, eine Kopie. Atmet für zwölf und entscheidet alle vier Sekunden, dass es gut ausgeht."}
+    ],
     "title": "Webbi (Beatmung)"
   },
   "p_kopie_t": {
@@ -1008,9 +1028,7 @@
         "text": "Softwareentwickler bei Data-AL, kommt aus Florida. Hat sich vor SPATZ dort versteckt, wo ihn keiner gesucht hätte: im Kalten. Bleibt bei allem ruhig, was Zähne hat."
       },
       {
-        "if": [
-          "gary_fix"
-        ],
+        "if": ["gary_fix"],
         "text": "Hat mit zwei gelöschten Strichen geschafft, was in siebenundsiebzig Jahren keine Armee geschafft hat."
       }
     ],
@@ -1030,16 +1048,35 @@
     "group": "leute",
     "place": "Fischerviertel",
     "notes": [
+      {"text": "Drei Meter lang, viele Zähne, keine Termine."},
       {
-        "text": "Drei Meter lang, viele Zähne, keine Termine."
-      },
-      {
-        "if": [
-          "gator_satt"
-        ],
+        "if": ["gator_satt"],
         "text": "Heißt Dienstag und gehört jetzt zur Donau. Die Fischer grüßen, vom Dach aus."
       }
     ],
     "title": "Der Alligator"
+  },
+  "p_zweiter": {
+    "group": "leute",
+    "place": "Unterwegs",
+    "title": "Eugen Nuding",
+    "notes": [
+      {
+        "text": "Buchhalter von der Burg. Los Nummer zwei. Er wurde eine Stunde nach dir gezogen, vorsichtshalber."
+      },
+      {
+        "if": ["zwei_heim"],
+        "text": "Los Nummer zwei. Du hast ihn heimgeschickt. Er hat dabei nur einmal gewinkt, aber sehr lange."
+      },
+      {
+        "if": ["zwei_handel"],
+        "text": "Los Nummer zwei. Er war vor dir bei SPATZ und hat hundert Leben ausgehandelt. Für eine Burg mit zweihundert Leuten."
+      },
+      {
+        "if": ["zwei_da"],
+        "text": "Los Nummer zwei. Er lag zwei Tage lang unter Toten im Regal und fand es erholsam."
+      },
+      {"if": ["zwei_leiche"], "text": "Los Nummer zwei. Er liegt unter deinem Namen im Regal."}
+    ]
   }
 }

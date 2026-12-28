@@ -65,10 +65,12 @@ var wanted: Dictionary = {}
 ## Victims nobody saw dying, by map. They are found on the next visit.
 var unsolved: Dictionary = {}
 var finished: bool = false
-## Decides which weather this game gets.
+## Decides which weather this game gets, and everything that is up to Chance.
 var weather_seed: int = 0
 ## The quest whose next step is shown on screen.
 var tracked: String = MAIN_QUEST
+## The way of the main quest the hero follows, one of its "leads".
+var lead: String = ""
 ## Everything written down so far: people met and documents read, ids from data/lore.json.
 var lore: Array = []
 
@@ -356,7 +358,7 @@ func consume(id: String) -> String:
 
 ## Conditions are short texts such as "flag", "!flag", "item:id:2",
 ## "attribute:presence:7", "skill:office:50", "quest:id:done", "karma:20", "with:kerstin",
-## "known:document", "lore:8", "rep:zunft:15", "num:lachen:5", "bond:hilde:60". Several joined by "|" need only one of them to be true.
+## "known:document", "lore:8", "rep:zunft:15", "num:lachen:5", "bond:hilde:60", "chance:what:40". Several joined by "|" need only one of them to be true.
 func check(condition: String) -> bool:
 	if "|" in condition:
 		for part_condition: String in condition.split("|"):
@@ -395,6 +397,8 @@ func check(condition: String) -> bool:
 			return part[1] in hero["traits"]
 		"day":
 			return day() >= int(part[1])
+		"chance":
+			return Chance.hits(self, part[1], int(part[2]))
 		"dry":
 			return dry_days >= int(part[1])
 	return flags.has(condition)
@@ -475,6 +479,8 @@ func apply(effect: String) -> String:
 		"rewind":
 			minutes = maxi(START_MINUTE, minutes - int(part[1]) * 60)
 			return Language.t("Es ist auf einmal %s Stunden früher.") % part[1]
+		"residents":
+			residents = clampi(residents + int(part[1]), 0, RESIDENTS)
 		"skillup":
 			hero["trained"][part[1]] = int(hero["trained"].get(part[1], 0)) + int(part[2])
 			return "%s +%s." % [Language.t(Rules.SKILLS[part[1]]["name"]), part[2]]
@@ -686,7 +692,7 @@ func to_dict() -> Dictionary:
 		"city_position": [city_position.x, city_position.y], "minutes": minutes,
 		"region_position": [region_position.x, region_position.y], "explored": explored,
 		"residents": residents, "dry_days": dry_days, "karma": karma, "kills": kills,
-		"finished": finished, "tracked": tracked, "lore": lore,
+		"finished": finished, "tracked": tracked, "lead": lead, "lore": lore,
 		"reputation": reputation, "counters": counters, "water_bonus": water_bonus,
 		"bonds": bonds, "orders": orders, "offended": offended, "injuries": injuries, "difficulty": difficulty,
 		"weather_seed": weather_seed, "wanted": wanted, "unsolved": unsolved,
@@ -717,6 +723,7 @@ static func from_dict(data: Dictionary) -> GameState:
 	state.kills = data["kills"]
 	state.finished = data["finished"]
 	state.tracked = data.get("tracked", MAIN_QUEST)
+	state.lead = data.get("lead", "")
 	state.lore = data.get("lore", [])
 	state.explored = data.get("explored", {})
 	state.reputation = data.get("reputation", {})
@@ -732,6 +739,8 @@ static func from_dict(data: Dictionary) -> GameState:
 	state.unsolved = data.get("unsolved", {})
 	if not data.has("wanted"):
 		state._hand_out_picks()
+	if not data.has("lead"):
+		state._restock("seil")
 	if data.has("region_position"):
 		state.region_position = Vector2(float(data["region_position"][0]), float(data["region_position"][1]))
 	return state
@@ -740,7 +749,12 @@ static func from_dict(data: Dictionary) -> GameState:
 ## Games from before there were locks to pick would otherwise find no pick anywhere.
 func _hand_out_picks() -> void:
 	add_item("dietrich", OLD_GAME_PICKS)
+	_restock("dietrich")
+
+
+## Shops that were stocked before something was invented get it now.
+func _restock(item: String) -> void:
 	for id: String in shops:
 		var stock: Dictionary = Content.load_file("shops")[id]["stock"]
-		if stock.has("dietrich"):
-			shops[id]["dietrich"] = int(stock["dietrich"])
+		if stock.has(item):
+			shops[id][item] = int(stock[item])

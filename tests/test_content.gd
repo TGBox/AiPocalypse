@@ -3,8 +3,8 @@ extends RefCounted
 ## Checks the data files against each other, so that a typo in a dialog
 ## does not wait for a player to find it.
 
-const WORLD_EFFECTS: Array[String] = ["say", "bark", "time", "rest", "fight", "trade", "join", "leave", "remove", "removeobj", "goto", "ending", "slides", "ambush", "hint", "wave", "appear"]
-const STATE_EFFECTS: Array[String] = ["flag", "unflag", "xp", "item", "karma", "quest", "place", "heal", "hurt", "rewind", "skillup", "lore", "rep", "add", "water", "bond"]
+const WORLD_EFFECTS: Array[String] = ["say", "bark", "time", "rest", "fight", "trade", "join", "leave", "remove", "removeobj", "goto", "ending", "slides", "ambush", "hint", "wave", "appear", "law", "search"]
+const STATE_EFFECTS: Array[String] = ["flag", "unflag", "xp", "item", "karma", "quest", "place", "heal", "hurt", "rewind", "skillup", "lore", "rep", "add", "water", "bond", "residents"]
 
 
 func _ids(folder: String) -> Array[String]:
@@ -39,9 +39,29 @@ func test_dialog_links_and_effects_exist() -> bool:
 			for option: Variant in node["options"]:
 				if option.has("to") and not dialog.has(option["to"]):
 					problems.append("%s#%s: link %s" % [id, node_id, option["to"]])
+				for twist: Dictionary in option.get("twists", []):
+					if twist.has("to") and not dialog.has(twist["to"]):
+						problems.append("%s#%s: twist %s" % [id, node_id, twist["to"]])
+					_check_effects(twist.get("do", []), "%s#%s" % [id, node_id], problems)
 				if option.has("skill") and not Rules.SKILLS.has(option["skill"]):
 					problems.append("%s#%s: skill %s" % [id, node_id, option["skill"]])
 				_check_effects(option.get("do", []), "%s#%s" % [id, node_id], problems)
+	return _complain(problems)
+
+
+func test_effects_of_interludes_and_finds_exist() -> bool:
+	var problems: PackedStringArray = PackedStringArray()
+	for entry: Dictionary in Content.load_file("interludes")["interludes"]:
+		for node: Dictionary in (entry["nodes"] as Dictionary).values():
+			_check_effects(node.get("do", []), entry["id"], problems)
+			for option: Dictionary in node["options"]:
+				_check_effects(option.get("do", []), entry["id"], problems)
+	for find: Dictionary in Content.load_file("finds")["finds"]:
+		_check_effects(find.get("do", []), find["id"], problems)
+		for option: Dictionary in Finds.page(find, "x")["options"]:
+			_check_effects(option["do"], find["id"], problems)
+			if str(option.get("skill", "")) in ["speech", "office", "barter"]:
+				problems.append("%s: nobody talks to a cupboard" % find["id"])
 	return _complain(problems)
 
 
@@ -169,7 +189,7 @@ func test_talks_happen_between_people_on_the_same_map() -> bool:
 
 
 func test_every_ending_has_its_slide() -> bool:
-	for ending: String in ["amt", "afa", "urlaub", "stecker", "gewalt", "stelle", "beschluss", "anruf"]:
+	for ending: String in ["amt", "afa", "urlaub", "stecker", "gewalt", "stelle", "beschluss", "anruf", "retoure", "flaschen", "haelfte"]:
 		var state: GameState = GameState.create(Content.load_file("heroes")["heroes"][0])
 		state.flags["ende_" + ending] = true
 		var known: bool = false

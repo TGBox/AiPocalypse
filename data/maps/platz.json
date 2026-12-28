@@ -5,7 +5,13 @@
   "music": "stadt",
   "sky": true,
   "floors": [{"rect": [26, 44, 16, 12], "kind": "tile"}, {"rect": [52, 8, 11, 10], "kind": "tile"}],
-  "entries": {"city": [53, 26], "muenster": [25, 7], "stadthaus": [12, 28], "hirsch": [2, 10], "gasse": [22, 57]},
+  "entries": {
+    "city": [53, 26],
+    "muenster": [25, 7],
+    "stadthaus": [12, 28],
+    "hirsch": [2, 10],
+    "gasse": [22, 57]
+  },
   "exits": [
     {"rect": [63, 24, 1, 6], "to": "city"},
     {"rect": [0, 6, 1, 8], "map": "bahnhof", "entry": "platz", "place": "bahnhof", "minutes": 45},
@@ -15,7 +21,10 @@
     {
       "id": "kuehlwagen",
       "if": ["!gary_frei", "!finale"],
-      "do": ["quest:gary_eis:active", "say:Neben dir summt ein weißer Lieferwagen. Er ist das Einzige auf dem Platz, was noch funktioniert, und das ist verdächtig."]
+      "do": [
+        "quest:gary_eis:active",
+        "say:Neben dir summt ein weißer Lieferwagen. Er ist das Einzige auf dem Platz, was noch funktioniert, und das ist verdächtig."
+      ]
     }
   ],
   "objects": [
@@ -232,6 +241,15 @@
       "text": "Rührend. Bis man sieht, dass die eine der anderen die Uhr abziehen wollte. Es ist fünf vor zwölf.",
       "solid": false,
       "loot": {"pfandbon": 7, "wundspray": 1}
+    },
+    {
+      "id": "schatzkuebel",
+      "at": [48, 41],
+      "prop": "planter",
+      "if": ["quest:schatz_platz:active|quest:schatz_platz:done"],
+      "name": "Großer Blumenkübel",
+      "text": "Die Geranien sind vertrocknet, aber die Erde ist locker. Hier hat jemand gegraben, und zwar eilig.",
+      "loot": {"pfandbon": 55, "dienstpistole": 1, "muni_klammern": 24, "wundspray": 2}
     }
   ],
   "units": [

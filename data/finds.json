@@ -1,0 +1,353 @@
+{
+  "finds": [
+    {
+      "id": "besetzt",
+      "for": ["corpse"],
+      "art": "auge",
+      "text": "Du greifst in die Jacke, und der Tote macht ein Auge auf. „Besetzt“, sagt er. „Suchen Sie sich einen eigenen.“ Er hält dir hin, was er hat, damit Ruhe ist, und schließt es wieder.",
+      "loot": {"pfandbon": 14, "kaffee": 1}
+    },
+    {
+      "id": "zahn",
+      "for": ["corpse"],
+      "art": "zahn",
+      "text": "Der Mund steht offen. Ganz hinten glänzt etwas, das mehr wert ist als alles andere an diesem Menschen, und er grinst, als wüsste er das.",
+      "options": [
+        {"text": "Ziehen.", "do": ["item:goldzahn:1", "karma:-1"]},
+        {"text": "Drin lassen. Er ist vom Kauen.", "do": ["karma:1", "xp:15"]}
+      ]
+    },
+    {
+      "id": "adressiert",
+      "for": ["corpse"],
+      "art": "zettel",
+      "text": "An der Brust steckt ein Zettel: „An den, der mich durchsucht. Links ist nichts, rechts auch nicht. Es ist im Schuh. Bitte den anderen Schuh anlassen, ich friere leicht.“",
+      "loot": {"pfandbon": 22}
+    },
+    {
+      "id": "mama",
+      "for": ["corpse"],
+      "art": "telefon",
+      "text": "In der Tasche klingelt es. Auf dem Display steht „Mama“. Vierzehntausend Anrufe in Abwesenheit. Es gibt kein Netz mehr, aber Mütter haben das nie gebraucht.",
+      "options": [
+        {"text": "Rangehen. „Er kann gerade nicht.“", "do": ["karma:2", "xp:30"]},
+        {"text": "Auf stumm schalten und den Akku nehmen.", "do": ["item:akku:2", "karma:-1"]}
+      ]
+    },
+    {
+      "id": "faden",
+      "for": ["corpse"],
+      "if": ["level:2"],
+      "art": "faden",
+      "text": "Als du die Jacke öffnest, spannt sich ein Faden. Er führt vom Knopf zum Gürtel und vom Gürtel zu einem Ring. Der Ring gehörte bis eben zu einer Handgranate.",
+      "options": [
+        {
+          "text": "Den Ring ganz langsam zurückstecken.",
+          "skill": "mechanics",
+          "min": 35,
+          "do": ["item:muni_schrot:8", "item:schrott:2", "xp:45"]
+        },
+        {
+          "text": "Werfen, und zwar weit.",
+          "skill": "survival",
+          "min": 30,
+          "do": [
+            "xp:25",
+            "say:Irgendwo hinter den Häusern macht es Bumm, und dann regnet es eine Weile Tauben."
+          ]
+        },
+        {
+          "text": "Fallen lassen und rennen.",
+          "do": ["hurt:9", "say:Du warst fast weit genug weg. Der Tote war es nicht."]
+        }
+      ]
+    },
+    {
+      "id": "einbrecher",
+      "for": ["corpse"],
+      "art": "dietriche",
+      "text": "Im Ärmel steckt ein Dietrich. Im anderen auch. Im Hut, im Kragen, hinter dem Ohr. Er war sehr gut in seinem Beruf. Nur das Schloss, vor dem er liegt, war besser.",
+      "loot": {"dietrich": 6}
+    },
+    {
+      "id": "verschluckt",
+      "for": ["corpse"],
+      "art": "bauch",
+      "text": "Es klimpert, aber nicht in den Taschen. Es klimpert weiter innen. Jemand hat auf dem letzten Weg sein Erspartes in Sicherheit gebracht.",
+      "options": [
+        {
+          "text": "Fachgerecht entnehmen.",
+          "skill": "medicine",
+          "min": 30,
+          "do": ["item:pfandbon:32", "item:goldzahn:1", "xp:20"]
+        },
+        {"text": "Kräftig schütteln.", "do": ["item:pfandbon:11", "karma:-1"]},
+        {"text": "Es gehört ihm. Mehr denn je.", "do": ["karma:1"]}
+      ]
+    },
+    {
+      "id": "nest",
+      "for": ["corpse"],
+      "art": "maus",
+      "text": "Im Brustkorb wohnt eine Maus mit sechs Jungen. Sie hat es schön gemacht, mit Watte und einem Pfandbon als Teppich. Als du hineinschaust, stellt sie sich davor. Vier Zentimeter groß, bereit zu sterben.",
+      "options": [
+        {
+          "text": "Ein Stück Vesper hineinlegen.",
+          "if": ["item:vesper:1"],
+          "do": ["item:vesper:-1", "karma:3", "xp:35"]
+        },
+        {"text": "Leise wieder zuknöpfen.", "do": ["karma:1", "xp:15"]}
+      ]
+    },
+    {
+      "id": "versteckt",
+      "for": ["locker"],
+      "if": ["level:2"],
+      "art": "mann",
+      "text": "Im Schrank steht ein Mann im Anzug, den Finger an den Lippen. „Pst“, flüstert er. „Ist er weg, der Vogel?“ Er steht dort, seit sein Vater ihm Platz gemacht hat.",
+      "options": [
+        {
+          "text": "Ja. Sie können raus.",
+          "do": [
+            "karma:2",
+            "xp:40",
+            "item:pfandbon:18",
+            "say:Er tritt hinaus, blinzelt, gibt dir Trinkgeld und wird nach zwanzig Schritten von einer Taube erschreckt. Er läuft immer noch."
+          ]
+        },
+        {
+          "text": "Nein. Bleiben Sie lieber drin.",
+          "do": [
+            "karma:-1",
+            "item:vesper:2",
+            "item:kaffee:1",
+            "say:„Danke“, flüstert er und reicht dir seinen Proviant, damit du es auch schaffst. Dann zieht er die Tür zu."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hand",
+      "for": ["chest", "crate", "mailbox"],
+      "art": "hand",
+      "text": "Etwas greift nach deiner Hand und schüttelt sie. Ein fester, freundlicher Händedruck. Dann lässt es los. In deiner Handfläche liegt etwas, und in der Kiste liegt nur eine Hand, die sehr zufrieden aussieht.",
+      "loot": {"dietrich": 3, "pfandbon": 12}
+    },
+    {
+      "id": "katze",
+      "for": ["locker", "chest", "crate", "desk", "mailbox", "vending"],
+      "art": "katze",
+      "text": "Eine Katze liegt auf dem Inhalt und sieht dich an, als hättest du geklopft und sie „Nein“ gesagt.",
+      "options": [
+        {"text": "Hand hinhalten.", "do": ["heal:12", "xp:20"]},
+        {"text": "Um Erlaubnis bitten.", "do": ["karma:1", "xp:15"]}
+      ]
+    },
+    {
+      "id": "flinte",
+      "for": ["locker", "chest", "crate", "desk", "mailbox"],
+      "if": ["level:2"],
+      "art": "flinte",
+      "text": "Unter einem Stapel gebügelter Taschentücher liegt eine Schrotflinte. Sie ist auch gebügelt. Am Abzug hängt ein Schildchen: „Für Besuch“.",
+      "loot": {"fristlose": 1, "muni_schrot": 6}
+    },
+    {
+      "id": "schirm",
+      "for": ["locker", "chest", "crate"],
+      "art": "schirm",
+      "text": "Hier hat ein Bestatter seine Garderobe abgegeben. Ein Schirm mit sehr spitzer Spitze, ein Maßband und eine Preisliste, auf der jemand „Mengenrabatt“ dreimal unterstrichen hat.",
+      "loot": {"trauerschirm": 1}
+    },
+    {
+      "id": "mantel",
+      "for": ["locker", "chest"],
+      "art": "mantel",
+      "text": "Ein Bademantel, weiß, flauschig, mit goldenem Aufdruck: „Zur letzten Ruhe. Wellness und Krematorium.“ In der Tasche ein Gutschein, zwei Aufgüsse, einer davon für den Hinterbliebenen.",
+      "loot": {"bademantel": 1}
+    },
+    {
+      "id": "boden",
+      "for": ["locker", "chest", "crate", "desk"],
+      "art": "boden",
+      "text": "Der Boden klingt hohl. Darunter liegt ein zweiter Boden, darunter ein dritter, und ganz unten ein Bündel Bons mit einem Zettel: „Nicht dem Schwager sagen.“ Im zweiten Boden liegt der Schwager. Ein Teil davon.",
+      "loot": {"pfandbon": 46}
+    },
+    {
+      "id": "spiegel",
+      "for": ["locker"],
+      "art": "spiegel",
+      "text": "Du reißt die Tür auf, und jemand mit einer Waffe starrt dich an. Du hebst die Waffe, er hebt die Waffe. Es dauert länger, als du je zugeben wirst, bis du merkst, dass es ein Spiegel ist. Er merkt es zuerst.",
+      "loot": {"wundspray": 1},
+      "do": ["xp:25"]
+    },
+    {
+      "id": "gebiss",
+      "for": ["chest", "crate", "desk", "mailbox"],
+      "art": "gebiss",
+      "text": "Etwas schnappt zu. Es ist ein Gebiss, es war hungrig, und es hat auf dich gewartet. Zwei der Zähne sind aus Gold. Einer steckt jetzt in deinem Daumen, das nennt man Finderlohn.",
+      "loot": {"goldzahn": 1},
+      "do": ["hurt:4"]
+    },
+    {
+      "id": "urne",
+      "for": ["locker", "chest", "crate"],
+      "art": "urne",
+      "text": "Eine Urne. „Onkel Theo“ steht darauf, und darunter, in anderer Schrift: „Er riecht nach Kaffee.“ Und darunter, in einer dritten: „Es IST Kaffee. Theo war nie weg, er war nur einkaufen.“",
+      "loot": {"kaffee": 3}
+    },
+    {
+      "id": "handschrift",
+      "for": ["locker", "chest", "crate", "desk", "mailbox"],
+      "art": "zettel2",
+      "text": "Obenauf liegt ein Zettel in deiner Handschrift: „War schon hier. Hab dir was übrig gelassen. Geh NICHT nach links.“ Du warst noch nie hier. Du schaust nach links. Da ist nur eine Wand mit einem Fleck in deiner Größe.",
+      "loot": {"wundspray": 2, "dietrich": 2, "muni_klammern": 10}
+    },
+    {
+      "id": "puppe",
+      "for": ["desk", "locker", "chest"],
+      "art": "puppe",
+      "text": "Eine kleine Stoffpuppe. Sie hat deine Frisur, deine Jacke und eine Nadel im Knie. In deinem Knie zieht es seit Tagen.",
+      "options": [
+        {
+          "text": "Die Nadel herausziehen.",
+          "do": [
+            "heal:full",
+            "xp:20",
+            "say:Das Knie ist wieder gut. Du steckst die Puppe sehr vorsichtig in ein weiches Fach und gehst rückwärts hinaus."
+          ]
+        },
+        {
+          "text": "Ihr einen Bon in die Hand drücken.",
+          "if": ["item:pfandbon:1"],
+          "do": ["item:pfandbon:-1", "say:Nichts passiert. Sie hält ihn aber sehr fest."],
+          "twists": [
+            {
+              "if": ["chance:puppe:60"],
+              "do": ["item:pfandbon:27", "say:In deiner Tasche wird es schwer. Du fragst nicht."]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "konfetti",
+      "for": ["chest", "crate", "desk"],
+      "art": "konfetti",
+      "text": "„ÜBERRASCHUNG!“ Ein Kasperl auf einer Feder schnellt hoch, Konfetti regnet, eine Tröte trötet. Es ist eine Geburtstagskiste. Auf der Karte steht „Endlich 30!“ und ein Datum im Oktober 2071. Der Kuchen hat gehalten. Das sagt viel über den Kuchen.",
+      "loot": {"maultasche": 1, "most": 1, "pfandbon": 9},
+      "do": ["xp:15", "heal:6"]
+    },
+    {
+      "id": "gurt",
+      "for": ["locker", "chest", "crate"],
+      "art": "gurt",
+      "text": "Jemand hat hier für das Ende der Welt vorgesorgt. Munition, gestapelt nach Farbe, dazu eine Liste mit Nachbarn, die im Ernstfall nichts bekommen. Alle Namen sind abgehakt.",
+      "loot": {"muni_klammern": 20, "muni_naegel": 16, "muni_schrot": 6, "akku": 2}
+    },
+    {
+      "id": "testament",
+      "for": ["desk", "locker", "mailbox"],
+      "art": "zettel",
+      "text": "Ein Testament. „Alles, was ich habe, geht an den Nächsten, der hier hineinschaut. Bedingung: Er muss einmal laut meinen Namen sagen.“ Der Name ist Hannelore Pfefferle-Wurstinger von der Hohen Leiter.",
+      "options": [
+        {
+          "text": "Hannelore Pfefferle-Wurstinger von der Hohen Leiter.",
+          "do": ["item:pfandbon:34", "karma:1", "xp:25"]
+        },
+        {
+          "text": "Einfach nehmen. Wer soll das prüfen?",
+          "do": [
+            "item:pfandbon:34",
+            "karma:-2",
+            "say:Hinter dir räuspert sich jemand. Da ist niemand. Aber sehr enttäuscht."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wecker",
+      "for": ["locker", "chest", "crate", "desk", "mailbox", "vending"],
+      "art": "wecker",
+      "text": "Es klingelt. Ein Wecker, seit siebenundsiebzig Jahren auf jetzt gestellt. Er ist sehr laut, und in der Umgebung hört man, wie sich Leute umdrehen, die sich schon lange nicht mehr umdrehen sollten.",
+      "options": [
+        {
+          "text": "Noch fünf Minuten.",
+          "do": ["time:5", "xp:20", "say:Du drückst auf den Knopf. Alle seufzen dankbar."]
+        },
+        {
+          "text": "Aufschrauben.",
+          "skill": "mechanics",
+          "min": 25,
+          "do": ["item:schrott:3", "item:akku:2", "xp:20"]
+        }
+      ]
+    },
+    {
+      "id": "liste",
+      "for": ["desk", "mailbox"],
+      "art": "liste",
+      "text": "Eine Liste mit Namen, alle durchgestrichen, sauber, mit Lineal. Der unterste ist deiner. Er ist nicht durchgestrichen. Daneben steht: „Lineal suchen.“",
+      "options": [
+        {"text": "Das Lineal mitnehmen. Es liegt gleich daneben.", "do": ["xp:40", "item:schrott:1"]},
+        {"text": "Den eigenen Namen durchstreichen und „Kevin“ hinschreiben.", "do": ["xp:30", "karma:-1"]}
+      ]
+    },
+    {
+      "id": "gewinn",
+      "for": ["vending"],
+      "art": "geld",
+      "text": "Der Automat rasselt, blinkt und spielt eine kleine Melodie. „Hauptgewinn!“ Er wirft alles aus, was er seit 2071 eingenommen hat, und dann vor Erleichterung noch eine Feder.",
+      "loot": {"pfandbon": 52}
+    },
+    {
+      "id": "ersatz",
+      "for": ["locker", "desk", "chest"],
+      "if": ["level:2"],
+      "art": "arm",
+      "text": "Das Fach ist voller Ersatzteile. Drei Hüften, elf Kniescheiben, ein Arm, der dir langsam winkt. Auf dem Etikett steht: „Umtausch nur mit Originalbesitzer.“",
+      "loot": {"schrott": 4, "akku": 3, "pflaster": 2}
+    },
+    {
+      "id": "zettel_platz",
+      "for": ["corpse", "locker", "chest", "crate", "desk", "mailbox"],
+      "art": "karte",
+      "text": "Ein Zettel mit einem Kreuz: „Für schlechte Zeiten vergraben. Münsterplatz, im großen Blumenkübel ganz im Süden. PS: Falls die schlechten Zeiten schon da sind: Entschuldigung, ich war nicht schnell genug.“",
+      "options": [{"text": "Einstecken und nachsehen.", "do": ["quest:schatz_platz:active"]}]
+    },
+    {
+      "id": "zettel_muenster",
+      "for": ["corpse", "locker", "chest", "crate", "desk", "mailbox"],
+      "art": "karte",
+      "text": "Eine Beichte auf Klopapier: „Ich habe es nicht ausgegeben. Es liegt im Münster, links hinter den Bänken, unter dem losen Stein. Vergib mir, denn ich weiß, wer ihn mir auf den Fuß gelegt hat.“",
+      "options": [{"text": "Einstecken und nachsehen.", "do": ["quest:schatz_muenster:active"]}]
+    },
+    {
+      "id": "zettel_neu_ulm",
+      "for": ["corpse", "locker", "chest", "crate", "desk", "mailbox"],
+      "art": "karte",
+      "text": "Eine Quittung über ein Grab in Neu-Ulm, bezahlt bis 2170, auf den Namen „Leer“. Auf der Rückseite: „Nicht hineinlegen. Hineingreifen.“",
+      "options": [{"text": "Einstecken und nachsehen.", "do": ["quest:schatz_neu_ulm:active"]}]
+    },
+    {
+      "id": "schatz_platz",
+      "object": "schatzkuebel",
+      "art": "schatz",
+      "text": "Unter den vertrockneten Geranien liegt eine Blechdose. Darin: Bons, eine Pistole und eine Hand, die auf beides aufpasst. Sie trägt eine Gartenschere. Du nimmst alles sehr höflich an dich.",
+      "do": ["quest:schatz_platz:done", "xp:80"]
+    },
+    {
+      "id": "schatz_muenster",
+      "object": "schatzstein",
+      "art": "schatz",
+      "text": "Unter dem Stein ist ein Loch, und im Loch liegt ein Fuß, platt, mit einem Beutel daneben. Er hat das Geld bis zuletzt nicht losgelassen. Als Fuß ist das eine Leistung.",
+      "do": ["quest:schatz_muenster:done", "xp:80"]
+    },
+    {
+      "id": "schatz_neu_ulm",
+      "object": "schatzgrab",
+      "art": "schatz",
+      "text": "Du greifst hinein, und jemand greift zurück. „Zoll“, sagt eine dumpfe Stimme. „Haben Sie etwas anzumelden?“ Dann muss er selbst lachen, und es staubt aus der Erde. Er sitzt seit 2110 hier und wartet auf diesen Witz. Die Kasse überlässt er dir.",
+      "do": ["quest:schatz_neu_ulm:done", "xp:80"]
+    }
+  ]
+}

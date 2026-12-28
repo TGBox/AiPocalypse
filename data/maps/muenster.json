@@ -41,7 +41,7 @@
       "prop": "shelf",
       "name": "Chorgestühl",
       "text": "Geschnitzte Köpfe von Philosophen. Einer ist nicht geschnitzt. Er fällt nur auf, weil er am gesündesten aussieht.",
-      "once": ["xp:15"],
+      "once": ["xp:15", "flag:spur_gruft"],
       "once_text": "Der echte Kopf hat einen alten Schaltplan der Innenstadt im Mund. Unter dem Stadthaus ist ein Raum eingezeichnet, neben dem ein Totenkopf lacht."
     },
     {
@@ -51,6 +51,14 @@
       "name": "Leerer Sockel",
       "text": "„Der Ulmer Spatz.“ Die Figur fehlt. Auf dem Boden Kratzspuren von Krallen, rückwärts. Er wollte wohl nicht mit.",
       "lore": "spatzfigur"
+    },
+    {
+      "id": "bodenplatte",
+      "at": [22, 11],
+      "prop": "hatch",
+      "name": "Bodenplatte mit Totenkopf",
+      "text": "Sie lacht. Sie ist die Einzige hier.",
+      "dialog": "krypta"
     },
     {
       "id": "portal_innen",
@@ -68,6 +76,15 @@
       "text": "Er kam gerade erst vom Turm. Auf direktem Weg. Man hat ein Tuch über ihn gelegt. Es ist sehr flach.",
       "solid": false,
       "loot": {"akku": 1}
+    },
+    {
+      "id": "schatzstein",
+      "at": [2, 26],
+      "prop": "hatch",
+      "if": ["quest:schatz_muenster:active|quest:schatz_muenster:done"],
+      "name": "Loser Stein",
+      "text": "Er wackelt. Darunter kommt es kalt heraus, und es riecht nach Fuß.",
+      "loot": {"pfandbon": 60, "goldzahn": 2, "akku": 6, "buch_funk": 1}
     }
   ],
   "units": [
@@ -76,7 +93,21 @@
     {"id": "watt0", "type": "watt", "at": [4, 20], "group": "orden"},
     {"id": "litze0", "type": "litze", "at": [22, 24], "group": "orden"},
     {"id": "klemme0", "type": "klemme", "at": [22, 33], "group": "orden"},
-    {"id": "jordi0", "type": "jordi", "at": [24, 33]}
+    {"id": "jordi0", "type": "jordi", "at": [24, 33]},
+    {
+      "id": "schutz0",
+      "type": "werkschutz",
+      "at": [11, 35],
+      "group": "besatzung",
+      "if": ["sicherung_zurueck", "!ohm_tot"]
+    },
+    {
+      "id": "schutz1",
+      "type": "werkschutz",
+      "at": [17, 35],
+      "group": "besatzung",
+      "if": ["sicherung_zurueck", "!ohm_tot"]
+    }
   ],
   "rows": [
     "GGGGGGGGGGGGGGGGGGGGGGGGGGGG",
@@ -121,5 +152,14 @@
     "G..........................G",
     "G..........................G",
     "GGGGGGGGGGGGGG.GGGGGGGGGGGGG"
+  ],
+  "arrivals": [
+    {
+      "id": "schutz",
+      "if": ["sicherung_zurueck", "!ohm_tot"],
+      "do": [
+        "say:Im Münster steht jetzt der Werkschutz und bewacht die Steckdosen, damit sie keiner mehr segnet. Aus dem Beichtstuhl ragt ein Fuß in einer Sandale."
+      ]
+    }
   ]
 }

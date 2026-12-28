@@ -172,16 +172,18 @@
     {"id": "kolja0", "type": "kolja", "at": [12, 10]},
     {"id": "anni0", "type": "anni", "at": [9, 11]},
     {"id": "schachtel0", "type": "schachtel", "at": [29, 8]},
-    {"id": "egon0", "type": "egon", "at": [26, 12], "group": "zunft"},
+    {"id": "egon0", "type": "egon", "at": [26, 12], "group": "zunft", "if": ["!zoll_verraten"]},
     {"id": "traudl0", "type": "traudl", "at": [33, 8]},
     {"id": "blaese0", "type": "blaese", "at": [49, 7], "group": "metzger"},
     {"id": "metzger0", "type": "metzger", "at": [46, 10], "group": "metzger"},
     {"id": "metzger1", "type": "metzger", "at": [48, 13], "group": "metzger"},
     {"id": "metzger_gewehr0", "type": "metzger_gewehr", "at": [51, 10], "group": "metzger"},
     {"id": "berblinger0", "type": "berblinger", "at": [44, 28]},
-    {"id": "schorsch0", "type": "schorsch", "at": [22, 31], "group": "zunft"},
+    {"id": "schorsch0", "type": "schorsch", "at": [22, 31], "group": "zunft", "if": ["!zoll_verraten"]},
     {"id": "marlene0", "type": "marlene", "at": [30, 22]},
-    {"id": "alligator0", "type": "alligator", "at": [35, 32], "facing": 1}
+    {"id": "alligator0", "type": "alligator", "at": [35, 32], "facing": 1},
+    {"id": "zoll0", "type": "zoellner", "at": [20, 32], "group": "besatzung", "if": ["zoll_verraten"]},
+    {"id": "zoll1", "type": "zoellnerin", "at": [28, 18], "group": "besatzung", "if": ["zoll_verraten"]}
   ],
   "rows": [
     "##################....################################",
@@ -230,5 +232,14 @@
     "~~~~~~~~~~~~~~~~~~~~===~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
     "~~~~~~~~~~~~~~~~~~~~===~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
     "~~~~~~~~~~~~~~~~~~~~===~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+  ],
+  "arrivals": [
+    {
+      "id": "zoll_da",
+      "if": ["zoll_verraten"],
+      "do": [
+        "say:Im Fischerviertel weht eine blaue Fahne. Am Steg hängen zwei Paar Gummistiefel zum Trocknen, und in einem Paar steckt noch jemand."
+      ]
+    }
   ]
 }

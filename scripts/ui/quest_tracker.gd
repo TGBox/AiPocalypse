@@ -22,6 +22,7 @@ var _panel: PanelContainer = UiKit.panel(UiKit.box(Color(0.04, 0.05, 0.03, 0.86)
 var _chapter: Label = UiKit.label("", 19, UiKit.GREEN)
 var _title: Label = UiKit.headline("", 23)
 var _step: Label = UiKit.wrapped("", 21, UiKit.PAPER)
+var _leads: Label = UiKit.wrapped("", 18, UiKit.GREEN)
 var _switch: Button = null
 var _news: PanelContainer = UiKit.panel(UiKit.box(Color(0.30, 0.20, 0.05, 0.94), UiKit.AMBER, 2, 8))
 var _news_text: Label = UiKit.wrapped("", 21, Color(1.0, 0.93, 0.75))
@@ -53,6 +54,7 @@ func _init(world_view: WorldView) -> void:
 	lines.add_child(_chapter)
 	lines.add_child(head)
 	lines.add_child(_step)
+	lines.add_child(_leads)
 	_panel.tooltip_text = Language.t("Alle Missionen ansehen (M)")
 	_panel.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	_panel.gui_input.connect(func(event: InputEvent) -> void:
@@ -71,7 +73,21 @@ func refresh(state: GameState) -> void:
 	_chapter.text = Language.t("Hauptmission, Kapitel %d von %d") % [chapter.get("number", 0), chapter.get("count", 0)]
 	_title.text = str(chapter.get("title", Content.quest(state.tracked).get("title", "")))
 	_step.text = str(step.get("text", state.quest_note(state.tracked)))
+	_leads.text = _other_leads(state)
+	_leads.visible = _leads.text != ""
 	_switch.visible = state.active_quests().size() > 1
+
+
+## One line about the way that is followed and how many others there are.
+func _other_leads(state: GameState) -> String:
+	if QuestGuide.leads_over(state, state.tracked) or not state.flags.has("stollen_frei"):
+		return ""
+	var known: Array[Dictionary] = QuestGuide.leads(state, state.tracked).filter(func(entry: Dictionary) -> bool: return not entry["closed"])
+	if known.size() < 2:
+		return Language.t("Es gibt sicher noch andere Wege. Hör dich um.")
+	var way: String = QuestGuide.lead_of(state, state.tracked)
+	var name: String = known.filter(func(entry: Dictionary) -> bool: return entry["id"] == way)[0]["title"]
+	return Language.t("Spur: %s. Andere Spuren: %d (M)") % [name, known.size() - 1]
 
 
 ## Several messages in a row are shown together.

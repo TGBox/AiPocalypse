@@ -162,14 +162,37 @@
       "name": "Eingang zu Data-AL",
       "text": "Die Tür geht von selbst auf. In Neu-Ulm ist das inzwischen die einzige, bei der das nichts Schlimmes bedeutet.",
       "exit": {"map": "data_al", "entry": "tuer"}
+    },
+    {
+      "id": "schatzgrab",
+      "at": [50, 31],
+      "prop": "plinth",
+      "if": ["quest:schatz_neu_ulm:active|quest:schatz_neu_ulm:done"],
+      "name": "Grab „Leer“",
+      "text": "„Hier ruht Leer. Unvergessen.“ Die Blumen sind frisch. Das ist beunruhigend.",
+      "loot": {"pfandbon": 65, "boeller": 1, "muni_schrot": 10}
     }
   ],
   "units": [
     {"id": "gruber0", "type": "gruber", "at": [7, 12], "group": "freistaat", "facing": 1},
-    {"id": "zoellner0", "type": "zoellner", "at": [14, 7], "group": "freistaat"},
-    {"id": "zoellnerin0", "type": "zoellnerin", "at": [20, 11], "group": "freistaat"},
+    {"id": "zoellner0", "type": "zoellner", "at": [14, 7], "group": "freistaat", "if": ["!zoll_stempel"]},
+    {
+      "id": "zoellnerin0",
+      "type": "zoellnerin",
+      "at": [20, 11],
+      "group": "freistaat",
+      "if": ["!zoll_stempel", "!zoll_frieden"]
+    },
     {"id": "resi0", "type": "resi", "at": [26, 18]},
-    {"id": "hilde0", "type": "hilde", "at": [36, 12], "facing": 3}
+    {"id": "hilde0", "type": "hilde", "at": [36, 12], "facing": 3},
+    {"id": "zunft0", "type": "zunftwache", "at": [14, 7], "group": "besatzung", "if": ["zoll_stempel"]},
+    {
+      "id": "zunft1",
+      "type": "zunftwache",
+      "at": [20, 11],
+      "group": "besatzung",
+      "if": ["zoll_stempel|zoll_frieden"]
+    }
   ],
   "rows": [
     "~~~~~~~~~~~~=====~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
@@ -212,5 +235,21 @@
     "..1111111111111111....................f..............f..",
     "..1111111111111111......................................",
     "........................................................"
+  ],
+  "arrivals": [
+    {
+      "id": "zunft_da",
+      "if": ["zoll_stempel"],
+      "do": [
+        "say:Am Schlagbaum stehen Fischer. Sie verlangen keinen Zoll, sie fragen, was du in den Taschen hast. Die beiden Zöllner sind schon durchsucht. Sie treiben Richtung Wien."
+      ]
+    },
+    {
+      "id": "frieden_da",
+      "if": ["zoll_frieden"],
+      "do": [
+        "say:Am Schlagbaum stehen ein Zöllner und ein Fischer und teilen sich ein Bier. Vor ihnen liegt ein Dritter, der dagegen war."
+      ]
+    }
   ]
 }

@@ -16,7 +16,24 @@
   "stecker": {
     "text": "Der Stecker aus dem Münster zuckt in deinem Rucksack wie ein Kompass. Hinter dir sagt SPATZ leise: „Ach. Den haben Sie. Wird es wehtun? Ich habe das nie jemanden fragen können.“",
     "options": [
-      {"text": "Umstecken. Jetzt.", "do": ["item:stecker:-1", "flag:stecker_benutzt"], "to": "gezogen"},
+      {
+        "text": "Umstecken. Die Kutte ist aus Kupfer.",
+        "do": ["item:stecker:-1", "flag:stecker_benutzt"],
+        "to": "gezogen",
+        "if": ["item:kutte"]
+      },
+      {
+        "text": "Mit dem Besenstiel umstecken. Holz, wie im Brief.",
+        "if": ["brief_elf", "item:besen"],
+        "do": ["item:stecker:-1", "flag:stecker_benutzt"],
+        "to": "gezogen"
+      },
+      {
+        "text": "Umstecken. Jetzt.",
+        "if": ["!item:kutte"],
+        "do": ["item:stecker:-1", "flag:stecker_benutzt"],
+        "to": "gezogen_weh"
+      },
       {"text": "Noch nicht."}
     ]
   },
@@ -33,5 +50,10 @@
   "aus": {
     "text": "Sie brummt nicht mehr. Eines der Skelette sieht jetzt fast entspannt aus.",
     "options": [{"text": "Gehen."}]
+  },
+  "gezogen_weh": {
+    "text": "Es gibt einen Schlag, einen blauen Bogen, und du fliegst rückwärts zwischen die elf anderen. Einen Moment lang seid ihr ein Dutzend. Dann merkst du, dass dir alles wehtut, und freust dich sehr.\n\nDarüber atmen zehntausend Lüfter aus und nicht wieder ein. So still war es in Ulm seit hundert Jahren nicht. „Es passiert einem nichts“, hat Ohm gesagt. Deine Haare sind anderer Meinung.",
+    "do": ["hurt:35", "ending:stecker"],
+    "options": [{"text": "Im Dunkeln nach Hause gehen. Du leuchtest ein wenig.", "do": ["goto:city"]}]
   }
 }

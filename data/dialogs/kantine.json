@@ -1,4 +1,5 @@
 {
+  "_start": [{"if": ["werk_aus|feierabend"], "to": "zu"}, {"if": [], "to": "start"}],
   "start": {
     "text": "Du stupst die Hand an, sie drückt die Klingel, und hinter der Durchreiche geht ein Automat an. „Mahlzeit. Heute: Eintopf. Bitte fragen Sie nicht nach den Zutaten, die Zutaten haben auch nicht gefragt.“",
     "options": [
@@ -15,5 +16,12 @@
   "lina": {
     "text": "„Lina Lot. Aushilfe. Hat zu jedem Teller einen Witz erzählt. Der Umsatz stieg, die Produktion sank. Man hat sie versetzt.“ Der Automat macht eine Pause, die nicht im Programm steht. „Seitdem lacht hier keiner mehr. Ihre Akte ist oben, unter L.“",
     "options": [{"text": "Danke."}]
+  },
+  "zu": {
+    "text": "„Notstrom“, sagt der Automat. „Der Eintopf ist kalt. Seit heute früh bewegt er sich. Ich gebe ihn nicht mehr aus, ich halte ihn nur noch zurück.“ Etwas klopft von innen gegen den Deckel, und es klopft nicht unhöflich.",
+    "options": [
+      {"text": "Gab es hier eine Lina?", "if": ["quest:schwester:active"], "to": "lina"},
+      {"text": "Dann halten Sie ihn gut zurück."}
+    ]
   }
 }

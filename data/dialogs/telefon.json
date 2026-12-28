@@ -1,7 +1,14 @@
 {
   "start": {
     "text": "Eine Telefonzelle klingelt. Es gibt seit siebenundsiebzig Jahren kein Netz. In der Zelle steht noch jemand, die Hand am Hörer, das Kinn auf der Brust. Es klingelt trotzdem, mit einer gewissen Dringlichkeit.",
-    "options": [{"text": "Vorbeigreifen und abheben.", "to": "hallo"}, {"text": "Klingeln lassen."}]
+    "options": [
+      {
+        "text": "Vorbeigreifen und abheben.",
+        "to": "hallo",
+        "twists": [{"if": ["chance:telefon_hand:45"], "to": "hand"}]
+      },
+      {"text": "Klingeln lassen."}
+    ]
   },
   "hallo": {
     "text": "„Guten Tag, Umfrageinstitut. Wie zufrieden sind Sie mit Ihrem Ableben, auf einer Skala von eins bis fünf?“",
@@ -25,5 +32,20 @@
     "text": "Lange Stille. „Ich auch“, sagt die Stimme und legt auf. Der Mann neben dir hat die ganze Zeit genickt. Es war wohl der Wind.",
     "do": ["xp:40"],
     "options": [{"text": "Den Hörer langsam einhängen."}]
+  },
+  "hand": {
+    "text": "Du greifst vorbei. Die Hand am Hörer greift zu. Sie ist trocken, kräftig und lässt nicht los, und ihr steht da, Hand in Hand, wie zwei, die sich nach langer Zeit wiedersehen. „Für mich?“, flüstert es aus dem Kragen. Das war der Wind. Du möchtest, dass es der Wind war.",
+    "options": [
+      {
+        "text": "Ja. Für Sie. Bitte sehr.",
+        "do": [
+          "karma:2",
+          "xp:40",
+          "item:pfandbon:14",
+          "say:Die Hand lässt los und nimmt ab. Beim Loslassen fällt Kleingeld heraus, siebenundsiebzig Jahre lang abgezählt."
+        ]
+      },
+      {"text": "Den Finger aufbiegen und selbst abheben.", "do": ["karma:-1"], "to": "hallo"}
+    ]
   }
 }

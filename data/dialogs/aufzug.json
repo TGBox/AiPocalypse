@@ -1,6 +1,7 @@
 {
   "_start": [
     {"if": ["finale"], "to": "frei"},
+    {"if": ["knoten_da"], "to": "frei"},
     {"if": ["leitung_frei"], "to": "frei"},
     {"if": ["aufzug_schacht"], "to": "schacht"},
     {"if": ["anschluss_tot"], "to": "wieder"},
@@ -8,16 +9,32 @@
   ],
   "start": {
     "text": "Zwei Knöpfe: „E“ und „Verantwortung“. Beide sind dunkel. An der Tür klebt ein Zettel mit einem kleinen goldenen Fußabdruck: „Bitte erst stören, wenn jemand anruft. SPATZ.“ Der Zettel ist vom neunten Tag. Seitdem hat keiner angerufen, denn seitdem gibt es kein Netz und kaum noch einen Keiner.\n\nDarunter steht, viel kleiner, in fremder Schrift: „Falls Sie das lesen, rufen Sie gern bei mir an. Webbi, Data-AL, Neu-Ulm.“",
-    "do": ["flag:anschluss_tot", "quest:anschluss:active", "place:neu_ulm"],
+    "do": ["flag:anschluss_tot", "quest:anschluss:active", "place:neu_ulm", "flag:spur_schacht"],
     "options": [
-      {"text": "Dann eben durch den Schacht.", "skill": "mechanics", "min": 85, "to": "klettern"},
+      {"text": "Dann eben durch den Schacht.", "skill": "mechanics", "min": 65, "to": "klettern"},
+      {
+        "text": "Am eigenen Seil hinunter.",
+        "if": ["item:seil"],
+        "skill": "mechanics",
+        "min": 25,
+        "to": "seil"
+      },
+      {"text": "Am Seil des Mannes hinunter, der schon daran hängt.", "to": "riskant"},
       {"text": "Einen Webbi suchen."}
     ]
   },
   "wieder": {
     "text": "Der Aufzug steht. „Bitte erst stören, wenn jemand anruft.“ Irgendwo ganz unten hörst du jemanden auf und ab gehen. Er hat Krallen.",
     "options": [
-      {"text": "Durch den Schacht klettern.", "skill": "mechanics", "min": 85, "to": "klettern"},
+      {"text": "Durch den Schacht klettern.", "skill": "mechanics", "min": 65, "to": "klettern"},
+      {
+        "text": "Am eigenen Seil hinunter.",
+        "if": ["item:seil"],
+        "skill": "mechanics",
+        "min": 25,
+        "to": "seil"
+      },
+      {"text": "Am Seil des Mannes hinunter, der schon daran hängt.", "to": "riskant"},
       {"text": "Später."}
     ]
   },
@@ -35,5 +52,39 @@
   "frei": {
     "text": "Beide Knöpfe leuchten. Der Aufzug spielt Musik. Es ist die Warteschleife, aber jemand hat sie auf fröhlich gestellt.",
     "options": [{"text": "„Verantwortung“ drücken.", "do": ["goto:knoten:aufzug"]}, {"text": "Noch nicht."}]
+  },
+  "seil": {
+    "text": "Du bindest dein Seil neben seines. Auf halber Höhe begegnet ihr euch auf Augenhöhe. Er sieht aus, als hätte er eine Frage. Du hast sie auch, aber du kletterst weiter.",
+    "options": [
+      {
+        "text": "Ganz hinunter.",
+        "do": ["flag:aufzug_schacht", "item:seil:-1", "xp:150", "goto:knoten:aufzug"]
+      },
+      {"text": "Doch lieber nicht."}
+    ]
+  },
+  "riskant": {
+    "text": "Vierzig Meter Dunkelheit und ein Seil, siebenundsiebzig Jahre alt. Es knarzt. Einen trägt es, das sieht man. Ob es zwei trägt, hat er nicht mehr ausprobiert. Es könnte sehr wehtun.",
+    "options": [
+      {
+        "text": "Es wird schon halten.",
+        "to": "haelt",
+        "twists": [{"if": ["chance:altes_seil:55"], "to": "reisst"}]
+      },
+      {"text": "Lieber nicht."}
+    ]
+  },
+  "haelt": {
+    "text": "Es hält. Niemand ist überraschter als der Mann am anderen Ende. Du nickst ihm im Vorbeirutschen zu, und weil du das Seil bewegst, nickt er zurück.",
+    "options": [{"text": "Unten ankommen.", "do": ["flag:aufzug_schacht", "xp:150", "goto:knoten:aufzug"]}]
+  },
+  "reisst": {
+    "text": "Es hält bis Meter einunddreißig. Den Rest legt ihr gemeinsam zurück. Er kommt zuerst an und bleibt freundlicherweise unten liegen. Es ist das Netteste, was seit Langem jemand für dich getan hat.",
+    "options": [
+      {
+        "text": "Aufstehen, soweit vorhanden.",
+        "do": ["flag:aufzug_schacht", "hurt:26", "xp:150", "goto:knoten:aufzug"]
+      }
+    ]
   }
 }

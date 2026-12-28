@@ -2325,5 +2325,29 @@
     "dialog": "alligator",
     "loot": {"garys_laptop": 1},
     "barks": ["*sonnt sich mit Nachdruck*", "*blinzelt, einmal pro Stunde*"]
+  },
+  "zweiter": {
+    "name": "Eugen Nuding",
+    "hp": 24,
+    "ap": 6,
+    "skill": 25,
+    "weapon": "besen",
+    "xp": 0,
+    "look": {
+      "kind": "person",
+      "coat": "#7a6a4a",
+      "hat": "#8a3a2a",
+      "skin": "#e0b898",
+      "hair": "#6a5a48",
+      "glasses": true,
+      "hatkind": "cap",
+      "wear": "scarf",
+      "scarf": "#c0a040",
+      "build": 0.9
+    },
+    "flees": true,
+    "barks": ["Ich bin eigentlich Buchhalter.", "Nummer zwei ist auch eine schöne Nummer."],
+    "dialog": "zweiter",
+    "loot": {"vesper": 1, "wundspray": 1, "pfandbon": 14}
   }
 }

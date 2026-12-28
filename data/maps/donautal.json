@@ -94,6 +94,14 @@
       "text": "Eine Tür. Sie weiß, was sie will."
     },
     {
+      "id": "versandsarg",
+      "at": [50, 25],
+      "prop": "coffin",
+      "name": "Offener Sarg auf Schienen",
+      "text": "Er wartet.",
+      "dialog": "versand"
+    },
+    {
       "id": "depotkiste",
       "at": [55, 29],
       "prop": "chest",
@@ -132,15 +140,86 @@
   "units": [
     {"id": "knoll0", "type": "knoll", "at": [32, 33], "facing": 4},
     {"id": "eisele0", "type": "eisele", "at": [20, 11], "group": "belegschaft_chef"},
-    {"id": "arbeiter0", "type": "arbeiter", "at": [12, 10], "group": "belegschaft"},
-    {"id": "arbeiter1", "type": "arbeiter", "at": [25, 10], "group": "belegschaft"},
-    {"id": "arbeiter2", "type": "arbeiter", "at": [14, 15], "group": "belegschaft"},
-    {"id": "arbeiter3", "type": "arbeiter", "at": [23, 20], "group": "belegschaft"},
-    {"id": "werkschutz0", "type": "werkschutz", "at": [22, 24], "group": "belegschaft_wache"},
-    {"id": "werkschutz1", "type": "werkschutz", "at": [16, 25], "group": "belegschaft_wache"},
+    {
+      "id": "arbeiter0",
+      "type": "arbeiter",
+      "at": [12, 10],
+      "group": "belegschaft",
+      "if": ["!werk_aus", "!feierabend"]
+    },
+    {
+      "id": "arbeiter1",
+      "type": "arbeiter",
+      "at": [25, 10],
+      "group": "belegschaft",
+      "if": ["!werk_aus", "!feierabend"]
+    },
+    {
+      "id": "arbeiter2",
+      "type": "arbeiter",
+      "at": [14, 15],
+      "group": "belegschaft",
+      "if": ["!werk_aus", "!feierabend"]
+    },
+    {
+      "id": "arbeiter3",
+      "type": "arbeiter",
+      "at": [23, 20],
+      "group": "belegschaft",
+      "if": ["!werk_aus", "!feierabend"]
+    },
+    {
+      "id": "werkschutz0",
+      "type": "werkschutz",
+      "at": [22, 24],
+      "group": "belegschaft_wache",
+      "if": ["!werk_aus", "!feierabend"]
+    },
+    {
+      "id": "werkschutz1",
+      "type": "werkschutz",
+      "at": [16, 25],
+      "group": "belegschaft_wache",
+      "if": ["!werk_aus", "!feierabend"]
+    },
     {"id": "sieben0", "type": "sieben", "at": [50, 27]},
     {"id": "maeher0", "type": "maeher", "at": [10, 33], "group": "maeher", "side": "hostile"},
-    {"id": "maeher1", "type": "maeher", "at": [16, 34], "group": "maeher", "side": "hostile"}
+    {"id": "maeher1", "type": "maeher", "at": [16, 34], "group": "maeher", "side": "hostile"},
+    {
+      "id": "stecker0",
+      "type": "steckerwache",
+      "at": [14, 24],
+      "group": "besatzung",
+      "if": ["werk_aus", "!feierabend"]
+    },
+    {
+      "id": "stecker1",
+      "type": "steckerwache",
+      "at": [22, 24],
+      "group": "besatzung",
+      "if": ["werk_aus", "!feierabend"]
+    },
+    {
+      "id": "stecker2",
+      "type": "steckerwache",
+      "at": [31, 10],
+      "group": "besatzung",
+      "if": ["werk_aus", "!feierabend"]
+    },
+    {
+      "id": "arbeiter4",
+      "type": "arbeiter",
+      "at": [37, 35],
+      "group": "belegschaft",
+      "if": ["werk_aus", "!feierabend"]
+    },
+    {
+      "id": "arbeiter5",
+      "type": "arbeiter",
+      "at": [39, 37],
+      "group": "belegschaft",
+      "if": ["werk_aus", "!feierabend"]
+    }
   ],
   "rows": [
     "..............................................................",
@@ -189,5 +268,21 @@
     "..............................................................",
     "..............................................................",
     ".............................................................."
+  ],
+  "arrivals": [
+    {
+      "id": "werk_dunkel",
+      "if": ["werk_aus", "!feierabend"],
+      "do": [
+        "say:In der Halle fegen jetzt Mönche. Die Frühschicht steht vor dem Tor und stempelt sich gegenseitig, damit wenigstens etwas gestempelt wird."
+      ]
+    },
+    {
+      "id": "werk_leer",
+      "if": ["feierabend"],
+      "do": [
+        "say:Die Halle ist leer. An jedem Haken hängt ein Helm, und unter einem hängt noch der Besitzer. Er wollte nur kurz fertig werden."
+      ]
+    }
   ]
 }

@@ -84,7 +84,10 @@
       "item:akku:6",
       "xp:140"
     ],
-    "options": [{"text": "Gern geschehen."}]
+    "options": [
+      {"text": "Ihr habt nicht zufällig ein Siegel vom Münster?", "if": ["!ohm_siegel"], "to": "siegel"},
+      {"text": "Gern geschehen."}
+    ]
   },
   "karton": {
     "text": "„Man darf da nicht hineinsehen!“, sagt sie. Dann, leiser: „Was ist drin?“",
@@ -122,6 +125,8 @@
         "to": "karton2"
       },
       {"text": "Hast du noch etwas für die Tür?", "if": ["rep:belegschaft:35", "!laser_da"], "to": "laser"},
+      {"text": "Ihr habt nicht zufällig ein Siegel vom Münster?", "if": ["!ohm_siegel"], "to": "siegel"},
+      {"text": "Euer Band im Depot, wohin liefert das?", "if": ["!geliefert", "!knoten_da"], "to": "band"},
       {"text": "Weitermachen."}
     ]
   },
@@ -145,5 +150,15 @@
       },
       {"text": "Gehen."}
     ]
+  },
+  "siegel": {
+    "text": "„Dieses Ding? Das hing an der Sicherung.“ Sie holt etwas Rundes aus der Tasche. „Wir haben es für einen Flaschenöffner gehalten. Es ist ein sehr guter.“ Sie wischt den Schaum ab und gibt es dir.",
+    "do": ["item:siegel_muenster:1", "flag:ohm_siegel"],
+    "options": [{"text": "Danke."}]
+  },
+  "band": {
+    "text": "„Teil neun“, sagt sie. „Es geht hinten im Depot in den Boden und kommt bei SPATZ wieder heraus. Früher waren da Särge drauf, voll hin und leer zurück.“ Sie überlegt. „Eigentlich nur hin. Seit wieder Strom da ist, läuft es. Setzen Sie sich bitte nicht drauf. Legen geht.“",
+    "do": ["flag:spur_sarg"],
+    "options": [{"text": "Gut zu wissen."}]
   }
 }

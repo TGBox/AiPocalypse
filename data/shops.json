@@ -16,7 +16,9 @@
       "lodenmantel": 1,
       "werkzeug": 1,
       "buch_waffen": 1,
-      "dackelherz": 1, "dietrich": 14
+      "dackelherz": 1,
+      "dietrich": 14,
+      "seil": 1
     }
   },
   "doktor": {"name": "Doktor Schupf", "stock": {"pfandbon": 60, "wundspray": 10, "kaffee": 3, "most": 4}},
@@ -29,11 +31,13 @@
       "muni_naegel": 50,
       "akku": 12,
       "langhefter": 1,
-      "stromabnehmer": 1, "dietrich": 12,
+      "stromabnehmer": 1,
+      "dietrich": 12,
       "aussendienstweste": 1,
       "pruefgeraet": 1,
       "maultasche": 4,
-      "wundspray": 4
+      "wundspray": 4,
+      "seil": 2
     },
     "faction": "zunft"
   },
@@ -45,7 +49,10 @@
     "name": "Metzgerei Geydam Gnann",
     "stock": {"pfandbon": 90, "rotewurst": 8, "vesper": 8, "maultasche": 5, "hackbeil": 1}
   },
-  "lager": {"name": "Lager der Burg", "stock": {"pfandbon": 30, "wundspray": 3, "muni_klammern": 40, "vesper": 3}},
+  "lager": {
+    "name": "Lager der Burg",
+    "stock": {"pfandbon": 30, "wundspray": 3, "muni_klammern": 40, "vesper": 3}
+  },
   "biergarten": {
     "name": "Resis Biergarten",
     "faction": "freistaat",
@@ -63,7 +70,14 @@
   },
   "muehle": {
     "name": "Blankmühle",
-    "stock": {"pfandbon": 60, "vesper": 9, "maultasche": 3, "wundspray": 3, "muni_naegel": 40, "buch_waffen": 1}
+    "stock": {
+      "pfandbon": 60,
+      "vesper": 9,
+      "maultasche": 3,
+      "wundspray": 3,
+      "muni_naegel": 40,
+      "buch_waffen": 1
+    }
   },
   "kantine": {
     "name": "Werkskantine",
@@ -75,12 +89,21 @@
       "muni_naegel": 60,
       "muni_klammern": 40,
       "wundspray": 5,
-      "laserpointer": 1, "dietrich": 10,
+      "laserpointer": 1,
+      "dietrich": 10,
       "werkzeug": 1
     }
   },
   "praxis": {
     "name": "Notfallschrank von Data-AL",
-    "stock": {"pfandbon": 90, "wundspray": 9, "pflaster": 6, "akku": 8, "kaffee": 2, "buch_medizin": 1, "schrott": 3}
+    "stock": {
+      "pfandbon": 90,
+      "wundspray": 9,
+      "pflaster": 6,
+      "akku": 8,
+      "kaffee": 2,
+      "buch_medizin": 1,
+      "schrott": 3
+    }
   }
 }

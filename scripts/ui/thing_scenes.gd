@@ -9,7 +9,7 @@ const LINEN: Color = Color(0.88, 0.85, 0.77)
 const RED: Color = Color(0.70, 0.16, 0.12)
 const ICE: Color = Color(0.72, 0.87, 0.95)
 const TEAL: Color = Color(0.18, 0.66, 0.66)
-const IDS: Array[String] = ["kuehlwagen", "kuehlkammer", "garys_platz", "hauptschalter", "kantine", "feuerleiter", "gastbett", "funk", "dackelwrack", "boot", "grenze", "bett_halm", "betten", "steckdose", "altar", "turm", "laub", "automat", "anzeige", "registratur", "stempel", "pult", "aufzug", "mast", "bank", "pumpe", "bett", "lager", "tor"]
+const IDS: Array[String] = ["kuehlwagen", "kuehlkammer", "garys_platz", "hauptschalter", "kantine", "feuerleiter", "gastbett", "funk", "dackelwrack", "boot", "grenze", "bett_halm", "betten", "steckdose", "altar", "turm", "laub", "automat", "anzeige", "registratur", "stempel", "pult", "aufzug", "mast", "bank", "pumpe", "bett", "lager", "tor", "versand", "krypta"]
 
 
 static func draw(id: String, node: String, p: ScenePainter) -> void:
@@ -23,7 +23,7 @@ static func draw(id: String, node: String, p: ScenePainter) -> void:
 		"gastbett": _guest_bed(p)
 		"funk": _radio(p)
 		"dackelwrack": _dachshund(p, node == "wach")
-		"boot": _boat(p, node == "leer")
+		"boot": _river(p, node)
 		"grenze": _border(p, node == "offen")
 		"bett_halm": _halm(p, node)
 		"betten": _sleepers(p, node)
@@ -37,12 +37,14 @@ static func draw(id: String, node: String, p: ScenePainter) -> void:
 		"stempel": _stamps(p)
 		"pult": _console(p, node != "start")
 		"aufzug": _lift(p, node)
-		"mast": _flagpole(p, node in ["ab", "weg"])
+		"mast": _flagpole(p, node in ["ab", "weg", "kanal"])
 		"bank": _bench(p, node == "danach")
 		"pumpe": _pump(p, node == "laeuft")
 		"bett": _dent(p)
 		"lager": _stores(p)
 		"tor": _gate(p, node == "offen")
+		"versand": _shipping(p, node)
+		"krypta": _slab(p, node)
 
 
 # --- Gary ---------------------------------------------------------------------
@@ -414,7 +416,7 @@ static func _console(p: ScenePainter, free: bool) -> void:
 
 
 static func _lift(p: ScenePainter, node: String) -> void:
-	if node in ["klettern", "schacht"]:
+	if node in ["klettern", "schacht", "seil", "riskant", "haelt", "reisst"]:
 		_shaft(p)
 		return
 	var on: bool = node == "frei"
@@ -1012,3 +1014,191 @@ static func _gate(p: ScenePainter, open: bool) -> void:
 	p.shape([0, -78, 4, -66, 30 + push, -58, 34 + push, -66, 26 + push, -78], Color(0.20, 0.20, 0.24))
 	p.shape([0, -66, 6, -48, 24 + push, -54, 30 + push, -62], Color(0.24, 0.24, 0.29))
 	p.oval(29 + push, -65, 6, 7, Color(0.28, 0.28, 0.33))
+
+
+# --- Ways down ----------------------------------------------------------------
+
+static func _shipping(p: ScenePainter, node: String) -> void:
+	if node in ["fahrt", "vertreter", "puls", "ankunft"]:
+		_inside_coffin(p, node)
+		return
+	p.room(Color(0.33, 0.34, 0.33), -70, Color(0.20, 0.20, 0.20))
+	for i: int in 4:
+		p.rect(-84 + i * 46, -196, 30, 8, Color(0.26, 0.27, 0.27))
+	for i: int in 3:
+		p.thing("coffin", -62 + i * 60, -84, 1.5, 0.5, 0.0, ScenePainter.WOOD.darkened(0.35 - i * 0.08))
+	p.shape([-92, -40, 92, -56, 92, -26, -92, -6], Color(0.13, 0.13, 0.14))
+	for i: int in 9:
+		var x: float = -90.0 + fmod(i * 22.0 + p.time * 6.0, 184.0)
+		p.line(x, -39 - (x + 92) * 0.087, x, -7 - (x + 92) * 0.108, Color(0.30, 0.31, 0.32), 3.0)
+	if node != "leer":
+		p.thing("coffin_open", 0, -28, 3.0, 0.75, 0.0, ScenePainter.WOOD)
+		p.rect(-26, -34, 52, 22, ScenePainter.PAPER)
+		p.words(Language.t("An: SPATZ"), 0, -23, 9, RED, 50)
+		p.words(Language.t("Knoten 12"), 0, -14, 8, INK, 50)
+	else:
+		p.oval(0, -44, 26, 7, LINEN)
+		p.oval(2, -52, 13, 8, INK)
+		p.oval(-10, -58, 6, 5.5, INK)
+		p.shape([-15, -61, -14, -68, -10, -63], INK)
+		p.shape([-9, -63, -5, -68, -5, -60], INK)
+		p.path([13, -50, 24, -48, 25, -56 + 3.0 * p.sway(1.5)], INK, 3.0)
+
+
+## Not much to see from in there, but a lot to hear.
+static func _inside_coffin(p: ScenePainter, node: String) -> void:
+	p.fade(-200, 2, Color(0.06, 0.04, 0.03), Color(0.12, 0.08, 0.05))
+	var jolt: float = 1.2 * p.sway(11.0)
+	p.place(Vector2(0, jolt))
+	for i: int in 6:
+		p.rect(-88 + i * 30, -196, 28, 196, Color(0.20, 0.13, 0.08).lightened(0.02 * (i % 3)))
+		p.path([-78 + i * 30, -190, -74 + i * 30, -120, -80 + i * 30, -60, -76 + i * 30, -6], Color(0.13, 0.08, 0.05), 1.4)
+	for i: int in 5:
+		p.line(24 + i * 7, -150, 20 + i * 7, -118, Color(0.42, 0.30, 0.20), 1.6)
+	p.line(18, -128, 62, -140, Color(0.42, 0.30, 0.20), 1.6)
+	p.place()
+	if node == "ankunft":
+		p.shape([-92, -200, 92, -200, 92, -150, -92, -120], Color(0.75, 0.88, 0.95))
+		p.glow(0, -170, 120, Color(0.7, 0.9, 1.0, 0.25))
+	var beat: float = maxf(0.0, p.sway(6.0 if node == "puls" else 3.0))
+	if node in ["fahrt", "vertreter"]:
+		for i: int in 3:
+			p.ring(-66, -90, 8.0 + i * 9.0 + 5.0 * beat, Color(0.95, 0.85, 0.55, 0.5 * beat), 2.0)
+	if node == "vertreter":
+		p.rect(-92, -96, 26, 7, Color(0.02, 0.02, 0.02))
+		p.thing("hand", -52, -76, 2.2, 0.2, 0.2, Color(0.80, 0.64, 0.50))
+	if node == "puls":
+		p.path([-86, -90, -40, -90, -30, -90 - 34 * beat, -20, -66, -10, -96, 0, -90, 86, -90], Color(0.95, 0.25, 0.2, 0.5 + 0.5 * beat), 2.6)
+	# Two hands that try to lie as if nobody were using them.
+	for side: float in [-1.0, 1.0]:
+		p.shape([side * 60, 2, side * 26, 2, side * 6, -30, side * 16, -40], Color(0.72, 0.42, 0.14))
+		p.oval(side * 8, -36, 11, 7, Color(0.85, 0.66, 0.52))
+	for i: int in 3:
+		p.oval(0, -46 - i * 7, 6 - i, 5, [Color(0.86, 0.30, 0.34), Color(0.92, 0.86, 0.60), Color(0.80, 0.50, 0.75)][i])
+
+
+static func _slab(p: ScenePainter, node: String) -> void:
+	if node in ["gang", "brief", "unten"]:
+		_passage(p, node)
+		return
+	p.fade(-200, -96, Color(0.13, 0.11, 0.15), Color(0.24, 0.21, 0.24))
+	for i: int in 3:
+		p.shape([-78 + i * 60, -96, -78 + i * 60, -186, -60 + i * 60, -204, -42 + i * 60, -186, -42 + i * 60, -96], Color(0.10, 0.09, 0.13))
+	p.shape([-92, -96, 92, -96, 92, 4, -92, 4], Color(0.38, 0.35, 0.33))
+	for i: int in 5:
+		p.line(-92 + i * 46, -96, -140 + i * 70, 4, Color(0.27, 0.25, 0.24), 1.4)
+		p.line(-92, -90 + i * i * 6, 92, -90 + i * i * 6, Color(0.27, 0.25, 0.24), 1.4)
+	var open: bool = node in ["heben", "spalier", "offen"]
+	if open:
+		p.oval(0, -38, 58, 26, Color(0.02, 0.02, 0.03))
+		for i: int in 4:
+			p.shape([-44 + i * 9, -44 + i * 9, 44 - i * 9, -44 + i * 9, 40 - i * 9, -37 + i * 9, -40 + i * 9, -37 + i * 9], Color(0.36, 0.32, 0.28).darkened(i * 0.22))
+			_candle(p, -34 + i * 9, -42 + i * 9)
+	var at: Vector2 = Vector2(40, -2) if open else Vector2(0, -38)
+	p.oval(at.x, at.y + 4, 58, 26, Color(0.25, 0.18, 0.08))
+	p.oval(at.x, at.y, 58, 26, FigureModel.BRASS.darkened(0.12))
+	p.oval(at.x, at.y, 48, 21, FigureModel.BRASS.darkened(0.3))
+	p.oval(at.x, at.y - 3, 21, 11, FigureModel.BRASS.lightened(0.15))
+	p.rect(at.x - 11, at.y + 5, 22, 7, FigureModel.BRASS.lightened(0.15))
+	for side: float in [-1.0, 1.0]:
+		p.oval(at.x + side * 8, at.y - 3, 5, 3.6, INK)
+	for i: int in 5:
+		p.line(at.x - 8 + i * 4, at.y + 6, at.x - 8 + i * 4, at.y + 12, INK, 1.2)
+	if node in ["besetzt", "spalier"]:
+		for i: int in 5:
+			var side: float = -70.0 + i * 35.0
+			if node == "spalier" and i == 2:
+				continue
+			p.somebody("steckerwache" if i % 2 == 0 else "watt", side, -14 - (i % 2) * 22, 2.0, -0.1 * (i - 2), 0.0, {"mouth": maxf(0.0, p.sway(5.0, i * 0.6))})
+	elif not open:
+		var breath: float = 0.5 + 0.5 * p.sway(0.9)
+		p.oval(-40, -62 - breath * 18, 9 + breath * 10, 5 + breath * 5, Color(0.9, 0.9, 0.95, 0.22 * (1.0 - breath)))
+
+
+static func _passage(p: ScenePainter, node: String) -> void:
+	p.fade(-200, 2, Color(0.12, 0.10, 0.09), Color(0.20, 0.17, 0.14))
+	p.shape([-92, 4, -92, -204, -34, -150, -34, -52], Color(0.30, 0.26, 0.22))
+	p.shape([92, 4, 92, -204, 34, -150, 34, -52], Color(0.26, 0.22, 0.19))
+	p.shape([-34, -52, 34, -52, 92, 4, -92, 4], Color(0.22, 0.19, 0.17))
+	p.rect(-34, -150, 68, 98, Color(0.04, 0.04, 0.05))
+	for i: int in 6:
+		p.place(Vector2(-86 + (i % 2) * 6, -160 + i * 19), 0.12 - i * 0.03)
+		p.words(["VOLTA", "FARAD", "KEVIN", "HENRY", "WEBER", "JOULE"][i], 24, 0, 9, Color(0.62, 0.56, 0.48), 50)
+	p.place()
+	if node == "unten":
+		p.rect(-26, -140, 52, 88, Color(0.30, 0.32, 0.34))
+		p.frame(-26, -140, 52, 88, Color(0.5, 0.75, 1.0, 0.5 + 0.2 * p.sway(20.0)), 2.6)
+		p.glow(0, -94, 80, Color(0.4, 0.65, 1.0, 0.14 + 0.05 * p.sway(20.0)))
+		for i: int in 6:
+			var x: float = -70.0 + i * 26.0
+			p.oval(x, -12, 5, 9, Color(0.24, 0.15, 0.09).lightened(0.05 * (i % 3)))
+			p.oval(x + 11, -12, 5, 9, Color(0.24, 0.15, 0.09).lightened(0.05 * (i % 3)))
+			p.oval(x, -6, 2.6, 3.2, INK)
+			p.oval(x + 11, -6, 2.6, 3.2, INK)
+		return
+	p.bones("lap", {"coat": "#4a4163", "trousers": "#33302f"}, 48, -6, 1.9, -0.6, 0.0)
+	_candle(p, -52, -14)
+	p.glow(-52, -30, 60, Color(1.0, 0.7, 0.3, 0.13 + 0.03 * p.sway(7.0)))
+	if node == "brief":
+		p.place(Vector2(-4, -8), -0.08)
+		p.rect(-38, -84, 76, 84, ScenePainter.PAPER)
+		for i: int in 6:
+			p.line(-30, -72 + i * 10, 30 - (i * 11) % 22, -72 + i * 10, Color(0.25, 0.22, 0.35), 1.2)
+		p.words(Language.t("aus Holz"), 0, -7, 11, RED, 70)
+		p.place()
+	else:
+		p.shape([-6, -20, 22, -24, 26, -10, -2, -6], ScenePainter.PAPER)
+
+
+## From the landing stage to the largest cellar of Ulm.
+static func _river(p: ScenePainter, node: String) -> void:
+	match node:
+		"kammer": _bottles(p)
+		"tauchen", "fahrt": _pipe(p, node == "fahrt")
+		_: _boat(p, node == "leer")
+
+
+static func _pipe(p: ScenePainter, by_boat: bool) -> void:
+	p.fade(-200, 2, Color(0.03, 0.05, 0.06), Color(0.05, 0.09, 0.10))
+	for i: int in 5:
+		p.ring(0, -92, 104 - i * 19, Color(0.24, 0.27, 0.27).darkened(0.12 * i), 9.0 - i)
+	for i: int in 3:
+		var side: float = [-64.0, 62.0, 30.0][i]
+		p.bones("sit", {"coat": ["#5a6a7a", "#7a5a4a", "#4a5a3a"][i], "trousers": "#33302f"}, side, -40 + 2.0 * p.sway(1.0, i), 1.6 - i * 0.25, -0.5 if side > 0 else 0.5)
+	p.shape([-92, -34, 92, -34, 92, 4, -92, 4], Color(0.10, 0.20, 0.22, 0.9))
+	for i: int in 6:
+		p.line(-80 + (i * 31) % 120 + 6 * p.sway(0.8, i), -28 + i * 5, -50 + (i * 31) % 120 + 6 * p.sway(0.8, i), -28 + i * 5, Color(0.5, 0.62, 0.6, 0.4), 1.4)
+	if by_boat:
+		p.place(Vector2(0, 1.6 * p.sway(1.1)))
+		p.somebody("egon", -20, -26, 2.0, 0.4, 0.0, {"sit": true})
+		p.somebody("schorsch", 24, -26, 2.0, -0.4, 0.0, {"sit": true})
+		p.shape([-64, -38, 64, -38, 46, -10, -46, -10], ScenePainter.WOOD.darkened(0.1))
+		p.thing("lantern", 0, -36, 1.5, 0.3, 0.0, Color(0.34, 0.30, 0.24))
+		p.glow(0, -58, 70, Color(1.0, 0.75, 0.35, 0.16 + 0.03 * p.sway(7.0)))
+		p.place()
+	else:
+		p.thing("hand", -10, -46 + 3.0 * p.sway(1.2), 2.6, 0.4, 0.5, Color(0.55, 0.64, 0.60))
+		for i: int in 6:
+			var rise: float = fmod(p.time * 24.0 + i * 23.0, 110.0)
+			p.ring(-30 + i * 13 + 4 * p.sway(2.0, i), -30 - rise, 2.0 + i % 3, Color(0.7, 0.85, 0.9, 0.6), 1.0)
+
+
+static func _bottles(p: ScenePainter) -> void:
+	p.fade(-200, 2, Color(0.07, 0.10, 0.12), Color(0.14, 0.20, 0.22))
+	for row: int in 5:
+		var y: float = -150.0 + row * 24.0
+		var wide: float = 6.0 + row * 2.4
+		p.rect(-92, y, 184, 3, Color(0.24, 0.20, 0.16))
+		for i: int in ceili(184.0 / wide):
+			var x: float = -90.0 + i * wide
+			var glint: float = 0.12 * maxf(0.0, p.sway(1.4, i * 0.7 + row))
+			p.rect(x, y - wide * 1.25, wide * 0.72, wide * 1.25, Color(0.36, 0.60, 0.68).lightened(glint))
+			p.rect(x + wide * 0.22, y - wide * 1.7, wide * 0.28, wide * 0.5, Color(0.30, 0.50, 0.58))
+	var names: Array[String] = ["Hedwig", "Maier", "?"]
+	for i: int in 3:
+		var x: float = -56.0 + i * 56.0
+		p.shape([x - 17, 2, x - 17, -56, x - 6, -72, x - 6, -90, x + 6, -90, x + 6, -72, x + 17, -56, x + 17, 2], Color(0.42, 0.68, 0.76, 0.92))
+		p.shape([x - 14, 0, x - 14, -54, x - 10, -60, x - 10, 0], Color(0.75, 0.92, 0.96, 0.6))
+		p.rect(x - 7, -97, 14, 9, FigureModel.BRASS)
+		p.rect(x - 17, -44, 34, 22, ScenePainter.PAPER)
+		p.words(names[i] if names[i] != "?" else Language.t("Du"), x, -29, 10, INK if i < 2 else RED, 34)

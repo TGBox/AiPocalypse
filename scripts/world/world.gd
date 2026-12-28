@@ -34,6 +34,8 @@ const CELLS_PER_MINUTE: int = 6
 const STEP_LOUDNESS: float = -13.0
 const TEARING_DAMAGE: int = 14
 const STEP_SOUNDS: Dictionary = {"wood": "step_wood", "dirt": "step_dirt", "metal": "step_metal"}
+## Endings after which SPATZ is still sitting there.
+const SPARROW_STAYS: Array[String] = ["amt", "gewalt", "beschluss", "anruf", "retoure", "haelfte", "flaschen"]
 const SILENT_KINDS: Array[String] = ["drone", "pigeon", "vacuum"]
 
 var state: GameState = null
@@ -171,7 +173,7 @@ func enter_map(map_id: String, cell: Vector2i) -> void:
 	battle = null
 	armed = false
 	state.map_id = map_id
-	map = HexMap.new(map_id, Content.map(map_id).duplicate(true))
+	map = HexMap.new(map_id, _plan_of(map_id))
 	state.cell = cell
 	units.clear()
 	_talk = {}
@@ -196,6 +198,13 @@ func enter_map(map_id: String, cell: Vector2i) -> void:
 		_comment_on_place()
 	_greet_arrival()
 	justice.arrive()
+
+
+## A copy of the map without the things nobody knows about yet.
+func _plan_of(map_id: String) -> Dictionary:
+	var plan: Dictionary = Content.map(map_id).duplicate(true)
+	plan["objects"] = (plan.get("objects", []) as Array).filter(func(object: Dictionary) -> bool: return state.check_all(object.get("if", [])))
+	return plan
 
 
 ## What a map does once when the hero arrives under certain conditions.
@@ -552,8 +561,24 @@ func _refresh_sky() -> void:
 		_weather = weather
 
 
+## New ways to the goal are news, and so is one that has just been closed.
+func _tell_leads() -> void:
+	if QuestGuide.leads_over(state, GameState.MAIN_QUEST):
+		return
+	for entry: Dictionary in QuestGuide.leads(state, GameState.MAIN_QUEST):
+		var key: String = "spur_%s_%s" % ["verbaut" if entry["closed"] else "gemeldet", entry["id"]]
+		if state.flags.has(key):
+			continue
+		state.flags[key] = true
+		if entry["closed"]:
+			tracker.tell(Language.t("Dieser Weg ist zu: %s") % entry["title"])
+		elif state.flags.has("auftrag"):
+			tracker.tell(Language.t("Neue Spur zu SPATZ: %s (M)") % entry["title"])
+
+
 ## Points the tracker at the next step, or at the exit that leads there.
 func _refresh_tracker() -> void:
+	_tell_leads()
 	tracker.visible = battle == null and mode != Mode.CITY
 	tracker.refresh(state)
 	tracker.goal = Vector2i(-1, -1)
@@ -1146,8 +1171,10 @@ func use_object(object: Dictionary) -> void:
 	elif object.has("dialog"):
 		start_dialog(object["dialog"], object["name"], object.get("look", {}), object)
 	elif object.has("loot"):
+		if not (saved["loot"] as Dictionary).has(object["id"]) and _fill(object):
+			return
 		say(str(object["text"]))
-		_open_loot(object["id"], object["name"], object["loot"], object)
+		_open_loot(object)
 	elif object.has("once") and not object["id"] in saved["used"]:
 		saved["used"].append(object["id"])
 		say(str(object["text"]))
@@ -1220,16 +1247,34 @@ func _pick_lock(object: Dictionary) -> void:
 
 
 ## The object is given for containers, which may belong to somebody.
-func _open_loot(id: String, title: String, original: Dictionary, object: Dictionary = {}) -> void:
-	var stores: Dictionary = state.map_state()["loot"]
+## Decides what is inside when something is opened for the first time.
+## Returns true when there is a surprise to look at first.
+func _fill(object: Dictionary) -> bool:
 	var owned: bool = Law.owner_of(state, object) != ""
-	if not stores.has(id):
-		stores[id] = original.duplicate()
-		if object.has("karma") and not owned:
-			_gain("karma:%d" % int(object["karma"]))
+	var found: Dictionary = Finds.fill(state, map.id, object, owned)
+	state.map_state()["loot"][object["id"]] = found["loot"]
+	if object.has("karma") and not owned:
+		_gain("karma:%d" % int(object["karma"]))
+	var find: Dictionary = found["find"]
+	if find.is_empty():
+		return false
+	AudioManager.play("bag")
+	_speaker = object["name"]
+	_speaker_look = {"scene": SurpriseScenes.ID}
+	_dialog_object = object
+	_dialog = {find["art"]: Finds.page(find, object["id"])}
+	mode = Mode.WINDOW
+	_show_node(find["art"])
+	return true
+
+
+func _open_loot(object: Dictionary) -> void:
+	var stores: Dictionary = state.map_state()["loot"]
+	var id: String = object["id"]
+	var owned: bool = Law.owner_of(state, object) != ""
 	var before: Dictionary = (stores[id] as Dictionary).duplicate()
 	AudioManager.play("bag")
-	var window: ExchangeWindow = ExchangeWindow.new(title, state, stores[id], false)
+	var window: ExchangeWindow = ExchangeWindow.new(object["name"], state, stores[id], false)
 	window.changed.connect(_state_changed)
 	open_window(window)
 	if owned:
@@ -1470,12 +1515,18 @@ func start_dialog(id: String, speaker: String, look: Dictionary, object: Diction
 	state.store_hero_unit(hero)
 	_dialog = Content.dialog(id)
 	PerfProbe.mark("Gespräch", speaker)
+	var interlude: Dictionary = Interlude.next(state, id)
 	state.learn("p_" + id)
 	_speaker = speaker
 	_speaker_look = SceneBook.look_for(look, id)
 	_dialog_object = object
 	mode = Mode.WINDOW
-	_show_node(state.start_node(_dialog))
+	if interlude.is_empty():
+		_show_node(state.start_node(_dialog))
+		return
+	_dialog = Interlude.merged(state, _dialog, interlude)
+	Interlude.remember(state, interlude)
+	_show_node(Interlude.page(interlude, "start"))
 
 
 ## A conversation that was put together on the spot.
@@ -1509,7 +1560,9 @@ func _show_note(title: String, text: String, options: Array, look: Dictionary = 
 	_show_node("start")
 
 
-func _on_option(option: Dictionary) -> void:
+## An option can turn out differently than expected, see "twists".
+func _on_option(chosen: Dictionary) -> void:
+	var option: Dictionary = Fate.version(state, chosen, "twists")
 	AudioManager.play("click")
 	var price: int = state.option_price(option)
 	if price > 0:
@@ -1561,6 +1614,8 @@ func _run_effect(effect: String) -> void:
 				if object["id"] == part[1]:
 					use_object(object)
 		"goto":
+			if _city != null and not part[1] in QuestGuide.PLANS: # Carried off on the way.
+				_close_city()
 			if part[1] in QuestGuide.PLANS:
 				_store_party()
 				open_plan(part[1])
@@ -2200,7 +2255,7 @@ func _decide_ending(id: String) -> void:
 	settle_time()
 	state.flags["wasser_fliesst"] = true
 	_gain("xp:300")
-	if not id in ["amt", "gewalt", "beschluss", "anruf"]:
+	if not id in SPARROW_STAYS:
 		_remove_units("spatz")
 
 

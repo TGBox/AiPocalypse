@@ -30,7 +30,7 @@
     "options": [{"text": "Verstanden. Was brauchen wir?", "to": "auftrag"}]
   },
   "auftrag": {
-    "text": "„Unseren Totenschein. Er liegt unten im Rathaus beim Leichenbeschauer. Holen Sie ihn, lassen Sie zwei Leute mit Siegel und Atmung bezeugen, dass wir noch zappeln, und halten Sie ihn SPATZ unter den Schnabel.“\n\n„Unser Wasser reicht zwanzig Tage.“ Sie sagt es etwas zu schnell. „Zwanzig. Ich habe es ausgehängt.“",
+    "text": "„Unseren Totenschein. Er liegt unten im Rathaus beim Leichenbeschauer. Holen Sie ihn, lassen Sie zwei Leute mit Siegel und Atmung bezeugen, dass wir noch zappeln, und halten Sie ihn SPATZ unter den Schnabel. Das ist der Dienstweg. Wenn Sie einen anderen finden, umso besser. Hauptsache, Sie kommen unten an. Hinauf ist dann nicht mehr so wichtig.“\n\n„Unser Wasser reicht zwanzig Tage.“ Sie sagt es etwas zu schnell. „Zwanzig. Ich habe es ausgehängt.“",
     "options": [
       {"text": "Warum ich?", "to": "warum"},
       {"text": "Sind Sie sicher mit den zwanzig Tagen?", "to": "sicher"},
@@ -69,6 +69,11 @@
     "options": [
       {"text": "Sie sagten zwanzig Tage. Maier sagt acht.", "if": ["wahrheit", "!zur_rede"], "to": "rede"},
       {"text": "Mit welchem Recht zieht man Lose für Abwesende?", "if": ["!wahrheit"], "to": "warum"},
+      {
+        "text": "Sie haben nach einer Stunde noch einmal gelost?",
+        "if": ["zweiter_kennt", "!zwei_rede"],
+        "to": "nummer_zwei"
+      },
       {"text": "Ich gehe schon."}
     ]
   },
@@ -90,7 +95,15 @@
   },
   "antrag": {
     "text": "„Das sind wir also.“ Sie fährt mit dem Finger die Namen entlang. „Er hat bei jedem eine Todesursache eingetragen. Bei mir steht ‚Sturheit‘. Das ist nicht einmal falsch.“ Sie gibt ihn dir zurück. „Jetzt brauchen Sie zwei Zeugen, die noch atmen. In Ulm. Viel Glück.“",
-    "options": [{"text": "Wo fange ich an?", "to": "siegel"}, {"text": "Ich kümmere mich."}]
+    "options": [
+      {"text": "Wo fange ich an?", "to": "siegel"},
+      {
+        "text": "Sie haben nach einer Stunde noch einmal gelost?",
+        "if": ["zweiter_kennt", "!zwei_rede"],
+        "to": "nummer_zwei"
+      },
+      {"text": "Ich kümmere mich."}
+    ]
   },
   "siegel": {
     "text": "„Die Steckerzieher im Münster haben ein Siegel und Reliquien. Die Fischer unten am Fluss haben ein Siegel und einen Haken für Wasserleichen. Beide sind nett, solange man sich bewegt.“",
@@ -121,5 +134,10 @@
       {"text": "Mich setzen.", "do": ["slides:ende"]},
       {"text": "Meinen Rucksack nehmen und wieder losgehen.", "do": ["flag:geht_weiter", "slides:ende"]}
     ]
+  },
+  "nummer_zwei": {
+    "text": "„Nach fünfzig Minuten“, sagt sie. „Ich habe aufgerundet, damit es netter klingt.“ Sie blättert um. „Es gibt auch schon eine Nummer drei. Soll ich sie losschicken, oder fühlen Sie sich dann unter Druck gesetzt?“",
+    "do": ["flag:zwei_rede", "xp:20"],
+    "options": [{"text": "Warten Sie noch einen Tag."}, {"text": "Schicken Sie ruhig alle."}]
   }
 }
