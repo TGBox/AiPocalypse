@@ -13,7 +13,7 @@ const KEYS: Array[Array] = [
 		["Q, L", "Waffe tauschen, nachladen"], ["Tab", "nächster Gegner"], ["Eingabe", "Zug beenden"],
 	]],
 	["Fenster", [
-		["I, C, R", "Rucksack, Werte, Notizbuch"], ["M", "alle Missionen, Fortschritt und Auswahl"], ["T", "nächste Mission verfolgen"], ["1 bis 9", "im Gespräch antworten"], ["F6, F7", "schnell speichern, schnell laden"], ["F11", "Vollbild"], ["Esc", "schließen, Menü"],
+		["I, C, R", "Rucksack, Werte, Notizbuch"], ["M", "alle Missionen, Fortschritt und Auswahl"], ["T", "nächste Mission verfolgen"], ["1 bis 9", "im Gespräch antworten"], ["F6, F7", "schnell speichern, schnell laden"], ["F11", "Vollbild"], ["F9", "Leistung protokollieren, noch einmal zum Beenden"], ["Esc", "schließen, Menü"],
 	]],
 ]
 

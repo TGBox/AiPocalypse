@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.182.0
+
+- 2026-12-28 (689ab35): feat(ui): Protokoll im MenÃ¼ und in der Hilfe, mit F9
+
 ## SemVer v0.181.0
 
-- 2026-12-28 (877ca83): feat(world): Messpunkte und Ereignisse fÃ¼r das Protokoll
+- 2026-12-28 (a0a3078): feat(world): Messpunkte und Ereignisse fÃ¼r das Protokoll
 
 ## SemVer v0.180.0
 
