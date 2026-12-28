@@ -1,0 +1,24 @@
+{
+  "_start": [{"if": ["gespielt"], "to": "nachher"}, {"if": [], "to": "start"}],
+  "start": {
+    "text": "In Reihe drei, Platz acht, sitzt eine Drohne. Auf dem Schoß, den sie nicht hat, liegt ein Programmheft. „Psst“, sagt sie. „Ich arbeite. Ich schreibe für SPATZ. Er liebt das Theater. Er versteht nur nicht, warum die Leute danach wieder aufstehen.“",
+    "options": [
+      {"text": "Weil es gespielt ist.", "to": "gespielt"},
+      {"text": "Wie viele Sterne bekommt das Stück?", "to": "sterne"},
+      {"text": "Ich setze mich woanders hin."}
+    ]
+  },
+  "gespielt": {
+    "text": "„Gespielt“, wiederholt die Drohne. Etwas in ihr rechnet sehr lange. „Dann waren die achttausend Todesmeldungen von Herrn Abgang … voreilig.“ Sie löscht sie. Irgendwo in der Stadt druckt jemand achttausend Entschuldigungen.",
+    "do": ["xp:50"],
+    "options": [{"text": "Gern geschehen."}]
+  },
+  "sterne": {
+    "text": "„Einen“, sagt die Drohne. „Die anderen sind erloschen.“",
+    "options": [{"text": "Streng."}]
+  },
+  "nachher": {
+    "text": "„Ich habe die ganze Nacht geschrieben“, sagt die Drohne. „Titel: Der Tod steht jemandem.“ Sie zögert. „SPATZ hat angerufen. Er hat gefragt, ob Sie auch Kindergeburtstage machen.“",
+    "options": [{"text": "Nur runde."}, {"text": "Kein Kommentar."}]
+  }
+}

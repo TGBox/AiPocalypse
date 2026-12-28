@@ -1,0 +1,46 @@
+{
+  "_start": [{"if": ["abgang_echt"], "to": "still"}, {"if": [], "to": "start"}],
+  "start": {
+    "text": "Ein Mann im Rüschenhemd stirbt an einer Säule. Er rutscht, röchelt, hebt noch einmal die Hand. Dann macht er sich eine Notiz. „Mit links“, murmelt er. „Achttausendundzwölf.“",
+    "options": [
+      {"text": "Das sah echt aus.", "to": "echt"},
+      {"text": "Wie stirbt man richtig?", "to": "lernen"},
+      {"text": "Ich wollte nicht stören."}
+    ]
+  },
+  "echt": {
+    "text": "„Zweimal war es das auch“, sagt er. „Kammerflimmern. Beim zweiten Mal hat Leonore gerufen: Das behalten wir!“ Er lächelt dünn. „Wissen Sie, was ich noch nie gespielt habe? Einen, der am Ende nach Hause geht.“",
+    "options": [
+      {"text": "Dann geh nach Hause.", "to": "heim"},
+      {"text": "Wie stirbt man richtig?", "to": "lernen"},
+      {"text": "Hals- und Beinbruch."}
+    ]
+  },
+  "heim": {
+    "text": "„Und wer stirbt dann?“, fragt er. Es ist wirklich eine Frage.",
+    "options": [
+      {"text": "Heute einmal niemand.", "skill": "speech", "min": 55, "to": "geht"},
+      {"text": "Stimmt auch wieder."}
+    ]
+  },
+  "geht": {
+    "text": "Er steht lange da. Dann nimmt er die Perücke ab, legt sie auf die Säule und geht durch den Bühneneingang hinaus. Man hört die Tür, dann Schritte, dann, sehr weit weg, jemanden lachen. Leonore Fall notiert: „Kein Tod. Beunruhigend. Behalten.“",
+    "do": ["flag:abgang_heim", "remove:abgang", "karma:5", "xp:180"],
+    "options": [{"text": "Vorhang."}]
+  },
+  "lernen": {
+    "text": "„Nie die Augen schließen. Das machen nur Lebende.“ Er zeigt dir, wie man fällt, ohne sich wehzutun, und wie man liegen bleibt, bis die anderen fertig sind. „Das Zweite ist wichtiger“, sagt er.",
+    "do": ["skillup:sneak:4", "flag:sterben_gelernt"],
+    "options": [{"text": "Danke, Meister."}],
+    "alt": [
+      {
+        "if": ["sterben_gelernt"],
+        "text": "„Das Fallen kannst du schon“, sagt er. „Jetzt übe das Aufstehen. Das können hier nur wenige.“"
+      }
+    ]
+  },
+  "still": {
+    "text": "Herr Abgang liegt vor der Säule. Er hat die Augen offen. Neben ihm liegen achtundvierzig Papierrosen.",
+    "options": [{"text": "Verbeugen."}]
+  }
+}

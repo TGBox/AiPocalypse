@@ -1307,5 +1307,40 @@
     "value": 2,
     "grams": 30,
     "icon": "pick"
+  },
+  "requisitensense": {
+    "name": "Requisitensense",
+    "text": "Klinge aus Pappe, mit Silberfarbe. So stand es auf der Liste. Die Klinge ist nicht aus Pappe. Das erklärt einige Premieren.",
+    "type": "weapon",
+    "kind": "melee",
+    "min": 10,
+    "max": 20,
+    "ap": 5,
+    "range": 2,
+    "value": 190,
+    "grams": 2600,
+    "icon": "cleaver",
+    "crit": 14,
+    "sound": "slice"
+  },
+  "todeskostuem": {
+    "name": "Kostüm „Der Tod“",
+    "text": "Schwarz, bodenlang, innen das Namensschild des Vorgängers. Wer es trägt, dem rückt keiner auf den Leib.",
+    "type": "armor",
+    "value": 230,
+    "grams": 1500,
+    "icon": "vest",
+    "block": 1,
+    "absorb": 14,
+    "evasion": 12,
+    "look": "robe"
+  },
+  "rose": {
+    "name": "Rose aus Papier",
+    "text": "Geworfen von Reihe drei. Dort sitzt seit 2071 niemand Lebendes.",
+    "type": "misc",
+    "value": 12,
+    "grams": 10,
+    "icon": "receipt"
   }
 }

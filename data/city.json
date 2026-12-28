@@ -54,6 +54,14 @@
       "entry": "city",
       "open": true,
       "text": "Im alten Salzstadel liegt das letzte Brot der Welt. Davor stehen Leute und sehen sehr ruhig aus."
+    },
+    "theater": {
+      "name": "Theater Ulm",
+      "at": [262, 160],
+      "map": "theater",
+      "entry": "city",
+      "open": true,
+      "text": "Hier geht jeden Abend die Welt unter, sonntags zweimal. Ausverkauft."
     }
   },
   "stollen_exit": [430, 120],

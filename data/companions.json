@@ -40,7 +40,8 @@
       "hq": "Dreizehn Leute an einem Tisch, und keiner hat was gesagt. Kenn ich von uns.",
       "blautal": "Wenn ich da reinfalle, sagst du am Tor, es war im Kampf.",
       "altheim": "Ein Dorf mit einer Schranke. Endlich jemand, der weiß, wie man wohnt.",
-      "brotmuseum": "Vierzig Jahre ein Brot anschauen. Ich hätte wenigstens Marmelade danebengestellt."
+      "brotmuseum": "Vierzig Jahre ein Brot anschauen. Ich hätte wenigstens Marmelade danebengestellt.",
+      "theater": "Vierzig Zuschauer und keiner redet. So stelle ich mir Nachbarn vor."
     },
     "warn": "Ich sag’s einmal: So geh ich nicht mehr lang mit.",
     "leave": "Ich geh zurück an mein Tor. Da weiß ich wenigstens, vor wem ich zusperre.",
@@ -119,7 +120,8 @@
       "sender": "Zweihundert Meter hoch, und oben sitzt einer. Den hab ich aber nicht dort hingeschossen.",
       "wiblingen": "Ein Buch hat mich gegrüßt. Ich hab’s nicht erschossen, aber es war knapp.",
       "altheim": "Neunzehn Lümmel und keiner sitzt gerade. Gib mir zehn Minuten und einen Schemel.",
-      "brotmuseum": "Eine Schlange ohne Ende und vorn gibt es nichts. Das ist kein Museum, das ist eine Religion."
+      "brotmuseum": "Eine Schlange ohne Ende und vorn gibt es nichts. Das ist kein Museum, das ist eine Religion.",
+      "theater": "Zu meiner Zeit hat man im Theater wenigstens gehustet."
     },
     "warn": "Kind, ich bin zu alt, um mich zu ärgern. Also ärger mich nicht.",
     "leave": "Ich hab schon mal einen stehen lassen. Das geht ganz leicht. Man dreht sich nur nicht um.",
@@ -173,7 +175,8 @@
       "knoten": "Der Chef ist da unten. Verstecken Sie mich bitte. Ich bin vier Meter breit.",
       "hq": "Die hier hat niemand abgeholt. Das war kein Versehen.",
       "altheim": "Hier wollte ich einmal klingeln. Eine Frau hat gerufen. Ich habe mir die Hände gewaschen und bin gegangen.",
-      "brotmuseum": "Oskar stand auf meiner Liste. Ich habe ihn liegen lassen. Er hatte so lange gewartet."
+      "brotmuseum": "Oskar stand auf meiner Liste. Ich habe ihn liegen lassen. Er hatte so lange gewartet.",
+      "theater": "Darf ich mich setzen? Ich wollte schon immer irgendwo sitzen, wo mich keiner fürchtet."
     },
     "warn": "Ich habe schon einmal gekündigt. Es war gar nicht so schwer.",
     "leave": "Hiermit kündige ich. Erneut. Man bekommt Übung.",
@@ -299,7 +302,8 @@
       "gruft": "Hier liegen lauter Leute, die nie zurückgerufen haben. Ich nehme es ihnen nicht übel.",
       "stollen": "Dunkel, feucht und eng. Ich notiere: Vitamin D.",
       "altheim": "An der Tankstelle nimmt man Blut ab, ohne Termin. Das ist sehr niederschwellig. Zu niederschwellig.",
-      "brotmuseum": "Vierzehn Fälle von Unterernährung und einer von Oskar. Bitte, können wir hier helfen?"
+      "brotmuseum": "Vierzehn Fälle von Unterernährung und einer von Oskar. Bitte, können wir hier helfen?",
+      "theater": "Ich habe bei vierzig Personen den Puls gesucht. Danach habe ich leise mitgeklatscht."
     },
     "warn": "Ich mache mir Sorgen. Nicht um mich. Setzen Sie sich bitte einmal kurz hin.",
     "leave": "Ich glaube, ich helfe Ihnen gerade nicht. Ich warte in Neu-Ulm, bis Sie wieder Sie sind. Der Termin bleibt offen.",
@@ -348,7 +352,8 @@
       "wald": "Bäume. Bei uns daheim hängt an so etwas immer eine Schlange. Ah. Da.",
       "knoten": "Da unten sitzt also der Vogel mit meinem Fehler. Hi, Vogel.",
       "altheim": "Selbstbedienung. Bei uns in Florida hätten sie wenigstens gefragt, ob ich eine Kundenkarte habe.",
-      "brotmuseum": "In Florida ist das Brot auch aus Gips. Nur sagt es dir da keiner."
+      "brotmuseum": "In Florida ist das Brot auch aus Gips. Nur sagt es dir da keiner.",
+      "theater": "Reihe sieben, Platz vier lacht über meine Witze. Endlich jemand."
     },
     "warn": "Ich bin aus Florida, ich halte viel aus. Aber du gibst dir gerade Mühe.",
     "leave": "Ich gehe zurück. Ich habe schon einmal siebenundsiebzig Jahre gewartet, ich kann das.",

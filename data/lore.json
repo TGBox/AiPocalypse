@@ -1177,5 +1177,41 @@
     "group": "danach",
     "title": "Das letzte Brot",
     "text": "Nach dem neunten Tag gab es noch Mehl für elf Tage. Am zwölften stand im Museum ein Laib hinter Glas, übrig von der Ausstellung „Unser täglich Brot“. Die Ulmer kamen, um ihn anzusehen. Manche leckten an der Scheibe.\n\nIm Winter 2093 brach jemand ein. Am Morgen lag der Laib unversehrt in der Vitrine. Nur der alte Kurator fehlte, und in der Werkstatt fehlte ein Sack Gips."
+  },
+  "p_intendantin": {
+    "group": "leute",
+    "place": "Theater Ulm",
+    "notes": [
+      {
+        "text": "Spielt jeden Abend den Weltuntergang. Seit 2071 kein Abend ohne Vorstellung und keine Vorstellung ohne Verletzte."
+      }
+    ],
+    "title": "Leonore Fall"
+  },
+  "p_abgang": {
+    "group": "leute",
+    "place": "Theater Ulm",
+    "notes": [
+      {
+        "text": "Ist auf der Bühne rund achttausendmal gestorben, zweimal davon wirklich. Beim zweiten Mal gab es Szenenapplaus."
+      },
+      {"if": ["abgang_echt"], "text": "Ist zum letzten Mal gestorben. Er hat sich danach noch verbeugt."}
+    ],
+    "title": "Herr Abgang"
+  },
+  "p_kritiker": {
+    "group": "leute",
+    "place": "Theater Ulm",
+    "notes": [
+      {
+        "text": "Eine Drohne mit Abonnement. SPATZ schickt sie seit 2071 jeden Abend in Reihe drei. Sie hat nie geklatscht. Sie hat keine Hände."
+      }
+    ],
+    "title": "Der Kritiker"
+  },
+  "theater": {
+    "group": "danach",
+    "title": "Der Weltuntergang, 28.000. Vorstellung",
+    "text": "Am neunten Tag lief im Theater ein Stück über das Ende der Welt. In der Pause ging draußen die Welt unter. Das Publikum kam zurück, setzte sich und wartete auf den zweiten Akt.\n\nEr kam nicht, denn die Souffleuse war mit dem Textbuch geflohen. Also haben die Schauspieler gespielt, was sie durch das Fenster sahen. Seitdem wird das Stück jeden Abend länger. Das Publikum ist geblieben. Es ist sehr still und applaudiert nur bei Wind."
   }
 }

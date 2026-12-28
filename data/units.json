@@ -2699,5 +2699,89 @@
     "outlaw": true,
     "mute": true,
     "barks": ["*blubb*", "*eine Blase steigt auf und platzt, sie roch nach Wachmann*"]
+  },
+  "intendantin": {
+    "name": "Leonore Fall, Intendantin",
+    "hp": 30,
+    "ap": 7,
+    "skill": 35,
+    "weapon": "trauerschirm",
+    "xp": 0,
+    "perception": 6,
+    "evasion": 6,
+    "look": {
+      "kind": "person",
+      "coat": "#4a1c2a",
+      "hat": "",
+      "skin": "#e6c2a4",
+      "hair": "#7a1c24",
+      "hairdo": "bob",
+      "mark": "mole",
+      "wear": "scarf",
+      "size": 1.04
+    },
+    "dialog": "intendantin",
+    "barks": ["Mehr Leid! Und mehr nach links!", "Das Publikum lacht nie. Ich respektiere das."]
+  },
+  "abgang": {
+    "name": "Herr Abgang, Sterbender",
+    "hp": 26,
+    "ap": 7,
+    "skill": 30,
+    "weapon": "fists",
+    "xp": 0,
+    "perception": 6,
+    "evasion": 9,
+    "look": {
+      "kind": "person",
+      "coat": "#8a8a94",
+      "hat": "",
+      "skin": "#ead2c2",
+      "hair": "#2a221c",
+      "hairdo": "long",
+      "beard": "goatee",
+      "wear": "coat",
+      "build": 0.9
+    },
+    "dialog": "abgang",
+    "barks": ["Aaah! … Nein. Zu früh.", "Heute sterbe ich leise. Ich habe Hals."]
+  },
+  "ensemble": {
+    "name": "Ensemblemitglied",
+    "hp": 24,
+    "ap": 7,
+    "skill": 25,
+    "weapon": "fists",
+    "xp": 0,
+    "perception": 6,
+    "evasion": 7,
+    "look": {
+      "kind": "person",
+      "coat": "#5a4a7a",
+      "hat": "",
+      "skin": "#c98f6b",
+      "hair": "#a8742e",
+      "hairdo": "braid",
+      "wear": "skirt"
+    },
+    "flees": true,
+    "barks": [
+      "Ich spiele die Straßenbahn. Es ist eine Sprechrolle.",
+      "Nächste Woche bin ich Leiche zwei. Letztes Jahr war ich Leiche fünf. Man arbeitet sich hoch."
+    ]
+  },
+  "kritiker": {
+    "name": "Der Kritiker, Reihe drei",
+    "hp": 26,
+    "ap": 8,
+    "skill": 40,
+    "weapon": "dienstlaser",
+    "xp": 40,
+    "perception": 6,
+    "evasion": 12,
+    "look": {"kind": "drone", "color": "#5a5a6a"},
+    "dialog": "kritiker",
+    "machine": true,
+    "barks": ["Interessant. Zu lang. Interessant."]
   }
 }

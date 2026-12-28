@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.241.0
+
+- 2026-12-28 (8dd70d3): feat(maps): add the theatre, where the hero has to play Death
+
 ## SemVer v0.240.0
 
-- 2026-12-28 (97bb7cd): feat(maps): add the Museum of Bread with its last loaf and a sourdough called Hermann
+- 2026-12-28 (2427615): feat(maps): add the Museum of Bread with its last loaf and a sourdough called Hermann
 
 ## SemVer v0.239.0
 

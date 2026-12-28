@@ -1,0 +1,44 @@
+{
+  "_start": [
+    {"if": ["gespielt"], "to": "danach"},
+    {"if": ["quest:theater:active"], "to": "warten"},
+    {"if": [], "to": "start"}
+  ],
+  "start": {
+    "text": "Eine Frau im weinroten Schal schreit einen Toten an. „Sie sind drei Sätze zu früh gestorben!“ Der Tote liegt mitten auf der Bühne und reagiert nicht. „Das ist Manfred“, sagt sie zu dir. „Er spielt den Tod. Seit gestern spielt er ihn beängstigend gut.“",
+    "options": [
+      {"text": "Der Mann ist tot.", "to": "tot"},
+      {"text": "Wer sitzt da im Publikum?", "to": "publikum"},
+      {"text": "Ich hole Hilfe."}
+    ]
+  },
+  "publikum": {
+    "text": "„Ausverkauft seit 2071.“ Vierzig Skelette sitzen in Abendgarderobe. Eines hält einer Dame seit Jahrzehnten die Tür zum Popcorn auf. „Sie sind sehr treu. In Reihe drei sitzt sogar jemand vom Fach.“",
+    "options": [{"text": "Und Manfred ist tot.", "to": "tot"}]
+  },
+  "tot": {
+    "text": "„Tot, tot.“ Sie winkt ab. „Er ist verhindert. Aber heute Abend ist Vorstellung, und ohne den Tod geht das Ende der Welt nicht aus. Es geht dann einfach immer weiter.“ Sie mustert dich von oben bis unten. „Sie haben diese Ausstrahlung. Als wären Sie amtlich schon fort.“",
+    "options": [
+      {"text": "Ich spiele den Tod.", "to": "los"},
+      {"text": "Was zahlen Sie?", "to": "gage"},
+      {"text": "Ich habe Lampenfieber."}
+    ]
+  },
+  "gage": {
+    "text": "„Ruhm“, sagt sie. Dann sieht sie dein Gesicht. „Und die Kollekte. Das Publikum hat noch die Portemonnaies an. Es hat nie jemand gewagt, mitten in der Vorstellung zu fragen.“",
+    "options": [{"text": "Ich spiele den Tod.", "to": "los"}, {"text": "Kein Interesse."}]
+  },
+  "los": {
+    "text": "„Kostüm ist im Fundus, die Sense auch. Den Text gibt es nicht.“ Sie rollt Manfred mit dem Fuß in die Kulisse. „Wir spielen, was die Leute erzählen. Und zur Zeit erzählen sie von Ihnen.“",
+    "do": ["quest:theater:active", "lore:theater"],
+    "options": [{"text": "Von mir?"}]
+  },
+  "warten": {
+    "text": "„Kostüm. Bühne. Kreuz. Sterben lassen.“ Sie klatscht in die Hände. In Reihe sieben fällt jemandem der Kopf ab. „Sehen Sie, die Spannung ist enorm.“",
+    "options": [{"text": "Bin unterwegs."}, {"text": "Wer sitzt da im Publikum?", "to": "publikum"}]
+  },
+  "danach": {
+    "text": "„Mein Tod!“, ruft Leonore Fall und küsst dich auf beide Wangen. „Reihe vier ist geschlossen aufgestanden. Der Boden hat nachgegeben, aber trotzdem. Kommen Sie wieder, wenn Sie etwas Neues angestellt haben.“",
+    "options": [{"text": "Bis zum nächsten Ende."}]
+  }
+}

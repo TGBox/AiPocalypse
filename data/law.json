@@ -12,7 +12,8 @@
     "klinik": {"in": "in der Klinik am Eselsberg", "maps": ["klinik"]},
     "tiergarten": {"in": "im Tiergarten", "maps": ["tiergarten"]},
     "altheim": {"in": "in Altheim", "maps": ["altheim"]},
-    "brotmuseum": {"in": "im Museum Brot und Kunst", "maps": ["brotmuseum"]}
+    "brotmuseum": {"in": "im Museum Brot und Kunst", "maps": ["brotmuseum"]},
+    "theater": {"in": "im Theater", "maps": ["theater"]}
   },
   "pockets": [
     {"pfandbon": 4, "vesper": 1},

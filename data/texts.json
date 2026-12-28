@@ -603,6 +603,21 @@
       "text": "Die vierzehn aus der Schlange haben das letzte Brot der Welt gegessen. Man fand sie später am Donauufer, aufrecht und sehr schwer. Sie gelten heute als Denkmal."
     },
     {
+      "if": ["stueck_held"],
+      "art": "figure",
+      "text": "Im Theater Ulm läuft dein Leben jeden Donnerstag, mit gutem Ausgang. Der Darsteller hat eine Kartoffelnase. Du hast dich damit abgefunden."
+    },
+    {
+      "if": ["stueck_monster"],
+      "art": "ruin",
+      "text": "Im Theater Ulm bist du der Bösewicht. Kinder werden mit deinem Namen ins Bett geschickt. Sie schlafen erstaunlich gut."
+    },
+    {
+      "if": ["stueck_komoedie"],
+      "art": "tower",
+      "text": "Im Theater Ulm wird jetzt gelacht. In der ersten Woche fielen neunundzwanzig Kiefer herunter. Die Sammelstelle ist an der Garderobe."
+    },
+    {
       "if": ["!geht_weiter", "!ende_stelle"],
       "art": "hero",
       "text": "Und du? Du bekamst einen Teller Suppe und ein Bett, das eigentlich nicht existiert. Auf dem Kreuz, das sie für dich geschnitzt hatten, trocknet jetzt Wäsche. Im Buch steht neben der Zweihundert, mit Bleistift: „plus eins“."
@@ -842,7 +857,14 @@
       "lines": [
         "Riechst du das? Brot. Ich hab die Tür aufgemacht, und da standen meine Nachbarn. Ich dachte, die sind tot."
       ]
-    }
+    },
+    {"if": ["stueck_held"], "lines": ["Ich hab das Stück über dich gesehen. In echt bist du kleiner."]},
+    {
+      "if": ["stueck_monster"],
+      "lines": ["Bleib da stehen. Ich hab das Stück gesehen. Ich weiß, wie der zweite Akt ausgeht."]
+    },
+    {"if": ["stueck_komoedie"], "lines": ["Mach das noch mal mit der Banane!"]},
+    {"if": ["!gespielt"], "lines": ["Im Theater suchen sie einen neuen Tod. Der alte hat es übertrieben."]}
   ],
   "talks": [
     {
@@ -1159,6 +1181,12 @@
       "a": "hungriger",
       "b": "emil",
       "lines": ["Rückt es vor?", "Oskar ist ein Stück gerutscht. Zählt das?"]
+    },
+    {
+      "map": "theater",
+      "a": "intendantin",
+      "b": "abgang",
+      "lines": ["Und jetzt dasselbe noch einmal, aber mit Reue!", "Ich bin schon tot, Leonore.", "Eben!"]
     }
   ]
 }

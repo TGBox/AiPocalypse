@@ -1620,5 +1620,37 @@
         "text": "Hermann ist tot. Er riecht jetzt sehr gut. Neues Brot wird es nicht mehr geben."
       }
     ]
+  },
+  "theater": {
+    "title": "Der Tod ist krank",
+    "notes": [
+      {
+        "text": "Im Theater Ulm ist der Darsteller des Todes gestorben. Das Publikum hielt es für eine sehr mutige Inszenierung. Intendantin Fall braucht bis heute Abend einen neuen Tod."
+      },
+      {
+        "if": ["gespielt"],
+        "text": "Du hast den Tod gespielt. Was die Leute jetzt über dich erzählen, hast du dir selbst geschrieben."
+      }
+    ],
+    "steps": [
+      {
+        "text": "Such im Fundus hinter der Bühne das Kostüm „Der Tod“. Der Schrank klemmt, oder jemand hält ihn von innen zu.",
+        "done": "item:todeskostuem|gespielt",
+        "at": {"map": "theater", "object": "fundus"}
+      },
+      {
+        "text": "Geh auf die Bühne des Theaters und stell dich auf das Kreuz. Der Rest ist Handwerk.",
+        "done": "gespielt",
+        "at": {"map": "theater", "object": "kreuz"},
+        "if": ["item:todeskostuem"]
+      }
+    ],
+    "outcomes": [
+      {
+        "if": ["intendantin_tot"],
+        "state": "failed",
+        "text": "Leonore Fall ist tot. Der Vorhang fiel zum ersten Mal seit 2071. Er traf niemanden mehr."
+      }
+    ]
   }
 }
