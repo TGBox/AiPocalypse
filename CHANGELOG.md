@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.196.0
+
+- 2026-12-28 (733ae0a): feat(ui): switch between German and English on the title screen and in the menu
+
 ## SemVer v0.195.0
 
-- 2026-12-28 (f8ab470): feat(language): translate all dialogs into English
+- 2026-12-28 (4f4d593): feat(language): translate all dialogs into English
 
 ## SemVer v0.194.0
 

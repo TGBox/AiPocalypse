@@ -1,11 +1,12 @@
 class_name SystemWindow
 extends GameWindow
 
-## Game menu: save slots, volume, walls, difficulty, full screen and help.
+## Game menu: save slots, volume, walls, difficulty, full screen, help and language.
 
 signal save_requested(slot: int)
 signal load_requested(slot: int)
 signal quit_requested
+signal language_changed
 
 var _can_save: bool = false
 var _list: VBoxContainer = null
@@ -28,6 +29,10 @@ func _init(can_save: bool, in_game: bool, state: GameState = null) -> void:
 	footer.add_child(UiKit.button(Language.t("Steuerung (F1)"), func() -> void: get_parent().add_child(HelpWindow.new())))
 	if in_game:
 		footer.add_child(UiKit.button(Language.t("Zum Hauptmenü"), func() -> void: quit_requested.emit()))
+		var picker: LanguagePicker = LanguagePicker.new(can_save)
+		picker.size_flags_horizontal = Control.SIZE_EXPAND | Control.SIZE_SHRINK_END
+		picker.changed.connect(func() -> void: language_changed.emit())
+		footer.add_child(picker)
 
 
 func _volume_row() -> HBoxContainer:

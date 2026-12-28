@@ -8,6 +8,7 @@ signal continue_game
 signal load_game
 signal help_requested
 signal quit_game
+signal language_changed
 
 const PLATE: Rect2 = Rect2(60, 252, 400, 392)
 const ENTRY: Vector2 = Vector2(352, 54)
@@ -42,6 +43,7 @@ func _init() -> void:
 	add_child(_title)
 	_build_plate()
 	_build_notice()
+	_build_languages()
 	AudioManager.play_music("titel")
 
 
@@ -118,6 +120,19 @@ func _build_notice() -> void:
 	add_child(card)
 	_notice_index = randi() % NOTICES.size()
 	_notice.text = Language.t(NOTICES[_notice_index])
+
+
+func _build_languages() -> void:
+	var picker: LanguagePicker = LanguagePicker.new()
+	picker.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	picker.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	picker.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	picker.offset_left = -36
+	picker.offset_right = -36
+	picker.offset_top = -28
+	picker.offset_bottom = -28
+	picker.changed.connect(func() -> void: language_changed.emit())
+	add_child(picker)
 
 
 func _process(delta: float) -> void:

@@ -1275,6 +1275,9 @@ func _open_menu() -> void:
 		if GameManager.load_slot(slot):
 			reload_requested.emit())
 	window.quit_requested.connect(func() -> void: menu_requested.emit())
+	window.language_changed.connect(func() -> void:
+		_store_party()
+		reload_requested.emit())
 	open_window(window)
 
 
