@@ -3,6 +3,7 @@
   "floor": "grass",
   "tint": "#c4b48e",
   "music": "umland",
+  "live": true,
   "place": "altheim",
   "sky": true,
   "goals": [
@@ -145,6 +146,15 @@
       "text": "„Für die neue Glocke.“ Die alte hat jemand über den vorigen Bürgermeister gestülpt. Man hört ihn bei Ostwind.",
       "loot": {"pfandbon": 55, "muni_klammern": 20, "wundspray": 2},
       "lock": {"skill": "locks", "min": 45, "text": "Drei Schlösser hintereinander. Zwei sind aufgemalt."}
+    },
+    {
+      "id": "wegweiser",
+      "at": [12, 30],
+      "prop": "sign",
+      "name": "Wegweiser",
+      "text": "„Löwenmensch-Höhle, Lonetal.“ Darunter, mit Blut: „Nicht klopfen.“",
+      "once": ["place:hoehle", "xp:15"],
+      "once_text": "Die Höhle steht jetzt auf deiner Karte. Das Blut ist noch feucht."
     },
     {
       "id": "arrest",

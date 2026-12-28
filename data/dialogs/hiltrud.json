@@ -56,7 +56,7 @@
       "xp:250",
       "item:pfandbon:45"
     ],
-    "options": [{"text": "Hat sie auch mich gemeint?", "do": ["goto:altheim:region"]}]
+    "options": [{"text": "Hat sie auch mich gemeint?", "do": ["goto:altheim:platz"]}]
   },
   "satt": {
     "text": "„Da bist du ja. Setz dich.“ Es ist kein Vorschlag. Vor dir steht ein Teller. An der Tafel sitzen neunzehn Räuber mit nassen Haaren und geraden Rücken, und keiner redet mit vollem Mund.",

@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.238.0
+
+- 2026-12-28 (92e7eeb): feat(maps): put a signpost to the cave in Altheim
+
 ## SemVer v0.237.1
 
-- 2026-12-28 (85d44f4): fix(ui): keep long place names and long lists readable on the maps
+- 2026-12-28 (f191be2): fix(ui): keep long place names and long lists readable on the maps
 
 ## SemVer v0.237.0
 
