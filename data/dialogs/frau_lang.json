@@ -6,6 +6,12 @@
       {"text": "Es geht nicht voran.", "to": "voran"},
       {"text": "Warum gehen Sie nicht nach Hause?", "to": "hause"},
       {"text": "Viel Glück."}
+    ],
+    "alt": [
+      {
+        "if": ["broesele_tot"],
+        "text": "„Zwei Millionen einhundertvierzehntausendundacht“, sagt eine Frau und hält ihren Zettel hoch. „Lang, Beate. Der Herr am Schalter liegt heute. Ich nehme an, das ist die Mittagspause.“"
+      }
     ]
   },
   "voran": {

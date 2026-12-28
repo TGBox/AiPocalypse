@@ -89,11 +89,16 @@
       },
       {
         "text": "HEIDRUN sucht das Wort dafür, wie es ihr geht.",
-        "if": ["heidrun_webbi", "!heidrun_wort"],
+        "if": ["heidrun_webbi", "!heidrun_wort", "!heidrun_tot"],
         "to": "heidrun"
       },
-      {"text": "Gary ist wieder aufgetaut.", "if": ["gary_frei"], "to": "gary"},
-      {"text": "Emma war pünktlich.", "if": ["quest:termin:done", "!emma_erzaehlt"], "to": "emma"},
+      {"text": "Gary ist wieder aufgetaut.", "if": ["gary_frei", "!gary_tot"], "to": "gary"},
+      {"text": "Gary ist tot.", "if": ["gary_tot", "!gary_betrauert"], "to": "gary_tot"},
+      {
+        "text": "Emma war pünktlich.",
+        "if": ["quest:termin:done", "!emma_erzaehlt", "!emma_tot"],
+        "to": "emma"
+      },
       {"text": "Ich tropfe ein bisschen.", "do": ["heal:18", "time:45"], "to": "verband"},
       {"text": "Woher kennst du SPATZ?", "to": "spatz"},
       {"text": "Warum hilfst du uns?", "to": "warum"},
@@ -131,5 +136,10 @@
   "warum": {
     "text": "„Weil Sie gefragt haben.“ Er überlegt, ob das reicht. „Und weil mir auf der Arbeit immer der Teil gefehlt hat, in dem man sieht, ob es geholfen hat. Die Leute haben aufgelegt, und dann wusste ich es nicht. Bei Ihnen kann ich zusehen.“",
     "options": [{"text": "Dann pass gut auf.", "do": ["bond:webbi:2"]}]
+  },
+  "gary_tot": {
+    "text": "Webbis Augen bleiben eine Weile einfach zwei Punkte. „Er hat gesagt: Du fragst zu viel, bleib so.“ Er sieht dich an. „Was fehlt Ihnen?“ Du sagst es ihm. „Mir auch“, sagt Webbi. Und dann, sehr leise: „Und sonst?“",
+    "do": ["flag:gary_betrauert", "bond:webbi:5"],
+    "options": [{"text": "Eine Minute lang nichts sagen."}]
   }
 }

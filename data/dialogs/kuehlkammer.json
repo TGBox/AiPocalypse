@@ -1,6 +1,7 @@
 {
   "_start": [
     {"if": ["gary_frau"], "to": "leer"},
+    {"if": ["gary_tot"], "to": "allein"},
     {"if": ["with:gary"], "to": "tuer"},
     {"if": [], "to": "zu"}
   ],
@@ -38,5 +39,25 @@
   "leer": {
     "text": "Die Kühlkammer ist leer und summt vor sich hin. Unter Webbis Strichliste steht jetzt eine achte Zeile, in fremder Handschrift: „Fehlt nichts mehr. Danke der Nachfrage.“",
     "options": [{"text": "Leise zumachen."}]
+  },
+  "allein": {
+    "text": "Eine Kühlkammer mit einem Zettel in runder Schrift: „Bitte nicht öffnen. Hier wartet jemand auf jemanden. W.“ Darunter eine Strichliste. Alle elf Jahre hat Webbi durch die Tür gefragt, was ihr fehlt. Siebenmal dieselbe Antwort: „Gary.“\n\nAußer dir weiß hier niemand, dass der Zettel nicht mehr stimmt.",
+    "options": [
+      {"text": "Aufmachen und es ihr sagen.", "to": "sagen"},
+      {"text": "Noch nicht. Hier drin kommt er noch."}
+    ]
+  },
+  "sagen": {
+    "speaker": "garys_frau",
+    "text": "Es knackt, es tropft. Aus dem Nebel kommt eine Frau in drei Wintermänteln und mit einer Brotdose. Sie sieht an dir vorbei. Da ist niemand. Dann sieht sie dich an, und das reicht.\n\n„Er kommt immer nach“, sagt sie irgendwann. „Dann warte ich eben. Ich kann das.“",
+    "do": ["flag:gary_frau", "xp:120", "appear:garys_frau0"],
+    "options": [
+      {"text": "Es tut mir leid.", "to": "sagen2"},
+      {"text": "Die Wand anschauen. Es ist keine gute Wand.", "to": "sagen2"}
+    ]
+  },
+  "sagen2": {
+    "text": "Sie macht die Dose auf, bricht das Brot von 2071 in zwei Hälften und legt eine davon auf seinen Schreibtisch, neben den Kaktus. „Hat er wenigstens den Fehler noch gefunden?“, fragt sie. „Bringen Sie mir den Laptop. Zwei schräge Striche. Er hat mir an seinem ersten Tag davon erzählt, beim Abendessen. Bis zum Nachtisch.“",
+    "options": [{"text": "Ich bringe ihn."}]
   }
 }

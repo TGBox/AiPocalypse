@@ -83,6 +83,12 @@
       },
       {"text": "Was haben Sie im Schrank?", "do": ["trade:praxis"]},
       {"text": "Schönen Tag, Herr Doktor."}
+    ],
+    "alt": [
+      {
+        "if": ["webbi_tot"],
+        "text": "„Webbi hat gesagt, einen richtigen Arzt erkennt man daran, dass die Leute wiederkommen“, sagt Cem. „Lebend.“ Er schaut zur Tür des Serverraums. „Er selbst hat sich nicht daran gehalten.“"
+      }
     ]
   }
 }

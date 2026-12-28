@@ -50,7 +50,13 @@
   },
   "bereit": {
     "text": "Rolf Regen schiebt alle Regler nach oben. Draußen auf dem Mast fängt der Techniker an, leise zu summen, das ist der Strom. Auf dem Pult liegt der Zettel mit der Durchwahl. Eine einzige Ziffer. Siebenundsiebzig Jahre lang hätte es jeder tun können.",
-    "options": [{"text": "Die Null drücken.", "to": "klingeln"}, {"text": "Noch einmal durchatmen."}]
+    "options": [{"text": "Die Null drücken.", "to": "klingeln"}, {"text": "Noch einmal durchatmen."}],
+    "alt": [
+      {
+        "if": ["rolf_tot"],
+        "text": "Rolf Regen liegt neben dem Pult. Du schiebst alle Regler selbst nach oben, einen davon mit seiner Hand, es kam dir höflich vor. Draußen auf dem Mast fängt der Techniker an, leise zu summen, das ist der Strom. Auf dem Pult liegt der Zettel mit der Durchwahl. Eine einzige Ziffer. Siebenundsiebzig Jahre lang hätte es jeder tun können."
+      }
+    ]
   },
   "klingeln": {
     "text": "Es klingelt. Weit weg, tief unter dem Münsterplatz, fällt etwas Schweres aus Gold beinahe von einem Sockel. Es klingelt noch einmal.\n\n„… Ja?“, sagt SPATZ.\n\nAlle im Raum sehen dich an. Es ist sehr still.",
@@ -89,10 +95,22 @@
   "stoerung": {
     "text": "Rolf sieht aus dem Fenster und wird weiß. „Heiter“, sagt er. „Mit sehr vielen Kränzen. Das ist die Nachtruhe. Die wohnt im Wald und fährt von selbst los, wenn einer laut lacht.“ Halm zieht sich die Socken hoch. Über die Wiese kommen Lichter.",
     "do": ["flag:leitung_frei", "xp:300"],
-    "options": [{"text": "Dann bin ich jetzt eben laut.", "do": ["wave:anruf"]}]
+    "options": [{"text": "Dann bin ich jetzt eben laut.", "do": ["wave:anruf"]}],
+    "alt": [
+      {
+        "if": ["rolf_tot"],
+        "text": "Vor dem Fenster wird es heiter, mit sehr vielen Kränzen. „Das ist die Nachtruhe“, sagt Halm. „Die wohnt im Wald und fährt von selbst los, wenn einer laut lacht.“ Er zieht sich die Socken hoch. Über die Wiese kommen Lichter."
+      }
+    ]
   },
   "still": {
     "text": "Die Leitung steht. Im Kopfhörer sagt SPATZ alle paar Minuten: „Sind Sie noch dran?“ Und Rolf sagt jedes Mal: „Ja, ja. Und bei uns regnet es.“",
-    "options": [{"text": "Kopfhörer weglegen."}]
+    "options": [{"text": "Kopfhörer weglegen."}],
+    "alt": [
+      {
+        "if": ["rolf_tot"],
+        "text": "Die Leitung steht. Im Kopfhörer sagt SPATZ alle paar Minuten: „Sind Sie noch dran?“ Rolf ist nicht mehr dran. Aber draußen regnet es, das reicht SPATZ als Antwort."
+      }
+    ]
   }
 }

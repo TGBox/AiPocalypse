@@ -1,12 +1,19 @@
 {
   "_start": [
     {"if": ["gary_fix"], "to": "fertig"},
-    {"if": ["gary_frau", "item:garys_laptop"], "to": "start"},
+    {"if": ["gary_tot", "gary_frau", "item:garys_laptop"], "to": "witwe"},
+    {"if": ["gary_frau", "item:garys_laptop", "!gary_tot"], "to": "start"},
     {"if": [], "to": "leer"}
   ],
   "leer": {
     "text": "Ein Schreibtisch mit einem Namensschild: „Gary“. Es ist das neueste im Raum, die Folie ist noch drauf. Daneben ein Kaktus. Er lebt. Er ist der Einzige hier, der mit dem Klima nie ein Problem hatte.",
-    "options": [{"text": "Den Kaktus grüßen."}]
+    "options": [{"text": "Den Kaktus grüßen."}],
+    "alt": [
+      {
+        "if": ["gary_tot"],
+        "text": "Ein Schreibtisch mit einem Namensschild: „Gary“. Es ist das neueste im Raum, die Folie ist noch drauf. Daneben ein Kaktus. Er lebt. Er ist jetzt der Einzige von den beiden."
+      }
+    ]
   },
   "start": {
     "speaker": "gary",
@@ -49,5 +56,15 @@
   "fertig": {
     "text": "Auf dem Bildschirm steht: „Alles in Ordnung.“ Der Kaktus blüht. Das eine hat vermutlich nichts mit dem anderen zu tun.",
     "options": [{"text": "Den Kaktus gießen. Sparsam."}]
+  },
+  "witwe": {
+    "speaker": "garys_frau",
+    "text": "Garys Frau setzt sich an seinen Platz, rückt den Kaktus zurecht und steckt den Laptop ein. Das Licht im ganzen Haus wird kurz dunkler. Dann steht da eine einzige Zeile Programm, und davor zwei schräge Striche.\n\n„‚Und sonst?‘“, liest sie vor. „Das hat er mich auch immer gefragt.“",
+    "options": [{"text": "Ich halte den Kaktus.", "to": "witwe_fix"}]
+  },
+  "witwe_fix": {
+    "text": "Sie löscht zwei schräge Striche. Es dauert vier Sekunden.\n\nIrgendwo weit weg, tief unter dem Stadthaus, verschluckt sich etwas Goldenes. In Ulm bleibt eine Kranzdrohne in der Luft stehen, überlegt und fliegt nach Neu-Ulm. Sie legt den Kranz vor die Tür und klingelt nicht.\n\n„Ticket Nummer eins“, sagt Garys Frau. „Erledigt, Schatz.“",
+    "do": ["flag:gary_fix", "item:garys_flicken:1", "quest:gary_ticket:done", "xp:250", "karma:1"],
+    "options": [{"text": "Den Stick nehmen, den sie dir hinhält."}]
   }
 }

@@ -25,7 +25,7 @@
         "do": ["item:akku:-1", "karma:3", "xp:60", "flag:benno_ok", "lore:benno"],
         "to": "satt"
       },
-      {"text": "Turmmeisterin Ohm sollte das wissen.", "do": ["karma:-3"], "to": "verrat"},
+      {"text": "Turmmeisterin Ohm sollte das wissen.", "do": ["karma:-3"], "to": "verrat", "if": ["!ohm_tot"]},
       {"text": "Dein Geheimnis ist sicher.", "do": ["karma:1", "lore:benno"]}
     ]
   },

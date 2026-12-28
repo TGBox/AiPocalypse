@@ -22,7 +22,13 @@
   },
   "verdacht": {
     "text": "„Der Gärtner. Der Taucher. Die Wirtin. Oder die Schwester, die auf Seite dreihundert so auffällig nichts sagt.“ Drüben wird Walburga rot.",
-    "options": [{"text": "Ich höre mich nach der Seite um.", "do": ["quest:roman:active"], "to": "auftrag"}]
+    "options": [{"text": "Ich höre mich nach der Seite um.", "do": ["quest:roman:active"], "to": "auftrag"}],
+    "alt": [
+      {
+        "if": ["walburga_tot"],
+        "text": "„Der Gärtner. Der Taucher. Die Wirtin. Oder die Schwester, die auf Seite dreihundert so auffällig nichts sagt.“ Drüben liegt Walburga und wird nicht mehr rot."
+      }
+    ]
   },
   "auftrag": {
     "text": "„Es gab ein zweites Buch, das hatte jemand mit ins Krankenhaus genommen. Auf den Eselsberg, in der Woche, als alles anfing.“ Er stellt den Kragen hoch. „Wenn Sie sie finden: Lesen Sie sie nicht unterwegs. Man sieht es den Leuten an.“",
@@ -50,7 +56,8 @@
       {
         "text": "„Der Mörder war Schwester Walburga.“",
         "do": ["item:letzte_seite:-1", "flag:roman_walburga", "quest:roman:done", "karma:-1", "xp:140"],
-        "to": "walburga"
+        "to": "walburga",
+        "if": ["!walburga_tot"]
       },
       {"text": "Noch nicht."}
     ]

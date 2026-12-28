@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.207.0
+
+- 2026-12-28 (9056469): feat(dialogs): let conversations take the dead into account, Gary's wife included
+
 ## SemVer v0.206.0
 
-- 2026-12-28 (3bd70ce): feat(quests): change or end quests when the person they need is dead
+- 2026-12-28 (2e4f2ef): feat(quests): change or end quests when the person they need is dead
 
 ## SemVer v0.205.0
 

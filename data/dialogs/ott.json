@@ -31,10 +31,28 @@
   },
   "fahrt": {
     "text": "„Fragen Sie den Bimmel, der sagt es Ihnen. Mir sagt er immer ‚in Kürze‘. Er ist ein guter Junge, aber er lügt wie sein Großvater.“",
-    "options": [{"text": "Ich frage ihn."}]
+    "options": [
+      {"text": "Ich frage ihn.", "if": ["!zugchef_tot"]},
+      {"text": "Mein Beileid.", "if": ["zugchef_tot"]}
+    ],
+    "alt": [
+      {
+        "if": ["zugchef_tot"],
+        "text": "„Fragen kann man keinen mehr. Der Bimmel liegt da vorn. Er war ein guter Junge, aber gelogen hat er wie sein Großvater. ‚In Kürze‘, hat er immer gesagt. Diesmal hat es gestimmt.“"
+      }
+    ]
   },
   "hoffen": {
     "text": "„Der Bimmel sagt, Sie holen die Kelle.“ Sie nimmt deine Hand. Ihre wiegt nichts. „Lassen Sie sich Zeit. Aber nicht zu viel. Ich habe mir für heute die gute Bluse angezogen, und die bleibt nicht ewig sauber.“",
-    "options": [{"text": "Ich beeile mich, Frau Ott."}]
+    "options": [
+      {"text": "Ich beeile mich, Frau Ott.", "if": ["!zugchef_tot"]},
+      {"text": "Kurz sitzen bleiben.", "if": ["zugchef_tot"]}
+    ],
+    "alt": [
+      {
+        "if": ["zugchef_tot"],
+        "text": "„Der Bimmel sagt gar nichts mehr.“ Sie streicht die gute Bluse glatt. „Er liegt da vorn, sehr pünktlich. Setzen Sie sich ein bisschen. Vielleicht fährt er uns voraus.“"
+      }
+    ]
   }
 }

@@ -14,6 +14,12 @@
     "options": [
       {"text": "Ich bringe dir einen mit.", "do": ["quest:praktikum:active", "karma:1"]},
       {"text": "Klingt nach einem Problem fürs zwölfte Jahr.", "do": ["karma:-1"]}
+    ],
+    "alt": [
+      {
+        "if": ["schaeuffele_tot"],
+        "text": "„Praktikum. Seit elf Jahren. Das Schild hing am Haken, als meine Eltern nicht mehr kamen. Alle richtigen Namen auf der Burg sind schon vergeben, die meisten stehen hinten auf den Kreuzen. Seit heute steht dort auch die Direktorin. Ihren Namen will ich aber nicht.“\n\n„Im Rathaus soll es Namen geben, die nie benutzt wurden. Von Kindern, die 2071 fällig gewesen wären.“"
+      }
     ]
   },
   "warten": {

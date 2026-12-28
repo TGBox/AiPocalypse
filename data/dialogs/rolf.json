@@ -43,8 +43,13 @@
       {"text": "Was ist mit der Frau in Island?", "if": ["!quest:island:active"], "to": "island"},
       {
         "text": "Traudl Bopp sagt, sie kommt heute Abend ans Mikrofon.",
-        "if": ["traudl_bereit"],
+        "if": ["traudl_bereit", "!traudl_tot"],
         "to": "gespraech"
+      },
+      {
+        "text": "Traudl Bopp ist tot. Sie müssen selbst sprechen, Rolf.",
+        "if": ["traudl_tot", "quest:island:active"],
+        "to": "selbst"
       },
       {"text": "Senden Sie etwas Schönes."}
     ]
@@ -53,8 +58,15 @@
     "text": "„Jetzt würde sie mich hören. Ich habe achtzehn Jahre geübt, was ich sage.“ Er macht den Mund auf und wieder zu. „Es gibt da noch jemanden. Im Fischerviertel, Traudl Bopp. Deren Mann hat ihr vierzig Jahre lang geantwortet. ‚Hier Ulm. Klingt lecker.‘ Es gehört sich, dass sie zuerst spricht. Fragen Sie sie?“",
     "do": ["quest:island:active"],
     "options": [
-      {"text": "Ich frage sie."},
+      {"text": "Ich frage sie.", "if": ["!traudl_tot"]},
+      {"text": "Ja. Sie. Jetzt.", "if": ["traudl_tot"], "to": "selbst"},
       {"text": "Sprechen Sie selbst, Rolf.", "skill": "speech", "min": 45, "to": "selbst"}
+    ],
+    "alt": [
+      {
+        "if": ["traudl_tot"],
+        "text": "„Jetzt würde sie mich hören. Ich habe achtzehn Jahre geübt, was ich sage.“ Er macht den Mund auf und wieder zu. „Eigentlich gehört es sich, dass Traudl Bopp zuerst spricht. Die ist aber tot, höre ich. Dann müsste ja ich.“ Man sieht ihm an, dass er lieber selbst tot wäre."
+      }
     ]
   },
   "selbst": {

@@ -34,6 +34,12 @@
     "options": [
       {"text": "Dann gehe ich hinunter.", "to": "gruft"},
       {"text": "Hunderttausend?", "to": "hundert"}
+    ],
+    "alt": [
+      {
+        "if": ["anselm_tot"],
+        "text": "„Bruder Anselm. Ulm und Umgebung, Ausgabe 2071, vollständig.“ Ihr Gesicht wird schmal. „Er liegt unten in der Gruft. Er war immer gern dort. Nur sonst kam er danach wieder herauf.“"
+      }
     ]
   },
   "hundert": {
@@ -46,7 +52,13 @@
   },
   "wieder": {
     "text": "„Anselm ist noch unten. Man hört ihn durch die Heizung. Heute früh war er bei Schmid, mit d. Es gibt vier Arten von Schmid, und alle sind tot.“",
-    "options": [{"text": "Wer sind die Leute hier?", "to": "leute"}, {"text": "Ich bin schon unterwegs."}]
+    "options": [{"text": "Wer sind die Leute hier?", "to": "leute"}, {"text": "Ich bin schon unterwegs."}],
+    "alt": [
+      {
+        "if": ["anselm_tot"],
+        "text": "„Man hört ihn nicht mehr durch die Heizung“, sagt Walburga. „Er war gerade bei Schmid, mit d. Jetzt weiß niemand, wie es ausgeht.“"
+      }
+    ]
   },
   "danach": {
     "text": "„Er schläft“, flüstert Walburga. „Zum ersten Mal seit Jahren. Er hat im Traum eine Nummer gewählt, und jemand hat abgenommen. Er hat gelächelt. Er hat dann aufgelegt, aus Schreck.“",

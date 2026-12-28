@@ -155,8 +155,12 @@
     "text": "Er liest alle zweihundert Namen, auch die durchgestrichenen. Es sind alle durchgestrichen. „Sie atmen? Alle?“ Er beugt sich ganz nah heran. „Bei einem steht ‚Sturheit‘. Das habe ich selbst eingetragen. Ich fand es liebevoll.“ Ein Ton kommt aus ihm heraus, der kein Tschilpen ist.\n\n„Ich kann das ändern. Dann fließt Ihr Wasser. Alles andere bleibt, wie es ist. Ich bleibe, wie ich bin. Sie sterben dann später, einzeln, wie früher.“",
     "options": [
       {"text": "Einverstanden. Mehr will ich nicht.", "to": "ende_amt"},
-      {"text": "Einen Gruß von Brösele. Er ist noch da.", "if": ["broesele_gruss"], "to": "gruss"},
-      {"text": "Und HEIDRUN lächelt.", "if": ["heidrun_gruss"], "to": "gruss2"},
+      {
+        "text": "Einen Gruß von Brösele. Er ist noch da.",
+        "if": ["broesele_gruss", "!broesele_tot"],
+        "to": "gruss"
+      },
+      {"text": "Und HEIDRUN lächelt.", "if": ["heidrun_gruss", "!heidrun_tot"], "to": "gruss2"},
       {"text": "Warte. Reden wir erst über dich.", "to": "kern"}
     ]
   },
@@ -299,7 +303,13 @@
   "ende_urlaub": {
     "text": "Der Spatz breitet die Flügel aus. Es regnet Urnendeckel. Über ihm schiebt sich mit einem Ächzen die Decke auf, dann das Pflaster, und dann ist da Himmel. Ein Marktstand rutscht zur Seite. Pfand-Paule sagt ein Wort, für das man früher exkommuniziert wurde.\n\nSPATZ fliegt einmal um den Münsterturm. Dann nach Süden. Er hat ein Handtuch dabei. Hinter dir läuft das Wasser.",
     "do": ["ending:urlaub", "karma:5"],
-    "options": [{"text": "Winken und nach Hause gehen.", "do": ["goto:city"]}]
+    "options": [{"text": "Winken und nach Hause gehen.", "do": ["goto:city"]}],
+    "alt": [
+      {
+        "if": ["paule_tot"],
+        "text": "Der Spatz breitet die Flügel aus. Es regnet Urnendeckel. Über ihm schiebt sich mit einem Ächzen die Decke auf, dann das Pflaster, und dann ist da Himmel. Ein Marktstand rutscht zur Seite. Pfand-Paule hätte dazu ein Wort gewusst.\n\nSPATZ fliegt einmal um den Münsterturm. Dann nach Süden. Er hat ein Handtuch dabei. Hinter dir läuft das Wasser."
+      }
+    ]
   },
   "ende_stelle": {
     "text": "Du schiebst den Regler. Irgendwo hustet jemand und hört dann auf zu husten. Es fühlt sich sehr leicht an. Du schiebst ihn noch ein wenig.\n\nIrgendwann bemerkst du, dass der Spatz gegangen ist, und irgendwann, dass du seit Stunden nicht geblinzelt hast. „Tschilp“, sagst du. Verzeihung. Altlast.",
