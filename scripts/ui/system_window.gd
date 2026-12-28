@@ -13,7 +13,7 @@ var _mute: Button = null
 
 
 func _init(can_save: bool, in_game: bool, state: GameState = null) -> void:
-	super("Menü" if in_game else "Spielstand laden", Vector2(960, 690))
+	super("Menü" if in_game else "Spielstand laden", Vector2(960, 700))
 	_can_save = can_save
 	_list = add_monitor(content)
 	refresh()
@@ -21,6 +21,7 @@ func _init(can_save: bool, in_game: bool, state: GameState = null) -> void:
 	content.add_child(WallPicker.new())
 	if state != null:
 		content.add_child(DifficultyPicker.new(state.difficulty, func(id: String) -> void: state.difficulty = id))
+	content.add_child(_log_row())
 	var footer: HBoxContainer = UiKit.row()
 	content.add_child(footer)
 	footer.add_child(UiKit.button("Vollbild (F11)", func() -> void: ScreenModeController.toggle_fullscreen()))
@@ -50,6 +51,25 @@ func _volume_row() -> HBoxContainer:
 	UiKit.light_up(mute, AudioManager.muted)
 	_mute = mute
 	line.add_child(mute)
+	return line
+
+
+## Recording of the performance, for finding out what makes the game slow.
+func _log_row() -> HBoxContainer:
+	var line: HBoxContainer = UiKit.row(10)
+	line.add_child(UiKit.label("Leistung", 22, UiKit.PAPER))
+	var record: Button = UiKit.button("", PerfLog.toggle, "Schreibt mit, wie schnell das Spiel läuft und was es aufhält (F9)")
+	var show: Callable = func() -> void:
+		record.text = "Protokoll beenden (F9)" if PerfLog.recording() else "Protokollieren (F9)"
+		UiKit.light_up(record, PerfLog.recording())
+	show.call()
+	PerfLog.changed.connect(show)
+	tree_exiting.connect(func() -> void: PerfLog.changed.disconnect(show))
+	line.add_child(record)
+	line.add_child(UiKit.button("Protokolle öffnen", PerfLog.open_folder))
+	var note: Label = UiKit.wrapped("Schreibt vier Dateien. Am besten bericht.txt zuerst lesen.", 19, UiKit.PAPER)
+	note.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	line.add_child(note)
 	return line
 
 

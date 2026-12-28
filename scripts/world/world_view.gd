@@ -5,6 +5,8 @@ extends SubViewportContainer
 ## It only reads the simulation and never changes it.
 
 const PIXEL_SIZE: int = 2
+## Things this far outside the picture still move, so that tall ones do not stand still at its edge.
+const SIGHT_MARGIN: float = 110.0
 const FADE_ALPHA: float = 0.28
 const MAX_STAINS: int = 80
 const NIGHT: Color = Color(0.34, 0.42, 0.72)
@@ -29,6 +31,8 @@ var flat: bool = false:
 		if value != flat:
 			flat = value
 			_cut_walls()
+## The player has moved the picture by hand.
+var wandering: bool = false
 var route: Array[Vector2i] = []
 var route_affordable: int = -1
 var threats: Array[Unit] = []
@@ -57,6 +61,7 @@ var _lamps: Array[PointLight2D] = []
 
 func _init() -> void:
 	Prop.flat = false
+	HexGrid.turn = 0
 	stretch = true
 	stretch_shrink = PIXEL_SIZE
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -92,6 +97,12 @@ func _init() -> void:
 
 
 func show_map(new_map: HexMap, units: Array[Unit]) -> void:
+	var started: int = PerfProbe.begin()
+	_build_map(new_map, units)
+	PerfProbe.end("map", started)
+
+
+func _build_map(new_map: HexMap, units: Array[Unit]) -> void:
 	map = new_map
 	for child: Node in _actors.get_children():
 		child.queue_free()
@@ -213,6 +224,7 @@ func _light_windows(lit: bool) -> void:
 # --- Camera and picking -------------------------------------------------------
 
 func center_on(cell: Vector2, instantly: bool = false) -> void:
+	wandering = false
 	_camera.position = HexGrid.to_pixel(cell) + Vector2(0, -12)
 	_camera.position_smoothing_enabled = not instantly
 	_camera.position_smoothing_speed = 6.0
@@ -220,11 +232,40 @@ func center_on(cell: Vector2, instantly: bool = false) -> void:
 		_camera.reset_smoothing()
 
 
+## Moves the picture away from the hero. It stays there until somebody centers it again.
 func scroll(offset: Vector2) -> void:
+	if _camera.position_smoothing_enabled:
+		_camera.position = _camera.get_screen_center_position() # Otherwise it would jump to where it was heading.
 	_camera.position_smoothing_enabled = false
+	wandering = true
 	_camera.position += offset / PIXEL_SIZE
-	var limit: Vector2 = Vector2(map.size.x + map.size.y, map.size.x + map.size.y) * Vector2(16, 12)
-	_camera.position = _camera.position.clamp(Vector2(-map.size.y * 16.0, 0), Vector2(map.size.x * 16.0, limit.y))
+	# Kept inside the map itself, its corners would only show darkness.
+	_camera.position = HexGrid.to_pixel(HexGrid.to_ground(_camera.position).clamp(Vector2.ZERO, Vector2(map.size)))
+
+
+## Turns the picture by quarters around the spot in its middle.
+func rotate_view(quarters: int) -> void:
+	var started: int = PerfProbe.begin()
+	_rotate(quarters)
+	PerfProbe.end("turn", started)
+
+
+func _rotate(quarters: int) -> void:
+	var middle: Vector2 = HexGrid.to_ground(_camera.position)
+	HexGrid.turn = posmod(HexGrid.turn + quarters, 4)
+	_camera.position = HexGrid.to_pixel(middle)
+	_camera.reset_smoothing()
+	_ground.queue_redraw()
+	_effects.clear()
+	for prop: Prop in _props.values():
+		prop.position = HexGrid.to_pixel(Vector2(prop.cell))
+		prop.queue_redraw()
+	for unit_view: UnitView in _views.values():
+		unit_view.ground = unit_view.ground
+	if _hero != null:
+		reveal_around(_hero)
+	modulate = Color(0.35, 0.35, 0.35)
+	create_tween().tween_property(self, "modulate", Color.WHITE, 0.2)
 
 
 func shake(amount: float) -> void:
@@ -237,6 +278,11 @@ func to_world(screen: Vector2) -> Vector2:
 
 func to_screen(world: Vector2) -> Vector2:
 	return (world - _camera.get_screen_center_position()) * PIXEL_SIZE + size / 2.0
+
+
+## True if the cell is in the picture, with some distance to its edge.
+func shows(cell: Vector2i) -> bool:
+	return Rect2(Vector2.ZERO, size).grow(-24.0).has_point(to_screen(HexGrid.to_pixel(Vector2(cell))))
 
 
 ## Cell below the mouse. Clicking a figure or an object counts as clicking its cell.
@@ -266,6 +312,8 @@ func pick(screen: Vector2) -> Vector2i:
 func _process(delta: float) -> void:
 	if map == null:
 		return
+	var seen: Vector2 = size / PIXEL_SIZE
+	Prop.sight = Rect2(_camera.get_screen_center_position() - seen / 2.0, seen).grow(SIGHT_MARGIN)
 	_shake = maxf(0.0, _shake - delta * 18.0)
 	_camera.offset = Vector2(randf_range(-_shake, _shake), randf_range(-_shake, _shake)).round()
 	_marks.queue_redraw()
@@ -273,6 +321,12 @@ func _process(delta: float) -> void:
 
 ## Walls in front of the hero turn transparent.
 func reveal_around(hero: Unit) -> void:
+	var started: int = PerfProbe.begin()
+	_reveal(hero)
+	PerfProbe.end("reveal", started)
+
+
+func _reveal(hero: Unit) -> void:
 	_hero = hero
 	var view: UnitView = view_of(hero)
 	if view == null:
@@ -326,14 +380,14 @@ func add_stain(unit: Unit, amount: float) -> void:
 	var color: Color = Color(0.05, 0.05, 0.06) if unit.is_machine else Color(0.36, 0.05, 0.03)
 	var foot: Vector2 = HexGrid.to_pixel(Vector2(unit.cell))
 	for i: int in clampi(roundi(amount * 0.6), 2, 9):
-		stains.append({"at": foot + Vector2(randf_range(-13, 13), randf_range(-7, 7)), "size": randf_range(0.8, 1.2 + amount * 0.14), "color": Color(color, randf_range(0.45, 0.8))})
+		stains.append({"at": HexGrid.to_ground(foot + Vector2(randf_range(-13, 13), randf_range(-7, 7))), "size": randf_range(0.8, 1.2 + amount * 0.14), "color": Color(color, randf_range(0.45, 0.8))})
 	while stains.size() > MAX_STAINS:
 		stains.pop_front()
 
 
 func _draw_marks() -> void:
 	for stain: Dictionary in stains:
-		_marks.draw_set_transform(stain["at"], 0.0, Vector2(1.0, 0.55))
+		_marks.draw_set_transform(HexGrid.to_pixel(stain["at"]), 0.0, Vector2(1.0, 0.55))
 		_marks.draw_circle(Vector2.ZERO, stain["size"], stain["color"])
 	_marks.draw_set_transform(Vector2.ZERO)
 	for i: int in route.size():

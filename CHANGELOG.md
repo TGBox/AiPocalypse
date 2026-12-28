@@ -1,8 +1,55 @@
 # Changelog
 
+## SemVer v0.184.0
+
+- 2026-12-28 (1e08a7a): docs: Karte verschieben in der README
+- 2026-12-28 (d96ed8d): test: Verschobene Karte geprÃ¼ft
+- 2026-12-28 (d989cc9): feat(ui): Startbildschirm mit MÃ¼nster, SPATZ und Lagerfeuer
+
+## SemVer v0.183.0
+
+- 2026-12-28 (65dc25b): feat(world): Karte mit der rechten Maustaste verschieben, Knopf zurÃ¼ck zur Figur
+
+## SemVer v0.182.2
+
+- 2026-12-28 (845f827): docs: Leistung protokollieren in der README
+- 2026-12-28 (aee0e14): test: Protokoll und Bodennetz geprÃ¼ft
+- 2026-12-28 (25dd076): perf(world): Nur bewegte und sichtbare Dinge neu zeichnen
+
+## SemVer v0.182.1
+
+- 2026-12-28 (dc2f2c5): perf(world): Boden als ein einziges Netz zeichnen
+
+## SemVer v0.182.0
+
+- 2026-12-28 (1c9e49a): feat(ui): Protokoll im MenÃ¼ und in der Hilfe, mit F9
+
+## SemVer v0.181.0
+
+- 2026-12-28 (a0a3078): feat(world): Messpunkte und Ereignisse fÃ¼r das Protokoll
+
+## SemVer v0.180.0
+
+- 2026-12-28 (5b59750): feat(core): Protokollmodus schreibt Bildzeiten, Ruckler und Ereignisse mit
+
+## SemVer v0.179.0
+
+- 2026-12-28 (34226e9): docs: Kamera und Anvisieren in der README
+- 2026-12-28 (964a443): test: Gedrehte Karte und KÃ¶rperteile geprÃ¼ft
+- 2026-12-28 (82a0cea): feat(combat): KÃ¶rperteile anvisieren mit V, Fadenkreuz und eigenem Knopf
+
+## SemVer v0.178.0
+
+- 2026-12-28 (63103ea): feat(ui): Kompass, Tasten und mittlere Maustaste drehen die Kamera
+
+## SemVer v0.177.0
+
+- 2026-12-28 (db45d00): feat(world): Karte lÃ¤sst sich in vier Richtungen drehen
+
 ## SemVer v0.176.0
 
-- 2026-12-28 (d8844fc): docs: MissionsmenÃ¼ und flache WÃ¤nde in der README
+- 2026-12-28 (5494232): Merge pull request #9 from TGBox/feature/waende-und-missionen
+- 2026-12-28 (c0b619e): docs: MissionsmenÃ¼ und flache WÃ¤nde in der README
 - 2026-12-28 (7fbb246): feat(ui): Eigenes MenÃ¼ fÃ¼r alle Missionen mit Fortschritt und Auswahl
 
 ## SemVer v0.175.0

@@ -20,6 +20,8 @@ const WALLS: Dictionary = {
 	"gothic": Color(0.42, 0.39, 0.37), "pillar": Color(0.45, 0.43, 0.44), "train": Color(0.55, 0.14, 0.11), "house": Color.WHITE,
 }
 const STUMP_HEIGHT: float = 7.0
+## Things with a long side. They are mirrored when the camera looks along the other axis.
+const TURNING: Array[String] = ["pew", "chair", "bed", "fence", "sandbags", "stairs", "boat", "glider", "wreck", "shelf", "server", "vending", "locker", "altar", "socket", "corpse", "dogwreck", "clock"]
 const ANIMATED: Array[String] = ["candles", "server", "terminal", "socket", "altar", "lamp", "clock", "display", "radio", "ticket", "mast"]
 const LIGHTS: Dictionary = {
 	"lamp": Color(1.0, 0.82, 0.5), "candles": Color(1.0, 0.7, 0.35), "terminal": Color(0.4, 1.0, 0.5),
@@ -28,6 +30,8 @@ const LIGHTS: Dictionary = {
 }
 
 static var windows_lit: bool = false
+## Part of the map in the picture, with some room around it. Nothing outside needs to move.
+static var sight: Rect2 = Rect2()
 ## Walls show only their foundations.
 static var flat: bool = false
 
@@ -47,8 +51,13 @@ static func create(prop_kind: String, at: Vector2i, on_map: HexMap, data: Dictio
 	prop.map = on_map
 	prop.object = data
 	prop.position = HexGrid.to_pixel(Vector2(at))
-	prop.set_process(prop_kind in ANIMATED)
+	prop._tick = Painter.noise(at, 77) * 0.15 # Otherwise all of them would be drawn in the same frame.
 	return prop
+
+
+## Godot switches the processing on when the node enters the tree, so it can only be switched off here.
+func _ready() -> void:
+	set_process(kind in ANIMATED)
 
 
 func is_tall() -> bool:
@@ -68,7 +77,7 @@ func gives_way() -> bool:
 func _process(delta: float) -> void:
 	_time += delta
 	_tick += delta
-	if _tick > 0.15:
+	if _tick > 0.15 and sight.has_point(position):
 		_tick = 0.0
 		queue_redraw()
 
@@ -77,12 +86,31 @@ func _same_kind(offset: Vector2i) -> bool:
 	return map.tile(cell + offset).get("prop", "") == kind
 
 
+## True if the side that faces this way on the map cannot be seen.
+func _hidden(side: Vector2i) -> bool:
+	return HexGrid.to_pixel(Vector2(side)).y < 0.0
+
+
 func _draw() -> void:
+	var started: int = PerfProbe.begin()
+	_draw_all()
+	PerfProbe.end("props", started)
+
+
+func _draw_all() -> void:
 	var tone: float = Painter.noise(cell)
 	var base: Vector2 = Vector2.ZERO
 	if flat and is_wall():
 		_draw_stump(tone)
 		return
+	Painter.mirrored = kind in TURNING and HexGrid.turn % 2 == 1 and not object.get("sleeping", false)
+	if Painter.mirrored:
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2(-1, 1))
+	_draw_kind(tone, base)
+	Painter.mirrored = false
+
+
+func _draw_kind(tone: float, base: Vector2) -> void:
 	match kind:
 		"wall": _draw_wall(tone)
 		"timber": _draw_timber(tone)
@@ -103,6 +131,10 @@ func _draw() -> void:
 		"barrel": _draw_barrel(tone)
 		"table", "desk", "counter": _draw_table()
 		"chair":
+			if not _hidden(Vector2i(-1, 0)):
+				Painter.box(self, base + Vector2(0, 2), Vector2(0.4, 0.4), 8, Color(0.40, 0.29, 0.18))
+				Painter.box(self, base + Vector2(4, 5), Vector2(0.4, 0.1), 19, Color(0.37, 0.26, 0.16))
+				return
 			Painter.box(self, base + Vector2(0, 2), Vector2(0.4, 0.4), 8, Color(0.40, 0.29, 0.18))
 			Painter.box(self, base + Vector2(-4, -1), Vector2(0.4, 0.1), 19, Color(0.37, 0.26, 0.16))
 		"tree": _draw_tree(tone)
@@ -124,7 +156,7 @@ func _draw() -> void:
 				Painter.box(self, base + Vector2(0, 2 - i * 5.0), Vector2(1.0, 0.8 - i * 0.15), 5, Color(0.50, 0.44, 0.31).darkened(i * 0.05))
 		"pew":
 			Painter.box(self, base + Vector2(0, 2), Vector2(1.0, 0.5), 9, Color(0.34, 0.22, 0.13))
-			Painter.box(self, base + Vector2(4, -3), Vector2(1.0, 0.12), 20, Color(0.30, 0.19, 0.11))
+			Painter.box(self, base + (Vector2(4, -3) if _hidden(Vector2i(0, -1)) else Vector2(-4, 5)), Vector2(1.0, 0.12), 20, Color(0.30, 0.19, 0.11))
 		"litter":
 			for i: int in 9:
 				var leaf: Vector2 = Vector2(Painter.noise(cell, i) * 24 - 12, Painter.noise(cell, i + 20) * 12 - 6)
@@ -132,6 +164,8 @@ func _draw() -> void:
 		"candles": _draw_candles()
 		"vending":
 			Painter.box(self, base, Vector2(0.9, 0.8), 40, Color(0.55, 0.18, 0.14))
+			if _hidden(Vector2i(0, 1)):
+				return
 			Painter.panel(self, base, true, 0.15, 0.7, 14, 34, Color(0.75, 0.70, 0.45))
 			Painter.panel(self, base, true, 0.15, 0.85, 4, 9, Color(0.10, 0.08, 0.08))
 		"fountain":
@@ -142,12 +176,14 @@ func _draw() -> void:
 		"bed":
 			Painter.box(self, base, Vector2(0.8, 1.2), 7, Color(0.33, 0.25, 0.17))
 			Painter.box(self, base + Vector2(0, -7), Vector2(0.72, 1.1), 3, Color(0.45, 0.47, 0.40))
-			Painter.box(self, base + Vector2(6, -14), Vector2(0.6, 0.3), 2, Color(0.72, 0.70, 0.62))
+			Painter.box(self, base + (Vector2(6, -14) if _hidden(Vector2i(0, -1)) or object.get("sleeping", false) else Vector2(-6, -5)), Vector2(0.6, 0.3), 2, Color(0.72, 0.70, 0.62))
 			if object.get("sleeping", false):
 				_draw_sleeper(tone)
 		"door", "gate": _draw_door()
 		"locker":
 			Painter.box(self, base, Vector2(0.7, 0.8), 38, Color(0.33, 0.40, 0.38))
+			if _hidden(Vector2i(0, 1)):
+				return
 			Painter.panel(self, base, true, 0.47, 0.51, 4, 35, Color(0.12, 0.14, 0.14))
 			Painter.panel(self, base, true, 0.2, 0.4, 26, 31, Color(0.22, 0.27, 0.26))
 		"board":
@@ -296,7 +332,7 @@ func _depth() -> int:
 
 
 func _open_side(on_left: bool) -> bool:
-	return not map.tile(cell + (Vector2i(0, 1) if on_left else Vector2i(1, 0))).get("opaque", false)
+	return not map.tile(cell + HexGrid.seen_as(Vector2i(0, 1) if on_left else Vector2i(1, 0))).get("opaque", false)
 
 
 ## Town house: shop windows below, two rows of windows above, a tiled roof in steps.
@@ -314,13 +350,14 @@ func _draw_house(tone: float) -> void:
 			Painter.box(self, Vector2(0, -HOUSE_HEIGHT - depth * ROOF_STEP), Vector2(0.4, 0.4), 16, Color(0.36, 0.22, 0.17))
 		return
 	Painter.box(self, Vector2.ZERO, Vector2.ONE, HOUSE_HEIGHT, plaster.darkened(tone * 0.07))
+	var spot: Vector2i = Vector2i(HexGrid.turned(Vector2(cell), HexGrid.turn))
 	for side: int in 2:
 		var on_left: bool = side == 0
 		if not _open_side(on_left):
 			continue
 		var shade: float = 0.0 if on_left else 0.3
 		var trim: Color = plaster.darkened(0.45 + shade * 0.5)
-		var along: int = cell.x if on_left else cell.y
+		var along: int = spot.x if on_left else spot.y
 		draw_line(Painter.face(Vector2.ZERO, on_left, 0, 27), Painter.face(Vector2.ZERO, on_left, 1, 27), trim, 2.0)
 		draw_line(Painter.face(Vector2.ZERO, on_left, 0, HOUSE_HEIGHT - 2), Painter.face(Vector2.ZERO, on_left, 1, HOUSE_HEIGHT - 2), roof.darkened(shade), 3.0)
 		for floor_height: float in [33.0, 54.0]:
@@ -337,7 +374,7 @@ func _draw_house(tone: float) -> void:
 		if along % 3 != 0:
 			Painter.panel(self, Vector2.ZERO, on_left, 0.06, 0.94, 4, 21, Color(0.10, 0.12, 0.13))
 			draw_line(Painter.face(Vector2.ZERO, on_left, 0.2, 7), Painter.face(Vector2.ZERO, on_left, 0.6, 18), Color(0.30, 0.35, 0.36), 1.0)
-			var awning: Color = (Color(0.55, 0.20, 0.16) if along % 4 < 2 else Color(0.68, 0.60, 0.42)).darkened(shade)
+			var awning: Color = (Color(0.55, 0.20, 0.16) if posmod(along, 4) < 2 else Color(0.68, 0.60, 0.42)).darkened(shade)
 			Painter.panel(self, Vector2.ZERO, on_left, 0.0, 1.0, 21, 26, awning)
 		if tone > 0.7:
 			Painter.panel(self, Vector2.ZERO, on_left, 0.1, 0.45, 26, 31, Color(0.46, 0.27, 0.20).darkened(shade))
@@ -464,6 +501,8 @@ func _draw_lamp() -> void:
 
 func _draw_shelf(tone: float) -> void:
 	Painter.box(self, Vector2.ZERO, Vector2.ONE, 44, Color(0.33, 0.23, 0.14))
+	if _hidden(Vector2i(0, 1)):
+		return
 	for row: int in 3:
 		var h: float = 4.0 + row * 13.0
 		Painter.panel(self, Vector2.ZERO, true, 0.06, 0.94, h, h + 11, Color(0.10, 0.07, 0.05))
@@ -520,6 +559,8 @@ func _draw_mast() -> void:
 
 func _draw_server() -> void:
 	Painter.box(self, Vector2.ZERO, Vector2(1.0, 0.95), 46, Color(0.19, 0.22, 0.25))
+	if _hidden(Vector2i(0, 1)):
+		return
 	for row: int in 5:
 		var h: float = 5.0 + row * 8.0
 		Painter.panel(self, Vector2.ZERO, true, 0.1, 0.9, h, h + 5, Color(0.08, 0.10, 0.12))
@@ -541,7 +582,8 @@ func _draw_door() -> void:
 	var open: bool = object.get("open", false)
 	var iron: bool = kind == "gate" or object.has("lock")
 	var color: Color = Color(0.32, 0.35, 0.36) if iron else Color(0.42, 0.28, 0.15)
-	var along_x: bool = map.tile(cell + Vector2i(1, 0)).get("opaque", false) or map.tile(cell + Vector2i(-1, 0)).get("opaque", false)
+	var aside: Vector2i = HexGrid.seen_as(Vector2i(1, 0))
+	var along_x: bool = map.tile(cell + aside).get("opaque", false) or map.tile(cell - aside).get("opaque", false)
 	var size: Vector2 = Vector2(1.0, 0.18) if along_x else Vector2(0.18, 1.0)
 	if open:
 		var shift: Vector2 = Vector2(-7, -5) if along_x else Vector2(7, -5)

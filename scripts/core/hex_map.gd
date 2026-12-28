@@ -146,9 +146,11 @@ func exit_at(cell: Vector2i) -> Dictionary:
 func path(from: Vector2i, to: Vector2i, occupied: Array[Vector2i]) -> Array[Vector2i]:
 	if blocked(to) or to in occupied:
 		return []
+	var started: int = PerfProbe.begin()
 	_occupy(occupied, from, true)
 	var out: Array[Vector2i] = _query(from, to)
 	_occupy(occupied, from, false)
+	PerfProbe.end("path", started)
 	return out
 
 
@@ -157,6 +159,7 @@ func path_beside(from: Vector2i, to: Vector2i, occupied: Array[Vector2i]) -> Arr
 	var best: Array[Vector2i] = []
 	if HexGrid.distance(from, to) <= 1:
 		return best
+	var started: int = PerfProbe.begin()
 	_occupy(occupied, from, true)
 	for cell: Vector2i in HexGrid.neighbors(to):
 		if blocked(cell) or cell in occupied:
@@ -165,6 +168,7 @@ func path_beside(from: Vector2i, to: Vector2i, occupied: Array[Vector2i]) -> Arr
 		if not candidate.is_empty() and (best.is_empty() or candidate.size() < best.size()):
 			best = candidate
 	_occupy(occupied, from, false)
+	PerfProbe.end("path", started)
 	return best
 
 

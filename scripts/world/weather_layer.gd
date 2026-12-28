@@ -73,6 +73,12 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
+	var started: int = PerfProbe.begin()
+	_draw_all()
+	PerfProbe.end("weather", started)
+
+
+func _draw_all() -> void:
 	var camera: Camera2D = get_viewport().get_camera_2d()
 	if camera == null:
 		return

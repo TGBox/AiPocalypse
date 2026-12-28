@@ -18,7 +18,12 @@ const NAMED_VICTIM_KARMA: int = -5
 const VICTIM_STANDING: int = -12
 ## Killing these is no loss to anybody.
 const OUTLAWS: Array[String] = ["blaese", "rosi", "eberhard"]
-const EDGE: float = 5.0
+const EDGE: float = 12.0
+const SCROLL_SPEED: float = 760.0
+## A held right mouse button moves the map after this distance. Less than that is a plain right click.
+const GRAB_DISTANCE: float = 6.0
+## Way of the mouse with the middle button held that turns the camera by a quarter.
+const TURN_DRAG: float = 110.0
 const EARSHOT: int = 12
 const TALK_PAUSE: float = 3.0
 const RUMOR_CHANCE: float = 0.4
@@ -46,6 +51,7 @@ var combat_hud: CombatHud = null
 var level_notice: LevelNotice = LevelNotice.new()
 var chapter_card: ChapterCard = ChapterCard.new()
 var tracker: QuestTracker = null
+var compass: Compass = Compass.new()
 ## The backpack next to the picture. Only visible on wide screens.
 var side_pack: SidePack = SidePack.new()
 
@@ -56,6 +62,11 @@ var _speaker_look: Dictionary = {}
 var _dialog_object: Dictionary = {}
 var _redirect: Vector2i = Vector2i(-1, -1)
 var _hover: Vector2i = Vector2i(-1, -1)
+var _dragged: float = 0.0
+var _grabbed: bool = false
+var _grab_length: float = 0.0
+## The next attack asks for a body part, whatever the kind of attack is.
+var _aim_once: bool = false
 var _city: TravelMap = null
 var _city_target: String = ""
 var _watched: int = -1
@@ -79,12 +90,17 @@ var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 
 func _ready() -> void:
+	PerfProbe.source = _describe_for_log
 	_rng.randomize()
 	floats = FloatLayer.new(view)
 	view.add_sibling(floats)
 	combat_hud = CombatHud.new(view)
 	combat_hud.focused.connect(func(unit: Unit) -> void: view.center_on(Vector2(unit.cell)))
 	floats.add_sibling(combat_hud)
+	combat_hud.aimed.connect(_aim_at)
+	combat_hud.add_sibling(compass)
+	compass.turned.connect(_turn_camera)
+	compass.home_requested.connect(_on_action.bind("center"))
 	combat_hud.add_sibling(level_notice)
 	combat_hud.add_sibling(chapter_card)
 	tracker = QuestTracker.new(view)
@@ -102,10 +118,28 @@ func _ready() -> void:
 	_arrange()
 
 
+func _exit_tree() -> void:
+	if PerfProbe.source.get_object() == self:
+		PerfProbe.source = Callable()
+
+
+## What the recording of the performance wants to know about the moment.
+func _describe_for_log() -> Dictionary:
+	if state == null or map == null or hero == null:
+		return {}
+	var moods: Dictionary = {Mode.EXPLORE: "Erkunden", Mode.WALKING: "Laufen", Mode.WINDOW: "Fenster offen", Mode.CITY: "Stadtplan"}
+	return {
+		"ort": str(map.def["name"]), "lage": "Kampf" if battle != null else str(moods.get(mode, "Beschäftigt")),
+		"figuren": units.size(), "gegner": battle.enemies_of(hero).size() if battle != null else 0,
+		"spielzeit": state.clock_text(), "wetter": Atmosphere.weather(state), "drehung": HexGrid.turn, "waende_flach": int(view.flat),
+		"stufe": state.level(), "leben": hero.hp, "erfahrung": int(state.hero["xp"]), "feld_x": hero.cell.x, "feld_y": hero.cell.y,
+	}
+
+
 ## A wide window has room for the backpack on the right. Everything else stays left of it.
 func _arrange() -> void:
 	var side: float = WideLayout.side_width(size.x)
-	for part: Control in [view, bar, windows, dialog_panel, floats, combat_hud, level_notice, chapter_card, tracker]:
+	for part: Control in [view, bar, windows, dialog_panel, floats, combat_hud, level_notice, chapter_card, tracker, compass]:
 		part.offset_right = -side
 	side_pack.visible = side > 0.0
 	side_pack.position = Vector2(size.x - side, 0)
@@ -117,7 +151,7 @@ func begin(new_state: GameState) -> void:
 	state = new_state
 	side_pack.show_state(state)
 	enter_map(state.map_id, state.cell)
-	say("Alt zeigt alles, was sich anfassen lässt, und legt die Wände flach. Rechtsklick zeigt, wie. F1 erklärt den Rest.", UiKit.AMBER)
+	say("Alt zeigt alles, was sich anfassen lässt, und legt die Wände flach. Rechtsklick zeigt, wie. Rechts halten und ziehen verschiebt die Karte. F1 erklärt den Rest.", UiKit.AMBER)
 
 
 func say(text: String, color: Color = UiKit.GREEN) -> void:
@@ -152,6 +186,7 @@ func enter_map(map_id: String, cell: Vector2i) -> void:
 	floats.clear()
 	bar.show()
 	mode = Mode.EXPLORE
+	PerfProbe.mark("Ort", str(map.def["name"]))
 	say(str(map.def["name"]) + ".", UiKit.AMBER)
 	refresh()
 	if map_id == GameState.START_MAP and state.flags.has("finale"):
@@ -288,6 +323,7 @@ func in_encounter() -> bool:
 ## Opens one of the plans: "city" or "region".
 func open_plan(plan: String) -> void:
 	mode = Mode.CITY
+	PerfProbe.mark("Reise", "Stadtplan" if plan == "city" else "Umland")
 	floats.clear()
 	floats.hint = ""
 	bar.hide()
@@ -412,6 +448,7 @@ func rest(hours: int) -> void:
 	_store_party()
 	advance_time(hours * 60)
 	state.heal(ceili(state.max_hp() * minf(1.0, hours / 8.0)))
+	PerfProbe.mark("Rast", "%d Stunden" % hours)
 	if hours >= HEALING_REST:
 		state.injuries.clear()
 	for id: String in state.companions:
@@ -427,6 +464,12 @@ func rest(hours: int) -> void:
 # --- Every frame --------------------------------------------------------------
 
 func refresh() -> void:
+	var started: int = PerfProbe.begin()
+	_refresh_all()
+	PerfProbe.end("refresh", started)
+
+
+func _refresh_all() -> void:
 	if hero == null or state == null:
 		return
 	_tuck_in()
@@ -509,6 +552,7 @@ func _process(delta: float) -> void:
 		return
 	floats.names = Input.is_key_pressed(KEY_ALT)
 	_scroll(delta)
+	compass.show_home(view.wandering and not view.shows(hero.cell))
 	_update_hover()
 	if mode in [Mode.EXPLORE, Mode.WALKING]:
 		_continue_talk(delta)
@@ -532,10 +576,16 @@ func _scroll(delta: float) -> void:
 		elif mouse.y > size.y - EDGE:
 			direction.y += 1.0
 	if not direction.is_zero_approx():
-		view.scroll(direction * 620.0 * delta)
+		view.scroll(direction * SCROLL_SPEED * (2.0 if Input.is_key_pressed(KEY_SHIFT) else 1.0) * delta)
 
 
 func _update_hover() -> void:
+	var started: int = PerfProbe.begin()
+	_find_hover()
+	PerfProbe.end("hover", started)
+
+
+func _find_hover() -> void:
 	var mouse: Vector2 = view.get_local_mouse_position()
 	if not Rect2(Vector2.ZERO, view.size).has_point(mouse):
 		floats.hint = ""
@@ -604,6 +654,12 @@ func _condition(unit: Unit) -> String:
 
 ## People mumble and wander. Hostile ones look out for the hero.
 func _idle() -> void:
+	var started: int = PerfProbe.begin()
+	_keep_busy()
+	PerfProbe.end("idle", started)
+
+
+func _keep_busy() -> void:
 	if _look_for_trouble():
 		return
 	if _talk.is_empty() and _rng.randf() < 0.12:
@@ -702,7 +758,23 @@ func _unhandled_input(event: InputEvent) -> void:
 		if event.button_index == MOUSE_BUTTON_LEFT:
 			click(cell, event.double_click or event.shift_pressed)
 		elif event.button_index == MOUSE_BUTTON_RIGHT:
-			_right_click(cell, event.position)
+			_grabbed = true
+			_grab_length = 0.0
+		elif event.button_index == MOUSE_BUTTON_MIDDLE:
+			_dragged = 0.0
+	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT:
+		if _grabbed and _grab_length < GRAB_DISTANCE:
+			_right_click(view.pick(event.position), event.position)
+		_grabbed = false
+	elif event is InputEventMouseMotion and _grabbed and event.button_mask & MOUSE_BUTTON_MASK_RIGHT:
+		_grab_length += event.relative.length()
+		if _grab_length >= GRAB_DISTANCE:
+			view.scroll(-event.relative)
+	elif event is InputEventMouseMotion and event.button_mask & MOUSE_BUTTON_MASK_MIDDLE:
+		_dragged += event.relative.x
+		if absf(_dragged) > TURN_DRAG:
+			_turn_camera(signi(int(_dragged)))
+			_dragged = 0.0
 	elif event is InputEventKey and event.pressed and not event.echo:
 		_key((event as InputEventKey).keycode)
 
@@ -711,11 +783,24 @@ func _key(code: Key) -> void:
 	var actions: Dictionary = {
 		KEY_I: "inventory", KEY_C: "character", KEY_R: "registry", KEY_M: "quests", KEY_S: "sneak", KEY_A: "combat",
 		KEY_ESCAPE: "menu", KEY_SPACE: "weapon", KEY_F: "mode", KEY_Q: "swap", KEY_L: "reload",
-		KEY_ENTER: "end_turn", KEY_KP_ENTER: "end_turn", KEY_F6: "quicksave", KEY_F7: "quickload", KEY_HOME: "center",
-		KEY_TAB: "next_enemy", KEY_F1: "help", KEY_T: "track", KEY_W: "walls",
+		KEY_ENTER: "end_turn", KEY_KP_ENTER: "end_turn", KEY_F6: "quicksave", KEY_F7: "quickload", KEY_HOME: "center", KEY_H: "center",
+		KEY_TAB: "next_enemy", KEY_F1: "help", KEY_T: "track", KEY_W: "walls", KEY_V: "aim",
+		KEY_Y: "turn_left", KEY_X: "turn_right",
 	}
 	if actions.has(code):
 		_on_action(actions[code])
+
+
+## Looks at everything from another side. Possible at any time, even while somebody walks.
+func _turn_camera(quarters: int) -> void:
+	if state == null or mode in [Mode.CITY, Mode.WINDOW]:
+		return
+	view.rotate_view(quarters)
+	PerfProbe.mark("Kamera", "gedreht")
+	view.route.clear()
+	_hover = Vector2i(-1, -1)
+	compass.queue_redraw()
+	AudioManager.play("click")
 
 
 func click(cell: Vector2i, run: bool = false) -> void:
@@ -731,6 +816,7 @@ func click(cell: Vector2i, run: bool = false) -> void:
 func _right_click(cell: Vector2i, at: Vector2) -> void:
 	if armed:
 		armed = false
+		_aim_once = false
 		refresh()
 		return
 	if not mode in [Mode.EXPLORE, Mode.COMBAT]:
@@ -749,6 +835,7 @@ func _right_click(cell: Vector2i, at: Vector2) -> void:
 				actions.append({"id": "use", "text": "Reden"})
 			if unit.side != Unit.Team.PARTY:
 				actions.append({"id": "attack", "text": "Angreifen"})
+				actions.append({"id": "aim", "text": "Körperteil anvisieren"})
 			elif _is_companion(unit):
 				actions.append_array(_companion_actions(unit))
 	elif not object.is_empty():
@@ -781,6 +868,10 @@ func _menu_action(id: String, cell: Vector2i) -> void:
 				_attack_from_peace(unit)
 			else:
 				_combat_attack(unit)
+		"aim":
+			if battle == null:
+				start_battle(unit.group, hero)
+			_aim_at(unit)
 		"treat":
 			_treat(unit)
 		"order":
@@ -883,6 +974,7 @@ func walk(route: Array[Vector2i], run: bool) -> bool:
 		say("Du trägst zu viel. Deine Knie schreiben schon ihr Testament.", UiKit.RED)
 		run = false
 	mode = Mode.WALKING
+	view.wandering = false
 	var duration: float = RUN_TIME if run and not sneaking else WALK_TIME
 	for cell: Vector2i in route:
 		if cell in occupied():
@@ -890,7 +982,8 @@ func walk(route: Array[Vector2i], run: bool) -> bool:
 		_open_if_door(cell)
 		await _glide(hero, cell, duration)
 		state.cell = hero.cell
-		view.center_on(Vector2(hero.cell))
+		if not view.wandering: # Whoever looks around while walking keeps the view.
+			view.center_on(Vector2(hero.cell))
 		_companions_follow()
 		_cells += 1
 		if _cells % CELLS_PER_MINUTE == 0:
@@ -937,7 +1030,7 @@ func _glide(unit: Unit, cell: Vector2i, duration: float) -> void:
 	unit_view.walking = true
 	_play_step(unit, duration)
 	var tween: Tween = unit_view.create_tween()
-	tween.tween_property(unit_view, "position", HexGrid.to_pixel(Vector2(cell)), duration)
+	tween.tween_property(unit_view, "ground", Vector2(cell), duration)
 	if unit.is_hero:
 		tween.parallel().tween_callback(view.reveal_around.bind(unit)).set_delay(duration * 0.5)
 	await tween.finished
@@ -1045,6 +1138,7 @@ func _search_body(unit: Unit) -> void:
 func open_window(window: GameWindow) -> void:
 	var before: Mode = mode
 	mode = Mode.WINDOW
+	PerfProbe.mark("Fenster", window.window_name)
 	floats.hint = ""
 	window.theme = theme
 	window.closed.connect(func() -> void:
@@ -1066,6 +1160,9 @@ func _state_changed() -> void:
 
 
 func _on_action(action: String) -> void:
+	if action in ["turn_left", "turn_right"]:
+		_turn_camera(-1 if action == "turn_left" else 1)
+		return
 	if not mode in [Mode.EXPLORE, Mode.COMBAT]:
 		return
 	if battle != null:
@@ -1107,6 +1204,8 @@ func _on_action(action: String) -> void:
 			refresh()
 		"mode":
 			_next_attack_mode()
+		"aim":
+			_aim_at(null)
 		"swap":
 			_swap_weapons()
 		"reload":
@@ -1227,6 +1326,7 @@ func _reload() -> void:
 func start_dialog(id: String, speaker: String, look: Dictionary, object: Dictionary) -> void:
 	state.store_hero_unit(hero)
 	_dialog = Content.dialog(id)
+	PerfProbe.mark("Gespräch", speaker)
 	state.learn("p_" + id)
 	_speaker = speaker
 	_speaker_look = look
@@ -1372,8 +1472,11 @@ func _gain(effect: String) -> void:
 	say(message, UiKit.AMBER if effect.begins_with("quest") else UiKit.GREEN)
 	if message != "" and effect.get_slice(":", 0) in ["quest", "lore", "rep"]:
 		tracker.tell(message)
+	if message != "":
+		PerfProbe.mark("Fortschritt", message)
 	_hear_opinions(effect)
 	if state.level() > before:
+		PerfProbe.mark("Stufe", str(state.level()))
 		AudioManager.play("level")
 		say("Neue Stufe! Klick oben rechts oder drück C.", UiKit.AMBER)
 	_state_changed()
@@ -1461,9 +1564,13 @@ func start_battle(group: String, first: Unit) -> void:
 	battle.difficulty = state.difficulty
 	_apply_sky_to_battle()
 	battle.start(first if first != null else hero)
+	PerfProbe.mark("Kampf", "beginnt, %d Gegner" % battle.enemies_of(hero).size())
 	armed = false
 	AudioManager.play("alarm")
 	say(_texts["combat"]["start"], UiKit.RED)
+	if not state.flags.has("zielhilfe"):
+		state.flags["zielhilfe"] = true
+		say("Mit V suchst du dir den Körperteil aus. Kopf, Beine, was dir gerade fehlt.", UiKit.AMBER)
 	_next_turn()
 
 
@@ -1523,16 +1630,50 @@ func _escape(zone: Dictionary) -> void:
 
 
 func _combat_attack(target: Unit) -> void:
-	if attack_mode == "aimed":
+	if attack_mode == "aimed" or _aim_once:
+		_aim_once = false
 		var reason: String = battle.why_not(hero, target, "torso")
 		if reason != "":
 			say(reason + ".")
 			return
-		var window: TargetWindow = TargetWindow.new(battle, hero, target)
-		window.part_chosen.connect(func(part: String) -> void: _hero_strike(target, part, false))
-		open_window(window)
+		_aim_at(target)
 		return
 	_hero_strike(target, "", attack_mode == "burst")
+
+
+## Opens the figure with the body parts. Without a target it takes the one below the mouse or the easiest one.
+func _aim_at(target: Unit) -> void:
+	if battle == null:
+		if mode == Mode.EXPLORE:
+			armed = true
+			_aim_once = true
+			say("Klick jemanden an, dem etwas fehlen soll. Danach suchst du aus, was.", UiKit.AMBER)
+			refresh()
+		return
+	if mode != Mode.COMBAT:
+		return
+	var targets: Array[Unit] = battle.enemies_of(hero)
+	if target == null:
+		var below: Unit = unit_at(_hover)
+		target = below if below in targets else _easiest(targets)
+	if target == null:
+		return
+	if not target in targets:
+		targets.push_front(target)
+	var window: TargetWindow = TargetWindow.new(battle, hero, targets, target)
+	window.part_chosen.connect(func(unit: Unit, part: String) -> void: _hero_strike(unit, part, false))
+	open_window(window)
+
+
+func _easiest(targets: Array[Unit]) -> Unit:
+	var best: Unit = null
+	var highest: int = -1
+	for unit: Unit in targets:
+		var chance: int = battle.chance(hero, unit, "torso") if battle.why_not(hero, unit, "torso") == "" else 0
+		if chance > highest:
+			highest = chance
+			best = unit
+	return best
 
 
 func _hero_strike(target: Unit, part: String, burst: bool) -> void:
@@ -1633,7 +1774,9 @@ func _computer_turn(unit: Unit) -> void:
 	for i: int in 24:
 		if battle.finished() or not unit.alive():
 			return
+		var started: int = PerfProbe.begin()
 		var next: Dictionary = battle.decide(unit)
+		PerfProbe.end("decide", started)
 		match next["do"]:
 			"move":
 				var target: Vector2i = next["to"]
@@ -1659,6 +1802,7 @@ func _strike(attacker: Unit, target: Unit, part: String, burst: bool) -> void:
 	var result: Dictionary = battle.attack(attacker, target, part, burst)
 	if result.is_empty():
 		return
+	PerfProbe.mark("Angriff", "%s auf %s%s: Chance %d %%, %d von %d getroffen, Schaden %d%s" % [attacker.name, target.name, "" if part == "" else ", " + str(Rules.BODY_PARTS[part]["person"]), int(result["chance"]), int(result["hits"]), int(result["shots"]), int(result["damage"]), ", kritisch" if result["critical"] else ""])
 	var attacker_view: UnitView = view.view_of(attacker)
 	var target_view: UnitView = view.view_of(target)
 	var shots: int = int(result["shots"])
@@ -1782,11 +1926,13 @@ func _blow_up(center: Unit, killer: Unit) -> void:
 
 func _finish_battle() -> void:
 	var fought: Battle = battle
+	PerfProbe.mark("Kampf", "vorbei nach %d Runden, noch %d Leben" % [fought.round_number, maxi(0, hero.hp)])
 	battle = null
 	armed = false
 	if not hero.alive():
 		var lines: Array = _texts["death"]["texts"]
 		await _pause(1.2)
+		PerfProbe.mark("Tod", str(map.def["name"]))
 		died.emit(_texts["death"]["title"], lines[_rng.randi_range(0, lines.size() - 1)])
 		return
 	var reward: int = 0

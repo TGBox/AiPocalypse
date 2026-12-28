@@ -14,13 +14,19 @@ var selected: bool = false
 ## True if the last hit was more than the body could hold together.
 var torn: bool = false
 
+## Spot on the map in cells, between two of them while walking. The picture follows, also when the camera turns.
+var ground: Vector2 = Vector2.ZERO:
+	set(value):
+		ground = value
+		position = HexGrid.to_pixel(ground)
+
 var _time: float = 0.0
 
 
 static func create(for_unit: Unit) -> UnitView:
 	var view: UnitView = UnitView.new()
 	view.unit = for_unit
-	view.position = HexGrid.to_pixel(Vector2(for_unit.cell))
+	view.ground = Vector2(for_unit.cell)
 	view._time = Painter.noise(for_unit.cell) * 10.0
 	view.fallen = 0.0 if for_unit.alive() else 1.0
 	view._update_depth()
@@ -34,7 +40,8 @@ func _process(delta: float) -> void:
 	if not unit.alive() and fallen < 1.0:
 		fallen = minf(1.0, fallen + delta * (1.6 if torn else 3.0))
 		_update_depth()
-	queue_redraw()
+	if Prop.sight.has_point(position) or not get_viewport() is SubViewport:
+		queue_redraw()
 
 
 func _update_depth() -> void:
@@ -57,12 +64,17 @@ func look_color(key: String, fallback: String) -> Color:
 
 
 func _draw() -> void:
+	var started: int = PerfProbe.begin()
+	_draw_all()
+	PerfProbe.end("figures", started)
+
+
+func _draw_all() -> void:
 	if unit == null:
 		return
 	if selected and unit.alive():
-		var ring: PackedVector2Array = PackedVector2Array()
-		for corner: Vector2 in [Vector2(0, -8), Vector2(16, -4), Vector2(16, 4), Vector2(0, 8), Vector2(-16, 4), Vector2(-16, -4), Vector2(0, -8)]:
-			ring.append(corner)
+		var ring: PackedVector2Array = HexGrid.corners()
+		ring.append(ring[0])
 		draw_polyline(ring, Color(0.95, 0.75, 0.25), 1.0)
 	var kind: String = unit.look.get("kind", "person")
 	if fallen < 0.5:
@@ -91,7 +103,16 @@ func _draw() -> void:
 
 ## -1 when looking to the left of the screen, otherwise 1.
 func side() -> float:
-	return -1.0 if unit.facing in [1, 2, 3] else 1.0
+	return -1.0 if _gaze().x < 0.0 else 1.0
+
+
+## True if the figure turns its back to the camera.
+func from_behind() -> bool:
+	return _gaze().y < 0.0
+
+
+func _gaze() -> Vector2:
+	return HexGrid.to_pixel(Vector2(HexGrid.DIRECTIONS[unit.facing]))
 
 
 func _draw_remains(kind: String) -> void:

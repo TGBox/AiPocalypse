@@ -5,6 +5,8 @@ extends Control
 ## chance to hit, and arrows towards those outside the picture.
 
 signal focused(unit: Unit)
+## Somebody is to be hit in a certain spot. Without a unit the best target is meant.
+signal aimed(unit: Unit)
 
 const CHIP: Vector2 = Vector2(236, 46)
 const MARGIN: float = 26.0
@@ -14,6 +16,7 @@ var _column: VBoxContainer = UiKit.column(4)
 var _enemies: Array[Unit] = []
 var _hero_turn: bool = false
 var _active_name: String = ""
+var _aim: Button = UiKit.key_button("", "V", func() -> void: aimed.emit(null), "Zeigt die Trefferchance für Kopf, Rumpf, Arme, Weichteile und Beine")
 
 
 func _init(world_view: WorldView) -> void:
@@ -23,6 +26,12 @@ func _init(world_view: WorldView) -> void:
 	_column.position = Vector2(12, 12)
 	_column.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_column)
+	_aim.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	_aim.offset_left = -150
+	_aim.offset_right = 150
+	_aim.offset_top = 56
+	_aim.offset_bottom = 96
+	add_child(_aim)
 	hide()
 
 
@@ -36,7 +45,30 @@ func refresh(battle: Battle, hero: Unit, hero_turn: bool, burst: bool) -> void:
 	_enemies.sort_custom(func(a: Unit, b: Unit) -> bool: return HexGrid.distance(a.cell, hero.cell) < HexGrid.distance(b.cell, hero.cell))
 	UiKit.clear(_column)
 	for unit: Unit in _enemies.slice(0, 7):
-		_column.add_child(_chip(battle, hero, unit, hero_turn, burst))
+		var line: HBoxContainer = UiKit.row(3)
+		line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		line.add_child(_chip(battle, hero, unit, hero_turn, burst))
+		line.add_child(_aim_button(battle, hero, unit, hero_turn))
+		_column.add_child(line)
+	var cost: int = Battle.attack_cost(hero, "torso", false)
+	_aim.visible = hero_turn
+	_aim.text = "Körperteil anvisieren  %d AP" % cost
+	_aim.disabled = hero.ap < cost
+
+
+## Crosshair next to every opponent.
+func _aim_button(battle: Battle, hero: Unit, unit: Unit, hero_turn: bool) -> Button:
+	var reason: String = battle.why_not(hero, unit, "torso")
+	var button: Button = UiKit.button("", func() -> void: aimed.emit(unit), "Körperteil anvisieren (V)" if reason == "" else reason)
+	button.custom_minimum_size = Vector2(CHIP.y, CHIP.y)
+	button.disabled = not hero_turn or reason != ""
+	button.draw.connect(func() -> void:
+		var middle: Vector2 = button.size / 2.0
+		var color: Color = UiKit.METAL_LIGHT if button.disabled else UiKit.RED
+		button.draw_arc(middle, 11.0, 0.0, TAU, 24, color, 2.0)
+		for way: Vector2 in [Vector2.UP, Vector2.DOWN, Vector2.LEFT, Vector2.RIGHT]:
+			button.draw_line(middle + way * 5.0, middle + way * 16.0, color, 2.0))
+	return button
 
 
 func _chip(battle: Battle, hero: Unit, unit: Unit, hero_turn: bool, burst: bool) -> Button:

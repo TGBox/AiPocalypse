@@ -11,10 +11,12 @@ static func path(slot: int) -> String:
 
 
 static func write(slot: int, state: GameState) -> bool:
+	var started: int = PerfProbe.begin()
 	var file: FileAccess = FileAccess.open(path(slot), FileAccess.WRITE)
 	if file == null:
 		return false
 	file.store_string(JSON.stringify(state.to_dict()))
+	PerfProbe.end("save", started)
 	return file.get_error() == OK
 
 

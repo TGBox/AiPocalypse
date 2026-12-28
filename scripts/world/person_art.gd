@@ -22,7 +22,7 @@ static func draw(view: UnitView, time: float) -> void:
 	var step: float = sin(time * 9.0) if view.walking else 0.0
 	var breath: float = -absf(cos(time * 9.0)) * 1.2 if view.walking else sin(time * 1.7) * 0.5
 	var chest: Vector2 = Vector2(step * 0.4, breath)
-	var behind: bool = view.unit.facing in [3, 4]
+	var behind: bool = view.from_behind()
 	var armor: String = look.get("armor", "")
 	var robe: bool = look.get("robe", false) or armor == "robe"
 	var coat: Color = _coat(view, armor)

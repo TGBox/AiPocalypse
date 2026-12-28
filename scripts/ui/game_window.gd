@@ -6,9 +6,11 @@ extends Control
 signal closed
 
 var content: VBoxContainer = UiKit.column(10)
+var window_name: String = ""
 
 
-func _init(title: String, window_size: Vector2, closable: bool = true) -> void:
+func _init(window_title: String, window_size: Vector2, closable: bool = true) -> void:
+	window_name = window_title
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	var shade: ColorRect = ColorRect.new()
 	shade.color = Color(0, 0, 0, 0.6)
@@ -20,7 +22,7 @@ func _init(title: String, window_size: Vector2, closable: bool = true) -> void:
 	var column: VBoxContainer = UiKit.column(10)
 	frame.add_child(column)
 	var header: HBoxContainer = UiKit.row()
-	var caption: Label = UiKit.headline(title, 30)
+	var caption: Label = UiKit.headline(window_title, 30)
 	caption.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header.add_child(caption)
 	if closable:
