@@ -1,0 +1,88 @@
+{
+  "_start": [{"if": ["waerter_frei"], "to": "danach"}, {"if": [], "to": "start"}],
+  "start": {
+    "text": "Ein grüner Kasten auf Rädern trägt eine Schirmmütze. „Ein freilaufender Mensch!“, ruft er. „Weibchen oder Männchen? Egal, wir haben beides. Sind Sie aus einem anderen Zoo?“",
+    "do": ["flag:traf_waerter"],
+    "options": [
+      {"text": "Ich suche den Tierarzt.", "to": "tierarzt"},
+      {"text": "Hier sitzen Menschen im Gehege!", "to": "menschen"},
+      {"text": "Ich bin nur Besuch."}
+    ]
+  },
+  "menschen": {
+    "text": "„Menschenaffen, Gehege vier. Familie Affolter. In dritter Generation bei uns, sehr zutraulich.“ Er senkt die Stimme. „Alle anderen Menschen in Ulm hat man damals abgeholt. Meine nicht. Ich habe gesagt: Das sind Tiere, für Tiere hat keiner Ruhe bestellt. Seitdem füttere ich sie um vier.“",
+    "do": ["lore:gehege", "quest:gehege:active"],
+    "options": [
+      {"text": "Du hast sie gerettet.", "to": "gerettet"},
+      {"text": "Lass sie heraus.", "to": "heraus"},
+      {"text": "Ich suche den Tierarzt.", "to": "tierarzt"}
+    ]
+  },
+  "gerettet": {
+    "text": "„Ich habe sie artgerecht gehalten“, sagt er steif. An seinem Kasten geht eine rote Lampe an. Es ist wohl die, mit der er sich freut.",
+    "options": [
+      {"text": "Der Abholdienst ist weg. Sie könnten heraus.", "if": ["leitstelle_aus"], "to": "heraus"},
+      {"text": "Ich suche den Tierarzt.", "to": "tierarzt"}
+    ]
+  },
+  "heraus": {
+    "text": "„Aber draußen haben sie doch kein Rad!“, sagt der Wärter. „Und wer klatscht?“",
+    "options": [
+      {
+        "text": "Dann mach sie zu Wärtern. Du brauchst Personal.",
+        "skill": "office",
+        "min": 45,
+        "do": ["flag:gehege_leitung", "flag:waerter_frei", "quest:gehege:done", "karma:3", "xp:150"],
+        "to": "leitung"
+      },
+      {"text": "Ich frage sie selbst."}
+    ]
+  },
+  "leitung": {
+    "text": "Es rattert lange in dem Kasten. „Personal“, sagt er. „Mit Mützen?“ Mit Mützen. Eine Stunde später füttert Familie Affolter das Nashorngehege. Dort wohnt nur noch ein Rasenmäher, aber er freut sich. „Hier, der Schlüssel zur Tierarztstation“, sagt der Wärter. „Jetzt darf ich ihn ja aus der Hand geben. Ich habe Kollegen.“",
+    "do": ["item:tierarztschluessel:1"],
+    "options": [{"text": "Glückwunsch."}]
+  },
+  "tierarzt": {
+    "text": "„Die Station ist hinten bei den Krokodilen. Der Doktor ist nicht da. Er ist auch bei den Krokodilen.“ Er klimpert mit einem Schlüssel. „Aber Medizin gibt es nur für Tiere aus meinem Bestand.“",
+    "do": ["quest:vierzehnter:active"],
+    "options": [
+      {"text": "Dann nimm mich auf. Ich bin sehr selten.", "do": ["time:300"], "to": "bestand"},
+      {"text": "Ich bin die Vertretung vom Doktor.", "skill": "speech", "min": 50, "to": "vertretung"},
+      {"text": "Ich spende dir etwas für das Futter.", "price": 60, "to": "spende"},
+      {"text": "Dann breche ich dort ein."},
+      {"text": "Her mit dem Schlüssel, Blechbüchse.", "do": ["fight:waerter"]}
+    ]
+  },
+  "bestand": {
+    "text": "Du sitzt fünf Stunden in Gehege fünf. Auf dem Schild steht „Einzelgänger, brummt“. Zwei Tauben und ein Pinguin sehen dir zu. Um vier gibt es Nüsse. Einmal kratzt du dich, und es gibt Applaus. Es war einer der schöneren Tage in diesem Jahr.",
+    "do": ["item:tierarztschluessel:1", "flag:war_exponat", "xp:120", "heal:full", "karma:1"],
+    "options": [{"text": "Verbeugen und gehen."}]
+  },
+  "vertretung": {
+    "text": "„Endlich! Dann schauen Sie bitte gleich nach Roswitha. Sie hat seit dem letzten Doktor so ein Drücken.“ Er rollt sehr schnell rückwärts, nachdem er dir den Schlüssel gegeben hat.",
+    "do": ["item:tierarztschluessel:1", "xp:90"],
+    "options": [{"text": "Ich sehe nach ihr."}]
+  },
+  "spende": {
+    "text": "Er steckt die Bons in einen Schlitz und schreibt deinen Namen auf ein Schild. Es hängt ab jetzt am Pinguinbecken. „Patenschaft: Stefan.“ „So heißt er“, sagt der Wärter, „nicht Sie.“",
+    "do": ["item:tierarztschluessel:1", "karma:1"],
+    "options": [{"text": "Grüße an Stefan."}]
+  },
+  "danach": {
+    "text": "„Sehen Sie sich das an“, sagt der Wärter. „Kollegen! Der Jupp hat heute allein ein Gehege ausgemistet. Es war sein eigenes, aber trotzdem.“",
+    "options": [
+      {
+        "text": "Ich brauche den Schlüssel zum Tierarzt.",
+        "if": ["!item:tierarztschluessel", "!item:aufwachmittel", "!halm_wach"],
+        "do": ["item:tierarztschluessel:1"],
+        "to": "nimm"
+      },
+      {"text": "Schöne Mützen."}
+    ]
+  },
+  "nimm": {
+    "text": "„Nehmen Sie ihn. Und grüßen Sie den Doktor, falls noch etwas herausschaut.“",
+    "options": [{"text": "Mache ich."}]
+  }
+}

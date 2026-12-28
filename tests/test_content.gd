@@ -3,7 +3,7 @@ extends RefCounted
 ## Checks the data files against each other, so that a typo in a dialog
 ## does not wait for a player to find it.
 
-const WORLD_EFFECTS: Array[String] = ["say", "bark", "time", "rest", "fight", "trade", "join", "leave", "remove", "removeobj", "goto", "ending", "slides", "ambush"]
+const WORLD_EFFECTS: Array[String] = ["say", "bark", "time", "rest", "fight", "trade", "join", "leave", "remove", "removeobj", "goto", "ending", "slides", "ambush", "hint", "wave"]
 const STATE_EFFECTS: Array[String] = ["flag", "unflag", "xp", "item", "karma", "quest", "place", "heal", "hurt", "rewind", "skillup", "lore", "rep", "add", "water", "bond"]
 
 
@@ -150,7 +150,7 @@ func test_talks_happen_between_people_on_the_same_map() -> bool:
 
 
 func test_every_ending_has_its_slide() -> bool:
-	for ending: String in ["amt", "afa", "urlaub", "stecker", "gewalt", "stelle", "beschluss"]:
+	for ending: String in ["amt", "afa", "urlaub", "stecker", "gewalt", "stelle", "beschluss", "anruf"]:
 		var state: GameState = GameState.create(Content.load_file("heroes")["heroes"][0])
 		state.flags["ende_" + ending] = true
 		var known: bool = false
@@ -175,3 +175,29 @@ func test_every_person_wears_something_that_can_be_drawn() -> bool:
 				push_error("%s: unknown %s %s" % [id, key, look[key]])
 				return false
 	return true
+
+
+## A person who only appears later needs conditions the game can check.
+func test_conditions_of_people_can_be_checked() -> bool:
+	var state: GameState = GameState.create(Content.load_file("heroes")["heroes"][0])
+	for id: String in _ids("maps"):
+		for spec: Dictionary in Content.map(id).get("units", []):
+			if not spec.get("if", []) is Array:
+				return false
+			state.check_all(spec.get("if", []))
+	return true
+
+
+## Called enemies and helpers have to exist, and a dialog may only call waves of its own map.
+func test_waves_consist_of_known_units() -> bool:
+	var problems: PackedStringArray = PackedStringArray()
+	for id: String in _ids("maps"):
+		var waves: Dictionary = Content.map(id).get("waves", {})
+		for wave: String in waves:
+			var types: Array = (waves[wave]["units"] as Array).duplicate()
+			for help: Dictionary in waves[wave].get("friends", []):
+				types.append_array(help["units"])
+			for type: String in types:
+				if Content.unit(type).is_empty():
+					problems.append("%s/%s: %s" % [id, wave, type])
+	return _complain(problems)

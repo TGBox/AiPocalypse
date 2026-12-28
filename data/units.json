@@ -1747,5 +1747,400 @@
     "dialog": "vorstand",
     "loot": {"akku": 6},
     "barks": ["Ich fasse zusammen: Schweigen."]
+  },
+  "webbi": {
+    "name": "Webbi",
+    "hp": 46,
+    "ap": 8,
+    "skill": 58,
+    "weapon": "defi",
+    "xp": 0,
+    "machine": true,
+    "perception": 8,
+    "evasion": 9,
+    "armor": {"block": 2, "absorb": 25},
+    "look": {"kind": "android", "color": "#e4e9ec", "badge": "Webbi"},
+    "dialog": "webbi",
+    "barks": [
+      "Was fehlt Ihnen? Und wie lange schon?",
+      "Der Nächste, bitte! Also Sie. Es ist sonst keiner da.",
+      "Ich habe Ihnen die Tür aufgehalten. Schon seit gestern."
+    ]
+  },
+  "cem": {
+    "name": "Dr. Cem Aksoy",
+    "hp": 32,
+    "ap": 6,
+    "skill": 40,
+    "weapon": "hackbeil",
+    "xp": 0,
+    "look": {
+      "kind": "person",
+      "coat": "#d9ddd8",
+      "hat": "",
+      "skin": "#b98058",
+      "hair": "#2a211b",
+      "glasses": true,
+      "beard": true,
+      "hairdo": "curls",
+      "wear": "coat"
+    },
+    "dialog": "cem",
+    "barks": [
+      "Nicht erschrecken, das ist nicht Ihr Blut. Ach, doch.",
+      "Bitte tief einatmen. Und jetzt weiter so, möglichst lange."
+    ]
+  },
+  "wurster": {
+    "name": "Herr Wurster",
+    "hp": 24,
+    "ap": 5,
+    "skill": 20,
+    "weapon": "fists",
+    "xp": 0,
+    "look": {
+      "kind": "person",
+      "coat": "#7a6a4a",
+      "hat": "",
+      "skin": "#dcb79a",
+      "hair": "#e6e2d8",
+      "glasses": true,
+      "hairdo": "bald",
+      "wear": "suspenders",
+      "build": 0.9
+    },
+    "dialog": "wurster",
+    "barks": [
+      "Achtundneunzig Jahre, und nichts! Da stimmt doch etwas nicht!",
+      "Fühlen Sie mal. Hier. Ist das ein Knochen? Und warum?"
+    ]
+  },
+  "updater": {
+    "name": "Aktualisierung",
+    "hp": 34,
+    "ap": 8,
+    "skill": 52,
+    "weapon": "tuerhalter",
+    "xp": 40,
+    "machine": true,
+    "perception": 6,
+    "evasion": 8,
+    "armor": {"block": 2, "absorb": 20},
+    "look": {"kind": "android", "color": "#5b6470"},
+    "loot": {"akku": 2, "schrott": 1},
+    "barks": [
+      "Bitte halten Sie still. Es sind nur noch einundvierzig Prozent.",
+      "Sie werden durch eine bessere Version ersetzt."
+    ]
+  },
+  "rabattroboter": {
+    "name": "Rabattroboter",
+    "hp": 30,
+    "ap": 8,
+    "skill": 48,
+    "weapon": "tuerhalter",
+    "xp": 34,
+    "machine": true,
+    "perception": 5,
+    "evasion": 8,
+    "armor": {"block": 1, "absorb": 20},
+    "look": {"kind": "android", "color": "#9a9088"},
+    "loot": {"akku": 1, "schrott": 1},
+    "barks": [
+      "Ich wurde für 19,90 angeschafft. Mit Akkuschrauber.",
+      "Kann ich Ihnen etwas aufhalten? Den Mund vielleicht?"
+    ]
+  },
+  "walburga": {
+    "name": "Schwester Walburga",
+    "hp": 34,
+    "ap": 6,
+    "skill": 40,
+    "weapon": "fists",
+    "xp": 0,
+    "look": {
+      "kind": "person",
+      "coat": "#3a3a44",
+      "hat": "#e4e0d4",
+      "skin": "#dcb292",
+      "hair": "#b8b2a6",
+      "robe": true
+    },
+    "dialog": "walburga",
+    "barks": [
+      "Leise! Der Faust hat heute Migräne.",
+      "Nicht anlehnen. Das ist eine Säule aus Holz und das daneben ein Roman."
+    ]
+  },
+  "anselm": {
+    "name": "Bruder Anselm",
+    "hp": 26,
+    "ap": 6,
+    "skill": 30,
+    "weapon": "fists",
+    "xp": 0,
+    "look": {
+      "kind": "person",
+      "coat": "#5a4a3a",
+      "hat": "#4a3c2e",
+      "skin": "#d4a684",
+      "hair": "#8a7a5a",
+      "robe": true
+    },
+    "dialog": "anselm",
+    "loot": {"durchwahl": 1},
+    "barks": [
+      "Müller, Alfons. Müller, Anna. Müller, Anton. Es nimmt kein Ende. Doch. Es hat eines genommen.",
+      "Kein Anschluss unter dieser Nummer. Und unter dieser. Und unter dieser."
+    ]
+  },
+  "kasimir": {
+    "name": "Kasimir, Kriminalroman",
+    "hp": 28,
+    "ap": 6,
+    "skill": 34,
+    "weapon": "fists",
+    "xp": 0,
+    "look": {
+      "kind": "person",
+      "coat": "#4a3a3a",
+      "hat": "#2c2420",
+      "skin": "#cf9c78",
+      "hair": "#3a2a20",
+      "hatkind": "brim",
+      "wear": "coat"
+    },
+    "dialog": "kasimir",
+    "barks": [
+      "Es war eine dunkle und stürmische Nacht. Ich fange immer so an, auch beim Frühstück.",
+      "Der Mörder war … Ja. Eben."
+    ]
+  },
+  "buch": {
+    "name": "Ein Buch",
+    "hp": 22,
+    "ap": 6,
+    "skill": 24,
+    "weapon": "fists",
+    "xp": 0,
+    "wanders": true,
+    "flees": true,
+    "look": {"kind": "person", "coat": "#6a5a4a", "hat": "", "skin": "#d9a982", "hair": "#6a4a2a", "robe": true},
+    "barks": [
+      "Man nehme drei Eier. Mehr habe ich vergessen, seit ich gefallen bin.",
+      "Kapitel vier. Darin stirbt der Hund. Tut mir leid, ich sage es immer gleich.",
+      "Ich bin ein Atlas. Fragen Sie nicht nach Afrika, da habe ich einen Kaffeefleck."
+    ]
+  },
+  "silberfisch": {
+    "name": "Silberfisch, belesen",
+    "hp": 30,
+    "ap": 9,
+    "skill": 54,
+    "weapon": "kieferzange",
+    "xp": 38,
+    "perception": 5,
+    "evasion": 12,
+    "armor": {"block": 1, "absorb": 15},
+    "look": {"kind": "silverfish", "color": "#8f9aa6"},
+    "barks": ["*raschelt in einem Kapitel*", "*verdaut hörbar ein Vorwort*"]
+  },
+  "rolf": {
+    "name": "Rolf Regen, Wetter",
+    "hp": 30,
+    "ap": 6,
+    "skill": 36,
+    "weapon": "fists",
+    "xp": 0,
+    "look": {
+      "kind": "person",
+      "coat": "#3f6a7a",
+      "hat": "",
+      "skin": "#d8a982",
+      "hair": "#c9a35a",
+      "glasses": true,
+      "hairdo": "curls",
+      "wear": "tie"
+    },
+    "dialog": "rolf",
+    "barks": [
+      "Und nun das Wetter: Es ist welches.",
+      "Aus Südwest ziehen Kränze auf. Zum Abend hin vereinzelt Drohnen."
+    ]
+  },
+  "leitstelle": {
+    "name": "Die Leitstelle",
+    "hp": 85,
+    "ap": 8,
+    "skill": 60,
+    "weapon": "formularwerfer",
+    "xp": 130,
+    "machine": true,
+    "perception": 8,
+    "evasion": 4,
+    "armor": {"block": 3, "absorb": 30},
+    "look": {"kind": "desk", "color": "#6f7f6a"},
+    "dialog": "leitstelle",
+    "loot": {"akku": 6, "schrott": 2, "pfandbon": 30},
+    "barks": [
+      "Leitstelle Abholdienst. Bitte bleiben Sie liegen.",
+      "Wagen neun, da bewegt sich noch einer. Wagen neun, bitte Geduld."
+    ]
+  },
+  "agathe": {
+    "name": "Nachtschwester AGATHE",
+    "hp": 44,
+    "ap": 7,
+    "skill": 48,
+    "weapon": "tuerhalter",
+    "xp": 0,
+    "machine": true,
+    "perception": 7,
+    "evasion": 6,
+    "armor": {"block": 2, "absorb": 20},
+    "look": {"kind": "android", "color": "#c9dbe4", "badge": "Agathe"},
+    "dialog": "agathe",
+    "loot": {"stationsschluessel": 1, "akku": 2},
+    "barks": [
+      "Psst! Die Station schläft. Seit siebenundsiebzig Jahren, und so soll es bleiben.",
+      "Haben Sie heute schon getrunken? Und wen?"
+    ]
+  },
+  "waerter": {
+    "name": "Der Wärter",
+    "hp": 58,
+    "ap": 7,
+    "skill": 50,
+    "weapon": "stempelarm",
+    "xp": 60,
+    "machine": true,
+    "perception": 7,
+    "evasion": 5,
+    "armor": {"block": 3, "absorb": 25},
+    "look": {"kind": "kiosk", "color": "#5f8a4a"},
+    "dialog": "waerter",
+    "loot": {"tierarztschluessel": 1, "akku": 2},
+    "barks": [
+      "Bitte nicht füttern! Bitte auch nicht gefüttert werden!",
+      "Um vier ist Fütterung. Freiwillige stehen bitte links."
+    ]
+  },
+  "renate": {
+    "name": "Renate Affolter, Primatin",
+    "hp": 30,
+    "ap": 7,
+    "skill": 40,
+    "weapon": "fists",
+    "xp": 0,
+    "look": {
+      "kind": "person",
+      "coat": "#8a5a3a",
+      "hat": "",
+      "skin": "#cf9c78",
+      "hair": "#5a3a22",
+      "hairdo": "long",
+      "wear": "rags"
+    },
+    "dialog": "renate",
+    "barks": ["Winken Sie ruhig. Wir winken zurück, das steht im Vertrag.", "Der Jupp denkt heute wieder sehr schön."]
+  },
+  "jupp": {
+    "name": "Jupp, Primat",
+    "hp": 34,
+    "ap": 6,
+    "skill": 36,
+    "weapon": "fists",
+    "xp": 0,
+    "look": {
+      "kind": "person",
+      "coat": "#6a4a36",
+      "hat": "",
+      "skin": "#d4a684",
+      "hair": "#4a3020",
+      "beard": true,
+      "hairdo": "mohawk",
+      "wear": "rags",
+      "build": 1.15
+    },
+    "barks": ["Ich sitze hier und denke. Das mögen die Leute.", "Morgens Nüsse, abends Nüsse. Dazwischen Applaus."]
+  },
+  "pinguin": {
+    "name": "Pinguin",
+    "hp": 9,
+    "ap": 8,
+    "skill": 20,
+    "weapon": "fists",
+    "xp": 0,
+    "wanders": true,
+    "flees": true,
+    "look": {"kind": "penguin", "color": "#1a1c22"},
+    "barks": [
+      "*verbeugt sich, als käme er von einer Beerdigung*",
+      "*schaut dich an, dann auf die Uhr, die er nicht hat*",
+      "*trägt Frack und Verantwortung*"
+    ]
+  },
+  "krokodil": {
+    "name": "Krokodil Roswitha",
+    "hp": 95,
+    "ap": 8,
+    "skill": 56,
+    "weapon": "krokogebiss",
+    "xp": 80,
+    "perception": 5,
+    "evasion": 4,
+    "armor": {"block": 3, "absorb": 20},
+    "look": {"kind": "croc", "color": "#4f6a3a"},
+    "loot": {"pfandbon": 12},
+    "barks": ["*lächelt mit allem, was es hat*", "*rülpst etwas, das nach Brille klingt*"]
+  },
+  "emma": {
+    "name": "Emma Vogt",
+    "hp": 14,
+    "ap": 7,
+    "skill": 20,
+    "weapon": "fists",
+    "xp": 0,
+    "wanders": true,
+    "flees": true,
+    "look": {
+      "kind": "person",
+      "coat": "#c25a4a",
+      "hat": "",
+      "skin": "#e6bfa0",
+      "hair": "#a8742e",
+      "size": 0.74,
+      "hairdo": "tail",
+      "wear": "skirt"
+    },
+    "dialog": "emma",
+    "barks": [
+      "Ich bin sieben. Webbi sagt, ich bin vierundachtzig. Kriege ich dann zwei Geburtstage?",
+      "Hat hier jemand meine Katze gesehen? Sie ist jetzt bestimmt ganz groß."
+    ]
+  },
+  "halm": {
+    "name": "Ferdinand Halm, Vorstand a. D.",
+    "hp": 30,
+    "ap": 6,
+    "skill": 30,
+    "weapon": "fists",
+    "xp": 0,
+    "look": {
+      "kind": "person",
+      "coat": "#3a4250",
+      "hat": "",
+      "skin": "#d8b496",
+      "hair": "#8a8478",
+      "glasses": true,
+      "hairdo": "bald",
+      "wear": "tie",
+      "build": 0.95
+    },
+    "dialog": "halm",
+    "barks": [
+      "Moment mal. Moment mal. Ich hätte es nur lauter sagen müssen.",
+      "Barfuß geht es. Man merkt wenigstens, worauf man tritt."
+    ]
   }
 }

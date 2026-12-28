@@ -55,7 +55,7 @@ func _tab_title(page: String) -> String:
 	if page == "groups":
 		return PAGES[page]
 	if page == "company":
-		return "%s (%d von %d)" % [PAGES[page], _state.companions.size(), Rules.companion_limit(_state.attribute("presence"))]
+		return "%s (%d von %d)" % [PAGES[page], Company.party_size(_state), Rules.companion_limit(_state.attribute("presence"))]
 	var people: bool = page == "people"
 	return "%s (%d von %d)" % [PAGES[page], _known(people).size(), _all(people).size()]
 
@@ -115,10 +115,15 @@ func _show_quest(id: String) -> void:
 		return
 	var active: bool = _state.quest_state(id) == "active"
 	_detail.add_child(_headline(str(Content.quest(id).get("title", id))))
+	var chapter: Dictionary = QuestGuide.chapter(_state, id)
+	if not chapter.is_empty():
+		_detail.add_child(UiKit.label("Hauptmission, Kapitel %d von %d: %s" % [chapter["number"], chapter["count"], chapter["title"]], 22, UiKit.PAPER))
 	if active:
 		_detail.add_child(UiKit.wrapped(_state.quest_note(id), 22))
 		_detail.add_child(UiKit.label("", 6))
-	for step: Dictionary in QuestGuide.steps(_state, id):
+	var known: Array[Dictionary] = QuestGuide.steps(_state, id)
+	known.reverse() # What to do now stands on top, the past below.
+	for step: Dictionary in known:
 		var done: bool = step["done"]
 		var line: HBoxContainer = UiKit.row(8)
 		var mark: CheckMark = CheckMark.new()
@@ -218,6 +223,9 @@ func _show_companion(id: String) -> void:
 	_detail.add_child(UiKit.wrapped("Mag: %s" % words["likes"], 21))
 	_detail.add_child(UiKit.wrapped("Hasst: %s" % words["hates"], 21))
 	_detail.add_child(UiKit.wrapped("Ab %d Vertrauen: +%d Treffsicherheit und +%d AP. Bei 0 ist Schluss." % [Company.CLOSE, Company.CLOSE_SKILL, Company.CLOSE_AP], 20, UiKit.PAPER))
+	var gifts: Dictionary = words.get("gift", {})
+	for skill: String in gifts:
+		_detail.add_child(UiKit.wrapped("Hilft dir: %s +%d" % [Rules.SKILLS[skill]["name"], int(gifts[skill])], 21, UiKit.AMBER))
 	var order: Button = UiKit.button("Befehl: %s" % ("Halt dich zurück" if Company.careful(_state, id) else "Greif an"), func() -> void:
 		Company.toggle_order(_state, id)
 		_refresh())

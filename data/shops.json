@@ -78,5 +78,9 @@
       "laserpointer": 1,
       "werkzeug": 1
     }
+  },
+  "praxis": {
+    "name": "Notfallschrank von Data-AL",
+    "stock": {"pfandbon": 90, "wundspray": 9, "pflaster": 6, "akku": 8, "kaffee": 2, "buch_medizin": 1, "schrott": 3}
   }
 }

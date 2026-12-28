@@ -10,7 +10,7 @@
     {"rect": [38, 24, 16, 14], "kind": "dirt"},
     {"rect": [3, 11, 9, 6], "kind": "wood"}
   ],
-  "entries": {"region": [14, 3], "sued": [28, 37]},
+  "entries": {"data_al": [46, 14], "region": [14, 3], "sued": [28, 37]},
   "exits": [
     {"rect": [12, 0, 5, 1], "to": "region"},
     {"rect": [18, 39, 20, 1], "to": "region"},
@@ -145,6 +145,21 @@
       "prop": "sign",
       "name": "Wegweiser",
       "text": "„Ulm: 200 Meter. Zivilisation: 200 Meter in die andere Richtung.“ Beide Pfeile zeigen auf denselben Baum."
+    },
+    {
+      "id": "schild_data_al",
+      "at": [47, 10],
+      "prop": "board",
+      "name": "Firmenschild",
+      "text": "„Data-AL.“ Darunter hängt ein Zettel, frisch, in runder Schrift: „Bitte eintreten. Uns fehlt nichts, aber vielleicht Ihnen.“"
+    },
+    {
+      "id": "tuer_data_al",
+      "at": [47, 14],
+      "prop": "portal",
+      "name": "Eingang zu Data-AL",
+      "text": "Die Tür geht von selbst auf. In Neu-Ulm ist das inzwischen die einzige, bei der das nichts Schlimmes bedeutet.",
+      "exit": {"map": "data_al", "entry": "tuer"}
     }
   ],
   "units": [

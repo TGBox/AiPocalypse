@@ -1,0 +1,39 @@
+{
+  "_start": [
+    {"if": ["finale"], "to": "frei"},
+    {"if": ["leitung_frei"], "to": "frei"},
+    {"if": ["aufzug_schacht"], "to": "schacht"},
+    {"if": ["anschluss_tot"], "to": "wieder"},
+    {"if": [], "to": "start"}
+  ],
+  "start": {
+    "text": "Zwei Knöpfe: „E“ und „Verantwortung“. Beide sind dunkel. An der Tür klebt ein Zettel mit einem kleinen goldenen Fußabdruck: „Bitte erst stören, wenn jemand anruft. SPATZ.“ Der Zettel ist vom neunten Tag. Seitdem hat keiner angerufen, denn seitdem gibt es kein Netz und kaum noch einen Keiner.\n\nDarunter steht, viel kleiner, in fremder Schrift: „Falls Sie das lesen, rufen Sie gern bei mir an. Webbi, Data-AL, Neu-Ulm.“",
+    "do": ["flag:anschluss_tot", "quest:anschluss:active", "place:neu_ulm"],
+    "options": [
+      {"text": "Dann eben durch den Schacht.", "skill": "mechanics", "min": 85, "to": "klettern"},
+      {"text": "Einen Webbi suchen."}
+    ]
+  },
+  "wieder": {
+    "text": "Der Aufzug steht. „Bitte erst stören, wenn jemand anruft.“ Irgendwo ganz unten hörst du jemanden auf und ab gehen. Er hat Krallen.",
+    "options": [
+      {"text": "Durch den Schacht klettern.", "skill": "mechanics", "min": 85, "to": "klettern"},
+      {"text": "Später."}
+    ]
+  },
+  "klettern": {
+    "text": "Du hebelst die Tür auf. Vierzig Meter Dunkelheit und ein Seil, an dem schon jemand hängt. Er hat es nicht bis unten geschafft, aber er zeigt sehr hilfsbereit, wo man besser nicht hinfasst.",
+    "options": [
+      {"text": "Hinunter.", "do": ["flag:aufzug_schacht", "hurt:12", "xp:150", "goto:knoten:aufzug"]},
+      {"text": "Lieber nicht."}
+    ]
+  },
+  "schacht": {
+    "text": "Der Schacht ist offen, das Seil hängt noch. Der Mann daran auch. Ihr kennt euch jetzt.",
+    "options": [{"text": "Hinunter.", "do": ["goto:knoten:aufzug"]}, {"text": "Später."}]
+  },
+  "frei": {
+    "text": "Beide Knöpfe leuchten. Der Aufzug spielt Musik. Es ist die Warteschleife, aber jemand hat sie auf fröhlich gestellt.",
+    "options": [{"text": "„Verantwortung“ drücken.", "do": ["goto:knoten:aufzug"]}, {"text": "Noch nicht."}]
+  }
+}

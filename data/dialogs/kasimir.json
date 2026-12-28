@@ -1,0 +1,71 @@
+{
+  "_start": [
+    {"if": ["quest:roman:done"], "to": "danach"},
+    {"if": ["item:letzte_seite"], "to": "gefunden"},
+    {"if": ["quest:roman:active"], "to": "warten"},
+    {"if": [], "to": "start"}
+  ],
+  "start": {
+    "text": "Ein Mann im Trenchcoat lehnt an einer Säule. „Kasimir. ‚Der Tote im Blautopf‘, Kriminalroman, vierhundertzwölf Seiten. Ich kann aber nur vierhundertelf.“",
+    "options": [{"text": "Was ist mit der letzten?", "to": "letzte"}, {"text": "Ich lese keine Krimis."}]
+  },
+  "letzte": {
+    "text": "„Die konnte die Tante Frieda. Wir haben immer abends vorgelesen, alle waren da. Sie steht auf, hebt den Finger und sagt: ‚Der Mörder war …‘“ Er macht es vor. „Und dann der Schlag. Mit dem Finger oben. Wir haben sie so begraben.“",
+    "options": [{"text": "Und seitdem?", "to": "seitdem"}, {"text": "Wer könnte es gewesen sein?", "to": "verdacht"}]
+  },
+  "seitdem": {
+    "text": "„Schläft hier keiner mehr richtig. Zwei Kochbücher haben sich verprügelt, wegen des Gärtners. Der Hamlet verdächtigt seinen Onkel, aber das macht er immer.“",
+    "options": [{"text": "Ich höre mich nach der Seite um.", "do": ["quest:roman:active"], "to": "auftrag"}]
+  },
+  "verdacht": {
+    "text": "„Der Gärtner. Der Taucher. Die Wirtin. Oder die Schwester, die auf Seite dreihundert so auffällig nichts sagt.“ Drüben wird Walburga rot.",
+    "options": [{"text": "Ich höre mich nach der Seite um.", "do": ["quest:roman:active"], "to": "auftrag"}]
+  },
+  "auftrag": {
+    "text": "„Es gab ein zweites Buch, das hatte jemand mit ins Krankenhaus genommen. Auf den Eselsberg, in der Woche, als alles anfing.“ Er stellt den Kragen hoch. „Wenn Sie sie finden: Lesen Sie sie nicht unterwegs. Man sieht es den Leuten an.“",
+    "options": [{"text": "Versprochen."}]
+  },
+  "warten": {
+    "text": "„Haben Sie sie? Nein. Sie sehen noch unwissend aus. Das ist schön, behalten Sie sich das.“",
+    "options": [{"text": "Bis bald."}]
+  },
+  "gefunden": {
+    "text": "„Sie haben sie“, sagt Kasimir. Es wird sehr still. Dreißig Bücher drehen sich um. Du faltest die Seite auf. Dort steht: „Der Mörder war niemand. Er war nur ausgerutscht.“",
+    "options": [
+      {
+        "text": "Vorlesen, wie es dasteht.",
+        "do": ["item:letzte_seite:-1", "flag:roman_wahr", "quest:roman:done", "karma:3", "xp:140"],
+        "to": "wahr"
+      },
+      {
+        "text": "„Der Mörder war … der Leser.“",
+        "skill": "speech",
+        "min": 45,
+        "do": ["item:letzte_seite:-1", "flag:roman_leser", "quest:roman:done", "xp:180"],
+        "to": "leser"
+      },
+      {
+        "text": "„Der Mörder war Schwester Walburga.“",
+        "do": ["item:letzte_seite:-1", "flag:roman_walburga", "quest:roman:done", "karma:-1", "xp:140"],
+        "to": "walburga"
+      },
+      {"text": "Noch nicht."}
+    ]
+  },
+  "wahr": {
+    "text": "Niemand sagt etwas. Dann seufzt einer, und dann alle. „Ausgerutscht“, sagt Kasimir. „Vierhundert Seiten lang. Und keiner war schuld.“ Er setzt sich auf den Boden. „Das ist das Tröstlichste, was ich je gelesen habe.“ In dieser Nacht schläft das ganze Kloster durch.",
+    "options": [{"text": "Gute Nacht, Kasimir."}]
+  },
+  "leser": {
+    "text": "Es dauert, bis sie es begreifen. Dann schauen sich dreißig Bücher gegenseitig an. „Wir haben ihn weitergelesen“, flüstert Kasimir. „Jeden Abend ist er wieder in den Blautopf gefallen. Weil WIR umgeblättert haben.“ Drei Kochbücher werden Vegetarier. Der Atlas geht hinaus, um allein zu sein.",
+    "options": [{"text": "So ist Literatur."}]
+  },
+  "walburga": {
+    "text": "„ICH WUSSTE ES!“, schreien zwei Kochbücher gleichzeitig und fallen sich in die Arme. Walburga lässt das Buch fallen, das sie ist. „Aber ich war 2071 noch gar nicht geboren“, sagt sie. „Das ist ja das Raffinierte“, haucht Kasimir.",
+    "options": [{"text": "Leise hinausgehen."}]
+  },
+  "danach": {
+    "text": "„Ich lerne jetzt etwas Neues auswendig“, sagt Kasimir. „Einen Liebesroman. Es sterben trotzdem alle, aber sie küssen sich vorher.“",
+    "options": [{"text": "Klingt gut."}]
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "name": "Tiergarten Friedrichsau",
+  "floor": "grass",
+  "tint": "#a7bf97",
+  "music": "umland",
+  "place": "tiergarten",
+  "water": "#3f7f86",
+  "sky": true,
+  "floors": [
+    {"rect": [0, 18, 56, 4], "kind": "slab"},
+    {"rect": [26, 20, 5, 20], "kind": "slab"},
+    {"rect": [12, 8, 3, 11], "kind": "dirt"},
+    {"rect": [41, 8, 3, 30], "kind": "dirt"},
+    {"rect": [5, 5, 15, 9], "kind": "dirt"},
+    {"rect": [37, 4, 12, 8], "kind": "dirt"},
+    {"rect": [3, 24, 17, 11], "kind": "slab"},
+    {"rect": [47, 17, 7, 6], "kind": "tile"}
+  ],
+  "entries": {"region": [28, 37]},
+  "exits": [{"rect": [24, 39, 9, 1], "to": "region"}],
+  "objects": [
+    {
+      "id": "kasse_zoo",
+      "at": [24, 33],
+      "prop": "counter",
+      "name": "Kassenhäuschen",
+      "text": "„Erwachsene 9 Euro, Kinder 5, Tiere frei.“ In der Kasse sitzt niemand. Aber die Mütze dreht sich mit."
+    },
+    {
+      "id": "kopie_t",
+      "at": [33, 26],
+      "prop": "radio",
+      "name": "Audioführer",
+      "text": "Ein Hörer an einem Ständer. Er begrüßt schon einmal den Boden.",
+      "dialog": "kopie_t",
+      "look": {"kind": "android", "color": "#b9c4c9", "badge": "Webbi"}
+    },
+    {
+      "id": "gehegetor",
+      "at": [13, 14],
+      "prop": "door",
+      "name": "Tor zu Gehege vier",
+      "text": "„Mensch (Homo sapiens). Herkunft: Söflingen. Bitte nicht füttern, sie schreiben sonst Beschwerden.“"
+    },
+    {
+      "id": "schild_gehege",
+      "at": [10, 16],
+      "prop": "sign",
+      "name": "Schild an Gehege vier",
+      "text": "„Mensch. Lebt in Gruppen und bereut es. Frisst alles, was man ihm als regional verkauft.“"
+    },
+    {
+      "id": "schild_fuenf",
+      "at": [46, 14],
+      "prop": "sign",
+      "name": "Schild an Gehege fünf",
+      "text": "„Zurzeit unbesetzt. Bewerbungen bitte brummen.“"
+    },
+    {
+      "id": "nussautomat",
+      "at": [35, 16],
+      "prop": "vending",
+      "name": "Futterautomat",
+      "text": "„Nüsse für unsere Menschen, 1 Bon.“ Unten im Fach liegt noch ein Tütchen und eine abgebissene Fingerkuppe. Beides ist gut gesalzen.",
+      "loot": {"vesper": 1, "pfandbon": 7}
+    },
+    {
+      "id": "schild_pinguin",
+      "at": [20, 24],
+      "prop": "sign",
+      "name": "Schild am Pinguinbecken",
+      "text": "„Humboldtpinguin. Mietpreis für Beisetzungen: 40 Euro, mit Watscheln 55.“"
+    },
+    {
+      "id": "tuer_tierarzt",
+      "at": [50, 23],
+      "prop": "door",
+      "name": "Tierarztstation",
+      "text": "„Der Doktor ist im Haus.“ Jemand hat „im Haus“ durchgestrichen und „in Roswitha“ darüber geschrieben.",
+      "lock": {
+        "skill": "mechanics",
+        "min": 60,
+        "key": "tierarztschluessel",
+        "text": "Ein Schloss, das auch Affen nicht aufbekommen. Man hat es getestet, an Affen und am Doktor."
+      }
+    },
+    {
+      "id": "nashornschrank",
+      "at": [52, 17],
+      "prop": "locker",
+      "name": "Schrank „Große Tiere“",
+      "text": "Alles darin ist in Eimern. Pflaster in Handtuchgröße, ein Zäpfchen mit Tragegriff und eine sehr lange Spritze.",
+      "loot": {"aufwachmittel": 1, "wundspray": 2}
+    },
+    {
+      "id": "gewehrschrank",
+      "at": [48, 20],
+      "prop": "locker",
+      "name": "Gewehrschrank",
+      "text": "„Nur zum Einschläfern der Kinder. Der ELEFANTENkinder. Danke, Horst.“",
+      "loot": {"narkosegewehr": 1, "muni_klammern": 24},
+      "lock": {
+        "skill": "mechanics",
+        "min": 50,
+        "text": "Ein Zahlenschloss. Daneben steht die Zahl, aber von einem Tier geschrieben."
+      }
+    },
+    {
+      "id": "kahn_zoo",
+      "at": [34, 33],
+      "prop": "plinth",
+      "name": "Denkmal für den Tierarzt",
+      "text": "Ein Paar Gummistiefel, in Bronze. „Er war bis zuletzt ganz drin in seiner Arbeit.“"
+    },
+    {
+      "id": "besucher",
+      "at": [44, 26],
+      "prop": "corpse",
+      "name": "Ein Besucher",
+      "text": "Er hat noch die Kamera in der Hand. Auf dem letzten Bild sieht man sehr viele Zähne, sehr scharf.",
+      "solid": false,
+      "loot": {"pfandbon": 11, "muni_naegel": 10}
+    }
+  ],
+  "units": [
+    {"id": "waerter0", "type": "waerter", "at": [29, 24], "facing": 3},
+    {"id": "renate0", "type": "renate", "at": [11, 11], "facing": 0},
+    {"id": "jupp0", "type": "jupp", "at": [14, 12], "facing": 0},
+    {"id": "pinguin0", "type": "pinguin", "at": [19, 27]},
+    {"id": "pinguin1", "type": "pinguin", "at": [20, 30]},
+    {"id": "pinguin2", "type": "pinguin", "at": [14, 34]},
+    {"id": "pinguin3", "type": "pinguin", "at": [8, 23]},
+    {"id": "krokodil0", "type": "krokodil", "at": [42, 26], "group": "kroko", "side": "hostile"}
+  ],
+  "rows": [
+    "........................................................",
+    "...T...T....T....TT...T.Tu.....wT...................T...",
+    ".w.......................TT....TTT......................",
+    ".......................T...T....T...ffffffffffffff..T...",
+    "....fffffffffffffffff.....uTT.......f............f..T.T.",
+    "....f.............T.f..T.....T......f..b.........f......",
+    ".T..f.B.B...........f..T..T..T......f............f..Tu..",
+    ".T..f...........t...f....T..T...T...f............f...T..",
+    ".T..f...............f....TT...T.....f............f..ww..",
+    "....f...............f.....T...u.....f........p...f..T...",
+    "....f...............f...u.......T...f............f......",
+    ".T..f...............f..T............f............f......",
+    ".T..f.......b.......f.....T....TT...fffff...ffffff...T..",
+    "....f...............f...................................",
+    ".T..fffffffff.fffffff..T....T...........................",
+    ".T.....................uT..TTT..........................",
+    "................................L.............qqqqqqqqq.",
+    "....................b.........................qkk.....q.",
+    "..............................................q.......q.",
+    "..............................................q.......q.",
+    "..............................................q.......q.",
+    "..............................................q.....B.q.",
+    "..............................................q.......q.",
+    "....................................b.........qqqq.qqqq.",
+    "........................L...............................",
+    ".....~~~~~~~~~~~~.......................................",
+    ".T..~~~~~~~~~~~~~~.....u..............................T.",
+    ".T..~~~~~~~~~~~~~~......................................",
+    ".T..~~~~~pppp~~~~~.....T...................~~...........",
+    ".T..~~~~~pppp~~~~~....................~~~~~~~~~~~.......",
+    "....~~~~~~~~~~~~~~...................~~~~~~~~~~~~~......",
+    "....~~~~~~~~~~~~~~...................~~~~~~~~~~~~~......",
+    ".....~~~~~~~~~~~~....................~~~~...~~~~~~......",
+    ".....................................~~~~~~~~~~~~~......",
+    ".....................................~~~~~~~~~~~~~...T..",
+    ".T....................................~~~~~~~~~~~.......",
+    ".......................p.........p....................T.",
+    ".T..Tw..T....T....T.T..T................................",
+    ".T.w.T......T.T.T.uT.T...............................T..",
+    "........................................................"
+  ]
+}

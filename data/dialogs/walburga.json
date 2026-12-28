@@ -1,0 +1,57 @@
+{
+  "_start": [
+    {"if": ["quest:durchwahl:done"], "to": "danach"},
+    {"if": ["traf_walburga"], "to": "wieder"},
+    {"if": [], "to": "start"}
+  ],
+  "start": {
+    "text": "„Pst.“ Die Schwester legt den Finger auf deine Lippen, nicht auf ihre. „Der Hamlet stirbt gerade. Dritte Vorstellung heute. Er übertreibt es immer.“",
+    "do": ["flag:traf_walburga"],
+    "options": [
+      {"text": "Wer sind diese Leute?", "to": "leute"},
+      {"text": "Ich brauche ein Telefonbuch.", "to": "telefonbuch"},
+      {"text": "Ich gehe auf Zehenspitzen."}
+    ]
+  },
+  "leute": {
+    "text": "„Das sind die Bücher. Die richtigen haben wir im ersten Winter verheizt. Vorher hat jeder eins auswendig gelernt.“ Sie seufzt. „Papier war haltbarer. Band drei der Weltgeschichte ist letzten Dienstag an einer Gräte erstickt. Von 1500 bis 1700 wissen wir jetzt nichts mehr. War da etwas?“",
+    "do": ["lore:buecher"],
+    "options": [
+      {"text": "Wahrscheinlich nichts Gutes.", "to": "telefonbuch2"},
+      {"text": "Haben Sie auch ein Telefonbuch?", "to": "telefonbuch"}
+    ]
+  },
+  "telefonbuch2": {
+    "text": "„Das sagt der Atlas auch.“ Hinter ihr fällt der Hamlet um. Zwei Kochbücher klatschen.",
+    "options": [{"text": "Haben Sie auch ein Telefonbuch?", "to": "telefonbuch"}, {"text": "Ich lasse Sie lesen."}]
+  },
+  "telefonbuch": {
+    "text": "„Bruder Anselm. Ulm und Umgebung, Ausgabe 2071, vollständig.“ Ihr Gesicht wird schmal. „Er ist unten in der Gruft. Seit drei Wochen. Er sagt, wenn er schon hunderttausend Tote im Kopf hat, will er sie ihnen wenigstens persönlich vorlesen.“",
+    "do": ["quest:durchwahl:active"],
+    "options": [{"text": "Dann gehe ich hinunter.", "to": "gruft"}, {"text": "Hunderttausend?", "to": "hundert"}]
+  },
+  "hundert": {
+    "text": "„Jeder Name eine Nummer. Er ruft sie alle an, im Kopf. Es nimmt nie jemand ab.“ Sie bekreuzigt sich und dann das Regal. „Die Weltgeschichte hatte es leichter. Da weiß man vorher, dass es schlecht ausgeht.“",
+    "options": [{"text": "Ich hole ihn.", "to": "gruft"}]
+  },
+  "gruft": {
+    "text": "„Passen Sie auf die Silberfische auf. Früher waren sie so.“ Sie zeigt einen Zentimeter. „Dann haben sie die medizinische Abteilung gefressen. Seitdem wissen sie, wo man hineinbeißen muss.“",
+    "options": [{"text": "Danke für den Hinweis."}]
+  },
+  "wieder": {
+    "text": "„Anselm ist noch unten. Man hört ihn durch die Heizung. Heute früh war er bei Schmid, mit d. Es gibt vier Arten von Schmid, und alle sind tot.“",
+    "options": [{"text": "Wer sind die Leute hier?", "to": "leute"}, {"text": "Ich bin schon unterwegs."}]
+  },
+  "danach": {
+    "text": "„Er schläft“, flüstert Walburga. „Zum ersten Mal seit Jahren. Er hat im Traum eine Nummer gewählt, und jemand hat abgenommen. Er hat gelächelt. Er hat dann aufgelegt, aus Schreck.“",
+    "options": [
+      {"text": "Haben Sie etwas Schweres zu lesen?", "if": ["!foliant_da"], "to": "foliant"},
+      {"text": "Schöne Träume."}
+    ]
+  },
+  "foliant": {
+    "text": "„Band drei. Den Einband haben wir noch. Der Inhalt ist ja erstickt.“ Sie wuchtet ihn dir in die Arme. „Schlagen Sie ruhig etwas nach. Oder jemanden.“",
+    "do": ["flag:foliant_da", "item:foliant:1"],
+    "options": [{"text": "Bildung ist wichtig."}]
+  }
+}

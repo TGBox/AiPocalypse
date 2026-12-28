@@ -1,8 +1,106 @@
 # Changelog
 
+## SemVer v0.167.2
+
+- 2026-12-28 (ebd7424): docs: Hauptmission und neue Orte in der README
+- 2026-12-28 (211582e): fix(ui): Offener Schritt steht im Notizbuch ganz oben
+
+## SemVer v0.167.1
+
+- 2026-12-28 (997723d): fix(ui): KÃ¼rzerer Name fÃ¼r den Tiergarten auf der Karte
+
+## SemVer v0.167.0
+
+- 2026-12-28 (acf89e7): feat(quests): Hauptmission Ã¼ber sieben Kapitel bis zum Anruf
+
+## SemVer v0.166.0
+
+- 2026-12-28 (6e33585): feat(content): Achtes Ende, SPATZ geht wieder ans Telefon
+
+## SemVer v0.165.0
+
+- 2026-12-28 (6fc5962): feat(content): Anruf bei SPATZ vom Sendepult aus, mit Nachtruhe
+
+## SemVer v0.164.0
+
+- 2026-12-28 (e55b6e6): feat(content): Klinik am Eselsberg und Tiergarten mit vier AuftrÃ¤gen
+
+## SemVer v0.163.0
+
+- 2026-12-28 (96d9131): feat(content): Agathe, der WÃ¤rter, Familie Affolter und Krokodil Roswitha
+
+## SemVer v0.162.0
+
+- 2026-12-28 (1c5c94d): feat(world): SchlÃ¤fer in Betten und Namensschilder fÃ¼r Roboter
+
+## SemVer v0.161.0
+
+- 2026-12-28 (228f3a5): feat(content): Sender Ermingen mit Wetter, Leitstelle und einer Frau in Island
+
+## SemVer v0.160.0
+
+- 2026-12-28 (47f7b6e): feat(content): Rolf Regen und die Leitstelle des Abholdienstes
+
+## SemVer v0.159.0
+
+- 2026-12-28 (3da7b93): feat(world): Sendemast mit Flugwarnlicht
+
+## SemVer v0.158.0
+
+- 2026-12-28 (a0a8cff): feat(content): Kloster Wiblingen mit Gruft, Telefonbuch und Krimi ohne Ende
+
+## SemVer v0.157.0
+
+- 2026-12-28 (a344290): feat(content): BÃ¼cherleute, Silberfische und schwere LektÃ¼re
+
+## SemVer v0.156.0
+
+- 2026-12-28 (9a3f5c7): feat(world): GegenstÃ¤nde, die reden, haben ein Gesicht
+
+## SemVer v0.155.0
+
+- 2026-12-28 (544284d): feat(companions): Webbi begleitet dich und kommentiert die Reise
+
+## SemVer v0.154.0
+
+- 2026-12-28 (b1ad6b1): feat(content): Data-AL in Neu-Ulm mit Webbi, Lore und Rettungsaufgabe
+
+## SemVer v0.153.0
+
+- 2026-12-28 (2f786b2): feat(content): Leute, Maschinen und VorrÃ¤te fÃ¼r Data-AL
+
+## SemVer v0.152.0
+
+- 2026-12-28 (8c33515): feat(audio): Eine ruhige Melodie fÃ¼r Data-AL
+
+## SemVer v0.151.0
+
+- 2026-12-28 (207fc83): feat(world): Teslaroboter, Pinguin, Krokodil und Silberfisch zeichnen
+
+## SemVer v0.150.1
+
+- 2026-12-28 (77920fa): fix(ui): Kapitelkarte unter die Stufenmeldung setzen
+
+## SemVer v0.150.0
+
+- 2026-12-28 (8fba521): feat(companions): Begleiter ohne eigenen Platz, mit Hilfe und mit Sicherungskopie
+
+## SemVer v0.149.0
+
+- 2026-12-28 (535ee86): feat(world): Gegnerwellen, Helfer und Hinweise aus GesprÃ¤chen auslÃ¶sen
+
+## SemVer v0.148.0
+
+- 2026-12-28 (ecefbd1): feat(quests): Hauptmission in Kapitel gliedern und ankÃ¼ndigen
+
+## SemVer v0.147.0
+
+- 2026-12-28 (51d4fd6): feat(world): Leute erst auftreten lassen, wenn ihre Bedingung stimmt
+
 ## SemVer v0.146.4
 
-- 2026-12-27 (72cc4bd): docs: Umland, Gruppen, Begleitung, Wetter und Musik beschreiben
+- 2026-12-28 (e915cd3): Merge pull request #5 from TGBox/feature/ulm-und-umland
+- 2026-12-27 (da0941b): docs: Umland, Gruppen, Begleitung, Wetter und Musik beschreiben
 - 2026-12-27 (97ca5a8): fix(world): Hinweis auf Laternen verstÃ¤ndlich formulieren
 
 ## SemVer v0.146.3

@@ -125,7 +125,7 @@ func skill(id: String) -> int:
 		value += Rules.TAG_BONUS
 	for item_id: String in items:
 		value += int((Content.item(item_id).get("skill", {}) as Dictionary).get(id, 0))
-	return clampi(value, 0, Rules.SKILL_MAX)
+	return clampi(value + Company.gift(self, id), 0, Rules.SKILL_MAX)
 
 
 func level() -> int:

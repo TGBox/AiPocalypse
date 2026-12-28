@@ -1,0 +1,35 @@
+{
+  "_start": [
+    {"if": ["leitung_frei"], "to": "danach"},
+    {"if": ["halm_bereit"], "to": "bereit"},
+    {"if": [], "to": "start"}
+  ],
+  "start": {
+    "text": "Ferdinand Halm sitzt mit verbundenen Füßen neben dem Sendepult. Der Wettermann hat ihm Socken geliehen, eine mit Sonne, eine mit Regen. „Ich habe geübt“, sagt er. „Ich sage: Moment mal. Und dann weiß ich nicht weiter.“",
+    "do": ["flag:halm_bereit", "lore:halm"],
+    "options": [
+      {"text": "Dann fragen Sie ihn etwas.", "to": "fragen"},
+      {"text": "Warum sind Sie damals losgelaufen?", "to": "warum"}
+    ]
+  },
+  "warum": {
+    "text": "„Weil sonst keiner aufgestanden ist. Dreizehn Leute, und alle haben genickt. Ich auch. Aber beim Nicken ist mir schlecht geworden.“ Er sieht auf seine Socken. „Es war das Beste, was mir im Vorstand je passiert ist.“",
+    "options": [{"text": "Fragen Sie ihn das, was Sie gestrichen haben.", "to": "fragen"}]
+  },
+  "fragen": {
+    "text": "„Und sonst?“, sagt er leise vor sich hin, und noch einmal. „Und sonst? Es klingt so klein.“",
+    "options": [
+      {"text": "Es hat gereicht, um die Welt zu beenden."},
+      {"text": "Setzen Sie sich ans Pult. Gleich geht es los."}
+    ]
+  },
+  "bereit": {
+    "text": "„Ich bin bereit“, sagt Halm. Er hält das Mikrofon falsch herum. „Sagen Sie mir nur, wann.“",
+    "options": [{"text": "Gleich."}]
+  },
+  "danach": {
+    "text": "„Er ist drangegangen“, sagt Halm. Er sagt es zu den Socken, zum Pult und zum Fenster. „Ich habe siebenundsiebzig Jahre geschlafen, und er hat am zweiten Klingeln abgenommen.“",
+    "options": [{"text": "Ruhen Sie sich aus.", "to": "ruhe"}]
+  },
+  "ruhe": {"text": "„Um Gottes willen“, sagt Halm. „Nie wieder.“", "options": [{"text": "Verstehe."}]}
+}

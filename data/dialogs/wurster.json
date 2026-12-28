@@ -1,0 +1,31 @@
+{
+  "_start": [{"if": ["wurster_ok"], "to": "danach"}, {"if": [], "to": "start"}],
+  "start": {
+    "text": "Ein sehr alter Mann hält dir sofort sein Handgelenk hin. „Wurster. Ich habe etwas.“",
+    "options": [
+      {"text": "Was denn?", "to": "was"},
+      {"text": "Sie sehen gesund aus.", "to": "gesund"},
+      {"text": "Ich auch."}
+    ]
+  },
+  "was": {
+    "text": "„Das weiß ja keiner! Vierzig Jahre sitze ich hier, und kein einziger Befund. Alle, die mit mir gewartet haben, hatten etwas. Die sind längst fertig!“ Er zeigt auf neun leere Stühle. „Ich bin achtundneunzig. Das ist doch nicht normal.“",
+    "options": [
+      {"text": "Sie sehen gesund aus.", "to": "gesund"},
+      {"text": "Vielleicht haben Sie Glück.", "to": "glueck"}
+    ]
+  },
+  "gesund": {
+    "text": "„Das hat man meinem Bruder auch gesagt.“ Und? „Der hat sich so gefreut, dass er in den Aufzug gesprungen ist. Der Aufzug war noch oben.“",
+    "options": [{"text": "Vielleicht haben Sie einfach Glück.", "to": "glueck"}, {"text": "Schonen Sie sich."}]
+  },
+  "glueck": {
+    "text": "„Glück“, sagt Herr Wurster. Er spricht es aus wie den Namen einer Krankheit. Dann steht er auf, vorsichtig, und merkt, dass er stehen kann. „Und was nimmt man dagegen?“ Er drückt dir seinen Kaffee in die Hand. Er hat ihn vierzig Jahre lang nicht getrunken, wegen des Herzens.",
+    "do": ["flag:wurster_ok", "karma:1", "xp:25", "item:kaffee:1"],
+    "options": [{"text": "Nichts. Man geht damit spazieren."}]
+  },
+  "danach": {
+    "text": "„Ich war heute draußen“, sagt Herr Wurster. „Dreimal ums Haus. Es ist furchtbar gefährlich dort. Morgen gehe ich wieder.“",
+    "options": [{"text": "Viel Glück."}]
+  }
+}

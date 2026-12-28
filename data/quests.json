@@ -1,6 +1,6 @@
 {
   "wasser": {
-    "title": "Zweihundert Leichen, die noch atmen",
+    "title": "Wer hier tot ist",
     "notes": [
       {
         "text": "SPATZ hat die ganze Wilhelmsburg für tot erklärt und das Wasser abgestellt, denn Tote trinken nicht. Der Totenschein liegt im Rathaus beim Leichenbeschauer. Hol ihn, bevor er stimmt."
@@ -26,8 +26,24 @@
         "text": "Die Burg ist nicht mehr tot. Zeig das HEIDRUN am Empfang im Stadthaus."
       },
       {
-        "if": ["eingereicht"],
-        "text": "HEIDRUN hat dich in den Knoten 12 geschickt, tief unter das Stadthaus. SPATZ will nachsehen, ob du wirklich noch warm bist."
+        "if": ["anschluss_tot"],
+        "text": "Der Aufzug zu SPATZ fährt nur, wenn jemand anruft. Seit dem neunten Tag ruft niemand mehr an. In Neu-Ulm, bei Data-AL, soll es einen Webbi geben, der sich mit Telefonen auskennt und mit Leuten."
+      },
+      {
+        "if": ["webbi_frei"],
+        "text": "Webbi weiß, wie man SPATZ anruft: mit seiner Durchwahl aus dem Kloster Wiblingen, über den Mast in Ermingen und mit jemandem, dem er glaubt."
+      },
+      {
+        "if": ["klinik_ruf"],
+        "text": "In der Klinik am Eselsberg schläft der vierzehnte Vorstand. Er ist damals losgelaufen, um SPATZ aufzuhalten. Mit „Moment mal“."
+      },
+      {
+        "if": ["halm_wach", "item:durchwahl", "sender_frei"],
+        "text": "Durchwahl, Mast und ein Mann ohne Schuhe. Es ist alles da. Jetzt muss nur noch jemand auf die Null drücken."
+      },
+      {
+        "if": ["leitung_frei"],
+        "text": "SPATZ ist drangegangen. Er möchte das nicht am Telefon besprechen. Der Aufzug im Stadthaus fährt wieder."
       },
       {"if": ["finale"], "text": "Es ist entschieden. Geh nach Hause, auf die Wilhelmsburg."}
     ],
@@ -44,40 +60,79 @@
       },
       {
         "text": "Hol im Rathaus beim Leichenbeschauer Brösele den Totenschein der Burg.",
-        "done": "item:antrag|item:bescheinigung|heidrun_ok|finale",
+        "done": "item:antrag|item:bescheinigung|heidrun_ok|finale|anschluss_tot",
         "at": {"map": "rathaus", "unit": "broesele"},
         "sub": "nummer"
       },
       {
         "text": "Besorg das Siegel des Münsters bei Turmmeisterin Ohm.",
-        "done": "item:siegel_muenster|item:bescheinigung|heidrun_ok|finale",
+        "done": "item:siegel_muenster|item:bescheinigung|heidrun_ok|finale|anschluss_tot",
         "at": {"map": "muenster", "unit": "ohm"},
         "sub": "turm"
       },
       {
         "text": "Besorg das Zunftsiegel bei Zunftmeisterin Schachtel im Fischerviertel.",
-        "done": "item:siegel_zunft|item:bescheinigung|heidrun_ok|finale",
+        "done": "item:siegel_zunft|item:bescheinigung|heidrun_ok|finale|anschluss_tot",
         "at": {"map": "fischer", "unit": "schachtel"},
         "sub": "innung"
       },
       {
         "text": "Drück am Stempelkarussell im Rathaus selbst den Stempel „Lebt noch“.",
-        "done": "item:bescheinigung|item:bescheinigung|heidrun_ok|finale",
+        "done": "item:bescheinigung|item:bescheinigung|heidrun_ok|finale|anschluss_tot",
         "at": {"map": "rathaus", "object": "stempelkissen"},
         "if": ["broesele_tot"]
       },
       {
         "text": "Bring Totenschein und beide Siegel zu Brösele ins Rathaus.",
-        "done": "item:bescheinigung|item:bescheinigung|heidrun_ok|finale",
+        "done": "item:bescheinigung|item:bescheinigung|heidrun_ok|finale|anschluss_tot",
         "at": {"map": "rathaus", "unit": "broesele"}
       },
       {
         "text": "Zeig den widerrufenen Totenschein HEIDRUN am Empfang im Stadthaus.",
-        "done": "heidrun_ok|finale",
+        "done": "heidrun_ok|heidrun_tot|anschluss_tot|finale",
         "at": {"map": "stadthaus", "unit": "heidrun"}
       },
       {
-        "text": "Fahr mit dem Aufzug hinter HEIDRUN zum Knoten 12 und stell SPATZ zur Rede.",
+        "text": "Such bei HEIDRUN im Stadthaus den Aufzug zum Knoten 12.",
+        "done": "anschluss_tot|leitung_frei|aufzug_schacht|finale|spatz_tot",
+        "at": {"map": "stadthaus", "object": "aufzug"}
+      },
+      {
+        "text": "Geh nach Neu-Ulm zur Softwarefirma Data-AL und such Webbi im Serverraum.",
+        "done": "webbi_frei|leitung_frei|aufzug_schacht|finale|spatz_tot",
+        "at": {"map": "data_al", "unit": "webbi"},
+        "sub": "anschluss"
+      },
+      {
+        "text": "Besorg im Kloster Wiblingen die Durchwahl von SPATZ.",
+        "done": "item:durchwahl|leitung_frei|aufzug_schacht|finale|spatz_tot",
+        "at": {"map": "wiblingen", "unit": "walburga"},
+        "sub": "durchwahl"
+      },
+      {
+        "text": "Bring am Sender Ermingen den Funkmast frei.",
+        "done": "sender_frei|leitung_frei|aufzug_schacht|finale|spatz_tot",
+        "at": {"map": "sender", "unit": "leitstelle"},
+        "sub": "sender"
+      },
+      {
+        "text": "Setz dich im Studio am Sender Ermingen ans Sendepult und hör, wer noch da ist.",
+        "done": "klinik_ruf|halm_wach|leitung_frei|aufzug_schacht|finale|spatz_tot",
+        "at": {"map": "sender", "object": "pult"}
+      },
+      {
+        "text": "Weck in der Klinik am Eselsberg den Mann ohne Schuhe.",
+        "done": "halm_wach|leitung_frei|aufzug_schacht|finale|spatz_tot",
+        "at": {"map": "klinik", "object": "bett_halm"},
+        "sub": "vierzehnter"
+      },
+      {
+        "text": "Ruf SPATZ an, vom Sendepult in Ermingen aus.",
+        "done": "leitung_frei|aufzug_schacht|finale|spatz_tot",
+        "at": {"map": "sender", "object": "pult"}
+      },
+      {
+        "text": "Fahr mit dem Aufzug hinter HEIDRUN zum Knoten 12. SPATZ wartet auf dich.",
         "done": "finale|spatz_tot",
         "at": {"map": "knoten", "unit": "spatz"}
       },
@@ -90,6 +145,43 @@
         "text": "Geh nach Hause auf die Wilhelmsburg.",
         "done": "nie",
         "at": {"map": "burg", "unit": "schaeuffele"}
+      }
+    ],
+    "chapters": [
+      {
+        "title": "Zweihundert Leichen, die noch atmen",
+        "until": "heidrun_ok|anschluss_tot|finale",
+        "text": "SPATZ hat die ganze Burg für tot erklärt. Es hat nur noch keiner umfallen wollen."
+      },
+      {
+        "title": "Kein Anschluss",
+        "until": "webbi_frei|leitung_frei|aufzug_schacht|finale",
+        "text": "Der Aufzug fährt erst, wenn jemand anruft. Seit siebenundsiebzig Jahren klingelt nichts."
+      },
+      {
+        "title": "Die Durchwahl",
+        "until": "klinik_ruf|halm_wach|leitung_frei|aufzug_schacht|finale",
+        "text": "Eine Nummer, ein Mast und jemand, dem er glaubt. Die Nummer kennt nur noch das Telefonbuch. Es ist katholisch."
+      },
+      {
+        "title": "Der Vierzehnte",
+        "until": "halm_wach|leitung_frei|aufzug_schacht|finale",
+        "text": "Vierzehn Stühle, dreizehn Leichen. Einer ist losgelaufen. Er schläft nur."
+      },
+      {
+        "title": "Es klingelt",
+        "until": "leitung_frei|aufzug_schacht|finale",
+        "text": "Eine einzige Taste. Jeder hätte sie drücken können. Es war nur keiner mehr da."
+      },
+      {
+        "title": "Knoten 12",
+        "until": "finale",
+        "text": "Unter dem Stadthaus sitzt ein goldener Vogel und hat Angst vor einem Telefon."
+      },
+      {
+        "title": "Nach Hause",
+        "until": "nie",
+        "text": "Auf der Wilhelmsburg wartet eine Suppe. Vielleicht wartet auch jemand daneben."
       }
     ]
   },
@@ -620,6 +712,223 @@
         "at": {"map": "hq", "object": "personal"}
       },
       {"text": "Rede mit Linus über Lina.", "done": "nie"}
+    ]
+  },
+  "anschluss": {
+    "title": "Kein Anschluss",
+    "notes": [
+      {
+        "text": "In Neu-Ulm steht die Softwarefirma Data-AL. Dort hat am neunten Tag noch jemand das Telefon abgenommen, ein gewisser Webbi. Drei sehr höfliche Maschinen sind gerade dabei, ihn zu ersetzen."
+      },
+      {
+        "if": ["update_weg"],
+        "text": "Die Aktualisierung ist abgebrochen. Webbi steht im Serverraum, ganz hinten."
+      }
+    ],
+    "steps": [
+      {
+        "text": "Geh in Neu-Ulm zu Data-AL. Der Eingang ist im Osten der Stadt.",
+        "done": "traf_cem|update_weg|webbi_frei",
+        "at": {"map": "data_al", "unit": "cem"}
+      },
+      {
+        "text": "Halte die Aktualisierung an Arbeitsplatz zwölf im Büro an. Oder stell dich den dreien im Serverraum.",
+        "done": "update_weg|webbi_frei",
+        "at": {"map": "data_al", "object": "arbeitsplatz12"}
+      },
+      {
+        "text": "Sprich mit Webbi im Serverraum von Data-AL.",
+        "done": "webbi_frei",
+        "at": {"map": "data_al", "unit": "webbi"}
+      }
+    ]
+  },
+  "durchwahl": {
+    "title": "Das Telefonbuch",
+    "notes": [
+      {
+        "text": "SPATZ hat eine Durchwahl, und sie stand in genau einem Telefonbuch. Es heißt Bruder Anselm, lebt im Kloster Wiblingen und sitzt gerade in der Gruft, um den Toten ihre Nummern vorzulesen."
+      }
+    ],
+    "steps": [
+      {
+        "text": "Frag Schwester Walburga im Kloster Wiblingen, südlich von Ulm, nach dem Telefonbuch.",
+        "done": "traf_walburga|item:durchwahl",
+        "at": {"map": "wiblingen", "unit": "walburga"}
+      },
+      {
+        "text": "Geh durch den Kreuzgang in die Gruft und lass dir von Bruder Anselm die Durchwahl von SPATZ geben.",
+        "done": "item:durchwahl",
+        "at": {"map": "gruft", "unit": "anselm"}
+      }
+    ]
+  },
+  "roman": {
+    "title": "Der Mörder war",
+    "notes": [
+      {
+        "text": "Kasimir ist ein Kriminalroman, aber ihm fehlt die letzte Seite. Die Frau, die sie auswendig konnte, ist mitten im Satz gestorben. Ein zweites Buch hatte jemand mit in die Klinik auf dem Eselsberg genommen."
+      },
+      {
+        "if": ["item:letzte_seite"],
+        "text": "Du hast die letzte Seite. Kasimir wartet im Kloster Wiblingen, und mit ihm dreißig andere Bücher."
+      }
+    ],
+    "steps": [
+      {
+        "text": "Such in der Klinik am Eselsberg nach der letzten Seite. Jemand hat sie dort am Bett gehabt.",
+        "done": "item:letzte_seite",
+        "at": {"map": "klinik", "object": "nachttisch"}
+      },
+      {
+        "text": "Bring Kasimir im Kloster Wiblingen die letzte Seite. Was du vorliest, ist deine Sache.",
+        "done": "nie",
+        "at": {"map": "wiblingen", "unit": "kasimir"}
+      }
+    ]
+  },
+  "sender": {
+    "title": "Auf Sendung",
+    "notes": [
+      {
+        "text": "Über den alten Radiomast in Ermingen käme man zu SPATZ durch. Leider funkt dort die Leitstelle des Abholdienstes den ganzen Tag Adressen von Toten. Sie muss aufhören, umdenken oder sich abholen lassen."
+      }
+    ],
+    "steps": [
+      {
+        "text": "Geh zum Sender Ermingen, südwestlich von Ulm, und überzeug die Leitstelle im Betonhaus. Mit Worten, mit Tricks oder mit Lärm.",
+        "done": "sender_frei|leitstelle_tot",
+        "at": {"map": "sender", "unit": "leitstelle"}
+      },
+      {
+        "text": "Setz dich im Studio von Rolf Regen an das Sendepult.",
+        "done": "sender_frei",
+        "at": {"map": "sender", "object": "pult"}
+      }
+    ]
+  },
+  "island": {
+    "title": "Klingt lecker",
+    "notes": [
+      {
+        "text": "Eine Frau in Island liest jeden Abend Rezepte vor, und Rolf Regen hört ihr seit achtzehn Jahren zu. Jetzt könnte sie ihn auch hören. Aber zuerst soll Traudl Bopp sprechen, deren Mann ihr immer geantwortet hat."
+      },
+      {
+        "if": ["traudl_bereit"],
+        "text": "Traudl kommt heute Abend ans Mikrofon. Rolf muss sie nur noch verbinden."
+      }
+    ],
+    "steps": [
+      {
+        "text": "Frag Traudl Bopp im Fischerviertel, ob sie mit Island sprechen möchte.",
+        "done": "traudl_bereit",
+        "at": {"map": "fischer", "unit": "traudl"}
+      },
+      {
+        "text": "Sag Rolf Regen am Sender Ermingen, dass er verbinden kann.",
+        "done": "nie",
+        "at": {"map": "sender", "unit": "rolf"}
+      }
+    ]
+  },
+  "vierzehnter": {
+    "title": "Moment mal",
+    "notes": [
+      {
+        "text": "In der Klinik am Eselsberg schlafen zwölf Menschen seit 2071. Einer hat keine Schuhe an und sagt alle zwei Stunden: „Moment mal.“ Es ist der vierzehnte Vorstand, und auf den würde SPATZ hören."
+      },
+      {
+        "if": ["item:aufwachmittel"],
+        "text": "Du hast eine Spritze, die für ein Nashorn gedacht ist. Bett eins, Station Null."
+      }
+    ],
+    "steps": [
+      {
+        "text": "Frag Nachtschwester AGATHE in der Klinik am Eselsberg nach den Schläfern.",
+        "done": "traf_agathe|item:aufwachmittel|halm_wach",
+        "at": {"map": "klinik", "unit": "agathe"}
+      },
+      {
+        "text": "Hol das Aufwachmittel aus der Tierarztstation im Tiergarten Friedrichsau. Der Wärter hat den Schlüssel. Hinten schwimmt Roswitha.",
+        "done": "item:aufwachmittel|halm_wach",
+        "at": {"map": "tiergarten", "object": "nashornschrank"}
+      },
+      {
+        "text": "Weck den Mann ohne Schuhe in Bett eins auf Station Null.",
+        "done": "halm_wach",
+        "at": {"map": "klinik", "object": "bett_halm"}
+      }
+    ]
+  },
+  "gehege": {
+    "title": "Bitte nicht füttern",
+    "notes": [
+      {
+        "text": "Im Tiergarten sitzt eine Familie im Affengehege. Es hat ihr das Leben gerettet. Jetzt müsste nur jemand sagen, ob es das noch wert ist."
+      }
+    ],
+    "steps": [
+      {
+        "text": "Entscheide mit Renate Affolter oder dem Wärter, was aus Gehege vier wird. Solange der Abholdienst fährt, ist es draußen gefährlich.",
+        "done": "nie",
+        "at": {"map": "tiergarten", "unit": "renate"}
+      }
+    ]
+  },
+  "termin": {
+    "title": "Montag, Viertel nach acht",
+    "notes": [
+      {
+        "text": "Webbi hat noch einen offenen Termin: Emma Vogt, sieben Jahre, Husten. Sie kam 2071 nicht. Er hält den Stuhl trotzdem frei."
+      },
+      {
+        "if": ["emma_wach"],
+        "text": "Emma ist wach und auf dem Weg nach Neu-Ulm. Sie ist siebenundsiebzig Jahre zu spät und genau pünktlich."
+      }
+    ],
+    "steps": [
+      {
+        "text": "Finde heraus, was aus Emma Vogt geworden ist. In der Klinik am Eselsberg schlafen noch Leute von damals.",
+        "done": "emma_wach",
+        "at": {"map": "klinik", "object": "betten"}
+      },
+      {
+        "text": "Besuch Emma im Wartezimmer von Data-AL in Neu-Ulm.",
+        "done": "nie",
+        "at": {"map": "data_al", "unit": "emma"}
+      }
+    ]
+  },
+  "kopien": {
+    "title": "Viele Grüße von mir",
+    "notes": [
+      {
+        "text": "Webbi hat sich im Netz vervielfältigt. Vier Kopien antworten noch: im Kloster Wiblingen, am Sender Ermingen, in der Klinik und im Tiergarten. Er wüsste gern, wie es ihm geht."
+      },
+      {"if": ["num:kopien:4"], "text": "Du hast alle vier besucht. Es geht ihm gut, überall."}
+    ],
+    "steps": [
+      {
+        "text": "Grüß die Kopie im Kloster Wiblingen, ein Vorlesegerät.",
+        "done": "kopie_w",
+        "at": {"map": "wiblingen", "object": "kopie_w"}
+      },
+      {
+        "text": "Grüß die Kopie am Sender Ermingen, ein Warnlicht.",
+        "done": "kopie_s",
+        "at": {"map": "sender", "object": "kopie_s"}
+      },
+      {
+        "text": "Grüß die Kopie in der Klinik, eine Beatmungsmaschine auf Station Null.",
+        "done": "kopie_k",
+        "at": {"map": "klinik", "object": "kopie_k"}
+      },
+      {
+        "text": "Grüß die Kopie im Tiergarten, einen Audioführer.",
+        "done": "kopie_t",
+        "at": {"map": "tiergarten", "object": "kopie_t"}
+      },
+      {"text": "Erzähl Webbi, wie es ihm geht.", "done": "nie", "at": {"map": "data_al", "unit": "webbi"}}
     ]
   }
 }

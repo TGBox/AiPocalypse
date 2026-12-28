@@ -13,8 +13,8 @@ const PLASTER: Dictionary = {
 	"3": [Color(0.50, 0.56, 0.46), Color(0.42, 0.22, 0.14)], "4": [Color(0.46, 0.53, 0.58), Color(0.27, 0.24, 0.25)],
 	"5": [Color(0.72, 0.67, 0.57), Color(0.49, 0.25, 0.15)],
 }
-const TALL: Array[String] = ["house", "brick", "train", "wall", "timber", "white", "gothic", "pillar", "shelf", "server", "vending", "tree", "door", "gate", "portal", "stall", "lift"]
-const ANIMATED: Array[String] = ["candles", "server", "terminal", "socket", "altar", "lamp", "clock", "display", "radio", "ticket"]
+const TALL: Array[String] = ["house", "brick", "train", "wall", "timber", "white", "gothic", "pillar", "shelf", "server", "vending", "tree", "door", "gate", "portal", "stall", "lift", "mast"]
+const ANIMATED: Array[String] = ["candles", "server", "terminal", "socket", "altar", "lamp", "clock", "display", "radio", "ticket", "mast"]
 const LIGHTS: Dictionary = {
 	"lamp": Color(1.0, 0.82, 0.5), "candles": Color(1.0, 0.7, 0.35), "terminal": Color(0.4, 1.0, 0.5),
 	"server": Color(0.35, 0.7, 1.0), "socket": Color(0.5, 0.7, 1.0), "altar": Color(1.0, 0.7, 0.4),
@@ -122,6 +122,8 @@ func _draw() -> void:
 			Painter.box(self, base, Vector2(0.8, 1.2), 7, Color(0.33, 0.25, 0.17))
 			Painter.box(self, base + Vector2(0, -7), Vector2(0.72, 1.1), 3, Color(0.45, 0.47, 0.40))
 			Painter.box(self, base + Vector2(6, -14), Vector2(0.6, 0.3), 2, Color(0.72, 0.70, 0.62))
+			if object.get("sleeping", false):
+				_draw_sleeper(tone)
 		"door", "gate": _draw_door()
 		"locker":
 			Painter.box(self, base, Vector2(0.7, 0.8), 38, Color(0.33, 0.40, 0.38))
@@ -190,6 +192,7 @@ func _draw() -> void:
 			Painter.box(self, base + Vector2(0, -14), Vector2(0.7, 0.45), 12, Color(0.28, 0.32, 0.28))
 			draw_rect(Rect2(-7, -20, 5, 3), Color(1.0, 0.7, 0.3, 0.6 + 0.4 * sin(_time * 8.0)))
 			draw_line(Vector2(4, -26), Vector2(11, -46), Color(0.6, 0.6, 0.6), 1.0)
+		"mast": _draw_mast()
 		"glider":
 			Painter.shadow(self, Vector2(0, 6), 20)
 			for side: float in [-1.0, 1.0]:
@@ -448,6 +451,40 @@ func _draw_stall(tone: float) -> void:
 	draw_colored_polygon(PackedVector2Array([Vector2(-14, -36), Vector2(-7, -32), Vector2(-3, -48), Vector2(-8, -50)]), Color(0.78, 0.74, 0.62))
 	for i: int in 5:
 		draw_circle(Vector2(-10 + i * 4, -13 + i * 1.5), 2.5, Color(0.65, 0.45, 0.18).lerp(Color(0.35, 0.45, 0.25), Painter.noise(cell, i)))
+
+
+## Somebody under a blanket, seen from above: head on the pillow, feet towards the camera.
+func _draw_sleeper(tone: float) -> void:
+	var skin: Color = Color(0.86, 0.69, 0.55).lerp(Color(0.62, 0.45, 0.33), tone * 0.7)
+	var hair: Color = Color(0.25, 0.18, 0.13).lerp(Color(0.75, 0.72, 0.68), tone)
+	draw_circle(Vector2(7, -21), 5.5, hair)
+	draw_circle(Vector2(6, -19), 4.5, skin)
+	draw_line(Vector2(3.5, -19), Vector2(5.5, -18.5), Color(0.2, 0.12, 0.1), 1.0)
+	var blanket: Color = Color(0.62, 0.72, 0.76)
+	draw_colored_polygon(PackedVector2Array([Vector2(3, -20), Vector2(13, -14), Vector2(-6, -3), Vector2(-17, -9)]), blanket)
+	draw_colored_polygon(PackedVector2Array([Vector2(13, -14), Vector2(13, -10), Vector2(-6, 1), Vector2(-6, -3)]), blanket.darkened(0.25))
+	draw_line(Vector2(1, -18), Vector2(11, -12.5), blanket.lightened(0.3), 2.0)
+
+
+## Transmitter on a hill. The light on top tells aeroplanes where not to fly.
+func _draw_mast() -> void:
+	var steel: Color = Color(0.50, 0.30, 0.24)
+	Painter.box(self, Vector2(0, 4), Vector2(1.9, 1.9), 9, Color(0.42, 0.43, 0.42))
+	for step: int in 12:
+		var low: float = -5.0 - step * 17.0
+		var wide: float = 13.0 - step
+		var tone: Color = steel if step % 2 == 0 else Color(0.72, 0.70, 0.66)
+		for side: float in [-1.0, 1.0]:
+			draw_line(Vector2(wide * side, low), Vector2((wide - 1.0) * side, low - 17.0), tone, 2.0)
+			draw_line(Vector2(wide * side, low), Vector2(-(wide - 1.0) * side, low - 17.0), tone.darkened(0.3), 1.0)
+		draw_line(Vector2(-wide, low), Vector2(wide, low), tone, 1.0)
+	draw_line(Vector2(0, -209), Vector2(0, -236), steel, 2.0)
+	for dish: Vector2 in [Vector2(-9, -128), Vector2(10, -158)]:
+		draw_circle(dish, 7.0, Color(0.68, 0.70, 0.68))
+		draw_circle(dish, 4.0, Color(0.50, 0.52, 0.52))
+	if fmod(_time, 1.6) < 0.8:
+		draw_circle(Vector2(0, -237), 6.0, Color(1.0, 0.2, 0.1, 0.35))
+		draw_circle(Vector2(0, -237), 3.0, Color(1.0, 0.3, 0.2))
 
 
 func _draw_server() -> void:

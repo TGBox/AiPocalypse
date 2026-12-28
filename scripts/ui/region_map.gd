@@ -114,3 +114,22 @@ func _draw_landmark(place: String, at: Vector2) -> void:
 				var tall: float = 10.0 + i * 5.0
 				draw_rect(Rect2(at + Vector2(-15 + i * 10, 12 - tall), Vector2(8, tall)), INK)
 			draw_line(at + Vector2(9, -3), at + Vector2(9, -16), INK, 2.0)
+		"wiblingen":
+			for x: float in [-11.0, 7.0]:
+				draw_rect(Rect2(at + Vector2(x, -10), Vector2(5, 22)), INK)
+				draw_circle(at + Vector2(x + 2.5, -11), 4.0, INK)
+			draw_rect(Rect2(at + Vector2(-7, -2), Vector2(15, 14)), Color(INK, 0.8))
+		"sender":
+			draw_line(at + Vector2(-7, 12), at + Vector2(0, -20), INK, 2.0)
+			draw_line(at + Vector2(7, 12), at + Vector2(0, -20), INK, 2.0)
+			for i: int in 3:
+				draw_line(at + Vector2(-5 + i * 1.6, 4 - i * 8), at + Vector2(5 - i * 1.6, 4 - i * 8), INK, 1.5)
+				draw_arc(at + Vector2(0, -20), 6.0 + i * 5.0, -PI * 0.35, PI * 0.1, 6, Color(INK, 0.7), 1.5)
+		"klinik":
+			draw_rect(Rect2(at + Vector2(-13, -12), Vector2(26, 24)), Color(INK, 0.85))
+			draw_rect(Rect2(at + Vector2(-2, -8), Vector2(4, 14)), Color(0.85, 0.8, 0.66))
+			draw_rect(Rect2(at + Vector2(-7, -3), Vector2(14, 4)), Color(0.85, 0.8, 0.66))
+		"tiergarten":
+			draw_colored_polygon(PackedVector2Array([at + Vector2(-16, 8), at + Vector2(-4, -6), at + Vector2(6, -3), at + Vector2(16, 6), at + Vector2(4, 11)]), INK)
+			for i: int in 4:
+				draw_line(at + Vector2(-14 + i * 9, -12), at + Vector2(-14 + i * 9, 13), Color(INK, 0.6), 1.5)

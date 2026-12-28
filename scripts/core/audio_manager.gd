@@ -6,13 +6,13 @@ extends Node
 signal volume_changed
 
 const VOICES: int = 14
-const TRACKS: Array[String] = ["titel", "burg", "stadt", "kampf", "stadt_nacht", "umland", "tief", "amt", "orgel", "freistaat", "umland_nacht"]
+const TRACKS: Array[String] = ["titel", "burg", "stadt", "kampf", "stadt_nacht", "umland", "tief", "amt", "orgel", "freistaat", "umland_nacht", "praxis"]
 const SETTINGS_FILE: String = "user://settings.cfg"
 const DEFAULT_VOLUMES: Dictionary = {"Effects": 0.8, "Music": 0.6}
 const DRY_SOUNDS: Array[String] = ["click", "type", "bag", "bons", "level", "knell", "alarm"]
 ## Size and share of the echo for every kind of place.
 const ROOMS: Dictionary = {
-	"burg": [0.45, 0.14], "stadt": [0.55, 0.12], "tief": [0.72, 0.26], "orgel": [0.92, 0.34], "amt": [0.55, 0.18], "titel": [0.5, 0.1],
+	"burg": [0.45, 0.14], "stadt": [0.55, 0.12], "tief": [0.72, 0.26], "orgel": [0.92, 0.34], "amt": [0.55, 0.18], "praxis": [0.4, 0.12], "titel": [0.5, 0.1],
 	"umland": [0.3, 0.06], "umland_nacht": [0.35, 0.1], "stadt_nacht": [0.65, 0.18], "freistaat": [0.4, 0.1],
 }
 const MUSIC_FADE: float = 1.6

@@ -1,9 +1,10 @@
 class_name CreatureArt
 extends RefCounted
 
-## Pictures of the figures that live outside the city: boars, mowers, divers and the lady of the lake.
+## Pictures of the figures that live outside the city: boars, mowers, divers the lady of the lake,
+## the robots every company once hired, and what is left of the zoo.
 
-const KINDS: Array[String] = ["boar", "mower", "diver", "nymph", "mortar"]
+const KINDS: Array[String] = ["boar", "mower", "diver", "nymph", "mortar", "android", "penguin", "croc", "silverfish"]
 const TUSK: Color = Color(0.90, 0.86, 0.72)
 
 
@@ -14,6 +15,10 @@ static func draw(view: UnitView, kind: String, color: Color, time: float) -> voi
 		"diver": _draw_diver(view, color, time)
 		"nymph": _draw_nymph(view, color, time)
 		"mortar": _draw_mortar(view, color, time)
+		"android": _draw_android(view, color, time)
+		"penguin": _draw_penguin(view, time)
+		"croc": _draw_croc(view, color, time)
+		"silverfish": _draw_silverfish(view, color, time)
 
 
 static func _draw_boar(view: UnitView, color: Color, time: float) -> void:
@@ -97,6 +102,98 @@ static func _draw_mortar(view: UnitView, color: Color, time: float) -> void:
 		view.draw_circle(mouth + Vector2.from_angle(TAU * i / 5.0 + time * 0.3) * 7.0, 1.2, Color(0.85, 0.25, 0.25) if i % 2 == 0 else Color(0.92, 0.90, 0.80))
 	view.draw_line(mouth + Vector2(2, 6), mouth + Vector2(4, 15 + sin(time * 2.0) * 2.0), Color(0.88, 0.85, 0.95), 2.0)
 	view.eye(Vector2(6 * side, -24), 2.5)
+
+
+## Slim robot with a dark glass face. "badge" is the name on its tag and a red cross, the others still wear the price.
+static func _draw_android(view: UnitView, color: Color, time: float) -> void:
+	var side: float = view.side()
+	var friendly: bool = view.unit.look.has("badge")
+	var dark: Color = Color(0.13, 0.14, 0.16)
+	var stride: float = sin(time * 9.0) * 4.0 if view.walking else 0.0
+	for foot: float in [-1.0, 1.0]:
+		var knee: Vector2 = Vector2(3.5 * foot + stride * foot * 0.6, -9)
+		Painter.limb(view, Vector2(3.5 * foot, -18), knee, 4.0, color)
+		Painter.limb(view, knee, Vector2(3.5 * foot + stride * foot, 0), 3.0, dark)
+	var wave: float = sin(time * 5.0) * 4.0 if friendly and fmod(time, 9.0) < 1.6 else 0.0
+	Painter.limb(view, Vector2(-7 * side, -32), Vector2(-10 * side, -20 - stride), 3.0, color.darkened(0.12))
+	view.draw_colored_polygon(PackedVector2Array([Vector2(-8, -36), Vector2(8, -36), Vector2(6, -17), Vector2(-6, -17)]), Painter.OUTLINE)
+	view.draw_colored_polygon(PackedVector2Array([Vector2(-7, -35), Vector2(7, -35), Vector2(5, -18), Vector2(-5, -18)]), color)
+	view.draw_colored_polygon(PackedVector2Array([Vector2(-7, -35), Vector2(-2, -35), Vector2(-2, -18), Vector2(-5, -18)]), color.lightened(0.25))
+	view.draw_line(Vector2(-5, -22), Vector2(5, -22), dark, 1.0)
+	var hand: Vector2 = Vector2((13.0 + view.strike * 7.0) * side, -26 - absf(wave) * 2.5)
+	Painter.limb(view, Vector2(7 * side, -32), hand, 3.0, color.darkened(0.05))
+	view.draw_circle(hand, 2.0, dark)
+	var head: Vector2 = Vector2(0, -44 + sin(time * 1.7) * 0.5)
+	view.draw_line(Vector2(0, -36), head, dark, 3.0)
+	view.draw_colored_polygon(_oval(head, Vector2(7, 8)), Painter.OUTLINE)
+	view.draw_colored_polygon(_oval(head, Vector2(6, 7)), color)
+	view.draw_colored_polygon(_oval(head + Vector2(1.5 * side, 0), Vector2(4.5, 6)), dark)
+	view.eye(head + Vector2(3 * side, -1), 1.0)
+	view.eye(head + Vector2(0, -1), 1.0)
+	if friendly:
+		view.draw_rect(Rect2(-6, -32, 6, 4), Color(0.95, 0.95, 0.92))
+		view.draw_line(Vector2(-3, -31.5), Vector2(-3, -28.5), Color(0.80, 0.14, 0.12), 1.0)
+		view.draw_line(Vector2(-4.5, -30), Vector2(-1.5, -30), Color(0.80, 0.14, 0.12), 1.0)
+		view.draw_line(head + Vector2(0, 3), head + Vector2(3 * side, 3), Color(0.45, 0.95, 0.65), 1.0)
+	else:
+		view.draw_rect(Rect2(1, -31, 7, 5), Color(0.95, 0.80, 0.18))
+		view.draw_line(Vector2(2, -27), Vector2(7, -30), Color(0.75, 0.12, 0.10), 1.0)
+
+
+## Dressed for a funeral at any time.
+static func _draw_penguin(view: UnitView, time: float) -> void:
+	var side: float = view.side()
+	var tilt: float = sin(time * 9.0) * 2.0 if view.walking else sin(time * 1.4) * 0.6
+	var black: Color = Color(0.10, 0.11, 0.14)
+	for foot: float in [-1.0, 1.0]:
+		view.draw_line(Vector2(3 * foot - 2, 0), Vector2(3 * foot + 3, 0), Color(0.90, 0.55, 0.14), 2.0)
+	view.draw_colored_polygon(_oval(Vector2(tilt * 0.4, -10), Vector2(8, 11)), Painter.OUTLINE)
+	view.draw_colored_polygon(_oval(Vector2(tilt * 0.4, -10), Vector2(7, 10)), black)
+	view.draw_colored_polygon(_oval(Vector2(tilt * 0.4 + 2 * side, -9), Vector2(4.5, 8)), Color(0.90, 0.90, 0.86))
+	view.draw_line(Vector2(-6 * side + tilt * 0.4, -15), Vector2(-9 * side, -7 - absf(tilt)), black, 3.0)
+	var head: Vector2 = Vector2(tilt, -23)
+	view.draw_circle(head, 5.0, black)
+	view.draw_line(head + Vector2(4 * side, 0), head + Vector2(9 * side, 1), Color(0.92, 0.60, 0.16), 2.0)
+	view.draw_circle(head + Vector2(2 * side, -1), 1.2, Color.WHITE)
+
+
+static func _draw_croc(view: UnitView, color: Color, time: float) -> void:
+	var side: float = view.side()
+	view.draw_set_transform(Vector2.ZERO, 0.0, Vector2(side, 1.0))
+	var stride: float = sin(time * 10.0) * 3.0 if view.walking else 0.0
+	for x: float in [-9.0, 7.0]:
+		Painter.limb(view, Vector2(x, -5), Vector2(x + (stride if x > 0.0 else -stride), 1), 3.0, color.darkened(0.3))
+	view.draw_colored_polygon(PackedVector2Array([Vector2(-12, -10), Vector2(-32, -4 + sin(time * 2.0) * 2.0), Vector2(-12, -3)]), color.darkened(0.12))
+	view.draw_colored_polygon(_oval(Vector2(-2, -7), Vector2(15, 7)), Painter.OUTLINE)
+	view.draw_colored_polygon(_oval(Vector2(-2, -7), Vector2(14, 6)), color)
+	for i: int in 7:
+		var root: Vector2 = Vector2(-13 + i * 4, -12 - sin(PI * i / 6.0) * 1.5)
+		view.draw_colored_polygon(PackedVector2Array([root + Vector2(-2, 1), root + Vector2(0, -3), root + Vector2(2, 1)]), color.darkened(0.35))
+	var gape: float = 2.0 + view.strike * 7.0 + (1.5 if fmod(time, 5.0) < 0.5 else 0.0)
+	view.draw_colored_polygon(PackedVector2Array([Vector2(10, -12), Vector2(18, -13 - gape * 0.4), Vector2(33, -8 - gape), Vector2(12, -6)]), color.lightened(0.06))
+	view.draw_colored_polygon(PackedVector2Array([Vector2(10, -6), Vector2(32, -5 + gape * 0.3), Vector2(12, -2)]), color.darkened(0.15))
+	for i: int in 5:
+		view.draw_line(Vector2(16 + i * 3.4, -7 - gape * i * 0.2), Vector2(17 + i * 3.4, -5), Color(0.93, 0.90, 0.80), 1.0)
+	view.eye(Vector2(16, -14), 1.5)
+	view.draw_set_transform(Vector2.ZERO)
+
+
+## Lives on paper. This one has read a whole library.
+static func _draw_silverfish(view: UnitView, color: Color, time: float) -> void:
+	var side: float = view.side()
+	for i: int in range(7, -1, -1):
+		var share: float = i / 7.0
+		var middle: Vector2 = Vector2((12.0 - share * 26.0) * side, -7 + sin(time * 7.0 - i * 0.8) * 1.6)
+		var radius: Vector2 = Vector2(5.0, 8.0 - share * 5.5)
+		for leg: float in [-1.0, 1.0]:
+			view.draw_line(middle, middle + Vector2((sin(time * 14.0 + i) * 3.0 - 2.0) * side, 7.0 * leg * 0.5 + 6.0), color.darkened(0.5), 1.0)
+		view.draw_colored_polygon(_oval(middle, radius + Vector2.ONE), Painter.OUTLINE)
+		view.draw_colored_polygon(_oval(middle, radius), color.darkened(0.10 * (i % 2)))
+		view.draw_line(middle + Vector2(-2, -radius.y * 0.6), middle + Vector2(2, -radius.y * 0.6), color.lightened(0.4), 1.0)
+	for feeler: float in [-1.0, 1.0]:
+		view.draw_line(Vector2(15 * side, -9), Vector2((27 + view.strike * 4.0) * side, -12 + feeler * 6.0 + sin(time * 5.0) * 2.0), color.lightened(0.2), 1.0)
+		view.draw_line(Vector2(-14 * side, -6), Vector2(-27 * side, -6 + feeler * 5.0), color.lightened(0.1), 1.0)
+	view.eye(Vector2(15 * side, -10), 1.2)
 
 
 ## A column of water that would like to be a woman.

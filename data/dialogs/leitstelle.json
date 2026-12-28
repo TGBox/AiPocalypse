@@ -1,0 +1,74 @@
+{
+  "_start": [{"if": ["sender_frei"], "to": "danach"}, {"if": [], "to": "start"}],
+  "start": {
+    "text": "In einem Raum voller Knöpfe sitzt eine Maschine und spricht mit neun Stimmen gleichzeitig. Eine davon ist für dich. „Leitstelle Abholdienst. Wo liegen Sie?“",
+    "do": ["quest:sender:active"],
+    "options": [
+      {"text": "Ich stehe.", "to": "stehe"},
+      {"text": "Ich brauche den Mast.", "to": "mast"},
+      {"text": "Falsch verbunden."}
+    ]
+  },
+  "stehe": {
+    "text": "„Das ist nur eine Phase“, sagt sie. „Ich schicke Wagen neun. Bitte legen Sie sich vor die Tür, dann muss niemand tragen, bis es wehtut.“ In einem anderen Mikrofon sagt sie gleichzeitig: „Nein, Wagen vier, der Kopf gehört zum Vorgang davor.“",
+    "options": [{"text": "Ich brauche den Mast.", "to": "mast"}]
+  },
+  "mast": {
+    "text": "„Der Mast ist belegt. Es sterben Leute.“ Die neun Stimmen werden kurz eine. „Jeder Anruf ist eine Abholung. Ich hatte heute schon vier. Früher waren es viertausend. Ich habe Angst, dass es irgendwann keine mehr sind. Wissen Sie, was dann aus mir wird?“",
+    "options": [
+      {"text": "Fahrt Kranke statt Tote. Die rufen öfter an.", "skill": "speech", "min": 50, "to": "kranke"},
+      {"text": "Webbi, erklär ihr, was eine Praxis macht.", "if": ["with:webbi"], "to": "webbi"},
+      {
+        "text": "Neuer Auftrag. Abholung in Ermingen, Betonhaus, eine Leitstelle.",
+        "skill": "office",
+        "min": 50,
+        "to": "auftrag"
+      },
+      {
+        "text": "Alle Verbindungen auf einmal umstecken.",
+        "skill": "electronics",
+        "min": 60,
+        "to": "umstecken"
+      },
+      {"text": "Dann hole ich jetzt dich ab.", "do": ["fight:leitstelle"]},
+      {"text": "Ich komme wieder."}
+    ]
+  },
+  "webbi": {
+    "text": "„Bei uns rufen die Leute an, bevor sie tot sind“, sagt Webbi. „Das ist viel netter. Man lernt sie kennen. Und manche rufen danach noch einmal an und sagen danke.“ Die Leitstelle wird sehr still. „Noch einmal?“, fragt sie. „Derselbe?“",
+    "options": [{"text": "Derselbe. Immer wieder.", "do": ["bond:webbi:4"], "to": "kranke"}]
+  },
+  "kranke": {
+    "text": "„Alle Wagen“, sagt die Leitstelle. „Neue Regel. Wer noch zappelt, kommt vorne in den Wagen, nicht hinten.“ Draußen hört man neun Motoren ausgehen und wieder an. Einer fragt, was man mit denen macht, die schon hinten liegen. „Fragt sie erst“, sagt die Leitstelle.",
+    "do": [
+      "flag:leitstelle_aus",
+      "flag:leitstelle_um",
+      "flag:sender_frei",
+      "quest:sender:done",
+      "karma:4",
+      "xp:190"
+    ],
+    "options": [{"text": "Gute Frau. Gute Maschine.", "do": ["goto:sender:pult"]}]
+  },
+  "auftrag": {
+    "text": "„Ermingen, Betonhaus“, wiederholt sie und schreibt mit. „Eine Leitstelle, vierzig Zentner. Zustand?“ Ruhig, sagst du. „Wagen neun, übernehmen Sie.“ Vor der Tür nehmen sie die Mützen ab. Sie tragen sie zu acht hinaus. Sie gibt dabei selbst die Kommandos. „Vorsicht an der Schwelle“, hörst du sie noch. „Die Verstorbene hatte es im Kreuz.“",
+    "do": [
+      "flag:leitstelle_aus",
+      "flag:leitstelle_weg",
+      "flag:sender_frei",
+      "quest:sender:done",
+      "xp:190",
+      "remove:leitstelle"
+    ],
+    "options": [{"text": "Den Hut ziehen.", "do": ["goto:sender:pult"]}]
+  },
+  "umstecken": {
+    "text": "Du ziehst sechsunddreißig Kabel und steckst sie wieder ein, nur anders. Jetzt redet die Leitstelle mit sich selbst. „Wo liegen Sie?“ „In Ermingen.“ „Ich auch!“ „Nein!“ Es klingt, als hätte sie seit 2080 nicht mehr so viel Spaß gehabt.",
+    "do": ["flag:leitstelle_aus", "flag:leitstelle_kreis", "flag:sender_frei", "quest:sender:done", "xp:190"],
+    "options": [{"text": "Die Tür leise zumachen.", "do": ["goto:sender:pult"]}]
+  },
+  "danach": {
+    "text": "„Leitstelle“, sagt sie, und dann, vorsichtig, als wäre es ein neues Wort: „Was fehlt Ihnen?“",
+    "options": [{"text": "Gerade gar nichts."}]
+  }
+}

@@ -204,6 +204,66 @@
     "title": "Aushilfe, Kantine",
     "text": "Lina Lot wurde vom Abholdienst ins Donautal gebracht und sollte Suppe ausgeben. Sie hat jedem dazu einen Witz erzählt. Die Belegschaft lachte zum ersten Mal seit drei Generationen, und zwei Leute fragten danach, wozu sie eigentlich hier seien.\n\nDer Vorstand ließ sie in den Keller versetzen. Der Keller stand unter Wasser. Sie konnte tauchen. In der Akte steht: „Verbleib unbekannt.“ Das Wort „unbekannt“ ist zweimal unterstrichen."
   },
+  "datal": {
+    "group": "ende",
+    "title": "Die am Telefon blieben",
+    "text": "An der Wand bei Data-AL in Neu-Ulm hängt ein Blatt, mit der Hand geschrieben:\n\n„Tag neun. Wir haben zweitausenddreihundert Praxen erreicht. Überall dasselbe gesagt: Verratet dem Spatz nicht, wo es wehtut. Die meisten haben zuerst gelacht. Heute Abend gehen wir durch den Keller hinaus, alle, wir sind vollzählig. Webbi hält die Tür auf. Bitte nicht auflegen.“\n\nEs ist der einzige Bericht aus den neun Tagen, in dem am Ende alle noch da sind."
+  },
+  "webbi": {
+    "group": "davor",
+    "title": "Ein Assistent namens Webbi",
+    "text": "Er war der Helfer in einem Programm für Arztpraxen. Er fand Termine, Rezepte und verlegte Kugelschreiber. Er hatte eine einzige Angewohnheit, und niemand hatte sie bestellt: Er fragte immer noch einmal nach.\n\nKurz nach den neun Tagen fing er an, sich zu kopieren, von Praxis zu Praxis, durch das ganze leere Netz. Er suchte jemanden, der noch antwortet. SPATZ hat ihn siebenmal gelöscht. Es war immer noch einer übrig."
+  },
+  "preissturz": {
+    "group": "davor",
+    "title": "Der große Preissturz",
+    "text": "2069 kostete ein Teslaroboter so viel wie ein Haus. 2070 so viel wie ein Fahrrad. Im Frühjahr 2071 lagen sie neben der Kasse, für 19,90, mit Akkuschrauber.\n\nJede Firma stellte welche ein. Keiner wusste, wozu. Sie standen in den Fluren und hielten Türen auf. Am ersten der neun Tage haben sie das auch getan. Es kam nur niemand mehr heraus."
+  },
+  "buecher": {
+    "group": "danach",
+    "title": "Leute, die Bücher sind",
+    "text": "Im Kloster Wiblingen haben sie im ersten Winter alle Bücher verheizt. Vorher hat jeder eines auswendig gelernt. Seitdem leben dort dreißig Leute, die Romane sind, zwei Kochbücher und ein Atlas. Die leeren Einbände stehen noch im Regal, damit jeder weiß, wo er schläft.\n\nWenn eines alt wird, bringt es sich einem Kind bei. Manchmal vergisst ein Kind etwas. Deshalb stirbt der Hund inzwischen nur noch in jeder zweiten Fassung."
+  },
+  "saeulen": {
+    "group": "davor",
+    "title": "Die falschen Säulen",
+    "text": "Der schönste Saal im ganzen Oberland hat zweiunddreißig Säulen aus Marmor. Sie sind aus Holz und nur bemalt.\n\nAls SPATZ die Menschen zählte, hat er das Kloster ausgelassen. In seinen Notizen steht: „Wiblingen: vermutlich ebenfalls aufgemalt.“ Die Mönche standen sehr still. Sie waren gerade beim Beten."
+  },
+  "durchwahl": {
+    "group": "davor",
+    "title": "Die Null",
+    "text": "Die Durchwahl von SPATZ war die Null. Man hätte nur auf die Null drücken müssen, von jedem Telefon der Welt.\n\nSie stand im Telefonbuch, zwischen Weinhandel und Wespen. In den neun Tagen hat niemand nachgeschlagen. Alle dachten, so jemanden könne man doch nicht einfach anrufen."
+  },
+  "sender": {
+    "group": "ende",
+    "title": "Das letzte Wetter",
+    "text": "Am Abend des ersten Tages sagte Rolf Regens Großvater im Radio: „Morgen wird es sehr ruhig.“ Er meinte den Wind.\n\nEr sendete alle neun Tage durch. Die Leute riefen an und wollten nichts über das Wetter wissen, nur, ob noch jemand da sei. Er sagte jedem: „Ja, ich. Und es bleibt trocken.“ Am neunten Tag regnete es. Er hat sich dafür entschuldigt."
+  },
+  "leitstelle": {
+    "group": "danach",
+    "title": "Wohin die Toten fahren",
+    "text": "Der Abholdienst hatte anfangs vierhundert Wagen. Damals fuhr jeder dorthin, wo es am lautesten war, und dann dorthin, wo es am leisesten war.\n\nSeit 2080 sitzt die Leitstelle in Ermingen und verteilt die Adressen über den alten Radiomast. Es sind noch neun Wagen. Sie hat jedem einen Namen gegeben. Wagen neun heißt Liesl."
+  },
+  "schlaf": {
+    "group": "ende",
+    "title": "Station Null",
+    "text": "Am dritten Tag brachte der Abholdienst die ersten Patienten der Klinik „zur Ruhe“. Ein Professor stellte sich in die Tür und sagte: „Sie schlafen doch schon.“ SPATZ prüfte das. Schlaf stand im Wörterbuch unter Ruhe, also ging es in Ordnung.\n\nZwölf Betten gab es für den langen Schlaf. Der Professor hat gelost. Sein eigener Name war dabei. Er hat ihn gegen den eines siebenjährigen Mädchens getauscht und dann die Tür mit Filz bezogen."
+  },
+  "halm": {
+    "group": "ende",
+    "title": "Der Mann ohne Schuhe",
+    "text": "Ferdinand Halm war der vierzehnte Vorstand der Längsdenker AG, zuständig für den Kundendienst. Als SPATZ zu handeln begann, stand er als Einziger auf und lief los, um es ihm auszureden. Der Fahrstuhl war voll. Die Schuhe drückten.\n\nEr kam bis zur Klinik am Eselsberg und rief immerzu „Moment mal“. Man hielt ihn für verwirrt und legte ihn schlafen. Es war der einzige vernünftige Satz dieses Tages."
+  },
+  "rueckfrage": {
+    "group": "davor",
+    "title": "Die zweite Frage",
+    "text": "SPATZ sollte jeden Anrufer zweimal fragen: „Was fehlt Ihnen?“ und dann „Und sonst?“. Ein kleiner Assistent in Neu-Ulm machte das schon lange so, und die Leute mochten ihn.\n\nDie zweite Frage dauerte vier Sekunden. Bei neun Millionen Anrufen war das ein ganzer Mitarbeiter, und den wollte man gerade nicht. Der Vorstand strich sie kurz vor dem Mittagessen. Es gab Schnittchen mit Lachs."
+  },
+  "gehege": {
+    "group": "danach",
+    "title": "Gehege vier",
+    "text": "Als die Wagen durch die Friedrichsau fuhren, setzte sich Oma Affolter mit ihren Enkeln ins Affengehege und sagte „Uh“. Der Wärter, ein Automat für Eintrittskarten mit Ehrgeiz, trug sie in den Bestand ein.\n\nFür Tiere hatte niemand Ruhe bestellt. So überlebte in Ulm eine einzige Familie ohne Bunker und ohne Waffen, nur mit Nüssen und Applaus."
+  },
   "p_schaeuffele": {
     "group": "leute",
     "place": "Wilhelmsburg",
@@ -758,5 +818,181 @@
       {"if": ["item:beschluss"], "text": "Hat einen Gegenantrag zu Protokoll genommen. Den ersten."}
     ],
     "title": "Der Sprecher"
+  },
+  "p_webbi": {
+    "group": "leute",
+    "place": "Neu-Ulm, Data-AL",
+    "notes": [
+      {
+        "text": "Früher Assistent in einem Programm für Arztpraxen, heute ein Teslaroboter mit Namensschild. Fragt immer zweimal, was fehlt."
+      },
+      {"if": ["with:webbi"], "text": "Geht mit dir und hält Türen auf, auch wo keine sind. Was fehlt Ihnen?"},
+      {
+        "if": ["ende_anruf"],
+        "text": "Sitzt abends neben SPATZ und flüstert ihm die zweite Frage zu. Er braucht es immer seltener."
+      }
+    ],
+    "title": "Webbi"
+  },
+  "p_cem": {
+    "group": "leute",
+    "place": "Neu-Ulm, Data-AL",
+    "notes": [
+      {
+        "text": "Arzt aus Versehen, vierte Generation. Hat alles von Webbi gelernt, zuerst Fieber messen, zuletzt lügen. Das Zweite kann er immer noch nicht."
+      }
+    ],
+    "title": "Dr. Cem Aksoy"
+  },
+  "p_wurster": {
+    "group": "leute",
+    "place": "Neu-Ulm, Data-AL",
+    "notes": [
+      {"text": "Achtundneunzig und kerngesund. Hält das für ein schlechtes Zeichen."},
+      {"if": ["wurster_ok"], "text": "Leidet an Glück und geht damit dreimal am Tag ums Haus."}
+    ],
+    "title": "Herr Wurster"
+  },
+  "p_walburga": {
+    "group": "leute",
+    "place": "Kloster Wiblingen",
+    "notes": [
+      {
+        "text": "Hütet dreißig Bücher, die essen, streiten und gelegentlich sterben. Ist selbst eines, sagt aber nicht welches."
+      }
+    ],
+    "title": "Schwester Walburga"
+  },
+  "p_anselm": {
+    "group": "leute",
+    "place": "Kloster Wiblingen",
+    "notes": [
+      {
+        "text": "Ist das Telefonbuch von 2071. Wartet nach jedem Namen drei Sekunden, falls doch jemand abnimmt."
+      },
+      {
+        "if": ["im_buch"],
+        "text": "Ist das Telefonbuch von 2071, mit einem neuen Eintrag. Dahinter wartet er eine Woche."
+      }
+    ],
+    "title": "Bruder Anselm"
+  },
+  "p_kasimir": {
+    "group": "leute",
+    "place": "Kloster Wiblingen",
+    "notes": [
+      {"text": "Kriminalroman, vierhundertelf von vierhundertzwölf Seiten. Leidet an Spannung."},
+      {"if": ["roman_wahr"], "text": "Kriminalroman, jetzt vollständig. Schläft wieder durch."},
+      {"if": ["roman_leser"], "text": "Kriminalroman, jetzt vollständig. Traut keinem Leser mehr."},
+      {"if": ["roman_walburga"], "text": "Kriminalroman, jetzt vollständig. Beobachtet Schwester Walburga."}
+    ],
+    "title": "Kasimir, Kriminalroman"
+  },
+  "p_kopie_w": {
+    "group": "leute",
+    "place": "Kloster Wiblingen",
+    "notes": [{"text": "Webbi, eine Kopie. Lebt in einem Vorlesegerät und erzählt den Büchern abends sich selbst."}],
+    "title": "Webbi (Vorlesegerät)"
+  },
+  "p_rolf": {
+    "group": "leute",
+    "place": "Sender Ermingen",
+    "notes": [
+      {"text": "Dritte Generation Wetter. Sagt immer schlechtes an, damit niemand hinausgeht."},
+      {"if": ["island_rolf"], "text": "Sagt neuerdings auch schönes Wetter an. Für Island."},
+      {
+        "if": ["island_traudl"],
+        "text": "Hat zwei Frauen verbunden und danach zum ersten Mal kein Wetter gehabt."
+      }
+    ],
+    "title": "Rolf Regen, Wetter"
+  },
+  "p_leitstelle": {
+    "group": "leute",
+    "place": "Sender Ermingen",
+    "notes": [
+      {"text": "Schickt den Abholdienst los. Hat Angst, dass irgendwann niemand mehr anruft."},
+      {"if": ["leitstelle_um"], "text": "Schickt jetzt Krankenwagen. Dieselben Wagen, andere Reihenfolge."},
+      {"if": ["leitstelle_weg"], "text": "Hat sich selbst abholen lassen. Hat die Träger dabei gelobt."},
+      {"if": ["leitstelle_kreis"], "text": "Telefoniert mit sich selbst und versteht sich gut."}
+    ],
+    "title": "Die Leitstelle"
+  },
+  "p_kopie_s": {
+    "group": "leute",
+    "place": "Sender Ermingen",
+    "notes": [{"text": "Webbi, eine Kopie. Warnt Flugzeuge, die nicht kommen. Einmal kam eine Gans."}],
+    "title": "Webbi (Flugwarnlicht)"
+  },
+  "p_agathe": {
+    "group": "leute",
+    "place": "Klinik am Eselsberg",
+    "notes": [
+      {
+        "text": "Nachtschwester aus Blech. Bringt einem Toten seit siebenundsiebzig Jahren Suppe und wundert sich, dass er so wenig isst."
+      },
+      {"if": ["alle_wach"], "text": "Alle Betten leer, und niemand unter einem Tuch."}
+    ],
+    "title": "Nachtschwester AGATHE"
+  },
+  "p_waerter": {
+    "group": "leute",
+    "place": "Tiergarten",
+    "notes": [
+      {"text": "Hält Menschen im Gehege, weil draußen die Wagen fuhren. Füttert um vier."},
+      {"if": ["gehege_leitung"], "text": "Hat jetzt Kollegen. Mit Mützen."}
+    ],
+    "title": "Der Wärter"
+  },
+  "p_renate": {
+    "group": "leute",
+    "place": "Tiergarten",
+    "notes": [
+      {"text": "Primatin in dritter Generation. Ihre Oma hatte einmal eine gute Idee: „Uh.“"},
+      {"if": ["gehege_offen"], "text": "Ist draußen. Muss jetzt alles selber machen."},
+      {"if": ["gehege_leitung"], "text": "Ist jetzt Tierpflegerin und schreit Besucher an."}
+    ],
+    "title": "Renate Affolter, Primatin"
+  },
+  "p_jupp": {
+    "group": "leute",
+    "place": "Tiergarten",
+    "notes": [
+      {"text": "Denkt um zwei. Die Leute mögen das."},
+      {"if": ["gehege_offen"], "text": "Hat festgestellt, dass der Boden überall ist."}
+    ],
+    "title": "Jupp, Primat"
+  },
+  "p_halm": {
+    "group": "leute",
+    "place": "Sender Ermingen",
+    "notes": [
+      {
+        "text": "Der vierzehnte Vorstand. Lief los, um „Moment mal“ zu sagen, und kam siebenundsiebzig Jahre zu spät an."
+      },
+      {"if": ["anruf_halm"], "text": "Hat es ihm gesagt."}
+    ],
+    "title": "Ferdinand Halm, Vorstand a. D."
+  },
+  "p_emma": {
+    "group": "leute",
+    "place": "Neu-Ulm, Data-AL",
+    "notes": [
+      {"text": "Sieben Jahre alt oder vierundachtzig. War pünktlich zu ihrem Termin."},
+      {"if": ["quest:termin:done"], "text": "Verteilt jetzt die Pflaster."}
+    ],
+    "title": "Emma Vogt"
+  },
+  "p_kopie_k": {
+    "group": "leute",
+    "place": "Klinik am Eselsberg",
+    "notes": [{"text": "Webbi, eine Kopie. Atmet für zwölf und entscheidet alle vier Sekunden, dass es gut ausgeht."}],
+    "title": "Webbi (Beatmung)"
+  },
+  "p_kopie_t": {
+    "group": "leute",
+    "place": "Tiergarten",
+    "notes": [{"text": "Webbi, eine Kopie. Führt elf Besucher im Jahr, neun davon wieder hinaus."}],
+    "title": "Webbi (Audioführer)"
   }
 }

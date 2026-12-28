@@ -1,0 +1,115 @@
+{
+  "name": "Kloster Wiblingen, Bibliothek",
+  "floor": "marble",
+  "tint": "#d3b9a0",
+  "music": "orgel",
+  "place": "wiblingen",
+  "floors": [{"rect": [1, 25, 48, 10], "kind": "slab"}, {"rect": [9, 8, 32, 9], "kind": "wood"}],
+  "entries": {"region": [25, 33], "gruft": [38, 32]},
+  "exits": [{"rect": [20, 35, 10, 1], "to": "region"}],
+  "objects": [
+    {
+      "id": "saeulen",
+      "at": [24, 18],
+      "prop": "plinth",
+      "name": "Eine der Säulen",
+      "text": "Sie sieht aus wie Marmor. Man klopft, und es klingt nach Schrank. „Alles aufgemalt“, steht auf einem Schild, „seit 1744. Bitte verraten Sie es nicht den Touristen.“ Einer hat es wohl trotzdem erfahren. Er liegt daneben.",
+      "lore": "saeulen"
+    },
+    {
+      "id": "leseliste",
+      "at": [26, 3],
+      "prop": "board",
+      "name": "Leseliste",
+      "text": "Alle Bücher des Hauses mit Alter und Gesundheit. Hinter manchen steht: vergriffen.",
+      "lore": "buecher"
+    },
+    {
+      "id": "kopie_w",
+      "at": [42, 12],
+      "prop": "radio",
+      "name": "Vorlesegerät",
+      "text": "Ein graues Gerät für Leute, die schlecht sehen. Es sieht dich an.",
+      "dialog": "kopie_w",
+      "look": {"kind": "android", "color": "#b9c4c9", "badge": "Webbi"}
+    },
+    {
+      "id": "spendenkasten",
+      "at": [45, 22],
+      "prop": "chest",
+      "name": "Kasten für Buchspenden",
+      "text": "„Bitte nur lebende Exemplare.“",
+      "loot": {"pfandbon": 16, "vesper": 2},
+      "karma": -2
+    },
+    {
+      "id": "leihtheke",
+      "at": [9, 20],
+      "prop": "locker",
+      "name": "Rückgabe",
+      "text": "Drei Mäntel, zwei Gebisse und eine Mahnung wegen eines Schneewittchens, das 2140 mit einem Jäger durchgebrannt ist.",
+      "loot": {"buch_medizin": 1, "wundspray": 2}
+    },
+    {
+      "id": "gruft_klappe",
+      "at": [40, 33],
+      "prop": "hatch",
+      "name": "Treppe zur Gruft",
+      "text": "Von unten hört man jemanden Namen aufsagen. Nach jedem macht er eine Pause.",
+      "exit": {"map": "gruft", "entry": "treppe"}
+    },
+    {
+      "id": "grabstein_faust",
+      "at": [14, 33],
+      "prop": "plinth",
+      "name": "Kleiner Grabstein",
+      "text": "„Faust, zweiter Teil. 2098 bis 2144. Keiner hat ihn je ganz verstanden, aber alle waren bei der Beerdigung.“"
+    }
+  ],
+  "units": [
+    {"id": "walburga0", "type": "walburga", "at": [24, 8], "facing": 0},
+    {"id": "kasimir0", "type": "kasimir", "at": [31, 18], "facing": 1},
+    {"id": "buch0", "type": "buch", "at": [16, 9]},
+    {"id": "buch1", "type": "buch", "at": [34, 9]},
+    {"id": "buch2", "type": "buch", "at": [12, 20]},
+    {"id": "buch3", "type": "buch", "at": [38, 15]}
+  ],
+  "rows": [
+    "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+    "G.kkkkkkkkkkkkkkkkkkkkk....kkkkkkkkkkkkkkkkkkkkk.G",
+    "G................................................G",
+    "Gk..................g........g..................kG",
+    "Gk..............................................kG",
+    "Gk..............................................kG",
+    "Gk....P.....P.....P.....P.....P.....P.....P.....kG",
+    "Gk..............................................kG",
+    "Gk..............................................kG",
+    "Gk............................u.................kG",
+    "Gk..............................................kG",
+    "G............ppp.................ppp.............G",
+    "G......................ttt.......................G",
+    "Gk..............................................kG",
+    "Gk...........ppp.................ppp............kG",
+    "Gk..............................................kG",
+    "Gk..............................................kG",
+    "Gk..............................................kG",
+    "Gk....P.....P.....P...........P.....P.....P.....kG",
+    "Gk..............................................kG",
+    "Gk................u...................u.........kG",
+    "Gk..............................................kG",
+    "G................................................G",
+    "G................................................G",
+    "GGGGGGGGGGGGGGGGGGGGGGGG..GGGGGGGGGGGGGGGGGGGGGGGG",
+    "G................................................G",
+    "G................................................G",
+    "G...T...............L.........L..............T...G",
+    "G................................................G",
+    "G........pp............................pp........G",
+    "G.............T....................T.............G",
+    "G................................................G",
+    "G................................................G",
+    "G...T........................................T...G",
+    "G................................................G",
+    "GGGGGGGGGGGGGGGGGGGG..........GGGGGGGGGGGGGGGGGGGG"
+  ]
+}

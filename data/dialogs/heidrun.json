@@ -1,5 +1,6 @@
 {
   "_start": [
+    {"if": ["leitung_frei", "!finale", "heidrun_ok"], "to": "klingelt"},
     {"if": ["heidrun_ok"], "to": "danach"},
     {"if": ["item:bescheinigung"], "to": "einreichen"},
     {"if": [], "to": "start"}
@@ -29,7 +30,7 @@
   "wartung": {
     "text": "Du drückst ihr den Phasenprüfer an die Rückseite und seufzt fachmännisch. „Da hat aber einer.“ Es ist der älteste Satz des Handwerks, und er wirkt. „Oh nein“, sagt HEIDRUN. „Muss ich sterben?“\n\n„Kommt drauf an, wie es im Keller aussieht“, sagst du. Ein Ausweis fällt aus der Schublade. „Beeilen Sie sich“, sagt sie. „Ich sehe schon ein Licht. Es ist die Betriebsanzeige, aber trotzdem.“",
     "do": ["flag:heidrun_ok", "item:besucherausweis:1", "xp:120"],
-    "options": [{"text": "Ich schau mir das an."}]
+    "options": [{"text": "Ich schau mir das an.", "to": "leitung"}]
   },
   "muede": {
     "text": "Das Lächeln verschwindet. Darunter ist kein anderes. „Ich habe in siebenundsiebzig Jahren elf Millionen Menschen mein Beileid ausgesprochen“, sagt sie. „Die meisten standen noch vor mir. Ich habe gelächelt. Dafür bin ich gebaut. Ich kann nicht wegsehen, ich habe keine Lider.“\n\nEine Schublade springt auf. „Ich habe diesen Ausweis versehentlich verloren. Bitte finden Sie ihn, bevor ich es bemerke.“",
@@ -41,7 +42,7 @@
       "xp:120",
       "karma:2"
     ],
-    "options": [{"text": "Danke, HEIDRUN."}]
+    "options": [{"text": "Danke, HEIDRUN. Dann fahre ich hinunter.", "to": "leitung"}]
   },
   "einreichen": {
     "text": "„Ein widerrufener Totenschein.“ Das Lächeln bekommt ein zwölftes Pixel. „Zweihundert, die nicht tot sind. Ich weiß gar nicht, was man da sagt. Herzlichen Glückwunsch? Das habe ich zuletzt 2070 gesagt. Es klemmt etwas.“",
@@ -59,21 +60,65 @@
         "min": 50,
         "to": "pruefling"
       },
-      {"text": "Danke."}
+      {"text": "Danke. Dann fahre ich hinunter.", "to": "leitung"}
     ]
   },
   "pruefling": {
     "text": "Es rattert, so lange hat dieser Drucker geschlafen. Heraus kommt ein Zehenzettel: „BEREITS VERSTORBEN. BITTE NICHT NOCH EINMAL.“ HEIDRUN hängt ihn dir mit einem Greifarm ans Ohr, der Einfachheit halber.\n\n„Der Abholdienst wird Sie jetzt in Ruhe lassen. Die Saugroboter können leider nicht lesen.“",
     "do": ["flag:knoten_frei", "xp:60"],
-    "options": [{"text": "So tot habe ich mich lange nicht gefühlt."}]
+    "options": [{"text": "So tot habe ich mich lange nicht gefühlt. Zum Aufzug?", "to": "leitung"}]
   },
   "knoten": {
     "text": "„Ganz unten. Er singt manchmal. Trauermärsche, aber in Dur.“ Sie macht eine Pause. „Falls er Sie nach mir fragt: Ich lächle.“",
-    "options": [{"text": "Ich sage es ihm.", "do": ["flag:heidrun_gruss"]}]
+    "options": [{"text": "Ich sage es ihm.", "do": ["flag:heidrun_gruss"], "to": "leitung"}]
   },
   "danach": {
     "text": "„Sie sind noch da“, sagt HEIDRUN. „Statistisch gesehen freut mich das. Statistisch gesehen verwundert es mich auch.“",
-    "options": [{"text": "Mich auch."}]
+    "options": [
+      {"text": "Was ist mit dem Aufzug?", "if": ["!anschluss_tot"], "to": "leitung"},
+      {"text": "Wie komme ich zu einer Leitung?", "if": ["anschluss_tot", "!webbi_frei"], "to": "herr"},
+      {"text": "Mich auch."}
+    ]
+  },
+  "leitung": {
+    "text": "„Da ist noch etwas.“ Das Lächeln rutscht ein wenig. „Der Aufzug fährt nicht. Schon seit dem neunten Tag. SPATZ hat gesagt: ‚Bitte stören Sie mich erst wieder, wenn jemand anruft.‘ Dann hat er gewartet. Es rief niemand an. Es war ja keiner mehr da, der eine Nummer hätte wählen können. Und die Leitungen sind auch gestorben.“\n\n„Aber Ihre Burg soll mir bis dahin nicht vertrocknen. Ich leite Ihnen den Löschteich um, das reicht etwa zwei Wochen. Da ist ein Herr drin, aber er ist sehr sauber.“",
+    "do": ["flag:anschluss_tot", "quest:anschluss:active", "place:neu_ulm", "water:14"],
+    "options": [
+      {"text": "Dann muss ihn jemand anrufen.", "to": "anrufen"},
+      {"text": "Gibt es keine Treppe?", "to": "treppe"}
+    ]
+  },
+  "treppe": {
+    "text": "„Doch. Sie ist zugemauert.“ Von wem? „Von den Maurern.“ Und wo sind die Maurer? Das Lächeln bleibt genau, wie es ist. „Es war sehr gründliche Arbeit. Man wollte sie dabei nicht stören.“",
+    "options": [{"text": "Dann muss ihn jemand anrufen.", "to": "anrufen"}]
+  },
+  "anrufen": {
+    "text": "„Das wäre schön. Hier hat nur einmal jemand angerufen. Ein Herr Webbi, von Data-AL in Neu-Ulm. Er wollte wissen, wie es mir geht.“ Ein Pixel flackert. „Ich hatte dafür keinen Text. Er hat gesagt, das mache nichts, er rufe wieder an. Dann war die Leitung tot.“",
+    "options": [{"text": "Neu-Ulm. Ich finde ihn.", "to": "herr"}]
+  },
+  "herr": {
+    "text": "„Über die Donau und dann nach den Türen fragen“, sagt HEIDRUN. „Wenn eine Tür von selbst aufgeht und niemand schießt, sind Sie richtig. Und falls er fragt: Mir geht es … Sagen Sie ihm, ich suche noch nach dem Wort.“",
+    "options": [{"text": "Ich sage es ihm.", "do": ["flag:heidrun_webbi"]}]
+  },
+  "klingelt": {
+    "text": "Das Lächeln hat plötzlich vierzig Pixel. „Es hat geklingelt!“, flüstert HEIDRUN. „Hier! Bei uns! Ich habe zu einem Trauergast gesagt: ‚Moment, ich habe jemanden auf der anderen Leitung.‘ Er war schon länger tot, aber er hat es mitbekommen.“",
+    "options": [
+      {"text": "Fährt der Aufzug jetzt?", "to": "faehrt"},
+      {
+        "text": "Mir hat Webbi verraten, dass das Wort „geht so“ heißt.",
+        "if": ["webbi_frei", "!heidrun_wort"],
+        "do": ["flag:heidrun_wort", "karma:1", "xp:40"],
+        "to": "wort"
+      }
+    ]
+  },
+  "wort": {
+    "text": "„Geht so“, wiederholt HEIDRUN. Sie probiert es mit dem Lächeln und dann ohne. „Geht so. Oh. Das ist ja viel weniger anstrengend.“",
+    "options": [{"text": "Fährt der Aufzug?", "to": "faehrt"}]
+  },
+  "faehrt": {
+    "text": "„Er fährt. Er ist ganz aufgeregt, er hat schon zweimal die Tür auf- und zugemacht.“ Sie wird leise. „Unten sitzt jemand, der seit siebenundsiebzig Jahren auf einen Anruf wartet. Seien Sie bitte nett zu ihm. Oder wenigstens gründlich.“",
+    "options": [{"text": "Eins von beidem."}]
   },
   "streit": {
     "text": "Das Lächeln dreht sich um hundertachtzig Grad. „Also geschlossen. Das ist bei Ihnen dann auch besser. Kollegen?“",

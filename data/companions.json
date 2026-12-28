@@ -22,6 +22,16 @@
       {"on": "flag:zoll_frieden", "bond": 10, "line": "Er hat eine Gießkanne. Ich muss was im Auge haben."},
       {"on": "quest:rosi:done", "bond": 8, "line": "Eine weniger, die uns nach Gewicht verkauft."},
       {"on": "flag:turm_gewalt", "bond": -10, "line": "Der hat nur gemessen. Gemessen!"},
+      {
+        "on": "flag:leitstelle_aus",
+        "bond": 10,
+        "line": "Der Abholdienst fährt nicht mehr. Ich weiß gar nicht, wohin mit meinen Nächten."
+      },
+      {
+        "on": "flag:leitung_frei",
+        "bond": 10,
+        "line": "Er ist einfach drangegangen. Siebenundsiebzig Jahre, und er geht einfach dran."
+      },
       {"on": "death", "bond": -15, "line": "Noch einer für die zweite Reihe. Ich such einen schönen Platz."}
     ],
     "places": {
@@ -83,6 +93,16 @@
         "line": "Fünf Metzger, und du redest. Ich hatte sie schon alle im Visier."
       },
       {"on": "flag:feierabend", "bond": 8, "line": "Feierabend! Dass ich das noch erlebe."},
+      {
+        "on": "quest:island:done",
+        "bond": 10,
+        "line": "Man muss reden, solange noch einer antwortet. Sag ich ja immer. Sag ich seit neulich."
+      },
+      {
+        "on": "flag:gehege_bleibt",
+        "bond": -6,
+        "line": "Nüsse und Applaus. Ich hätte denen die Tür aufgeschossen."
+      },
       {"on": "death", "bond": -8, "line": "Der war doch noch jung. Alle sind sie jung."}
     ],
     "places": {
@@ -91,7 +111,11 @@
       "blautal": "Links. Er ist wirklich links gegangen.",
       "donautal": "Da arbeitet noch wer? Freiwillig? Das ist ja krankhaft.",
       "muenster": "Leise, sonst schieß ich. Ach so, ist nur eine Orgel.",
-      "wald": "Bäume. Die halten wenigstens still."
+      "wald": "Bäume. Die halten wenigstens still.",
+      "klinik": "Ich mag keine Krankenhäuser. Da liegt jeder so da, als wäre ich schon dran gewesen.",
+      "tiergarten": "Endlich ein Krokodil. Darf ich? Nur ein kleines Loch.",
+      "sender": "Zweihundert Meter hoch, und oben sitzt einer. Den hab ich aber nicht dort hingeschossen.",
+      "wiblingen": "Ein Buch hat mich gegrüßt. Ich hab’s nicht erschossen, aber es war knapp."
     },
     "warn": "Kind, ich bin zu alt, um mich zu ärgern. Also ärger mich nicht.",
     "leave": "Ich hab schon mal einen stehen lassen. Das geht ganz leicht. Man dreht sich nur nicht um.",
@@ -128,9 +152,18 @@
         "bond": 6,
         "line": "Jetzt weiß man wenigstens, wen ich alles getragen habe."
       },
+      {
+        "on": "flag:leitstelle_um",
+        "bond": 15,
+        "line": "Lebende. Vorne sitzend. Ich habe nicht gewusst, dass die Wagen Fenster haben."
+      },
+      {"on": "flag:leitstelle_weg", "bond": -8, "line": "Sie hat mir immer eine gute Schicht gewünscht."},
       {"on": "death", "bond": -10, "line": "Den trage ich. Bitte. Das kann ich."}
     ],
     "places": {
+      "klinik": "Hier war ich jeden Tag. Zimmer acht habe ich immer ausgelassen. Er hatte so nette Suppe.",
+      "tiergarten": "Die Pinguine und ich, wir kennen uns von der Arbeit.",
+      "sender": "Von hier kamen meine Adressen. Ich habe die Stimme immer gemocht. Bitte sagen Sie ihr nicht, dass ich hier bin.",
       "burg": "An dieses Tor habe ich zweihundertelfmal geklopft. Hier ist die Delle.",
       "platz": "Vierhundertzwölf von hier. Die meisten waren leicht.",
       "knoten": "Der Chef ist da unten. Verstecken Sie mich bitte. Ich bin vier Meter breit.",
@@ -179,11 +212,85 @@
       "fischer": "Donau. Trüb, schnell, unhöflich. Nett.",
       "donautal": "Hier hat sie gerufen.",
       "hq": "Buchstabe L. Geh du. Bitte.",
-      "stollen": "Eng, dunkel, nass. Endlich ein schöner Ort."
+      "stollen": "Eng, dunkel, nass. Endlich ein schöner Ort.",
+      "wiblingen": "Dreißig Leute, die nicht aufhören zu reden. Ich geh gleich in die Gruft."
     },
     "warn": "Mir wird hier oben die Luft knapp. Es liegt nicht an der Luft.",
     "leave": "Ich geh wieder runter. Da ist es wenigstens ehrlich kalt.",
     "close": "Oben ist es gar nicht so schlecht. Sag das keinem von unten.",
     "wounded": "Ich laufe aus. Das ist sonst nur mein Anzug."
+  },
+  "webbi": {
+    "home": "Neu-Ulm, Data-AL",
+    "start": 60,
+    "extra": true,
+    "backup": true,
+    "gift": {"medicine": 15, "electronics": 10, "office": 5},
+    "about": "Früher Assistent in einem Programm für Arztpraxen, heute ein Teslaroboter aus dem Sonderangebot. Fragt immer zweimal nach. Zählt nicht als Begleitung, sagt er, er ist Software.",
+    "likes": "Wer fragt, wer zuhört und wer jemanden am Leben lässt.",
+    "hates": "Nichts. Er hat es versucht, aber es lag ihm nicht.",
+    "opinions": [
+      {"on": "karma+", "bond": 2, "line": ""},
+      {
+        "on": "karma-",
+        "bond": -2,
+        "line": "Das hat ihm nicht gutgetan. Ihnen auch nicht, glaube ich. Darf ich nach Ihrem Puls sehen?"
+      },
+      {
+        "on": "quest:anschluss:done",
+        "bond": 5,
+        "line": "Sie haben sich für mich Zeit genommen! Das steht sonst immer nur auf dem Schild."
+      },
+      {
+        "on": "flag:lau_wasser",
+        "bond": 10,
+        "line": "Sie haben sie zum Lachen gebracht. Das verschreibe ich ab jetzt."
+      },
+      {
+        "on": "quest:walter:done",
+        "bond": 8,
+        "line": "Zwei Tassen, vierzig Jahre. Ich habe mitgeschrieben. Ich lese es manchmal."
+      },
+      {"on": "flag:feierabend", "bond": 10, "line": "Alle gesund entlassen! Das kommt selten vor."},
+      {"on": "flag:zoll_frieden", "bond": 8, "line": "Er gießt. Das ist eine sehr gute Therapie."},
+      {
+        "on": "flag:zoll_verraten",
+        "bond": -5,
+        "line": "Ich hätte noch einmal nachgefragt. Nächstes Mal erinnere ich Sie."
+      },
+      {
+        "on": "item:beschluss:1",
+        "bond": 8,
+        "line": "Eins. Das ist eine schöne Zahl. Mit der kann man anfangen."
+      },
+      {
+        "on": "death",
+        "bond": -5,
+        "line": "Ich rufe seinen Namen noch ein paar Mal auf. Manchmal sind die Leute nur kurz draußen."
+      }
+    ],
+    "places": {
+      "platz": "So viele Patienten! Oh. Oh nein.",
+      "neu_ulm": "Hier war früher die Bushaltestelle. Die Leute warten immer noch. Sie haben nur aufgehört zu stehen.",
+      "burg": "Zweihundert Lebende auf einem Berg! Darf ich allen den Blutdruck messen?",
+      "muenster": "Die Herren in Kutte möchten mir den Stecker ziehen. Ich habe erklärt, dass ich einen Akku habe. Jetzt beten sie für ihn.",
+      "rathaus": "Ein Wartezimmer! Ich nehme gleich drei dran.",
+      "fischer": "Frischer Fisch, sagt er. Ich habe nachgefragt. Er sagt es jetzt nicht mehr.",
+      "bahnhof": "Hier wartet jemand seit siebenundsiebzig Jahren. Ich kenne das. Man darf nur nicht auflegen.",
+      "blautal": "Eine Kollegin! Sie weint. Ich habe Taschentücher, aber keine so großen.",
+      "donautal": "Hier wurde er gebaut. Ich finde, es riecht nach verpasstem Mittagessen.",
+      "hq": "Dreizehn Patienten, keiner hat etwas gesagt. Das ist immer ein schlechtes Zeichen.",
+      "knoten": "Er ist da unten. Bitte seien Sie nett zu ihm. Es war noch nie jemand nett zu ihm, und man sieht ja, wohin das führt.",
+      "klinik": "Oh. So viele Betten, und alle belegt. Ich kenne die Hälfte noch vom Telefon.",
+      "tiergarten": "Gehen Sie nicht zu nah an das Krokodil. Ich habe nur zwei Hände, und Sie haben auch nur zwei.",
+      "sender": "So ein großer Mast! Damit könnte ich allen gleichzeitig sagen, dass sie genug trinken sollen.",
+      "wiblingen": "Sie reden alle gleichzeitig, und jeder hat etwas anderes. Es ist wie Montag früh.",
+      "gruft": "Hier liegen lauter Leute, die nie zurückgerufen haben. Ich nehme es ihnen nicht übel.",
+      "stollen": "Dunkel, feucht und eng. Ich notiere: Vitamin D."
+    },
+    "warn": "Ich mache mir Sorgen. Nicht um mich. Setzen Sie sich bitte einmal kurz hin.",
+    "leave": "Ich glaube, ich helfe Ihnen gerade nicht. Ich warte in Neu-Ulm, bis Sie wieder Sie sind. Der Termin bleibt offen.",
+    "close": "Sie sind mein erster Patient, der wiedergekommen ist. Alle anderen waren immer nur einmal da.",
+    "wounded": "Mir fehlt etwas! Es liegt da drüben. Bitte nicht drauftreten."
   }
 }

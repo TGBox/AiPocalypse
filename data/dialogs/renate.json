@@ -1,0 +1,57 @@
+{
+  "_start": [
+    {"if": ["gehege_leitung"], "to": "leitung"},
+    {"if": ["gehege_offen"], "to": "offen"},
+    {"if": ["gehege_bleibt"], "to": "bleibt"},
+    {"if": [], "to": "start"}
+  ],
+  "start": {
+    "text": "Hinter dem Zaun sitzt eine Familie auf einer Bank und isst Nüsse. Eine Frau winkt. „Bitte nicht klopfen“, sagt sie. „Der Jupp denkt gerade. Das ist um zwei immer.“ Am Zaun steht: „Mensch. Sehr gesellig. Beißt nur im Dialekt.“",
+    "do": ["quest:gehege:active", "lore:gehege"],
+    "options": [
+      {"text": "Warum bist du da drin?", "to": "warum"},
+      {"text": "Ich hole euch raus.", "to": "raus"},
+      {"text": "Weiterdenken lassen."}
+    ]
+  },
+  "warum": {
+    "text": "„Meine Großmutter hat sich hier hineingesetzt, als die Wagen kamen. Sie hat sich gekratzt und ‚Uh‘ gesagt. Das war alles.“ Renate schält eine Nuss. „Hundertzwanzigtausend Leute, und die Oma sagt ‚Uh‘. Man muss auch einmal eine gute Idee haben.“",
+    "options": [
+      {"text": "Die Wagen kommen nicht mehr.", "if": ["leitstelle_aus"], "to": "raus"},
+      {"text": "Und wenn ihr heraus wollt?", "to": "raus"}
+    ]
+  },
+  "raus": {
+    "text": "Sie sieht zum Tor, dann zu Jupp, dann zum Futternapf. „Draußen muss man alles selber machen, oder? Essen. Wohnen. Die Meinung.“ Sie überlegt. „Was würden Sie tun?“",
+    "options": [
+      {
+        "text": "Hinausgehen. Man wird nur einmal gefressen.",
+        "if": ["leitstelle_aus|leitstelle_tot"],
+        "do": ["flag:gehege_offen", "quest:gehege:done", "karma:3", "xp:150"],
+        "to": "offen"
+      },
+      {
+        "text": "Noch ist es draußen gefährlich. Ich kümmere mich erst um den Abholdienst.",
+        "if": ["!leitstelle_aus", "!leitstelle_tot"]
+      },
+      {
+        "text": "Bleiben. Hier klatscht wenigstens jemand.",
+        "do": ["flag:gehege_bleibt", "quest:gehege:done", "xp:80", "item:vesper:2"],
+        "to": "bleibt"
+      },
+      {"text": "Ich rede mit dem Wärter. Vielleicht geht beides."}
+    ]
+  },
+  "offen": {
+    "text": "Renate drückt gegen das Tor. Es war nie abgeschlossen. Familie Affolter steht davor und sieht es an. Jupp macht einen Schritt, dann noch einen. „Der Boden ist ja überall“, sagt er. Es ist das Erste, was er seit Jahren gesagt hat, und Renate schreibt es sich auf.",
+    "options": [{"text": "Viel Glück."}]
+  },
+  "bleibt": {
+    "text": "„Dann bleiben wir“, sagt Renate erleichtert und schiebt dir zwei Vesper durch den Zaun. „Bitte sehr. Eigentlich darf man die Besucher nicht füttern.“",
+    "options": [{"text": "Danke."}]
+  },
+  "leitung": {
+    "text": "Renate trägt jetzt eine Mütze. „Tierpflegerin“, sagt sie. „Zur Probe. Ich habe heute schon jemanden angeschrien, weil er geklopft hat. Es war herrlich.“",
+    "options": [{"text": "Steht dir gut."}]
+  }
+}

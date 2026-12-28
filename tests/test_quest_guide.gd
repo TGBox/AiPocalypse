@@ -57,13 +57,16 @@ func test_way_leads_through_tunnel_until_the_gate_opens() -> bool:
 	if QuestGuide.next_leg(state, "burg", "rathaus")["to"] != "stollen":
 		return false
 	state.flags["kerstin_tor"] = true
-	return QuestGuide.next_leg(state, "burg", "rathaus")["to"] == "city" and QuestGuide.next_place(state, "knoten") == "platz"
+	return QuestGuide.next_leg(state, "burg", "rathaus")["to"] == "city" and QuestGuide.next_place(state, "stadthaus") == "platz"
 
 
 func test_every_map_can_be_reached_from_the_square() -> bool:
 	var state: GameState = _state()
-	state.known_places = ["burg", "platz", "rathaus", "fischer", "bahnhof"]
-	for map: String in ["burg", "stollen", "muenster", "rathaus", "stadthaus", "knoten", "fischer", "bahnhof"]:
+	state.known_places = ["burg", "platz", "rathaus", "fischer", "bahnhof", "neu_ulm", "wiblingen", "sender", "klinik", "tiergarten"]
+	if not QuestGuide.next_leg(state, "platz", "knoten").is_empty():
+		return false
+	state.flags["leitung_frei"] = true
+	for map: String in ["burg", "stollen", "muenster", "rathaus", "stadthaus", "knoten", "fischer", "bahnhof", "data_al", "wiblingen", "gruft", "sender", "klinik", "tiergarten"]:
 		if QuestGuide.next_leg(state, "platz", map).is_empty():
 			print("  no way to ", map)
 			return false
@@ -93,3 +96,30 @@ func test_old_saves_without_notebook_still_load() -> bool:
 	data.erase("tracked")
 	var state: GameState = GameState.from_dict(data)
 	return state.tracked == "wasser" and state.lore.is_empty()
+
+
+## From the reception to the phone call: every discovery leads to the next place.
+func test_long_way_to_the_phone_call() -> bool:
+	var state: GameState = _state()
+	for flag: String in ["auftrag", "stollen_frei", "heidrun_ok"]:
+		state.flags[flag] = true
+	var way: Array = [
+		["flag:anschluss_tot", "stadthaus", 2], ["flag:webbi_frei", "data_al", 2], ["item:durchwahl:1", "wiblingen", 3],
+		["flag:sender_frei", "sender", 3], ["flag:klinik_ruf", "sender", 3], ["flag:halm_wach", "klinik", 4],
+		["flag:leitung_frei", "sender", 5], ["flag:finale", "knoten", 6],
+	]
+	for leg: Array in way:
+		var step: Dictionary = QuestGuide.next_step(state, GameState.MAIN_QUEST)
+		if step["at"]["map"] != leg[1] or QuestGuide.chapter(state, GameState.MAIN_QUEST)["number"] != leg[2]:
+			print("  before ", leg[0], ": ", step)
+			return false
+		state.apply(leg[0])
+	return QuestGuide.next_step(state, GameState.MAIN_QUEST)["at"]["map"] == "burg"
+
+
+func test_chapters_of_the_main_quest_follow_the_story() -> bool:
+	var state: GameState = _state()
+	var first: Dictionary = QuestGuide.chapter(state, GameState.MAIN_QUEST)
+	state.flags["finale"] = true
+	var last: Dictionary = QuestGuide.chapter(state, GameState.MAIN_QUEST)
+	return first["number"] == 1 and last["number"] == last["count"] and QuestGuide.chapter(state, "hand").is_empty()

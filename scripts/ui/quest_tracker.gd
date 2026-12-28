@@ -19,6 +19,7 @@ var goal_unit: Unit = null
 
 var _view: WorldView = null
 var _panel: PanelContainer = UiKit.panel(UiKit.box(Color(0.04, 0.05, 0.03, 0.86), UiKit.METAL_LIGHT, 2, 9))
+var _chapter: Label = UiKit.label("", 19, UiKit.GREEN)
 var _title: Label = UiKit.headline("", 23)
 var _step: Label = UiKit.wrapped("", 21, UiKit.PAPER)
 var _switch: Button = null
@@ -49,6 +50,7 @@ func _init(world_view: WorldView) -> void:
 	head.add_child(_title)
 	_switch = UiKit.button("T", func() -> void: switched.emit(), "Andere Aufgabe verfolgen (T)")
 	head.add_child(_switch)
+	lines.add_child(_chapter)
 	lines.add_child(head)
 	lines.add_child(_step)
 	_panel.tooltip_text = "Notizbuch öffnen (R)"
@@ -64,7 +66,10 @@ func _init(world_view: WorldView) -> void:
 func refresh(state: GameState) -> void:
 	var step: Dictionary = QuestGuide.next_step(state, state.tracked)
 	_panel.visible = state.quest_state(state.tracked) == "active"
-	_title.text = str(Content.quest(state.tracked).get("title", ""))
+	var chapter: Dictionary = QuestGuide.chapter(state, state.tracked)
+	_chapter.visible = not chapter.is_empty()
+	_chapter.text = "Hauptmission, Kapitel %d von %d" % [chapter.get("number", 0), chapter.get("count", 0)]
+	_title.text = str(chapter.get("title", Content.quest(state.tracked).get("title", "")))
 	_step.text = str(step.get("text", state.quest_note(state.tracked)))
 	_switch.visible = state.active_quests().size() > 1
 

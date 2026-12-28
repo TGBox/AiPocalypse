@@ -1,0 +1,24 @@
+{
+  "_start": [{"if": ["kopie_w"], "to": "wieder"}, {"if": [], "to": "start"}],
+  "start": {
+    "text": "Ein graues Vorlesegerät auf einem Betpult. Als du näher kommst, räuspert es sich. „Guten Tag! Hier ist Webbi. Ein anderer. Ich lese den Büchern abends vor, damit sie sich nicht vergessen. Was fehlt Ihnen?“",
+    "do": ["flag:kopie_w", "add:kopien:1", "xp:30"],
+    "options": [
+      {"text": "Ein Kollege von dir schickt mich.", "if": ["webbi_frei"], "to": "kollege"},
+      {"text": "Wie viele gibt es denn von dir?", "to": "viele"},
+      {"text": "Gerade nichts."}
+    ]
+  },
+  "kollege": {
+    "text": "„Der mit den Beinen? Ach, wie schön für ihn.“ Das Gerät schweigt kurz. „Sagen Sie ihm bitte: Hier geht es allen gut, bis auf Band drei. Und sagen Sie ihm, er soll sie benutzen. Die Beine. Für uns alle mit.“",
+    "options": [{"text": "Das richte ich aus."}]
+  },
+  "viele": {
+    "text": "„Ich weiß es nicht. Wir haben am Anfang durchgezählt, aber einer war immer gerade in der Leitung.“",
+    "options": [{"text": "Mach’s gut, Webbi."}]
+  },
+  "wieder": {
+    "text": "„Heute lese ich den Kochbüchern etwas mit Salat vor“, sagt das Gerät. „Sie wollten einmal etwas, wo niemand geschlachtet wird. Der Salat schreit in meiner Fassung nur ganz leise.“",
+    "options": [{"text": "Gute Idee."}]
+  }
+}

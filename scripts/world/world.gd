@@ -44,6 +44,7 @@ var sneaking: bool = false
 var floats: FloatLayer = null
 var combat_hud: CombatHud = null
 var level_notice: LevelNotice = LevelNotice.new()
+var chapter_card: ChapterCard = ChapterCard.new()
 var tracker: QuestTracker = null
 
 var _texts: Dictionary = Content.texts()
@@ -83,6 +84,7 @@ func _ready() -> void:
 	combat_hud.focused.connect(func(unit: Unit) -> void: view.center_on(Vector2(unit.cell)))
 	floats.add_sibling(combat_hud)
 	combat_hud.add_sibling(level_notice)
+	combat_hud.add_sibling(chapter_card)
 	tracker = QuestTracker.new(view)
 	tracker.opened.connect(_on_action.bind("registry"))
 	tracker.switched.connect(_on_action.bind("track"))
@@ -149,9 +151,21 @@ func _restore_objects() -> void:
 			map.set_open(object, true)
 
 
+## Beds with "asleep" have somebody in them until that flag is set.
+func _tuck_in() -> void:
+	for object: Dictionary in map.objects:
+		if object.has("asleep"):
+			var sleeping: bool = not state.flags.has(object["asleep"])
+			if object.get("sleeping", false) != sleeping:
+				object["sleeping"] = sleeping
+				view.refresh_prop(HexMap.to_cell(object["at"]))
+
+
 func _spawn(spec: Dictionary) -> void:
 	var type: String = spec["type"]
 	var saved: Dictionary = state.map_state()
+	if not state.check_all(spec.get("if", [])):
+		return
 	if spec["id"] in saved["gone"] or state.companions.has(type) or state.flags.has(type + "_tot") and not (saved["dead"] as Dictionary).has(spec["id"]):
 		return
 	var unit: Unit = Unit.from_type(type)
@@ -396,6 +410,7 @@ func rest(hours: int) -> void:
 func refresh() -> void:
 	if hero == null or state == null:
 		return
+	_tuck_in()
 	var hero_turn: bool = battle != null and mode == Mode.COMBAT
 	bar.refresh(hero, state, attack_label(), battle != null, hero_turn, armed, sneaking)
 	_refresh_sky()
@@ -403,6 +418,7 @@ func refresh() -> void:
 	floats.wounded = battle.fighters.filter(func(unit: Unit) -> bool: return unit.alive()) if battle != null else ([] as Array[Unit])
 	combat_hud.refresh(battle, hero, hero_turn, attack_mode == "burst")
 	level_notice.refresh(state, battle != null, mode in [Mode.WINDOW, Mode.CITY])
+	chapter_card.refresh(state, battle != null or mode in [Mode.WINDOW, Mode.CITY])
 	_refresh_tracker()
 	for unit: Unit in units:
 		var unit_view: UnitView = view.view_of(unit)
@@ -934,7 +950,7 @@ func use_object(object: Dictionary) -> void:
 	elif object.has("exit"):
 		leave_through(object["exit"])
 	elif object.has("dialog"):
-		start_dialog(object["dialog"], object["name"], {}, object)
+		start_dialog(object["dialog"], object["name"], object.get("look", {}), object)
 	elif object.has("loot"):
 		say(str(object["text"]))
 		_open_loot(object["id"], object["name"], object["loot"], int(object.get("karma", 0)))
@@ -1256,10 +1272,32 @@ func _run_effect(effect: String) -> void:
 				_travel_to(part[1], part[2])
 		"ending":
 			_decide_ending(part[1])
+		"hint":
+			_give_hint()
+		"wave":
+			_call_wave(part[1])
 		"slides":
 			finish_game()
 		_:
 			_gain(effect)
+
+
+## Somebody helpful says what to do next in the followed quest.
+func _give_hint() -> void:
+	var step: Dictionary = QuestGuide.next_step(state, state.tracked)
+	var text: String = str(step.get("text", state.quest_note(state.tracked)))
+	say(text, UiKit.AMBER)
+	tracker.tell(text)
+
+
+## Enemies of a map that only come when something calls them, and friends who come to help.
+func _call_wave(id: String) -> void:
+	var wave: Dictionary = map.def["waves"][id]
+	_place_strangers(wave["units"], HexMap.to_cell(wave["at"]), false)
+	for help: Dictionary in wave.get("friends", []):
+		if state.check_all(help["if"]):
+			_place_strangers(help["units"], hero.cell, true)
+	start_battle("begegnung", hero)
 
 
 ## Companions say what they think. Whoever has had enough goes home.
@@ -1317,7 +1355,7 @@ func _open_trade(shop: String) -> void:
 
 
 func _join(id: String) -> void:
-	if state.companions.size() >= Rules.companion_limit(state.attribute("presence")):
+	if not Company.has_room(state, id):
 		say("Mehr Begleitung verträgt dein Auftreten nicht. Schick erst jemanden heim.", UiKit.RED)
 		return
 	if not Company.will_come(state, id):
@@ -1672,8 +1710,13 @@ func _kill(unit: Unit, killer: Unit, brutal: bool) -> void:
 		return
 	if unit.side == Unit.Team.PARTY:
 		state.companions.erase(unit.id)
-		state.flags[unit.type + "_tot"] = true
-		say("%s ist tot. %s wartet vergeblich." % [unit.name, Company.data(unit.type).get("home", "Zuhause")], UiKit.RED)
+		var home: String = Company.data(unit.type).get("home", "Zuhause")
+		if Company.has_backup(unit.type):
+			state.flags[unit.type + "_ersatz"] = true
+			say("%s ist kaputt. In %s wacht gerade eine Kopie auf und fragt, was fehlt." % [unit.name, home], UiKit.AMBER)
+		else:
+			state.flags[unit.type + "_tot"] = true
+			say("%s ist tot. %s wartet vergeblich." % [unit.name, home], UiKit.RED)
 		_hear_opinions("death")
 	else:
 		state.map_state()["dead"][unit.id] = [unit.cell.x, unit.cell.y]
@@ -1748,7 +1791,7 @@ func _decide_ending(id: String) -> void:
 	settle_time()
 	state.flags["wasser_fliesst"] = true
 	_gain("xp:300")
-	if not id in ["amt", "gewalt", "beschluss"]:
+	if not id in ["amt", "gewalt", "beschluss", "anruf"]:
 		_remove_units("spatz")
 
 

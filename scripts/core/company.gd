@@ -19,6 +19,28 @@ static func data(id: String) -> Dictionary:
 	return Content.load_file("companions").get(id, {})
 
 
+## Companions who take up a place. Some are so light that nobody counts them.
+static func party_size(state: GameState) -> int:
+	return state.companions.keys().filter(func(id: String) -> bool: return not data(id).get("extra", false)).size()
+
+
+static func has_room(state: GameState, id: String) -> bool:
+	return data(id).get("extra", false) or party_size(state) < Rules.companion_limit(state.attribute("presence"))
+
+
+## What companions add to a skill of the hero by whispering at the right moment.
+static func gift(state: GameState, skill: String) -> int:
+	var total: int = 0
+	for id: String in state.companions:
+		total += int((data(id).get("gift", {}) as Dictionary).get(skill, 0))
+	return total
+
+
+## Whoever keeps a copy at home does not die for good.
+static func has_backup(id: String) -> bool:
+	return data(id).get("backup", false)
+
+
 static func trust(state: GameState, id: String) -> int:
 	return int(state.bonds.get(id, data(id).get("start", 40)))
 
