@@ -9,7 +9,7 @@ const KEYS: Array[Array] = [
 		["Alt halten", "alles benennen, was man anfassen kann, und Wände flach legen"], ["W", "Wände dauerhaft flach oder nicht"], ["Pfeiltasten, Bildrand", "Karte schieben"], ["Y, X", "Kamera drehen, auch mit gedrückter mittlerer Maustaste"], ["Pos1", "zurück zu dir"], ["S", "schleichen"],
 	]],
 	["Kampf", [
-		["Klick auf Gegner", "angreifen"], ["Klick auf den Boden", "laufen, kostet AP"], ["F", "einzeln, gezielt, Dauerfeuer"], ["Leertaste", "zielen, auch auf Unbeteiligte"], ["Rechtsklick auf Begleiter", "verarzten"],
+		["Klick auf Gegner", "angreifen"], ["Klick auf den Boden", "laufen, kostet AP"], ["V", "Körperteil anvisieren: Kopf, Rumpf, Arme, Weichteile, Beine"], ["F", "einzeln, gezielt, Dauerfeuer"], ["Leertaste", "zielen, auch auf Unbeteiligte"], ["Rechtsklick auf Begleiter", "verarzten"],
 		["Q, L", "Waffe tauschen, nachladen"], ["Tab", "nächster Gegner"], ["Eingabe", "Zug beenden"],
 	]],
 	["Fenster", [

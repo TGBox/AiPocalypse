@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.179.0
+
+- 2026-12-28 (2f648a0): feat(combat): KÃ¶rperteile anvisieren mit V, Fadenkreuz und eigenem Knopf
+
 ## SemVer v0.178.0
 
-- 2026-12-28 (f3aabd4): feat(ui): Kompass, Tasten und mittlere Maustaste drehen die Kamera
+- 2026-12-28 (63103ea): feat(ui): Kompass, Tasten und mittlere Maustaste drehen die Kamera
 
 ## SemVer v0.177.0
 

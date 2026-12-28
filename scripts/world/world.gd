@@ -60,6 +60,8 @@ var _dialog_object: Dictionary = {}
 var _redirect: Vector2i = Vector2i(-1, -1)
 var _hover: Vector2i = Vector2i(-1, -1)
 var _dragged: float = 0.0
+## The next attack asks for a body part, whatever the kind of attack is.
+var _aim_once: bool = false
 var _city: TravelMap = null
 var _city_target: String = ""
 var _watched: int = -1
@@ -89,6 +91,7 @@ func _ready() -> void:
 	combat_hud = CombatHud.new(view)
 	combat_hud.focused.connect(func(unit: Unit) -> void: view.center_on(Vector2(unit.cell)))
 	floats.add_sibling(combat_hud)
+	combat_hud.aimed.connect(_aim_at)
 	combat_hud.add_sibling(compass)
 	compass.turned.connect(_turn_camera)
 	combat_hud.add_sibling(level_notice)
@@ -725,7 +728,7 @@ func _key(code: Key) -> void:
 		KEY_I: "inventory", KEY_C: "character", KEY_R: "registry", KEY_M: "quests", KEY_S: "sneak", KEY_A: "combat",
 		KEY_ESCAPE: "menu", KEY_SPACE: "weapon", KEY_F: "mode", KEY_Q: "swap", KEY_L: "reload",
 		KEY_ENTER: "end_turn", KEY_KP_ENTER: "end_turn", KEY_F6: "quicksave", KEY_F7: "quickload", KEY_HOME: "center",
-		KEY_TAB: "next_enemy", KEY_F1: "help", KEY_T: "track", KEY_W: "walls",
+		KEY_TAB: "next_enemy", KEY_F1: "help", KEY_T: "track", KEY_W: "walls", KEY_V: "aim",
 		KEY_Y: "turn_left", KEY_X: "turn_right",
 	}
 	if actions.has(code):
@@ -756,6 +759,7 @@ func click(cell: Vector2i, run: bool = false) -> void:
 func _right_click(cell: Vector2i, at: Vector2) -> void:
 	if armed:
 		armed = false
+		_aim_once = false
 		refresh()
 		return
 	if not mode in [Mode.EXPLORE, Mode.COMBAT]:
@@ -774,6 +778,7 @@ func _right_click(cell: Vector2i, at: Vector2) -> void:
 				actions.append({"id": "use", "text": "Reden"})
 			if unit.side != Unit.Team.PARTY:
 				actions.append({"id": "attack", "text": "Angreifen"})
+				actions.append({"id": "aim", "text": "Körperteil anvisieren"})
 			elif _is_companion(unit):
 				actions.append_array(_companion_actions(unit))
 	elif not object.is_empty():
@@ -806,6 +811,10 @@ func _menu_action(id: String, cell: Vector2i) -> void:
 				_attack_from_peace(unit)
 			else:
 				_combat_attack(unit)
+		"aim":
+			if battle == null:
+				start_battle(unit.group, hero)
+			_aim_at(unit)
 		"treat":
 			_treat(unit)
 		"order":
@@ -1135,6 +1144,8 @@ func _on_action(action: String) -> void:
 			refresh()
 		"mode":
 			_next_attack_mode()
+		"aim":
+			_aim_at(null)
 		"swap":
 			_swap_weapons()
 		"reload":
@@ -1492,6 +1503,9 @@ func start_battle(group: String, first: Unit) -> void:
 	armed = false
 	AudioManager.play("alarm")
 	say(_texts["combat"]["start"], UiKit.RED)
+	if not state.flags.has("zielhilfe"):
+		state.flags["zielhilfe"] = true
+		say("Mit V suchst du dir den Körperteil aus. Kopf, Beine, was dir gerade fehlt.", UiKit.AMBER)
 	_next_turn()
 
 
@@ -1551,16 +1565,50 @@ func _escape(zone: Dictionary) -> void:
 
 
 func _combat_attack(target: Unit) -> void:
-	if attack_mode == "aimed":
+	if attack_mode == "aimed" or _aim_once:
+		_aim_once = false
 		var reason: String = battle.why_not(hero, target, "torso")
 		if reason != "":
 			say(reason + ".")
 			return
-		var window: TargetWindow = TargetWindow.new(battle, hero, target)
-		window.part_chosen.connect(func(part: String) -> void: _hero_strike(target, part, false))
-		open_window(window)
+		_aim_at(target)
 		return
 	_hero_strike(target, "", attack_mode == "burst")
+
+
+## Opens the figure with the body parts. Without a target it takes the one below the mouse or the easiest one.
+func _aim_at(target: Unit) -> void:
+	if battle == null:
+		if mode == Mode.EXPLORE:
+			armed = true
+			_aim_once = true
+			say("Klick jemanden an, dem etwas fehlen soll. Danach suchst du aus, was.", UiKit.AMBER)
+			refresh()
+		return
+	if mode != Mode.COMBAT:
+		return
+	var targets: Array[Unit] = battle.enemies_of(hero)
+	if target == null:
+		var below: Unit = unit_at(_hover)
+		target = below if below in targets else _easiest(targets)
+	if target == null:
+		return
+	if not target in targets:
+		targets.push_front(target)
+	var window: TargetWindow = TargetWindow.new(battle, hero, targets, target)
+	window.part_chosen.connect(func(unit: Unit, part: String) -> void: _hero_strike(unit, part, false))
+	open_window(window)
+
+
+func _easiest(targets: Array[Unit]) -> Unit:
+	var best: Unit = null
+	var highest: int = -1
+	for unit: Unit in targets:
+		var chance: int = battle.chance(hero, unit, "torso") if battle.why_not(hero, unit, "torso") == "" else 0
+		if chance > highest:
+			highest = chance
+			best = unit
+	return best
 
 
 func _hero_strike(target: Unit, part: String, burst: bool) -> void:
