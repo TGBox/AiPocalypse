@@ -240,3 +240,38 @@ func test_waves_consist_of_known_units() -> bool:
 				if Content.unit(type).is_empty():
 					problems.append("%s/%s: %s" % [id, wave, type])
 	return _complain(problems)
+
+
+## A thing that can be emptied never reaches its one-time effect.
+func test_one_time_things_are_not_containers() -> bool:
+	for id: String in _map_ids():
+		for object: Dictionary in Content.map(id)["objects"]:
+			if object.has("once") and object.has("loot"):
+				print("  ", id, " ", object["id"], " is emptied and never used")
+				return false
+	return true
+
+
+func _map_ids() -> Array[String]:
+	var ids: Array[String] = []
+	for file: String in DirAccess.get_files_at("res://data/maps"):
+		if file.ends_with(".json"):
+			ids.append(file.get_basename())
+	return ids
+
+
+## Conditions of machines and guards are written like any other condition.
+func test_calm_and_weak_conditions_can_be_reached() -> bool:
+	var everything: String = ""
+	for folder: String in ["res://data", "res://data/dialogs", "res://data/maps"]:
+		for file: String in DirAccess.get_files_at(folder):
+			everything += FileAccess.get_file_as_string(folder.path_join(file))
+	for type: String in Content.load_file("units"):
+		var unit: Dictionary = Content.unit(type)
+		for condition: String in unit.get("calm_if", []) + unit.get("weak_if", []):
+			if condition.begins_with("!") or ":" in condition or "|" in condition:
+				continue
+			if not "\"flag:%s\"" % condition in everything and not condition.ends_with("_tot"):
+				print("  nothing ever sets ", condition, " for ", type)
+				return false
+	return true
