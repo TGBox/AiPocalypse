@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.198.0
+
+- 2026-12-28 (21f5cfe): feat(world): let spared people get knocked out instead of dying
+
 ## SemVer v0.197.0
 
-- 2026-12-28 (b7019ea): feat(figures): add a baseball cap, a zip-up hoodie and an outline beard
+- 2026-12-28 (c2cb1c2): feat(figures): add a baseball cap, a zip-up hoodie and an outline beard
 
 ## SemVer v0.196.0
 

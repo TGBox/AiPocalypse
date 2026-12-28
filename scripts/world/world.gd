@@ -193,6 +193,18 @@ func enter_map(map_id: String, cell: Vector2i) -> void:
 		_come_home()
 	elif not in_encounter():
 		_comment_on_place()
+	_greet_arrival()
+
+
+## What a map does once when the hero arrives under certain conditions.
+func _greet_arrival() -> void:
+	for greeting: Dictionary in map.def.get("arrivals", []):
+		var key: String = "ankunft_" + str(greeting["id"])
+		if state.flags.has(key) or not state.check_all(greeting.get("if", [])):
+			continue
+		state.flags[key] = true
+		for effect: Variant in greeting["do"]:
+			_run_effect(str(effect))
 
 
 func _restore_objects() -> void:
@@ -233,6 +245,8 @@ func _spawn(spec: Dictionary) -> void:
 	if spec.get("side", "") == "hostile" and not calm or unit.group in saved["hostile"] or angry:
 		unit.side = Unit.Team.HOSTILE
 	Rules.toughen(unit, state.difficulty)
+	if spec.has("weak_if") and state.check_all(spec["weak_if"]):
+		Rules.weaken(unit)
 	if (saved["dead"] as Dictionary).has(unit.id):
 		unit.hp = 0
 		unit.cell = HexMap.to_cell(saved["dead"][unit.id])
@@ -833,10 +847,10 @@ func _right_click(cell: Vector2i, at: Vector2) -> void:
 		else:
 			if unit.dialog != "" and mode == Mode.EXPLORE and unit.side != Unit.Team.HOSTILE:
 				actions.append({"id": "use", "text": Language.t("Reden")})
-			if unit.side != Unit.Team.PARTY:
+			if unit.side != Unit.Team.PARTY and not unit.is_spared:
 				actions.append({"id": "attack", "text": Language.t("Angreifen")})
 				actions.append({"id": "aim", "text": Language.t("Körperteil anvisieren")})
-			elif _is_companion(unit):
+			if _is_companion(unit):
 				actions.append_array(_companion_actions(unit))
 	elif not object.is_empty():
 		title = object.get("name", "")
@@ -1342,6 +1356,10 @@ func _show_node(id: String) -> void:
 	var node: Dictionary = _dialog[id]
 	for effect: Variant in node.get("do", []):
 		_run_effect(str(effect))
+	if node.has("speaker"): # Somebody else takes over, for example out of a van.
+		var other: Dictionary = Content.unit(node["speaker"])
+		_speaker = other["name"]
+		_speaker_look = other["look"]
 	dialog_panel.show_node(_speaker, _speaker_look, node, state)
 
 
@@ -1395,6 +1413,8 @@ func _run_effect(effect: String) -> void:
 			_send_home(part[1])
 		"ambush":
 			_start_encounter(part[1])
+		"appear":
+			_appear(part[1])
 		"remove":
 			_remove_units(part[1])
 		"removeobj":
@@ -1528,6 +1548,20 @@ func _send_home(id: String) -> void:
 		state.quests.erase("dackel")
 
 
+## Somebody of this map whose conditions hold by now shows up without a new visit.
+func _appear(id: String) -> void:
+	for spec: Dictionary in map.def.get("units", []):
+		if spec["id"] != id or units.any(func(unit: Unit) -> bool: return unit.id == id):
+			continue
+		var before: int = units.size()
+		_spawn(spec)
+		if units.size() > before:
+			var unit: Unit = units.back()
+			if units.any(func(other: Unit) -> bool: return other != unit and other.alive() and other.cell == unit.cell):
+				unit.cell = map.free_cell_near(unit.cell, occupied())
+			view.add_unit(unit)
+
+
 func _remove_units(type: String) -> void:
 	for unit: Unit in units.duplicate():
 		if unit.type == type and unit.alive():
@@ -1589,11 +1623,21 @@ func _apply_sky_to_battle() -> void:
 
 
 func _attack_from_peace(target: Unit) -> void:
-	if target == null or target.side == Unit.Team.PARTY:
+	if target == null or target.side == Unit.Team.PARTY or _is_off_limits(target):
 		return
 	start_battle(target.group, hero)
 	if mode == Mode.COMBAT:
 		_combat_attack(target)
+
+
+## Some people are simply not shot at. The hero is told so.
+func _is_off_limits(target: Unit) -> bool:
+	if not target.is_spared:
+		return false
+	armed = false
+	say(Language.t("Auf %s zielt man nicht. Deine Hand hat das vor dir verstanden.") % target.name, UiKit.AMBER)
+	refresh()
+	return true
 
 
 func _combat_click(cell: Vector2i) -> void:
@@ -1626,6 +1670,7 @@ func _combat_click(cell: Vector2i) -> void:
 func _escape(zone: Dictionary) -> void:
 	say(_texts["combat"]["escape"], UiKit.AMBER)
 	battle = null
+	_wake_spared()
 	view.threats.clear()
 	state.store_hero_unit(hero)
 	hero.reset_conditions()
@@ -1633,6 +1678,8 @@ func _escape(zone: Dictionary) -> void:
 
 
 func _combat_attack(target: Unit) -> void:
+	if _is_off_limits(target):
+		return
 	if attack_mode == "aimed" or _aim_once:
 		_aim_once = false
 		var reason: String = battle.why_not(hero, target, "torso")
@@ -1837,7 +1884,8 @@ func _strike(attacker: Unit, target: Unit, part: String, burst: bool) -> void:
 	if _is_companion(target) and target.alive() and not target in _alarmed and target.hp < target.max_hp * Company.WOUNDED_SHARE:
 		_alarmed.append(target)
 		floats.add(target, str(Company.data(target.type)["wounded"]), UiKit.RED)
-		say(Language.t("%s ist schwer verletzt und kann sterben! Rechtsklick zum Verarzten.") % target.name, UiKit.RED)
+		if not target.is_spared:
+			say(Language.t("%s ist schwer verletzt und kann sterben! Rechtsklick zum Verarzten.") % target.name, UiKit.RED)
 	if not target.alive():
 		_kill(target, attacker, result["critical"] or int(result["damage"]) >= TEARING_DAMAGE)
 	refresh()
@@ -1876,6 +1924,10 @@ func _kill(unit: Unit, killer: Unit, brutal: bool) -> void:
 	if unit.is_hero:
 		AudioManager.play("fall")
 		AudioManager.play("knell")
+		return
+	if unit.is_spared:
+		AudioManager.play("fall")
+		say(Language.t("%s legt sich kurz hin. Nach dem Kampf geht es wieder.") % unit.name, UiKit.AMBER)
 		return
 	AudioManager.play("scrap" if unit.is_machine else "fall")
 	var key: String = "death_machine" if unit.is_machine else "death_person"
@@ -1938,6 +1990,7 @@ func _finish_battle() -> void:
 		PerfProbe.mark("Tod", str(map.def["name"]))
 		died.emit(_texts["death"]["title"], lines[_rng.randi_range(0, lines.size() - 1)])
 		return
+	_wake_spared()
 	var reward: int = 0
 	for unit: Unit in fought.fighters:
 		if unit.side == Unit.Team.HOSTILE and not unit.alive():
@@ -1957,6 +2010,17 @@ func _finish_battle() -> void:
 	_check_battle_goals()
 	_store_party()
 	refresh()
+
+
+func _wake_spared() -> void:
+	for unit: Unit in units:
+		if unit.is_spared and not unit.alive():
+			if unit.cell in occupied():
+				unit.cell = map.free_cell_near(unit.cell, occupied())
+				view.view_of(unit).ground = Vector2(unit.cell)
+			unit.come_round()
+			unit.ap = unit.max_ap
+			floats.add(unit, Language.t("Geht schon wieder."))
 
 
 func _check_battle_goals() -> void:

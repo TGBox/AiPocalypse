@@ -3,6 +3,7 @@ extends RefCounted
 
 ## All formulas of the rule set. Stateless so that every number can be tested.
 
+const WEAKENED_LIFE: float = 0.7
 const ATTRIBUTES: Dictionary = {
 	"strength": {"name": "Kraft", "text": "Lebenspunkte, Traglast, Nahkampf. Wer viel davon hat, muss bei jedem Umzug helfen."},
 	"agility": {"name": "Geschick", "text": "Aktionspunkte, Ausweichen, Schusswaffen. Hilft auch beim Balancieren von Kaffee."},
@@ -155,6 +156,13 @@ static func toughen(unit: Unit, difficulty: String) -> void:
 		return
 	unit.max_hp = maxi(1, roundi(unit.max_hp * float(DIFFICULTIES[difficulty]["life"])))
 	unit.hp = unit.max_hp
+
+
+## Takes a good part of the life and half of the armour, for enemies with a well-known fault.
+static func weaken(unit: Unit) -> void:
+	unit.max_hp = maxi(1, roundi(unit.max_hp * WEAKENED_LIFE))
+	unit.hp = unit.max_hp
+	unit.armor = {"block": floori(int(unit.armor.get("block", 0)) / 2.0), "absorb": floori(int(unit.armor.get("absorb", 0)) / 2.0)}
 
 
 static func damage_after_armor(rolled: int, armor: Dictionary) -> int:

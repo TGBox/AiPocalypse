@@ -5,6 +5,9 @@ extends RefCounted
 
 enum Team { PARTY, NEUTRAL, HOSTILE }
 
+## Share of life left after being knocked out.
+const COME_ROUND_SHARE: float = 0.35
+
 var id: String = ""
 var type: String = ""
 var name: String = ""
@@ -16,6 +19,8 @@ var is_hero: bool = false
 var is_machine: bool = false
 ## Fights on the side of the hero for once, but does not come along.
 var is_guest: bool = false
+## Never dies and cannot be attacked. Gets knocked out at worst and stands up after the fight.
+var is_spared: bool = false
 var cell: Vector2i = Vector2i.ZERO
 var home: Vector2i = Vector2i.ZERO
 var facing: int = 0
@@ -69,6 +74,7 @@ static func from_type(unit_type: String) -> Unit:
 	unit.dialog = data.get("dialog", "")
 	unit.faction = data.get("faction", "")
 	unit.is_machine = data.get("machine", false)
+	unit.is_spared = data.get("spared", false)
 	unit.look = data.get("look", {})
 	unit.barks = data.get("barks", [])
 	unit.max_hp = int(data.get("hp", 25))
@@ -93,6 +99,12 @@ static func from_type(unit_type: String) -> Unit:
 
 func alive() -> bool:
 	return hp > 0
+
+
+## Somebody who was only knocked out gets up again.
+func come_round() -> void:
+	hp = maxi(1, ceili(max_hp * COME_ROUND_SHARE))
+	reset_conditions()
 
 
 func equip(id_of_weapon: String) -> void:

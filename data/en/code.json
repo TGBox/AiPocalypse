@@ -645,5 +645,8 @@
   "Der Spatz liegt still. Hinter ihm steckt noch das Kabel in der Steckdose, und daneben ist ein Handrad.": "The Sparrow lies still. The cable behind it is still in the socket, and next to it is a hand wheel.",
   "Konturenbart": "Outline beard",
   "Pulloverjacke": "Zip-up hoodie",
-  "Baseballcap": "Baseball cap"
+  "Baseballcap": "Baseball cap",
+  "Auf %s zielt man nicht. Deine Hand hat das vor dir verstanden.": "You don’t aim at %s. Your hand understood that before you did.",
+  "%s legt sich kurz hin. Nach dem Kampf geht es wieder.": "%s lies down for a moment. After the fight it will be fine again.",
+  "Geht schon wieder.": "I’m all right again."
 }
