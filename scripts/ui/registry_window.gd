@@ -55,7 +55,7 @@ func _tab_title(page: String) -> String:
 	if page == "groups":
 		return PAGES[page]
 	if page == "company":
-		return "%s (%d von %d)" % [PAGES[page], _state.companions.size(), Rules.companion_limit(_state.attribute("presence"))]
+		return "%s (%d von %d)" % [PAGES[page], Company.party_size(_state), Rules.companion_limit(_state.attribute("presence"))]
 	var people: bool = page == "people"
 	return "%s (%d von %d)" % [PAGES[page], _known(people).size(), _all(people).size()]
 
@@ -221,6 +221,9 @@ func _show_companion(id: String) -> void:
 	_detail.add_child(UiKit.wrapped("Mag: %s" % words["likes"], 21))
 	_detail.add_child(UiKit.wrapped("Hasst: %s" % words["hates"], 21))
 	_detail.add_child(UiKit.wrapped("Ab %d Vertrauen: +%d Treffsicherheit und +%d AP. Bei 0 ist Schluss." % [Company.CLOSE, Company.CLOSE_SKILL, Company.CLOSE_AP], 20, UiKit.PAPER))
+	var gifts: Dictionary = words.get("gift", {})
+	for skill: String in gifts:
+		_detail.add_child(UiKit.wrapped("Hilft dir: %s +%d" % [Rules.SKILLS[skill]["name"], int(gifts[skill])], 21, UiKit.AMBER))
 	var order: Button = UiKit.button("Befehl: %s" % ("Halt dich zurück" if Company.careful(_state, id) else "Greif an"), func() -> void:
 		Company.toggle_order(_state, id)
 		_refresh())

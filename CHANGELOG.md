@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.150.0
+
+- 2026-12-28 (2144255): feat(companions): Begleiter ohne eigenen Platz, mit Hilfe und mit Sicherungskopie
+
 ## SemVer v0.149.0
 
-- 2026-12-28 (f60b573): feat(world): Gegnerwellen, Helfer und Hinweise aus GesprÃ¤chen auslÃ¶sen
+- 2026-12-28 (535ee86): feat(world): Gegnerwellen, Helfer und Hinweise aus GesprÃ¤chen auslÃ¶sen
 
 ## SemVer v0.148.0
 

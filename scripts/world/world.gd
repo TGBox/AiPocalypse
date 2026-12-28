@@ -1344,7 +1344,7 @@ func _open_trade(shop: String) -> void:
 
 
 func _join(id: String) -> void:
-	if state.companions.size() >= Rules.companion_limit(state.attribute("presence")):
+	if not Company.has_room(state, id):
 		say("Mehr Begleitung verträgt dein Auftreten nicht. Schick erst jemanden heim.", UiKit.RED)
 		return
 	if not Company.will_come(state, id):
@@ -1699,8 +1699,13 @@ func _kill(unit: Unit, killer: Unit, brutal: bool) -> void:
 		return
 	if unit.side == Unit.Team.PARTY:
 		state.companions.erase(unit.id)
-		state.flags[unit.type + "_tot"] = true
-		say("%s ist tot. %s wartet vergeblich." % [unit.name, Company.data(unit.type).get("home", "Zuhause")], UiKit.RED)
+		var home: String = Company.data(unit.type).get("home", "Zuhause")
+		if Company.has_backup(unit.type):
+			state.flags[unit.type + "_ersatz"] = true
+			say("%s ist kaputt. In %s wacht gerade eine Kopie auf und fragt, was fehlt." % [unit.name, home], UiKit.AMBER)
+		else:
+			state.flags[unit.type + "_tot"] = true
+			say("%s ist tot. %s wartet vergeblich." % [unit.name, home], UiKit.RED)
 		_hear_opinions("death")
 	else:
 		state.map_state()["dead"][unit.id] = [unit.cell.x, unit.cell.y]
