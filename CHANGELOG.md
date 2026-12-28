@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.150.1
+
+- 2026-12-28 (73c7b4d): fix(ui): Kapitelkarte unter die Stufenmeldung setzen
+
 ## SemVer v0.150.0
 
-- 2026-12-28 (2144255): feat(companions): Begleiter ohne eigenen Platz, mit Hilfe und mit Sicherungskopie
+- 2026-12-28 (8fba521): feat(companions): Begleiter ohne eigenen Platz, mit Hilfe und mit Sicherungskopie
 
 ## SemVer v0.149.0
 

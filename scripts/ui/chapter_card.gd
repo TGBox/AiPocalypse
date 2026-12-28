@@ -16,7 +16,7 @@ func _init() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var column: VBoxContainer = UiKit.column(4)
-	column.position = Vector2(190, 226)
+	column.position = Vector2(190, 336)
 	column.custom_minimum_size = Vector2(900, HEIGHT)
 	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	for label: Label in [_number, _title, _text]:
@@ -48,6 +48,6 @@ func refresh(state: GameState, covered: bool) -> void:
 
 
 func _draw() -> void:
-	draw_rect(Rect2(0, 210, size.x, HEIGHT), Color(0.02, 0.02, 0.015, 0.86))
-	for y: float in [210.0, 210.0 + HEIGHT]:
+	draw_rect(Rect2(0, 320, size.x, HEIGHT), Color(0.02, 0.02, 0.015, 0.86))
+	for y: float in [320.0, 320.0 + HEIGHT]:
 		draw_line(Vector2(0, y), Vector2(size.x, y), UiKit.AMBER, 2.0)
