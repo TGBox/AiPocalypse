@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.212.0
+
+- 2026-12-28 (9e8db30): feat(ui): show bonuses with their source and what a new perk will change
+
 ## SemVer v0.211.0
 
-- 2026-12-28 (ebc582e): feat(skills): add a sheet with every value a perk can change
+- 2026-12-28 (c6b5a60): feat(skills): add a sheet with every value a perk can change
 
 ## SemVer v0.210.1
 
