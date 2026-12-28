@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.194.0
+
+- 2026-12-28 (b2728be): feat(language): translate places, missions and the chronicle into English
+
 ## SemVer v0.193.0
 
-- 2026-12-28 (be4df54): feat(language): translate items, people and factions into English
+- 2026-12-28 (bfa81d1): feat(language): translate items, people and factions into English
 
 ## SemVer v0.192.0
 
