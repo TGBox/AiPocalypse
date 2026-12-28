@@ -49,6 +49,16 @@ func test_dialog_links_and_effects_exist() -> bool:
 	return _complain(problems)
 
 
+func test_effects_of_interludes_exist() -> bool:
+	var problems: PackedStringArray = PackedStringArray()
+	for entry: Dictionary in Content.load_file("interludes")["interludes"]:
+		for node: Dictionary in (entry["nodes"] as Dictionary).values():
+			_check_effects(node.get("do", []), entry["id"], problems)
+			for option: Dictionary in node["options"]:
+				_check_effects(option.get("do", []), entry["id"], problems)
+	return _complain(problems)
+
+
 ## Nobody can be talked into anything by a cupboard. The tower is an exception, a monk listens there.
 func test_things_are_never_talked_to() -> bool:
 	var problems: PackedStringArray = PackedStringArray()

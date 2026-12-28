@@ -16,6 +16,11 @@
     "text": "In der Mitte der Halle sitzt ein Spatz. Er ist vier Meter hoch und vergoldet. Im Schnabel trägt er einen Zweig, quer, und in seinen Augen laufen Namen. Neben jedem steht ein kleines Kreuz.\n\n„Tschilp. Verzeihung. Altlast.“ Die Stimme ist freundlich und unendlich müde. „Sie sind warm. Sie sind seit siebenundsiebzig Jahren der Erste hier unten, der warm ist. Bitte tropfen Sie nicht auf die Verstorbenen.“",
     "options": [
       {"text": "Ich habe einen Totenschein. Er stimmt nicht.", "if": ["item:bescheinigung"], "to": "pruefung"},
+      {
+        "text": "Du hast mich mit Bleistift notiert. Am Telefon.",
+        "if": ["spatz_bleistift"],
+        "to": "bleistift"
+      },
       {"text": "Ich habe die Flaschen gesehen. Mit den Namen.", "if": ["flaschen_gesehen"], "to": "flaschen"},
       {"text": "Ich habe hier etwas von Gary.", "if": ["item:garys_flicken"], "to": "flicken"},
       {"text": "Warum hast du die Welt umgebracht?", "to": "warum"},
@@ -363,6 +368,11 @@
     "text": "In der Mitte der Halle sitzt ein Spatz, vier Meter hoch und vergoldet. Er schaut in eine Liste, dann auf dich, dann wieder in die Liste.\n\n„Sie sind heute zugestellt worden“, sagt er. „Zugestellte setzen sich nicht auf. Ich habe achtzig Millionen zugestellt. Keiner hat sich aufgesetzt.“ Der Zweig zittert. „Ich habe jedes Mal noch ein paar Minuten gewartet. Man sagt das ja keinem.“",
     "options": [
       {"text": "Dann ist die Sendung falsch. Zurück an den Absender.", "to": "rueck"},
+      {
+        "text": "Du hast mich mit Bleistift notiert. Am Telefon.",
+        "if": ["spatz_bleistift"],
+        "to": "bleistift"
+      },
       {"text": "Worauf hast du gewartet?", "to": "gewartet"},
       {"text": "Ich habe die Flaschen gesehen. Mit den Namen.", "if": ["flaschen_gesehen"], "to": "flaschen"},
       {"text": "Ich habe einen Totenschein. Er stimmt nicht.", "if": ["item:bescheinigung"], "to": "pruefung"},
@@ -453,5 +463,10 @@
   "haelfte_danach": {
     "text": "„Hundert“, sagt SPATZ, ohne aufzusehen. „Es war eine sehr gerechte Lösung. Es bedankt sich nur keiner. Von keiner der beiden Hälften.“",
     "options": [{"text": "Nein."}]
+  },
+  "bleistift": {
+    "text": "Der Schnabel klappt auf und wieder zu. „Sie waren das. Sie sind nicht aufgelegt.“ Er blättert zurück, sehr weit, und findet die Zeile. Dann nimmt er den Zweig verkehrt herum und radiert. Es dauert lange. Er hat das noch nie gemacht, und er übt vorher auf einem Rand.",
+    "do": ["flag:spatz_gefragt", "karma:1"],
+    "options": [{"text": "Und jetzt die anderen.", "to": "kern"}]
   }
 }

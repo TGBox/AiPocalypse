@@ -1,0 +1,657 @@
+{
+  "interludes": [
+    {
+      "id": "paule_vetter",
+      "dialog": "paule",
+      "if": ["chance:zf_paule_vetter:65", "known:p_paule"],
+      "nodes": {
+        "start": {
+          "text": "Paule steht heute sehr still. Hinter ihm steht ein Mann, dem ein Messer gut steht, und beide lächeln dich an. „Das ist mein Vetter“, sagt Paule. „Ich habe keinen Vetter“, sagt er danach, ohne die Lippen zu bewegen.",
+          "options": [
+            {"text": "Dem Vetter die Hand geben. Kräftig.", "skill": "melee", "min": 40, "to": "hand"},
+            {
+              "text": "Dem Vetter erzählen, Paule habe den Husten.",
+              "skill": "medicine",
+              "min": 35,
+              "to": "husten"
+            },
+            {"text": "Dem Vetter fünfzehn Bons für die Reise geben.", "price": 15, "to": "reise"},
+            {
+              "text": "Ich komme wieder, wenn die Familie weg ist.",
+              "do": [
+                "karma:-2",
+                "item:pfandbon:12",
+                "say:Der Vetter steckt dir zwölf Bons zu, für das Wegsehen. Paule sieht dir lange nach. Der Vetter auch, aber freundlicher."
+              ]
+            }
+          ]
+        },
+        "hand": {
+          "text": "Es knackt fünfmal, einmal je Finger. Der Vetter sagt erst nichts und dann sehr viel, aber nur Vokale. Paule hebt das Messer auf und schreibt ein Preisschild dazu. „Familie“, sagt er. „Man muss auch mal loslassen können.“",
+          "do": ["xp:40", "karma:1", "item:muni_klammern:12"],
+          "options": [{"text": "Zeig mir deine Ware.", "to": "@"}]
+        },
+        "husten": {
+          "text": "Der Vetter lässt Paule los, wischt sich die Hände ab, dann das Messer, dann das Gesicht. Er geht sehr schnell und atmet dabei nicht. Nach dreißig Metern fällt er um. „Den Husten gibt es doch gar nicht“, sagt Paule. „Doch“, sagst du. Ihr rückt beide ein Stück auseinander.",
+          "do": ["xp:50", "karma:1"],
+          "options": [{"text": "Zeig mir deine Ware.", "to": "@"}]
+        },
+        "reise": {
+          "text": "Der Vetter zählt nach, nickt und verabschiedet sich von jedem einzeln. Er ist sehr gut erzogen. Paule fasst sich an den Hals und findet ihn vollständig. „Fünfzehn“, sagt er. „So wenig? Ich hätte zwanzig für mich gegeben.“",
+          "options": [
+            {"text": "Du kannst mir die fünf Unterschied geben.", "do": ["item:pfandbon:5"], "to": "@"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "kurt_fuenfte",
+      "dialog": "kurt",
+      "if": ["chance:zf_kurt_fuenfte:65", "known:p_kurt", "!finale", "!spur_schacht"],
+      "nodes": {
+        "start": {
+          "text": "Kurt näht an einem Paar Stiefel. Es ist deine Größe. „Das fünfte“, sagt er und wird rot. „Auf Vorrat. Sie wissen ja, wie das ist.“",
+          "options": [
+            {"text": "Woher wissen Sie, wie weit die anderen gekommen sind?", "to": "weit"},
+            {"text": "Machen Sie die Sohle diesmal dicker.", "to": "@"}
+          ]
+        },
+        "weit": {
+          "text": "„Der Dritte hat sich ein Seil mitgeben lassen“, sagt Kurt. „Für den Aufzugschacht im Stadthaus, da kommt man an der Empfangsdame vorbei nach unten. Er hat geschrieben, als er drin hing: Die Schuhe seien wunderbar.“ Er beißt den Faden ab. „Das Seil war zu kurz. Die Schuhe hat man gehört.“",
+          "do": ["flag:spur_schacht", "xp:30"],
+          "options": [{"text": "Ein längeres Seil. Verstanden.", "to": "@"}]
+        }
+      }
+    },
+    {
+      "id": "hedwig_topf",
+      "dialog": "hedwig",
+      "if": ["chance:zf_hedwig_topf:65", "known:p_hedwig", "!quest:hand:active"],
+      "nodes": {
+        "start": {
+          "text": "Hedwig rührt heute nicht. Der Topf rührt sich selbst, ganz langsam, im Uhrzeigersinn. Sie schaut ihm zu wie einem Kind, das laufen lernt. „Seit heute früh“, sagt sie. „Meinen Sie, das ist er?“",
+          "options": [
+            {
+              "text": "Den Deckel heben.",
+              "to": "ratte",
+              "twists": [{"if": ["chance:topf_ratte:50"], "to": "loeffel"}]
+            },
+            {"text": "Er grüßt Sie.", "to": "gruss"},
+            {"text": "Ich habe keinen Hunger.", "to": "@"}
+          ]
+        },
+        "ratte": {
+          "text": "Im Topf schwimmt eine Ratte im Kreis, dick und zufrieden. Sie hat noch einen Zug Vorsprung vor der Hitze. Hedwig setzt sie auf den Boden und trocknet sie mit der Schürze ab. „Erwin“, sagt sie leise zu ihr. Die Ratte dreht sich um. Das hätte sie nicht tun sollen, jetzt darf sie nie mehr weg.",
+          "do": ["xp:25"],
+          "options": [{"text": "Ein schönes Paar.", "to": "@"}]
+        },
+        "loeffel": {
+          "text": "Im Topf ist nichts, was rühren könnte. Du schaust hinein, und die Suppe schaut zurück, mit einem Fettauge. Dann hält sie an. Auf ihr hat sich die Haut in Falten gelegt, und die Falten sehen aus wie ein Lächeln, das du nicht kennst, Hedwig aber schon.",
+          "options": [{"text": "Einen Teller, bitte. Einen kleinen.", "do": ["heal:full"], "to": "@"}]
+        },
+        "gruss": {
+          "text": "Hedwig wird fünfzig Jahre jünger. „Das hat er früher nie gemacht“, sagt sie. Sie schenkt dir seine guten Hemdknöpfe. Es sind zehn Pfandbons. Er hat im Alter schlecht gesehen.",
+          "do": ["item:pfandbon:10", "karma:1"],
+          "options": [{"text": "Danke. Auch an ihn.", "to": "@"}]
+        }
+      }
+    },
+    {
+      "id": "maier_glas",
+      "dialog": "maier",
+      "if": ["chance:zf_maier_glas:80", "known:p_maier", "wahrheit", "!finale"],
+      "nodes": {
+        "start": {
+          "text": "Maier steht mit dem Rücken zur Wand und beiden Händen dahinter. Es plätschert. „Das ist die Pumpe“, sagt er. Die Pumpe ist auf der anderen Seite.",
+          "options": [{"text": "Zeig her, Maier.", "to": "glas"}, {"text": "Schöne Pumpe.", "to": "@"}]
+        },
+        "glas": {
+          "text": "Er hält ein volles Glas in der Hand. Darin schwimmt ein Zettel: „Vroni, 9. Geburtstag“. „Ich spare“, sagt er. „Jeden Tag einen Schluck von meinem. Sie soll einmal im Leben baden. Wenigstens bis zum Knöchel.“ Hinter ihm stehen noch sechzig Gläser. So viel hat er in seinem Leben nie übrig gehabt.",
+          "options": [
+            {"text": "Das muss allen gehören, Maier.", "to": "alle"},
+            {"text": "Ich habe nichts gesehen.", "to": "still"},
+            {"text": "Ein Glas für mich, und ich habe nichts gesehen.", "to": "erpresst"}
+          ]
+        },
+        "alle": {
+          "text": "Maier trägt die Gläser selbst zurück, eins nach dem anderen, und verschüttet keinen Tropfen. Beim letzten bleibt er stehen. „Sie hat morgen“, sagt er. Dann kippt er es hinein. Es macht ein sehr kleines Geräusch.",
+          "do": ["water:1", "xp:30"],
+          "options": [{"text": "Danke, Maier.", "to": "@"}]
+        },
+        "still": {
+          "text": "„Danke“, sagt Maier. Am Abend wird man auf der Burg jemanden lachen hören, sehr nass und sehr hoch. Dafür wird es in der letzten Nacht einmal fehlen. Beides steht in keinem Buch.",
+          "do": ["karma:2", "residents:-1"],
+          "options": [{"text": "Bis dann.", "to": "@"}]
+        },
+        "erpresst": {
+          "text": "Du trinkst Vronis linken Fuß. Es ist das beste Wasser seit Tagen. Maier schaut dir auf den Kehlkopf, bis das Glas leer ist, und stellt es dann ordentlich zurück in die Reihe.",
+          "do": ["heal:full", "karma:-3"],
+          "options": [{"text": "Gutes Wasser.", "to": "@"}]
+        }
+      }
+    },
+    {
+      "id": "gustl_probe",
+      "dialog": "gustl",
+      "if": ["chance:zf_gustl_probe:65", "known:p_gustl"],
+      "nodes": {
+        "start": {
+          "text": "Neben Gustl ist ein frisches Grab. Auf dem Kreuz steht dein Name, sauber gemalt, mit einem Bindestrich dahinter. „Nur wegen der Maße“, sagt er. „Wenn Sie kurz probeliegen, dann passt es nachher.“",
+          "options": [
+            {"text": "Probeliegen.", "to": "liegen"},
+            {"text": "Und das Datum?", "to": "datum"},
+            {"text": "Ich falle lieber in ein fremdes.", "to": "@"}
+          ]
+        },
+        "liegen": {
+          "text": "Es ist kühl, still und genau deine Größe. Du schläfst so gut wie seit Jahren nicht. Als du aufwachst, hat Gustl schon angefangen. Nur die Füße. „Entschuldigung“, sagt er. „Sie haben so friedlich geschaut.“ In der Erde neben deinem Ohr steckt etwas.",
+          "do": ["time:120", "heal:full", "item:dietrich:3", "item:pfandbon:9"],
+          "options": [{"text": "Aufstehen. So oft das eben geht.", "to": "@"}]
+        },
+        "datum": {
+          "text": "„Das trage ich ein, wenn es so weit ist.“ Er zeigt dir den Pinsel. Er ist schon nass. „Ich will Sie nicht hetzen. Die Farbe trocknet halt.“",
+          "options": [{"text": "Dann soll sie trocknen.", "to": "@"}]
+        }
+      }
+    },
+    {
+      "id": "adele_nachruf",
+      "dialog": "adele",
+      "if": ["chance:zf_adele_nachruf:80", "known:p_adele", "!finale"],
+      "nodes": {
+        "start": {
+          "text": "Adele zieht ein Blatt aus der Maschine und versteckt es nicht schnell genug. Es ist dein Nachruf. „Man arbeitet vor“, sagt sie. „Beim Ende bin ich noch unentschlossen. Es gibt zwei Fassungen. Sie dürfen eine lesen, aber nur eine. Sonst wird es eitel.“",
+          "options": [
+            {"text": "Die mit dem schönen Ende.", "to": "schoen"},
+            {"text": "Die mit dem wahren Ende.", "to": "wahr"},
+            {"text": "Schreiben Sie: lebt noch.", "do": ["xp:10"], "to": "@"}
+          ]
+        },
+        "schoen": {
+          "text": "„… legte sich im Donautal in einen Sarg, der noch frei war, und ließ sich SPATZ frei Haus liefern. Es war ein sehr bequemer Sarg.“ Du liest es zweimal. „Das ist doch kein Ende“, sagst du. „Nein“, sagt Adele. „Das ist eine Idee.“",
+          "do": ["flag:spur_sarg", "xp:30"],
+          "options": [{"text": "Eine sehr gute.", "to": "@"}]
+        },
+        "wahr": {
+          "text": "„… ertrank in dem großen Rohr, das unter dem Fischerviertel beginnt und bei SPATZ endet. Der Leichnam kam an.“ Adele nimmt dir das Blatt weg. „Mit der Zunft und einem Boot“, sagt sie, „hätte ich einen zweiten Absatz schreiben müssen.“",
+          "do": ["flag:spur_fluss", "xp:30"],
+          "options": [{"text": "Schreiben Sie ihn schon einmal.", "to": "@"}]
+        }
+      }
+    },
+    {
+      "id": "frieder_um",
+      "dialog": "frieder",
+      "if": ["chance:zf_frieder_um:65", "known:p_frieder", "frieder_kennt"],
+      "nodes": {
+        "start": {
+          "text": "Frieder liegt auf dem Boden. Diesmal wirklich. Neben ihm steht eine Schüssel mit Münzen und ein Schild: „Bitte nicht wecken, es ist so weit.“ Seine Zehen wippen im Takt.",
+          "options": [
+            {"text": "In die Schüssel greifen.", "skill": "sneak", "min": 35, "to": "griff"},
+            {"text": "Zwei Bons hineinlegen.", "price": 2, "to": "rein"},
+            {"text": "Dazulegen.", "to": "dazu"},
+            {"text": "Nicht wecken."}
+          ]
+        },
+        "griff": {
+          "text": "Du nimmst elf Bons heraus, ohne dass es klimpert. „Grabräuber“, sagt Frieder zufrieden, mit geschlossenen Augen. „Jetzt fehlt nur noch, dass jemand um mich weint.“",
+          "options": [{"text": "Ich sage draußen Bescheid.", "do": ["item:pfandbon:11", "karma:-1"]}]
+        },
+        "rein": {
+          "text": "„Danke“, sagt Frieder. „Also: danke, hätte er gesagt.“ Er schiebt dir mit dem Fuß etwas zu. „Das hat mir einer in die Tasche gesteckt, als Grabbeigabe. Ich komme da, wo ich hingehe, nicht zum Schießen.“",
+          "options": [{"text": "Ruhe sanft.", "do": ["item:muni_klammern:18", "karma:1"]}]
+        },
+        "dazu": {
+          "text": "Ihr liegt nebeneinander und schaut in den Himmel. Nach einer Stunde sind fünf Bons in der Schüssel und ein Blumenstrauß auf deinem Bauch. Eine Frau weint. Du kennst sie nicht, aber sie meint es so.",
+          "options": [
+            {
+              "text": "Aufstehen, ohne sie zu erschrecken.",
+              "do": [
+                "time:60",
+                "item:pfandbon:5",
+                "heal:15",
+                "say:Sie erschrickt trotzdem. Frieder hat jetzt Gesellschaft."
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "gerda_ruebe",
+      "dialog": "gerda",
+      "if": ["chance:zf_gerda_ruebe:65", "known:p_gerda", "gerda_kennt", "!quest:hand:active"],
+      "nodes": {
+        "start": {
+          "text": "„Nehmen Sie die da nicht“, sagt Gerda und zeigt auf eine Rübe. „Die schreit.“ Du beugst dich vor. Die Rübe hat einen Mund, oder jemand hat ihr einen geschnitzt. Es ist sehr schwer, das jetzt noch herauszufinden, ohne unhöflich zu sein.",
+          "options": [
+            {
+              "text": "Die schreiende Rübe, bitte.",
+              "price": 4,
+              "to": "schrei",
+              "twists": [{"if": ["chance:ruebe:45"], "to": "still"}]
+            },
+            {"text": "Dann die daneben.", "to": "@"}
+          ]
+        },
+        "schrei": {
+          "text": "Sie schreit wirklich. Einmal, hoch, und in ganz Ulm drehen sich drei Leute um und sind geheilt von irgendwas. Du auch. Danach schmeckt sie nach Rübe.",
+          "do": ["heal:full", "xp:15"],
+          "options": [{"text": "Und die Kinder?", "to": "@"}]
+        },
+        "still": {
+          "text": "Sie schreit nicht. Sie ist hohl, und in der Höhle steckt ein Ring mit einem kleinen Schlüsselbund. Gerda wird blass. „Der hat Paule gehört“, sagt sie. „Den habe ich mit ihm begraben. Also: mit seinem Hochzeitsanzug.“",
+          "options": [
+            {
+              "text": "Die Schlüssel nehme ich, den Ring behalten Sie.",
+              "do": ["item:dietrich:5", "karma:1"],
+              "to": "@"
+            },
+            {
+              "text": "Beides. Ich habe vier Bons bezahlt.",
+              "do": ["item:dietrich:5", "item:pfandbon:25", "karma:-1"],
+              "to": "@"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "doktor_op",
+      "dialog": "doktor",
+      "if": ["chance:zf_doktor_op:65", "known:p_doktor"],
+      "nodes": {
+        "start": {
+          "text": "Doktor Schupf hat beide Hände in jemandem. „Ah, gut. Halten Sie mal“, sagt er und gibt dir etwas Warmes. Es schlägt. „Nicht drücken. Er merkt das.“",
+          "options": [
+            {
+              "text": "Halten und nicht hinschauen.",
+              "to": "halten",
+              "twists": [{"if": ["chance:op:45"], "to": "wach"}]
+            },
+            {"text": "Das gehört weiter nach links.", "skill": "medicine", "min": 45, "to": "links"},
+            {"text": "Zurückgeben.", "to": "@"}
+          ]
+        },
+        "halten": {
+          "text": "Nach zehn Minuten nimmt er es dir ab und schaut kurz auf den Patienten, dann auf dich. „Von wem war das jetzt?“ Er näht es ein, wo Platz ist. Der Patient bedankt sich mit einer Stimme, die vorher tiefer war.",
+          "do": ["time:10", "item:wundspray:2", "xp:20"],
+          "options": [{"text": "Und mein Lohn?", "to": "@"}]
+        },
+        "wach": {
+          "text": "Der Patient schlägt die Augen auf, sieht dich, sieht, was du in der Hand hast, und sagt sehr höflich: „Das ist meins.“ Dann steht er auf und nimmt es mit. Der Doktor zählt sein Besteck nach. „Der hat noch gar nicht bezahlt“, sagt er.",
+          "options": [
+            {
+              "text": "Er hatte sein Geld in der anderen Hand.",
+              "do": ["item:pfandbon:18", "xp:20"],
+              "to": "@"
+            }
+          ]
+        },
+        "links": {
+          "text": "Der Doktor schaut, tauscht, und das Licht im Gesicht des Mannes geht wieder an. „Sie haben das gelernt!“ „Nein“, sagst du. „Ich auch nicht“, sagt er erleichtert. Er schenkt dir sein Lehrbuch. Es ist noch eingeschweißt.",
+          "do": ["item:buch_medizin:1", "xp:60", "karma:2"],
+          "options": [{"text": "Das erklärt einiges.", "to": "@"}]
+        }
+      }
+    },
+    {
+      "id": "rau_steckbrief",
+      "dialog": "rau",
+      "if": ["chance:zf_rau_steckbrief:75", "known:p_rau", "!quest:rosi:active"],
+      "nodes": {
+        "start": {
+          "text": "An der Wand hinter Rau hängt ein neuer Steckbrief. Darauf bist du. Die Nase ist sehr gut getroffen. „Gesucht, lebend, dreißig Bons“, liest sie vor. Sie schaut dich an, dann das Bild, dann wieder dich. „Kennen Sie die Person?“",
+          "options": [
+            {
+              "text": "Ja. Ich liefere mich hiermit ab. Dreißig Bons, bitte.",
+              "skill": "office",
+              "min": 40,
+              "to": "liefern"
+            },
+            {"text": "Flüchtig.", "to": "fluechtig"},
+            {"text": "Wer sucht mich?", "to": "wer"}
+          ]
+        },
+        "liefern": {
+          "text": "Rau zahlt aus, stempelt und nimmt dich fest. Dann nimmt sie dir das Protokoll ab, auf dem steht, dass der Überbringer gehen darf. Der Überbringer bist du. Sie liest es dreimal. „Verdammt“, sagt sie, und schließt wieder auf.",
+          "do": ["item:pfandbon:30", "xp:50"],
+          "options": [{"text": "Bis zum nächsten Mal.", "to": "@"}]
+        },
+        "fluechtig": {
+          "text": "„Das steht hier auch“, sagt Rau. „Flüchtig.“ Sie macht einen Haken. Dann hängt sie den Zettel so auf, dass man die Nase nicht mehr sieht. „Die Zeichnung war ohnehin aus dem Gedächtnis. Von jemandem, der keins mehr hat.“",
+          "do": ["xp:10"],
+          "options": [{"text": "Schöne Rahmung.", "to": "@"}]
+        },
+        "wer": {
+          "text": "„Abgegeben hat ihn ein Sargträger, vier Mann, sehr höflich. Unterschrift ist ein Vogelfuß.“ Sie dreht das Blatt um. Auf der Rückseite steht in winziger Schrift: „Bitte nicht schießen. Ich möchte nur reden.“",
+          "do": ["flag:einladung_offen", "xp:15"],
+          "options": [{"text": "Das kommt auf ihn an.", "to": "@"}]
+        }
+      }
+    },
+    {
+      "id": "wirt_wette",
+      "dialog": "wirt",
+      "if": ["chance:zf_wirt_wette:65", "known:p_wirt", "wirt_kennt"],
+      "nodes": {
+        "start": {
+          "text": "„Wetttrinken“, sagt der Wirt und stellt dir einen Krug hin. Gegenüber sitzt ein Mann mit sehr aufrechtem Rücken und vier leeren Krügen. „Der Titelverteidiger. Seit Freitag ungeschlagen.“ Der Mann blinzelt nicht. Das ist sein Stil.",
+          "options": [
+            {
+              "text": "Annehmen. Prost.",
+              "to": "sieg",
+              "twists": [{"if": ["chance:wette:50"], "to": "verloren"}]
+            },
+            {"text": "Ihm den Puls fühlen.", "skill": "medicine", "min": 25, "to": "puls"},
+            {"text": "Ich trinke nicht mit Profis.", "to": "@"}
+          ]
+        },
+        "sieg": {
+          "text": "Beim sechsten Krug kippt er um, mit Haltung. Alle jubeln. Dann hört man, dass er schon beim Umkippen steif war, und es wird stiller. Den Pokal bekommst du trotzdem. Er ist aus seinem Bestand.",
+          "do": ["time:60", "item:pfandbon:24", "xp:20"],
+          "options": [{"text": "Auf ihn.", "to": "@"}]
+        },
+        "verloren": {
+          "text": "Du wachst unter dem Tisch auf. Es ist später, du weißt nicht um wie viel. Der Titelverteidiger sitzt noch. Jemand hat dir ein Etikett an den Zeh gebunden und deinen Geldbeutel erleichtert, als Leichenschmaus für alle. Es soll sehr schön gewesen sein.",
+          "do": ["time:300", "item:pfandbon:-8", "item:maultasche:2"],
+          "options": [{"text": "Was habe ich gesagt? In der Rede?", "to": "@"}]
+        },
+        "puls": {
+          "text": "„Er ist seit Freitag tot“, sagst du. Der Wirt nickt. „Darum ist er ja so gut.“ Er zählt dir die Hälfte der Einsätze hin, damit du es für dich behältst. Die andere Hälfte bekommt der Meister, in die Brusttasche.",
+          "do": ["item:pfandbon:16", "xp:25"],
+          "options": [{"text": "Ich sage nichts. Er ja auch nicht.", "to": "@"}]
+        }
+      }
+    },
+    {
+      "id": "kolja_sucht",
+      "dialog": "kolja",
+      "if": ["chance:zf_kolja_sucht:65", "known:p_kolja", "kolja_kennt"],
+      "nodes": {
+        "start": {
+          "text": "Kolja sitzt unter dem Tisch. „Da draußen steht einer mit Spaten und fragt nach mir“, flüstert er. „Reihe neun ist leer, und er wird nach Belegung bezahlt.“",
+          "options": [
+            {"text": "Reihe neun mit jemand anderem belegen.", "skill": "office", "min": 35, "to": "ersatz"},
+            {"text": "Er sitzt unter dem Tisch.", "to": "verrat"},
+            {"text": "Bleib unten.", "to": "@"}
+          ]
+        },
+        "ersatz": {
+          "text": "Links am Tisch liegen genug Gäste, die nicht widersprechen. Du bindest einem Koljas Zettel an den Zeh. Der Mann mit dem Spaten liest ihn, nickt, und trägt ihn hinaus. Der Gast sagt „Moment“. Zu spät, sie sind schon in Reihe acht.",
+          "do": ["xp:50", "karma:-1", "item:pfandbon:14"],
+          "options": [{"text": "Der war gar nicht tot, oder?", "to": "@"}]
+        },
+        "verrat": {
+          "text": "Der Mann mit dem Spaten gibt dir zwölf Bons Finderlohn und schultert Kolja wie einen Teppich. „Ich habe doch nur essen wollen!“, ruft der. „Das sagen alle“, sagt der Spaten. Am Abend sitzt Kolja wieder da. Er hat jetzt noch mehr Erde in den Haaren, und er spricht dich nicht darauf an.",
+          "options": [{"text": "Ordnung muss sein.", "do": ["item:pfandbon:12", "karma:-2", "time:30"]}]
+        }
+      }
+    },
+    {
+      "id": "egon_wette",
+      "dialog": "egon",
+      "if": ["chance:zf_egon_wette:80", "known:p_egon", "!knoten_da", "!wette_selbst"],
+      "nodes": {
+        "start": {
+          "text": "Egon klappt sein Buch zu, als er dich sieht, und öffnet es dann wieder. „Es gibt eine neue Wette“, sagt er. „Auf Sie. Elf zu eins, dass Sie SPATZ nicht einmal zu Gesicht bekommen.“ Er dreht das Buch um. „Der eine sind nicht Sie. Das ist einer, der sich verschrieben hat.“",
+          "options": [
+            {"text": "Zehn Bons auf mich.", "price": 10, "to": "gesetzt"},
+            {"text": "Zehn Bons gegen mich.", "price": 10, "to": "gegen"},
+            {"text": "Ich setze nicht auf Tiere.", "to": "@"}
+          ]
+        },
+        "gesetzt": {
+          "text": "„Auf Sieg“, schreibt Egon und leckt dafür den Bleistift ab. „Auszahlung nur persönlich. Erben haben keinen Anspruch, das mussten wir einführen.“",
+          "do": ["flag:wette_selbst"],
+          "options": [{"text": "Halten Sie das Geld warm.", "to": "@"}]
+        },
+        "gegen": {
+          "text": "Egon hält inne. „Das hat noch keiner gemacht“, sagt er. „Wenn Sie gewinnen, können Sie es nicht abholen.“ Er denkt nach, und dann schüttelt er dir sehr lange die Hand. „Das ist die ehrlichste Wette, die ich je geschrieben habe.“ Er gibt dir die zehn Bons zurück und noch zehn dazu. Er kann das nicht annehmen.",
+          "do": ["item:pfandbon:20", "xp:20"],
+          "options": [{"text": "Ich auch nicht.", "to": "@"}]
+        }
+      }
+    },
+    {
+      "id": "egon_zahlt",
+      "dialog": "egon",
+      "if": ["chance:zf_egon_zahlt:100", "wette_selbst", "knoten_da"],
+      "nodes": {
+        "start": {
+          "text": "Egon sieht dich kommen und wird kleiner. Er hat das Geld schon gezählt, in ein Taschentuch gebunden und einmal hineingeweint. „Elf zu eins“, sagt er. „Mein Großvater hat 1811 schon gesagt: Nie gegen Leute wetten, die nichts zu verlieren haben.“",
+          "options": [
+            {"text": "Das Taschentuch können Sie behalten.", "do": ["item:pfandbon:110", "xp:40"], "to": "@"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "hilde_still",
+      "dialog": "hilde",
+      "if": ["chance:zf_hilde_still:65", "known:p_hilde", "!with:hilde"],
+      "nodes": {
+        "start": {
+          "text": "Hilde zielt auf dich. „Nicht bewegen“, sagt sie. „Da steht einer hinter dir.“ Hinter dir sagt eine Stimme: „Da steht keiner.“",
+          "options": [
+            {"text": "Bücken.", "to": "bueck", "twists": [{"if": ["chance:hilde:40"], "to": "daneben"}]},
+            {"text": "Umdrehen und zuschlagen.", "skill": "melee", "min": 35, "to": "schlag"},
+            {"text": "Hilde, das bin ich. Der Busch.", "to": "@"}
+          ]
+        },
+        "bueck": {
+          "text": "Es knallt. Als du dich aufrichtest, liegt hinter dir ein Mann mit deinem Geldbeutel in der einen und einer Drahtschlinge in der anderen Hand. „Hab ich ihn?“, fragt Hilde. Du sagst ja. „Den Busch auch?“",
+          "do": ["item:pfandbon:22", "item:muni_klammern:10", "xp:40"],
+          "options": [{"text": "Dem Busch geht es gut.", "to": "@"}]
+        },
+        "daneben": {
+          "text": "Es knallt, und dann hast du einen neuen Scheitel. Der Mann hinter dir hat sich auch gebückt. Ihr schaut euch an, auf gleicher Höhe, zwei Leute mit demselben Problem. Dann lauft ihr beide, in verschiedene Richtungen. Er verliert dabei etwas.",
+          "do": ["hurt:6", "item:wundspray:2", "item:pfandbon:9", "xp:20"],
+          "options": [{"text": "Aufheben.", "to": "@"}]
+        },
+        "schlag": {
+          "text": "Er hat nicht damit gerechnet, und sein Kiefer auch nicht. Hilde schießt trotzdem, aus Prinzip. Eine Taube fällt vom Himmel und ihm genau aufs Gesicht. „Zwei“, sagt sie zufrieden.",
+          "do": ["item:pfandbon:22", "item:muni_schrot:4", "xp:50"],
+          "options": [{"text": "Eigentlich drei.", "to": "@"}]
+        }
+      }
+    },
+    {
+      "id": "resi_huber",
+      "dialog": "resi",
+      "if": ["chance:zf_resi_huber:65", "known:p_resi", "traf_resi"],
+      "nodes": {
+        "start": {
+          "text": "Am Stammtisch hebt der Huber die Hand. Er ist seit elf Jahren tot. Resi sieht es, stellt ihm ein Bier hin und wischt weiter. „Der bestellt halt“, sagt sie.",
+          "options": [
+            {"text": "Nachsehen, warum.", "to": "faden"},
+            {"text": "Ihm zuprosten.", "to": "prost"},
+            {"text": "Ich nehme dasselbe wie er.", "to": "@"}
+          ]
+        },
+        "faden": {
+          "text": "Am Handgelenk hängt ein Faden. Er führt unter den Tisch, durch die Hecke und zu einem Buben mit sehr nassem Kinn. „Er hat noch nie bezahlt“, sagt der Bub, „und ihr habt nie gefragt.“ Er bietet dir seinen halben Umsatz an.",
+          "options": [
+            {"text": "Behalt es. Und hör mit dem Bier auf.", "do": ["karma:2", "xp:20"], "to": "@"},
+            {"text": "Halbe-halbe.", "do": ["item:pfandbon:15", "item:most:2", "karma:-1"], "to": "@"}
+          ]
+        },
+        "prost": {
+          "text": "Der Huber prostet zurück. Dann fällt ihm der Arm ab, mitsamt dem Krug. Am Tisch wird es still, stiller als sonst. „Jetzt hat er Schluss gemacht“, sagt Resi. „Elf Jahre. Das ist hier Rekord.“",
+          "do": ["rep:freistaat:4", "heal:10"],
+          "options": [{"text": "Auf den Huber.", "to": "@"}]
+        }
+      }
+    },
+    {
+      "id": "knoll_karte",
+      "dialog": "knoll",
+      "if": ["chance:zf_knoll_karte:65", "known:p_knoll", "traf_knoll", "!feierabend"],
+      "nodes": {
+        "start": {
+          "text": "Knoll sitzt mit offenen Augen in der Pforte und rührt sich nicht. Auf dem Tisch dampft ein Kaffee. In der Hand hält er eine Stempelkarte mit deinem Namen. „Kommen“ ist ausgefüllt. „Gehen“ auch.",
+          "options": [
+            {"text": "Den Kaffee nehmen. Er braucht ihn nicht mehr.", "to": "kaffee"},
+            {"text": "Ihm die Augen schließen.", "to": "augen"}
+          ]
+        },
+        "kaffee": {
+          "text": "Du trinkst. Knoll schaut dir zu. „Schmeckt er?“, fragt er. Er habe nur kurz gewartet, ob du ehrlich bist. Er macht einen Strich auf eine Liste. Es ist eine sehr lange Liste, und sie besteht nur aus Strichen.",
+          "do": ["heal:30", "karma:-1"],
+          "options": [{"text": "Ein wenig stark.", "to": "@"}]
+        },
+        "augen": {
+          "text": "„Danke, sehr aufmerksam“, sagt Knoll mit geschlossenen Augen. „Meine Frau hat das auch immer gemacht. Damit ich schlafe.“ Er schläft ein. Vorher drückt er dir die Vesperdose in die Hand, damit sie nicht umkommt.",
+          "options": [{"text": "Und die Uhrzeit bei „Gehen“?", "to": "uhr"}]
+        },
+        "uhr": {
+          "text": "„Ach die“, murmelt er. „Die habe ich nur geraten. Ich rate jeden Tag, bei jedem. Einmal habe ich recht gehabt.“",
+          "options": [{"text": "Guten Schlaf, Knoll.", "do": ["item:vesper:2", "item:kaffee:1", "karma:1"]}]
+        }
+      }
+    },
+    {
+      "id": "gina_nonno",
+      "dialog": "gina",
+      "if": ["chance:zf_gina_nonno:65", "known:p_gina", "gina_kennt"],
+      "nodes": {
+        "start": {
+          "text": "Fach vier steht offen und ist leer. Gina hält den Eislöffel wie ein Messer. „Er ist weg“, sagt sie. „Er hat die Tür von INNEN aufgemacht.“ Auf dem Boden führt eine nasse Spur zur Bank gegenüber.",
+          "options": [
+            {"text": "Der Spur folgen.", "to": "bank"},
+            {"text": "Fach vier zuhalten. Von außen.", "to": "@"}
+          ]
+        },
+        "bank": {
+          "text": "Nonno sitzt auf der Bank in der Sonne und tropft. Er lächelt. Ob er selbst gegangen ist oder jemand ihn getragen hat, lässt sich nicht sagen. In seiner Hand steckt ein Fahrschein nach Rimini, einfache Fahrt, und in der anderen die Kasse von 2071.",
+          "options": [
+            {"text": "Ihn eine Stunde sitzen lassen.", "to": "sonne"},
+            {
+              "text": "Ihn zurücktragen, solange er noch am Stück ist.",
+              "do": ["karma:1", "item:pfandbon:15", "xp:20"],
+              "to": "@"
+            }
+          ]
+        },
+        "sonne": {
+          "text": "Gina setzt sich dazu. Sie reden über früher, das heißt, sie redet, und er wird weicher. Danach passt er nicht mehr ganz ins Fach. Den Rest nimmt sie auf den Schoß. „Danke“, sagt sie. „Er wollte immer noch einmal in die Sonne.“",
+          "options": [
+            {
+              "text": "Gern geschehen, Nonno.",
+              "do": ["time:60", "karma:3", "xp:40", "item:pfandbon:20"],
+              "to": "@"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "litze_anruf",
+      "dialog": "litze",
+      "if": ["chance:zf_litze_anruf:80", "known:p_litze", "litze_kennt", "!knoten_da"],
+      "nodes": {
+        "start": {
+          "text": "Der Ärmel klingelt. Es ist kein Magen, der klingelt. Litze zieht ein Telefon heraus, hört hinein und wird weiß wie ihre Kutte früher einmal. Sie hält es dir hin. „Für dich“, sagt sie.",
+          "options": [{"text": "Rangehen.", "to": "spatz"}, {"text": "Ich bin nicht da.", "to": "weg"}]
+        },
+        "spatz": {
+          "text": "„Guten Tag“, sagt eine Stimme, für die das Telefon zu klein ist. „Hier ist SPATZ. Ich rufe nur kurz an, um zu fragen, ob Sie noch leben. Es ist für das Buch.“",
+          "options": [
+            {"text": "Ja.", "to": "ja"},
+            {"text": "Nein.", "to": "nein"},
+            {"text": "Wer fragt das?", "to": "wer"}
+          ]
+        },
+        "ja": {
+          "text": "Es bleibt lange still. Man hört Seiten rascheln, sehr große Seiten. „Schade“, sagt er dann. „Ich meine: schön. Ich meine: Ich notiere es mit Bleistift.“ Er legt nicht auf. Er weiß nicht, wie das geht, es hat ihn noch keiner so lange angerufen.",
+          "do": ["xp:40", "flag:spatz_bleistift"],
+          "options": [{"text": "Für ihn auflegen.", "to": "@"}]
+        },
+        "nein": {
+          "text": "„Oh“, sagt SPATZ, und er klingt wirklich betroffen. „Dann sind Sie zu spät dran. Bitte finden Sie sich im Donautal ein, im Depot. Der Sarg steht offen, Sie werden dann gebracht.“ Er macht eine Pause. „Es ist sehr nett, dass Sie noch drangehen.“",
+          "do": ["xp:40", "flag:spur_sarg"],
+          "options": [{"text": "Das mache ich gern.", "to": "@"}]
+        },
+        "wer": {
+          "text": "„Das hat mich noch niemand gefragt“, sagt die Stimme. Dann hört man lange nichts, und dann, sehr leise, wie jemand mit einem großen Schnabel an etwas Goldenes klopft. „Es klingt hohl“, sagt er und legt auf.",
+          "do": ["xp:60"],
+          "options": [{"text": "Das Telefon zurückgeben.", "to": "@"}]
+        },
+        "weg": {
+          "text": "„Es ist nicht da“, sagt Litze ins Telefon. „Ja, das glaube ich auch. Ja, ich sage es aus.“ Sie legt auf. „Er lässt grüßen. Er sagt, wer nicht da ist, ist tot, und er freut sich über jeden, der es selbst einsieht.“",
+          "do": ["xp:10"],
+          "options": [{"text": "Sehr freundlich.", "to": "@"}]
+        }
+      }
+    },
+    {
+      "id": "schaeuffele_glas",
+      "dialog": "schaeuffele",
+      "if": ["chance:zf_schaeuffele_glas:100", "auftrag", "wahrheit", "!finale", "day:3"],
+      "nodes": {
+        "start": {
+          "text": "Auf dem Tisch der Direktorin steht ein einziges Glas Wasser. Davor stehen zwei Leute und schauen es an, nicht sich. „Heute ist eins übrig“, sagt sie. „Der Brunnenbauer oder die Kleine vom Krankenlager. Ich habe die letzten neun Mal entschieden. Heute sind Sie dran.“",
+          "options": [
+            {"text": "Dem Kind.", "to": "kind"},
+            {"text": "Dem Brunnenbauer.", "to": "mann"},
+            {"text": "Mir.", "to": "ich"},
+            {"text": "Teilen. Und wir beide setzen heute aus.", "to": "teilen"}
+          ]
+        },
+        "kind": {
+          "text": "Das Kind trinkt und verschluckt sich vor Eile. Der Brunnenbauer nickt, als hätte er es selbst vorgeschlagen, und geht graben. Man findet ihn am Abend, sehr tief unten. Er war fast da.",
+          "do": ["karma:2", "residents:-1"],
+          "options": [{"text": "Schreiben Sie ihn oben auf die Tafel.", "to": "@"}]
+        },
+        "mann": {
+          "text": "Der Brunnenbauer trinkt, gräbt sechs Stunden und stößt auf eine nasse Stelle. Es reicht für einen Tag, für alle. Am Krankenlager wird es still, und die Direktorin putzt sehr lange dasselbe Glas.",
+          "do": ["karma:-1", "residents:-1", "water:1"],
+          "options": [{"text": "Ein Tag. Für alle.", "to": "@"}]
+        },
+        "ich": {
+          "text": "Du trinkst es aus. Niemand sagt etwas. Es ist sehr gutes Wasser, und du wirst es noch lange schmecken. „Gut“, sagt die Direktorin. „Dann weiß ich, wen ich losgeschickt habe.“",
+          "do": ["heal:full", "karma:-4", "residents:-2"],
+          "options": [{"text": "Und zwar jemanden ohne Durst.", "to": "@"}]
+        },
+        "teilen": {
+          "text": "Sie sieht dich an, als hättest du eine Fremdsprache gesprochen, die sie als Kind konnte. Dann schiebt sie ihr eigenes Glas dazu. Es ist auch nur halb voll. „So“, sagt sie heiser. „Jetzt sind alle ein bisschen tot. Das ist gerecht.“",
+          "do": ["karma:3", "hurt:8", "xp:40"],
+          "options": [{"text": "Morgen wieder.", "to": "@"}]
+        }
+      }
+    },
+    {
+      "id": "irmi_m",
+      "dialog": "irmi",
+      "if": ["chance:zf_irmi_m:65", "known:p_irmi", "irmi_kennt", "!rosi_deal", "!rosi_tot"],
+      "nodes": {
+        "start": {
+          "text": "Irmi trägt heute nur zwei Pakete. „M ist weg“, sagt sie. „Er hat immer gesagt, er braucht mal Zeit für sich.“ Unter dem Kirchenportal fressen drei Tauben an etwas in Packpapier.",
+          "options": [
+            {
+              "text": "Den Tauben M wegnehmen.",
+              "to": "tauben",
+              "twists": [{"if": ["chance:irmi:40"], "to": "kram"}]
+            },
+            {"text": "Zwei Drittel sind auch schon was.", "to": "@"}
+          ]
+        },
+        "tauben": {
+          "text": "Die Tauben geben ihn nur ungern her, und nicht ganz vollständig. „Ist er es?“, fragt Irmi. Du wiegst das Paket. „Eher S“, sagst du. Sie lacht, zum ersten Mal, dass du es hörst. „Er wollte immer abnehmen.“",
+          "do": ["karma:2", "hurt:3", "xp:30", "item:pfandbon:8"],
+          "options": [{"text": "Gut festhalten.", "to": "@"}]
+        },
+        "kram": {
+          "text": "Es ist nicht M. Es ist das Paket von jemand anderem, mit einer Pistole darin und einem Finger, der noch nicht losgelassen hat. M steht unterdessen hinter Irmi an der Mauer, wo sie ihn abgestellt hat. „Da bist du ja“, sagt sie vorwurfsvoll zu ihm.",
+          "options": [
+            {
+              "text": "Die Pistole behalten, den Finger begraben.",
+              "do": ["item:dienstpistole:1", "xp:20"],
+              "to": "@"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

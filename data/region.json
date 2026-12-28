@@ -343,7 +343,14 @@
       "dialog": "einladung",
       "name": "Eine Einladung",
       "once": true,
-      "if": ["day:3", "level:3", "!knoten_da", "!finale", "!leitstelle_aus", "chance:einladung:55"],
+      "if": [
+        "day:3",
+        "level:3",
+        "!knoten_da",
+        "!finale",
+        "!leitstelle_aus",
+        "chance:einladung:55|einladung_offen"
+      ],
       "look": {"kind": "guard", "color": "#4a5a66"}
     },
     {

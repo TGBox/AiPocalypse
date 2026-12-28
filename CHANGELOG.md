@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.225.0
+
+- 2026-12-28 (7b23062): feat(dialogs): let the unexpected come up before a conversation
+
 ## SemVer v0.224.0
 
-- 2026-12-28 (30f2303): feat(world): show on the maps who has won and who has lost
+- 2026-12-28 (749ced7): feat(world): show on the maps who has won and who has lost
 
 ## SemVer v0.223.0
 

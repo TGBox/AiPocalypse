@@ -1488,12 +1488,18 @@ func start_dialog(id: String, speaker: String, look: Dictionary, object: Diction
 	state.store_hero_unit(hero)
 	_dialog = Content.dialog(id)
 	PerfProbe.mark("Gespräch", speaker)
+	var interlude: Dictionary = Interlude.next(state, id)
 	state.learn("p_" + id)
 	_speaker = speaker
 	_speaker_look = SceneBook.look_for(look, id)
 	_dialog_object = object
 	mode = Mode.WINDOW
-	_show_node(state.start_node(_dialog))
+	if interlude.is_empty():
+		_show_node(state.start_node(_dialog))
+		return
+	_dialog = Interlude.merged(state, _dialog, interlude)
+	Interlude.remember(state, interlude)
+	_show_node(Interlude.page(interlude, "start"))
 
 
 ## A conversation that was put together on the spot.
