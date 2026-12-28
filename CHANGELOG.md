@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.228.0
+
+- 2026-12-28 (a821a2b): feat(ui): draw what turns up in cupboards and pockets
+
 ## SemVer v0.227.0
 
-- 2026-12-28 (a4b9122): feat(items): add a gold tooth, a bathrobe and an umbrella
+- 2026-12-28 (16ff383): feat(items): add a gold tooth, a bathrobe and an umbrella
 
 ## SemVer v0.226.0
 

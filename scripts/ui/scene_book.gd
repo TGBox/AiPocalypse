@@ -6,7 +6,7 @@ extends RefCounted
 
 
 static func has(id: String) -> bool:
-	return RoadScenes.IDS.has(id) or ThingScenes.IDS.has(id) or FindScenes.IDS.has(id)
+	return RoadScenes.IDS.has(id) or ThingScenes.IDS.has(id) or FindScenes.IDS.has(id) or id == SurpriseScenes.ID
 
 
 ## Whoever has a face keeps it, everything else gets the scene with that name, if there is one.
@@ -19,5 +19,7 @@ static func draw(id: String, node: String, painter: ScenePainter) -> void:
 		RoadScenes.draw(id, node, painter)
 	elif ThingScenes.IDS.has(id):
 		ThingScenes.draw(id, node, painter)
+	elif id == SurpriseScenes.ID:
+		SurpriseScenes.draw(node, painter)
 	else:
 		FindScenes.draw(id, painter)

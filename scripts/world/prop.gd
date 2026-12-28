@@ -227,6 +227,13 @@ func _draw_kind(tone: float, base: Vector2) -> void:
 			Painter.box(self, base, Vector2(0.9, 0.9), 6, Color(0.45, 0.43, 0.40))
 			Painter.box(self, base + Vector2(0, -6), Vector2(0.65, 0.65), 20, Color(0.50, 0.48, 0.44))
 			Painter.panel(self, base + Vector2(0, -4), true, 0.35, 0.8, 5, 14, Color(0.55, 0.42, 0.18))
+		"planter":
+			Painter.box(self, base, Vector2(0.85, 0.85), 14, Color(0.52, 0.34, 0.25))
+			Painter.box(self, base + Vector2(0, -12), Vector2(0.7, 0.7), 2, Color(0.20, 0.14, 0.10))
+			for i: int in 7:
+				var stem: Vector2 = base + Vector2(-15 + i * 5, -15 + (i % 3) * 2)
+				draw_line(stem, stem + Vector2(-3 + (i * 5) % 7, -9 - i % 3 * 4), Color(0.42, 0.34, 0.18), 1.5)
+				draw_circle(stem + Vector2(-3 + (i * 5) % 7, -9 - i % 3 * 4), 1.8, Color(0.50, 0.20, 0.16))
 		"mailbox":
 			Painter.box(self, base, Vector2(0.5, 0.5), 28, Color(0.74, 0.58, 0.14))
 			Painter.panel(self, base + Vector2(0, -3), true, 0.35, 0.68, 14, 16, Color(0.1, 0.1, 0.1))
