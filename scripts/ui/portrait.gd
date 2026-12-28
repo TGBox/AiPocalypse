@@ -32,6 +32,8 @@ func _draw() -> void:
 		_draw_animal()
 	elif look.get("kind", "") == "nymph":
 		_draw_nymph()
+	elif look.get("kind", "") == "webbi":
+		_draw_webbi()
 	elif look.get("kind", "") == "android":
 		_draw_android()
 	elif look.has("kind"):
@@ -239,6 +241,59 @@ func _draw_machine() -> void:
 		draw_rect(Rect2(-66, -178, 132, 14), Color(0.20, 0.36, 0.22))
 	elif kind == "sweeper":
 		draw_circle(Vector2(0, -176), 9, Color(1.0, 0.65, 0.15) if fmod(_time, 1.0) < 0.5 else Color(0.4, 0.22, 0.05))
+
+
+## The friendliest screen in town: wide white head, laughing eyes, stethoscope.
+func _draw_webbi() -> void:
+	var shell: Color = _color("color", "#eef0f1")
+	var teal: Color = Color(0.16, 0.50, 0.49)
+	var glow: Color = Color(0.49, 0.80, 0.82)
+	var nod: Vector2 = Vector2(sin(_time * 0.8) * 3.0, sin(_time * 1.5) * 2.0)
+	for side: float in [-1.0, 1.0]:
+		draw_colored_polygon(_bust(Vector2(65 * side, -20), Vector2(16, 40)), Painter.OUTLINE)
+		draw_colored_polygon(_bust(Vector2(65 * side, -20), Vector2(14, 38)), shell.darkened(0.12))
+		draw_rect(Rect2(65 * side - 14, -14, 28, 9), teal)
+	draw_colored_polygon(_bust(Vector2(0, -14), Vector2(53, 56)), Painter.OUTLINE)
+	draw_colored_polygon(_bust(Vector2(0, -14), Vector2(51, 54)), shell)
+	draw_colored_polygon(_bust(Vector2(-39, -10), Vector2(11, 44)), shell.darkened(0.08))
+	draw_rect(Rect2(-24, -76, 48, 14), teal)
+	draw_line(Vector2(-24, -63), Vector2(24, -63), teal.darkened(0.4), 3.0)
+	# The stethoscope hangs over the shoulders, its ends at different heights.
+	var tube: Color = teal.darkened(0.15)
+	draw_polyline(PackedVector2Array([Vector2(-22, -64), Vector2(-32, -52), Vector2(-37, -36), Vector2(-37, -20)]), tube, 4.0, true)
+	draw_polyline(PackedVector2Array([Vector2(22, -64), Vector2(33, -50), Vector2(39, -34), Vector2(38, -22), Vector2(32, -8)]), tube, 4.0, true)
+	draw_line(Vector2(38, -22), Vector2(45, -8), tube, 3.0)
+	draw_circle(Vector2(32, -7), 3.5, Color(0.62, 0.65, 0.68))
+	draw_circle(Vector2(45, -7), 3.5, Color(0.62, 0.65, 0.68))
+	draw_circle(Vector2(-37, -14), 10.0, Color(0.50, 0.53, 0.56))
+	draw_circle(Vector2(-37, -14), 7.0, Color(0.82, 0.84, 0.86))
+	draw_circle(Vector2(0, -26), 17.0, teal)
+	draw_rect(Rect2(-10, -29, 20, 6), Color.WHITE)
+	draw_rect(Rect2(-3, -36, 6, 20), Color.WHITE)
+	var head: Vector2 = nod + Vector2(0, -124)
+	for side: float in [-1.0, 1.0]:
+		draw_colored_polygon(CreatureArt.block(head + Vector2(69 * side, 2), Vector2(9, 22)), teal.darkened(0.25))
+		draw_colored_polygon(CreatureArt.block(head + Vector2(71 * side, 2), Vector2(5, 16)), glow.darkened(0.15))
+	draw_colored_polygon(CreatureArt.block(head, Vector2(68, 54)), Painter.OUTLINE)
+	draw_colored_polygon(CreatureArt.block(head, Vector2(65, 51)), shell)
+	draw_colored_polygon(_oval(head + Vector2(-18, -42), Vector2(24, 4)), Color.WHITE)
+	draw_colored_polygon(CreatureArt.block(head + Vector2(0, 2), Vector2(53, 36)), Color(0.06, 0.07, 0.09))
+	for side: float in [-1.0, 1.0]:
+		var eye: Vector2 = head + Vector2(25 * side, 0)
+		if _blink():
+			draw_line(eye + Vector2(-10, -4), eye + Vector2(10, -4), glow, 4.0)
+		else:
+			draw_arc(eye, 11.0, PI + 0.15, TAU - 0.15, 14, glow, 5.0, true)
+	var open: float = _mouth_open()
+	draw_arc(head + Vector2(0, 8), 13.0, 0.3, PI - 0.3, 14, glow, 5.0 + open * 0.5, true)
+
+
+## Soft block that ends at the lower edge of the picture.
+func _bust(middle: Vector2, radius: Vector2) -> PackedVector2Array:
+	var out: PackedVector2Array = CreatureArt.block(middle, radius)
+	for i: int in out.size():
+		out[i].y = minf(out[i].y, 0.0)
+	return out
 
 
 ## Smooth head, dark glass, and a face that means it.

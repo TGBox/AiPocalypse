@@ -1,8 +1,13 @@
 # Changelog
 
+## SemVer v0.168.0
+
+- 2026-12-28 (77435ce): feat(companions): Webbi ist rund und weiÃŸ, mit Bildschirmgesicht und Stethoskop
+
 ## SemVer v0.167.2
 
-- 2026-12-28 (ebd7424): docs: Hauptmission und neue Orte in der README
+- 2026-12-28 (86ce053): Merge pull request #6 from TGBox/feature/webbi-und-hauptmission
+- 2026-12-28 (a50d559): docs: Hauptmission und neue Orte in der README
 - 2026-12-28 (211582e): fix(ui): Offener Schritt steht im Notizbuch ganz oben
 
 ## SemVer v0.167.1

@@ -4,7 +4,7 @@ extends RefCounted
 ## Pictures of the figures that live outside the city: boars, mowers, divers the lady of the lake,
 ## the robots every company once hired, and what is left of the zoo.
 
-const KINDS: Array[String] = ["boar", "mower", "diver", "nymph", "mortar", "android", "penguin", "croc", "silverfish"]
+const KINDS: Array[String] = ["boar", "mower", "diver", "nymph", "mortar", "android", "webbi", "penguin", "croc", "silverfish"]
 const TUSK: Color = Color(0.90, 0.86, 0.72)
 
 
@@ -16,6 +16,7 @@ static func draw(view: UnitView, kind: String, color: Color, time: float) -> voi
 		"nymph": _draw_nymph(view, color, time)
 		"mortar": _draw_mortar(view, color, time)
 		"android": _draw_android(view, color, time)
+		"webbi": _draw_webbi(view, color, time)
 		"penguin": _draw_penguin(view, time)
 		"croc": _draw_croc(view, color, time)
 		"silverfish": _draw_silverfish(view, color, time)
@@ -138,6 +139,63 @@ static func _draw_android(view: UnitView, color: Color, time: float) -> void:
 	else:
 		view.draw_rect(Rect2(1, -31, 7, 5), Color(0.95, 0.80, 0.18))
 		view.draw_line(Vector2(2, -27), Vector2(7, -30), Color(0.75, 0.12, 0.10), 1.0)
+
+
+## Round and white, a big screen for a face and a stethoscope around the neck.
+static func _draw_webbi(view: UnitView, color: Color, time: float) -> void:
+	var side: float = view.side()
+	var teal: Color = Color(0.16, 0.54, 0.52)
+	var shade: Color = color.darkened(0.16)
+	var stride: float = sin(time * 9.0) * 3.0 if view.walking else 0.0
+	for foot: float in [-1.0, 1.0]:
+		var toe: Vector2 = Vector2(4.0 * foot + stride * foot, -1)
+		Painter.limb(view, Vector2(4.0 * foot, -13), toe, 5.0, shade)
+		view.draw_line(toe + Vector2(-2.5, 0), toe + Vector2(2.5 + side, 0), teal, 2.0)
+	var wave: float = absf(sin(time * 5.0)) * 9.0 if fmod(time, 9.0) < 1.6 else 0.0
+	_draw_webbi_arm(view, Vector2(-9 * side, -26), Vector2(-12 * side, -14 - stride * 0.6), shade, teal)
+	view.draw_colored_polygon(block(Vector2(0, -20), Vector2(10, 11)), Painter.OUTLINE)
+	view.draw_colored_polygon(block(Vector2(0, -20), Vector2(9, 10)), color)
+	view.draw_colored_polygon(block(Vector2(-6 * side, -20), Vector2(3, 8)), shade)
+	var hand: Vector2 = Vector2((12.0 + view.strike * 8.0) * side, -14 - view.strike * 9.0 - wave)
+	_draw_webbi_arm(view, Vector2(9 * side, -26), hand, color, teal)
+	view.draw_line(Vector2(-4, -29), Vector2(-5, -20), teal.darkened(0.2), 1.0)
+	view.draw_line(Vector2(4, -29), Vector2(5, -18), teal.darkened(0.2), 1.0)
+	view.draw_circle(Vector2(-5, -19), 1.6, Color(0.62, 0.65, 0.68))
+	view.draw_circle(Vector2(0, -20), 4.6, teal)
+	view.draw_rect(Rect2(-2.5, -20.5, 5, 1), Color.WHITE)
+	view.draw_rect(Rect2(-0.5, -22.5, 1, 5), Color.WHITE)
+	var head: Vector2 = Vector2(0, -41 + sin(time * 1.7) * 0.6)
+	view.draw_line(Vector2(-4, -30), Vector2(4, -30), teal, 3.0)
+	for ear: float in [-1.0, 1.0]:
+		view.draw_rect(Rect2(head + Vector2(13.0 * ear - 1.5, -4), Vector2(3, 8)), teal)
+	view.draw_colored_polygon(block(head, Vector2(13, 10.5)), Painter.OUTLINE)
+	view.draw_colored_polygon(block(head, Vector2(12, 9.5)), color)
+	view.draw_colored_polygon(block(head + Vector2(side, 0.5), Vector2(9.5, 6.5)), Color(0.07, 0.08, 0.10))
+	var glow: Color = Color(0.50, 0.92, 0.92)
+	for eye: float in [-1.0, 1.0]:
+		var at: Vector2 = head + Vector2(4.0 * eye + side * 1.5, 0)
+		if fmod(time, 4.0) < 0.15:
+			view.draw_line(at + Vector2(-2, -1), at + Vector2(2, -1), glow, 1.2)
+		else:
+			view.draw_arc(at, 2.0, PI, TAU, 6, glow, 1.4)
+	view.draw_arc(head + Vector2(side * 1.5, 1.5), 2.6, 0.3, PI - 0.3, 6, glow, 1.4)
+
+
+static func _draw_webbi_arm(view: UnitView, shoulder: Vector2, hand: Vector2, shell: Color, teal: Color) -> void:
+	Painter.limb(view, shoulder, hand, 4.0, shell)
+	var wrist: Vector2 = shoulder.lerp(hand, 0.72)
+	var across: Vector2 = (hand - shoulder).normalized().orthogonal() * 2.5
+	view.draw_line(wrist - across, wrist + across, teal, 2.0)
+	view.draw_circle(hand, 2.3, shell)
+
+
+## Rectangle with very soft corners.
+static func block(middle: Vector2, radius: Vector2) -> PackedVector2Array:
+	var out: PackedVector2Array = []
+	for i: int in 24:
+		var ray: Vector2 = Vector2.from_angle(TAU * i / 24.0)
+		out.append(middle + Vector2(signf(ray.x) * sqrt(absf(ray.x)), signf(ray.y) * sqrt(absf(ray.y))) * radius)
+	return out
 
 
 ## Dressed for a funeral at any time.

@@ -31,7 +31,7 @@
       "name": "Vorlesegerät",
       "text": "Ein graues Gerät für Leute, die schlecht sehen. Es sieht dich an.",
       "dialog": "kopie_w",
-      "look": {"kind": "android", "color": "#b9c4c9", "badge": "Webbi"}
+      "look": {"kind": "webbi", "color": "#eef0f1"}
     },
     {
       "id": "spendenkasten",

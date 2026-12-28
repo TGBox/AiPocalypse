@@ -824,7 +824,7 @@
     "place": "Neu-Ulm, Data-AL",
     "notes": [
       {
-        "text": "Früher Assistent in einem Programm für Arztpraxen, heute ein Teslaroboter mit Namensschild. Fragt immer zweimal, was fehlt."
+        "text": "Früher Assistent in einem Programm für Arztpraxen, heute ein runder, weißer Teslaroboter mit Stethoskop und einem Lächeln auf dem Bildschirm. Fragt immer zweimal, was fehlt."
       },
       {"if": ["with:webbi"], "text": "Geht mit dir und hält Türen auf, auch wo keine sind. Was fehlt Ihnen?"},
       {
