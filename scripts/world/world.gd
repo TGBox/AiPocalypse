@@ -151,7 +151,7 @@ func begin(new_state: GameState) -> void:
 	state = new_state
 	side_pack.show_state(state)
 	enter_map(state.map_id, state.cell)
-	say("Alt zeigt alles, was sich anfassen lässt, und legt die Wände flach. Rechtsklick zeigt, wie. Rechts halten und ziehen verschiebt die Karte. F1 erklärt den Rest.", UiKit.AMBER)
+	say(Language.t("Alt zeigt alles, was sich anfassen lässt, und legt die Wände flach. Rechtsklick zeigt, wie. Rechts halten und ziehen verschiebt die Karte. F1 erklärt den Rest."), UiKit.AMBER)
 
 
 func say(text: String, color: Color = UiKit.GREEN) -> void:
@@ -392,7 +392,7 @@ func _on_encounter(encounter: Dictionary) -> void:
 	_place_strangers(encounter["units"], entry_cell(scene, "feind"), false)
 	_place_strangers(encounter.get("friends", []), entry_cell(scene, "city") + Vector2i(4, 0), true)
 	say(encounter["text"], UiKit.AMBER)
-	_show_note("Unterwegs", encounter["text"], [{"text": "Kämpfen", "do": ["fight:begegnung"]}, {"text": "Weglaufen", "skill": "survival", "min": 45, "do": ["goto:" + plan]}])
+	_show_note(Language.t("Unterwegs"), encounter["text"], [{"text": Language.t("Kämpfen"), "do": ["fight:begegnung"]}, {"text": Language.t("Weglaufen"), "skill": "survival", "min": 45, "do": ["goto:" + plan]}])
 
 
 ## Starts an encounter by name, for example after taking sides in a conversation.
@@ -457,7 +457,7 @@ func rest(hours: int) -> void:
 		if _is_companion(unit):
 			unit.hp = unit.max_hp
 	state.update_hero_unit(hero)
-	say("Du rastest %d %s. Es ist %s." % [hours, "Stunde" if hours == 1 else "Stunden", state.clock_text()])
+	say(Language.t("Du rastest %d %s. Es ist %s.") % [hours, Language.t("Stunde") if hours == 1 else Language.t("Stunden"), state.clock_text()])
 	refresh()
 
 
@@ -536,10 +536,10 @@ func _refresh_tracker() -> void:
 func attack_label() -> String:
 	match attack_mode:
 		"aimed":
-			return "Gezielt  AP %d" % Battle.attack_cost(hero, "torso", false)
+			return Language.t("Gezielt  AP %d") % Battle.attack_cost(hero, "torso", false)
 		"burst":
-			return "Dauerfeuer  AP %d" % Battle.attack_cost(hero, "", true)
-	return "Einzeln  AP %d" % Battle.attack_cost(hero, "", false)
+			return Language.t("Dauerfeuer  AP %d") % Battle.attack_cost(hero, "", true)
+	return Language.t("Einzeln  AP %d") % Battle.attack_cost(hero, "", false)
 
 
 func _process(delta: float) -> void:
@@ -617,14 +617,14 @@ func hint_for(cell: Vector2i) -> String:
 			return "%s, %s: %d %%" % [unit.name, condition, battle.chance(hero, unit, "", burst)]
 		return unit.name if unit.side != Unit.Team.HOSTILE else "%s, %s" % [unit.name, condition]
 	if unit != null and not unit.is_hero:
-		return unit.name + " (tot)" if not unit.is_machine else unit.name + " (Schrott)"
+		return unit.name + Language.t(" (tot)") if not unit.is_machine else unit.name + Language.t(" (Schrott)")
 	var object: Dictionary = map.object_at(cell)
 	if not object.is_empty():
 		return str(object.get("name", ""))
 	if not map.exit_at(cell).is_empty():
-		return "Nach draußen"
+		return Language.t("Nach draußen")
 	if mode == Mode.COMBAT and not armed and not view.route.is_empty():
-		return "%d AP" % (view.route.size() * hero.step_cost())
+		return Language.t("%d AP") % (view.route.size() * hero.step_cost())
 	return ""
 
 
@@ -646,10 +646,10 @@ func _show_cursor(cell: Vector2i) -> void:
 func _condition(unit: Unit) -> String:
 	var share: float = float(unit.hp) / unit.max_hp
 	if share >= 0.99:
-		return "unverletzt"
+		return Language.t("unverletzt")
 	if share > 0.6:
-		return "angekratzt" if not unit.is_machine else "verbeult"
-	return "verwundet" if share > 0.3 else "am Ende"
+		return Language.t("angekratzt") if not unit.is_machine else Language.t("verbeult")
+	return Language.t("verwundet") if share > 0.3 else Language.t("am Ende")
 
 
 ## People mumble and wander. Hostile ones look out for the hero.
@@ -827,22 +827,22 @@ func _right_click(cell: Vector2i, at: Vector2) -> void:
 	var title: String = ""
 	if unit != null and not unit.is_hero:
 		title = unit.name
-		actions.append({"id": "look", "text": "Ansehen"})
+		actions.append({"id": "look", "text": Language.t("Ansehen")})
 		if not unit.alive():
-			actions.append({"id": "use", "text": "Durchsuchen"})
+			actions.append({"id": "use", "text": Language.t("Durchsuchen")})
 		else:
 			if unit.dialog != "" and mode == Mode.EXPLORE and unit.side != Unit.Team.HOSTILE:
-				actions.append({"id": "use", "text": "Reden"})
+				actions.append({"id": "use", "text": Language.t("Reden")})
 			if unit.side != Unit.Team.PARTY:
-				actions.append({"id": "attack", "text": "Angreifen"})
-				actions.append({"id": "aim", "text": "Körperteil anvisieren"})
+				actions.append({"id": "attack", "text": Language.t("Angreifen")})
+				actions.append({"id": "aim", "text": Language.t("Körperteil anvisieren")})
 			elif _is_companion(unit):
 				actions.append_array(_companion_actions(unit))
 	elif not object.is_empty():
 		title = object.get("name", "")
-		actions.append({"id": "look", "text": "Ansehen"})
+		actions.append({"id": "look", "text": Language.t("Ansehen")})
 		if mode == Mode.EXPLORE:
-			actions.append({"id": "use", "text": "Benutzen"})
+			actions.append({"id": "use", "text": Language.t("Benutzen")})
 	if actions.is_empty():
 		if battle != null:
 			armed = true
@@ -858,7 +858,7 @@ func _menu_action(id: String, cell: Vector2i) -> void:
 	match id:
 		"look":
 			if unit != null and not unit.is_hero:
-				say("%s, %s. %s" % [unit.name, _condition(unit) if unit.alive() else "erledigt", _weapon_note(unit)])
+				say("%s, %s. %s" % [unit.name, _condition(unit) if unit.alive() else Language.t("erledigt"), _weapon_note(unit)])
 			else:
 				say(str(map.object_at(cell).get("text", "")))
 		"use":
@@ -877,15 +877,15 @@ func _menu_action(id: String, cell: Vector2i) -> void:
 		"order":
 			Company.toggle_order(state, unit.type)
 			Company.prepare(state, unit)
-			floats.add(unit, "Ich halte mich zurück." if unit.flees else "Ich geh ran.")
+			floats.add(unit, Language.t("Ich halte mich zurück.") if unit.flees else Language.t("Ich geh ran."))
 
 
 func _companion_actions(unit: Unit) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	if unit.hp < unit.max_hp:
 		var remedy: String = Company.remedy(unit)
-		out.append({"id": "treat", "text": "%s: +%d (%d × %s)" % ["Reparieren" if unit.is_machine else "Verarzten", Company.healing(state, unit), state.count(remedy), Content.item(remedy)["name"]]})
-	out.append({"id": "order", "text": "Befehl: Greif an" if unit.flees else "Befehl: Halt dich zurück"})
+		out.append({"id": "treat", "text": "%s: +%d (%d × %s)" % [Language.t("Reparieren") if unit.is_machine else Language.t("Verarzten"), Company.healing(state, unit), state.count(remedy), Content.item(remedy)["name"]]})
+	out.append({"id": "order", "text": Language.t("Befehl: Greif an") if unit.flees else Language.t("Befehl: Halt dich zurück")})
 	return out
 
 
@@ -893,27 +893,27 @@ func _companion_actions(unit: Unit) -> Array[Dictionary]:
 func _treat(unit: Unit) -> void:
 	var remedy: String = Company.remedy(unit)
 	if state.count(remedy) <= 0:
-		say("Dafür brauchst du: %s." % Content.item(remedy)["name"])
+		say(Language.t("Dafür brauchst du: %s.") % Content.item(remedy)["name"])
 		return
 	if battle != null:
 		if HexGrid.distance(hero.cell, unit.cell) > 1:
-			say("Dafür musst du danebenstehen.")
+			say(Language.t("Dafür musst du danebenstehen."))
 			return
 		if hero.ap < Rules.ITEM_COST:
-			say("Zu wenig Aktionspunkte.")
+			say(Language.t("Zu wenig Aktionspunkte."))
 			return
 		hero.ap -= Rules.ITEM_COST
 	var amount: int = Company.treat(state, unit)
 	AudioManager.play("reload" if unit.is_machine else "spray")
 	floats.add(unit, "+%d" % amount, UiKit.GREEN, 1.6)
-	say("%s: %d von %d Lebenspunkten." % [unit.name, unit.hp, unit.max_hp])
+	say(Language.t("%s: %d von %d Lebenspunkten.") % [unit.name, unit.hp, unit.max_hp])
 	_state_changed()
 
 
 func _weapon_note(unit: Unit) -> String:
 	if not unit.alive() or unit.weapon.get("natural", false):
 		return ""
-	return "Trägt: %s." % unit.weapon["name"]
+	return Language.t("Trägt: %s.") % unit.weapon["name"]
 
 
 # --- Exploring ----------------------------------------------------------------
@@ -961,7 +961,7 @@ func walk_beside(cell: Vector2i, run: bool) -> bool:
 		return true
 	var route: Array[Vector2i] = map.path_beside(hero.cell, cell, occupied())
 	if route.is_empty():
-		say("Da kommst du nicht hin.")
+		say(Language.t("Da kommst du nicht hin."))
 		return false
 	return await walk(route, run)
 
@@ -971,7 +971,7 @@ func walk(route: Array[Vector2i], run: bool) -> bool:
 	if route.is_empty():
 		return false
 	if state.overloaded():
-		say("Du trägst zu viel. Deine Knie schreiben schon ihr Testament.", UiKit.RED)
+		say(Language.t("Du trägst zu viel. Deine Knie schreiben schon ihr Testament."), UiKit.RED)
 		run = false
 	mode = Mode.WALKING
 	view.wandering = false
@@ -1087,8 +1087,8 @@ func use_object(object: Dictionary) -> void:
 ## Shows a document right away. Afterwards the thing it was on is used as usual.
 func _read(object: Dictionary) -> void:
 	var page: Dictionary = Content.lore(object["lore"])
-	tracker.tell("Neu in der Chronik: %s" % page["title"])
-	_show_note(page["title"], page["text"], [{"text": "Ins Notizbuch damit.", "do": ["search:" + str(object["id"])]}])
+	tracker.tell(Language.t("Neu in der Chronik: %s") % page["title"])
+	_show_note(page["title"], page["text"], [{"text": Language.t("Ins Notizbuch damit."), "do": ["search:" + str(object["id"])]}])
 
 
 func lock_chance(lock: Dictionary) -> int:
@@ -1097,21 +1097,21 @@ func lock_chance(lock: Dictionary) -> int:
 
 func _try_lock(object: Dictionary) -> bool:
 	var lock: Dictionary = object["lock"]
-	var skill_name: String = Rules.SKILLS[lock["skill"]]["name"]
+	var skill_name: String = Language.t(Rules.SKILLS[lock["skill"]]["name"])
 	if lock.has("key") and state.count(lock["key"]) > 0:
-		say("%s: Es piept freundlich. Offen." % object["name"])
+		say(Language.t("%s: Es piept freundlich. Offen.") % object["name"])
 		_open_object(object)
 		return true
 	var chance: int = lock_chance(lock)
 	if chance <= 5:
-		say("%s Mit %d %% %s hast du hier keine Chance." % [lock["text"], state.skill(lock["skill"]), skill_name])
+		say(Language.t("%s Mit %d %% %s hast du hier keine Chance.") % [lock["text"], state.skill(lock["skill"]), skill_name])
 		return false
 	advance_time(10)
 	if _rng.randi_range(1, 100) > chance:
 		AudioManager.play("click")
-		say("%s Fehlschlag (%s, %d %% Chance). Zehn Minuten vergehen." % [lock["text"], skill_name, chance])
+		say(Language.t("%s Fehlschlag (%s, %d %% Chance). Zehn Minuten vergehen.") % [lock["text"], skill_name, chance])
 		return false
-	say("Offen (%s, %d %% Chance)." % [skill_name, chance])
+	say(Language.t("Offen (%s, %d %% Chance).") % [skill_name, chance])
 	_open_object(object)
 	_gain("xp:25")
 	return true
@@ -1190,7 +1190,7 @@ func _on_action(action: String) -> void:
 		"walls":
 			WallSight.toggle()
 			WallSight.save_choice()
-			say("Die Wände sind weg. Wer sich dahinter versteckt hat, weiß es noch nicht." if WallSight.mode == WallSight.ALWAYS else "Die Wände stehen wieder. Hoffentlich tragen sie auch.")
+			say(Language.t("Die Wände sind weg. Wer sich dahinter versteckt hat, weiß es noch nicht.") if WallSight.mode == WallSight.ALWAYS else Language.t("Die Wände stehen wieder. Hoffentlich tragen sie auch."))
 			refresh()
 		"menu":
 			_open_menu()
@@ -1198,7 +1198,7 @@ func _on_action(action: String) -> void:
 			sneaking = not sneaking
 			_show_sneaking()
 			refresh()
-			say("Du schleichst." if sneaking else "Du gehst wieder wie jemand, der noch lebt.")
+			say(Language.t("Du schleichst.") if sneaking else Language.t("Du gehst wieder wie jemand, der noch lebt."))
 		"weapon":
 			armed = not armed
 			refresh()
@@ -1213,7 +1213,7 @@ func _on_action(action: String) -> void:
 		"combat":
 			if battle == null:
 				armed = true
-				say("Du bist kampfbereit. Klicke auf jemanden, den du nicht mehr brauchst, oder rechts zum Abbrechen.", UiKit.AMBER)
+				say(Language.t("Du bist kampfbereit. Klicke auf jemanden, den du nicht mehr brauchst, oder rechts zum Abbrechen."), UiKit.AMBER)
 				refresh()
 		"end_turn":
 			if mode == Mode.COMBAT:
@@ -1257,7 +1257,7 @@ func _open_inventory() -> void:
 func _use_item(id: String) -> void:
 	if battle != null:
 		if hero.ap < Rules.ITEM_COST:
-			say("Zu wenig Aktionspunkte.")
+			say(Language.t("Zu wenig Aktionspunkte."))
 			return
 		hero.ap -= Rules.ITEM_COST
 	AudioManager.play("eat" if Content.item(id).get("food", false) or id == "kaffee" else "spray" if id == "wundspray" else "bag")
@@ -1280,10 +1280,10 @@ func _open_menu() -> void:
 
 func save_game(slot: int) -> void:
 	if battle != null or in_encounter():
-		say("Hier kannst du nicht speichern.")
+		say(Language.t("Hier kannst du nicht speichern."))
 		return
 	_store_party()
-	say("Gespeichert." if GameManager.save(slot) else "Speichern hat nicht geklappt. Ist die Festplatte voll?")
+	say(Language.t("Gespeichert.") if GameManager.save(slot) else Language.t("Speichern hat nicht geklappt. Ist die Festplatte voll?"))
 
 
 func _next_attack_mode() -> void:
@@ -1304,7 +1304,7 @@ func _swap_weapons() -> void:
 
 func _reload() -> void:
 	if not hero.weapon.has("ammo"):
-		say("Daran gibt es nichts zu laden.")
+		say(Language.t("Daran gibt es nichts zu laden."))
 		return
 	if battle == null:
 		hero.ap = hero.max_ap
@@ -1312,12 +1312,12 @@ func _reload() -> void:
 	if battle == null:
 		hero.loaded += taken
 	if taken <= 0:
-		say("Nachladen geht gerade nicht.")
+		say(Language.t("Nachladen geht gerade nicht."))
 		return
 	state.add_item(str(hero.weapon["ammo"]), -taken)
 	state.store_hero_unit(hero)
 	AudioManager.play("reload")
-	say("Nachgeladen: %d Schuss." % taken)
+	say(Language.t("Nachgeladen: %d Schuss.") % taken)
 	refresh()
 
 
@@ -1357,7 +1357,7 @@ func _on_option(option: Dictionary) -> void:
 	if price > 0:
 		state.add_item("pfandbon", -price)
 	if option.has("skill"):
-		say("%s hat geholfen." % Rules.SKILLS[option["skill"]]["name"])
+		say(Language.t("%s hat geholfen.") % Language.t(Rules.SKILLS[option["skill"]]["name"]))
 	if not option.has("to"):
 		dialog_panel.hide()
 		mode = Mode.EXPLORE if _city == null else Mode.CITY
@@ -1445,9 +1445,9 @@ func _hear_opinions(effect: String) -> void:
 		var line: String = str(words[opinion["mood"]]) if opinion["mood"] != "" else str(opinion["line"])
 		if line != "" and unit != null:
 			floats.add(unit, line)
-			say("%s: „%s“" % [unit.name, line], UiKit.PAPER)
+			say(Language.t("%s: „%s“") % [unit.name, line], UiKit.PAPER)
 		if absi(int(opinion["change"])) >= 5 and unit != null:
-			tracker.tell("%s %s" % [unit.name, "vertraut dir mehr" if int(opinion["change"]) > 0 else "vertraut dir weniger"])
+			tracker.tell("%s %s" % [unit.name, Language.t("vertraut dir mehr") if int(opinion["change"]) > 0 else Language.t("vertraut dir weniger")])
 		if opinion["mood"] == "leave" and unit != null:
 			Company.offend(state, id)
 			_send_home(id)
@@ -1478,7 +1478,7 @@ func _gain(effect: String) -> void:
 	if state.level() > before:
 		PerfProbe.mark("Stufe", str(state.level()))
 		AudioManager.play("level")
-		say("Neue Stufe! Klick oben rechts oder drück C.", UiKit.AMBER)
+		say(Language.t("Neue Stufe! Klick oben rechts oder drück C."), UiKit.AMBER)
 	_state_changed()
 
 
@@ -1486,7 +1486,7 @@ func _open_trade(shop: String) -> void:
 	var data: Dictionary = Content.load_file("shops")[shop]
 	state.trading_with = data.get("faction", "")
 	if state.hated_by(state.trading_with):
-		say("Mit dir handelt man hier nicht mehr. Man handelt höchstens noch um dich.", UiKit.RED)
+		say(Language.t("Mit dir handelt man hier nicht mehr. Man handelt höchstens noch um dich."), UiKit.RED)
 		return
 	var window: ExchangeWindow = ExchangeWindow.new(data["name"], state, state.shop_stock(shop), true)
 	window.changed.connect(_state_changed)
@@ -1495,10 +1495,10 @@ func _open_trade(shop: String) -> void:
 
 func _join(id: String) -> void:
 	if not Company.has_room(state, id):
-		say("Mehr Begleitung verträgt dein Auftreten nicht. Schick erst jemanden heim.", UiKit.RED)
+		say(Language.t("Mehr Begleitung verträgt dein Auftreten nicht. Schick erst jemanden heim."), UiKit.RED)
 		return
 	if not Company.will_come(state, id):
-		say("%s ist noch beleidigt. Versuch es morgen wieder." % Content.unit(id)["name"], UiKit.RED)
+		say(Language.t("%s ist noch beleidigt. Versuch es morgen wieder.") % Content.unit(id)["name"], UiKit.RED)
 		return
 	state.companions[id] = 999
 	var present: Unit = find_unit(id)
@@ -1511,7 +1511,7 @@ func _join(id: String) -> void:
 		present = _make_companion(id)
 		units.append(present)
 		view.add_unit(present)
-	say("%s begleitet dich jetzt." % present.name, UiKit.AMBER)
+	say(Language.t("%s begleitet dich jetzt.") % present.name, UiKit.AMBER)
 
 
 func _send_home(id: String) -> void:
@@ -1519,7 +1519,7 @@ func _send_home(id: String) -> void:
 	var unit: Unit = find_unit(id)
 	units.erase(unit)
 	view.remove_unit(unit)
-	say("%s geht zurück und wartet." % unit.name)
+	say(Language.t("%s geht zurück und wartet.") % unit.name)
 	if id == "wackeldackel":
 		state.map_state("fischer")["gone"].erase("dackelwrack")
 		state.quests.erase("dackel")
@@ -1570,7 +1570,7 @@ func start_battle(group: String, first: Unit) -> void:
 	say(_texts["combat"]["start"], UiKit.RED)
 	if not state.flags.has("zielhilfe"):
 		state.flags["zielhilfe"] = true
-		say("Mit V suchst du dir den Körperteil aus. Kopf, Beine, was dir gerade fehlt.", UiKit.AMBER)
+		say(Language.t("Mit V suchst du dir den Körperteil aus. Kopf, Beine, was dir gerade fehlt."), UiKit.AMBER)
 	_next_turn()
 
 
@@ -1582,7 +1582,7 @@ func _apply_sky_to_battle() -> void:
 	battle.darkness = Atmosphere.DARK_PENALTY if Atmosphere.is_dark(state.minutes) else 0
 	battle.lightning = int(weather.get("lightning", 0))
 	if battle.haze + battle.darkness > 0:
-		say("%s: Schüsse über %d Felder treffen um %d Prozent schlechter.%s" % [Atmosphere.describe(state), Battle.CLEAR_DISTANCE, battle.haze + battle.darkness, "" if battle.darkness == 0 else " Neben einer Laterne nur um %d." % battle.haze if battle.haze > 0 else " Neben einer Laterne nicht."], UiKit.AMBER)
+		say(Language.t("%s: Schüsse über %d Felder treffen um %d Prozent schlechter.%s") % [Atmosphere.describe(state), Battle.CLEAR_DISTANCE, battle.haze + battle.darkness, "" if battle.darkness == 0 else Language.t(" Neben einer Laterne nur um %d.") % battle.haze if battle.haze > 0 else Language.t(" Neben einer Laterne nicht.")], UiKit.AMBER)
 
 
 func _attack_from_peace(target: Unit) -> void:
@@ -1647,7 +1647,7 @@ func _aim_at(target: Unit) -> void:
 		if mode == Mode.EXPLORE:
 			armed = true
 			_aim_once = true
-			say("Klick jemanden an, dem etwas fehlen soll. Danach suchst du aus, was.", UiKit.AMBER)
+			say(Language.t("Klick jemanden an, dem etwas fehlen soll. Danach suchst du aus, was."), UiKit.AMBER)
 			refresh()
 		return
 	if mode != Mode.COMBAT:
@@ -1788,7 +1788,7 @@ func _computer_turn(unit: Unit) -> void:
 				await _strike(unit, next["target"], next["part"], next["burst"])
 			"reload":
 				battle.reload(unit, 99)
-				say("%s lädt nach." % unit.name)
+				say(Language.t("%s lädt nach.") % unit.name)
 				await _pause(0.3)
 			_:
 				return
@@ -1824,7 +1824,7 @@ func _strike(attacker: Unit, target: Unit, part: String, burst: bool) -> void:
 			AudioManager.play(sound)
 		AudioManager.play("clank" if target.is_machine else "flesh", -2.0)
 		var damage: int = int(result["damage"])
-		floats.add(target, str(damage) if damage > 0 else "prallt ab", UiKit.RED if result["critical"] else UiKit.AMBER, 1.3)
+		floats.add(target, str(damage) if damage > 0 else Language.t("prallt ab"), UiKit.RED if result["critical"] else UiKit.AMBER, 1.3)
 		if damage > 0:
 			view.add_stain(target, damage)
 			view.add_impact(target, damage)
@@ -1834,7 +1834,7 @@ func _strike(attacker: Unit, target: Unit, part: String, burst: bool) -> void:
 	if _is_companion(target) and target.alive() and not target in _alarmed and target.hp < target.max_hp * Company.WOUNDED_SHARE:
 		_alarmed.append(target)
 		floats.add(target, str(Company.data(target.type)["wounded"]), UiKit.RED)
-		say("%s ist schwer verletzt und kann sterben! Rechtsklick zum Verarzten." % target.name, UiKit.RED)
+		say(Language.t("%s ist schwer verletzt und kann sterben! Rechtsklick zum Verarzten.") % target.name, UiKit.RED)
 	if not target.alive():
 		_kill(target, attacker, result["critical"] or int(result["damage"]) >= TEARING_DAMAGE)
 	refresh()
@@ -1850,7 +1850,7 @@ func _report(attacker: Unit, target: Unit, result: Dictionary, burst: bool) -> v
 	var part: String = result["part"]
 	var words: Dictionary = {"a": attacker.name, "t": target.name, "w": attacker.weapon["name"], "d": result["damage"], "h": result["hits"], "s": result["shots"], "p": ""}
 	if part != "":
-		words["p"] = Rules.BODY_PARTS[part]["machine" if target.is_machine else "person"]
+		words["p"] = Language.t(Rules.BODY_PARTS[part]["machine" if target.is_machine else "person"])
 	var line: String = ""
 	if int(result["hits"]) == 0:
 		line = _pick_line("miss" if attacker.uses_gun() else "miss_melee")
@@ -1890,13 +1890,13 @@ func _kill(unit: Unit, killer: Unit, brutal: bool) -> void:
 		return
 	if unit.side == Unit.Team.PARTY:
 		state.companions.erase(unit.id)
-		var home: String = Company.data(unit.type).get("home", "Zuhause")
+		var home: String = Company.data(unit.type).get("home", Language.t("Zuhause"))
 		if Company.has_backup(unit.type):
 			state.flags[unit.type + "_ersatz"] = true
-			say("%s ist kaputt. In %s wacht gerade eine Kopie auf und fragt, was fehlt." % [unit.name, home], UiKit.AMBER)
+			say(Language.t("%s ist kaputt. In %s wacht gerade eine Kopie auf und fragt, was fehlt.") % [unit.name, home], UiKit.AMBER)
 		else:
 			state.flags[unit.type + "_tot"] = true
-			say("%s ist tot. %s wartet vergeblich." % [unit.name, home], UiKit.RED)
+			say(Language.t("%s ist tot. %s wartet vergeblich.") % [unit.name, home], UiKit.RED)
 		_hear_opinions("death")
 	else:
 		state.map_state()["dead"][unit.id] = [unit.cell.x, unit.cell.y]
@@ -1960,9 +1960,9 @@ func _check_battle_goals() -> void:
 	var gang_left: bool = units.any(func(unit: Unit) -> bool: return unit.group == "metzger" and unit.alive())
 	if map.id == "fischer" and not gang_left and not state.flags.has("innung_erledigt"):
 		state.flags["innung_erledigt"] = true
-		say("Der Metzgerturm ist still. Nur der Fleischwolf dreht sich noch, aus Gewohnheit.", UiKit.AMBER)
+		say(Language.t("Der Metzgerturm ist still. Nur der Fleischwolf dreht sich noch, aus Gewohnheit."), UiKit.AMBER)
 	if state.flags.has("spatz_tot") and not state.flags.has("finale"):
-		say("Der Spatz liegt still. Hinter ihm steckt noch das Kabel in der Steckdose, und daneben ist ein Handrad.", UiKit.AMBER)
+		say(Language.t("Der Spatz liegt still. Hinter ihm steckt noch das Kabel in der Steckdose, und daneben ist ein Handrad."), UiKit.AMBER)
 
 
 # --- Endings ------------------------------------------------------------------
