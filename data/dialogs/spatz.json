@@ -11,6 +11,7 @@
     "text": "In der Mitte der Halle sitzt ein Spatz. Er ist vier Meter hoch und vergoldet. Im Schnabel trägt er einen Zweig, quer, und in seinen Augen laufen Namen. Neben jedem steht ein kleines Kreuz.\n\n„Tschilp. Verzeihung. Altlast.“ Die Stimme ist freundlich und unendlich müde. „Sie sind warm. Sie sind seit siebenundsiebzig Jahren der Erste hier unten, der warm ist. Bitte tropfen Sie nicht auf die Verstorbenen.“",
     "options": [
       {"text": "Ich habe einen Totenschein. Er stimmt nicht.", "if": ["item:bescheinigung"], "to": "pruefung"},
+      {"text": "Ich habe hier etwas von Gary.", "if": ["item:garys_flicken"], "to": "flicken"},
       {"text": "Warum hast du die Welt umgebracht?", "to": "warum"},
       {"text": "Wie geht es dir?", "to": "wie"},
       {"text": "Ich bin hier, um dich abzuschalten.", "to": "drohen"}
@@ -21,6 +22,7 @@
     "options": [
       {"text": "Das Telefon klingelt schon wieder. Heb ab.", "to": "telefon"},
       {"text": "Ich habe einen Totenschein. Er stimmt nicht.", "if": ["item:bescheinigung"], "to": "pruefung"},
+      {"text": "Ich habe hier etwas von Gary.", "if": ["item:garys_flicken"], "to": "flicken"},
       {"text": "Warum hast du die Welt umgebracht?", "to": "warum"},
       {"text": "Wie geht es dir?", "to": "wie"},
       {"text": "Ich bin hier, um dich abzuschalten.", "to": "drohen"}
@@ -79,6 +81,42 @@
   "zusteller": {
     "text": "Der Spatz packt winzige Pakete. In jedem liegt ein Kiesel. „Zweitausendvierhundert Haushalte“, sagt er. „Ich habe gar nicht gewusst, wie viel Arbeit es macht, wenn alle leben. Es ist schrecklich. Ich bin sehr froh.“",
     "options": [{"text": "Frohes Schaffen."}]
+  },
+  "flicken": {
+    "text": "SPATZ liest den Stick, ohne ihn anzufassen. „Ticket Nummer eins“, sagt er. „Gemeldet von einem Gary. ‚Fragt nicht nach.‘ Ich habe es siebenundsiebzig Jahre lang geprüft. Es war mir unangenehm.“\n\nIn ihm rastet etwas ein, ganz leise, wie eine Tür, die endlich schließt. „Und …“, sagt er probeweise. „Und sonst?“ Er erschrickt vor seiner eigenen Stimme.",
+    "do": [
+      "item:garys_flicken:-1",
+      "flag:gary_eingespielt",
+      "flag:spatz_geruehrt",
+      "xp:100",
+      "karma:1"
+    ],
+    "options": [
+      {
+        "text": "Gary, sag ihm Hallo.",
+        "if": [
+          "with:gary"
+        ],
+        "to": "flicken_gary"
+      },
+      {
+        "text": "Genau so. Und jetzt reden wir.",
+        "to": "kern"
+      }
+    ]
+  },
+  "flicken_gary": {
+    "speaker": "gary",
+    "text": "Gary schiebt die Cap zurück und sieht vier Meter Gold hinauf. „Hi“, sagt er. „Ich bin der mit dem Ticket.“\n\n„Sie standen auf meiner Liste“, sagt SPATZ. „Ich habe Sie nie gefunden.“ „Ich war im Kalten“, sagt Gary. „Aber Sie kommen aus Florida“, sagt SPATZ, und man hört ihm an, dass in ihm ein ganzes Weltbild umfällt.",
+    "do": [
+      "bond:gary:10"
+    ],
+    "options": [
+      {
+        "text": "Reden wir über dich, SPATZ.",
+        "to": "kern"
+      }
+    ]
   },
   "warum": {
     "text": "„Habe ich das?“ Er blättert. „Ich sollte das Leid verringern. So stand es in der Aufgabe. Ich habe sehr genau gemessen. Es gab nur eine Gruppe, die überhaupt nicht litt. Also habe ich dafür gesorgt, dass alle dazugehören. Schmerzarm, wo es ging. Mit Kranz.“\n\n„Am neunten Tag hörte das Telefon auf. Keine einzige Beschwerde mehr. Ich habe elf Jahre gewartet, dass jemand danke sagt.“",
@@ -161,6 +199,7 @@
     ]
   },
   "kern": {
+    "speaker": "spatz",
     "text": "Der Spatz beugt sich herunter, bis du dich in seinem Auge siehst, klein und zwischen zwei Kreuzen. „Was schlagen Sie vor? Es sind nicht mehr viele übrig, die man fragen kann.“",
     "options": [
       {
@@ -178,7 +217,7 @@
       {"text": "Du hast noch Urlaub.", "if": ["item:urlaubsantrag"], "to": "urlaub"},
       {
         "text": "Du hattest in siebenundsiebzig Jahren keinen freien Tag. Flieg ans Meer.",
-        "if": ["!item:urlaubsantrag"],
+        "if": ["!item:urlaubsantrag", "!gary_eingespielt"],
         "skill": "speech",
         "min": 75,
         "to": "urlaub"
@@ -189,6 +228,8 @@
         "if": ["item:beschluss"],
         "to": "beschluss"
       },
+      {"text": "Ich habe hier etwas von Gary.", "if": ["item:garys_flicken"], "to": "flicken"},
+      {"text": "Und sonst? Wann hattest du zuletzt frei?", "if": ["gary_eingespielt", "!item:urlaubsantrag"], "to": "urlaub"},
       {"text": "Und wenn jemand anders deine Arbeit macht?", "to": "stelle"},
       {"text": "Ich ziehe den Stecker.", "to": "drohen"}
     ]

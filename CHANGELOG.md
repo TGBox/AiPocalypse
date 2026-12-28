@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.200.0
+
+- 2026-12-28 (08727c8): feat(finale): let Gary's patch weaken SPATZ and open a way to talk
+
 ## SemVer v0.199.0
 
-- 2026-12-28 (7c04f42): feat(quests): add Gary and his three missions
+- 2026-12-28 (b6c95d8): feat(quests): add Gary and his three missions
 
 ## SemVer v0.198.0
 

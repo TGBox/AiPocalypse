@@ -8,6 +8,13 @@
   "floors": [],
   "entries": {"aufzug": [4, 6]},
   "exits": [],
+  "arrivals": [
+    {
+      "id": "flicken",
+      "if": ["gary_fix", "!finale"],
+      "do": ["say:Tief unten hustet etwas Goldenes. Garys Flicken wirkt: SPATZ hält weniger aus."]
+    }
+  ],
   "objects": [
     {
       "id": "aufzug_hoch",
@@ -157,7 +164,7 @@
       "side": "hostile",
       "calm_if": ["knoten_frei"]
     },
-    {"id": "spatz0", "type": "spatz", "at": [23, 34], "facing": 4}
+    {"id": "spatz0", "type": "spatz", "at": [23, 34], "facing": 4, "weak_if": ["gary_fix"]}
   ],
   "rows": [
     "                                              ",
