@@ -87,3 +87,13 @@ func test_every_look_of_an_encounter_has_a_portrait() -> bool:
 		if encounter.has("look") and not (Portrait.FRAMING.has(encounter["look"]["kind"]) and _check(Portrait.build_model(encounter["look"], "talk2"))):
 			return false
 	return true
+
+
+func test_skeletons_and_things_fit_into_a_model() -> bool:
+	for posture: String in BonesModel.POSES:
+		if not _check(BonesModel.build({"coat": "#5a4a3a", "trousers": "#33302f", "shoes": "#2a1c12", "hat": "#4a3a28", "hatkind": "brim", "glasses": true}, posture)):
+			return false
+	for kind: String in ThingModel.KINDS:
+		if not _check(ThingModel.build(kind, Color.WHITE)):
+			return false
+	return _check(BonesModel.build_skull({"hat": "#d8a020", "hatkind": "helmet"}))

@@ -44,15 +44,41 @@ static func build(look: Dictionary, icon: String = "fist", pose: Dictionary = {}
 
 ## Only the head, with what the rest of the body left hanging on it.
 static func build_severed(look: Dictionary, pose: Dictionary = {}) -> FigureModel:
+	var made: PersonModel = _head_maker(look, pose)
+	made._add_head()
+	made._add_stump()
+	return made._m
+
+
+## Only the head, for people whose rest is under a blanket.
+static func build_head(look: Dictionary, pose: Dictionary = {}) -> FigureModel:
+	var made: PersonModel = _head_maker(look, pose)
+	made._add_head()
+	return made._m
+
+
+## Hair, beard, glasses and hat on somebody else's skull. The frame of the model has to sit in the head.
+static func dress_head(model: FigureModel, look: Dictionary) -> void:
+	var made: PersonModel = _head_maker(look, {})
+	made._m = model
+	if look.has("hair"):
+		made._add_hair(model.group())
+	if look.has("beard"):
+		made._add_beard(model.group())
+	made._add_glasses()
+	if Appearance.wears_hat(look):
+		made._add_hat()
+
+
+static func _head_maker(look: Dictionary, pose: Dictionary) -> PersonModel:
 	var made: PersonModel = PersonModel.new()
 	made._look = look
 	made._pose = pose
 	made._skin = color_of(look, "skin", "#d8a982")
 	made._hair = color_of(look, "hair", "#4a3826")
+	made._second = color_of(look, "scarf", "#a0402c")
 	made._m.frame = Transform3D(Basis.IDENTITY, HEAD).scaled_local(Vector3.ONE * HEAD_SIZE)
-	made._add_head()
-	made._add_stump()
-	return made._m
+	return made
 
 
 static func color_of(look: Dictionary, key: String, fallback: String) -> Color:
@@ -126,6 +152,9 @@ func _add_legs() -> void:
 		if _pose.get("strike", 0) == 2:
 			ankle.z += 4.0 * side
 			knee.z += 2.5 * side
+		if _pose.get("sit", false):
+			knee = Vector3(3.6 * side, 21.0, 10.5)
+			ankle = Vector3(3.6 * side, 7.0, 10.0)
 		var cloth: Color = Color(0.26, 0.22, 0.22) if bare else trousers
 		var thick: float = 2.4 if bare else 3.1 * lerpf(1.0, _wide, 0.6)
 		_m.limb(hip, knee, thick, 2.35, cloth)
@@ -280,6 +309,8 @@ func _add_arms() -> void:
 	var fall: float = float(_pose.get("fall", 0.0))
 	if fall > 0.0:
 		hands = [Vector3(-7.3 - 5.0 * fall, 21.6 + 14.0 * fall, 1.6 - 3.0 * fall), Vector3(7.3 + 2.0 * fall, 21.6 + 3.0 * fall, 1.6 - 2.5 * fall)]
+	elif _pose.get("sit", false):
+		hands = [Vector3(-3.8, 24.4, 8.0), Vector3(3.8, 24.4, 8.0)]
 	elif _icon in FIREARMS:
 		hands[1] = Vector3(6.4, 25.0, 5.2)
 		if _icon != "pistol":

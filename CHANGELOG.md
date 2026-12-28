@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.215.0
+
+- 2026-12-28 (3401cdf): feat(figures): add skeletons, seated people and solid props
+
 ## SemVer v0.214.0
 
-- 2026-12-28 (18f61d2): feat(portrait): show the severed head in its pickle jar
+- 2026-12-28 (9344a8f): feat(portrait): show the severed head in its pickle jar
 
 ## SemVer v0.213.1
 
