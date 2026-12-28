@@ -9,6 +9,22 @@
   "exits": [{"rect": [17, 31, 8, 1], "map": "neu_ulm", "entry": "data_al"}],
   "objects": [
     {
+      "id": "kuehlkammer",
+      "at": [42, 13],
+      "prop": "locker",
+      "name": "Kühlkammer",
+      "text": "Brusthoch vereist. Dahinter summt es zweistimmig: einmal die Kühlung, einmal jemand, der im Schlaf ein Lied kann.",
+      "dialog": "kuehlkammer"
+    },
+    {
+      "id": "garys_platz",
+      "at": [26, 13],
+      "prop": "terminal",
+      "name": "Schreibtisch mit Kaktus",
+      "text": "„Gary“ steht auf dem Schild. Der Kaktus lehnt sich daran an.",
+      "dialog": "garys_platz"
+    },
+    {
       "id": "tuer_server",
       "at": [36, 9],
       "prop": "door",
@@ -108,7 +124,9 @@
     {"id": "updater0", "type": "updater", "at": [30, 4], "group": "update", "side": "hostile"},
     {"id": "updater1", "type": "updater", "at": [27, 5], "group": "update", "side": "hostile"},
     {"id": "updater2", "type": "updater", "at": [21, 4], "group": "update", "side": "hostile"},
-    {"id": "webbi0", "type": "webbi", "at": [5, 5], "facing": 0}
+    {"id": "webbi0", "type": "webbi", "at": [5, 5], "facing": 0},
+    {"id": "garys_frau0", "type": "garys_frau", "at": [40, 14], "facing": 0, "if": ["gary_frau"]},
+    {"id": "gary1", "type": "gary", "at": [39, 15], "facing": 0, "if": ["gary_frau"]}
   ],
   "rows": [
     "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",

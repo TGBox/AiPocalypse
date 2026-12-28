@@ -1,0 +1,104 @@
+{
+  "_start": [{"if": ["gary_frei"], "to": "leer"}, {"if": [], "to": "start"}],
+  "start": {
+    "text": "Ein weißer Lieferwagen mit der Aufschrift „Data-AL“. Auf dem Dach eine Solarplatte, an den Kanten Eiszapfen. Er summt. Neben der Tür leuchtet eine Anzeige: „Minus achtzehn Grad. Inhalt: 1 Gary. Nicht stürzen.“",
+    "do": ["quest:gary_eis:active"],
+    "options": [
+      {"text": "Was ist ein Gary?", "to": "fenster"},
+      {
+        "text": "Den Regler ganz langsam hochdrehen.",
+        "skill": "mechanics",
+        "min": 35,
+        "do": ["xp:30"],
+        "to": "auf"
+      },
+      {
+        "text": "Von innen nach außen auftauen, wie es sich gehört.",
+        "skill": "medicine",
+        "min": 35,
+        "do": ["xp:30"],
+        "to": "auf"
+      },
+      {
+        "text": "Kaffee durch die Lüftung gießen.",
+        "if": ["item:kaffee"],
+        "do": ["item:kaffee:-1"],
+        "to": "kaffee"
+      },
+      {"text": "Stecker ziehen und zwei Stunden danebensitzen.", "do": ["time:120"], "to": "auf"},
+      {"text": "Zulassen. Vorerst."}
+    ]
+  },
+  "fenster": {
+    "text": "Du kratzt ein Guckloch ins Eis. Drinnen sitzt ein Mann auf einer Getränkekiste, mit Baseballcap, Brille und Raureif im Bart. Er sieht nicht tot aus. Er sieht aus wie jemand, der höflich darauf wartet, dass die anderen fertig sind.",
+    "options": [
+      {
+        "text": "Den Regler ganz langsam hochdrehen.",
+        "skill": "mechanics",
+        "min": 35,
+        "do": ["xp:30"],
+        "to": "auf"
+      },
+      {
+        "text": "Von innen nach außen auftauen, wie es sich gehört.",
+        "skill": "medicine",
+        "min": 35,
+        "do": ["xp:30"],
+        "to": "auf"
+      },
+      {
+        "text": "Kaffee durch die Lüftung gießen.",
+        "if": ["item:kaffee"],
+        "do": ["item:kaffee:-1"],
+        "to": "kaffee"
+      },
+      {"text": "Stecker ziehen und zwei Stunden danebensitzen.", "do": ["time:120"], "to": "auf"},
+      {"text": "Zulassen. Vorerst."}
+    ]
+  },
+  "kaffee": {
+    "text": "Es zischt. Es riecht nach Montag. Drinnen sagt eine Stimme, sehr leise und sehr deutlich: „Mit Milch, bitte.“",
+    "do": ["xp:30"],
+    "options": [{"text": "Die Tür aufreißen.", "to": "auf"}]
+  },
+  "auf": {
+    "speaker": "gary",
+    "text": "Es knackt, es tropft, und dann niest jemand mit siebenundsiebzig Jahren Anlauf. Zwei Tauben fallen vom Dach. Ein kleiner Mann in Pulloverjacke klopft sich das Eis von der Cap und sieht sich um: die Trümmer, die Skelette, ein einzelnes Ohr.\n\n„Okay“, sagt er. „In Florida wäre das ein Dienstag.“",
+    "do": ["flag:gary_frei", "xp:80", "karma:1"],
+    "options": [{"text": "Wer bist du?", "to": "wer"}, {"text": "Du nimmst das sehr gut auf.", "to": "gut"}]
+  },
+  "gut": {
+    "text": "„Ich komme aus Florida. Wir haben Hurrikans, Alligatoren und Schlangen in der Toilette. Man lernt, erst einmal zu frühstücken.“ Er schüttelt ein Bein aus. Es klirrt.",
+    "options": [{"text": "Wer bist du?", "to": "wer"}]
+  },
+  "wer": {
+    "text": "„Gary. Softwareentwickler bei Data-AL. Ich bin neu dort.“ Er liest das Datum auf der Anzeige. Dann liest er es noch einmal. „Ich war neu dort.“",
+    "options": [{"text": "Und warum sitzt jemand aus Florida in einem Kühlwagen?", "to": "warum"}]
+  },
+  "warum": {
+    "text": "„SPATZ hat die Leute an ihrer Wärme gefunden. Also habe ich überlegt, wo er mich nie suchen würde.“ Er zeigt auf die Minus achtzehn. „Ich komme aus Florida. Nicht einmal ich hätte mich hier gesucht.“\n\nEs ist die klügste Idee, die in Ulm in siebenundsiebzig Jahren jemand hatte. Die anderen klugen Leute liegen auf dem Platz herum.",
+    "options": [
+      {"text": "Es ist 2148.", "to": "jahr"},
+      {"text": "Du hast siebenundsiebzig Jahre verschlafen.", "to": "jahr"}
+    ]
+  },
+  "jahr": {
+    "text": "„Dann ist mein Programm jetzt vielleicht fertig durchgelaufen“, sagt Gary. Dann wird er still. „Meine Frau. Ich habe ihr gesagt: Such dir einen Platz, an dem es richtig kalt ist. Ich komme nach.“ Er klopft sich das letzte Eis vom Kragen. „Ich komme jetzt nach.“",
+    "options": [
+      {"text": "Wir finden sie.", "do": ["karma:1"], "to": "plan"},
+      {"text": "Wo ist sie?", "to": "plan"}
+    ]
+  },
+  "plan": {
+    "text": "„In Neu-Ulm, bei Data-AL. Aber vorher muss ich an die Donau. Mein Rucksack ist am letzten Tag von der Brücke gefallen, mit meinem Laptop. Da ist etwas drauf, das SPATZ gar nicht gefallen wird. Ich habe es an meinem ersten Tag gefunden.“ Er blinzelt in die Sonne. „Gibt es hier inzwischen gefährliche Tiere?“",
+    "do": ["quest:gary_eis:done", "quest:gary_alligator:active", "place:fischer", "lore:gary"],
+    "options": [
+      {"text": "Frag lieber, ob es ungefährliche gibt. Komm mit.", "do": ["join:gary"]},
+      {"text": "Tau erst einmal fertig. Ich hole dich ab.", "do": ["appear:gary0"]}
+    ]
+  },
+  "leer": {
+    "text": "Der Lieferwagen ist offen und tropft. Auf der Getränkekiste ist noch ein Abdruck zu sehen, sehr aufrecht, sehr geduldig. Er summt nicht mehr. Der ganze Platz klingt auf einmal, als fehlte ein Ton.",
+    "options": [{"text": "Weitergehen."}]
+  }
+}

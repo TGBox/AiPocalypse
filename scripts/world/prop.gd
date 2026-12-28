@@ -21,7 +21,7 @@ const WALLS: Dictionary = {
 }
 const STUMP_HEIGHT: float = 7.0
 ## Things with a long side. They are mirrored when the camera looks along the other axis.
-const TURNING: Array[String] = ["pew", "chair", "bed", "fence", "sandbags", "stairs", "boat", "glider", "wreck", "shelf", "server", "vending", "locker", "altar", "socket", "corpse", "dogwreck", "clock"]
+const TURNING: Array[String] = ["pew", "chair", "bed", "fence", "sandbags", "stairs", "boat", "glider", "wreck", "shelf", "server", "vending", "locker", "altar", "socket", "corpse", "dogwreck", "clock", "van"]
 const ANIMATED: Array[String] = ["candles", "server", "terminal", "socket", "altar", "lamp", "clock", "display", "radio", "ticket", "mast"]
 const LIGHTS: Dictionary = {
 	"lamp": Color(1.0, 0.82, 0.5), "candles": Color(1.0, 0.7, 0.35), "terminal": Color(0.4, 1.0, 0.5),
@@ -250,6 +250,7 @@ func _draw_kind(tone: float, base: Vector2) -> void:
 			draw_rect(Rect2(-7, -20, 5, 3), Color(1.0, 0.7, 0.3, 0.6 + 0.4 * sin(_time * 8.0)))
 			draw_line(Vector2(4, -26), Vector2(11, -46), Color(0.6, 0.6, 0.6), 1.0)
 		"mast": _draw_mast()
+		"van": _draw_van()
 		"glider":
 			Painter.shadow(self, Vector2(0, 6), 20)
 			for side: float in [-1.0, 1.0]:
@@ -278,6 +279,21 @@ func _draw_kind(tone: float, base: Vector2) -> void:
 			draw_circle(centre, 9, Color(0.20, 0.20, 0.20))
 			draw_circle(centre + Vector2(-4, -1), 2, Color(0.4, 0.6, 1.0, 0.5 + 0.5 * sin(_time * 9.0)))
 			draw_circle(centre + Vector2(4, 1), 2, Color(0.4, 0.6, 1.0, 0.5 + 0.5 * sin(_time * 9.0)))
+
+
+## A delivery van with a cooling unit. It has been humming for seventy-seven years.
+func _draw_van() -> void:
+	Painter.shadow(self, Vector2(0, 6), 30)
+	Painter.box(self, Vector2(-2, 4), Vector2(1.9, 1.0), 5, Color(0.12, 0.13, 0.14))
+	Painter.box(self, Vector2(-2, -1), Vector2(1.9, 1.0), 30, Color(0.80, 0.86, 0.88))
+	Painter.box(self, Vector2(-8, -31), Vector2(0.6, 0.5), 6, Color(0.55, 0.62, 0.66))
+	Painter.panel(self, Vector2(-2, -1), true, 0.08, 0.92, 9, 14, Color(0.16, 0.56, 0.62))
+	Painter.panel(self, Vector2(-2, -1), true, 0.12, 0.40, 17, 26, Color(0.60, 0.78, 0.86))
+	Painter.panel(self, Vector2(-2, -1), false, 0.15, 0.85, 4, 27, Color(0.70, 0.77, 0.80))
+	for i: int in 7:
+		var at: float = 0.06 + i * 0.14
+		var top: Vector2 = Painter.face(Vector2(-2, -1), true, at, 30)
+		draw_line(top, top + Vector2(0, 3.0 + Painter.noise(cell, i) * 6.0), Color(0.90, 0.97, 1.0, 0.9), 1.5)
 
 
 ## Foundations of a wall. The cut is lighter than the sides, so the ground plan can be read.

@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.199.0
+
+- 2026-12-28 (7c04f42): feat(quests): add Gary and his three missions
+
 ## SemVer v0.198.0
 
-- 2026-12-28 (21f5cfe): feat(world): let spared people get knocked out instead of dying
+- 2026-12-28 (e107eb1): feat(world): let spared people get knocked out instead of dying
 
 ## SemVer v0.197.0
 

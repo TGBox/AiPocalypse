@@ -930,5 +930,98 @@
       },
       {"text": "Erzähl Webbi, wie es ihm geht.", "done": "nie", "at": {"map": "data_al", "unit": "webbi"}}
     ]
+  },
+  "gary_eis": {
+    "title": "Ein Mann auf Eis",
+    "notes": [
+      {
+        "text": "Auf dem Münsterplatz summt ein weißer Lieferwagen von Data-AL. Laut Anzeige enthält er minus achtzehn Grad und einen Gary."
+      }
+    ],
+    "steps": [
+      {
+        "text": "Sieh dir den Kühlwagen auf dem Münsterplatz an, gleich beim Eingang von der Stadt, und tau Gary auf. Zur Not mit Geduld.",
+        "done": "gary_frei",
+        "at": {
+          "map": "platz",
+          "object": "kuehlwagen"
+        }
+      }
+    ]
+  },
+  "gary_alligator": {
+    "title": "Später, Alligator",
+    "notes": [
+      {
+        "text": "Garys Rucksack mit dem Laptop ist 2071 in die Donau gefallen. Im Fischerviertel liegt etwas am Ufer, das dort nicht hingehört und Zähne hat."
+      },
+      {
+        "if": [
+          "item:garys_laptop"
+        ],
+        "text": "Du hast den Laptop. Sprich mit Gary."
+      }
+    ],
+    "steps": [
+      {
+        "text": "Hol Gary beim Kühlwagen auf dem Münsterplatz ab.",
+        "if": [
+          "!item:garys_laptop"
+        ],
+        "done": "with:gary",
+        "at": {
+          "map": "platz",
+          "unit": "gary"
+        }
+      },
+      {
+        "text": "Geh mit Gary an die Donau im Fischerviertel. Rechts vom Steg liegt jemand mit sehr vielen Zähnen in der Sonne.",
+        "done": "item:garys_laptop",
+        "at": {
+          "map": "fischer",
+          "unit": "alligator"
+        }
+      },
+      {
+        "text": "Sprich mit Gary.",
+        "done": "nie",
+        "at": {
+          "map": "platz",
+          "unit": "gary"
+        }
+      }
+    ]
+  },
+  "gary_ticket": {
+    "title": "Ticket Nummer eins",
+    "notes": [
+      {
+        "text": "Garys Frau wartet bei Data-AL in Neu-Ulm, irgendwo, wo es sehr kalt ist. Und auf seinem Laptop ist ein uralter Fehler, der SPATZ gar nicht gefallen wird."
+      },
+      {
+        "if": [
+          "gary_frau"
+        ],
+        "text": "Die beiden haben sich wieder. Gary braucht jetzt nur noch seinen Schreibtisch und vier Sekunden."
+      }
+    ],
+    "steps": [
+      {
+        "text": "Bring Gary zu Data-AL in Neu-Ulm. Die Kühlkammer ist im Büro, ganz rechts.",
+        "done": "gary_frau",
+        "at": {
+          "map": "data_al",
+          "object": "kuehlkammer"
+        }
+      },
+      {
+        "text": "Geh mit Gary an seinen alten Schreibtisch im Büro. Es ist der mit dem Kaktus.",
+        "done": "gary_fix",
+        "at": {
+          "map": "data_al",
+          "object": "garys_platz"
+        }
+      }
+    ]
   }
 }

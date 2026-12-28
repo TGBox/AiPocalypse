@@ -171,7 +171,8 @@
     {"id": "metzger_gewehr0", "type": "metzger_gewehr", "at": [51, 10], "group": "metzger"},
     {"id": "berblinger0", "type": "berblinger", "at": [44, 28]},
     {"id": "schorsch0", "type": "schorsch", "at": [22, 31], "group": "zunft"},
-    {"id": "marlene0", "type": "marlene", "at": [30, 22]}
+    {"id": "marlene0", "type": "marlene", "at": [30, 22]},
+    {"id": "alligator0", "type": "alligator", "at": [35, 32], "facing": 1}
   ],
   "rows": [
     "##################....################################",

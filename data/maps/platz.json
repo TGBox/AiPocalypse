@@ -11,7 +11,22 @@
     {"rect": [0, 6, 1, 8], "map": "bahnhof", "entry": "platz", "place": "bahnhof", "minutes": 45},
     {"rect": [19, 59, 7, 1], "map": "fischer", "entry": "gasse", "place": "fischer", "minutes": 90}
   ],
+  "arrivals": [
+    {
+      "id": "kuehlwagen",
+      "if": ["!gary_frei", "!finale"],
+      "do": ["quest:gary_eis:active", "say:Neben dir summt ein weißer Lieferwagen. Er ist das Einzige auf dem Platz, was noch funktioniert, und das ist verdächtig."]
+    }
+  ],
   "objects": [
+    {
+      "id": "kuehlwagen",
+      "at": [47, 26],
+      "prop": "van",
+      "name": "Kühlwagen",
+      "text": "Weiß, eckig, vereist. Er summt ein bisschen vor sich hin, wie jemand, der nicht stören will.",
+      "dialog": "kuehlwagen"
+    },
     {
       "id": "portal",
       "at": [25, 4],
@@ -228,7 +243,8 @@
     {"id": "einstein0", "type": "einstein", "at": [39, 24]},
     {"id": "doktor0", "type": "doktor", "at": [43, 34]},
     {"id": "rau0", "type": "rau", "at": [32, 50]},
-    {"id": "zwerger0", "type": "zwerger", "at": [58, 13]}
+    {"id": "zwerger0", "type": "zwerger", "at": [58, 13]},
+    {"id": "gary0", "type": "gary", "at": [46, 28], "facing": 1, "if": ["gary_frei", "!gary_frau"]}
   ],
   "rows": [
     "222222444444GGGGGGGGGGGGGGGGGGGGGGGGGGw..1111111111155555555555 ",

@@ -1,0 +1,80 @@
+{
+  "_start": [
+    {"if": ["gator_satt"], "to": "satt"},
+    {"if": ["with:gary"], "to": "gary"},
+    {"if": [], "to": "start"}
+  ],
+  "start": {
+    "text": "Am Ufer liegt ein Baumstamm mit Zähnen. Drei Meter lang, sehr entspannt. Daneben stehen zwei Gummistiefel, noch zugeschnürt, oben glatt abgebissen. Zwischen den Zähnen hängt der Riemen von einem Rucksack.",
+    "options": [{"text": "Am Riemen ziehen.", "to": "ziehen"}, {"text": "Ganz langsam rückwärts gehen."}]
+  },
+  "ziehen": {
+    "text": "Ein Auge geht auf. Es sieht dich an, wie man in einen Kühlschrank sieht. Du lässt den Riemen los. Für so etwas bräuchte man jemanden, der mit solchen Tieren aufgewachsen ist.",
+    "options": [{"text": "Rückwärts gehen. Lächeln. Weitergehen."}]
+  },
+  "gary": {
+    "speaker": "gary",
+    "text": "Gary bleibt stehen. Dann strahlt er. „Ein Alligator! Endlich ein normales Tier!“ Hinter euch sind drei Fischer auf dasselbe Hausdach geklettert. Zwischen den Zähnen der Dame hängt ein Riemen. „Und das ist mein Rucksack.“",
+    "do": ["quest:gary_alligator:active"],
+    "options": [
+      {"text": "Was macht man da?", "to": "ruhe"},
+      {
+        "text": "Ich hätte eine Rote Wurst.",
+        "if": ["item:rotewurst"],
+        "do": ["item:rotewurst:-1"],
+        "to": "wurst"
+      },
+      {"text": "Ich erschieße sie.", "to": "nein"}
+    ]
+  },
+  "nein": {
+    "speaker": "gary",
+    "text": "„Warum denn?“ Gary stellt sich dazwischen, die Hände in den Taschen. „Sie hat keinem etwas getan.“ Er sieht die Gummistiefel. „Keinem, der sich beschwert.“",
+    "options": [{"text": "Gut. Was macht man da?", "to": "ruhe"}]
+  },
+  "ruhe": {
+    "speaker": "gary",
+    "text": "„Man sagt etwas Nettes. Dann holt man eine Mülltonne.“ Er holt eine Mülltonne. Er tut das in aller Ruhe, wie andere Leute einen Regenschirm. Auf dem Dach fängt einer der Fischer an zu beten, ein zweiter nimmt Wetten an.",
+    "options": [
+      {"text": "Und jetzt?", "to": "tonne"},
+      {"text": "Ich gehe schon mal aufs Dach.", "to": "tonne"}
+    ]
+  },
+  "tonne": {
+    "text": "Gary hält ihr die Tonne vor die Nase, sagt: „Ma’am“, und klappt den Deckel zu. Aus der Tonne kommt ein Geräusch wie ein beleidigtes Sofa. Dann fliegt ein Rucksack heraus, dann ein Stiefel, dann noch ein Stiefel, mit Inhalt.\n\nGary macht den Deckel wieder auf. „Siehst du? Sie wollte nur, dass einer fragt.“",
+    "do": ["flag:gator_tonne"],
+    "options": [{"text": "Lebt der Laptop noch?", "to": "rucksack"}]
+  },
+  "wurst": {
+    "text": "Die Wurst fliegt. Es macht einmal Klapp, wie eine sehr teure Autotür. Gary nimmt ihr dabei den Rucksack aus dem Mund, ungefähr so, wie man einem Kind die Schuhe auszieht. Auf dem Dach klatscht jemand und lässt dabei leider los.",
+    "options": [{"text": "Lebt der Laptop noch?", "to": "rucksack"}]
+  },
+  "rucksack": {
+    "text": "Gary drückt auf den Knopf. Es gurgelt. Dann geht der Bildschirm an und bittet darum, 11.402 Aktualisierungen zu installieren. „Lebt“, sagt Gary und klickt auf „Später“.",
+    "do": [
+      "item:garys_laptop:1",
+      "flag:gator_satt",
+      "quest:gary_alligator:done",
+      "quest:gary_ticket:active",
+      "place:neu_ulm",
+      "karma:1",
+      "xp:150"
+    ],
+    "options": [{"text": "Und was wird aus ihr?", "to": "name"}]
+  },
+  "name": {
+    "text": "„Die bleibt. Fluss, Fisch, Sonne, keine Golfplätze. Sie hat es besser als zu Hause.“ Er überlegt. „Sie heißt Dienstag.“ Dienstag schließt die Augen. Man könnte schwören, sie lächelt. Aber das tun sie immer, das ist ja das Problem.",
+    "options": [{"text": "Dann auf nach Neu-Ulm."}]
+  },
+  "satt": {
+    "text": "Dienstag liegt in der Sonne. Auf ihrer Nase sitzt eine Aastaube. Es ist schwer zu sagen, wer von beiden den Fehler macht.",
+    "options": [
+      {
+        "text": "Dienstag eine Rote Wurst geben.",
+        "if": ["item:rotewurst"],
+        "do": ["item:rotewurst:-1", "say:Klapp. Die Wurst ist weg. Die Taube auch.", "xp:10"]
+      },
+      {"text": "Weitergehen. Leise."}
+    ]
+  }
+}
