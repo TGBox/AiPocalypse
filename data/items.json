@@ -892,5 +892,56 @@
     "grams": 40,
     "icon": "paper",
     "keep": true
+  },
+  "defi": {
+    "name": "Defibrillator am Kabel",
+    "type": "weapon",
+    "kind": "gun",
+    "min": 7,
+    "max": 13,
+    "ap": 4,
+    "range": 7,
+    "value": 0,
+    "grams": 0,
+    "icon": "prod",
+    "natural": true,
+    "magazine": 99,
+    "accuracy": 10,
+    "ignores_armor": true,
+    "sound": "zap"
+  },
+  "tuerhalter": {
+    "name": "Türhaltearm",
+    "type": "weapon",
+    "kind": "melee",
+    "min": 5,
+    "max": 10,
+    "ap": 4,
+    "range": 1,
+    "value": 0,
+    "grams": 0,
+    "icon": "fist",
+    "natural": true,
+    "sound": "punch"
+  },
+  "pflaster": {
+    "name": "Pflaster mit Dinosaurier",
+    "text": "Klebt auf Wunden, Würde und Fensterscheiben. Der Dinosaurier ist auch ausgestorben, lacht aber.",
+    "type": "aid",
+    "value": 10,
+    "grams": 20,
+    "icon": "receipt",
+    "heal": 11,
+    "used": "Du klebst dir einen Dinosaurier auf. Er sieht aus, als hätte er Schlimmeres erlebt."
+  },
+  "buch_medizin": {
+    "name": "„Erste Hilfe, letzte Hilfe“",
+    "text": "Zwei Bücher in einem. Man soll vorne anfangen. Medizin +6 beim Lesen.",
+    "type": "aid",
+    "value": 70,
+    "grams": 700,
+    "icon": "book",
+    "effect": "skillup:medicine:6",
+    "used": "Du liest. Der Mensch hat zweihundertsechs Knochen. Danach zählst du unterwegs automatisch mit."
   }
 }

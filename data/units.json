@@ -1747,5 +1747,108 @@
     "dialog": "vorstand",
     "loot": {"akku": 6},
     "barks": ["Ich fasse zusammen: Schweigen."]
+  },
+  "webbi": {
+    "name": "Webbi",
+    "hp": 46,
+    "ap": 8,
+    "skill": 58,
+    "weapon": "defi",
+    "xp": 0,
+    "machine": true,
+    "perception": 8,
+    "evasion": 9,
+    "armor": {"block": 2, "absorb": 25},
+    "look": {"kind": "android", "color": "#e4e9ec", "badge": true},
+    "dialog": "webbi",
+    "barks": [
+      "Was fehlt Ihnen? Und wie lange schon?",
+      "Der Nächste, bitte! Also Sie. Es ist sonst keiner da.",
+      "Ich habe Ihnen die Tür aufgehalten. Schon seit gestern."
+    ]
+  },
+  "cem": {
+    "name": "Dr. Cem Aksoy",
+    "hp": 32,
+    "ap": 6,
+    "skill": 40,
+    "weapon": "hackbeil",
+    "xp": 0,
+    "look": {
+      "kind": "person",
+      "coat": "#d9ddd8",
+      "hat": "",
+      "skin": "#b98058",
+      "hair": "#2a211b",
+      "glasses": true,
+      "beard": true,
+      "hairdo": "curls",
+      "wear": "coat"
+    },
+    "dialog": "cem",
+    "barks": [
+      "Nicht erschrecken, das ist nicht Ihr Blut. Ach, doch.",
+      "Bitte tief einatmen. Und jetzt weiter so, möglichst lange."
+    ]
+  },
+  "wurster": {
+    "name": "Herr Wurster",
+    "hp": 24,
+    "ap": 5,
+    "skill": 20,
+    "weapon": "fists",
+    "xp": 0,
+    "look": {
+      "kind": "person",
+      "coat": "#7a6a4a",
+      "hat": "",
+      "skin": "#dcb79a",
+      "hair": "#e6e2d8",
+      "glasses": true,
+      "hairdo": "bald",
+      "wear": "suspenders",
+      "build": 0.9
+    },
+    "dialog": "wurster",
+    "barks": [
+      "Achtundneunzig Jahre, und nichts! Da stimmt doch etwas nicht!",
+      "Fühlen Sie mal. Hier. Ist das ein Knochen? Und warum?"
+    ]
+  },
+  "updater": {
+    "name": "Aktualisierung",
+    "hp": 34,
+    "ap": 8,
+    "skill": 52,
+    "weapon": "tuerhalter",
+    "xp": 40,
+    "machine": true,
+    "perception": 6,
+    "evasion": 8,
+    "armor": {"block": 2, "absorb": 20},
+    "look": {"kind": "android", "color": "#5b6470"},
+    "loot": {"akku": 2, "schrott": 1},
+    "barks": [
+      "Bitte halten Sie still. Es sind nur noch einundvierzig Prozent.",
+      "Sie werden durch eine bessere Version ersetzt."
+    ]
+  },
+  "rabattroboter": {
+    "name": "Teslaroboter, reduziert",
+    "hp": 30,
+    "ap": 8,
+    "skill": 48,
+    "weapon": "tuerhalter",
+    "xp": 34,
+    "machine": true,
+    "perception": 5,
+    "evasion": 8,
+    "armor": {"block": 1, "absorb": 20},
+    "look": {"kind": "android", "color": "#9a9088"},
+    "loot": {"akku": 1, "schrott": 1},
+    "barks": [
+      "Ich wurde für 19,90 angeschafft. Mit Akkuschrauber.",
+      "Kann ich Ihnen etwas aufhalten? Den Mund vielleicht?"
+    ]
   }
 }

@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.153.0
+
+- 2026-12-28 (fdbb0af): feat(content): Leute, Maschinen und VorrÃ¤te fÃ¼r Data-AL
+
 ## SemVer v0.152.0
 
-- 2026-12-28 (dac5567): feat(audio): Eine ruhige Melodie fÃ¼r Data-AL
+- 2026-12-28 (8c33515): feat(audio): Eine ruhige Melodie fÃ¼r Data-AL
 
 ## SemVer v0.151.0
 
