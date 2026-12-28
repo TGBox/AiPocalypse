@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.235.0
+
+- 2026-12-28 (adc4efb): feat(ui): add display cases, goals and a hearth that can be lit
+
 ## SemVer v0.234.0
 
-- 2026-12-28 (d01074e): feat(maps): add Altheim with its petrol station, town hall and nineteen grandchildren
+- 2026-12-28 (f16b2b7): feat(maps): add Altheim with its petrol station, town hall and nineteen grandchildren
 
 ## SemVer v0.233.0
 

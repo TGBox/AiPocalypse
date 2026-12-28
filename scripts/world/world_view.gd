@@ -132,7 +132,7 @@ func _add_prop(kind: String, cell: Vector2i, object: Dictionary) -> void:
 	var prop: Prop = Prop.create(kind, cell, map, object)
 	_props[cell] = prop
 	_actors.add_child(prop)
-	if Prop.LIGHTS.has(kind) and (kind != "candles" or (cell.x + cell.y) % 2 == 0):
+	if Prop.LIGHTS.has(kind) and (kind != "candles" or (cell.x + cell.y) % 2 == 0) and object.get("lit", true):
 		var light: PointLight2D = PointLight2D.new()
 		light.texture = _glow
 		light.color = Prop.LIGHTS[kind]
@@ -154,6 +154,10 @@ func remove_unit(unit: Unit) -> void:
 	if _views.has(unit):
 		(_views[unit] as UnitView).queue_free()
 		_views.erase(unit)
+
+
+func show_object(object: Dictionary) -> void:
+	_add_prop(str(object["prop"]), HexMap.to_cell(object["at"]), object)
 
 
 func remove_prop(cell: Vector2i) -> void:
@@ -299,7 +303,7 @@ func pick(screen: Vector2) -> Vector2i:
 	for object: Dictionary in map.objects:
 		var cell: Vector2i = HexMap.to_cell(object["at"])
 		var foot: Vector2 = HexGrid.to_pixel(Vector2(cell))
-		var tall: bool = str(object["prop"]) in ["door", "locker", "portal", "lift", "clock", "display", "gate", "stairs", "socket"]
+		var tall: bool = str(object["prop"]) in ["door", "locker", "portal", "lift", "clock", "display", "gate", "stairs", "socket", "vitrine"]
 		var height: float = 44.0 if tall else 24.0
 		if Rect2(foot + Vector2(-13, -height), Vector2(26, height + 8)).has_point(point) and foot.y > depth:
 			depth = foot.y
