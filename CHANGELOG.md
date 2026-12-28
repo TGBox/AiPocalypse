@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.237.0
+
+- 2026-12-28 (ba70c64): feat(ui): paint fourteen scenes for the new places
+
 ## SemVer v0.236.0
 
-- 2026-12-28 (865e267): feat(world): let things and people come and go while the hero watches
+- 2026-12-28 (aa25245): feat(world): let things and people come and go while the hero watches
 
 ## SemVer v0.235.0
 
