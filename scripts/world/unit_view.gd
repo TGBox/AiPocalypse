@@ -63,6 +63,12 @@ func look_color(key: String, fallback: String) -> Color:
 
 
 func _draw() -> void:
+	var started: int = PerfProbe.begin()
+	_draw_all()
+	PerfProbe.end("figures", started)
+
+
+func _draw_all() -> void:
 	if unit == null:
 		return
 	if selected and unit.alive():

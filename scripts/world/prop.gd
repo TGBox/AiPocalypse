@@ -85,6 +85,12 @@ func _hidden(side: Vector2i) -> bool:
 
 
 func _draw() -> void:
+	var started: int = PerfProbe.begin()
+	_draw_all()
+	PerfProbe.end("props", started)
+
+
+func _draw_all() -> void:
 	var tone: float = Painter.noise(cell)
 	var base: Vector2 = Vector2.ZERO
 	if flat and is_wall():

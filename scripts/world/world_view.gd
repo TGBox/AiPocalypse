@@ -93,6 +93,12 @@ func _init() -> void:
 
 
 func show_map(new_map: HexMap, units: Array[Unit]) -> void:
+	var started: int = PerfProbe.begin()
+	_build_map(new_map, units)
+	PerfProbe.end("map", started)
+
+
+func _build_map(new_map: HexMap, units: Array[Unit]) -> void:
 	map = new_map
 	for child: Node in _actors.get_children():
 		child.queue_free()
@@ -232,6 +238,12 @@ func scroll(offset: Vector2) -> void:
 
 ## Turns the picture by quarters around the spot in its middle.
 func rotate_view(quarters: int) -> void:
+	var started: int = PerfProbe.begin()
+	_rotate(quarters)
+	PerfProbe.end("turn", started)
+
+
+func _rotate(quarters: int) -> void:
 	var middle: Vector2 = HexGrid.to_ground(_camera.position)
 	HexGrid.turn = posmod(HexGrid.turn + quarters, 4)
 	_camera.position = HexGrid.to_pixel(middle)
@@ -295,6 +307,12 @@ func _process(delta: float) -> void:
 
 ## Walls in front of the hero turn transparent.
 func reveal_around(hero: Unit) -> void:
+	var started: int = PerfProbe.begin()
+	_reveal(hero)
+	PerfProbe.end("reveal", started)
+
+
+func _reveal(hero: Unit) -> void:
 	_hero = hero
 	var view: UnitView = view_of(hero)
 	if view == null:

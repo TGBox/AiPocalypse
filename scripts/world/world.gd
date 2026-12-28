@@ -85,6 +85,7 @@ var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 
 func _ready() -> void:
+	PerfProbe.source = _describe_for_log
 	_rng.randomize()
 	floats = FloatLayer.new(view)
 	view.add_sibling(floats)
@@ -109,6 +110,24 @@ func _ready() -> void:
 	add_child(side_pack)
 	resized.connect(_arrange)
 	_arrange()
+
+
+func _exit_tree() -> void:
+	if PerfProbe.source.get_object() == self:
+		PerfProbe.source = Callable()
+
+
+## What the recording of the performance wants to know about the moment.
+func _describe_for_log() -> Dictionary:
+	if state == null or map == null or hero == null:
+		return {}
+	var moods: Dictionary = {Mode.EXPLORE: "Erkunden", Mode.WALKING: "Laufen", Mode.WINDOW: "Fenster offen", Mode.CITY: "Stadtplan"}
+	return {
+		"ort": str(map.def["name"]), "lage": "Kampf" if battle != null else str(moods.get(mode, "Beschäftigt")),
+		"figuren": units.size(), "gegner": battle.enemies_of(hero).size() if battle != null else 0,
+		"spielzeit": state.clock_text(), "wetter": Atmosphere.weather(state), "drehung": HexGrid.turn, "waende_flach": int(view.flat),
+		"stufe": state.level(), "leben": hero.hp, "erfahrung": int(state.hero["xp"]), "feld_x": hero.cell.x, "feld_y": hero.cell.y,
+	}
 
 
 ## A wide window has room for the backpack on the right. Everything else stays left of it.
@@ -161,6 +180,7 @@ func enter_map(map_id: String, cell: Vector2i) -> void:
 	floats.clear()
 	bar.show()
 	mode = Mode.EXPLORE
+	PerfProbe.mark("Ort", str(map.def["name"]))
 	say(str(map.def["name"]) + ".", UiKit.AMBER)
 	refresh()
 	if map_id == GameState.START_MAP and state.flags.has("finale"):
@@ -297,6 +317,7 @@ func in_encounter() -> bool:
 ## Opens one of the plans: "city" or "region".
 func open_plan(plan: String) -> void:
 	mode = Mode.CITY
+	PerfProbe.mark("Reise", "Stadtplan" if plan == "city" else "Umland")
 	floats.clear()
 	floats.hint = ""
 	bar.hide()
@@ -421,6 +442,7 @@ func rest(hours: int) -> void:
 	_store_party()
 	advance_time(hours * 60)
 	state.heal(ceili(state.max_hp() * minf(1.0, hours / 8.0)))
+	PerfProbe.mark("Rast", "%d Stunden" % hours)
 	if hours >= HEALING_REST:
 		state.injuries.clear()
 	for id: String in state.companions:
@@ -436,6 +458,12 @@ func rest(hours: int) -> void:
 # --- Every frame --------------------------------------------------------------
 
 func refresh() -> void:
+	var started: int = PerfProbe.begin()
+	_refresh_all()
+	PerfProbe.end("refresh", started)
+
+
+func _refresh_all() -> void:
 	if hero == null or state == null:
 		return
 	_tuck_in()
@@ -545,6 +573,12 @@ func _scroll(delta: float) -> void:
 
 
 func _update_hover() -> void:
+	var started: int = PerfProbe.begin()
+	_find_hover()
+	PerfProbe.end("hover", started)
+
+
+func _find_hover() -> void:
 	var mouse: Vector2 = view.get_local_mouse_position()
 	if not Rect2(Vector2.ZERO, view.size).has_point(mouse):
 		floats.hint = ""
@@ -613,6 +647,12 @@ func _condition(unit: Unit) -> String:
 
 ## People mumble and wander. Hostile ones look out for the hero.
 func _idle() -> void:
+	var started: int = PerfProbe.begin()
+	_keep_busy()
+	PerfProbe.end("idle", started)
+
+
+func _keep_busy() -> void:
 	if _look_for_trouble():
 		return
 	if _talk.is_empty() and _rng.randf() < 0.12:
@@ -740,6 +780,7 @@ func _turn_camera(quarters: int) -> void:
 	if state == null or mode in [Mode.CITY, Mode.WINDOW]:
 		return
 	view.rotate_view(quarters)
+	PerfProbe.mark("Kamera", "gedreht")
 	view.route.clear()
 	_hover = Vector2i(-1, -1)
 	compass.queue_redraw()
@@ -1079,6 +1120,7 @@ func _search_body(unit: Unit) -> void:
 func open_window(window: GameWindow) -> void:
 	var before: Mode = mode
 	mode = Mode.WINDOW
+	PerfProbe.mark("Fenster", window.window_name)
 	floats.hint = ""
 	window.theme = theme
 	window.closed.connect(func() -> void:
@@ -1266,6 +1308,7 @@ func _reload() -> void:
 func start_dialog(id: String, speaker: String, look: Dictionary, object: Dictionary) -> void:
 	state.store_hero_unit(hero)
 	_dialog = Content.dialog(id)
+	PerfProbe.mark("Gespräch", speaker)
 	state.learn("p_" + id)
 	_speaker = speaker
 	_speaker_look = look
@@ -1411,8 +1454,11 @@ func _gain(effect: String) -> void:
 	say(message, UiKit.AMBER if effect.begins_with("quest") else UiKit.GREEN)
 	if message != "" and effect.get_slice(":", 0) in ["quest", "lore", "rep"]:
 		tracker.tell(message)
+	if message != "":
+		PerfProbe.mark("Fortschritt", message)
 	_hear_opinions(effect)
 	if state.level() > before:
+		PerfProbe.mark("Stufe", str(state.level()))
 		AudioManager.play("level")
 		say("Neue Stufe! Klick oben rechts oder drück C.", UiKit.AMBER)
 	_state_changed()
@@ -1500,6 +1546,7 @@ func start_battle(group: String, first: Unit) -> void:
 	battle.difficulty = state.difficulty
 	_apply_sky_to_battle()
 	battle.start(first if first != null else hero)
+	PerfProbe.mark("Kampf", "beginnt, %d Gegner" % battle.enemies_of(hero).size())
 	armed = false
 	AudioManager.play("alarm")
 	say(_texts["combat"]["start"], UiKit.RED)
@@ -1709,7 +1756,9 @@ func _computer_turn(unit: Unit) -> void:
 	for i: int in 24:
 		if battle.finished() or not unit.alive():
 			return
+		var started: int = PerfProbe.begin()
 		var next: Dictionary = battle.decide(unit)
+		PerfProbe.end("decide", started)
 		match next["do"]:
 			"move":
 				var target: Vector2i = next["to"]
@@ -1735,6 +1784,7 @@ func _strike(attacker: Unit, target: Unit, part: String, burst: bool) -> void:
 	var result: Dictionary = battle.attack(attacker, target, part, burst)
 	if result.is_empty():
 		return
+	PerfProbe.mark("Angriff", "%s auf %s%s: Chance %d %%, %d von %d getroffen, Schaden %d%s" % [attacker.name, target.name, "" if part == "" else ", " + str(Rules.BODY_PARTS[part]["person"]), int(result["chance"]), int(result["hits"]), int(result["shots"]), int(result["damage"]), ", kritisch" if result["critical"] else ""])
 	var attacker_view: UnitView = view.view_of(attacker)
 	var target_view: UnitView = view.view_of(target)
 	var shots: int = int(result["shots"])
@@ -1858,11 +1908,13 @@ func _blow_up(center: Unit, killer: Unit) -> void:
 
 func _finish_battle() -> void:
 	var fought: Battle = battle
+	PerfProbe.mark("Kampf", "vorbei nach %d Runden, noch %d Leben" % [fought.round_number, maxi(0, hero.hp)])
 	battle = null
 	armed = false
 	if not hero.alive():
 		var lines: Array = _texts["death"]["texts"]
 		await _pause(1.2)
+		PerfProbe.mark("Tod", str(map.def["name"]))
 		died.emit(_texts["death"]["title"], lines[_rng.randi_range(0, lines.size() - 1)])
 		return
 	var reward: int = 0

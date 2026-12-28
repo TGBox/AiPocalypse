@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.181.0
+
+- 2026-12-28 (877ca83): feat(world): Messpunkte und Ereignisse fÃ¼r das Protokoll
+
 ## SemVer v0.180.0
 
-- 2026-12-28 (d2f8302): feat(core): Protokollmodus schreibt Bildzeiten, Ruckler und Ereignisse mit
+- 2026-12-28 (5b59750): feat(core): Protokollmodus schreibt Bildzeiten, Ruckler und Ereignisse mit
 
 ## SemVer v0.179.0
 
