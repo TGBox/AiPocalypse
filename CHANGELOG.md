@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.165.0
+
+- 2026-12-28 (3e3492b): feat(content): Anruf bei SPATZ vom Sendepult aus, mit Nachtruhe
+
 ## SemVer v0.164.0
 
-- 2026-12-28 (141d35b): feat(content): Klinik am Eselsberg und Tiergarten mit vier AuftrÃ¤gen
+- 2026-12-28 (e55b6e6): feat(content): Klinik am Eselsberg und Tiergarten mit vier AuftrÃ¤gen
 
 ## SemVer v0.163.0
 

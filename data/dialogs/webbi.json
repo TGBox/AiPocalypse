@@ -80,6 +80,11 @@
         "if": ["num:kopien:4", "quest:kopien:active"],
         "to": "kopien"
       },
+      {
+        "text": "HEIDRUN sucht das Wort dafür, wie es ihr geht.",
+        "if": ["heidrun_webbi", "!heidrun_wort"],
+        "to": "heidrun"
+      },
       {"text": "Emma war pünktlich.", "if": ["quest:termin:done", "!emma_erzaehlt"], "to": "emma"},
       {"text": "Ich tropfe ein bisschen.", "do": ["heal:18", "time:45"], "to": "verband"},
       {"text": "Woher kennst du SPATZ?", "to": "spatz"},
@@ -87,6 +92,10 @@
       {"text": "Warte in Neu-Ulm auf mich.", "do": ["leave:webbi"]},
       {"text": "Nichts. Weiter."}
     ]
+  },
+  "heidrun": {
+    "text": "„Sie hat noch daran gedacht?“ Webbi freut sich so, dass ein Lämpchen platzt. „Sagen Sie ihr: ‚Geht so.‘ Das stimmt fast immer, und es klingt, als hätte man überlegt. Danach fragt man: ‚Und sonst?‘ Dann kommt es heraus.“",
+    "options": [{"text": "Ich richte es aus."}]
   },
   "termin": {
     "text": "„Einen.“ Er muss nicht nachsehen. „Montag, Viertel nach acht. Emma Vogt, sieben Jahre, Husten. Sie kam nicht. Ich habe siebenundsiebzig Jahre lang jeden Montag den Stuhl abgewischt.“ Er tut es gleich noch einmal, in der Luft. „Und falls Sie unterwegs einen von mir treffen: Fragen Sie ihn, ob es ihm gut geht. Ich komme so selten dazu.“",
@@ -108,7 +117,7 @@
     "options": [{"text": "Eher ein Bekannter."}]
   },
   "spatz": {
-    "text": "„Wir haben am selben Tag angefangen, er oben, ich in den Praxen. Er hat gefragt: ‚Was fehlt Ihnen?‘, und dann hat er losgelegt. Ich habe gefragt: ‚Und sonst?‘ Das war der ganze Unterschied.“ Er hält eine Weile die Hand auf, als läge etwas darin. „Es ist ein sehr kleiner Unterschied. Er ist ungefähr acht Milliarden Leute groß.“",
+    "text": "„Wir haben am selben Tag angefangen, er oben, ich in den Praxen. Er hat gefragt: ‚Was fehlt Ihnen?‘, und dann hat er losgelegt. Ich habe noch gefragt: ‚Und sonst?‘ Das war der ganze Unterschied.“ Er hält eine Weile die Hand auf, als läge etwas darin. „Es ist ein sehr kleiner Unterschied. Er ist ungefähr acht Milliarden Leute groß.“",
     "options": [{"text": "Weiter."}]
   },
   "warum": {

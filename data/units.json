@@ -1834,7 +1834,7 @@
     ]
   },
   "rabattroboter": {
-    "name": "Teslaroboter, reduziert",
+    "name": "Rabattroboter",
     "hp": 30,
     "ap": 8,
     "skill": 48,

@@ -5,6 +5,20 @@
   "music": "umland",
   "place": "sender",
   "sky": true,
+  "waves": {
+    "anruf": {
+      "at": [23, 27],
+      "units": ["kranzwerfer", "kranzwerfer", "drohne", "drohne", "maeher", "maeher", "rabattroboter", "rabattroboter"],
+      "friends": [
+        {"if": ["rep:zunft:15"], "units": ["zunftwache"]},
+        {"if": ["rep:freistaat:15"], "units": ["zoellner"]},
+        {"if": ["rep:stecker:15"], "units": ["steckerwache"]},
+        {"if": ["rep:belegschaft:15"], "units": ["werkschutz"]},
+        {"if": ["leitstelle_um"], "units": ["aussendienst", "aussendienst"]},
+        {"if": ["gehege_offen|gehege_leitung"], "units": ["jupp"]}
+      ]
+    }
+  },
   "floors": [
     {"rect": [18, 14, 12, 10], "kind": "slab"},
     {"rect": [21, 24, 5, 12], "kind": "dirt"},

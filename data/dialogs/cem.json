@@ -1,5 +1,10 @@
 {
-  "_start": [{"if": ["webbi_frei"], "to": "danach"}, {"if": ["traf_cem"], "to": "wieder"}, {"if": [], "to": "start"}],
+  "_start": [
+    {"if": ["webbi_tot", "!webbi_frei"], "to": "erbe"},
+    {"if": ["webbi_frei"], "to": "danach"},
+    {"if": ["traf_cem"], "to": "wieder"},
+    {"if": [], "to": "start"}
+  ],
   "start": {
     "text": "„Aksoy. Arzt. Also, so gut man das von einem Bildschirm lernen kann.“ Er wäscht sich gründlich die Hände. Es sind drei. Eine legt er danach in eine Schale. „Die holt nachher jemand ab. Hoffe ich.“",
     "do": ["flag:traf_cem"],
@@ -15,6 +20,18 @@
       {"text": "Was haben Sie im Schrank?", "do": ["trade:praxis"]},
       {"text": "Ich bin gesund."}
     ]
+  },
+  "erbe": {
+    "text": "Cem hält ein Klemmbrett. Seine Hände zittern, das ist bei einem Chirurgen ungünstig. „Er hat noch aufgeschrieben, was Sie brauchen. Während Sie auf ihn geschossen haben. ‚Durchwahl: Telefonbuch, Kloster Wiblingen. Mast: Ermingen. Jemand, dem er glaubt.‘ Und darunter: ‚Bitte nicht böse sein, er hatte es eilig.‘“",
+    "do": [
+      "flag:webbi_frei",
+      "quest:anschluss:done",
+      "quest:durchwahl:active",
+      "place:wiblingen",
+      "quest:sender:active",
+      "place:sender"
+    ],
+    "options": [{"text": "Den Zettel nehmen.", "do": ["karma:-3"]}]
   },
   "geflickt": {
     "text": "Er näht schnell, sauber und pfeift dabei. „So. Falls es sich nachts bewegt, ist das normal. Falls es sich verabschiedet, kommen Sie wieder.“",
