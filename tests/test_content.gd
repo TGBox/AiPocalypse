@@ -4,7 +4,7 @@ extends RefCounted
 ## does not wait for a player to find it.
 
 const WORLD_EFFECTS: Array[String] = ["say", "bark", "time", "rest", "fight", "trade", "join", "leave", "remove", "removeobj", "goto", "ending", "slides", "ambush", "hint", "wave", "appear", "law", "search"]
-const STATE_EFFECTS: Array[String] = ["flag", "unflag", "xp", "item", "karma", "quest", "place", "heal", "hurt", "rewind", "skillup", "lore", "rep", "add", "water", "bond", "residents"]
+const STATE_EFFECTS: Array[String] = ["flag", "unflag", "xp", "item", "karma", "quest", "place", "heal", "hurt", "rewind", "skillup", "lore", "rep", "add", "water", "bond", "residents", "call"]
 
 
 func _ids(folder: String) -> Array[String]:
@@ -203,7 +203,7 @@ func test_every_ending_has_its_slide() -> bool:
 func test_every_person_wears_something_that_can_be_drawn() -> bool:
 	var known: Dictionary = {
 		"hairdo": ["long", "braid", "bun", "bald", "curls", "mohawk", "tail", "bob"],
-		"hatkind": ["cap", "brim", "helmet", "cook", "kerchief", "baseball"],
+		"hatkind": ["cap", "brim", "helmet", "cook", "kerchief", "baseball", "lion"],
 		"wear": ["skirt", "coat", "uniform", "suspenders", "tie", "scarf", "rags", "zipper"],
 	}
 	var units: Dictionary = Content.load_file("units")

@@ -251,7 +251,7 @@ func _spawn(spec: Dictionary) -> void:
 	unit.home = unit.cell
 	unit.facing = int(spec.get("facing", 1))
 	unit.group = spec.get("group", type)
-	var calm: bool = spec.has("calm_if") and state.check_all(spec["calm_if"])
+	var calm: bool = _is_calm(spec) or _is_calm(Content.unit(type))
 	var angry: bool = unit.dialog == "" and state.hated_by(unit.faction)
 	if spec.get("side", "") == "hostile" and not calm or unit.group in saved["hostile"] or angry:
 		unit.side = Unit.Team.HOSTILE
@@ -263,6 +263,21 @@ func _spawn(spec: Dictionary) -> void:
 		unit.hp = 0
 		unit.cell = HexMap.to_cell(saved["dead"][unit.id])
 	units.append(unit)
+
+
+## Enemies of a place, or a whole kind of them, that have no quarrel with the hero any more.
+func _is_calm(data: Dictionary) -> bool:
+	return data.has("calm_if") and state.check_all(data["calm_if"])
+
+
+## Whoever has just been given a reason lowers the weapon, but not a group the hero attacked.
+func _calm_down() -> void:
+	for spec: Dictionary in map.def["units"]:
+		if spec.get("side", "") != "hostile" or not (_is_calm(spec) or _is_calm(Content.unit(spec["type"]))):
+			continue
+		for unit: Unit in units:
+			if unit.id == str(spec["id"]) and unit.side == Unit.Team.HOSTILE and not unit.group in state.map_state()["hostile"]:
+				unit.side = Unit.Team.NEUTRAL
 
 
 func _place_companions() -> void:
@@ -1332,6 +1347,7 @@ func open_window(window: GameWindow) -> void:
 func _state_changed() -> void:
 	if battle == null:
 		state.update_hero_unit(hero)
+		_calm_down()
 	else:
 		var ap: int = hero.ap
 		state.update_hero_unit(hero)
@@ -2238,7 +2254,13 @@ func _wake_spared() -> void:
 			floats.add(unit, Language.t("Geht schon wieder."))
 
 
+## What a map does when a group is beaten: "goals" with the group, conditions and effects.
 func _check_battle_goals() -> void:
+	for goal: Dictionary in map.def.get("goals", []):
+		var beaten: bool = not units.any(func(unit: Unit) -> bool: return unit.group == goal["group"] and unit.side != Unit.Team.PARTY and unit.alive())
+		if beaten and state.check_all(goal.get("if", [])):
+			for effect: Variant in goal["do"]:
+				_run_effect(str(effect))
 	var gang_left: bool = units.any(func(unit: Unit) -> bool: return unit.group == "metzger" and unit.alive())
 	if map.id == "fischer" and not gang_left and not state.flags.has("innung_erledigt"):
 		state.flags["innung_erledigt"] = true

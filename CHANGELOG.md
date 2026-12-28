@@ -1,8 +1,13 @@
 # Changelog
 
+## SemVer v0.230.0
+
+- 2026-12-28 (d4f5920): feat(world): let places calm their guards and react to a won fight
+
 ## SemVer v0.229.1
 
-- 2026-12-28 (237e68e): docs: explain leads, chance and surprises
+- 2026-12-28 (6c4b0ae): Merge pull request #16 from TGBox/feature/schicksal
+- 2026-12-28 (8b2542a): docs: explain leads, chance and surprises
 - 2026-12-28 (0f2cad9): fix(dialogs): let Ohm and Schachtel listen even before the first favour
 
 ## SemVer v0.229.0
