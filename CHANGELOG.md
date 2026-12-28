@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.152.0
+
+- 2026-12-28 (dac5567): feat(audio): Eine ruhige Melodie fÃ¼r Data-AL
+
 ## SemVer v0.151.0
 
-- 2026-12-28 (05c5868): feat(world): Teslaroboter, Pinguin, Krokodil und Silberfisch zeichnen
+- 2026-12-28 (207fc83): feat(world): Teslaroboter, Pinguin, Krokodil und Silberfisch zeichnen
 
 ## SemVer v0.150.1
 
