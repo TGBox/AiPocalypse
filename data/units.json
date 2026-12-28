@@ -1759,7 +1759,7 @@
     "perception": 8,
     "evasion": 9,
     "armor": {"block": 2, "absorb": 25},
-    "look": {"kind": "android", "color": "#e4e9ec", "badge": true},
+    "look": {"kind": "android", "color": "#e4e9ec", "badge": "Webbi"},
     "dialog": "webbi",
     "barks": [
       "Was fehlt Ihnen? Und wie lange schon?",
@@ -1888,6 +1888,7 @@
       "robe": true
     },
     "dialog": "anselm",
+    "loot": {"durchwahl": 1},
     "barks": [
       "Müller, Alfons. Müller, Anna. Müller, Anton. Es nimmt kein Ende. Doch. Es hat eines genommen.",
       "Kein Anschluss unter dieser Nummer. Und unter dieser. Und unter dieser."
@@ -1984,6 +1985,162 @@
     "barks": [
       "Leitstelle Abholdienst. Bitte bleiben Sie liegen.",
       "Wagen neun, da bewegt sich noch einer. Wagen neun, bitte Geduld."
+    ]
+  },
+  "agathe": {
+    "name": "Nachtschwester AGATHE",
+    "hp": 44,
+    "ap": 7,
+    "skill": 48,
+    "weapon": "tuerhalter",
+    "xp": 0,
+    "machine": true,
+    "perception": 7,
+    "evasion": 6,
+    "armor": {"block": 2, "absorb": 20},
+    "look": {"kind": "android", "color": "#c9dbe4", "badge": "Agathe"},
+    "dialog": "agathe",
+    "loot": {"stationsschluessel": 1, "akku": 2},
+    "barks": [
+      "Psst! Die Station schläft. Seit siebenundsiebzig Jahren, und so soll es bleiben.",
+      "Haben Sie heute schon getrunken? Und wen?"
+    ]
+  },
+  "waerter": {
+    "name": "Der Wärter",
+    "hp": 58,
+    "ap": 7,
+    "skill": 50,
+    "weapon": "stempelarm",
+    "xp": 60,
+    "machine": true,
+    "perception": 7,
+    "evasion": 5,
+    "armor": {"block": 3, "absorb": 25},
+    "look": {"kind": "kiosk", "color": "#5f8a4a"},
+    "dialog": "waerter",
+    "loot": {"tierarztschluessel": 1, "akku": 2},
+    "barks": [
+      "Bitte nicht füttern! Bitte auch nicht gefüttert werden!",
+      "Um vier ist Fütterung. Freiwillige stehen bitte links."
+    ]
+  },
+  "renate": {
+    "name": "Renate Affolter, Primatin",
+    "hp": 30,
+    "ap": 7,
+    "skill": 40,
+    "weapon": "fists",
+    "xp": 0,
+    "look": {
+      "kind": "person",
+      "coat": "#8a5a3a",
+      "hat": "",
+      "skin": "#cf9c78",
+      "hair": "#5a3a22",
+      "hairdo": "long",
+      "wear": "rags"
+    },
+    "dialog": "renate",
+    "barks": ["Winken Sie ruhig. Wir winken zurück, das steht im Vertrag.", "Der Jupp denkt heute wieder sehr schön."]
+  },
+  "jupp": {
+    "name": "Jupp, Primat",
+    "hp": 34,
+    "ap": 6,
+    "skill": 36,
+    "weapon": "fists",
+    "xp": 0,
+    "look": {
+      "kind": "person",
+      "coat": "#6a4a36",
+      "hat": "",
+      "skin": "#d4a684",
+      "hair": "#4a3020",
+      "beard": true,
+      "hairdo": "mohawk",
+      "wear": "rags",
+      "build": 1.15
+    },
+    "barks": ["Ich sitze hier und denke. Das mögen die Leute.", "Morgens Nüsse, abends Nüsse. Dazwischen Applaus."]
+  },
+  "pinguin": {
+    "name": "Pinguin",
+    "hp": 9,
+    "ap": 8,
+    "skill": 20,
+    "weapon": "fists",
+    "xp": 0,
+    "wanders": true,
+    "flees": true,
+    "look": {"kind": "penguin", "color": "#1a1c22"},
+    "barks": [
+      "*verbeugt sich, als käme er von einer Beerdigung*",
+      "*schaut dich an, dann auf die Uhr, die er nicht hat*",
+      "*trägt Frack und Verantwortung*"
+    ]
+  },
+  "krokodil": {
+    "name": "Krokodil Roswitha",
+    "hp": 95,
+    "ap": 8,
+    "skill": 56,
+    "weapon": "krokogebiss",
+    "xp": 80,
+    "perception": 5,
+    "evasion": 4,
+    "armor": {"block": 3, "absorb": 20},
+    "look": {"kind": "croc", "color": "#4f6a3a"},
+    "loot": {"pfandbon": 12},
+    "barks": ["*lächelt mit allem, was es hat*", "*rülpst etwas, das nach Brille klingt*"]
+  },
+  "emma": {
+    "name": "Emma Vogt",
+    "hp": 14,
+    "ap": 7,
+    "skill": 20,
+    "weapon": "fists",
+    "xp": 0,
+    "wanders": true,
+    "flees": true,
+    "look": {
+      "kind": "person",
+      "coat": "#c25a4a",
+      "hat": "",
+      "skin": "#e6bfa0",
+      "hair": "#a8742e",
+      "size": 0.74,
+      "hairdo": "tail",
+      "wear": "skirt"
+    },
+    "dialog": "emma",
+    "barks": [
+      "Ich bin sieben. Webbi sagt, ich bin vierundachtzig. Kriege ich dann zwei Geburtstage?",
+      "Hat hier jemand meine Katze gesehen? Sie ist jetzt bestimmt ganz groß."
+    ]
+  },
+  "halm": {
+    "name": "Ferdinand Halm, Vorstand a. D.",
+    "hp": 30,
+    "ap": 6,
+    "skill": 30,
+    "weapon": "fists",
+    "xp": 0,
+    "look": {
+      "kind": "person",
+      "coat": "#3a4250",
+      "hat": "",
+      "skin": "#d8b496",
+      "hair": "#8a8478",
+      "glasses": true,
+      "hairdo": "bald",
+      "wear": "tie",
+      "build": 0.95
+    },
+    "dialog": "halm",
+    "barks": [
+      "Moment mal. Moment mal. Ich hätte es nur lauter sagen müssen.",
+      "Barfuß geht es. Man merkt wenigstens, worauf man tritt."
     ]
   }
 }

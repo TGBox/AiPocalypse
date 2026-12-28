@@ -1001,5 +1001,86 @@
     "icon": "book",
     "effect": "skillup:electronics:6",
     "used": "Du liest. Rauschen ist demnach nur jemand, der noch überlegt."
+  },
+  "aufwachmittel": {
+    "name": "Aufwachspritze, Größe Nashorn",
+    "text": "Reicht für ein Nashorn oder zwölf Menschen. Auf dem Etikett steht: „Danach sofort zurücktreten.“",
+    "type": "misc",
+    "value": 0,
+    "grams": 300,
+    "icon": "spray",
+    "keep": true
+  },
+  "aufwachrest": {
+    "name": "Angebrochene Aufwachspritze",
+    "text": "Noch elf Portionen. Es prickelt schon, wenn man sie nur ansieht.",
+    "type": "misc",
+    "value": 0,
+    "grams": 280,
+    "icon": "spray",
+    "keep": true
+  },
+  "tierarztschluessel": {
+    "name": "Schlüssel zur Tierarztstation",
+    "text": "Mit einem Anhänger aus einem Zahn. Der Zahn ist länger als der Schlüssel.",
+    "type": "misc",
+    "value": 0,
+    "grams": 60,
+    "icon": "badge",
+    "keep": true
+  },
+  "stationsschluessel": {
+    "name": "Schlüssel zur Station Null",
+    "text": "„Bitte leise umdrehen.“",
+    "type": "misc",
+    "value": 0,
+    "grams": 40,
+    "icon": "badge",
+    "keep": true
+  },
+  "roentgenschuerze": {
+    "name": "Röntgenschürze",
+    "text": "Blei von Kinn bis Knie. Hält Strahlen ab, Kugeln auch, Umarmungen leider ebenfalls.",
+    "type": "armor",
+    "value": 340,
+    "grams": 7600,
+    "icon": "vest",
+    "block": 4,
+    "absorb": 32,
+    "evasion": 2,
+    "look": "guard"
+  },
+  "narkosegewehr": {
+    "name": "Narkosegewehr „Gute Nacht“",
+    "text": "Vom Tierarzt. Die Dosis ist für Elefanten berechnet. Kleinere schlafen einfach länger.",
+    "type": "weapon",
+    "kind": "gun",
+    "min": 10,
+    "max": 18,
+    "ap": 5,
+    "range": 16,
+    "value": 290,
+    "grams": 3700,
+    "icon": "rifle",
+    "ammo": "muni_klammern",
+    "magazine": 4,
+    "accuracy": 10,
+    "crit": 10,
+    "sound": "rifle"
+  },
+  "krokogebiss": {
+    "name": "Krokodilgebiss",
+    "type": "weapon",
+    "kind": "melee",
+    "min": 9,
+    "max": 17,
+    "ap": 4,
+    "range": 1,
+    "value": 0,
+    "grams": 0,
+    "icon": "fist",
+    "natural": true,
+    "crit": 10,
+    "sound": "slice"
   }
 }

@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.163.0
+
+- 2026-12-28 (86c07b9): feat(content): Agathe, der WÃ¤rter, Familie Affolter und Krokodil Roswitha
+
 ## SemVer v0.162.0
 
-- 2026-12-28 (cb2f96d): feat(world): SchlÃ¤fer in Betten und Namensschilder fÃ¼r Roboter
+- 2026-12-28 (1c5c94d): feat(world): SchlÃ¤fer in Betten und Namensschilder fÃ¼r Roboter
 
 ## SemVer v0.161.0
 
