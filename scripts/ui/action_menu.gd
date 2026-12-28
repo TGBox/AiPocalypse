@@ -19,7 +19,8 @@ func _init(title: String, actions: Array[Dictionary], at: Vector2) -> void:
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		button.add_theme_font_size_override("font_size", 17)
 		column.add_child(button)
-	position = Vector2(clampf(at.x + 12, 0, 1010), clampf(at.y - 20, 0, 560 - actions.size() * 38))
+	position = at + Vector2(12, -20)
+	ready.connect(func() -> void: position = position.clamp(Vector2.ZERO, (get_parent_area_size() - Vector2(0, InterfaceBar.BAR_HEIGHT) - get_combined_minimum_size()).max(Vector2.ZERO)))
 
 
 func _input(event: InputEvent) -> void:

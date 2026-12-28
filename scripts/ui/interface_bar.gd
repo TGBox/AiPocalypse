@@ -9,7 +9,11 @@ const BAR_HEIGHT: float = 150.0
 const LOG_LINES: int = 60
 const VISIBLE_LINES: int = 5
 const LOG_SIZE: int = 21
+const LOG_WIDTH: float = 414.0
 
+## Everything right of the messages. Keeps its shape, a wider bar only gets a wider monitor.
+var _fixed: Control = Control.new()
+var _monitor: PanelContainer = UiKit.panel(UiKit.screen_box(8))
 var _log: RichTextLabel = RichTextLabel.new()
 var _buttons: Dictionary = {}
 var _hp: Label = null
@@ -42,6 +46,10 @@ func _init() -> void:
 	set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
 	offset_top = -BAR_HEIGHT
 	mouse_filter = Control.MOUSE_FILTER_STOP
+	_fixed.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_fixed.size = Vector2(WideLayout.BASE.x, BAR_HEIGHT)
+	add_child(_fixed)
+	resized.connect(_stretch)
 	_build_log()
 	_build_buttons()
 	_build_weapon()
@@ -52,15 +60,21 @@ func _init() -> void:
 ## The monitor is exactly as high as its lines, so none of them is ever cut in half.
 func _build_log() -> void:
 	var line_height: float = UiKit.body_font().get_height(LOG_SIZE)
-	var screen: PanelContainer = UiKit.panel(UiKit.screen_box(8))
-	screen.position = Vector2(22, 12)
-	screen.size = Vector2(414, line_height * VISIBLE_LINES + 16)
-	add_child(screen)
+	_monitor.position = Vector2(22, 12)
+	_monitor.size = Vector2(LOG_WIDTH, line_height * VISIBLE_LINES + 16)
+	add_child(_monitor)
 	_log.scroll_following = true
 	_log.bbcode_enabled = true
 	_log.add_theme_font_size_override("normal_font_size", LOG_SIZE)
 	_log.add_theme_constant_override("line_separation", 0)
-	screen.add_child(_log)
+	_monitor.add_child(_log)
+
+
+func _stretch() -> void:
+	var extra: float = maxf(0.0, size.x - WideLayout.BASE.x)
+	_fixed.position.x = extra
+	_monitor.size.x = LOG_WIDTH + extra
+	queue_redraw()
 
 
 func _build_buttons() -> void:
@@ -79,7 +93,7 @@ func _build_buttons() -> void:
 		button.custom_minimum_size = Vector2(112, 38)
 		grid.add_child(button)
 		_buttons[id] = button
-	add_child(grid)
+	_fixed.add_child(grid)
 
 
 func _build_weapon() -> void:
@@ -89,7 +103,7 @@ func _build_weapon() -> void:
 	_weapon_button.gui_input.connect(func(event: InputEvent) -> void:
 		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT:
 			action.emit("mode"))
-	add_child(_weapon_button)
+	_fixed.add_child(_weapon_button)
 	_weapon_name = UiKit.label("", 20, Color(1.0, 0.92, 0.72))
 	_weapon_name.position = Vector2(10, 4)
 	_weapon_name.size = Vector2(210, 24)
@@ -105,18 +119,18 @@ func _build_weapon() -> void:
 	var swap: Button = UiKit.key_button("Tauschen", "Q", func() -> void: action.emit("swap"), "Zweitwaffe aus dem Gürtel nehmen")
 	swap.position = Vector2(920, 32)
 	swap.size = Vector2(92, 50)
-	add_child(swap)
+	_fixed.add_child(swap)
 	_reload = UiKit.key_button("Laden", "L", func() -> void: action.emit("reload"), "Magazin nachladen")
 	_reload.position = Vector2(920, 86)
 	_reload.size = Vector2(92, 50)
-	add_child(_reload)
+	_fixed.add_child(_reload)
 
 
 func _build_life() -> void:
 	var plate: PanelContainer = UiKit.panel(UiKit.screen_box(8))
 	plate.position = Vector2(1020, 12)
 	plate.size = Vector2(112, 124)
-	add_child(plate)
+	_fixed.add_child(plate)
 	var column: VBoxContainer = UiKit.column(1)
 	plate.add_child(column)
 	column.add_child(UiKit.label("Leben", 19, UiKit.GREEN))
@@ -134,7 +148,7 @@ func _build_clock() -> void:
 	var column: VBoxContainer = UiKit.column(2)
 	column.position = Vector2(1140, 10)
 	column.size.x = 122
-	add_child(column)
+	_fixed.add_child(column)
 	_clock = UiKit.label("", 21, UiKit.AMBER)
 	_clock.mouse_filter = Control.MOUSE_FILTER_STOP
 	column.add_child(_clock)
@@ -148,7 +162,7 @@ func _build_clock() -> void:
 	_level_box.add_child(_level)
 	_level_meter = Meter.create(Vector2(122, 10), 1, 1, UiKit.AMBER)
 	_level_box.add_child(_level_meter)
-	add_child(_level_box)
+	_fixed.add_child(_level_box)
 	_combat_box = UiKit.column(4)
 	_combat_box.position = Vector2(1140, 67)
 	_end_turn = UiKit.key_button("Zug beenden", "", func() -> void: action.emit("end_turn"), "Eingabetaste")
@@ -158,7 +172,7 @@ func _build_clock() -> void:
 	leave.custom_minimum_size = Vector2(122, 30)
 	leave.add_theme_font_size_override("font_size", 15)
 	_combat_box.add_child(leave)
-	add_child(_combat_box)
+	_fixed.add_child(_combat_box)
 
 
 func say(text: String, color: Color = UiKit.GREEN) -> void:
@@ -260,6 +274,7 @@ func _draw_weather(at: Vector2) -> void:
 
 func _draw() -> void:
 	UiKit.draw_metal(self, Rect2(Vector2.ZERO, size))
+	draw_set_transform(_fixed.position)
 	_draw_weather(Vector2(1258, 22))
 	draw_string(UiKit.body_font(), Vector2(686, 25), "AP", HORIZONTAL_ALIGNMENT_LEFT, -1, 19, UiKit.PAPER)
 	for i: int in maxi(_max_ap, 5):

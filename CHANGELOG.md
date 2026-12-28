@@ -1,8 +1,28 @@
 # Changelog
 
+## SemVer v0.172.0
+
+- 2026-12-28 (932f8eb): docs: Eigene Figur und breite Bildschirme in der README
+- 2026-12-28 (c03dfad): test: Platz fÃ¼r den Rucksack auf breiten Bildschirmen geprÃ¼ft
+- 2026-12-28 (69f92a0): feat(ui): Breite Bildschirme bekommen mehr Bild, und der Rucksack bleibt daneben offen
+
+## SemVer v0.171.0
+
+- 2026-12-28 (e07fa62): test: Aussehen und Wirkung der Marotten geprÃ¼ft
+- 2026-12-28 (72ce327): feat(ui): Eigene Figur auf drei Seiten mit Vorschau, die Liste springt nicht mehr nach oben
+
+## SemVer v0.170.0
+
+- 2026-12-28 (5ac06b2): feat(perks): Jede Marotte hat ein bewegtes Bild und zeigt ihre Wirkung kurz
+
+## SemVer v0.169.0
+
+- 2026-12-28 (f33a57d): feat(characters): Viel mehr Auswahl beim Aussehen, von hinten nach vorn gezeichnet
+
 ## SemVer v0.168.0
 
-- 2026-12-28 (77435ce): feat(companions): Webbi ist rund und weiÃŸ, mit Bildschirmgesicht und Stethoskop
+- 2026-12-28 (cec859b): Merge pull request #7 from TGBox/feature/webbi-aussehen
+- 2026-12-28 (b037a4e): feat(companions): Webbi ist rund und weiÃŸ, mit Bildschirmgesicht und Stethoskop
 
 ## SemVer v0.167.2
 

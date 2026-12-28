@@ -13,6 +13,8 @@ var _index: int = 0
 var _shown: float = 0.0
 var _time: float = 0.0
 var _text: Label = null
+## Holds the slide in the middle of wide screens.
+var _stage: Control = Control.new()
 var _picture: Control = Control.new()
 
 
@@ -20,17 +22,22 @@ func _init(slides: Array) -> void:
 	_slides = slides
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
+	_stage.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	UiKit.center(_stage, WideLayout.BASE)
+	_stage.resized.connect(queue_redraw)
+	_stage.item_rect_changed.connect(queue_redraw)
+	add_child(_stage)
 	_picture.position = FRAME.position
 	_picture.size = FRAME.size
 	_picture.clip_contents = true
 	_picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_picture.draw.connect(_draw_picture)
-	add_child(_picture)
+	_stage.add_child(_picture)
 	_text = UiKit.wrapped("", 27, Color(0.92, 0.84, 0.62))
 	_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_text.position = Vector2(170, 520)
 	_text.size = Vector2(940, 170)
-	add_child(_text)
+	_stage.add_child(_text)
 	_show()
 
 
@@ -79,6 +86,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 
 func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), Color(0.02, 0.02, 0.02))
+	draw_set_transform(_stage.position)
 	draw_rect(FRAME.grow(6), Color(0.20, 0.16, 0.11))
 	draw_string(UiKit.body_font(), Vector2(940, 706), "Klick: weiter   Esc: überspringen", HORIZONTAL_ALIGNMENT_RIGHT, 320, 16, Color(0.45, 0.40, 0.30))
 

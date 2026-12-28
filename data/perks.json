@@ -2,37 +2,37 @@
   "traits": {
     "kehrwoche": {
       "name": "Kehrwochenveteran",
-      "text": "Nahkampf +15, Schleichen −15. Man hört den Besen, bevor man dich sieht. Danach hört man nichts mehr.",
+      "text": "Man hört den Besen, bevor man dich sieht. Danach hört man nichts mehr.",
       "effects": {"skill:melee": 15, "skill:sneak": -15}
     },
     "bruddler": {
       "name": "Bruddler",
-      "text": "Kritische Treffer +8 %, Überreden −15. Du hast an jedem etwas auszusetzen. Meistens triffst du es dann.",
+      "text": "Du hast an jedem etwas auszusetzen. Meistens triffst du es dann.",
       "effects": {"crit": 8, "skill:speech": -15}
     },
     "vereinsmeier": {
       "name": "Falscher Doktor",
-      "text": "Hochstapeln +20, Reihenfolge im Kampf −4. Du hast nie studiert, aber schon dreimal operiert. Einer lebt.",
+      "text": "Du hast nie studiert, aber schon dreimal operiert. Einer lebt.",
       "effects": {"skill:office": 20, "sequence": -4}
     },
     "flink": {
       "name": "Hektisch",
-      "text": "1 Aktionspunkt mehr, 8 Trefferpunkte weniger. Du isst im Stehen und blutest im Gehen.",
+      "text": "Du isst im Stehen und blutest im Gehen.",
       "effects": {"ap": 1, "hp": -8}
     },
     "kaltmamsell": {
       "name": "Elefantenhaut",
-      "text": "Panzerung +10 %, Geschick −1. Kritik prallt ab. Splitter auch. Der Doktor will nach deinem Tod eine Handtasche daraus.",
+      "text": "Kritik prallt ab. Splitter auch. Der Doktor will nach deinem Tod eine Handtasche daraus.",
       "effects": {"absorb": 10, "attribute:agility": -1}
     },
     "abitur": {
       "name": "Abgebrochenes Studium",
-      "text": "4 Fertigkeitspunkte mehr je Stufe, Schusswaffen und Nahkampf −10. Medizin, zwei Semester. Die Leiche hat dich angesehen.",
+      "text": "Medizin, zwei Semester. Die Leiche hat dich angesehen.",
       "effects": {"points": 4, "skill:guns": -10, "skill:melee": -10}
     },
     "gluecklos": {
       "name": "Sonntagskind auf Friedhofsschicht",
-      "text": "Dusel +2, Wahrnehmung −1. Du bist schon viermal fast gestorben und hast es kein einziges Mal bemerkt.",
+      "text": "Du bist schon viermal fast gestorben und hast es kein einziges Mal bemerkt.",
       "effects": {"attribute:luck": 2, "attribute:perception": -1}
     },
     "drastisch": {

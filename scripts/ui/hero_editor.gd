@@ -6,20 +6,23 @@ extends Control
 signal hero_ready(choice: Dictionary)
 signal cancelled
 
-const COATS: Array[String] = ["#a86a2c", "#46566b", "#6b3a34", "#4d6242", "#6a5876", "#3f3f3c"]
-const SKINS: Array[String] = ["#e2b896", "#d8a982", "#c08a66", "#9b6846", "#6e462e"]
-const HAIRS: Array[String] = ["#1f1813", "#4a3826", "#6b2f1c", "#c99a4a", "#c9c6bd", "#7a4a8a"]
-
-const HAIRDOS: Array[String] = ["", "long", "braid", "tail", "bun", "curls", "mohawk", "bald"]
-const CLOTHES: Array[String] = ["suspenders", "coat", "skirt", "tie", "scarf", "uniform", "rags"]
+const TRAIT_HINT: String = "Bis zu zwei Marotten, gern auch keine. Jede hilft und schadet zugleich."
+const VALUE_HINT: String = "Fahr mit der Maus über einen Wert, um mehr zu erfahren."
+## Wider than this the page only gets margins.
+const WIDEST: float = 1500.0
 
 var _choice: Dictionary = {}
 var _page: Control = null
 var _difficulty: String = Rules.DEFAULT_DIFFICULTY
+## Called after every change. Each one brings a single control up to date.
+var _watchers: Array[Callable] = []
+var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 
 func _init() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
+	_rng.randomize()
+	resized.connect(_fit_margins)
 	_show_prepared()
 
 
@@ -32,13 +35,20 @@ func _new_page() -> VBoxContainer:
 		_page.queue_free()
 	var margin: MarginContainer = MarginContainer.new()
 	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
-	for side: String in ["left", "right", "top", "bottom"]:
-		margin.add_theme_constant_override("margin_" + side, 28)
 	add_child(margin)
 	_page = margin
+	_fit_margins()
 	var column: VBoxContainer = UiKit.column(12)
 	margin.add_child(column)
 	return column
+
+
+func _fit_margins() -> void:
+	var side: int = maxi(28, roundi((size.x - WIDEST) / 2.0))
+	for edge: String in ["left", "right"]:
+		_page.add_theme_constant_override("margin_" + edge, side)
+	for edge: String in ["top", "bottom"]:
+		_page.add_theme_constant_override("margin_" + edge, 24)
 
 
 func _show_prepared() -> void:
@@ -72,7 +82,7 @@ func _card(hero: Dictionary) -> Control:
 	var column: VBoxContainer = UiKit.column(5)
 	screen.add_child(column)
 	var portrait: Portrait = Portrait.new()
-	portrait.custom_minimum_size = Vector2(200, 145)
+	portrait.custom_minimum_size = Vector2(200, 128)
 	portrait.show_look(hero["look"])
 	column.add_child(portrait)
 	column.add_child(UiKit.headline(str(hero["name"]), 28))
@@ -87,7 +97,12 @@ func _card(hero: Dictionary) -> Control:
 		tags.append(Rules.SKILLS[id]["name"])
 	column.add_child(UiKit.wrapped("Hauptfächer: " + ", ".join(tags), 19))
 	for id: Variant in hero["traits"]:
-		column.add_child(UiKit.wrapped("Marotte: " + str(Content.load_file("perks")["traits"][id]["name"]), 19))
+		var data: Dictionary = Content.load_file("perks")["traits"][id]
+		var line: HBoxContainer = UiKit.row(8)
+		line.add_child(TraitPicture.create(str(id), Vector2(78, 42)))
+		line.add_child(UiKit.wrapped(str(data["name"]), 19, UiKit.PAPER))
+		line.tooltip_text = "%s. %s" % [Rules.effect_text(data["effects"]), data["text"]]
+		column.add_child(line)
 	var gap: Control = Control.new()
 	gap.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	column.add_child(gap)
@@ -97,26 +112,70 @@ func _card(hero: Dictionary) -> Control:
 
 func _show_custom() -> void:
 	if _choice.is_empty():
-		_choice = {"name": "Alex Losfall", "attributes": {}, "tags": [], "traits": [], "look": {"kind": "person", "coat": COATS[0], "hat": "", "skin": SKINS[1], "hair": HAIRS[1], "hairdo": HAIRDOS[0], "wear": CLOTHES[0]}}
+		_choice = {"name": "Alex Losfall", "attributes": {}, "tags": [], "traits": [], "look": Appearance.default_look()}
 		for id: String in Rules.ATTRIBUTES:
 			_choice["attributes"][id] = Rules.ATTRIBUTE_BASE
+	_watchers.clear()
 	var column: VBoxContainer = _new_page()
-	column.add_child(UiKit.headline("Eigene Figur", 34))
-	var columns: HBoxContainer = UiKit.row(14)
-	columns.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	column.add_child(columns)
-	_fill_identity(GameWindow.add_monitor(columns, 1.05))
-	_fill_tags(GameWindow.add_monitor(columns, 0.95))
-	_fill_traits(GameWindow.add_monitor(columns, 1.15))
+	var header: HBoxContainer = UiKit.row(8)
+	var title: Label = UiKit.headline("Eigene Figur", 34)
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	header.add_child(title)
+	column.add_child(header)
+	var halves: HBoxContainer = UiKit.row(14)
+	halves.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	column.add_child(halves)
+	halves.add_child(_mirror())
+	var stage: Control = _add_tabs(header, halves, [["1  Aussehen", _looks_page()], ["2  Werte und Fächer", _values_page()], ["3  Marotten", _traits_page()]], 20)
+	stage.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	column.add_child(_difficulty_row())
+	column.add_child(_footer())
+	_refresh()
+
+
+## One button per page. All pages stay alive, so nothing jumps back when something changes.
+func _add_tabs(bar: Container, parent: Container, pages: Array[Array], font_size: int) -> Control:
+	var stage: PanelContainer = UiKit.panel(StyleBoxEmpty.new())
+	stage.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	parent.add_child(stage)
+	var buttons: Array[Button] = []
+	var turn_to: Callable = func(index: int) -> void:
+		for i: int in pages.size():
+			(pages[i][1] as Control).visible = i == index
+			UiKit.light_up(buttons[i], i == index)
+	for i: int in pages.size():
+		var button: Button = UiKit.button(str(pages[i][0]), turn_to.bind(i))
+		button.add_theme_font_size_override("font_size", font_size)
+		buttons.append(button)
+		bar.add_child(button)
+		stage.add_child(pages[i][1])
+	turn_to.call(0)
+	return stage
+
+
+func _footer() -> HBoxContainer:
 	var footer: HBoxContainer = UiKit.row(12)
 	footer.add_child(UiKit.button("Zurück", _show_prepared))
-	var start: Button = UiKit.button("Losschicken", _send.bind(_choice))
-	start.disabled = _points_left() != 0 or (_choice["tags"] as Array).size() != Rules.TAG_COUNT
+	var start: Button = UiKit.button("Losschicken", func() -> void: _send(_choice))
 	footer.add_child(start)
-	if start.disabled:
-		footer.add_child(UiKit.label("Verteile alle Punkte und wähle genau drei Hauptfächer.", 21, UiKit.PAPER))
-	column.add_child(footer)
+	var note: Label = UiKit.label("", 21, UiKit.PAPER)
+	footer.add_child(note)
+	_watchers.append(func() -> void:
+		var open: PackedStringArray = PackedStringArray()
+		var points: int = _points_left()
+		var tags: int = Rules.TAG_COUNT - (_choice["tags"] as Array).size()
+		if points > 0:
+			open.append("%d %s verteilen" % [points, "Punkt" if points == 1 else "Punkte"])
+		if tags > 0:
+			open.append("%d %s wählen" % [tags, "Hauptfach" if tags == 1 else "Hauptfächer"])
+		start.disabled = not open.is_empty()
+		note.text = "" if open.is_empty() else "Noch offen auf Seite 2: %s." % " und ".join(open))
+	return footer
+
+
+func _refresh() -> void:
+	for watcher: Callable in _watchers:
+		watcher.call()
 
 
 func _points_left() -> int:
@@ -126,54 +185,154 @@ func _points_left() -> int:
 	return Rules.ATTRIBUTE_POINTS - used
 
 
-func _fill_identity(column: VBoxContainer) -> void:
+# --- The figure on the left ---------------------------------------------------
+
+func _mirror() -> Control:
+	var screen: PanelContainer = UiKit.panel(UiKit.screen_box(12))
+	screen.custom_minimum_size.x = 316
+	var column: VBoxContainer = UiKit.column(8)
+	screen.add_child(column)
 	var name: LineEdit = LineEdit.new()
 	name.text = str(_choice["name"])
 	name.max_length = 24
 	name.text_changed.connect(func(text: String) -> void: _choice["name"] = text.strip_edges() if text.strip_edges() != "" else "Niemand")
 	column.add_child(name)
-	var line: HBoxContainer = UiKit.row()
 	var portrait: Portrait = Portrait.new()
-	portrait.custom_minimum_size = Vector2(150, 150)
-	portrait.show_look(_choice["look"])
-	line.add_child(portrait)
-	var looks: VBoxContainer = UiKit.column(4)
-	for entry: Array in [["Kleidung", "wear", CLOTHES], ["Farbe", "coat", COATS], ["Haut", "skin", SKINS], ["Frisur", "hairdo", HAIRDOS], ["Haarfarbe", "hair", HAIRS]]:
-		var key: String = entry[1]
-		var values: Array = entry[2]
-		looks.add_child(UiKit.button(entry[0], func() -> void:
-			var next: int = (values.find(_choice["look"][key]) + 1) % values.size()
-			_choice["look"][key] = values[next]
-			portrait.show_look(_choice["look"])))
-	for entry: Array in [["Brille", "glasses"], ["Bart", "beard"]]:
-		var key: String = entry[1]
-		looks.add_child(UiKit.button(entry[0], func() -> void:
-			_choice["look"][key] = not _choice["look"].get(key, false)
-			portrait.show_look(_choice["look"])))
-	line.add_child(looks)
+	portrait.custom_minimum_size = Vector2(286, 210)
+	column.add_child(portrait)
+	var line: HBoxContainer = UiKit.row(8)
+	line.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	column.add_child(line)
-	column.add_child(UiKit.label("Freie Punkte: %d" % _points_left(), 23, UiKit.AMBER))
+	var figure: FigurePreview = FigurePreview.new()
+	figure.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	line.add_child(figure)
+	var buttons: VBoxContainer = UiKit.column(6)
+	buttons.alignment = BoxContainer.ALIGNMENT_CENTER
+	buttons.add_child(UiKit.button("Drehen", figure.turn))
+	buttons.add_child(UiKit.button("Laufen", figure.toggle_walk))
+	buttons.add_child(UiKit.button("Würfeln", func() -> void:
+		_choice["look"] = Appearance.random_look(_rng)
+		_refresh(), "Ein zufälliges Aussehen"))
+	line.add_child(buttons)
+	_watchers.append(func() -> void:
+		portrait.show_look(_choice["look"])
+		figure.show_look(_choice["look"]))
+	return screen
+
+
+# --- Page 1: looks ------------------------------------------------------------
+
+func _looks_page() -> Control:
+	var column: VBoxContainer = UiKit.column(8)
+	var bar: HBoxContainer = UiKit.row(6)
+	column.add_child(bar)
+	var pages: Array[Array] = []
+	for page: Dictionary in Appearance.PAGES:
+		var frame: VBoxContainer = VBoxContainer.new()
+		var rows: VBoxContainer = GameWindow.add_monitor(frame)
+		rows.add_theme_constant_override("separation", 10)
+		for row: Dictionary in page["rows"]:
+			rows.add_child(_look_row(row))
+		pages.append([page["name"], frame])
+	_add_tabs(bar, column, pages, 18)
+	return column
+
+
+func _look_row(row: Dictionary) -> Control:
+	var line: HBoxContainer = UiKit.row(10)
+	var caption: Label = UiKit.label(str(row["name"]), 22, UiKit.AMBER)
+	caption.custom_minimum_size.x = 128
+	line.add_child(caption)
+	var choices: HFlowContainer = HFlowContainer.new()
+	choices.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	choices.add_theme_constant_override("h_separation", 5)
+	choices.add_theme_constant_override("v_separation", 5)
+	line.add_child(choices)
+	var key: String = row["key"]
+	if row.has("colors"):
+		for color: String in row["colors"]:
+			choices.add_child(_swatch(key, color))
+	else:
+		for option: Array in row["options"]:
+			choices.add_child(_look_button(key, str(option[0]), option[1]))
+	return line
+
+
+func _look_button(key: String, text: String, value: Variant) -> Button:
+	var button: Button = UiKit.button(text, _wear.bind(key, value))
+	button.add_theme_font_size_override("font_size", 17)
+	_watchers.append(func() -> void: UiKit.light_up(button, Appearance.same(_choice["look"][key], value)))
+	return button
+
+
+func _swatch(key: String, color: String) -> Button:
+	var button: Button = UiKit.button("", _wear.bind(key, color))
+	button.custom_minimum_size = Vector2(38, 32)
+	button.add_theme_stylebox_override("hover", UiKit.box(Color(color).lightened(0.12), UiKit.AMBER, 3, 4))
+	button.add_theme_stylebox_override("pressed", UiKit.box(Color(color), UiKit.AMBER, 3, 4))
+	_watchers.append(func() -> void:
+		var chosen: bool = _choice["look"][key] == color
+		button.add_theme_stylebox_override("normal", UiKit.box(Color(color), Color.WHITE if chosen else UiKit.METAL_DARK, 4 if chosen else 2, 4)))
+	return button
+
+
+func _wear(key: String, value: Variant) -> void:
+	_choice["look"][key] = value
+	_refresh()
+
+
+# --- Page 2: attributes and skills --------------------------------------------
+
+func _values_page() -> Control:
+	var column: VBoxContainer = UiKit.column(8)
+	var halves: HBoxContainer = UiKit.row(14)
+	halves.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	column.add_child(halves)
+	var note: Label = UiKit.wrapped(VALUE_HINT, 21, UiKit.PAPER)
+	note.custom_minimum_size.y = 50
+	column.add_child(note)
+	_fill_attributes(GameWindow.add_monitor(halves), note)
+	_fill_tags(GameWindow.add_monitor(halves), note)
+	return column
+
+
+## Shows the text while the mouse is on the control.
+func _explain(control: Control, note: Label, text: String, otherwise: String) -> void:
+	control.mouse_entered.connect(func() -> void: note.text = text)
+	control.mouse_exited.connect(func() -> void: note.text = otherwise)
+
+
+func _fill_attributes(column: VBoxContainer, note: Label) -> void:
+	column.add_theme_constant_override("separation", 14)
+	var free: Label = UiKit.label("", 24, UiKit.AMBER)
+	column.add_child(free)
+	_watchers.append(func() -> void: free.text = "Freie Punkte: %d" % _points_left())
 	for id: String in Rules.ATTRIBUTES:
 		var row: HBoxContainer = UiKit.row(6)
-		var label: Label = UiKit.label(str(Rules.ATTRIBUTES[id]["name"]), 22)
+		var label: Label = UiKit.label(str(Rules.ATTRIBUTES[id]["name"]), 24)
 		label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		label.tooltip_text = str(Rules.ATTRIBUTES[id]["text"])
-		label.mouse_filter = Control.MOUSE_FILTER_STOP
 		row.add_child(label)
 		row.add_child(_step_button("−", id, -1))
-		row.add_child(UiKit.label("%2d" % int(_choice["attributes"][id]), 24, UiKit.AMBER))
+		var value: Label = UiKit.label("", 26, UiKit.AMBER)
+		value.custom_minimum_size.x = 30
+		value.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		row.add_child(value)
 		row.add_child(_step_button("+", id, 1))
+		_watchers.append(func() -> void: value.text = str(int(_choice["attributes"][id])))
+		row.mouse_filter = Control.MOUSE_FILTER_STOP
+		_explain(row, note, "%s: %s" % [Rules.ATTRIBUTES[id]["name"], Rules.ATTRIBUTES[id]["text"]], VALUE_HINT)
 		column.add_child(row)
 
 
 func _step_button(text: String, id: String, step: int) -> Button:
 	var button: Button = UiKit.button(text, func() -> void:
 		_choice["attributes"][id] = int(_choice["attributes"][id]) + step
-		_show_custom())
-	var value: int = int(_choice["attributes"][id]) + step
-	button.disabled = value < Rules.ATTRIBUTE_MIN or value > Rules.ATTRIBUTE_MAX or (step > 0 and _points_left() <= 0)
-	button.custom_minimum_size.x = 36
+		_refresh())
+	button.custom_minimum_size.x = 40
 	button.add_theme_font_size_override("font_size", 16)
+	_watchers.append(func() -> void:
+		var value: int = int(_choice["attributes"][id]) + step
+		button.disabled = value < Rules.ATTRIBUTE_MIN or value > Rules.ATTRIBUTE_MAX or (step > 0 and _points_left() <= 0))
 	return button
 
 
@@ -182,21 +341,66 @@ func _toggle(list: Array, id: String, limit: int) -> void:
 		list.erase(id)
 	elif list.size() < limit:
 		list.append(id)
-	_show_custom()
+	_refresh()
 
 
-func _fill_tags(column: VBoxContainer) -> void:
-	column.add_child(UiKit.label("Drei Hauptfächer (+%d)" % Rules.TAG_BONUS, 23, UiKit.AMBER))
+func _fill_tags(column: VBoxContainer, note: Label) -> void:
+	column.add_theme_constant_override("separation", 5)
+	column.add_child(UiKit.label("Drei Hauptfächer (+%d)" % Rules.TAG_BONUS, 24, UiKit.AMBER))
 	for id: String in Rules.SKILLS:
-		var chosen: bool = id in _choice["tags"]
-		var button: Button = UiKit.screen_button("%s %s  %d %%" % ["[x]" if chosen else "[ ]", Rules.SKILLS[id]["name"], Rules.base_skill(_choice["attributes"], id) + (Rules.TAG_BONUS if chosen else 0)], func() -> void: _toggle(_choice["tags"], id, Rules.TAG_COUNT), Color.WHITE if chosen else UiKit.GREEN)
-		button.tooltip_text = str(Rules.SKILLS[id]["text"])
+		var button: Button = UiKit.screen_button("", func() -> void: _toggle(_choice["tags"], id, Rules.TAG_COUNT))
+		_explain(button, note, "%s: %s" % [Rules.SKILLS[id]["name"], Rules.SKILLS[id]["text"]], VALUE_HINT)
+		_watchers.append(func() -> void:
+			var chosen: bool = id in _choice["tags"]
+			button.text = "%s %s  %d %%" % ["[x]" if chosen else "[ ]", Rules.SKILLS[id]["name"], Rules.base_skill(_choice["attributes"], id) + (Rules.TAG_BONUS if chosen else 0)]
+			button.add_theme_color_override("font_color", Color.WHITE if chosen else UiKit.GREEN))
 		column.add_child(button)
 
 
-func _fill_traits(column: VBoxContainer) -> void:
-	column.add_child(UiKit.label("Bis zu zwei Marotten", 23, UiKit.AMBER))
+# --- Page 3: quirks -----------------------------------------------------------
+
+func _traits_page() -> Control:
+	var column: VBoxContainer = UiKit.column(8)
+	var note: Label = UiKit.wrapped(TRAIT_HINT, 21, UiKit.PAPER)
+	var grid: GridContainer = GridContainer.new()
+	grid.columns = 4
+	grid.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	grid.add_theme_constant_override("h_separation", 10)
+	grid.add_theme_constant_override("v_separation", 10)
 	var catalog: Dictionary = Content.load_file("perks")["traits"]
 	for id: String in catalog:
+		grid.add_child(_trait_card(id, catalog[id], note))
+	column.add_child(grid)
+	note.custom_minimum_size.y = 50
+	column.add_child(note)
+	return column
+
+
+## Picture, name and effects. The story behind it appears below while the mouse is on the card.
+func _trait_card(id: String, data: Dictionary, note: Label) -> Button:
+	var card: Button = UiKit.button("", func() -> void: _toggle(_choice["traits"], id, Rules.TRAIT_MAX))
+	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	card.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	card.custom_minimum_size = Vector2(200, 196)
+	_explain(card, note, "%s: %s" % [data["name"], data["text"]], TRAIT_HINT)
+	var column: VBoxContainer = UiKit.column(2)
+	column.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 6)
+	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	card.add_child(column)
+	var picture: TraitPicture = TraitPicture.create(id, Vector2(0, 88))
+	picture.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	column.add_child(picture)
+	var name: Label = UiKit.wrapped(str(data["name"]), 19, UiKit.AMBER)
+	name.add_theme_font_override("font", UiKit.head_font())
+	name.add_theme_constant_override("line_spacing", -2)
+	column.add_child(name)
+	for line: Dictionary in Rules.effect_lines(data["effects"]):
+		column.add_child(UiKit.label(str(line["text"]), 19, ItemFacts.BETTER if line["good"] else ItemFacts.WORSE))
+	for part: Node in column.get_children():
+		(part as Control).mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_watchers.append(func() -> void:
 		var chosen: bool = id in _choice["traits"]
-		column.add_child(UiKit.screen_button("%s %s: %s" % ["[x]" if chosen else "[ ]", catalog[id]["name"], catalog[id]["text"]], func() -> void: _toggle(_choice["traits"], id, Rules.TRAIT_MAX), Color.WHITE if chosen else UiKit.GREEN, 19))
+		UiKit.light_up(card, chosen)
+		card.disabled = not chosen and (_choice["traits"] as Array).size() >= Rules.TRAIT_MAX
+		column.modulate = Color(1, 1, 1, 0.45) if card.disabled else Color.WHITE)
+	return card
