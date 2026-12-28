@@ -147,10 +147,15 @@ static func has_pockets(unit: Unit) -> bool:
 	return not unit.is_machine and not unit.is_mute
 
 
+## What the hero brings along before anybody looks. Shown as a value of its own.
+static func pocket_base(state: GameState) -> int:
+	return 25 + state.skill("locks") + state.bonus("pocket")
+
+
 ## Heavy and precious things are missed at once, and so is a hand in broad daylight.
 static func pocket_chance(state: GameState, unit: Unit, item: String, sneaking: bool, onlookers: int) -> int:
 	var data: Dictionary = Content.item(item)
-	var chance: int = 25 + state.skill("locks") - 3 * unit.perception + state.bonus("pocket")
+	var chance: int = pocket_base(state) - 3 * unit.perception
 	chance -= floori(int(data.get("value", 0)) / 4.0) + floori(int(data.get("grams", 0)) / 100.0) + 15 * onlookers
 	return clampi(chance + (15 if sneaking else 0), 3, 95)
 

@@ -149,6 +149,23 @@ func evasion() -> int:
 	return attribute("agility") + bonus("evasion") + int(armor().get("evasion", 0))
 
 
+## Armor and thick skin together. Kind is "block" or "absorb".
+func protection(kind: String) -> int:
+	return int(armor().get(kind, 0)) + bonus(kind)
+
+
+func sequence() -> int:
+	return Rules.sequence(attribute("perception")) + bonus("sequence")
+
+
+func reload_cost() -> int:
+	return maxi(1, Rules.RELOAD_COST - bonus("fast_reload"))
+
+
+func points_per_level() -> int:
+	return Rules.points_per_level(attribute("intellect")) + bonus("points")
+
+
 func armor() -> Dictionary:
 	return Content.item(str(hero.get("armor", "")))
 
@@ -194,7 +211,7 @@ func gain_xp(amount: int) -> bool:
 	hero["xp"] = int(hero["xp"]) + amount
 	var after: int = level()
 	for reached: int in range(before + 1, after + 1):
-		hero["points"] = int(hero["points"]) + Rules.points_per_level(attribute("intellect")) + bonus("points")
+		hero["points"] = int(hero["points"]) + points_per_level()
 		hero["hp"] = int(hero["hp"]) + 5
 		if reached % Rules.LEVELS_PER_PERK == 0:
 			hero["perk_picks"] = int(hero["perk_picks"]) + 1
@@ -228,18 +245,15 @@ func update_hero_unit(unit: Unit) -> void:
 	unit.hp = int(hero["hp"])
 	unit.max_ap = max_ap()
 	unit.perception = attribute("perception")
-	unit.sequence = Rules.sequence(unit.perception) + bonus("sequence")
+	unit.sequence = sequence()
 	unit.evasion = evasion()
 	unit.luck = attribute("luck")
 	unit.crit_bonus = bonus("crit")
 	unit.medicine = skill("medicine")
 	unit.guns = skill("guns")
 	unit.melee = skill("melee")
-	unit.armor = {
-		"block": int(armor().get("block", 0)) + bonus("block"),
-		"absorb": int(armor().get("absorb", 0)) + bonus("absorb"),
-	}
-	unit.reload_cost = maxi(1, Rules.RELOAD_COST - bonus("fast_reload"))
+	unit.armor = {"block": protection("block"), "absorb": protection("absorb")}
+	unit.reload_cost = reload_cost()
 	unit.equip(str(hero["weapon"]) if str(hero["weapon"]) != "" else "fists")
 	unit.loaded = int(hero["loaded"].get(unit.weapon_id, 0))
 	unit.arms_crippled = "arms" in injuries

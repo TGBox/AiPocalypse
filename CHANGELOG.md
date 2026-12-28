@@ -1,8 +1,13 @@
 # Changelog
 
+## SemVer v0.211.0
+
+- 2026-12-28 (ebc582e): feat(skills): add a sheet with every value a perk can change
+
 ## SemVer v0.210.1
 
-- 2026-12-28 (4850e16): fix(world): keep the action menu on people who walk on, translate the paid fine
+- 2026-12-28 (77be39d): Merge pull request #14 from TGBox/feature/folgen
+- 2026-12-28 (1a1c375): fix(world): keep the action menu on people who walk on, translate the paid fine
 
 ## SemVer v0.210.0
 
