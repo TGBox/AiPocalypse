@@ -5,6 +5,8 @@ extends SubViewportContainer
 ## It only reads the simulation and never changes it.
 
 const PIXEL_SIZE: int = 2
+## Things this far outside the picture still move, so that tall ones do not stand still at its edge.
+const SIGHT_MARGIN: float = 110.0
 const FADE_ALPHA: float = 0.28
 const MAX_STAINS: int = 80
 const NIGHT: Color = Color(0.34, 0.42, 0.72)
@@ -300,6 +302,8 @@ func pick(screen: Vector2) -> Vector2i:
 func _process(delta: float) -> void:
 	if map == null:
 		return
+	var seen: Vector2 = size / PIXEL_SIZE
+	Prop.sight = Rect2(_camera.get_screen_center_position() - seen / 2.0, seen).grow(SIGHT_MARGIN)
 	_shake = maxf(0.0, _shake - delta * 18.0)
 	_camera.offset = Vector2(randf_range(-_shake, _shake), randf_range(-_shake, _shake)).round()
 	_marks.queue_redraw()

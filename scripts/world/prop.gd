@@ -30,6 +30,8 @@ const LIGHTS: Dictionary = {
 }
 
 static var windows_lit: bool = false
+## Part of the map in the picture, with some room around it. Nothing outside needs to move.
+static var sight: Rect2 = Rect2()
 ## Walls show only their foundations.
 static var flat: bool = false
 
@@ -49,8 +51,13 @@ static func create(prop_kind: String, at: Vector2i, on_map: HexMap, data: Dictio
 	prop.map = on_map
 	prop.object = data
 	prop.position = HexGrid.to_pixel(Vector2(at))
-	prop.set_process(prop_kind in ANIMATED)
+	prop._tick = Painter.noise(at, 77) * 0.15 # Otherwise all of them would be drawn in the same frame.
 	return prop
+
+
+## Godot switches the processing on when the node enters the tree, so it can only be switched off here.
+func _ready() -> void:
+	set_process(kind in ANIMATED)
 
 
 func is_tall() -> bool:
@@ -70,7 +77,7 @@ func gives_way() -> bool:
 func _process(delta: float) -> void:
 	_time += delta
 	_tick += delta
-	if _tick > 0.15:
+	if _tick > 0.15 and sight.has_point(position):
 		_tick = 0.0
 		queue_redraw()
 

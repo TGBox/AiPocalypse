@@ -40,7 +40,8 @@ func _process(delta: float) -> void:
 	if not unit.alive() and fallen < 1.0:
 		fallen = minf(1.0, fallen + delta * (1.6 if torn else 3.0))
 		_update_depth()
-	queue_redraw()
+	if Prop.sight.has_point(position) or not get_viewport() is SubViewport:
+		queue_redraw()
 
 
 func _update_depth() -> void:

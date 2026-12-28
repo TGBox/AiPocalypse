@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.182.2
+
+- 2026-12-28 (b230beb): perf(world): Nur bewegte und sichtbare Dinge neu zeichnen
+
 ## SemVer v0.182.1
 
-- 2026-12-28 (0ce2c6f): perf(world): Boden als ein einziges Netz zeichnen
+- 2026-12-28 (dc2f2c5): perf(world): Boden als ein einziges Netz zeichnen
 
 ## SemVer v0.182.0
 
