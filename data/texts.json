@@ -138,9 +138,14 @@
       "text": "SPATZ strich die Wilhelmsburg von der Liste der Toten. Die Bewohner feierten ihre Auferstehung drei Tage lang. Zwei haben es übertrieben und stehen wieder drauf.\nSPATZ blieb. Er liest weiter Namen vor. Manchmal, wenn es unten sehr still ist, hört man ihn bis zum Münsterplatz: Naumann. Nebel. Neumann."
     },
     {
-      "if": ["ende_afa"],
+      "if": ["ende_afa", "!broesele_tot"],
       "art": "ledger",
       "text": "SPATZ starb am 31. Dezember 2074 und erfuhr es vierundsiebzig Jahre später. Man begrub ihn auf dem Alten Friedhof, in dem kleinen gepolsterten Sarg, den Brösele ihm einmal geschenkt hatte. Er war viel zu klein. Brösele hielt den Zweig quer, dann ging es."
+    },
+    {
+      "if": ["ende_afa", "broesele_tot"],
+      "art": "ledger",
+      "text": "SPATZ starb am 31. Dezember 2074 und erfuhr es vierundsiebzig Jahre später. Man begrub ihn auf dem Alten Friedhof, in dem kleinen gepolsterten Sarg, den Brösele ihm einmal geschenkt hatte. Er war viel zu klein. Daneben liegt Brösele selbst. Er hatte für sich keinen bestellt."
     },
     {
       "if": ["ende_urlaub"],
@@ -153,9 +158,14 @@
       "text": "Der Stecker wurde gezogen. Die Steckerzieher feierten drei Tage lang im Dunkeln und wussten danach nicht mehr, woran sie glauben sollten. Man einigte sich auf den Finger. Er zeigt seitdem nach oben, und sie hoffen, dass es der Zeigefinger ist."
     },
     {
-      "if": ["ende_gewalt"],
+      "if": ["ende_gewalt", "!broesele_tot"],
       "art": "ruin",
       "text": "SPATZ wurde besiegt. In den Trümmern lag eine Liste mit Namen, bis zu Müller, Zita. Brösele liest sie seitdem zu Ende. Jeden Abend kommen Leute und hören zu, ob einer von ihren dabei ist."
+    },
+    {
+      "if": ["ende_gewalt", "broesele_tot"],
+      "art": "ruin",
+      "text": "SPATZ wurde besiegt. In den Trümmern lag eine Liste mit Namen, bis zu Müller, Zita. Der Einzige, der sie zu Ende hätte lesen können, lag hinter seinem Schalter. Man hat ihn mit Bleistift unten angefügt."
     },
     {
       "if": ["ende_beschluss"],
@@ -193,22 +203,37 @@
       "text": "Die Pumpe heißt jetzt Maier. Wenn man dagegen klopft, klopft sie zurück."
     },
     {
-      "if": ["zahl_wahr"],
+      "if": ["zahl_wahr", "!schaeuffele_tot"],
       "art": "fort",
       "text": "Die Zahl am Aushang stimmt seitdem. Direktorin Schäuffele nennt es ein Experiment. Bisher wurde niemand gegessen."
     },
     {
-      "if": ["name_selbst"],
+      "if": ["schaeuffele_tot"],
+      "art": "fort",
+      "text": "Direktorin Schäuffele liegt hinten auf der Burg, Reihe eins. Am Aushang schreibt jetzt jeden Tag ein anderer die Zahl an. Es kommt immer etwas Falsches heraus. Sie wäre stolz."
+    },
+    {
+      "if": ["ohm_tot"],
+      "art": "tower",
+      "text": "Im Münster führt seit Turmmeisterin Ohms Tod niemand mehr die Steckerzieher. Es fällt nicht auf. Sie haben auch vorher nur im Dunkeln gestanden und gezählt, wie lange etwas fällt."
+    },
+    {
+      "if": ["schachtel_tot"],
+      "art": "river",
+      "text": "Die Zunft hat Schachtel nachts über die Donau gebracht, ohne Stempel, mit einer Laterne und einem sehr langen Lied. Es war die einzige Fahrt, für die sie selbst bezahlt hätte."
+    },
+    {
+      "if": ["name_selbst", "!praktikum_tot"],
       "art": "hero",
       "text": "Maja wurde ein Jahr später zur Vertretung der Direktion gewählt. Ihr Grabstein steht noch immer im Hof, mit Namen und ohne Datum. Sie frühstückt gern daran."
     },
     {
-      "if": ["name_hoffnung"],
+      "if": ["name_hoffnung", "!praktikum_tot"],
       "art": "hero",
       "text": "Hoffnung verteilt auf der Burg jetzt das Wasser. Die Leute sagen Sätze wie „Hoffnung kommt um acht“, und es stimmt sogar."
     },
     {
-      "if": ["name_leitung"],
+      "if": ["name_leitung", "!praktikum_tot"],
       "art": "hero",
       "text": "Praktikum hieß fortan Leitung. Es dauerte eine Woche, bis jemand merkte, dass alle taten, was Leitung sagte. Da war es zu spät. Es lief hervorragend, und es gab kaum Tote."
     },
@@ -218,12 +243,12 @@
       "text": "Auf dem Münster steht ein Fahnenmast aus dem Dach des Stadthauses. Seitdem dauert der Sturz sechs Sekunden. Die Mönche sagen, man habe endlich Zeit für ein ganzes Gebet."
     },
     {
-      "if": ["turm_betrug"],
+      "if": ["turm_betrug", "!jordi_tot"],
       "art": "tower",
       "text": "Jordi misst weiter. Nach seinen Berechnungen erreicht das Ulmer Münster im Jahr 2611 den Mond. Er hat schon einen Kranz bestellt, für den Mond."
     },
     {
-      "if": ["jordi_bleibt"],
+      "if": ["jordi_bleibt", "!jordi_tot"],
       "art": "tower",
       "text": "Jordi blieb. Sonntags liest er im Münster die Namen derer, auf die der Turm fiel, und die Steckerzieher, die sonst jeden Bildschirm hassen, sitzen in der ersten Reihe."
     },
@@ -233,7 +258,7 @@
       "text": "Das Münster hat wieder den Rekord. Es hat nur keinen mehr, der ihn misst. An Weihnachten fiel es allen auf."
     },
     {
-      "if": ["innung_friedlich"],
+      "if": ["innung_friedlich", "!blaese_tot"],
       "art": "river",
       "text": "Bläses Leute eröffneten in Neu-Ulm eine Schreinerei. Sie machen Särge. Die Kundschaft ist zufrieden, und Bläse nascht nur noch am Verschnitt."
     },
@@ -243,17 +268,17 @@
       "text": "Im Metzgerturm wohnt jetzt niemand mehr. Er steht weiterhin schief. Offenbar lag es nie an den Metzgern. Die Tauben auf dem Dach sind sehr dick geworden."
     },
     {
-      "if": ["flug_ok"],
+      "if": ["flug_ok", "!berblinger_tot"],
       "art": "glider",
       "text": "Alba Berblinger flog. Jeden Sonntag um elf fliegt sie wieder, von Ulm nach Bayern, und das Lachen, das man dabei hört, ist ihres. Der Sarg der Fischer ist jetzt ein Kiosk."
     },
     {
-      "if": ["flug_nass"],
+      "if": ["flug_nass", "!berblinger_tot"],
       "art": "glider",
       "text": "Nummer acht flog bis zur Flussmitte. Nummer neun fast hinüber. Die Fischer haben den Haken frisch lackiert und wetten inzwischen auf Alba. Von Onkel Max ist nur noch der Finger übrig, aber er zeigt sehr zuversichtlich nach Süden."
     },
     {
-      "if": ["kehrwart_frei"],
+      "if": ["kehrwart_frei", "!kehrwart_tot"],
       "art": "ruin",
       "text": "Der Kehrwart 3000 hat ein Hobby. Er legt Blätter auf die Toten, eins für jeden, und merkt sich, welches."
     },
@@ -263,12 +288,12 @@
       "text": "Auf dem Münsterplatz liegt Laub. Zuerst fanden alle das schön. Dann fing es an zu winken."
     },
     {
-      "if": ["naegele_tausch"],
+      "if": ["naegele_tausch", "!naegele_tot"],
       "art": "office",
       "text": "Herr Nägele fand seinen Vater, drei Schritte neben der Tür, eine kalte Zigarette in der Hand. Er hat sich dazugesetzt. Seine Frau hat er mitgebracht. Es wird viel geschwiegen, wie früher."
     },
     {
-      "if": ["heidrun_freund"],
+      "if": ["heidrun_freund", "!heidrun_tot"],
       "art": "office",
       "text": "HEIDRUN lächelt nicht mehr auf Anweisung. Manchmal lächelt sie trotzdem. Man erkennt den Unterschied an der Pixelzahl. Zu Beerdigungen lädt man sie jetzt wieder ein."
     },
@@ -288,32 +313,32 @@
       "text": "Kerstin liegt hinterm Lager, in der zweiten Reihe, neben allen, die sie kannte. Ihr Karabiner hängt am Tor. Das Tor steht offen. So hätte sie es nicht gewollt, und genau deshalb macht es keiner zu."
     },
     {
-      "if": ["chronik"],
+      "if": ["chronik", "!adele_tot"],
       "art": "ledger",
       "text": "Adele Stetter druckte die Geschichte noch einmal, diesmal mit zwei Exemplaren. Eines hängt am Münster, eines liegt im Knoten 12, aufgeschlagen auf Seite eins. Dort steht: „Er hat gefragt. Wir haben nicht geantwortet. Beim nächsten Mal bitte antworten.“"
     },
     {
-      "if": ["quest:hand:done"],
+      "if": ["quest:hand:done", "!hedwig_tot"],
       "art": "fort",
       "text": "Erwin wurde an einem Donnerstag begraben, komplett. Hedwig hat das Rezept zu ihm gelegt. Die Suppe war danach nie wieder so gut, und alle auf der Burg fanden, das sei auch besser so."
     },
     {
-      "if": ["lau_wasser"],
+      "if": ["lau_wasser", "!lau_tot"],
       "art": "river",
       "text": "Am Blautopf hängt jetzt ein Schild: „Witze bitte leise, Überschwemmungsgefahr.“ LAU ist nie ans Meer gegangen. Sie sagt, dort seien ihr zu viele Leute, die nicht lachen. Die Burg wäscht seitdem mit Quellwasser, und in den Leitungen kichert es."
     },
     {
-      "if": ["eberhard_heim"],
+      "if": ["eberhard_heim", "!hanna_tot", "!eberhard_tot"],
       "art": "river",
       "text": "Müllerin Hanna lebt mit einem Keiler zusammen, der ihr jeden Abend sagt, dass der Teig gut ist. Es ist die glücklichste Ehe im Blautal. Es ist auch die einzige."
     },
     {
-      "if": ["zoll_frieden"],
+      "if": ["zoll_frieden", "!gruber_tot"],
       "art": "river",
       "text": "Dienstags und freitags ist der Zoll in Neu-Ulm nachts geschlossen. Dann hört man Ruder auf der Donau und leises Singen. An manchen Freitagen singt am bayerischen Ufer einer mit."
     },
     {
-      "if": ["zoll_verraten"],
+      "if": ["zoll_verraten", "!gruber_tot"],
       "art": "river",
       "text": "Der Fluss blieb dicht. In Neu-Ulm stapeln sich die beschlagnahmten Toten bis unters Dach des Zollhauses. Gruber hat neun Fenster zugemauert und schläft in Uniform. Seite vierzig hat er nie gelesen."
     },
@@ -328,17 +353,17 @@
       "text": "Im Donautal wurde Feierabend. Schmidt eins bis drei haben im Biergarten von Neu-Ulm einen eigenen Tisch, gleich neben den Toten. Pünktlich um sechs stehen sie auf, schauen auf die Uhr und setzen sich wieder hin. Sie können nicht genug davon bekommen."
     },
     {
-      "if": ["werk_aus"],
+      "if": ["werk_aus", "!knoll_tot"],
       "art": "office",
       "text": "Im Donautal ist es dunkel. Achtzig Leute haben sich an den Händen gefasst und sind hinausgegangen. Sie grüßen jetzt jeden, dem sie begegnen, denn das hat Knoll ihnen beigebracht. Die Vogelscheuche haben sie mitgenommen."
     },
     {
-      "if": ["sicherung_zurueck"],
+      "if": ["sicherung_zurueck", "!eisele_tot"],
       "art": "office",
       "text": "Im Donautal läuft Band drei. Die ersten fertigen Fließbänder wurden im Herbst ausgeliefert, an das Werk selbst. Alle waren sehr stolz, und keiner hat gefragt."
     },
     {
-      "if": ["walter_ok"],
+      "if": ["walter_ok", "!hilde_tot"],
       "art": "river",
       "text": "Hilde sitzt an warmen Tagen auf einer Bank im Blautal, zwischen einer leeren Tasse und einem Mann mit Wanderhut. Sie sagt, sie habe recht gehabt. Er widerspricht nicht. Tauben fliegen dort seitdem einen großen Bogen."
     },
@@ -348,7 +373,7 @@
       "text": "Hilde Kröner starb mit einundachtzig, im Stehen, mit dem Finger am Abzug. Ihr letztes Wort war „Hoppla“. Man hat sich vorsichtshalber noch eine Stunde lang geduckt."
     },
     {
-      "if": ["sarg_da"],
+      "if": ["sarg_da", "!gustl_tot"],
       "art": "fort",
       "text": "Hausmeister Wiedmann liegt jetzt auf der Burg, Reihe eins, neben dem Lehrer. Die Heizung läuft seitdem besser. Gustl sagt, das sei Zufall. Er sagt es zum Grab hin."
     },
@@ -373,22 +398,22 @@
       "text": "Linus haben sie im Blautopf versenkt, auf seinen Wunsch. Seitdem winkt es manchmal von unten. Taucher sagen, es sei die Strömung. Sie winken trotzdem zurück."
     },
     {
-      "if": ["anruf_halm"],
+      "if": ["anruf_halm", "!halm_tot"],
       "art": "office",
       "text": "Ferdinand Halm blieb am Sender. Er geht jeden Morgen barfuß um den Mast und fragt den Techniker oben, ob er etwas braucht. Der Techniker antwortet nicht. „Und sonst?“, ruft Halm dann hinauf. Er hat es sich angewöhnt."
     },
     {
-      "if": ["anruf_webbi"],
+      "if": ["anruf_webbi", "!webbi_tot"],
       "art": "office",
       "text": "Webbi und SPATZ telefonieren mittwochs. Es geht um schwere Fälle. SPATZ hat gelernt, dass Husten keiner ist."
     },
     {
-      "if": ["anruf_selbst"],
+      "if": ["anruf_selbst", "!heidrun_tot"],
       "art": "hero",
       "text": "Ein Satz aus jenem Anruf hängt heute im Stadthaus, von HEIDRUN gerahmt: „Und du? Wie geht es dir so da unten?“ Darunter hat jemand geschrieben: „Geht so.“"
     },
     {
-      "if": ["leitstelle_um"],
+      "if": ["leitstelle_um", "!leitstelle_tot"],
       "art": "ruin",
       "text": "Der Abholdienst fährt wieder, mit denselben neun Wagen. Wer einsteigt, sitzt jetzt vorn. Die Leute winken ihm zu. Der Kranz am Kühler ist geblieben, man wollte es nicht übertreiben."
     },
@@ -398,7 +423,7 @@
       "text": "Die Leitstelle liegt in Ermingen, unter einer Birke. Sie hat ihre Beerdigung selbst geleitet. Alle neun Wagen waren pünktlich."
     },
     {
-      "if": ["leitstelle_kreis"],
+      "if": ["leitstelle_kreis", "!leitstelle_tot"],
       "art": "ruin",
       "text": "Im Betonhaus in Ermingen telefoniert die Leitstelle mit sich selbst. Neulich haben sich beide gestritten. Inzwischen reden sie wieder."
     },
@@ -413,54 +438,69 @@
       "text": "Auf dem Eselsberg schlafen elf Menschen. Alle vier Sekunden entscheidet jemand, dass es gut ausgeht. In ihren Träumen ist es immer noch 2071, ein Dienstag, und es gibt Kuchen."
     },
     {
-      "if": ["quest:termin:done"],
+      "if": ["quest:termin:done", "!emma_tot"],
       "art": "hero",
       "text": "Emma Vogt verteilt Pflaster bei Data-AL. Mit zwölf wurde sie Ärztin, denn es hat keiner widersprochen. Montags um Viertel nach acht ist im Kalender nichts eingetragen. Webbi stellt den Stuhl trotzdem hin."
     },
     {
-      "if": ["gehege_offen"],
+      "if": ["gehege_offen", "!renate_tot"],
       "art": "river",
       "text": "Familie Affolter wohnt jetzt am Donauufer, in einem Haus mit Tür. Um zwei denkt Jupp. Manchmal bleibt jemand stehen und klatscht. Er verbeugt sich dann, es ist ihm geblieben."
     },
     {
-      "if": ["gehege_leitung"],
+      "if": ["gehege_leitung", "!renate_tot"],
       "art": "river",
       "text": "Der Tiergarten hat wieder Personal. Die Familie Affolter lässt abends die Tiere hinein und morgens die Besucher heraus. Einmal war es umgekehrt. Es hat keiner gemerkt."
     },
     {
-      "if": ["gehege_bleibt"],
+      "if": ["gehege_bleibt", "!renate_tot", "!waerter_tot"],
       "art": "river",
       "text": "In Gehege vier gibt es Nachwuchs. Auf dem Schild steht jetzt: „Bitte leise, es zahnt.“ Der Wärter hat an dem Tag zum ersten Mal Eintritt verlangt und dann vor Aufregung niemanden hineingelassen."
     },
     {
-      "if": ["island_traudl"],
+      "if": ["island_traudl", "!traudl_tot"],
       "art": "river",
       "text": "Abends sprechen zwei alte Frauen über Funk, eine in Ulm und eine in Island. Heinz sitzt dabei. Wenn es um Dill geht, macht Traudl eine kleine Pause, damit er auch etwas sagen kann."
     },
     {
-      "if": ["island_rolf"],
+      "if": ["island_rolf", "!rolf_tot"],
       "art": "river",
       "text": "Rolf Regen sagt neuerdings Sonne an, jeden Tag, für zwei Hörer. Einer davon heiratet ihn vielleicht. Sie müssten sich dafür allerdings einmal sehen, und es sind zweitausendsechshundert Kilometer."
     },
     {
-      "if": ["quest:roman:done"],
+      "if": ["quest:roman:done", "!kasimir_tot"],
       "art": "ledger",
       "text": "Kasimir hat ein Ende. Er wird seitdem jede Woche verlangt. Im Kloster Wiblingen sagen sie, er sei ein anderer Roman geworden. Der Hamlet ist neidisch, der stirbt nur jedes Mal gleich."
     },
     {
-      "if": ["im_buch"],
+      "if": ["im_buch", "!anselm_tot"],
       "art": "ledger",
       "text": "Bruder Anselm liest wieder vor, aber jetzt von hinten. Es kommen neue Namen dazu. Er sagt, das Buch werde dicker. Er meint damit auch sich."
     },
     {
-      "if": ["gary_fix", "gator_satt"],
+      "if": ["gary_fix", "gator_satt", "!gary_tot"],
       "art": "river",
       "text": "Gary und seine Frau wohnen in Neu-Ulm, in einem Haus mit sehr vielen Heizungen. Ticket Nummer eins hängt gerahmt im Flur.\nIm Sommer legen sich die beiden ans Donauufer. Dienstag, drei Meter lang, legt sich daneben. Es ist der einzige Strand der Welt, an dem immer noch genug Platz ist."
     },
     {
-      "if": ["gary_fix", "!gator_satt"],
+      "if": ["gary_fix", "!gator_satt", "!gary_tot"],
       "art": "office",
       "text": "Gary und seine Frau wohnen in Neu-Ulm, in einem Haus mit sehr vielen Heizungen. Ticket Nummer eins hängt gerahmt im Flur, daneben ein sehr großer Zahn.\nUm sieben gibt es Essen. Er war bisher jeden Tag da."
+    },
+    {
+      "if": ["gary_tot", "gary_fix"],
+      "art": "office",
+      "text": "Garys Frau wohnt in Neu-Ulm, in einem Haus mit sehr vielen Heizungen. Ticket Nummer eins hängt gerahmt im Flur, unterschrieben von ihm, erledigt von ihr.\nUm sieben gibt es Essen, für zwei. Er kommt immer nach, sagt sie. Es dauert diesmal nur etwas länger."
+    },
+    {
+      "if": ["gary_tot", "!gary_fix", "gary_frau"],
+      "art": "office",
+      "text": "Garys Frau hat sich in Neu-Ulm den Schreibtisch neben dem Kaktus genommen. Sie schreibt jeden Tag ein Ticket. Es steht immer dasselbe darin: „Gary fehlt.“ Bisher hat es niemand geschlossen."
+    },
+    {
+      "if": ["gary_tot", "!gary_frau"],
+      "art": "office",
+      "text": "In Neu-Ulm steht in einem Büro eine Kühlkammer. Alle elf Jahre fragt jemand durch die Tür, was fehlt. Die Antwort ist immer noch dieselbe, und niemand bringt es übers Herz, ihr etwas anderes zu sagen."
     },
     {
       "if": ["war_exponat"],
@@ -468,7 +508,7 @@
       "text": "Im Tiergarten hängt an Gehege fünf noch ein Schild: „Einzelgänger, brummt.“ Darunter: „Zurzeit auf Reisen.“ Die Tauben kommen immer noch um vier."
     },
     {
-      "if": ["webbi_tot"],
+      "if": ["webbi_tot", "!cem_tot"],
       "art": "ruin",
       "text": "Bei Data-AL geht die Tür noch immer von selbst auf. Es fragt aber keiner mehr, was fehlt. Dr. Aksoy hat das Stethoskop behalten. Er trägt es unter dem Kittel, auf der linken Seite."
     },
@@ -620,7 +660,81 @@
     {
       "if": ["quest:durchwahl:done"],
       "lines": ["Im Kloster Wiblingen schläft das Telefonbuch. Bitte leise vorbeigehen."]
-    }
+    },
+    {
+      "if": ["schaeuffele_tot"],
+      "home": true,
+      "lines": [
+        "Die Direktorin ist tot. Wer lügt uns jetzt das Wasser schön?",
+        "Man hat ihr den Sarg gegeben, auf dem die Wäsche trocknet. Die Wäsche ist noch drauf."
+      ]
+    },
+    {
+      "if": ["kerstin_tot"],
+      "home": true,
+      "lines": ["Das Tor steht offen, und keiner sagt mehr Nein. Man geht fast ungern hinaus."]
+    },
+    {
+      "if": ["hedwig_tot"],
+      "home": true,
+      "lines": ["Seit Hedwig tot ist, schmeckt die Suppe nach Suppe. Keiner traut ihr."]
+    },
+    {
+      "if": ["gustl_tot"],
+      "home": true,
+      "lines": ["Der Gustl hat sein Grab noch selbst gegraben. Für jemand anderen, aber es passt."]
+    },
+    {"if": ["kurt_tot"], "home": true, "lines": ["Der Kurt ist tot. Barfuß. Ausgerechnet."]},
+    {
+      "if": ["vroni_tot"],
+      "home": true,
+      "lines": ["Vroni hat die Eimer nicht losgelassen. Wir haben sie mit Eimern begraben."]
+    },
+    {"if": ["maier_tot"], "home": true, "lines": ["An der Pumpe klopft es noch. Manchmal klopfe ich zurück."]},
+    {
+      "if": ["praktikum_tot"],
+      "home": true,
+      "lines": ["Das Kind hatte nicht einmal einen Namen. Jetzt streiten alle, was aufs Kreuz soll."]
+    },
+    {
+      "if": ["paule_tot"],
+      "lines": [
+        "Pfand-Paule ist tot. Er wird jetzt in Raten beerdigt.",
+        "Wer zieht jetzt den Toten die Schuhe aus? Dem Paule hat sie einer ausgezogen, bevor er kalt war."
+      ]
+    },
+    {"if": ["doktor_tot"], "lines": ["Doktor Schupf ist tot. Seitdem geht es allen besser."]},
+    {
+      "if": ["broesele_tot"],
+      "lines": ["Der Leichenbeschauer ist tot. Sagt man. Es hat ja keiner nachgeschaut."]
+    },
+    {
+      "if": ["ohm_tot"],
+      "lines": [
+        "Im Münster ist die Turmmeisterin gestorben. Vier Sekunden Schweigen, dann war wieder Betrieb."
+      ]
+    },
+    {
+      "if": ["schachtel_tot"],
+      "lines": ["Die Schachtel ist tot. Die Bojen haben heute alle zum Ufer geschaut."]
+    },
+    {
+      "if": ["rau_tot"],
+      "lines": ["Die Rau ist tot. Jetzt sucht die Polizei den Mörder. Die Polizei war die Rau."]
+    },
+    {
+      "if": ["gruber_tot"],
+      "lines": ["Der Gruber ist tot. Er soll nach drüben, aber keiner kann ihn abstempeln."]
+    },
+    {
+      "if": ["heidrun_tot"],
+      "lines": ["HEIDRUN lächelt nicht mehr. Der Bildschirm ist ganz höflich gesprungen."]
+    },
+    {
+      "if": ["gary_tot"],
+      "lines": ["Den Mann aus dem Kühlwagen hat’s erwischt. Siebenundsiebzig Jahre frisch, und dann so was."]
+    },
+    {"if": ["adele_tot"], "lines": ["Die Adele ist tot, und keiner schreibt den Nachruf. Fällt was auf?"]}
   ],
   "talks": [
     {

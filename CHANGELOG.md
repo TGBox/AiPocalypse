@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.208.0
+
+- 2026-12-28 (bcf0007): feat(story): add rumours and endings about the people who died
+
 ## SemVer v0.207.0
 
-- 2026-12-28 (9056469): feat(dialogs): let conversations take the dead into account, Gary's wife included
+- 2026-12-28 (afc4c51): feat(dialogs): let conversations take the dead into account, Gary's wife included
 
 ## SemVer v0.206.0
 
