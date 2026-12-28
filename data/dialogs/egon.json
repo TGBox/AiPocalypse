@@ -1,5 +1,9 @@
 {
-  "_start": [{"if": ["flug_ok"], "to": "verloren"}, {"if": ["flug_nass"], "to": "gewonnen"}, {"if": [], "to": "start"}],
+  "_start": [
+    {"if": ["flug_ok"], "to": "verloren"},
+    {"if": ["flug_nass"], "to": "gewonnen"},
+    {"if": [], "to": "start"}
+  ],
   "start": {
     "text": "Ein Mann mit Bleistift hinter jedem Ohr führt ein dickes Buch. „Egon Rapp, Wetten aller Art. Wann stürzt sie ab, wie weit kommt sie, wer findet welchen Teil. Seit 1811 im Familienbesitz.“",
     "options": [

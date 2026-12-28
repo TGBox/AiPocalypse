@@ -28,7 +28,10 @@
   "geschieden": {"text": "„Er schnarcht.“", "options": [{"text": "Verstehe."}]},
   "rueben": {
     "text": "„Reihe sieben, Familie Hägele. Kräftige Leute, das schmeckt man.“ Sie hält dir eine hin. Sie hat ungefähr ein Gesicht. „Die da schaut wie der Opa. Die verkaufe ich nicht.“",
-    "options": [{"text": "Du warst mit Pfand-Paule verheiratet?", "to": "paule"}, {"text": "Ich überlege es mir."}]
+    "options": [
+      {"text": "Du warst mit Pfand-Paule verheiratet?", "to": "paule"},
+      {"text": "Ich überlege es mir."}
+    ]
   },
   "hand": {
     "text": "„Eine Hand mit Ehering? Links?“ Gerda verdreht die Augen. „Die benutzt Paule als Briefbeschwerer. Er hat nie einen Brief bekommen, aber wenn, dann läge er sehr fest.“",

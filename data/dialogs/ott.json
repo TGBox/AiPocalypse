@@ -10,11 +10,17 @@
   },
   "wohin": {
     "text": "„Weg.“ Sie strahlt. „Ich bin hier geboren, auf Gleis 2. Ich war noch nie weg. Meine Mutter hat immer gesagt: Friedel, lauf nicht so weit, wir fahren gleich.“",
-    "options": [{"text": "Was ist im Koffer?", "to": "koffer"}, {"text": "Warum fährt der Zug nicht?", "to": "fahrt"}]
+    "options": [
+      {"text": "Was ist im Koffer?", "to": "koffer"},
+      {"text": "Warum fährt der Zug nicht?", "to": "fahrt"}
+    ]
   },
   "wann": {
     "text": "„Seit ich denken kann. Vorher haben andere für mich gewartet.“",
-    "options": [{"text": "Was ist im Koffer?", "to": "koffer"}, {"text": "Wohin soll es gehen?", "to": "wohin"}]
+    "options": [
+      {"text": "Was ist im Koffer?", "to": "koffer"},
+      {"text": "Wohin soll es gehen?", "to": "wohin"}
+    ]
   },
   "koffer": {
     "text": "Sie klappt ihn auf. Er ist leer. „Für das, was ich mitbringe“, sagt sie.",

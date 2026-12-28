@@ -27,7 +27,10 @@
   },
   "leben": {
     "text": "„Rathaus, da rüber. Da sitzen sie und warten auf ein Grab. Zieh eine Nummer und setz dich neben einen, der noch schwitzt.“ Er beugt sich vor. „Unter uns: Die Hälfte da drin ist längst durch. Aber sag’s denen nicht, sonst wird die Schlange kürzer, und dann gibt’s Streit.“",
-    "options": [{"text": "Merk ich mir.", "do": ["place:rathaus"]}, {"text": "Und wer hat das Sagen?", "to": "sagen"}]
+    "options": [
+      {"text": "Merk ich mir.", "do": ["place:rathaus"]},
+      {"text": "Und wer hat das Sagen?", "to": "sagen"}
+    ]
   },
   "sagen": {
     "text": "„Kommt drauf an, wen du fragst. Das Münster gehört den Steckerziehern, das Fischerviertel gehört zwei Leuten, die sich hassen, und einer davon macht Wurst. Das Stadthaus da drüben gehört SPATZ. Der Platz gehört dem Kehrwart. Und alles, was liegen bleibt, gehört mir.“",

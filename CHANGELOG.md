@@ -2,7 +2,8 @@
 
 ## SemVer v0.204.0
 
-- 2026-12-28 (f24a1d3): feat(maps): lock doors, chests and cupboards that nobody would leave open
+- 2026-12-28 (1cc1bd0): style(data): bring the content files into one format
+- 2026-12-28 (905d46c): feat(maps): lock doors, chests and cupboards that nobody would leave open
 
 ## SemVer v0.203.0
 

@@ -43,7 +43,12 @@
       {
         "text": "Sie halten gut.",
         "if": ["!kurt_sohle"],
-        "do": ["flag:kurt_sohle", "xp:30", "karma:1", "say:Kurt lächelt. Es ist etwas eingerostet, aber es passt."]
+        "do": [
+          "flag:kurt_sohle",
+          "xp:30",
+          "karma:1",
+          "say:Kurt lächelt. Es ist etwas eingerostet, aber es passt."
+        ]
       },
       {"text": "Weiter geht’s."}
     ]

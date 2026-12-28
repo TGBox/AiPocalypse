@@ -20,7 +20,10 @@
   "blaese": {
     "text": "„Den Hans? Ich habe ihn gewickelt. Er war so ein zartes Kind. Er hat geweint, wenn man eine Karotte geschält hat.“ Sie lacht nicht. „Sein Vater hat ihn gezwungen, Metzger zu werden, und dann gab es kein Vieh mehr. Er hat sich nie getraut zu sagen, dass er kein Blut sehen kann. Darum Holz. Er dachte, das tut keinem weh.“",
     "do": ["lore:blaese"],
-    "options": [{"text": "Weiß das sonst jemand?", "to": "wissen"}, {"text": "Armer Kerl.", "do": ["karma:1"]}]
+    "options": [
+      {"text": "Weiß das sonst jemand?", "to": "wissen"},
+      {"text": "Armer Kerl.", "do": ["karma:1"]}
+    ]
   },
   "wissen": {
     "text": "„Nur ich und jetzt du. Er hat Angst, dass man es merkt. Mit einem Beil in der Hand schauen die Leute nicht so auf die Augen.“",

@@ -17,7 +17,10 @@
   },
   "gesund": {
     "text": "„Das hat man meinem Bruder auch gesagt.“ Und? „Der hat sich so gefreut, dass er in den Aufzug gesprungen ist. Der Aufzug war noch oben.“",
-    "options": [{"text": "Vielleicht haben Sie einfach Glück.", "to": "glueck"}, {"text": "Schonen Sie sich."}]
+    "options": [
+      {"text": "Vielleicht haben Sie einfach Glück.", "to": "glueck"},
+      {"text": "Schonen Sie sich."}
+    ]
   },
   "glueck": {
     "text": "„Glück“, sagt Herr Wurster. Er spricht es aus wie den Namen einer Krankheit. Dann steht er auf, vorsichtig, und merkt, dass er stehen kann. „Und was nimmt man dagegen?“ Er drückt dir seinen Kaffee in die Hand. Er hat ihn vierzig Jahre lang nicht getrunken, wegen des Herzens.",

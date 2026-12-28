@@ -33,7 +33,10 @@
   },
   "tor_offen": {
     "text": "„Alles ruhig. Totenstill, würd ich sagen, aber hier hören Leute mit, die da empfindlich sind.“",
-    "options": [{"text": "Komm mit in die Stadt.", "if": ["!kerstin_tot"], "to": "mit"}, {"text": "Weitermachen."}]
+    "options": [
+      {"text": "Komm mit in die Stadt.", "if": ["!kerstin_tot"], "to": "mit"},
+      {"text": "Weitermachen."}
+    ]
   },
   "mit": {
     "text": "Sie schaut zum Tor, zum Hof und wieder zum Tor. „Ich hab dieses Tor vierzehn Jahre bewacht. Von innen. Alle, die ich gekannt hab, liegen auf dieser Seite. Zwei Reihen, hinterm Lager.“",

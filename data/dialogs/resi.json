@@ -12,7 +12,10 @@
   },
   "tot": {
     "text": "„Seit 2098. Pilzpfanne.“ Sie wischt dem Huber den Mund ab. „Ich hab’s erst nach drei Tagen gemerkt. Die haben vorher auch nicht viel gesagt. Und weißt du was? Die bestellen weiter. Ich stell es hin, und in der Früh ist es weg.“",
-    "options": [{"text": "Wer trinkt es?", "to": "trinkt"}, {"text": "Zeig mir die Karte.", "do": ["trade:biergarten"]}]
+    "options": [
+      {"text": "Wer trinkt es?", "to": "trinkt"},
+      {"text": "Zeig mir die Karte.", "do": ["trade:biergarten"]}
+    ]
   },
   "trinkt": {
     "text": "„Das ist die Frage, die in diesem Lokal keiner stellt.“ Hinter ihr rülpst jemand. Es sitzt niemand hinter ihr, der das noch könnte.",

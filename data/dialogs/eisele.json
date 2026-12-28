@@ -85,7 +85,14 @@
   },
   "feier": {
     "text": "Sie steht lange still. Dann geht sie zur Stechuhr und zieht die Folie von der Taste „Gehen“. Es macht ein Geräusch, das hier noch nie jemand gehört hat. Einer nach dem anderen stellt sich an. „Und was macht man da so?“, fragt Schmidt zwei. „Nach der Arbeit?“\n\n„Keine Ahnung“, sagt Eisele. „Mein Großvater hat einmal etwas von einem Bier erzählt.“",
-    "do": ["flag:feierabend", "quest:schicht:done", "rep:belegschaft:20", "rep:stecker:20", "karma:5", "xp:200"],
+    "do": [
+      "flag:feierabend",
+      "quest:schicht:done",
+      "rep:belegschaft:20",
+      "rep:stecker:20",
+      "karma:5",
+      "xp:200"
+    ],
     "options": [{"text": "In Neu-Ulm gibt es einen Biergarten.", "do": ["place:neu_ulm"]}]
   },
   "frei": {

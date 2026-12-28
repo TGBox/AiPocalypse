@@ -1,5 +1,9 @@
 {
-  "_start": [{"if": ["with:hilde"], "to": "dabei"}, {"if": ["hilde_kennt"], "to": "wieder"}, {"if": [], "to": "start"}],
+  "_start": [
+    {"if": ["with:hilde"], "to": "dabei"},
+    {"if": ["hilde_kennt"], "to": "wieder"},
+    {"if": [], "to": "start"}
+  ],
   "start": {
     "text": "Neben deinem Ohr pfeift etwas vorbei. Hinter dir fällt eine Taube vom Himmel. „Stillhalten!“, ruft eine alte Frau. „Hilde Kröner, einundachtzig. Ich seh nicht mehr gut. Bist du ein Mensch oder ein Busch?“",
     "do": ["flag:hilde_kennt"],

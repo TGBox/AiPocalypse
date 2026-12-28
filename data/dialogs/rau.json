@@ -29,7 +29,10 @@
   },
   "zelle": {
     "text": "„Ladendieb. Zwei Wochen hat er bekommen, dann ist die Welt untergegangen, und niemand kam zum Aufschließen.“ Sie senkt die Stimme. „Ich bringe ihm jeden Morgen Kaffee. Er hat sich noch nie beschwert. Mein angenehmster Mitarbeiter.“",
-    "options": [{"text": "Haben Sie Arbeit für mich?", "to": "arbeit"}, {"text": "Er ist ein Skelett.", "to": "skelett"}]
+    "options": [
+      {"text": "Haben Sie Arbeit für mich?", "to": "arbeit"},
+      {"text": "Er ist ein Skelett.", "to": "skelett"}
+    ]
   },
   "skelett": {
     "text": "„Das sagt sein Anwalt auch. Der liegt darunter.“",

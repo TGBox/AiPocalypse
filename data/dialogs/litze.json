@@ -11,7 +11,10 @@
   },
   "verboten": {
     "text": "„Alle! Wer einen Bildschirm besitzt, geht die Treppe hinauf und nimmt danach nicht die Treppe.“ Der Ärmel piept. Sie wird blass. „Bitte.“",
-    "options": [{"text": "Zeig mal her.", "to": "ei"}, {"text": "Ich habe nichts gehört.", "do": ["karma:1"]}]
+    "options": [
+      {"text": "Zeig mal her.", "to": "ei"},
+      {"text": "Ich habe nichts gehört.", "do": ["karma:1"]}
+    ]
   },
   "ei": {
     "text": "Sie zieht ein kleines Plastik-Ei hervor. Auf dem Bildschirm hüpfen sieben Pixel. „Das ist Benno. Er ist achtundsiebzig. Meine Uroma hat ihn gefüttert, als SPATZ alle geholt hat, und meine Oma, und meine Mutter. Er ist der einzige Computer, der noch nie jemandem etwas getan hat. Er will nur Kuchen.“",

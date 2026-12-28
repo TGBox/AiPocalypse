@@ -9,7 +9,10 @@
   },
   "donau": {
     "text": "„Da unten ertrinkt man doch!“, ruft er, ehrlich entsetzt.",
-    "options": [{"text": "Verstehe."}, {"text": "Mitpaddeln.", "do": ["time:60", "xp:40", "karma:1"], "to": "mit"}]
+    "options": [
+      {"text": "Verstehe."},
+      {"text": "Mitpaddeln.", "do": ["time:60", "xp:40", "karma:1"], "to": "mit"}
+    ]
   },
   "mit": {
     "text": "Ihr paddelt eine Stunde lang auf dem Asphalt. Ihr kommt vier Meter weit. Neben dir sitzt Opa Wieland, der ist seit 2140 dabei und seit 2143 tot. Er hat den besten Platz. Jemand spritzt euch beide nass, mit Most. Es ist der schönste Nachmittag seit Langem.",

@@ -20,7 +20,10 @@
   },
   "leben": {
     "text": "„Das hat mein Mann auch gesagt. Bis zum Schluss. Er war sehr überzeugend, und dann war er sehr kalt.“",
-    "options": [{"text": "Dann bin ich eben tot.", "to": "auftrag"}, {"text": "Ich habe einen Puls.", "to": "puls"}]
+    "options": [
+      {"text": "Dann bin ich eben tot.", "to": "auftrag"},
+      {"text": "Ich habe einen Puls.", "to": "puls"}
+    ]
   },
   "puls": {
     "text": "Sie legt zwei Finger an deinen Hals und schaut auf die Uhr. „Stimmt. Genießen Sie ihn.“ Sie wischt sich die Finger ab. „In acht bis zwanzig Tagen haben wir hier zweihundert Leute ohne. Und ich habe nur elf Särge, davon vier in Kindergröße.“",
@@ -52,7 +55,10 @@
       "place:rathaus",
       "lore:los"
     ],
-    "options": [{"text": "Wie viele Vorgänger hatte ich?", "to": "drei"}, {"text": "Ich hole unseren Totenschein."}]
+    "options": [
+      {"text": "Wie viele Vorgänger hatte ich?", "to": "drei"},
+      {"text": "Ich hole unseren Totenschein."}
+    ]
   },
   "drei": {
     "text": "„Drei. Vom ersten kam ein Brief, vom zweiten ein Schuh.“ Sie überlegt. „Der dritte war im Schuh.“",
@@ -92,7 +98,10 @@
   },
   "bescheinigt": {
     "text": "„Zweihundert.“ Sie liest die Zahl dreimal. „Zweihundert, durchgestrichen. Nicht mehr tot.“ Dann räuspert sie sich. „Sie stehen übrigens nicht dabei. Als gezählt wurde, haben wir Sie schon abgezogen. Es war als Kompliment an die Statistik gedacht.“",
-    "options": [{"text": "Ihr habt mich schon abgezogen?", "to": "formsache"}, {"text": "Ich bringe ihn zu SPATZ."}]
+    "options": [
+      {"text": "Ihr habt mich schon abgezogen?", "to": "formsache"},
+      {"text": "Ich bringe ihn zu SPATZ."}
+    ]
   },
   "formsache": {
     "text": "„Und Ihr Bett vergeben. Und Ihre Decke. Ihre Zahnbürste wollte niemand.“ Sie sieht dir nach, bis die Tür zu ist.",

@@ -56,7 +56,9 @@
   "abfahrt": {
     "text": "Er hebt die Kelle. Es ist sehr still. Dann löst jemand die Bremse, und der Zug rollt. Vier Meter weit. Frau Ott klatscht. „So schnell!“, sagt sie, lehnt sich zurück und hört auf. Sie lächelt dabei. Der ganze Wagen beneidet sie.",
     "do": ["remove:ott"],
-    "options": [{"text": "Wohin ist sie gefahren?", "do": ["item:pfandbon:35", "item:kaffee:1"], "to": "danach"}]
+    "options": [
+      {"text": "Wohin ist sie gefahren?", "do": ["item:pfandbon:35", "item:kaffee:1"], "to": "danach"}
+    ]
   },
   "danach": {
     "text": "„Der erste pünktliche Halt in der Geschichte dieses Bahnhofs“, sagt Bimmel und putzt sich die Nase mit dem Fahrplan. „Nächste Abfahrt in Kürze.“",

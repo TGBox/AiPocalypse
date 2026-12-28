@@ -17,7 +17,10 @@
   },
   "vater": {
     "text": "„Mein Papa. Er sagt mir jeden Morgen, er hätte schon getrunken.“ Sie stellt die Eimer ab. „Er hat Lippen wie ein altes Fensterbrett. Ich sage ihm jeden Morgen, dass ich ihm glaube. So sind wir halt. Wir verdursten beide aus Höflichkeit.“",
-    "options": [{"text": "Hat er dir gesagt, wie lange das Wasser reicht?", "to": "acht"}, {"text": "Ich beeile mich."}]
+    "options": [
+      {"text": "Hat er dir gesagt, wie lange das Wasser reicht?", "to": "acht"},
+      {"text": "Ich beeile mich."}
+    ]
   },
   "acht": {
     "text": "„Ich trage es, ich weiß, was es wiegt.“ Sie hebt den linken Eimer an. „Der hier war letzte Woche schwerer. Zwanzig Tage.“ Sie lacht kurz. „Reden Sie mit Papa. Laut sagt es keiner. Beim letzten Mal, als es jemand laut gesagt hat, gab es Gulasch.“",

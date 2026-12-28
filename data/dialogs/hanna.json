@@ -16,7 +16,10 @@
   },
   "teil": {
     "text": "„Zum gefressenen.“ Sie haut den Teig auf den Tisch. „Eberhard hatte einen Sprachkasten im Hals, wegen der Mühle, wegen des Staubs. Im März kam ein Keiler. Der hat ihn mit Haut, Haar und Kasten. Und jetzt redet das Vieh. Mit seiner Stimme. Es sagt alles, was er mir vierzig Jahre lang nicht gesagt hat.“",
-    "options": [{"text": "Was sagt er denn?", "to": "sagt"}, {"text": "Soll ich mich darum kümmern?", "to": "auftrag"}]
+    "options": [
+      {"text": "Was sagt er denn?", "to": "sagt"},
+      {"text": "Soll ich mich darum kümmern?", "to": "auftrag"}
+    ]
   },
   "sagt": {
     "text": "„Dass der Teig gut ist.“ Sie hört auf zu kneten. „VIERZIG JAHRE.“",
@@ -32,7 +35,10 @@
   },
   "warten": {
     "text": "„Gestern hat er am Tor gescharrt und gesagt, es tue ihm leid mit dem Hochzeitstag. Welcher, hat er nicht gesagt. Es passen alle.“",
-    "options": [{"text": "Zeigen Sie mir, was Sie haben.", "do": ["trade:muehle"]}, {"text": "Ich suche ihn."}]
+    "options": [
+      {"text": "Zeigen Sie mir, was Sie haben.", "do": ["trade:muehle"]},
+      {"text": "Ich suche ihn."}
+    ]
   },
   "heim": {
     "text": "Neben dem Mahlwerk liegt ein Keiler auf einer Decke und hat eine Schürze um. „Schatz, der Teig ist gut“, sagt er. „Friss“, sagt Hanna. Sie krault ihn hinter dem Ohr und schaut dabei streng aus dem Fenster. „Kein Wort im Dorf.“",
@@ -53,6 +59,9 @@
   },
   "danach": {
     "text": "„Setzen Sie sich, essen Sie. Es sind zwei Teller gedeckt, das ist Gewohnheit. Den einen räume ich nie ab.“",
-    "options": [{"text": "Zeigen Sie mir, was Sie haben.", "do": ["trade:muehle"]}, {"text": "Danke, ich muss weiter."}]
+    "options": [
+      {"text": "Zeigen Sie mir, was Sie haben.", "do": ["trade:muehle"]},
+      {"text": "Danke, ich muss weiter."}
+    ]
   }
 }

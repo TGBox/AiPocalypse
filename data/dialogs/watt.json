@@ -1,5 +1,9 @@
 {
-  "_start": [{"if": ["watt_joule"], "to": "danach"}, {"if": ["watt_kennt"], "to": "wieder"}, {"if": [], "to": "start"}],
+  "_start": [
+    {"if": ["watt_joule"], "to": "danach"},
+    {"if": ["watt_kennt"], "to": "wieder"},
+    {"if": [], "to": "start"}
+  ],
   "start": {
     "text": "Ein Mönch kniet neben einer Grabplatte und hält das Ohr darauf. „Bruder Watt, Krypta. Hören Sie das?“ Von unten klopft es. Dreimal kurz. „Nicht antworten.“",
     "do": ["flag:watt_kennt"],

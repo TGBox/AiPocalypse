@@ -8,7 +8,10 @@
       {"text": "Schon wieder gut."}
     ]
   },
-  "geflickt": {"text": "„So. Alles wieder dran, das meiste davon sogar von Ihnen.“", "options": [{"text": "Danke."}]},
+  "geflickt": {
+    "text": "„So. Alles wieder dran, das meiste davon sogar von Ihnen.“",
+    "options": [{"text": "Danke."}]
+  },
   "leben": {
     "text": "„Im Moment? Ja. Aber ich unterschreibe so etwas nicht mehr. Die Quote war verheerend.“ Er zeigt auf eine Wand voller Dankeskarten. Sie sind alle vom Friedhofsgärtner.",
     "options": [{"text": "Schade.", "to": "start"}]

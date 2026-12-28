@@ -13,7 +13,10 @@
   "probieren": {
     "text": "Du kaust. Du kaust weiter. Es splittert. Dann beißt du auf etwas aus Messing.\n\n„Nussig, oder?“, fragt Bläse.",
     "do": ["hurt:4"],
-    "options": [{"text": "Das ist ein Sarggriff.", "do": ["flag:saegemehl", "xp:20"], "to": "wurst"}, {"text": "Mhm."}]
+    "options": [
+      {"text": "Das ist ein Sarggriff.", "do": ["flag:saegemehl", "xp:20"], "to": "wurst"},
+      {"text": "Mhm."}
+    ]
   },
   "wurst": {
     "text": "„Fleisch!“ Er sagt es zu schnell. „Glückliches Fleisch! Es hat nichts gemerkt!“ Hinter ihm hören vier Gesellen auf zu atmen.",

@@ -9,7 +9,10 @@
   },
   "worueber": {
     "text": "„Über früher. Karl war noch dabei, als SPATZ vorgestellt wurde, hier im Saal. Es gab Sekt. Der Oberbürgermeister hat gefragt: Was kann er denn? Und die Dame von der Firma hat gesagt: Er hört Ihnen zu.“ Pfisterer schaut in die Runde der Wartenden. „Da haben alle geklatscht. Es hatte uns ja sonst keiner zugehört.“",
-    "options": [{"text": "Das ist traurig.", "to": "traurig"}, {"text": "Karl ist übrigens tot.", "to": "tot"}]
+    "options": [
+      {"text": "Das ist traurig.", "to": "traurig"},
+      {"text": "Karl ist übrigens tot.", "to": "tot"}
+    ]
   },
   "traurig": {
     "text": "„Finden Sie? Er hat wirklich gut zugehört. Siebzehntausend Ulmer haben ihm in der ersten Woche geschrieben. ‚Mir tut alles weh.‘ ‚Ich kann nicht mehr.‘ ‚Macht, dass es aufhört.‘“ Er rückt Karls Hut gerade. „Man sagt so was ja nur so.“",

@@ -6,21 +6,9 @@
     "likes": "Wer Leute rettet und die Wahrheit sagt.",
     "hates": "Wer Zivilisten erschießt oder die Burg vergisst.",
     "opinions": [
-      {
-        "on": "karma+",
-        "bond": 2,
-        "line": ""
-      },
-      {
-        "on": "karma-",
-        "bond": -6,
-        "line": "Schau mich nicht so an. Du weißt genau, was das war."
-      },
-      {
-        "on": "flag:zahl_wahr",
-        "bond": 15,
-        "line": "Acht Tage. Endlich sagt es jemand laut."
-      },
+      {"on": "karma+", "bond": 2, "line": ""},
+      {"on": "karma-", "bond": -6, "line": "Schau mich nicht so an. Du weißt genau, was das war."},
+      {"on": "flag:zahl_wahr", "bond": 15, "line": "Acht Tage. Endlich sagt es jemand laut."},
       {
         "on": "flag:lau_wasser",
         "bond": 15,
@@ -31,21 +19,9 @@
         "bond": -15,
         "line": "Die haben ihre Toten gerudert, und du hast sie verkauft. Bei uns am Tor hätte ich dich nicht reingelassen."
       },
-      {
-        "on": "flag:zoll_frieden",
-        "bond": 10,
-        "line": "Er hat eine Gießkanne. Ich muss was im Auge haben."
-      },
-      {
-        "on": "quest:rosi:done",
-        "bond": 8,
-        "line": "Eine weniger, die uns nach Gewicht verkauft."
-      },
-      {
-        "on": "flag:turm_gewalt",
-        "bond": -10,
-        "line": "Der hat nur gemessen. Gemessen!"
-      },
+      {"on": "flag:zoll_frieden", "bond": 10, "line": "Er hat eine Gießkanne. Ich muss was im Auge haben."},
+      {"on": "quest:rosi:done", "bond": 8, "line": "Eine weniger, die uns nach Gewicht verkauft."},
+      {"on": "flag:turm_gewalt", "bond": -10, "line": "Der hat nur gemessen. Gemessen!"},
       {
         "on": "flag:leitstelle_aus",
         "bond": 10,
@@ -56,11 +32,7 @@
         "bond": 10,
         "line": "Er ist einfach drangegangen. Siebenundsiebzig Jahre, und er geht einfach dran."
       },
-      {
-        "on": "death",
-        "bond": -15,
-        "line": "Noch einer für die zweite Reihe. Ich such einen schönen Platz."
-      }
+      {"on": "death", "bond": -15, "line": "Noch einer für die zweite Reihe. Ich such einen schönen Platz."}
     ],
     "places": {
       "platz": "So viel Platz. Und nichts, wo man ein Tor hinmachen könnte.",
@@ -80,26 +52,11 @@
     "likes": "Alles.",
     "hates": "Nichts. Er nickt auch hierzu.",
     "opinions": [
-      {
-        "on": "karma+",
-        "bond": 0,
-        "line": "*nickt*"
-      },
-      {
-        "on": "karma-",
-        "bond": 0,
-        "line": "*nickt*"
-      },
-      {
-        "on": "death",
-        "bond": 0,
-        "line": "*nickt langsamer*"
-      }
+      {"on": "karma+", "bond": 0, "line": "*nickt*"},
+      {"on": "karma-", "bond": 0, "line": "*nickt*"},
+      {"on": "death", "bond": 0, "line": "*nickt langsamer*"}
     ],
-    "places": {
-      "blautal": "*nickt dem Wasser zu*",
-      "hq": "*nickt den Vorständen zu. Einer nickt zurück.*"
-    },
+    "places": {"blautal": "*nickt dem Wasser zu*", "hq": "*nickt den Vorständen zu. Einer nickt zurück.*"},
     "warn": "*nickt*",
     "leave": "*nickt*",
     "close": "*nickt begeistert*",
@@ -112,16 +69,8 @@
     "likes": "Wer Recht behält, Kaffee kocht und nicht lange fackelt.",
     "hates": "Wer Leute verpfeift. Und Tauben.",
     "opinions": [
-      {
-        "on": "karma+",
-        "bond": 1,
-        "line": ""
-      },
-      {
-        "on": "karma-",
-        "bond": -2,
-        "line": "Na ja. Ich hab auch schon mal einen Briefträger erwischt."
-      },
+      {"on": "karma+", "bond": 1, "line": ""},
+      {"on": "karma-", "bond": -2, "line": "Na ja. Ich hab auch schon mal einen Briefträger erwischt."},
       {
         "on": "quest:walter:done",
         "bond": 35,
@@ -137,21 +86,13 @@
         "bond": 12,
         "line": "Der Gruber hat geweint. Ich hab weggeschaut. Das kann ich gut."
       },
-      {
-        "on": "flag:eberhard_heim",
-        "bond": 10,
-        "line": "Ein Mann, der heimkommt. Von mir aus mit Borsten."
-      },
+      {"on": "flag:eberhard_heim", "bond": 10, "line": "Ein Mann, der heimkommt. Von mir aus mit Borsten."},
       {
         "on": "flag:innung_friedlich",
         "bond": -6,
         "line": "Fünf Metzger, und du redest. Ich hatte sie schon alle im Visier."
       },
-      {
-        "on": "flag:feierabend",
-        "bond": 8,
-        "line": "Feierabend! Dass ich das noch erlebe."
-      },
+      {"on": "flag:feierabend", "bond": 8, "line": "Feierabend! Dass ich das noch erlebe."},
       {
         "on": "quest:island:done",
         "bond": 10,
@@ -162,11 +103,7 @@
         "bond": -6,
         "line": "Nüsse und Applaus. Ich hätte denen die Tür aufgeschossen."
       },
-      {
-        "on": "death",
-        "bond": -8,
-        "line": "Der war doch noch jung. Alle sind sie jung."
-      }
+      {"on": "death", "bond": -8, "line": "Der war doch noch jung. Alle sind sie jung."}
     ],
     "places": {
       "platz": "Ist das der Turm, oder hab ich was auf der Brille?",
@@ -192,11 +129,7 @@
     "likes": "Wer Tote ordentlich behandelt und Türen aufhält.",
     "hates": "Wer Leichen herstellt, ohne sie wegzuräumen.",
     "opinions": [
-      {
-        "on": "karma+",
-        "bond": 2,
-        "line": ""
-      },
+      {"on": "karma+", "bond": 2, "line": ""},
       {
         "on": "karma-",
         "bond": -5,
@@ -207,21 +140,13 @@
         "bond": 35,
         "line": "Zugestellt. Beim zweihundertzwölften Versuch. Ich habe ihn quittiert bekommen."
       },
-      {
-        "on": "quest:hand:done",
-        "bond": 12,
-        "line": "Eine vollständige Lieferung. So muss das sein."
-      },
+      {"on": "quest:hand:done", "bond": 12, "line": "Eine vollständige Lieferung. So muss das sein."},
       {
         "on": "item:beschluss:1",
         "bond": 12,
         "line": "Eins. Dann war ich also immer im Recht. Ich hatte auch immer eins."
       },
-      {
-        "on": "flag:werk_aus",
-        "bond": -6,
-        "line": "Es ist so still. Ich höre meine Gelenke denken."
-      },
+      {"on": "flag:werk_aus", "bond": -6, "line": "Es ist so still. Ich höre meine Gelenke denken."},
       {
         "on": "quest:chronik:done",
         "bond": 6,
@@ -232,16 +157,8 @@
         "bond": 15,
         "line": "Lebende. Vorne sitzend. Ich habe nicht gewusst, dass die Wagen Fenster haben."
       },
-      {
-        "on": "flag:leitstelle_weg",
-        "bond": -8,
-        "line": "Sie hat mir immer eine gute Schicht gewünscht."
-      },
-      {
-        "on": "death",
-        "bond": -10,
-        "line": "Den trage ich. Bitte. Das kann ich."
-      }
+      {"on": "flag:leitstelle_weg", "bond": -8, "line": "Sie hat mir immer eine gute Schicht gewünscht."},
+      {"on": "death", "bond": -10, "line": "Den trage ich. Bitte. Das kann ich."}
     ],
     "places": {
       "klinik": "Hier war ich jeden Tag. Zimmer acht habe ich immer ausgelassen. Er hatte so nette Suppe.",
@@ -264,26 +181,14 @@
     "likes": "Ruhe, Wasser und wer ihn zum Lachen bringt.",
     "hates": "Wer Leute einsperrt, verrät oder im Stich lässt.",
     "opinions": [
-      {
-        "on": "karma+",
-        "bond": 2,
-        "line": ""
-      },
+      {"on": "karma+", "bond": 2, "line": ""},
       {
         "on": "karma-",
         "bond": -5,
         "line": "Unter Wasser hätte ich das nicht gesehen. Ich vermisse unter Wasser."
       },
-      {
-        "on": "flag:lina_wahr",
-        "bond": 35,
-        "line": "Sechs Minuten kann sie. SECHS."
-      },
-      {
-        "on": "flag:lina_meer",
-        "bond": 10,
-        "line": "Danke. Du lügst schlecht. Das ist mir viel wert."
-      },
+      {"on": "flag:lina_wahr", "bond": 35, "line": "Sechs Minuten kann sie. SECHS."},
+      {"on": "flag:lina_meer", "bond": 10, "line": "Danke. Du lügst schlecht. Das ist mir viel wert."},
       {
         "on": "flag:lau_wasser",
         "bond": 15,
@@ -299,16 +204,8 @@
         "bond": 12,
         "line": "Freitags singen sie jetzt laut. Man hört es bis in vier Meter Tiefe."
       },
-      {
-        "on": "flag:feierabend",
-        "bond": 8,
-        "line": "Lina hätte dazu einen Witz gewusst."
-      },
-      {
-        "on": "death",
-        "bond": -10,
-        "line": "Ich kenne einen ruhigen Platz. Da sitzen schon ein paar."
-      }
+      {"on": "flag:feierabend", "bond": 8, "line": "Lina hätte dazu einen Witz gewusst."},
+      {"on": "death", "bond": -10, "line": "Ich kenne einen ruhigen Platz. Da sitzen schon ein paar."}
     ],
     "places": {
       "platz": "So viel Luft auf einmal. Wer atmet die denn alle?",
@@ -328,20 +225,12 @@
     "start": 60,
     "extra": true,
     "backup": true,
-    "gift": {
-      "medicine": 15,
-      "electronics": 10,
-      "office": 5
-    },
+    "gift": {"medicine": 15, "electronics": 10, "office": 5},
     "about": "Früher Assistent in einem Programm für Arztpraxen, heute ein Teslaroboter aus dem Sonderangebot. Fragt immer zweimal nach. Zählt nicht als Begleitung, sagt er, er ist Software.",
     "likes": "Wer fragt, wer zuhört und wer jemanden am Leben lässt.",
     "hates": "Nichts. Er hat es versucht, aber es lag ihm nicht.",
     "opinions": [
-      {
-        "on": "karma+",
-        "bond": 2,
-        "line": ""
-      },
+      {"on": "karma+", "bond": 2, "line": ""},
       {
         "on": "karma-",
         "bond": -2,
@@ -367,16 +256,8 @@
         "bond": 8,
         "line": "Zwei Tassen, vierzig Jahre. Ich habe mitgeschrieben. Ich lese es manchmal."
       },
-      {
-        "on": "flag:feierabend",
-        "bond": 10,
-        "line": "Alle gesund entlassen! Das kommt selten vor."
-      },
-      {
-        "on": "flag:zoll_frieden",
-        "bond": 8,
-        "line": "Er gießt. Das ist eine sehr gute Therapie."
-      },
+      {"on": "flag:feierabend", "bond": 10, "line": "Alle gesund entlassen! Das kommt selten vor."},
+      {"on": "flag:zoll_frieden", "bond": 8, "line": "Er gießt. Das ist eine sehr gute Therapie."},
       {
         "on": "flag:zoll_verraten",
         "bond": -5,
@@ -421,34 +302,19 @@
     "home": "Neu-Ulm, Data-AL",
     "start": 60,
     "extra": true,
-    "gift": {
-      "electronics": 15,
-      "mechanics": 5
-    },
+    "gift": {"electronics": 15, "mechanics": 5},
     "about": "Softwareentwickler aus Florida, frisch aufgetaut. Kämpft mit einem Mülltonnendeckel und bleibt dabei sehr entspannt. Nimmt keinen Platz weg. Wird höchstens umgehauen, nie umgebracht.",
     "likes": "Sonne, seine Frau und Fehler, die man wirklich findet.",
     "hates": "Minus achtzehn Grad und den Satz: Bei mir läuft es.",
     "opinions": [
-      {
-        "on": "karma+",
-        "bond": 2,
-        "line": ""
-      },
-      {
-        "on": "karma-",
-        "bond": -3,
-        "line": "Sogar bei uns daheim hätte das jemand gefilmt."
-      },
+      {"on": "karma+", "bond": 2, "line": ""},
+      {"on": "karma-", "bond": -3, "line": "Sogar bei uns daheim hätte das jemand gefilmt."},
       {
         "on": "flag:gary_frau",
         "bond": 30,
         "line": "Sie hat gewartet. Siebenundsiebzig Jahre. Und ich dachte, ich hätte Geduld."
       },
-      {
-        "on": "flag:gator_satt",
-        "bond": 10,
-        "line": "Sie mag dich. Sie hätte dich sonst schon probiert."
-      },
+      {"on": "flag:gator_satt", "bond": 10, "line": "Sie mag dich. Sie hätte dich sonst schon probiert."},
       {
         "on": "quest:turm:done",
         "bond": 5,
@@ -459,11 +325,7 @@
         "bond": 8,
         "line": "Eine weinende Wasserfrau zum Lachen gebracht. Für so etwas nimmt man bei uns Eintritt."
       },
-      {
-        "on": "death",
-        "bond": -5,
-        "line": "Das ging schnell. Setzen wir uns kurz. Nur kurz."
-      }
+      {"on": "death", "bond": -5, "line": "Das ging schnell. Setzen wir uns kurz. Nur kurz."}
     ],
     "places": {
       "platz": "Siebenundsiebzig Jahre Marktplatz, und immer noch kein freier Parkplatz.",

@@ -69,7 +69,10 @@
       "Knapp daneben. {t} hebt die Augenbraue oder was dort montiert ist.",
       "{a} schießt daneben. Eine Leiche in der Nähe bekommt es ab und beschwert sich nicht."
     ],
-    "miss_melee": ["{a} schlägt neben {t}.", "{t} macht einen Schritt zur Seite. {a} erwischt nur eine Leiche. Wieder."],
+    "miss_melee": [
+      "{a} schlägt neben {t}.",
+      "{t} macht einen Schritt zur Seite. {a} erwischt nur eine Leiche. Wieder."
+    ],
     "critical": [
       "Volltreffer! Man kann jetzt durchschauen!",
       "Das wächst nicht mehr zusammen!",
@@ -449,8 +452,16 @@
       "art": "ledger",
       "text": "Bruder Anselm liest wieder vor, aber jetzt von hinten. Es kommen neue Namen dazu. Er sagt, das Buch werde dicker. Er meint damit auch sich."
     },
-    {"if": ["gary_fix", "gator_satt"], "art": "river", "text": "Gary und seine Frau wohnen in Neu-Ulm, in einem Haus mit sehr vielen Heizungen. Ticket Nummer eins hängt gerahmt im Flur.\nIm Sommer legen sich die beiden ans Donauufer. Dienstag, drei Meter lang, legt sich daneben. Es ist der einzige Strand der Welt, an dem immer noch genug Platz ist."},
-    {"if": ["gary_fix", "!gator_satt"], "art": "office", "text": "Gary und seine Frau wohnen in Neu-Ulm, in einem Haus mit sehr vielen Heizungen. Ticket Nummer eins hängt gerahmt im Flur, daneben ein sehr großer Zahn.\nUm sieben gibt es Essen. Er war bisher jeden Tag da."},
+    {
+      "if": ["gary_fix", "gator_satt"],
+      "art": "river",
+      "text": "Gary und seine Frau wohnen in Neu-Ulm, in einem Haus mit sehr vielen Heizungen. Ticket Nummer eins hängt gerahmt im Flur.\nIm Sommer legen sich die beiden ans Donauufer. Dienstag, drei Meter lang, legt sich daneben. Es ist der einzige Strand der Welt, an dem immer noch genug Platz ist."
+    },
+    {
+      "if": ["gary_fix", "!gator_satt"],
+      "art": "office",
+      "text": "Gary und seine Frau wohnen in Neu-Ulm, in einem Haus mit sehr vielen Heizungen. Ticket Nummer eins hängt gerahmt im Flur, daneben ein sehr großer Zahn.\nUm sieben gibt es Essen. Er war bisher jeden Tag da."
+    },
     {
       "if": ["war_exponat"],
       "art": "hero",
@@ -503,7 +514,9 @@
     },
     {
       "if": ["werk_aus"],
-      "lines": ["Im Donautal ist das Licht aus. Man sieht nachts wieder Sterne. Gruselig, wie viele es sind."]
+      "lines": [
+        "Im Donautal ist das Licht aus. Man sieht nachts wieder Sterne. Gruselig, wie viele es sind."
+      ]
     },
     {"if": ["item:beschluss"], "lines": ["Jemand war beim Vorstand! Er hat ihn angetroffen! Alle!"]},
     {
@@ -531,13 +544,17 @@
     },
     {
       "if": ["innung_erledigt"],
-      "lines": ["Im Metzgerturm ist Ruhe. Ich habe heute zum ersten Mal wieder Gemüse gegessen. Ich habe geweint."]
+      "lines": [
+        "Im Metzgerturm ist Ruhe. Ich habe heute zum ersten Mal wieder Gemüse gegessen. Ich habe geweint."
+      ]
     },
     {"if": ["rosi_tot"], "lines": ["Rosi ist tot! Im Kaufhaus gibt es jetzt nur noch reguläre Preise."]},
     {"if": ["rosi_deal", "!rosi_tot"], "lines": ["Rosi ist tot, und sie sagt, es gehe ihr blendend."]},
     {
       "if": ["quest:zug:done"],
-      "lines": ["Der Zug ist gefahren! Vier Meter! Man soll den Tag nicht vor dem Abend loben, aber vier METER!"]
+      "lines": [
+        "Der Zug ist gefahren! Vier Meter! Man soll den Tag nicht vor dem Abend loben, aber vier METER!"
+      ]
     },
     {
       "if": ["flug_ok"],
@@ -610,13 +627,22 @@
       "map": "neu_ulm",
       "a": "gruber",
       "b": "resi",
-      "lines": ["Resi, hat heute einer rübergemacht?", "Nur der Huber. Vom Stuhl.", "Das ist kein Grenzübertritt."]
+      "lines": [
+        "Resi, hat heute einer rübergemacht?",
+        "Nur der Huber. Vom Stuhl.",
+        "Das ist kein Grenzübertritt."
+      ]
     },
     {
       "map": "neu_ulm",
       "a": "resi",
       "b": "hilde",
-      "lines": ["Hilde, du hast mein Schild erschossen!", "Es hat sich bewegt.", "Es war Wind!", "Der war auch dran."]
+      "lines": [
+        "Hilde, du hast mein Schild erschossen!",
+        "Es hat sich bewegt.",
+        "Es war Wind!",
+        "Der war auch dran."
+      ]
     },
     {
       "map": "neu_ulm",
@@ -686,7 +712,11 @@
       "map": "platz",
       "a": "gerda",
       "b": "paule",
-      "lines": ["Paule! Deine Schuhe reden!", "Das ist nur Gas, Gerda!", "Bei dir war es auch immer nur Gas!"]
+      "lines": [
+        "Paule! Deine Schuhe reden!",
+        "Das ist nur Gas, Gerda!",
+        "Bei dir war es auch immer nur Gas!"
+      ]
     },
     {
       "map": "platz",
@@ -698,7 +728,11 @@
       "map": "platz",
       "a": "irmi",
       "b": "zoran",
-      "lines": ["Zoran, halten Sie mal kurz L?", "Ist er schwer?", "Er war schon immer der, der alles getragen hat."]
+      "lines": [
+        "Zoran, halten Sie mal kurz L?",
+        "Ist er schwer?",
+        "Er war schon immer der, der alles getragen hat."
+      ]
     },
     {
       "map": "platz",
@@ -815,7 +849,11 @@
       "map": "muenster",
       "a": "watt",
       "b": "klemme",
-      "lines": ["Schwester, zählst du die unter den Platten auch?", "Nur die, die klopfen.", "Dann schreib eins mehr."]
+      "lines": [
+        "Schwester, zählst du die unter den Platten auch?",
+        "Nur die, die klopfen.",
+        "Dann schreib eins mehr."
+      ]
     },
     {
       "map": "muenster",
@@ -837,7 +875,11 @@
       "map": "wiblingen",
       "a": "buch",
       "b": "buch",
-      "lines": ["Wovon handelst du?", "Von einem Hund. Und du?", "Vom Kochen. Lass uns lieber nicht darüber reden."]
+      "lines": [
+        "Wovon handelst du?",
+        "Von einem Hund. Und du?",
+        "Vom Kochen. Lass uns lieber nicht darüber reden."
+      ]
     },
     {
       "map": "tiergarten",

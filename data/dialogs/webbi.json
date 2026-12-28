@@ -68,7 +68,10 @@
   "ersatz": {
     "text": "Derselbe Roboter, ein anderes Preisschild. „Guten Tag, ich bin Webbi! Ich habe gehört, ich sei gestorben. Das tut mir leid, das war sicher unangenehm für Sie.“ Er blättert. „Ich habe eine Kopie von heute früh. Sie kommen darin sehr gut weg.“",
     "do": ["unflag:webbi_ersatz"],
-    "options": [{"text": "Komm mit. Und diesmal hinter mir.", "do": ["join:webbi"]}, {"text": "Bleib lieber hier."}]
+    "options": [
+      {"text": "Komm mit. Und diesmal hinter mir.", "do": ["join:webbi"]},
+      {"text": "Bleib lieber hier."}
+    ]
   },
   "gary": {
     "text": "„Gary!“ Webbis Augen werden zu zwei Bögen. „Er hat abends an mir mitgebaut, nach Feierabend, mit seinen eigenen Modellen. Er hat zu mir gesagt: Du fragst zu viel. Bleib so.“ Er richtet sein Stethoskop. „Fehlt ihm etwas? Und sonst?“",

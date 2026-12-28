@@ -25,7 +25,10 @@
   "innung": {
     "text": "„Drüben im Metzgerturm sitzt Bläse mit seiner Innung. Fünf Leute, vier Beile, und auf dem Alten Friedhof werden die Särge weniger. Sie nehmen Schutzgeld vom ganzen Viertel und zahlen mit Wurst zurück. Das ist die eigentliche Strafe.“\n\n„Ich will sie weg haben. Wie, ist mir gleich. Rede, stiehl, schieß. Wenn der Turm leer ist, bekommst du dein Siegel.“",
     "do": ["quest:innung:active"],
-    "options": [{"text": "Särge und Wurst. Hängt das zusammen?", "to": "wurst"}, {"text": "Ich rede mit ihm."}]
+    "options": [
+      {"text": "Särge und Wurst. Hängt das zusammen?", "to": "wurst"},
+      {"text": "Ich rede mit ihm."}
+    ]
   },
   "wurst": {
     "text": "„Das ist eine sehr gute Frage. Stell sie nicht, während du kaust.“",

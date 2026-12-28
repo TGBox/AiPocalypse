@@ -11,7 +11,10 @@
   },
   "letzte": {
     "text": "„Die konnte die Tante Frieda. Wir haben immer abends vorgelesen, alle waren da. Sie steht auf, hebt den Finger und sagt: ‚Der Mörder war …‘“ Er macht es vor. „Und dann der Schlag. Mit dem Finger oben. Wir haben sie so begraben.“",
-    "options": [{"text": "Und seitdem?", "to": "seitdem"}, {"text": "Wer könnte es gewesen sein?", "to": "verdacht"}]
+    "options": [
+      {"text": "Und seitdem?", "to": "seitdem"},
+      {"text": "Wer könnte es gewesen sein?", "to": "verdacht"}
+    ]
   },
   "seitdem": {
     "text": "„Schläft hier keiner mehr richtig. Zwei Kochbücher haben sich verprügelt, wegen des Gärtners. Der Hamlet verdächtigt seinen Onkel, aber das macht er immer.“",
