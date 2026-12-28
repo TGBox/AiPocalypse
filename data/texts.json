@@ -583,6 +583,26 @@
       "text": "Hiltrud deckt noch jeden Abend für zwanzig. Sie sagt, einer komme bestimmt. Manchmal setzt sich ein Wildschwein dazu. Es isst anständig."
     },
     {
+      "if": ["hermann_schlange"],
+      "art": "river",
+      "text": "Vor dem Museum gibt es keine Schlange mehr, nur noch einen Tisch. Hermann wird jeden Morgen gefüttert. Dieter auch, aus Höflichkeit."
+    },
+    {
+      "if": ["hermann_burg"],
+      "art": "fort",
+      "text": "Auf der Wilhelmsburg gab es jeden Tag Brot. Es schmeckte leicht nach Nachtwächter. Nach einem Jahr wollte keiner mehr etwas anderes."
+    },
+    {
+      "if": ["hermann_zunft|hermann_freistaat"],
+      "art": "river",
+      "text": "Hermann wuchs. Als sein neues Zuhause zu klein wurde, zog er sich über die Donau, als Brücke. Man geht darauf sehr weich und sollte nicht stehen bleiben."
+    },
+    {
+      "if": ["brot_verteilt", "!hermann_frei"],
+      "art": "ruin",
+      "text": "Die vierzehn aus der Schlange haben das letzte Brot der Welt gegessen. Man fand sie später am Donauufer, aufrecht und sehr schwer. Sie gelten heute als Denkmal."
+    },
+    {
       "if": ["!geht_weiter", "!ende_stelle"],
       "art": "hero",
       "text": "Und du? Du bekamst einen Teller Suppe und ein Bett, das eigentlich nicht existiert. Auf dem Kreuz, das sie für dich geschnitzt hatten, trocknet jetzt Wäsche. Im Buch steht neben der Zweihundert, mit Bleistift: „plus eins“."
@@ -809,6 +829,18 @@
       "if": ["!altheim_frei", "!altheim_dora", "!altheim_schultes"],
       "lines": [
         "Mein Vetter war in Altheim tanken. Er ist jetzt sehr leicht und möchte nicht darüber reden."
+      ]
+    },
+    {
+      "if": ["!hermann_frei", "!brot_geholt"],
+      "lines": [
+        "Im Museum liegt noch ein echtes Brot. Mein Bruder hat es gesehen. Er redet seitdem nur noch von Butter."
+      ]
+    },
+    {
+      "if": ["hermann_frei"],
+      "lines": [
+        "Riechst du das? Brot. Ich hab die Tür aufgemacht, und da standen meine Nachbarn. Ich dachte, die sind tot."
       ]
     }
   ],
@@ -1112,6 +1144,21 @@
       "a": "zapfer",
       "b": "dora",
       "lines": ["Chefin, Säule zwei hat geniest.", "Dann ist sie noch nicht leer."]
+    },
+    {
+      "map": "brotmuseum",
+      "a": "museumswache",
+      "b": "kuratorin",
+      "lines": [
+        "Frau Doktor, darf ich kurz an das Wort Semmel denken?",
+        "Eine Minute. Und nicht laut kauen."
+      ]
+    },
+    {
+      "map": "brotmuseum",
+      "a": "hungriger",
+      "b": "emil",
+      "lines": ["Rückt es vor?", "Oskar ist ein Stück gerutscht. Zählt das?"]
     }
   ]
 }

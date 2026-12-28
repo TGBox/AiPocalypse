@@ -1575,5 +1575,50 @@
         "text": "Der Schultes hat das Dorf. Er hat Hiltrud zur Ehrenbürgerin ernannt und ihr Gebiss ins Wappen aufgenommen."
       }
     ]
+  },
+  "brot": {
+    "title": "Das letzte Brot",
+    "notes": [
+      {
+        "text": "Vor dem Museum Brot und Kunst stehen Hungrige seit vier Jahren Schlange. Drinnen liegt das letzte Brot der Welt hinter Glas und wird von Leuten bewacht, die auch Hunger haben."
+      },
+      {
+        "if": ["brot_wahrheit"],
+        "text": "Das letzte Brot ist aus Gips. Das echte hat 2093 jemand gegessen. Aber unten in der Backstube blubbert etwas, das größer ist als ein Brot."
+      }
+    ],
+    "steps": [
+      {
+        "text": "Hol das Brot aus der Vitrine im Museum Brot und Kunst. Rede mit der Kuratorin, knack das Schloss oder such einen dritten Weg.",
+        "done": "item:brotlaib|brot_wahrheit|hermann_frei",
+        "at": {"map": "brotmuseum", "object": "vitrine"}
+      },
+      {
+        "text": "Bring Emil vor dem Museum das Brot. Oder sieh dir vorher die Unterseite an.",
+        "done": "brot_verteilt|brot_wahrheit|hermann_frei",
+        "at": {"map": "brotmuseum", "unit": "emil"},
+        "if": ["item:brotlaib"],
+        "variants": [
+          {
+            "if": ["emil_tot"],
+            "text": "Emil ist tot. Die Schlange ist einen Platz aufgerückt. Sieh in der Backstube nach, ob es dort noch etwas anderes gibt.",
+            "at": {"map": "brotmuseum", "unit": "hermann"}
+          }
+        ]
+      },
+      {
+        "text": "Geh in die Backstube hinter der Ausstellung und rede mit dem Teig. Nimm ihn ernst, er ist älter als du.",
+        "done": "hermann_frei|brot_verteilt",
+        "at": {"map": "brotmuseum", "unit": "hermann"},
+        "if": ["brot_wahrheit"]
+      }
+    ],
+    "outcomes": [
+      {
+        "if": ["hermann_tot", "!brot_verteilt"],
+        "state": "failed",
+        "text": "Hermann ist tot. Er riecht jetzt sehr gut. Neues Brot wird es nicht mehr geben."
+      }
+    ]
   }
 }

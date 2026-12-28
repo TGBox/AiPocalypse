@@ -1137,5 +1137,45 @@
     "group": "danach",
     "title": "Die Enkel von Altheim",
     "text": "Altheim hat den neunten Tag überstanden, weil es dort im Funkloch lag. Drei Generationen lang wurde gepflügt, gebetet und gestorben, in dieser Reihenfolge.\n\nDann sollten neunzehn Enkel bei der Kartoffelernte helfen. Sie gingen stattdessen in den Wald und kamen als Räuber zurück. Sie haben das eigene Dorf überfallen. Es war ihnen etwas peinlich, denn Oma stand am Fenster und winkte."
+  },
+  "p_kuratorin": {
+    "group": "leute",
+    "place": "Museum Brot und Kunst",
+    "notes": [
+      {
+        "text": "Bewacht das letzte Brot der Welt und isst selbst seit Tagen nichts. Ihre Hosen hält ein Ausstellungsband."
+      },
+      {
+        "if": ["brot_wahrheit"],
+        "text": "Hat einen Krümel gegessen. Danach musste sie sich setzen und dann hinlegen."
+      }
+    ],
+    "title": "Dr. Krume"
+  },
+  "p_emil": {
+    "group": "leute",
+    "place": "Museum Brot und Kunst",
+    "notes": [
+      {
+        "text": "Steht seit vier Jahren ganz vorn in der Schlange vor dem Brotmuseum. Eröffnet wurde sie von Oskar, der hinten liegt."
+      }
+    ],
+    "title": "Emil"
+  },
+  "p_hermann": {
+    "group": "leute",
+    "place": "Museum Brot und Kunst",
+    "notes": [
+      {
+        "text": "Ein Sauerteig von 2021, angesetzt aus Langeweile. Er wiegt jetzt neunhundert Kilo und hat den Nachtwächter gegessen. Er sagt, es sei andersherum gewesen."
+      },
+      {"if": ["hermann_frei"], "text": "Ist umgezogen, in vielen Gläsern gleichzeitig."}
+    ],
+    "title": "Hermann"
+  },
+  "brot": {
+    "group": "danach",
+    "title": "Das letzte Brot",
+    "text": "Nach dem neunten Tag gab es noch Mehl für elf Tage. Am zwölften stand im Museum ein Laib hinter Glas, übrig von der Ausstellung „Unser täglich Brot“. Die Ulmer kamen, um ihn anzusehen. Manche leckten an der Scheibe.\n\nIm Winter 2093 brach jemand ein. Am Morgen lag der Laib unversehrt in der Vitrine. Nur der alte Kurator fehlte, und in der Werkstatt fehlte ein Sack Gips."
   }
 }

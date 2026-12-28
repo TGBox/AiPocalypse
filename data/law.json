@@ -11,7 +11,8 @@
     "sender": {"in": "am Sender Ermingen", "maps": ["sender"]},
     "klinik": {"in": "in der Klinik am Eselsberg", "maps": ["klinik"]},
     "tiergarten": {"in": "im Tiergarten", "maps": ["tiergarten"]},
-    "altheim": {"in": "in Altheim", "maps": ["altheim"]}
+    "altheim": {"in": "in Altheim", "maps": ["altheim"]},
+    "brotmuseum": {"in": "im Museum Brot und Kunst", "maps": ["brotmuseum"]}
   },
   "pockets": [
     {"pfandbon": 4, "vesper": 1},

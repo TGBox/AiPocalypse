@@ -46,6 +46,14 @@
       "at_place": "ulm",
       "open": true,
       "text": "Hier hört Ulm auf. Dahinter hört vieles andere auch auf."
+    },
+    "brotmuseum": {
+      "name": "Museum Brot und Kunst",
+      "at": [372, 212],
+      "map": "brotmuseum",
+      "entry": "city",
+      "open": true,
+      "text": "Im alten Salzstadel liegt das letzte Brot der Welt. Davor stehen Leute und sehen sehr ruhig aus."
     }
   },
   "stollen_exit": [430, 120],

@@ -1269,5 +1269,43 @@
     "heal": 20,
     "food": true,
     "used": "Du kaust. Du kaust weiter. Irgendwann kaut es zurück."
+  },
+  "brotlaib": {
+    "name": "Das letzte Brot",
+    "text": "Ein Bauernlaib von 2071, goldbraun, mit perfekter Kruste. Er riecht nach nichts. Das fällt einem erst später auf.",
+    "type": "aid",
+    "value": 160,
+    "grams": 1900,
+    "icon": "bread",
+    "food": true,
+    "effect": "hurt:3",
+    "used": "Du beißt hinein. Es knirscht. Es ist Gips. Ein Zahn sagt leise Lebewohl."
+  },
+  "hermann": {
+    "name": "Ein Stück Hermann",
+    "text": "Lebender Sauerteig im Einmachglas, hundertachtundzwanzig Jahre alt. Er blubbert, wenn man ihn vernachlässigt. Er blubbert auch sonst.",
+    "type": "misc",
+    "value": 90,
+    "grams": 800,
+    "icon": "dough"
+  },
+  "frisches_brot": {
+    "name": "Frisches Brot",
+    "text": "Noch warm. Du hattest vergessen, dass Essen auch freundlich sein kann. In der Kruste steckt ein Uniformknopf.",
+    "type": "aid",
+    "value": 22,
+    "grams": 700,
+    "icon": "bread",
+    "heal": 26,
+    "food": true,
+    "used": "Du isst und musst kurz stehen bleiben. Es ist Butter in deinen Augen, sagst du."
+  },
+  "backschluessel": {
+    "name": "Schlüssel der Backstube",
+    "text": "Mehlig. Am Bart kleben noch Fingerabdrücke, aber kein Finger.",
+    "type": "misc",
+    "value": 2,
+    "grams": 30,
+    "icon": "pick"
   }
 }

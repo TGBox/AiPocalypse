@@ -2585,5 +2585,119 @@
     "loot": {"pfandbon": 3},
     "flees": true,
     "barks": ["Nur für zehn Euro, hab ich gesagt. Nur für zehn."]
+  },
+  "kuratorin": {
+    "name": "Dr. Krume, Kuratorin",
+    "hp": 20,
+    "ap": 6,
+    "skill": 25,
+    "weapon": "fists",
+    "xp": 0,
+    "perception": 6,
+    "evasion": 3,
+    "look": {
+      "kind": "person",
+      "coat": "#3a4a3e",
+      "hat": "",
+      "skin": "#ead2c2",
+      "hair": "#cfc8ba",
+      "hairdo": "bun",
+      "glasses": true,
+      "wear": "scarf",
+      "build": 0.72
+    },
+    "dialog": "kuratorin",
+    "barks": ["Bitte nicht atmen, das macht Feuchtigkeit.", "*ihr Magen knurrt den Saal zusammen*"]
+  },
+  "museumswache": {
+    "name": "Museumswache",
+    "hp": 42,
+    "ap": 8,
+    "skill": 58,
+    "weapon": "nagelgewehr",
+    "xp": 40,
+    "perception": 7,
+    "evasion": 8,
+    "look": {
+      "kind": "person",
+      "coat": "#6a5a3a",
+      "hat": "#4a3a28",
+      "skin": "#d8a982",
+      "hair": "#4a3826",
+      "hatkind": "cap",
+      "wear": "uniform",
+      "build": 0.82,
+      "gun": "rifle"
+    },
+    "loot": {"muni_naegel": 10, "pfandbon": 6},
+    "barks": [
+      "Nicht anfassen. Nicht ansehen. Nicht daran denken.",
+      "Ich träume von Toast. Bitte melden Sie das nicht."
+    ]
+  },
+  "emil": {
+    "name": "Emil, der Erste in der Schlange",
+    "hp": 22,
+    "ap": 7,
+    "skill": 25,
+    "weapon": "fists",
+    "xp": 0,
+    "perception": 6,
+    "evasion": 4,
+    "look": {
+      "kind": "person",
+      "coat": "#5a5a4a",
+      "hat": "#4a4a4a",
+      "skin": "#dfb090",
+      "hair": "#8a7a6a",
+      "beard": "stubble",
+      "wear": "scarf",
+      "build": 0.75,
+      "hatkind": "cap"
+    },
+    "dialog": "emil",
+    "barks": ["Seit vier Jahren Erster. Das kann mir keiner nehmen."]
+  },
+  "hungriger": {
+    "name": "Jemand in der Schlange",
+    "hp": 18,
+    "ap": 7,
+    "skill": 20,
+    "weapon": "fists",
+    "xp": 0,
+    "perception": 6,
+    "evasion": 3,
+    "look": {
+      "kind": "person",
+      "coat": "#6a5a5a",
+      "hat": "",
+      "skin": "#d8a982",
+      "hair": "#5a4a3a",
+      "wear": "rags",
+      "build": 0.74,
+      "hairdo": "bald"
+    },
+    "flees": true,
+    "barks": [
+      "Hinten anstellen. Hinten ist da, wo Oskar liegt.",
+      "Ich hab letzte Woche von Butter gesprochen. Wir haben alle geweint."
+    ]
+  },
+  "hermann": {
+    "name": "Hermann",
+    "hp": 150,
+    "ap": 7,
+    "skill": 60,
+    "weapon": "gebiss",
+    "xp": 170,
+    "perception": 5,
+    "evasion": 0,
+    "armor": {"block": 4, "absorb": 40},
+    "look": {"kind": "dough", "color": "#dcc79a"},
+    "dialog": "hermann",
+    "loot": {"hermann": 1, "pfandbon": 23},
+    "outlaw": true,
+    "mute": true,
+    "barks": ["*blubb*", "*eine Blase steigt auf und platzt, sie roch nach Wachmann*"]
   }
 }

@@ -202,7 +202,7 @@ func test_every_ending_has_its_slide() -> bool:
 
 func test_every_person_wears_something_that_can_be_drawn() -> bool:
 	var known: Dictionary = {
-		"hairdo": ["long", "braid", "bun", "bald", "curls", "mohawk", "tail", "bob"],
+		"hairdo": ["long", "braid", "bun", "bald", "curls", "mohawk", "tail", "bob", "slick", "buzz", "parted"],
 		"hatkind": ["cap", "brim", "helmet", "cook", "kerchief", "baseball", "lion"],
 		"wear": ["skirt", "coat", "uniform", "suspenders", "tie", "scarf", "rags", "zipper"],
 	}

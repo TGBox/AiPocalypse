@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.240.0
+
+- 2026-12-28 (97bb7cd): feat(maps): add the Museum of Bread with its last loaf and a sourdough called Hermann
+
 ## SemVer v0.239.0
 
-- 2026-12-28 (1070af2): feat(items): add the three missing parts of the lion-man and well-aged mammoth
+- 2026-12-28 (75d9c40): feat(items): add the three missing parts of the lion-man and well-aged mammoth
 
 ## SemVer v0.238.0
 
