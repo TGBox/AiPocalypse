@@ -13,6 +13,7 @@ const FRAMING: Dictionary = {
 	"mortar": [22.0, 48.0, -0.70], "vacuum": [8.0, 30.0, -0.40], "pigeon": [13.0, 26.0, -0.60, 2.0], "penguin": [18.0, 28.0, -0.40],
 	"croc": [9.0, 40.0, -0.75, 9.0], "mower": [10.0, 34.0, -0.45], "silverfish": [7.0, 34.0, -0.60],
 	"olm": [8.0, 40.0, -0.75, 9.0], "brain": [31.0, 30.0, -0.30], "dough": [14.0, 36.0, -0.30],
+	"merged": [36.0, 44.0, -0.25], "catfish": [13.0, 46.0, -0.45], "organ": [8.0, 24.0, -0.30], "builder": [58.0, 62.0, -0.30],
 	"jar": [40.2, 26.5, -0.22],
 }
 ## Nobody looks up to a talking head, so the camera is lower than on the map.

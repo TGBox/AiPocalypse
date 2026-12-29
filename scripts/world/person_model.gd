@@ -120,6 +120,21 @@ func _build(is_hero: bool) -> void:
 		_add_extra()
 	_m.frame = _m.frame.translated_local(HEAD).scaled_local(Vector3.ONE * HEAD_SIZE)
 	_add_head()
+	if _look.get("rider", false):
+		_add_rider()
+
+
+## Something has moved in and does the steering from up here.
+func _add_rider() -> void:
+	var flesh: Color = Color(0.70, 0.22, 0.24)
+	var beat: float = 1.0 + float(_pose.get("breath", 0.0)) * 0.10
+	_m.ball(Vector3(0.4, 5.2, -0.6), Vector3(3.6, 3.0, 3.4) * beat, flesh, Finish.SKIN)
+	_m.ball(Vector3(1.6, 6.6, 0.0), Vector3(2.2, 2.0, 2.2) * beat, flesh.lightened(0.08), Finish.SKIN, Join.SOFT, 0.8)
+	for i: int in 5:
+		var way: Vector3 = Basis(Vector3.UP, i * TAU / 5.0 + 0.5) * Vector3(0, 0, 1)
+		_m.limb(way * 2.4 + Vector3(0, 4.6, 0), way * 4.0 + Vector3(0, 1.0 - i % 2, 0), 0.7, 0.35, flesh.darkened(0.3), Finish.SKIN)
+	_m.ball(Vector3(0.6, 6.0, 2.6), Vector3.ONE * 1.3, Color(0.93, 0.92, 0.88), Finish.SHELL)
+	_m.mark(Vector3(0.6, 6.0, 3.9), Vector3(0, 0, 1), Vector2(1, 1), Color(1.0, 0.25, 0.14))
 
 
 func _coat_color() -> Color:
@@ -551,6 +566,11 @@ func _add_face(head: int) -> void:
 	var curve: float = {"smile": 0.35, "gap": 0.35, "gold": 0.3, "grim": -0.3}.get(mouth, 0.0)
 	for side: float in [-1.0, 1.0]:
 		_m.paint_limb(Vector3(0, -2.2, 3.2), Vector3(1.25 * side, -2.2 + curve, 2.9), 0.24, lips, Finish.SKIN)
+	if mouth == "grin": # From ear to ear, and it does not go away.
+		for side: float in [-1.0, 1.0]:
+			_m.paint_limb(Vector3(0, -2.3, 3.0), Vector3(2.5 * side, -0.9, 2.2), 0.62, Color(0.45, 0.04, 0.05), Finish.SKIN)
+			for i: int in 4:
+				_m.paint_ball(Vector3((0.3 + i * 0.6) * side, -2.25 + i * i * 0.10, 3.1 - i * 0.22), Vector3(0.24, 0.30, 1.0), Color(0.93, 0.90, 0.80), Finish.SHELL)
 	if open > 0.0 or mouth in ["smile", "gap", "gold"]:
 		_m.paint_ball(Vector3(0, -2.25 - open * 0.3, 3.2), Vector3(0.95, 0.24 + open * 0.55, 1.6), Color(0.20, 0.05, 0.05))
 		_m.paint_block(Vector3(0, -2.05, 3.2), Vector3(0.8, 0.16, 1.6), Color(0.93, 0.90, 0.80), Finish.SHELL)

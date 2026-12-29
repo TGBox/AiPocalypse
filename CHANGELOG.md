@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.247.0
+
+- 2026-12-29 (4181283): feat(figures): model merged tenants, catfish, organs, the minster builder and a very wide grin
+
 ## SemVer v0.246.0
 
-- 2026-12-29 (8f9b607): feat(combat): give creatures habits like spare heads, diving and moving into the dead
+- 2026-12-29 (5416b43): feat(combat): give creatures habits like spare heads, diving and moving into the dead
 
 ## SemVer v0.245.1
 
