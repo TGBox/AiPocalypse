@@ -120,8 +120,6 @@ static func _grumbler(p: ScenePainter) -> void:
 			for side: float in [-1.0, 1.0]:
 				s.rod(-104 + i * 27 + 2 * side, -120, -104 + i * 27 + 8 * side, -131, -31, 1.2, BONE, Finish.SHELL, 0.7))
 	var look: Dictionary = {"kind": "person", "skin": "#d3a080", "hair": "#8c877c", "face": "square", "brows": "thick", "eyes": "narrow", "mouth": "grim", "nose": "broad", "beard": "handlebar", "wear": "suspenders", "coat": "#55603f", "hatkind": "cap", "hat": "#4a4a38", "build": 1.2}
-	p.person(look, -56, 78 + 0.8 * p.sway(5.0), 4.1, 0.18, 0.0, {"mouth": absf(p.sway(5.0))})
-	p.thing("hand", 14, -6 + 4.0 * p.sway(5.0), 1.9, 0.3, -PI / 2.0 + 0.14 * p.sway(5.0), SKIN)
 	p.piece("sprechblase", func(s: StageModel) -> void:
 		s.box(-50, -34, 100, 66, 0, 5, Color(0.92, 0.89, 0.80), Finish.PLASTER, 5)
 		s.melt(1.0)
@@ -132,6 +130,8 @@ static func _grumbler(p: ScenePainter) -> void:
 			points.append_array([22 + j * 6.0, -106 + i * 13 + sin(j * 2.1 + i) * 3.4])
 		p.path(points, Color(0.42, 0.10, 0.08), 1.8)
 	p.words("!!", 104, -58, 22, Color(0.72, 0.12, 0.08), 30)
+	var wag: float = snappedf(p.sway(5.0), 0.5)
+	p.person(look, -56, 78 + 0.8 * p.sway(5.0), 4.1, 0.18, 0.0, {"mouth": absf(p.sway(5.0)), "reach": [null, Vector3(12.5 + wag * 0.7, 31.0 + wag * 0.8, 8.0)], "finger": true})
 
 
 ## Operating lamp, a saw, a patient who has changed his mind, and a doubtful diploma.
@@ -161,28 +161,21 @@ static func _doctor(p: ScenePainter) -> void:
 	p.words(Language.t("Dr."), -84, -99, 14, INK, 40)
 	p.line(-100, -93, -70, -93, Color(0.55, 0.12, 0.10), 1.4)
 	p.sheet(-22, -20, 12, 9, 0.2, LINEN)
-	p.head({"skin": "#c9b496", "hair": "#4a3826", "eyes": "wide", "hairdo": "wild", "coat": "#c8d4cc"}, 88, -30, 1.75, -0.5, -0.45 + 0.06 * p.sway(9.0), {"mouth": 1.0})
+	p.head({"skin": "#c9b496", "hair": "#4a3826", "eyes": "wide", "hairdo": "wild", "coat": "#c8d4cc"}, 82, -43, 1.75, -0.8, 1.35 + 0.06 * p.sway(9.0), {"mouth": 1.0})
+	_sheet_end(p, 70, -40)
 	p.glow(42, -70, 74, Color(1.0, 0.97, 0.75, 0.20))
-	p.person({"kind": "person", "skin": "#d8a982", "wear": "labcoat", "coat": "#8fb8b0", "hatkind": "beanie", "hat": "#6fa8a2", "eyes": "wide", "brows": "thick", "extra": "", "hair": "#4a3826"}, -52, 28, 2.8, 0.45)
-	p.piece("mundschutz", func(s: StageModel) -> void:
-		s.ball(0, 0, 0, Vector3(13, 9, 9), Color(0.56, 0.78, 0.76), Finish.CLOTH)
-		for i: int in 3:
-			s.rod(-10, -3 + i * 3.4, 10, -3 + i * 3.4, 7, 0.8, Color(0.46, 0.66, 0.64), Finish.CLOTH)
-		s.ball(5, 4, 6, Vector3(3, 2, 3), BLOOD, Finish.WET), -47, -85, Vector3(17, 12, 12))
-	var saw: float = 9.0 * p.sway(6.0)
+	var saw: float = snappedf(p.sway(6.0), 0.5) * 2.4
+	var hand: Vector3 = Vector3(11.0 + saw * cos(0.45), 29.5, 9.0 + saw * sin(0.45))
+	var grip: Vector2 = ScenePainter.spot(hand, -40, 28, 2.8, 0.45)
 	p.piece("saege", func(s: StageModel) -> void:
-		s.slab(27, 3, 0, Vector3(30, 7, 0.8), STEEL.lightened(0.15), Finish.METAL, 0.4, Vector3(0, 0, -0.08))
+		s.slab(35, 1, 0, Vector3(30, 7, 0.8), STEEL.lightened(0.15), Finish.METAL, 0.4, Vector3(0, 0, -0.08))
 		s.stain()
-		s.ball(34, 10, 0, Vector3(20, 5, 5), BLOOD, Finish.WET)
+		s.ball(42, 8, 0, Vector3(20, 5, 5), BLOOD, Finish.WET)
 		s.fresh()
 		for i: int in 13:
-			s.slab(1 + i * 4.4, 9 + i * 0.36, 0, Vector3(2, 2, 0.7), STEEL.lightened(0.1), Finish.METAL, 0.1, Vector3(0, 0, PI / 4.0))
-		s.box(-14, -5, 15, 15, 3, 6, WOOD, Finish.WOOD, 3)
-		s.rod(-56, -14, -30, 10, 3, 7, Color(0.86, 0.88, 0.85), Finish.CLOTH, 6)
-		s.rod(-30, 10, -14, 3, 3, 6, Color(0.86, 0.88, 0.85), Finish.CLOTH, 5)
-		s.ball(-8, 2, 5, Vector3(7, 7, 5), Color(0.70, 0.84, 0.82), Finish.LEATHER)
-		for k: int in 4:
-			s.ball(-8 + k * 0.6, -3 + k * 3.4, 9, Vector3(4, 1.9, 2.4), Color(0.70, 0.84, 0.82), Finish.LEATHER), 6 + saw, -56, Vector3(66, 24, 24))
+			s.slab(9 + i * 4.4, 7 + i * 0.36, 0, Vector3(2, 2, 0.7), STEEL.lightened(0.1), Finish.METAL, 0.1, Vector3(0, 0, PI / 4.0))
+		s.box(-7, -7, 16, 15, 3, 6, WOOD, Finish.WOOD, 3), grip.x, grip.y, Vector3(68, 24, 24))
+	p.person({"kind": "person", "skin": "#d8a982", "wear": "labcoat", "coat": "#8fb8b0", "hatkind": "surgeon", "hat": "#6fa8a2", "mask": "surgeon", "gloves": "#b2d6d1", "eyes": "wide", "brows": "thick", "extra": "", "hair": "#4a3826"}, -40, 28, 2.8, 0.45, 0.0, {"reach": [Vector3(1.0, 26.5, 11.0), hand]})
 
 
 ## Too many legs for one person, breakfast in both hands.
@@ -205,34 +198,29 @@ static func _hurry(p: ScenePainter) -> void:
 	p.shadow(0, -7, 34, 6)
 	var look: Dictionary = {"kind": "person", "skin": "#d8a982", "hair": "#5a3420", "hairdo": "wild", "eyes": "wide", "coat": "#a8382a", "wear": "scarf", "scarf": "#d0a03a", "trousers": "#34445a", "hatkind": "none"}
 	var step: int = int(p.time * 14.0)
+	var arms: Array = [Vector3(-8.5, 35.0, -8.5), Vector3(1.8, 34.5, 10.5)]
+	var mug: Vector2 = ScenePainter.spot(arms[0], -12, -8, 1.75, 0.95, 0.14)
+	var bite: Vector2 = ScenePainter.spot(arms[1], -12, -8, 1.75, 0.95, 0.14)
 	for i: int in 4: # The same person, a moment ago
 		var phase: float = ((step - (3 - i) * 2) % 8) * TAU / 8.0
 		if i == 3:
-			p.person(look, -12, -8, 1.75, 0.95, 0.14, {"walk": snappedf(fposmod(phase, TAU), 0.01), "mouth": 1.0})
+			p.piece("becher", func(s: StageModel) -> void:
+				s.drum(0, -7, 0, 7, 15, LINEN, Finish.SHELL, 1.6)
+				s.drum(0, -7.6, 0, 5.6, 1.4, Color(0.20, 0.11, 0.06), Finish.WET)
+				s.hoop(9, 0, 0, 4, 1.4, LINEN, Finish.SHELL), mug.x - 9, mug.y + 1, Vector3(16, 14, 12), 0.9, -0.4 + 0.2 * p.sway(9.0))
+			p.person(look, -12, -8, 1.75, 0.95, 0.14, {"walk": snappedf(fposmod(phase, TAU), 0.01), "mouth": 1.0, "reach": arms})
 		else:
-			p.model("eile|%.2f" % fposmod(phase, TAU), PersonModel.build.bind(look, "fist", {"walk": fposmod(phase, TAU)}), -12.0 - (3 - i) * 13.0, -8, 1.75, 0.95, 0.14, Vector2(26, 66), false, "eile", Color(1, 1, 1, 0.22 + 0.13 * i))
+			p.model("eile|%.2f" % fposmod(phase, TAU), PersonModel.build.bind(look, "fist", {"walk": fposmod(phase, TAU), "reach": arms}), -12.0 - (3 - i) * 13.0, -8, 1.75, 0.95, 0.14, Vector2(26, 66), false, "eile", Color(1, 1, 1, 0.22 + 0.13 * i))
 	p.piece("wurstsemmel", func(s: StageModel) -> void:
 		s.ball(0, -4, 0, Vector3(15, 7, 9), Color(0.80, 0.54, 0.24), Finish.LEATHER)
 		s.ball(0, 5, 0, Vector3(14, 5, 9), Color(0.72, 0.46, 0.20), Finish.LEATHER)
 		s.box(-15, -1, 30, 4, 9, 18, Color(0.74, 0.28, 0.22), Finish.WET, 2)
 		for i: int in 5:
-			s.ball(-12 + i * 6, 2.6, 8, Vector3(4, 2, 3), Color(0.40, 0.58, 0.22), Finish.GRASS), 12, -75 + p.sway(14.0), Vector3(18, 14, 13), 0.62, -0.15)
-	for i: int in 2:
-		p.piece("eilarm|%d" % i, func(s: StageModel) -> void:
-			var way: Array = [[-12, 10, -30, 16, -42, 2], [-8, 12, 8, 20, 14, 5]][i]
-			s.rod(way[0], way[1], way[2], way[3], 4, 5, Color("#a8382a"), Finish.CLOTH, 4.4)
-			s.melt(1.5)
-			s.rod(way[2], way[3], way[4], way[5], 6, 4.2, Color("#a8382a"), Finish.CLOTH, 3.6)
-			s.fresh()
-			s.ball(way[4], way[5], 7, Vector3(4, 4.4, 4), SKIN, Finish.SKIN), -2, -73, Vector3(52, 8, 30))
-	p.piece("becher", func(s: StageModel) -> void:
-		s.drum(0, -7, 0, 7, 15, LINEN, Finish.SHELL, 1.6)
-		s.drum(0, -7.6, 0, 5.6, 1.4, Color(0.20, 0.11, 0.06), Finish.WET)
-		s.hoop(-9, 0, 0, 4, 1.4, LINEN, Finish.SHELL), -50, -76, Vector3(16, 14, 12), 0.9, -0.5 + 0.2 * p.sway(9.0))
+			s.ball(-12 + i * 6, 2.6, 8, Vector3(4, 2, 3), Color(0.40, 0.58, 0.22), Finish.GRASS), bite.x + 2, bite.y - 5 + p.sway(14.0) * 0.6, Vector3(18, 14, 13), 0.62, -0.15)
 	for i: int in 6:
 		var fall: float = fmod(p.time * 1.3 + i * 0.17, 1.0)
 		p.piece("kaffeetropfen", func(s: StageModel) -> void:
-			s.ball(0, 0, 0, Vector3(3, 2.6, 2.6), Color(0.28, 0.15, 0.07), Finish.WET), -56 - fall * 48, -84 - sin(fall * PI) * 16 + fall * 26, Vector3(4, 4, 4))
+			s.ball(0, 0, 0, Vector3(3, 2.6, 2.6), Color(0.28, 0.15, 0.07), Finish.WET), mug.x - 14 - fall * 48, mug.y - 8 - sin(fall * PI) * 16 + fall * 26, Vector3(4, 4, 4))
 
 
 ## Bullets fall off a grey chest. The handbag next to it shows where this is going.
@@ -324,8 +312,10 @@ static func _studies(p: ScenePainter) -> void:
 		s.fresh()
 		for i: int in 9:
 			s.rod(6 + i * 12, -50 + i % 3 * 3, 10 + i * 12, -32, 0.6 + i % 2, 1.4, Color(0.78, 0.83, 0.80), Finish.CLOTH, 0.8))
-	p.head({"skin": "#a9b89a", "hair": "#2a2520", "hairdo": "slick", "mouth": "smile", "mark": "stitches", "coat": "#c8d4cc"}, -10, -34, 2.3, -0.2, -0.5, {"blink": fmod(p.time, 2.6) < 0.5})
-	p.thing("hand", 46, -52, 1.45, 0.0, -PI / 2.0 + 0.2 * p.sway(4.0), Color(0.66, 0.74, 0.62))
+	p.head({"skin": "#a9b89a", "hair": "#2a2520", "hairdo": "slick", "mouth": "smile", "mark": "stitches", "coat": "#c8d4cc"}, -6, -43, 2.3, 0.8, -1.4, {"blink": fmod(p.time, 2.6) < 0.5})
+	_sheet_end(p, 8, -40)
+	p.thing("hand", 45, -66, 1.7, 0.0, -PI / 2.0 + 0.12 * p.sway(4.0), Color(0.66, 0.74, 0.62))
+	_sheet_end(p, 45, -39)
 	p.piece("doktorhut", func(s: StageModel) -> void:
 		var cloth: Color = Color(0.16, 0.16, 0.20)
 		s.drum(0, -2, 0, 15, 12, cloth, Finish.CLOTH, 2)
@@ -337,6 +327,15 @@ static func _studies(p: ScenePainter) -> void:
 		s.rod(0, -6, 24, 0, 10, 0.9, GOLD, Finish.HAIR)
 		s.rod(24, 0, 24, 11, 10, 0.9, GOLD, Finish.HAIR)
 		s.rod(24, 11, 24, 21, 10, 1.6, GOLD, Finish.HAIR, 3), 84, -88 + 2 * p.sway(1.5), Vector3(36, 24, 26))
+
+
+## A fold of the sheet, so that whatever looks out from under it belongs to somebody.
+static func _sheet_end(p: ScenePainter, x: float, y: float) -> void:
+	p.piece("laken", func(s: StageModel) -> void:
+		s.ball(0, 0, 0, Vector3(12, 10, 11), Color(0.84, 0.88, 0.85), Finish.CLOTH)
+		s.melt(4.0)
+		for side: float in [-1.0, 1.0]:
+			s.ball(12 * side, 4, 0, Vector3(9, 7, 9), Color(0.84, 0.88, 0.85), Finish.CLOTH), x, y, Vector3(26, 14, 14))
 
 
 ## Everybody else on this picture is dead. The one who whistles has noticed nothing.
@@ -504,17 +503,9 @@ static func _burglar(p: ScenePainter) -> void:
 			s.ball(-14 + i * 8, -10 + absf(i - 1.4) * 2, 0, Vector3(2.8, 2.6, 2.6), BONE, Finish.SHELL)
 			s.rod(-14 + i * 8, -10 + absf(i - 1.4) * 2, -14 + i * 8, -3, 5, 1.8, BONE, Finish.SHELL, 1.3), 66, -78 - 6 * peek, Vector3(22, 18, 6 + 0.1 * roundf(peek * 3.0)))
 	var work: float = p.sway(5.0)
-	p.person({"kind": "person", "skin": "#d8a982", "hair": "#26201a", "wear": "stripes", "coat": "#23242c", "scarf": "#d8d2c0", "hatkind": "beanie", "hat": "#2c303c", "beard": "stubble", "eyes": "wide"}, -72, 24, 2.15, 0.65)
-	p.piece("augenmaske", func(s: StageModel) -> void:
-		s.ball(0, 0, 0, Vector3(11.4, 4.2, 9), INK, Finish.CLOTH)
-		for x: float in [0.0, 7.4]:
-			s.ball(x, 0, 8.6 - x * 0.35, Vector3(2.8, 2.2, 1.6), Color(0.95, 0.93, 0.88), Finish.GLASS)
-			s.ball(x + 0.8, 0, 9.8 - x * 0.35, Vector3(1.2, 1.4, 1.0), Color(0.05, 0.03, 0.03), Finish.GLASS), -69, -72, Vector3(14, 9, 9), 0.9)
-	p.piece("dietrichhand", func(s: StageModel) -> void:
-		s.rod(-54, -4, -34, 10, 0, 7, Color(0.14, 0.14, 0.18), Finish.CLOTH, 6)
-		s.rod(-34, 10, -12, 2, 2, 5.6, Color(0.14, 0.14, 0.18), Finish.CLOTH, 4.4)
-		s.ball(-6, 0, 3, Vector3(6, 5.4, 4.4), INK.lightened(0.10), Finish.LEATHER)
-		for k: int in 3:
-			s.rod(-6, -3 + k * 3, 1, -3 + k * 2.4, 6, 1.8, INK.lightened(0.10), Finish.LEATHER)
-		s.rod(-2, -1, 18, 0, 5, 1.1, STEEL.lightened(0.3))
-		s.rod(18, 0, 19, 4, 5, 1.0, STEEL.lightened(0.3)), -22, -50 + work * 1.6, Vector3(62, 18, 20), 1.0, 0.05 * work)
+	var hand: Vector3 = Vector3(9.0, 36.0 + snappedf(work, 0.5) * 0.5, 10.0)
+	var grip: Vector2 = ScenePainter.spot(hand, -56, 24, 2.15, 0.65)
+	p.piece("dietrich", func(s: StageModel) -> void:
+		s.rod(-6, 0, 21, 0, 5, 1.1, STEEL.lightened(0.3))
+		s.rod(21, 0, 22, 4, 5, 1.0, STEEL.lightened(0.3)), grip.x, grip.y, Vector3(26, 8, 8), 1.0, 0.05 * work)
+	p.person({"kind": "person", "skin": "#d8a982", "hair": "#26201a", "wear": "stripes", "coat": "#23242c", "scarf": "#d8d2c0", "hatkind": "beanie", "hat": "#2c303c", "mask": "eyes", "gloves": "#2a2622", "beard": "stubble", "eyes": "wide"}, -56, 24, 2.15, 0.65, 0.0, {"reach": [Vector3(0.0, 29.0, 11.0), hand]})

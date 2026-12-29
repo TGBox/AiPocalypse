@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.264.2
+
+- 2026-12-29 (79fa025): fix(ui): give doctor, burglar and grumbler exactly two arms
+
 ## SemVer v0.264.1
 
-- 2026-12-29 (1a41abd): fix(figures): let people hold things with their own hands and wear masks
+- 2026-12-29 (791f85e): fix(figures): let people hold things with their own hands and wear masks
 
 ## SemVer v0.264.0
 
