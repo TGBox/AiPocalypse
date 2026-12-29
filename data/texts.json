@@ -688,6 +688,16 @@
       "text": "Die Zusammengelegten der Weststadt blieben zusammen. Nach zehn Jahren feierten die ersten goldene Hochzeit. Nach elf Jahren die erste Scheidung. Es war sehr laut und sehr eng."
     },
     {
+      "if": ["wels_frieden"],
+      "art": "river",
+      "text": "Der Donauwels wurde zahm. Hubert liest ihm jeden Abend vor. Wer nachts am Ufer steht, hört die Stimmen noch, aber sie rufen nicht mehr um Hilfe. Sie streiten über die Handlung."
+    },
+    {
+      "if": ["donauwels_tot", "!wels_frieden"],
+      "art": "river",
+      "text": "Den Donauwels aß das Fischerviertel drei Wochen lang. Es schmeckte nach Leuten, die man kannte. Man sprach beim Essen nicht darüber, aber man hob das Glas."
+    },
+    {
       "if": ["!geht_weiter", "!ende_stelle"],
       "art": "hero",
       "text": "Und du? Du bekamst einen Teller Suppe und ein Bett, das eigentlich nicht existiert. Auf dem Kreuz, das sie für dich geschnitzt hatten, trocknet jetzt Wäsche. Im Buch steht neben der Zweihundert, mit Bleistift: „plus eins“."
@@ -982,6 +992,13 @@
     {
       "if": ["zl_frei"],
       "lines": ["Mein Schwager hat jetzt ein eigenes Gesicht. Er hätte es behalten können, das andere."]
+    },
+    {
+      "if": ["!donauwels_tot", "!wels_frieden"],
+      "lines": [
+        "Wenn aus der Donau jemand „Freibier“ ruft: Es gibt kein Freibier. Es gab nie eins.",
+        "Geh nicht ans Wasser. Und wenn doch, dann mit jemandem, der langsamer ist."
+      ]
     }
   ],
   "talks": [

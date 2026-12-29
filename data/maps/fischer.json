@@ -179,6 +179,14 @@
         "key": "festungsschluessel",
         "text": "Ein Schloss von 1859, dick wie ein Oberschenkel. Es wurde nie geöffnet und ist beleidigt, dass du es versuchst."
       }
+    },
+    {
+      "id": "wels_ufer",
+      "at": [44, 33],
+      "prop": "sign",
+      "name": "Jemand im Wasser",
+      "text": "Eine Hand winkt aus der Donau. Daneben steht ein Schild: „Baden verboten“. Die obere Hälfte fehlt, mit Bissspur.",
+      "dialog": "wels_ufer"
     }
   ],
   "units": [
@@ -197,7 +205,15 @@
     {"id": "marlene0", "type": "marlene", "at": [30, 22]},
     {"id": "alligator0", "type": "alligator", "at": [35, 32], "facing": 1},
     {"id": "zoll0", "type": "zoellner", "at": [20, 32], "group": "besatzung", "if": ["zoll_verraten"]},
-    {"id": "zoll1", "type": "zoellnerin", "at": [28, 18], "group": "besatzung", "if": ["zoll_verraten"]}
+    {"id": "zoll1", "type": "zoellnerin", "at": [28, 18], "group": "besatzung", "if": ["zoll_verraten"]},
+    {
+      "id": "donauwels0",
+      "type": "donauwels",
+      "at": [51, 37],
+      "facing": 4,
+      "side": "hostile",
+      "if": ["level:3"]
+    }
   ],
   "rows": [
     "##################....################################",
@@ -255,5 +271,6 @@
         "say:Im Fischerviertel weht eine blaue Fahne. Am Steg hängen zwei Paar Gummistiefel zum Trocknen, und in einem Paar steckt noch jemand."
       ]
     }
-  ]
+  ],
+  "live": true
 }

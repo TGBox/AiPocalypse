@@ -2,6 +2,17 @@
   "start": {
     "text": "Ein triefend nasser Mann hängt sich selbst über eine Leine. „Schorsch Lutz. Nein, ich bin nicht tot. Ja, sie haben mich wieder herausgefischt. Das dritte Mal diese Woche.“",
     "options": [
+      {
+        "text": "Das hier war im Wels. Der Hut gehört Hubert.",
+        "if": ["donauwels_tot", "!wels_erzaehlt", "!wels_frieden"],
+        "to": "hut_zurueck"
+      },
+      {"text": "Hubert lebt. Er wohnt im Wels.", "if": ["wels_frieden", "!wels_erzaehlt"], "to": "wels_lebt"},
+      {
+        "text": "Wer ruft da aus der Donau?",
+        "if": ["!hubert_bekannt", "!donauwels_tot", "!wels_frieden"],
+        "to": "ruft"
+      },
       {"text": "Warum fällst du immer hinein?", "to": "warum"},
       {"text": "Lernst du nicht schwimmen?", "to": "schwimmen"},
       {"text": "Trockne gut."}
@@ -26,5 +37,27 @@
   "schwimmen": {
     "text": "„Ich kann schwimmen. Deswegen klappt es ja immer nicht mit dem Untergehen.“",
     "options": [{"text": "Warum springst du denn hinein?", "to": "warum"}, {"text": "Trockne gut."}]
+  },
+  "ruft": {
+    "text": "Er hört auf zu wringen. „Du hörst ihn auch? Das ist der Hubert. Mein bester Freund. Vor zwei Jahren hat ihn was vom Ufer geholt, das war länger als sein Boot.“ Er senkt die Stimme. „Seitdem ruft er jede Nacht, er kann nicht schwimmen. Dabei war er Bademeister.“",
+    "options": [
+      {"text": "Ich sehe nach, wer da ruft.", "to": "nachsehen"},
+      {"text": "Dann geh nicht so nah ans Wasser."}
+    ]
+  },
+  "nachsehen": {
+    "text": "„Beim Fluggerät, am Ufer.“ Er hält dich am Ärmel fest. „Wenn er es wirklich ist, sag ihm, der Schorsch lässt grüßen. Er weiß dann schon.“",
+    "do": ["quest:wels:active", "flag:hubert_bekannt"],
+    "options": [{"text": "Mache ich."}]
+  },
+  "hut_zurueck": {
+    "text": "Schorsch sieht den Hut an. Er setzt ihn auf. Er passt nicht. „Also war er es nicht, der gerufen hat“, sagt er. „Oder nur ein Teil von ihm.“ Er geht nicht ans Wasser. „Dann kann ich ja jetzt trocknen.“",
+    "do": ["flag:wels_erzaehlt", "quest:wels:done", "item:pfandbon:60", "karma:2", "xp:120"],
+    "options": [{"text": "Es war schnell."}, {"text": "Er war das Zäheste an ihm."}]
+  },
+  "wels_lebt": {
+    "text": "„Er LEBT?“ Schorsch lässt die Leine los und fällt um. „Im Fisch? Mit Ofen?“ Er lacht, bis Wasser kommt. „Typisch. Zahlt keine Miete und hat Seeblick.“ Dann holt er zwei Flaschen Most, bindet einen Stein an die eine und wirft sie hinein. Nach einer Weile kommt sie leer zurück.",
+    "do": ["flag:wels_erzaehlt", "quest:wels:done", "item:most:2", "item:pfandbon:60", "karma:3", "xp:160"],
+    "options": [{"text": "Prost, Hubert."}]
   }
 }

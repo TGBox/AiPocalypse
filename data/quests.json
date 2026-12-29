@@ -1848,5 +1848,44 @@
         "text": "Frau Kern hatte drei Tage lang ein eigenes Leben. Du hast es beendet."
       }
     ]
+  },
+  "wels": {
+    "title": "Hubert ruft",
+    "notes": [
+      {
+        "text": "Schorsch hört nachts seinen toten Freund Hubert aus der Donau rufen. Deshalb springt er immer wieder hinein. Hubert wurde vor zwei Jahren von etwas geholt, das länger war als sein Boot."
+      },
+      {
+        "if": ["wels_gesehen"],
+        "text": "Der Donauwels ruft mit den Stimmen seiner Opfer. Er taucht auf, sobald jemand am Ufer steht, und zieht ihn ins Wasser. Wer drei Schritte zurückgeht, ist sicher."
+      },
+      {"if": ["wels_frieden"], "text": "Hubert lebt. Er wohnt im Wels, mietfrei, und will nicht heraus."}
+    ],
+    "steps": [
+      {
+        "text": "Geh ans Donauufer, östlich des Stegs beim Fluggerät, und sieh nach, wer da ruft.",
+        "done": "wels_gesehen|donauwels_tot|wels_frieden",
+        "at": {"map": "fischer", "object": "wels_ufer"}
+      },
+      {
+        "text": "Bring den Wels zum Schweigen. Mit Gewalt, mit einem Köder oder indem du Hubert antwortest.",
+        "done": "donauwels_tot|wels_frieden",
+        "at": {"map": "fischer", "object": "wels_ufer"}
+      },
+      {
+        "text": "Sag Schorsch am Steg, was mit Hubert ist.",
+        "done": "wels_erzaehlt|schorsch_tot",
+        "at": {"map": "fischer", "unit": "schorsch"},
+        "if": ["donauwels_tot|wels_frieden"],
+        "variants": [{"if": ["schorsch_tot"], "text": "Schorsch ist tot. Er springt nicht mehr."}]
+      }
+    ],
+    "outcomes": [
+      {
+        "if": ["schorsch_tot", "!wels_erzaehlt"],
+        "state": "failed",
+        "text": "Schorsch ist tot. Aus der Donau ruft jetzt eine Stimme mehr."
+      }
+    ]
   }
 }

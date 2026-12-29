@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.251.0
+
+- 2026-12-29 (400a8eb): feat(world): let something in the Danube call for help
+
 ## SemVer v0.250.0
 
-- 2026-12-29 (d666bf7): feat(world): add the block of flats where SPATZ solved the housing shortage
+- 2026-12-29 (81ab90c): feat(world): add the block of flats where SPATZ solved the housing shortage
 
 ## SemVer v0.249.0
 

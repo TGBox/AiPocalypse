@@ -1373,5 +1373,21 @@
     "place": "Weststadt, Wohnblock",
     "notes": [{"text": "War siebzig Jahre die mittlere von dreien. Hat jetzt ein Bad für sich."}],
     "title": "Frau Kern"
+  },
+  "donauwels": {
+    "group": "heute",
+    "title": "Der Donauwels",
+    "text": "Der Angelverein wünschte sich 2069 von SPATZ „mal einen richtigen Fisch“. Das war der letzte Eintrag im Vereinsbuch, die Schrift bricht mitten im Hurra ab.\n\nEr ist so lang wie ein Bus und hat alle Stimmen behalten, die er gegessen hat. Wenn aus der Donau jemand um Hilfe ruft, ist die Hilfe gemeint."
+  },
+  "p_donauwels": {
+    "group": "leute",
+    "place": "Fischerviertel, Donauufer",
+    "notes": [
+      {
+        "text": "Ein Fisch, so lang wie ein Bus. Er ruft um Hilfe, mit fremden Stimmen. Eine davon ist Hubert."
+      },
+      {"if": ["wels_frieden"], "text": "Hat aufgehört zu rufen. Hubert hat ihn darum gebeten, von innen."}
+    ],
+    "title": "Der Donauwels"
   }
 }
