@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.254.0
+
+- 2026-12-29 (a580aa4): feat(figures): add materials and room for finer models
+
 ## SemVer v0.253.0
 
-- 2026-12-29 (cc38941): docs: describe the monsters
+- 2026-12-29 (4987864): docs: describe the monsters
 - 2026-12-29 (ede0e89): feat(world): let the minster builder work on the square at night
 
 ## SemVer v0.252.0

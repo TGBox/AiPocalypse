@@ -8,9 +8,9 @@ extends RefCounted
 enum Shape { BALL, LIMB, BLOCK, RING, DISC, SKIRT }
 enum Join { NEW, SOFT, CUT, PAINT }
 ## How a surface takes the light.
-enum Finish { CLOTH, SKIN, HAIR, METAL, LEATHER, SHELL, WOOD, GLASS, GLOW, WATER }
+enum Finish { CLOTH, SKIN, HAIR, METAL, LEATHER, SHELL, WOOD, GLASS, GLOW, WATER, MASONRY, PLASTER, BOARDS, GRASS, TILES, ROCK, WET }
 
-const MAX_SHAPES: int = 128
+const MAX_SHAPES: int = 176
 const ROWS: int = 5
 const MAX_DOTS: int = 8
 
