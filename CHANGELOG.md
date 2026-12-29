@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.256.0
+
+- 2026-12-29 (39a35dc): feat(ui): build scenery and backdrops from solid models
+
 ## SemVer v0.255.0
 
-- 2026-12-29 (21fe69c): feat(figures): rework the five monsters in detail
+- 2026-12-29 (a40269e): feat(figures): rework the five monsters in detail
 
 ## SemVer v0.254.0
 
