@@ -174,3 +174,13 @@ func test_every_item_has_a_picture() -> bool:
 			push_error("%s has no picture" % id)
 			return false
 	return true
+
+
+func test_hands_find_what_they_hold() -> bool:
+	for yaw: float in [-0.6, 0.0, 0.95]:
+		var target: Vector2 = Vector2(-20, -70)
+		var hand: Vector3 = ScenePainter.grasp(target, 8.0, 4, -12, 2.5, yaw, 0.1)
+		if ScenePainter.spot(hand, 4, -12, 2.5, yaw, 0.1).distance_to(target) > 0.5:
+			return false
+	var look: Dictionary = {"kind": "person", "wear": "labcoat", "mask": "surgeon", "hat": "#6fa8a2", "hatkind": "surgeon", "gloves": "#b2d6d1"}
+	return _check(PersonModel.build(look, "fist", {"reach": [null, Vector3(10, 30, 8)], "finger": true}))

@@ -2,7 +2,8 @@
 
 ## SemVer v0.264.3
 
-- 2026-12-29 (bce3b4e): fix(ui): put mop, scythe, sign, paddle and rule into hands
+- 2026-12-29 (0ef0803): test(figures): check that hands reach what they hold
+- 2026-12-29 (bede0e8): fix(ui): put mop, scythe, sign, paddle and rule into hands
 
 ## SemVer v0.264.2
 
