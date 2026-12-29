@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.258.0
+
+- 2026-12-29 (94b69bb): feat(ui): rework the pictures of things and finds
+
 ## SemVer v0.257.0
 
-- 2026-12-29 (dec75f9): feat(ui): rework the pictures of random encounters
+- 2026-12-29 (605775f): feat(ui): rework the pictures of random encounters
 
 ## SemVer v0.256.0
 
