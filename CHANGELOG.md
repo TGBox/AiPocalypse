@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.267.1
+
+- 2026-12-29 (b6de80d): fix: do not credit skipped steps once the main quest is over
+
 ## SemVer v0.267.0
 
-- 2026-12-29 (e6f717d): feat: go on playing after every ending and attend your own funeral
+- 2026-12-29 (eed45c3): feat: go on playing after every ending and attend your own funeral
 
 ## SemVer v0.266.0
 

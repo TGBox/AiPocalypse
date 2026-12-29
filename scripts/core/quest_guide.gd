@@ -5,6 +5,8 @@ extends RefCounted
 ## The steps come from data/quests.json, the ways from the exits of the maps.
 
 const CITY: String = "city"
+## These finish every earlier step of a quest at once, whether anybody did it or not.
+const OVERTAKEN: Array[String] = ["knoten_da", "finale", "spatz_tot"]
 ## The two plans to travel on. Both contain places, and each one leads to the other.
 const PLANS: Array[String] = [CITY, "region"]
 
@@ -43,8 +45,13 @@ static func lead_of(state: GameState, quest: String) -> String:
 
 
 ## Whether a step or chapter belongs to the way that is followed. On arrival only what was really done counts.
-static func _on_the_way(state: GameState, quest: String, entry: Dictionary, lead: String, done: bool) -> bool:
-	return not entry.has("lead") or entry["lead"] == lead and (done or not leads_over(state, quest))
+static func _on_the_way(state: GameState, quest: String, entry: Dictionary, lead: String) -> bool:
+	return not entry.has("lead") or entry["lead"] == lead and (not leads_over(state, quest) or _earned(state, str(entry.get("done", entry.get("until", "")))))
+
+
+## Whether a condition holds because of what the hero did, and not only because everything is over.
+static func _earned(state: GameState, condition: String) -> bool:
+	return Array(condition.split("|")).any(func(part: String) -> bool: return not part in OVERTAKEN and state.check(part))
 
 
 ## The steps finished so far and the next one, as {"text", "done", "at", "sub"}.
@@ -55,7 +62,7 @@ static func steps(state: GameState, quest: String, lead: String = "") -> Array[D
 	for raw: Variant in Content.quest(quest).get("steps", []):
 		var step: Dictionary = raw as Dictionary
 		var reached: bool = state.check(step["done"])
-		if not _on_the_way(state, quest, step, way, reached):
+		if not _on_the_way(state, quest, step, way):
 			continue
 		var done: bool = state.quest_state(quest) == "done" or reached
 		if not done and not state.check_all(step.get("if", [])) or done and step.has("if"):
@@ -88,7 +95,7 @@ static func next_step(state: GameState, quest: String, lead: String = "") -> Dic
 static func progress(state: GameState, quest: String) -> Vector2i:
 	var way: String = lead_of(state, quest)
 	var all: int = (Content.quest(quest).get("steps", []) as Array).filter(func(step: Dictionary) -> bool:
-		return not step.has("if") and _on_the_way(state, quest, step, way, state.check(step["done"]))).size()
+		return not step.has("if") and _on_the_way(state, quest, step, way)).size()
 	var done: int = steps(state, quest).filter(func(step: Dictionary) -> bool: return step["done"]).size()
 	return Vector2i(done, maxi(all, 1))
 
@@ -106,8 +113,7 @@ static func chapters(state: GameState, quest: String) -> Array[Dictionary]:
 	var way: String = lead_of(state, quest)
 	for index: int in all.size():
 		var entry: Dictionary = all[index]
-		var past: bool = state.check(str(entry["until"]))
-		if entry.has("not_lead") and (way == entry["not_lead"] or leads_over(state, quest)) or not _on_the_way(state, quest, entry, way, past):
+		if entry.has("not_lead") and (way == entry["not_lead"] or leads_over(state, quest)) or not _on_the_way(state, quest, entry, way):
 			continue
 		out.append(entry.merged({"page": index + 1}))
 	return out
