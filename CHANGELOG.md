@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.268.0
+
+- 2026-12-29 (48e7b3c): feat: let nine people talk about what became of SPATZ
+
 ## SemVer v0.267.1
 
-- 2026-12-29 (b6de80d): fix: do not credit skipped steps once the main quest is over
+- 2026-12-29 (6636868): fix: do not credit skipped steps once the main quest is over
 
 ## SemVer v0.267.0
 

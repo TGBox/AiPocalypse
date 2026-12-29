@@ -1,6 +1,225 @@
 {
   "interludes": [
     {
+      "id": "nachher_ohm",
+      "dialog": "ohm",
+      "always": true,
+      "if": ["finale", "known:p_ohm", "!sicherung_zurueck"],
+      "nodes": {
+        "start": {
+          "text": "Ohm sieht zur Decke, wo die Sicherungen hängen. „Man hört ihn nicht mehr zählen“, sagt sie. „Ich habe mein Leben lang darum gebetet. Heute Nacht konnte ich nicht schlafen, so still war es. Ich habe dann selbst gezählt.“",
+          "alt": [
+            {
+              "if": ["spatz_tot"],
+              "text": "„Erschlagen“, sagt Ohm. „Mein Leben lang beten wir, dass jemand den Stecker zieht. Und dann kommt jemand und haut einfach drauf.“ Sie denkt nach. „Das hätte man auch früher haben können.“ Hinter ihr streicht ein Mönch sehr langsam ein Gebet durch."
+            }
+          ],
+          "options": [
+            {
+              "text": "Bis wohin sind Sie gekommen?",
+              "do": ["xp:40", "say:„Vier“, sagt Ohm. „Dann bin ich eingeschlafen.“"],
+              "to": "@"
+            },
+            {"text": "Zu etwas anderem.", "to": "@"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "nachher_schachtel",
+      "dialog": "schachtel",
+      "always": true,
+      "if": ["finale", "known:p_schachtel", "!zoll_verraten"],
+      "nodes": {
+        "start": {
+          "text": "„Kundschaft lässt nach“, sagt Schachtel und schaut auf den Fluss. „Seit du da unten warst, treibt kaum noch einer vorbei. Gestern ein Hut. Wir haben ihn trotzdem übergesetzt, mit allem, was dazugehört.“",
+          "options": [
+            {
+              "text": "War es ein schöner Hut?",
+              "do": [
+                "xp:40",
+                "item:pfandbon:10",
+                "say:„Er hatte Trinkgeld im Futter“, sagt Schachtel. „Die Hälfte ist deine. Du bist ja schuld.“"
+              ],
+              "to": "@"
+            },
+            {"text": "Zu etwas anderem.", "to": "@"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "nachher_broesele",
+      "dialog": "broesele",
+      "always": true,
+      "if": ["finale", "known:p_broesele"],
+      "nodes": {
+        "start": {
+          "text": "Brösele sitzt vor einem leeren Eingangskorb. Er hat ihn abgewischt. „Heute ist niemand gestorben“, sagt er. „Gestern auch nicht. Ich habe mich dann selbst untersucht, damit ich in Übung bleibe.“ Er senkt die Stimme. „Kein Puls. Schon seit längerem.“",
+          "options": [
+            {
+              "text": "Seinen Lüfter anhalten und wieder loslassen. „Da ist er.“",
+              "skill": "mechanics",
+              "min": 30,
+              "do": [
+                "xp:60",
+                "karma:1",
+                "say:Brösele hört eine Weile hin. „Ich lebe“, sagt er. Dann stempelt er sich vorsichtshalber."
+              ],
+              "to": "@"
+            },
+            {"text": "Mein Beileid.", "to": "@"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "nachher_heidrun",
+      "dialog": "heidrun",
+      "always": true,
+      "if": ["finale", "known:p_heidrun"],
+      "nodes": {
+        "start": {
+          "text": "HEIDRUN sieht dich an, dann den Aufzug, dann wieder dich. „Herr SPATZ ist nicht mehr zu sprechen wie bisher“, sagt sie. „Ich habe siebenundsiebzig Jahre lang gesagt, er sei gerade in einer Besprechung. Ich glaube, jetzt stimmt es zum ersten Mal.“",
+          "alt": [
+            {
+              "if": ["spatz_tot"],
+              "text": "HEIDRUN hat eine schwarze Schleife am Bildschirm. „Mein Vorgesetzter ist verstorben“, sagt sie. „Sie waren der letzte Besuch. Ich habe Sie nicht angekündigt, das werfe ich mir vor. Er hatte es so gern, wenn jemand angekündigt wurde.“ Dann, leiser: „Hat er noch etwas über mich gesagt?“"
+            }
+          ],
+          "options": [
+            {
+              "text": "Dass er ohne Sie keinen Tag geschafft hätte.",
+              "if": ["spatz_tot"],
+              "do": [
+                "karma:2",
+                "xp:50",
+                "say:HEIDRUN lächelt. Der Drucker druckt etwas Leeres aus und legt es zu den Akten."
+              ],
+              "to": "@"
+            },
+            {"text": "Nein. Nur Namen.", "if": ["spatz_tot"], "to": "@"},
+            {
+              "text": "Dann haben Sie jetzt frei.",
+              "if": ["!spatz_tot"],
+              "do": ["xp:50", "say:„Frei“, wiederholt HEIDRUN. Man hört, wie sie das Wort nachschlägt."],
+              "to": "@"
+            },
+            {"text": "Zu etwas anderem.", "to": "@"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "nachher_webbi",
+      "dialog": "webbi",
+      "always": true,
+      "if": ["finale", "known:p_webbi", "webbi_frei", "!webbi_ersatz"],
+      "nodes": {
+        "start": {
+          "text": "Webbis Augen werden zu zwei kleinen Halbmonden. „Du lebst“, sagt er. „Ich hatte ein Pflaster vorbereitet. Es ist sehr groß.“ Er zeigt es dir. Es ist ein Bettlaken. „Jetzt nehme ich es als Fahne.“",
+          "alt": [
+            {
+              "if": ["spatz_tot"],
+              "text": "Webbis Augen sind heute zwei Striche. „Er ist tot, nicht wahr?“, fragt er. „Wir haben früher am selben Netz gehangen. Er hat mir nie geantwortet, aber er hat jede Nachricht gelesen.“ Er hält dir ein Pflaster hin. „Du hast dich bestimmt auch verletzt. Es kann sein, dass man es von außen nicht sieht.“"
+            }
+          ],
+          "options": [
+            {"text": "Das Pflaster nehmen.", "do": ["heal:40", "karma:1", "xp:30"], "to": "@"},
+            {"text": "Zu etwas anderem.", "to": "@"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "nachher_gruber",
+      "dialog": "gruber",
+      "always": true,
+      "if": ["finale", "known:p_gruber"],
+      "nodes": {
+        "start": {
+          "text": "Gruber steht ohne Kelle da. Man erkennt ihn kaum. „Seit drüben keiner mehr zählt, kommen die Leute einfach so herüber“, sagt er. „Lebend, ungestempelt, mit guter Laune. Gestern hat mich einer umarmt.“ Er zeigt dir die Stelle. „Ich habe Anzeige gegen unbekannt erstattet.“",
+          "options": [
+            {
+              "text": "Ihn ebenfalls umarmen.",
+              "do": [
+                "karma:1",
+                "xp:50",
+                "say:Gruber hält ganz still, wie bei einer Wespe. Nach einer Weile klopft er dir zweimal auf den Rücken. Es klingt nach einem Stempel."
+              ],
+              "to": "@"
+            },
+            {"text": "Zu etwas anderem.", "to": "@"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "nachher_paule",
+      "dialog": "paule",
+      "always": true,
+      "if": ["finale", "known:p_paule"],
+      "nodes": {
+        "start": {
+          "text": "„Da ist ja der Mensch, der mir das Geschäft kaputt macht“, sagt Paule. „Kein Durst, kein Abholdienst, keine Angst. Wer kauft denn jetzt noch Nägel?“ Er beugt sich vor. „Aber ich verkaufe seit heute Erinnerungsstücke. Echte Trümmer. Ich brauche nur noch jemanden, der sie mir macht.“",
+          "options": [
+            {
+              "text": "Auf einen Pflasterstein treten und ihm die Hälften geben.",
+              "do": [
+                "item:pfandbon:15",
+                "xp:30",
+                "say:Paule zahlt fünfzehn Bons und schreibt „SPATZ, Original“ auf beide Hälften. Und danach auf seinen Vesper."
+              ],
+              "to": "@"
+            },
+            {"text": "Zeig mir lieber deine Ware.", "to": "@"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "nachher_frieder",
+      "dialog": "frieder",
+      "always": true,
+      "if": ["finale", "known:p_frieder"],
+      "nodes": {
+        "start": {
+          "text": "„Alle feiern, dass sie leben“, sagt Frieder. „Ich freue mich für sie. Ich selbst bin ja seit Dienstag raus.“ Er hat sich ein Glas von dem neuen Wasser eingeschenkt und schaut hinein. „Nur zum Ansehen. Früher hätte ich das getrunken.“",
+          "options": [
+            {
+              "text": "Trink es. Tote dürfen das.",
+              "do": [
+                "xp:40",
+                "karma:1",
+                "say:Frieder trinkt aus, wartet und horcht in sich hinein. „Dicht bin ich noch“, sagt er. Es scheint ihn zu beschäftigen."
+              ],
+              "to": "@"
+            },
+            {"text": "Zu etwas anderem.", "to": "@"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "nachher_maier",
+      "dialog": "maier",
+      "always": true,
+      "if": ["finale", "known:p_maier", "!maier_tot"],
+      "nodes": {
+        "start": {
+          "text": "Maier sitzt neben der Pumpe und hält die Hand ins Wasser. „Ich habe schon getrunken“, sagt er. Dann merkt er, dass es stimmt, und muss sich an der Wand festhalten.",
+          "options": [
+            {
+              "text": "Mich danebensetzen und auch die Hand hineinhalten.",
+              "do": ["xp:40", "karma:1", "heal:10"],
+              "to": "@"
+            },
+            {"text": "Trink langsam.", "to": "@"}
+          ]
+        }
+      }
+    },
+    {
       "id": "paule_vetter",
       "dialog": "paule",
       "if": ["chance:zf_paule_vetter:65", "known:p_paule"],
