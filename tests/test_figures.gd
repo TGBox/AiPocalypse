@@ -117,3 +117,60 @@ func test_skeletons_and_things_fit_into_a_model() -> bool:
 		if not _check(ThingModel.build(kind, Color.WHITE)):
 			return false
 	return _check(BonesModel.build_skull({"hat": "#d8a020", "hatkind": "helmet"}))
+
+
+## Everything the pictures beside the conversations, the slides and the quirks consist of.
+func test_every_picture_fits_into_the_studio() -> bool:
+	var painter: ScenePainter = ScenePainter.new()
+	painter.rehearsing = true
+	painter.canvas = Control.new()
+	# Outside of a redraw only the models count. The brushes complain about that.
+	Engine.print_error_messages = false
+	for moment: float in [0.0, 1.3, 4.1]:
+		painter.time = moment
+		painter.talking = moment > 1.0
+		for id: String in RoadScenes.IDS + ThingScenes.IDS + FindScenes.IDS + PlaceScenes.IDS + MonsterScenes.IDS:
+			var nodes: Array = ["start"]
+			if FileAccess.file_exists("res://data/dialogs/%s.json" % id):
+				nodes.append_array(Content.dialog(id).keys())
+			for node: String in nodes:
+				SceneBook.draw(id, node, painter)
+		for find: Dictionary in _surprises():
+			SceneBook.draw(SurpriseScenes.ID, str(find["art"]), painter)
+		for art: String in ["office", "ledger", "plug", "fort", "river", "glider", "sparrow", "dog", "hero", "tower", "ruin"]:
+			SlideArt.paint(art, painter)
+		for quirk: String in Content.load_file("perks"):
+			TraitPicture.paint(quirk, painter)
+		PickleJar.draw_back(painter)
+		PickleJar.draw_front(painter)
+	Engine.print_error_messages = true
+	painter.canvas.free()
+	for key: String in painter.rehearsal:
+		if int(painter.rehearsal[key]) < 1 or int(painter.rehearsal[key]) >= FigureModel.MAX_SHAPES:
+			push_error("%s consists of %d shapes" % [key, painter.rehearsal[key]])
+			return false
+	return painter.rehearsal.size() > 400
+
+
+func _surprises() -> Array:
+	var out: Array = []
+	var open: Array = [Content.load_file("finds")]
+	while not open.is_empty():
+		var next: Variant = open.pop_back()
+		if next is Dictionary and next.has("art"):
+			out.append(next)
+		if next is Dictionary:
+			open.append_array(next.values())
+		elif next is Array:
+			open.append_array(next)
+	return out
+
+
+func test_every_item_has_a_picture() -> bool:
+	var unknown: PackedVector4Array = StageModel.build(ItemIcon.model.bind("no such thing")).data
+	for id: String in Content.load_file("items"):
+		var model: FigureModel = StageModel.build(ItemIcon.model.bind(ItemIcon.picture_of(id)))
+		if not _check(model) or model.data == unknown:
+			push_error("%s has no picture" % id)
+			return false
+	return true

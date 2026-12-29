@@ -2,7 +2,8 @@
 
 ## SemVer v0.264.0
 
-- 2026-12-29 (64a4f3a): feat(ui): rework the pickle jar
+- 2026-12-29 (0a59a07): test(figures): check that every picture fits into the studio
+- 2026-12-29 (eaab4c9): feat(ui): rework the pickle jar
 
 ## SemVer v0.263.0
 
