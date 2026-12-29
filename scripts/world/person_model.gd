@@ -57,6 +57,16 @@ static func build_head(look: Dictionary, pose: Dictionary = {}) -> FigureModel:
 	return made._m
 
 
+## One more head on a model that already has something else. "at" is where it sits and how it is turned.
+static func put_head(model: FigureModel, look: Dictionary, at: Transform3D, pose: Dictionary = {}) -> void:
+	var made: PersonModel = _head_maker(look, pose)
+	var old: Transform3D = model.frame
+	made._m = model
+	model.frame = old * at.scaled_local(Vector3.ONE * HEAD_SIZE)
+	made._add_head()
+	model.frame = old
+
+
 ## Hair, beard, glasses and hat on somebody else's skull. The frame of the model has to sit in the head.
 static func dress_head(model: FigureModel, look: Dictionary) -> void:
 	var made: PersonModel = _head_maker(look, {})
@@ -119,22 +129,24 @@ func _build(is_hero: bool) -> void:
 	if not _robe:
 		_add_extra()
 	_m.frame = _m.frame.translated_local(HEAD).scaled_local(Vector3.ONE * HEAD_SIZE)
+	if _pose.get("headless", false):
+		_add_neck()
+		return
 	_add_head()
 	if _look.get("rider", false):
 		_add_rider()
 
 
+## What is left when the head has found a job of its own.
+func _add_neck() -> void:
+	_m.disc(Vector3(0, -4.2, -0.4), 2.1, 0.8, 0.4, _skin, Finish.SKIN)
+	_m.disc(Vector3(0, -3.6, -0.4), 1.7, 0.4, 0.2, Color(0.56, 0.08, 0.08), Finish.WET)
+	_m.disc(Vector3(0, -3.3, -0.7), 0.7, 0.5, 0.2, Color(0.90, 0.86, 0.74), Finish.SHELL)
+
+
 ## Something has moved in and does the steering from up here.
 func _add_rider() -> void:
-	var flesh: Color = Color(0.70, 0.22, 0.24)
-	var beat: float = 1.0 + float(_pose.get("breath", 0.0)) * 0.10
-	_m.ball(Vector3(0.4, 5.2, -0.6), Vector3(3.6, 3.0, 3.4) * beat, flesh, Finish.SKIN)
-	_m.ball(Vector3(1.6, 6.6, 0.0), Vector3(2.2, 2.0, 2.2) * beat, flesh.lightened(0.08), Finish.SKIN, Join.SOFT, 0.8)
-	for i: int in 5:
-		var way: Vector3 = Basis(Vector3.UP, i * TAU / 5.0 + 0.5) * Vector3(0, 0, 1)
-		_m.limb(way * 2.4 + Vector3(0, 4.6, 0), way * 4.0 + Vector3(0, 1.0 - i % 2, 0), 0.7, 0.35, flesh.darkened(0.3), Finish.SKIN)
-	_m.ball(Vector3(0.6, 6.0, 2.6), Vector3.ONE * 1.3, Color(0.93, 0.92, 0.88), Finish.SHELL)
-	_m.mark(Vector3(0.6, 6.0, 3.9), Vector3(0, 0, 1), Vector2(1, 1), Color(1.0, 0.25, 0.14))
+	MonsterModel.sit_on(_m, Vector3(0.3, 3.4, -0.4), 1.0 + float(_pose.get("breath", 0.0)) * 0.10)
 
 
 func _coat_color() -> Color:
@@ -156,7 +168,8 @@ func _coat_color() -> Color:
 
 func _add_legs() -> void:
 	var trousers: Color = color_of(_look, "trousers", "#4a443a")
-	var bare: bool = _wear == "skirt" and not _robe
+	var patient: bool = _wear == "patient"
+	var bare: bool = (_wear == "skirt" or patient) and not _robe
 	var fall: float = float(_pose.get("fall", 0.0))
 	for side: float in [-1.0, 1.0]:
 		var way: float = _step * side
@@ -170,10 +183,20 @@ func _add_legs() -> void:
 		if _pose.get("sit", false):
 			knee = Vector3(3.6 * side, 21.0, 10.5)
 			ankle = Vector3(3.6 * side, 7.0, 10.0)
-		var cloth: Color = Color(0.26, 0.22, 0.22) if bare else trousers
-		var thick: float = 2.4 if bare else 3.1 * lerpf(1.0, _wide, 0.6)
-		_m.limb(hip, knee, thick, 2.35, cloth)
-		_m.limb(knee, ankle, 2.2 if bare else 2.35, 1.5 if bare else 1.75, cloth, Finish.CLOTH, Join.SOFT, 0.8)
+		var cloth: Color = _skin if patient else Color(0.26, 0.22, 0.22) if bare else trousers
+		var cover: Finish = Finish.SKIN if patient else Finish.CLOTH
+		if patient:
+			hip.x = 2.0 * side
+			knee = Vector3(2.1 * side, knee.y, knee.z * 0.6)
+			ankle.x = 2.4 * side
+		var thick: float = 1.9 if patient else 2.4 if bare else 3.1 * lerpf(1.0, _wide, 0.6)
+		_m.limb(hip, knee, thick, 1.9 if patient else 2.35, cloth, cover)
+		_m.limb(knee, ankle, 1.9 if patient else 2.2 if bare else 2.35, 1.5 if bare else 1.75, cloth, cover, Join.SOFT, 0.8)
+		if patient: # Barefoot, and nobody minds.
+			_m.limb(ankle, ankle + Vector3(0.2 * side, -1.9, 2.2), 1.35, 1.3, _skin, Finish.SKIN, Join.SOFT, 0.6)
+			for i: int in 4:
+				_m.ball(ankle + Vector3((-0.9 + i * 0.6) * side, -2.4, 4.0 - i * 0.25), Vector3(0.42, 0.45, 0.7), _skin, Finish.SKIN, Join.SOFT, 0.2)
+			continue
 		_m.limb(ankle + Vector3(0, -1.0 if bare else 2.6, 0), ankle + Vector3(0, -1.6, 0), 1.6 if bare else 2.15, 1.7, FigureModel.LEATHER, Finish.LEATHER)
 		_m.block(ankle + Vector3(0.15 * side, -1.9, 1.7), Vector3(1.65, 1.25, 3.3), 1.1, FigureModel.LEATHER, Finish.LEATHER, Join.SOFT, 0.9)
 		_m.paint_block(ankle + Vector3(0, -3.0, 1.7), Vector3(3, 0.5, 5), FigureModel.BLACK, Finish.LEATHER)
@@ -191,10 +214,11 @@ func _add_torso() -> void:
 		for side: float in [-1.0, 1.0]:
 			_m.ball(Vector3(1.9 * side, 31.0, 1.9), Vector3(2.0, 1.9, 1.7), _coat, _coat_finish, Join.SOFT, 1.3)
 	if not _robe:
-		if not _wear in ["skirt", "coat", "labcoat"]:
+		if not _wear in ["skirt", "coat", "labcoat", "patient"]:
 			_m.paint_block(Vector3(0, 18.6, 0), Vector3(9, 3.4, 9), color_of(_look, "trousers", "#4a443a"))
-		_m.paint_block(Vector3(0, 22.6, 0), Vector3(9, 0.8, 9), FigureModel.LEATHER, Finish.LEATHER)
-		_m.paint_block(Vector3(0, 22.6, 5), Vector3(1.0, 0.9, 3), FigureModel.BRASS, Finish.METAL)
+		if _wear != "patient":
+			_m.paint_block(Vector3(0, 22.6, 0), Vector3(9, 0.8, 9), FigureModel.LEATHER, Finish.LEATHER)
+			_m.paint_block(Vector3(0, 22.6, 5), Vector3(1.0, 0.9, 3), FigureModel.BRASS, Finish.METAL)
 
 
 ## A pointed opening below the neck that shows what is worn underneath.
@@ -243,9 +267,32 @@ func _add_clothes() -> void:
 			_m.paint_ball(Vector3(2.8, 31, 3), Vector3(1.5, 1.8, 3), _coat.darkened(0.45))
 			_m.paint_ball(Vector3(-2.6, 26, 3), Vector3(1.6, 1.3, 3), _coat.lightened(0.18))
 			_m.paint_ball(Vector3(1.0, 30, -4), Vector3(1.8, 2.2, 3), _coat.darkened(0.4))
-			for i: int in 5:
-				var spot: Vector3 = Basis(Vector3.UP, i * TAU / 5.0 + 0.4) * Vector3(0, 21.0, 3.6) * Vector3(_wide, 1, 1)
-				_m.limb(spot, spot + Vector3(0, -3.0 - i % 3, 0.4), 1.6, 0.5, _coat.darkened(0.12), Finish.CLOTH)
+			for i: int in 9: # What is left of the hem.
+				var turn: Basis = Basis(Vector3.UP, i * TAU / 9.0 + 0.2)
+				var spot: Vector3 = turn * Vector3(0, 0, 3.5) * Vector3(lerpf(1.0, _wide, 0.8) * 1.25, 1, 1)
+				var long: float = 1.4 + (i * 5 % 4) * 0.55
+				_m.block(spot + Vector3(0, 22.4 - long, 0), Vector3(1.25, long, 0.28), 0.25, _coat.darkened(0.10 + 0.06 * (i % 3)), Finish.CLOTH, Join.NEW, 0.0, turn * Basis.from_euler(Vector3(-0.12, 0, 0.16 * (i % 3 - 1))))
+		"patient":
+			_m.skirt(Vector3(sway * 0.3, 16.6, 0), 6.4 * lerpf(1.0, _wide, 0.6), 7.2, 4.5 * _wide, 1.14, _coat)
+			for i: int in 6:
+				_m.paint_ball(Vector3(-3.6 + i % 3 * 3.6, 20.0 - i / 3 * 5.4, 5), Vector3(0.45, 0.45, 3), Color(0.30, 0.48, 0.55))
+			for spot: Vector3 in [Vector3(2.2, 14.6, 1.2), Vector3(3.2, 12.8, 1.5), Vector3(1.6, 11.4, 0.8), Vector3(2.8, 10.2, 0.6), Vector3(3.6, 16.2, 0.5)]:
+				_m.paint_ball(Vector3(spot.x, spot.y, 5), Vector3(spot.z, spot.z * 1.3, 3), FigureModel.BLOOD)
+			_m.paint_block(Vector3(0, 14, -6), Vector3(0.8, 9, 4), _skin, Finish.SKIN)
+			_m.use_group(_torso)
+			_m.paint_ball(Vector3(0, 37.4, 3), Vector3(2.6, 2.4, 3), _skin, Finish.SKIN)
+			for i: int in 6:
+				_m.paint_ball(Vector3(-3.4 + i % 3 * 3.4, 32.4 - i / 3 * 5.0, 4), Vector3(0.45, 0.45, 3), Color(0.30, 0.48, 0.55))
+			for spot: Vector3 in [Vector3(-1.4, 33.4, 0.6), Vector3(-1.9, 32.0, 0.9), Vector3(-1.0, 30.6, 0.7), Vector3(-2.2, 29.4, 0.5)]:
+				_m.paint_ball(Vector3(spot.x, spot.y, 4), Vector3(spot.z * 1.2, spot.z, 3), FigureModel.BLOOD)
+			_m.paint_block(Vector3(0, 27, -5), Vector3(0.8, 9, 3), _skin, Finish.SKIN)
+			for i: int in 2: # Tied at the back, by somebody else.
+				_m.limb(Vector3(-1.4, 33.0 - i * 6.0, -3.5), Vector3(1.4, 33.0 - i * 6.0, -3.5), 0.3, 0.3, _coat.darkened(0.3))
+			# The dose of happiness came in through here.
+			_m.block(Vector3(7.0 * _wide, 27.4, 0.4), Vector3(0.6, 1.0, 0.9), 0.3, FigureModel.LINEN, Finish.CLOTH)
+			_m.limb(Vector3(7.4 * _wide, 27.2, 0.9), Vector3(8.6 * _wide, 23.0, 2.0), 0.25, 0.25, Color(0.62, 0.86, 0.42), Finish.GLASS)
+			_m.limb(Vector3(8.6 * _wide, 23.0, 2.0), Vector3(7.8 * _wide, 17.0 + sway, 2.6), 0.25, 0.25, Color(0.62, 0.86, 0.42), Finish.GLASS, Join.SOFT, 0.3)
+			_m.ring(Vector3(-7.2 * _wide, 23.2, 1.4), 1.35, 0.35, Color(0.92, 0.90, 0.84), Finish.SHELL)
 		"leather":
 			_add_opening(_second, 6.0)
 			_m.paint_block(Vector3(0, 27, 5), Vector3(0.25, 5, 5), FigureModel.STEEL, Finish.METAL)
@@ -346,7 +393,7 @@ func _add_arms() -> void:
 	elif _icon in POLES:
 		hands[1] = Vector3(8.0, 25.0, 4.2 - _step * 1.5)
 		bend[1] = Vector3(1.6, -1.0, -1.6)
-	var rolled: bool = _wear in ["suspenders", "rags"] or _look.get("apron", false)
+	var rolled: bool = _wear in ["suspenders", "rags", "patient"] or _look.get("apron", false)
 	var bare: float = 0.45 if rolled and _armor == "" and not _robe else 0.92
 	for i: int in 2:
 		var side: float = i * 2.0 - 1.0
@@ -566,11 +613,17 @@ func _add_face(head: int) -> void:
 	var curve: float = {"smile": 0.35, "gap": 0.35, "gold": 0.3, "grim": -0.3}.get(mouth, 0.0)
 	for side: float in [-1.0, 1.0]:
 		_m.paint_limb(Vector3(0, -2.2, 3.2), Vector3(1.25 * side, -2.2 + curve, 2.9), 0.24, lips, Finish.SKIN)
-	if mouth == "grin": # From ear to ear, and it does not go away.
+	if mouth == "grin": # From ear to ear, and it does not go away. Somebody has helped with a stapler.
 		for side: float in [-1.0, 1.0]:
-			_m.paint_limb(Vector3(0, -2.3, 3.0), Vector3(2.5 * side, -0.9, 2.2), 0.62, Color(0.45, 0.04, 0.05), Finish.SKIN)
-			for i: int in 4:
-				_m.paint_ball(Vector3((0.3 + i * 0.6) * side, -2.25 + i * i * 0.10, 3.1 - i * 0.22), Vector3(0.24, 0.30, 1.0), Color(0.93, 0.90, 0.80), Finish.SHELL)
+			_m.paint_limb(Vector3(0, -2.35, 3.0), Vector3(1.5 * side, -1.95, 2.8), 0.72, Color(0.36, 0.03, 0.05), Finish.WET)
+			_m.paint_limb(Vector3(1.5 * side, -1.95, 2.8), Vector3(2.8 * side, -0.5, 1.6), 0.46, Color(0.46, 0.05, 0.06), Finish.WET)
+			for i: int in 5:
+				_m.paint_block(Vector3((0.22 + i * 0.44) * side, -2.02 + i * i * 0.055, 3.1 - i * 0.18), Vector3(0.18, 0.26, 1.0), Color(0.93, 0.90, 0.80), Finish.SHELL)
+				if i < 4:
+					_m.paint_block(Vector3((0.22 + i * 0.44) * side, -2.72 + i * i * 0.075, 3.1 - i * 0.18), Vector3(0.17, 0.2, 1.0), Color(0.88, 0.84, 0.70), Finish.SHELL)
+			for i: int in 2:
+				_m.limb(Vector3((2.1 + i * 0.5) * side, -1.0 + i * 0.5, 2.75 - i * 0.55), Vector3((2.5 + i * 0.4) * side, -1.7 + i * 0.6, 2.3 - i * 0.5), 0.12, 0.12, FigureModel.STEEL, Finish.METAL)
+			_m.use_group(head)
 	if open > 0.0 or mouth in ["smile", "gap", "gold"]:
 		_m.paint_ball(Vector3(0, -2.25 - open * 0.3, 3.2), Vector3(0.95, 0.24 + open * 0.55, 1.6), Color(0.20, 0.05, 0.05))
 		_m.paint_block(Vector3(0, -2.05, 3.2), Vector3(0.8, 0.16, 1.6), Color(0.93, 0.90, 0.80), Finish.SHELL)

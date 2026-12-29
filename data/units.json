@@ -3310,7 +3310,7 @@
       "hat": "",
       "skin": "#e8c8b0",
       "hair": "#b09050",
-      "wear": "rags",
+      "wear": "patient",
       "build": 0.85,
       "mouth": "grin"
     },
@@ -3346,7 +3346,7 @@
       "skin": "#dcb098",
       "hair": "#5a3a2a",
       "hairdo": "bun",
-      "wear": "rags",
+      "wear": "patient",
       "build": 0.75,
       "mouth": "grin"
     },

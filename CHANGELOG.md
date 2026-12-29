@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.255.0
+
+- 2026-12-29 (21fe69c): feat(figures): rework the five monsters in detail
+
 ## SemVer v0.254.0
 
-- 2026-12-29 (a580aa4): feat(figures): add materials and room for finer models
+- 2026-12-29 (7219b0a): feat(figures): add materials and room for finer models
 
 ## SemVer v0.253.0
 
