@@ -2,7 +2,8 @@
 
 ## SemVer v0.248.0
 
-- 2026-12-29 (273463a): feat(combat): add five kinds of monsters and let them roam city and country
+- 2026-12-29 (d6d1275): test(combat): cover the habits of the monsters
+- 2026-12-29 (763fa85): feat(combat): add five kinds of monsters and let them roam city and country
 
 ## SemVer v0.247.0
 
