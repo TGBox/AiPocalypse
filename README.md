@@ -76,6 +76,7 @@ Im Kampf hat jede Figur Aktionspunkte (AP) für Schritte, Angriffe und Gegenstä
 - **Umland:** Vom Stadtrand führt eine zweite Karte nach Neu-Ulm, ins Blautal, ins Donautal, zum Kloster Wiblingen, zum Sender Ermingen, zur Klinik am Eselsberg, in den Tiergarten, zur Universität, nach Altheim/Alb und zur Löwenmensch-Höhle. Unbekanntes Land ist schwarz, bis man dort war.
 - **Orte in der Stadt:** Museum Brot und Kunst, Theater Ulm und Donaustadion haben eigene Karten und Missionen. Darunter verbinden die Gänge der Bundesfestung acht Orte miteinander.
 - **Orte, die sich ändern:** Karten mit `"live": true` lassen Dinge und Leute sofort kommen und gehen, wenn sich ihre `if`-Bedingung ändert. `calm_if` an Einheiten beendet Feindschaft, `weak_if` schwächt sie.
+- **Monster:** Zusammengelegte Haushalte, Donauwels, Nachwuchs, Gutgelaunte und nachts der Münsterbauer. Was sie im Kampf anders machen, steht unter `nature` in `data/units.json`, erklärt in `scripts/core/monster.gd`.
 - **Gruppen:** Vier Gruppen merken sich, wem du hilfst. Freunde öffnen Türen und geben Rabatt, Feinde schießen.
 - **Begleitung:** Sechs Leute und Geräte gehen mit, haben eine Meinung zu deinen Taten und können sterben. Verarzten geht mit Rechtsklick.
 - **Folgen:** Fast jeder kann sterben, und Missionen, Gespräche und Enden richten sich danach. Wer etwas sieht, hilft, flieht oder erzählt es weiter. Nur wer für die Hauptmission noch gebraucht wird, ist geschützt.

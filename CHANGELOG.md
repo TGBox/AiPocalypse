@@ -2,7 +2,8 @@
 
 ## SemVer v0.253.0
 
-- 2026-12-29 (e01c61e): feat(world): let the minster builder work on the square at night
+- 2026-12-29 (cc38941): docs: describe the monsters
+- 2026-12-29 (ede0e89): feat(world): let the minster builder work on the square at night
 
 ## SemVer v0.252.0
 
