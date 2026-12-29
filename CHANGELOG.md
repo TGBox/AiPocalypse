@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.261.0
+
+- 2026-12-29 (adc2b97): feat(ui): rework the pictures of the quirks
+
 ## SemVer v0.260.0
 
-- 2026-12-29 (000cf2a): feat(ui): rework the surprises in cupboards and chests
+- 2026-12-29 (65cc67e): feat(ui): rework the surprises in cupboards and chests
 
 ## SemVer v0.259.0
 
