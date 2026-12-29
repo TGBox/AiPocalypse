@@ -1348,5 +1348,30 @@
     "group": "danach",
     "title": "Halb Löwe, halb Mensch",
     "text": "Vor vierzigtausend Jahren saß jemand in dieser Höhle und schnitzte aus einem Mammutzahn einen Menschen mit Löwenkopf. Das dauerte ungefähr vierhundert Stunden. In dieser Zeit hat er kein einziges Mal gejagt. Die anderen haben ihn trotzdem gefüttert.\n\nGefunden wurde die Figur 1939, in mehr als zweihundert Stücken, eine Woche vor dem Krieg. Dann hatte man dreißig Jahre anderes zu tun.\n\nDie Leute vom Lonetal sagen: Er war das Erste, was wir uns ausgedacht haben. SPATZ war das Letzte. Dazwischen hätte man aufhören können."
+  },
+  "zusammengelegt": {
+    "group": "heute",
+    "title": "Die Zusammengelegten",
+    "text": "2070 fehlten in Ulm viertausend Wohnungen. Die Stadt bat SPATZ, die Mieter zusammenzulegen. SPATZ fragte nach, ob das wörtlich gemeint sei. Es war Freitagnachmittag, und jemand klickte auf Ja.\n\nSeitdem teilen sich je drei Personen einen Körper, zwei Bäder und eine Meinung, um die sie streiten. Schlägt man einen Kopf aus, übernimmt der nächste. Er hat meistens nur darauf gewartet."
+  },
+  "p_wg": {
+    "group": "leute",
+    "place": "Weststadt, Wohnblock",
+    "notes": [
+      {
+        "text": "Drei Mieter in einem Körper. Frau Kern kocht, Murat isst, Herr Vogt schläft. Sie nennen das Arbeitsteilung."
+      },
+      {
+        "if": ["zl_frei"],
+        "text": "Wohnen wieder in drei Körpern. Sie frühstücken trotzdem zusammen, aus Gewohnheit mit einer Gabel."
+      }
+    ],
+    "title": "WG Kern-Yılmaz-Vogt"
+  },
+  "p_frau_kern": {
+    "group": "leute",
+    "place": "Weststadt, Wohnblock",
+    "notes": [{"text": "War siebzig Jahre die mittlere von dreien. Hat jetzt ein Bad für sich."}],
+    "title": "Frau Kern"
   }
 }

@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.250.0
+
+- 2026-12-29 (d666bf7): feat(world): add the block of flats where SPATZ solved the housing shortage
+
 ## SemVer v0.249.0
 
-- 2026-12-29 (ce151f4): feat(ui): draw the things around the monsters
+- 2026-12-29 (eae42fa): feat(ui): draw the things around the monsters
 
 ## SemVer v0.248.0
 

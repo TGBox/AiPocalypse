@@ -1661,5 +1661,13 @@
     "value": 260,
     "grams": 4000,
     "icon": "ore"
+  },
+  "zl_handbuch": {
+    "name": "Handbuch der Zusammenlegeanlage",
+    "text": "Vierhundert Seiten. Drei davon über das Zurück. „Bitte Mieter vorher beschriften“, steht dort, zweimal unterstrichen.",
+    "type": "misc",
+    "value": 20,
+    "grams": 900,
+    "icon": "book"
   }
 }

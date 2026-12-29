@@ -1,0 +1,23 @@
+{
+  "_start": [{"if": ["wg_dank"], "to": "danach"}, {"if": [], "to": "start"}],
+  "start": {
+    "text": "Frau Kern steht ganz allein in der Küche und dreht sich im Kreis. Es geht. „Murat ist verreist“, sagt sie. „Zum ersten Mal ohne mich. Er hat schon zweimal geschrieben.“ Aus dem Bad hört man Wasser und Gesang. „Herr Vogt ist wach. Seit gestern. Er hat uns so viel zu erzählen, der arme Mann, er hat alles gehört.“",
+    "options": [
+      {"text": "Ist auch alles wieder am richtigen Platz?", "to": "platz"},
+      {"text": "Alles Gute, Frau Kern.", "to": "dank"}
+    ]
+  },
+  "platz": {
+    "text": "Sie sieht an sich hinunter. „Fast. Das linke Knie ist vom Herrn Vogt. Es will immer sitzen bleiben.“",
+    "options": [{"text": "Man gewöhnt sich daran.", "to": "dank"}]
+  },
+  "dank": {
+    "text": "„Hier“, sagt sie und drückt dir die Haushaltskasse in die Hand. „Siebzig Jahre Kaution. Wir ziehen jetzt ja alle aus.“ Dann umarmt sie dich. Sie macht das sehr vorsichtig, als könnte etwas hängen bleiben.",
+    "do": ["flag:wg_dank", "quest:wohnraum:done", "item:pfandbon:95", "karma:3", "xp:140"],
+    "options": [{"text": "Danke, Frau Kern."}]
+  },
+  "danach": {
+    "text": "„Ich habe heute eine ganze Tafel Schokolade gegessen“, sagt Frau Kern. „Niemand hat mitgekaut.“",
+    "options": [{"text": "Guten Appetit."}]
+  }
+}

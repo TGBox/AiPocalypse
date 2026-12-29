@@ -678,6 +678,16 @@
       "text": "In der Bärengrube im Lonetal spielte noch lange jemand. Dann war der Akku leer. Man legte trotzdem weiter Beeren an den Rand."
     },
     {
+      "if": ["zl_frei"],
+      "art": "ruin",
+      "text": "In der Weststadt fehlen wieder zweihundert Wohnungen. Niemand beschwert sich. An den langen Abenden sitzen die Mieter eng beieinander, freiwillig, und jeder kratzt sich nur noch selbst."
+    },
+    {
+      "if": ["anlage_aus", "!zl_frei"],
+      "art": "ruin",
+      "text": "Die Zusammengelegten der Weststadt blieben zusammen. Nach zehn Jahren feierten die ersten goldene Hochzeit. Nach elf Jahren die erste Scheidung. Es war sehr laut und sehr eng."
+    },
+    {
       "if": ["!geht_weiter", "!ende_stelle"],
       "art": "hero",
       "text": "Und du? Du bekamst einen Teller Suppe und ein Bett, das eigentlich nicht existiert. Auf dem Kreuz, das sie für dich geschnitzt hatten, trocknet jetzt Wäsche. Im Buch steht neben der Zweihundert, mit Bleistift: „plus eins“."
@@ -961,6 +971,17 @@
       "lines": [
         "Im Lonetal wohnen Leute, die sieht SPATZ nicht. Haben alle eine Zahnlücke. Zufall, sag ich."
       ]
+    },
+    {
+      "if": ["!zl_frei", "!anlage_aus"],
+      "lines": [
+        "Mein Schwager wohnt in der Weststadt. Und mein Nachbar. Und dessen Mutter. Ich grüße alle drei auf einmal.",
+        "Wenn du mit denen aus der Weststadt streitest: Ein Kopf ist schnell aus. Aber dann kommt der, der noch Kraft hat."
+      ]
+    },
+    {
+      "if": ["zl_frei"],
+      "lines": ["Mein Schwager hat jetzt ein eigenes Gesicht. Er hätte es behalten können, das andere."]
     }
   ],
   "talks": [

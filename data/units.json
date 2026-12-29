@@ -3242,7 +3242,8 @@
       "Links! – Rechts! – Ich steige aus.",
       "Wir haben Platz für einen Vierten!",
       "Nicht mit vollem Mund. Das ist auch meiner."
-    ]
+    ],
+    "calm_if": ["zl_frei"]
   },
   "donauwels": {
     "name": "Der Donauwels",
@@ -3403,6 +3404,98 @@
     "barks": [
       "Ich wollte nur ein Foto vom Turm machen.",
       "Er zahlt nicht, aber man ist versorgt. In der Wand."
+    ]
+  },
+  "wg": {
+    "name": "WG Kern-Yılmaz-Vogt",
+    "hp": 30,
+    "ap": 7,
+    "skill": 35,
+    "weapon": "zl_nudelholz",
+    "xp": 30,
+    "perception": 6,
+    "evasion": 3,
+    "look": {"kind": "merged", "color": "#6a5a4a"},
+    "dialog": "wg",
+    "loot": {"vesper": 2},
+    "nature": {"heads": [{"weapon": "zl_nudelholz"}, {"weapon": "zl_teller"}, {"weapon": "zl_faeuste"}]},
+    "barks": [
+      "Wer pfeift hier? – Du. – Nein, du. – Ach, der Herr Vogt schnarcht.",
+      "Dreißig Minuten Bad für jeden. Das sind anderthalb Stunden am Stück.",
+      "*drei Leute kratzen sich an derselben Stelle*"
+    ]
+  },
+  "frau_kern": {
+    "name": "Frau Kern, wieder einzeln",
+    "hp": 20,
+    "ap": 7,
+    "skill": 25,
+    "weapon": "fists",
+    "xp": 0,
+    "perception": 6,
+    "evasion": 3,
+    "look": {
+      "kind": "person",
+      "coat": "#7a4a5a",
+      "hat": "",
+      "skin": "#e2bfa6",
+      "hair": "#b8a890",
+      "hairdo": "bun",
+      "wear": "skirt",
+      "build": 0.85
+    },
+    "dialog": "frau_kern",
+    "barks": ["Ganz allein in der Badewanne. Ich habe geweint. Dann war sie voll."]
+  },
+  "mieter": {
+    "name": "Ein Mieter, frisch getrennt",
+    "hp": 20,
+    "ap": 7,
+    "skill": 25,
+    "weapon": "fists",
+    "xp": 0,
+    "perception": 6,
+    "evasion": 4,
+    "look": {
+      "kind": "person",
+      "coat": "#4a6078",
+      "hat": "",
+      "skin": "#c89a78",
+      "hair": "#2a2422",
+      "beard": "stubble",
+      "wear": "suspenders",
+      "build": 0.85
+    },
+    "flees": true,
+    "barks": [
+      "Mein eigenes Bein! Es ist kürzer als in meiner Erinnerung.",
+      "Ich habe einen Gedanken gehabt. Ganz allein. Er war nicht gut, aber es war meiner.",
+      "Hat jemand ein Ohr übrig? Ich habe drei."
+    ]
+  },
+  "mieterin": {
+    "name": "Eine Mieterin, frisch getrennt",
+    "hp": 18,
+    "ap": 7,
+    "skill": 25,
+    "weapon": "fists",
+    "xp": 0,
+    "perception": 6,
+    "evasion": 4,
+    "look": {
+      "kind": "person",
+      "coat": "#5a6a4a",
+      "hat": "",
+      "skin": "#e8c8b0",
+      "hair": "#7a3a1a",
+      "hairdo": "long",
+      "wear": "rags",
+      "build": 0.75
+    },
+    "flees": true,
+    "barks": [
+      "Endlich kann ich gehen, ohne vorher abzustimmen.",
+      "Es ist so still. Wer widerspricht mir jetzt?"
     ]
   }
 }

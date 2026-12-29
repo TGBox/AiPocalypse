@@ -70,6 +70,14 @@
       "entry": "city",
       "open": true,
       "text": "Null zu null. Es bleibt spannend, seit 2071."
+    },
+    "weststadt": {
+      "name": "Weststadt, Wohnblock",
+      "at": [115, 200],
+      "map": "weststadt",
+      "entry": "city",
+      "open": true,
+      "text": "212 Mieter, 71 Körper. Die Wohnungsnot ist gelöst."
     }
   },
   "stollen_exit": [430, 120],

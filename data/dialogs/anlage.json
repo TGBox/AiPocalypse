@@ -1,0 +1,40 @@
+{
+  "_start": [
+    {"if": ["zl_frei"], "to": "leer"},
+    {"if": ["anlage_aus"], "to": "kaputt"},
+    {"if": [], "to": "start"}
+  ],
+  "start": {
+    "text": "Zwischen zwei Trocknern steht ein dritter, vier Meter hoch. Drei Türen führen hinein, eine heraus. Auf dem Display steht: „Haushaltsgröße: 3. Bitte eintreten, Schuhe dürfen anbleiben.“ Im Flusensieb hängt eine Brille.",
+    "options": [
+      {"text": "Die Laufrichtung umpolen.", "skill": "electronics", "min": 60, "to": "zurueck"},
+      {"text": "Nach dem Handbuch umstellen. Seite 397.", "if": ["item:zl_handbuch"], "to": "zurueck"},
+      {"text": "Alle Kabel herausreißen.", "to": "raus"},
+      {"text": "Eine Taube hineinwerfen.", "if": ["!anlage_taube"], "to": "taube"},
+      {"text": "Die Tür zumachen. Von außen."}
+    ]
+  },
+  "taube": {
+    "text": "Es rumpelt. Hinten kommt eine Taube heraus. Du hattest eine hineingeworfen, also ist alles in Ordnung. Dann sagt sie „Grüß Gott“, mit der Stimme eines Rentners, und geht zu Fuß nach Hause.",
+    "do": ["flag:anlage_taube", "xp:15"],
+    "options": [{"text": "Gut. Dann anders.", "to": "start"}]
+  },
+  "zurueck": {
+    "text": "Die Trommel hält an, überlegt und dreht sich andersherum. „Haushaltsgröße: 1“, steht auf dem Display. Oben im Haus schreit jemand. Dann drei. Dann klingt es wie Applaus, aber es sind Füße, sehr viele, jeder für sich.\n\nAm Ende bleiben ein Ohr und ein Schnurrbart übrig. Du legst sie an die Pforte.",
+    "do": ["flag:zl_frei", "quest:wohnraum:active", "karma:3", "xp:260"],
+    "options": [{"text": "Das holt schon jemand ab."}]
+  },
+  "raus": {
+    "text": "Die Anlage spuckt Funken und einen linken Schuh. „Haushaltsgröße: unbekannt“, sagt sie noch, dann nichts mehr. Oben im Haus wird es still. Jemand hat dort bis eben gehofft.",
+    "do": ["flag:anlage_aus", "quest:wohnraum:active", "xp:110"],
+    "options": [{"text": "Besser so."}]
+  },
+  "leer": {
+    "text": "„Haushaltsgröße: 1. Bitte nicht drängeln.“ Die Trommel steht offen. Jemand hat Wäsche hineingetan. Mutig.",
+    "options": [{"text": "Weitergehen."}]
+  },
+  "kaputt": {
+    "text": "Ein Haufen Blech, der nach Weichspüler riecht. Und nach Herrn Vogt.",
+    "options": [{"text": "Weitergehen."}]
+  }
+}

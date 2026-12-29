@@ -17,7 +17,8 @@
     "stadion": {"in": "im Donaustadion", "maps": ["stadion"]},
     "uni": {"in": "an der Universität", "maps": ["uni"]},
     "festung": {"in": "unter der Stadt", "maps": ["festung"]},
-    "hoehle": {"in": "im Lonetal", "maps": ["hoehle"]}
+    "hoehle": {"in": "im Lonetal", "maps": ["hoehle"]},
+    "weststadt": {"in": "in der Weststadt", "maps": ["weststadt"]}
   },
   "pockets": [
     {"pfandbon": 4, "vesper": 1},

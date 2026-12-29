@@ -1803,5 +1803,50 @@
         "text": "Die Löwin ist tot. Der Stamm hat sie nach altem Brauch bestattet, mit Ocker, Muscheln und Virenschutz."
       }
     ]
+  },
+  "wohnraum": {
+    "title": "Drei Zimmer, ein Mieter",
+    "notes": [
+      {
+        "text": "In der Weststadt hat SPATZ den Wohnungsmangel gelöst und Mieter zusammengelegt, je drei in einen Körper. Die meisten sind darüber böse geworden. Die Anlage im Waschkeller läuft noch."
+      },
+      {"if": ["zl_frei"], "text": "Die Anlage lief rückwärts. Im ganzen Block sortieren Leute ihre Arme."},
+      {
+        "if": ["anlage_aus"],
+        "text": "Die Anlage ist Schrott. Es kommen keine neuen dazu, aber auch keiner mehr auseinander."
+      }
+    ],
+    "steps": [
+      {
+        "text": "Such im Block in der Weststadt die Anlage im Waschkeller. Sie lässt sich zerstören, oder mit Elektronik oder dem Handbuch rückwärts laufen.",
+        "done": "zl_frei|anlage_aus",
+        "at": {"map": "weststadt", "object": "anlage"}
+      },
+      {
+        "text": "Erzähl es der WG im Erdgeschoss, ganz rechts.",
+        "done": "wg_dank|wg_tot|frau_kern_tot",
+        "at": {"map": "weststadt", "unit": "wg"},
+        "if": ["zl_frei|anlage_aus"],
+        "variants": [
+          {
+            "if": ["zl_frei"],
+            "text": "Rede mit Frau Kern. Sie steht jetzt auf eigenen Beinen, beiden.",
+            "at": {"map": "weststadt", "unit": "frau_kern"}
+          }
+        ]
+      }
+    ],
+    "outcomes": [
+      {
+        "if": ["wg_tot", "!wg_dank"],
+        "state": "failed",
+        "text": "Die WG ist tot, dreistimmig. Die Wohnung ist jetzt frei. Es gibt schon Bewerber."
+      },
+      {
+        "if": ["frau_kern_tot", "!wg_dank"],
+        "state": "failed",
+        "text": "Frau Kern hatte drei Tage lang ein eigenes Leben. Du hast es beendet."
+      }
+    ]
   }
 }
