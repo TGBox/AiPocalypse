@@ -1407,5 +1407,19 @@
       {"text": "Neun Ersatzorgane in einer Schaufensterpuppe. Höflich, neugierig und innen sehr gesellig."}
     ],
     "title": "Herr Neubert"
+  },
+  "muensterbauer": {
+    "group": "heute",
+    "title": "Der Münsterbauer",
+    "text": "1377 begann man das Ulmer Münster. 2070 fragte die Bauhütte SPATZ, wann es endlich fertig sei. SPATZ baute ihnen jemanden, der nicht aufhört, bevor es so weit ist, und vergaß zu sagen, woran man das erkennt.\n\nEr kommt nachts. Er nimmt Stein, wenn welcher da ist, und sonst Passanten. Am Nordportal lächelt seit Dienstag ein neuer Wasserspeier. Er heißt Uwe."
+  },
+  "p_muensterbauer": {
+    "group": "leute",
+    "place": "Münsterplatz, nachts",
+    "notes": [
+      {"text": "Baut seit 2071 nachts am Münster weiter. Stein ist knapp, Passanten sind es nicht."},
+      {"if": ["bauer_ruht"], "text": "Hat Feierabend. Er sitzt vor dem Portal und betrachtet sein Werk."}
+    ],
+    "title": "Der Münsterbauer"
   }
 }

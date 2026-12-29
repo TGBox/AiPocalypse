@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.253.0
+
+- 2026-12-29 (e01c61e): feat(world): let the minster builder work on the square at night
+
 ## SemVer v0.252.0
 
-- 2026-12-29 (70e9476): feat(world): open the spare parts store beneath the clinic
+- 2026-12-29 (477170b): feat(world): open the spare parts store beneath the clinic
 
 ## SemVer v0.251.0
 

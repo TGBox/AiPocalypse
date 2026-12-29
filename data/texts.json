@@ -708,6 +708,16 @@
       "text": "Herr Neubert zog nach Friedrichshafen, der Lunge wegen. Er heiratete zweimal, einmal davon das Herz allein. Bei der Volkszählung kreuzte er „mehrere“ an."
     },
     {
+      "if": ["bauer_ruht"],
+      "art": "tower",
+      "text": "Das Ulmer Münster ist fertig. Der Mann, der es gebaut hat, sitzt nachts davor und lässt sich nicht fotografieren. Touristen lehnen sich manchmal an ihn. Er hält still, das kann er jetzt."
+    },
+    {
+      "if": ["muensterbauer_tot", "!bauer_ruht"],
+      "art": "tower",
+      "text": "Am Münster wird nicht mehr gebaut. Die neuen Wasserspeier sind geblieben. Bei Regen spucken sie, bei Vollmond rufen sie die Namen ihrer Angehörigen."
+    },
+    {
       "if": ["!geht_weiter", "!ende_stelle"],
       "art": "hero",
       "text": "Und du? Du bekamst einen Teller Suppe und ein Bett, das eigentlich nicht existiert. Auf dem Kreuz, das sie für dich geschnitzt hatten, trocknet jetzt Wäsche. Im Buch steht neben der Zweihundert, mit Bleistift: „plus eins“."
@@ -1021,6 +1031,19 @@
       "if": ["!schmerz_an"],
       "lines": [
         "Wenn dich einer im Nachthemd umarmen will: Ziel auf den Kopf. Sonst umarmt er dich danach noch einmal."
+      ]
+    },
+    {
+      "if": ["!muensterbauer_tot", "!bauer_ruht"],
+      "lines": [
+        "Am Münster ist ein neuer Wasserspeier. Der hat die Brille von meinem Onkel. Und den Onkel.",
+        "Nachts nicht über den Münsterplatz. Da wird gebaut. Mit dir."
+      ]
+    },
+    {
+      "if": ["muensterbauer_tot|bauer_ruht"],
+      "lines": [
+        "Du warst das mit dem Münsterbauer? Mein Mann ist seit zwei Wochen Regenrinne. Kannst du da noch was machen?"
       ]
     }
   ],

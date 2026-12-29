@@ -1936,5 +1936,49 @@
         "text": "Agathe steht still, die Suppe wird kalt. Niemand fragt mehr, was im Keller war."
       }
     ]
+  },
+  "bauer": {
+    "title": "Fertig wird es nie",
+    "notes": [
+      {
+        "text": "Nachts baut etwas am Münster weiter, groß wie ein Haus. Es nimmt Stein, und wenn keiner da ist, Passanten. Frieder wurde schon ausgemessen."
+      },
+      {
+        "if": ["bauer_bekannt"],
+        "text": "Der Münsterbauer kommt nach Einbruch der Dunkelheit. Er wirft Quader, wenn man weit weg steht, und mauert sich Tote ins Knie. Halb kaputt verliert er das Gerüst und wird schneller. An seiner Baustelle vor dem Portal lässt sich bei Tag etwas vorbereiten."
+      },
+      {
+        "if": ["bauer_schild_versucht", "!bauer_ruht"],
+        "text": "Er hört auf, wenn das Münster fertig ist. Dafür muss der Rekord zurück nach Ulm und ein Schild an die Baustelle."
+      }
+    ],
+    "steps": [
+      {
+        "text": "Sieh dir bei Tag die Baustelle vor dem Münsterportal an.",
+        "done": "bauer_bekannt|muensterbauer_tot|bauer_ruht",
+        "at": {"map": "platz", "object": "baustelle"}
+      },
+      {
+        "text": "Komm nachts auf den Münsterplatz und stell den Münsterbauer. Oder gib ihm einen Grund, Feierabend zu machen.",
+        "done": "muensterbauer_tot|bauer_ruht",
+        "at": {"map": "platz", "object": "baustelle"}
+      },
+      {
+        "text": "Sag Frieder auf dem Münsterplatz, dass er nicht verbaut wird.",
+        "done": "bauer_erzaehlt|frieder_tot",
+        "at": {"map": "platz", "unit": "frieder"},
+        "if": ["muensterbauer_tot|bauer_ruht"],
+        "variants": [
+          {"if": ["frieder_tot"], "text": "Frieder ist tot, diesmal gründlich. Niemand misst ihn mehr aus."}
+        ]
+      }
+    ],
+    "outcomes": [
+      {
+        "if": ["frieder_tot", "!bauer_erzaehlt"],
+        "state": "failed",
+        "text": "Frieder ist wirklich tot. Er hätte es genossen."
+      }
+    ]
   }
 }

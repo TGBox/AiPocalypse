@@ -3384,7 +3384,10 @@
       "Halt still. Ecke fehlt noch.",
       "Du passt. Oben links.",
       "Siebenhunderteinundsiebzig Jahre. Fast fertig."
-    ]
+    ],
+    "calm_if": ["bauer_ruht"],
+    "weak_if": ["bauer_locker"],
+    "dialog": "muensterbauer"
   },
   "eingemauert": {
     "name": "Lehrling, halb verputzt",
@@ -3411,7 +3414,8 @@
     "barks": [
       "Ich wollte nur ein Foto vom Turm machen.",
       "Er zahlt nicht, aber man ist versorgt. In der Wand."
-    ]
+    ],
+    "calm_if": ["bauer_ruht"]
   },
   "wg": {
     "name": "WG Kern-Yılmaz-Vogt",

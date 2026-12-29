@@ -1,0 +1,10 @@
+{
+  "start": {
+    "text": "Er sitzt vor dem Portal, die Kelle im Schoß. „Fertig“, sagt er und zeigt hinauf. Dann zeigt er auf dich, mustert dich von oben bis unten und schüttelt den Kopf. „Auch fertig“, sagt er. Es ist als Kompliment gemeint.",
+    "options": [{"text": "Es ist schön geworden.", "to": "schoen"}, {"text": "Gute Nacht."}]
+  },
+  "schoen": {
+    "text": "Eine Träne aus Mörtel läuft ihm über das Gesicht und wird auf halbem Weg fest. Jetzt hat er eine Nase mehr.",
+    "options": [{"text": "Steht dir."}]
+  }
+}
