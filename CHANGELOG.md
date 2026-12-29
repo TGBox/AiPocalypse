@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.263.0
+
+- 2026-12-29 (bcc4e76): feat(ui): show every item as a solid model
+
 ## SemVer v0.262.0
 
-- 2026-12-29 (4985d00): feat(ui): rework the slides before and after the game
+- 2026-12-29 (04c66c2): feat(ui): rework the slides before and after the game
 
 ## SemVer v0.261.0
 
