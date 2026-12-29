@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.262.0
+
+- 2026-12-29 (4985d00): feat(ui): rework the slides before and after the game
+
 ## SemVer v0.261.0
 
-- 2026-12-29 (adc2b97): feat(ui): rework the pictures of the quirks
+- 2026-12-29 (d40dad7): feat(ui): rework the pictures of the quirks
 
 ## SemVer v0.260.0
 
