@@ -1309,5 +1309,31 @@
       "b": "feuerhueter",
       "lines": ["Karl, brennt es?", "Emotional schon."]
     }
-  ]
+  ],
+  "monster": {
+    "head": [
+      "Ein Kopf hängt. Der nächste räuspert sich: „Endlich.“ Noch {n}.",
+      "„Der Herbert ist aus.“ „Dann fahre ich.“ Noch {n} Köpfe."
+    ],
+    "quarrel": [
+      "Die Köpfe streiten, wer das linke Bein hat. Das kostet Zeit.",
+      "Die Köpfe stimmen ab. Einer enthält sich, es ist die Hand."
+    ],
+    "shed": ["Das Gerüst bricht weg. Darunter ist {t} schneller und deutlich nackter."],
+    "late": ["{t} ist tot. {t} hat es noch nicht gemerkt.", "Das war tödlich. {t} winkt fröhlich ab."],
+    "notices": [
+      "{t} sieht an sich hinunter. „Ach so“, und fällt um.",
+      "{t} stirbt jetzt doch noch, mit bester Laune."
+    ],
+    "pulled": [
+      "Etwas zieht. {t} rutscht näher ans Maul.",
+      "{t} macht einen Schritt nach vorn. Es war nicht {t}s Idee."
+    ],
+    "under": ["{t} wird unter Wasser gedrückt und schluckt Donau. Das nächste Mal fehlt Luft."],
+    "nest": ["Etwas ist eingezogen. {t}.", "Der Brustkorb klappt zu wie eine Haustür. {t}."],
+    "build": [
+      "{t} mauert sich etwas ins Knie. Es war: {b}.",
+      "{t} nimmt Maß und schließt eine Lücke mit: {b}."
+    ]
+  }
 }

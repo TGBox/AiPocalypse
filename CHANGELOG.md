@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.246.0
+
+- 2026-12-29 (8f9b607): feat(combat): give creatures habits like spare heads, diving and moving into the dead
+
 ## SemVer v0.245.1
 
-- 2026-12-29 (7c65bf7): fix(ui): keep long enemy names clear of the hit chance
+- 2026-12-29 (4b474ff): fix(ui): keep long enemy names clear of the hit chance
 
 ## SemVer v0.245.0
 
