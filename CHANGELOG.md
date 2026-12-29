@@ -1,8 +1,13 @@
 # Changelog
 
+## SemVer v0.264.4
+
+- 2026-12-29 (cae59e1): fix: let companions walk home in sight instead of vanishing until the next visit
+
 ## SemVer v0.264.3
 
-- 2026-12-29 (9bd968f): build: add a command that exports the newest version as an exe
+- 2026-12-29 (16391fb): Merge pull request #19 from TGBox/feature/exe-befehl
+- 2026-12-29 (218f9b3): build: add a command that exports the newest version as an exe
 - 2026-12-29 (3b70094): Merge pull request #18 from TGBox/feature/details
 - 2026-12-29 (fd4c260): test(figures): check that hands reach what they hold
 - 2026-12-29 (bede0e8): fix(ui): put mop, scythe, sign, paddle and rule into hands

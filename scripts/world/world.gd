@@ -807,6 +807,9 @@ func _keep_busy() -> void:
 		if unit.side == Unit.Team.PARTY:
 			if distance > 3:
 				_step_towards(unit, hero.cell)
+		elif unit.homeward:
+			_step_towards(unit, unit.home)
+			unit.homeward = HexGrid.distance(unit.cell, unit.home) > 1
 		elif unit.wanders and _rng.randf() < 0.22:
 			var goal: Vector2i = unit.cell + HexGrid.DIRECTIONS[_rng.randi_range(0, 5)]
 			if HexGrid.distance(goal, unit.home) <= 4 and not map.blocked(goal) and not goal in occupied() and map.object_at(goal).is_empty():
@@ -1819,6 +1822,22 @@ func _send_home(id: String) -> void:
 	if id == "wackeldackel":
 		state.map_state("fischer")["gone"].erase("dackelwrack")
 		state.quests.erase("dackel")
+		if map.id == "fischer":
+			_catch_up()
+	for spec: Dictionary in map.def.get("units", []):
+		if spec["type"] == id:
+			_walk_home(spec, unit.cell)
+
+
+## Whoever lives on this map can be seen walking home from where they were sent away.
+func _walk_home(spec: Dictionary, from: Vector2i) -> void:
+	_appear(spec["id"])
+	var unit: Unit = find_unit(spec["type"])
+	if unit == null:
+		return
+	unit.cell = map.free_cell_near(from, occupied())
+	unit.homeward = unit.cell != unit.home
+	view.view_of(unit).ground = Vector2(unit.cell)
 
 
 ## Somebody of this map whose conditions hold by now shows up without a new visit.

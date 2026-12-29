@@ -29,6 +29,8 @@ var is_outlaw: bool = false
 var is_mute: bool = false
 var cell: Vector2i = Vector2i.ZERO
 var home: Vector2i = Vector2i.ZERO
+## On the way back to that place.
+var homeward: bool = false
 var facing: int = 0
 var look: Dictionary = {}
 var barks: Array = []
