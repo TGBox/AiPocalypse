@@ -510,7 +510,8 @@ func set_quest(id: String, new_state: String) -> String:
 		return ""
 	quests[id] = new_state
 	if id == tracked and new_state != "active":
-		tracked = MAIN_QUEST
+		var open: Array[String] = active_quests()
+		tracked = open[0] if not open.is_empty() else MAIN_QUEST
 	var title: String = str(Content.quest(id).get("title", id))
 	match new_state:
 		"done":

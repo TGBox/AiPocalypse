@@ -35,6 +35,8 @@ const CELLS_PER_MINUTE: int = 6
 const STEP_LOUDNESS: float = -13.0
 const TEARING_DAMAGE: int = 14
 const STEP_SOUNDS: Dictionary = {"wood": "step_wood", "dirt": "step_dirt", "metal": "step_metal"}
+## The hero has come home after the ending and decided to keep going.
+const GOES_ON: String = "weiter"
 ## Endings after which SPATZ is still sitting there.
 const SPARROW_STAYS: Array[String] = ["amt", "gewalt", "beschluss", "anruf", "retoure", "haelfte", "flaschen", "doktor"]
 const SILENT_KINDS: Array[String] = ["drone", "pigeon", "vacuum"]
@@ -198,7 +200,7 @@ func enter_map(map_id: String, cell: Vector2i) -> void:
 	PerfProbe.mark("Ort", str(map.def["name"]))
 	say(str(map.def["name"]) + ".", UiKit.AMBER)
 	refresh()
-	if map_id == GameState.START_MAP and state.flags.has("finale"):
+	if map_id == GameState.START_MAP and state.flags.has("finale") and not state.flags.has(GOES_ON):
 		_come_home()
 	elif not in_encounter():
 		_comment_on_place()
@@ -2506,10 +2508,12 @@ func _decide_ending(id: String) -> void:
 		_remove_units("spatz")
 
 
+## The hero decides whether the story ends here. If nobody is left to ask, the empty room does.
 func _come_home() -> void:
 	var director: Unit = find_unit("schaeuffele")
 	if director == null or not director.alive():
-		finish_game()
+		var words: Dictionary = _texts["homecoming"]
+		_show_note(words["title"], words["text"], words["options"], SceneBook.look_for({}, "bett"))
 		return
 	start_dialog(director.dialog, director.name, director.look, {})
 

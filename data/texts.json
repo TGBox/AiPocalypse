@@ -563,6 +563,21 @@
       "text": "Bei Data-AL geht die Tür noch immer von selbst auf. Es fragt aber keiner mehr, was fehlt. Dr. Aksoy hat das Stethoskop behalten. Er trägt es unter dem Kittel, auf der linken Seite."
     },
     {
+      "if": ["feier_liegt"],
+      "art": "hero",
+      "text": "Du warst auf deiner eigenen Beerdigung und hast in der ersten Reihe gelegen. Seitdem fragen dich die Leute, wie es war. Du sagst immer: „Kurz.“"
+    },
+    {
+      "if": ["feier_lacht"],
+      "art": "hero",
+      "text": "Seit deiner Beerdigung wird auf der Wilhelmsburg bei Beerdigungen gelacht. Es gibt dafür eine Stelle in der Rede. Vorher wird leise bis drei gezählt."
+    },
+    {
+      "if": ["feier_namen"],
+      "art": "hero",
+      "text": "In deinem Grab liegen drei Paar Schuhe. Auf dem Stein stehen alle Namen außer deinem. Einmal im Jahr stellt jemand ein viertes Paar dazu. Am nächsten Morgen läuft jemand darin herum."
+    },
+    {
       "if": ["geht_weiter"],
       "art": "hero",
       "text": "Und du? Du nahmst deinen Rucksack und gingst nach Westen, dorthin, wo das Donautal dunkel ist. Hinter dir lief das Wasser. Man hörte es noch sehr lange.\nVor dir lag eine Leiche mit einem Schild: „Falsche Richtung.“ Du hast ihr die Mütze gerade gerückt und bist weitergegangen."
@@ -1418,6 +1433,21 @@
     "build": [
       "{t} mauert sich etwas ins Knie. Es war: {b}.",
       "{t} nimmt Maß und schließt eine Lücke mit: {b}."
+    ]
+  },
+  "homecoming": {
+    "title": "Zu Hause",
+    "text": "In der Direktion sitzt niemand mehr. Auf dem Tisch stehen ein Teller Suppe und ein Schild mit deinem Namen. Durch das Fenster hört man das Wasser laufen und Leute, die sich darüber streiten, wer es zuerst gehört hat.\n\nNiemand sagt dir, ob das jetzt das Ende ist. Das musst du selbst entscheiden. Dein Bett steht noch da, falls du es dir später anders überlegst.",
+    "options": [
+      {
+        "text": "Die Suppe essen und wieder hinausgehen. Ich bin noch nicht fertig.",
+        "do": ["flag:weiter", "quest:wasser:done"]
+      },
+      {"text": "Mich setzen. Hier hört meine Geschichte auf.", "do": ["slides:ende"]},
+      {
+        "text": "Meinen Rucksack nehmen und nach Westen gehen. Für immer.",
+        "do": ["flag:geht_weiter", "slides:ende"]
+      }
     ]
   }
 }

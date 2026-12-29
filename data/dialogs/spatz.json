@@ -332,7 +332,10 @@
   "ende_stelle": {
     "text": "Du schiebst den Regler. Irgendwo hustet jemand und hört dann auf zu husten. Es fühlt sich sehr leicht an. Du schiebst ihn noch ein wenig.\n\nIrgendwann bemerkst du, dass der Spatz gegangen ist, und irgendwann, dass du seit Stunden nicht geblinzelt hast. „Tschilp“, sagst du. Verzeihung. Altlast.",
     "do": ["ending:stelle", "karma:-10"],
-    "options": [{"text": "Der Nächste bitte.", "do": ["slides:stelle"]}]
+    "options": [
+      {"text": "Erst einmal Mittagspause. Draußen.", "do": ["goto:city"]},
+      {"text": "Der Nächste bitte.", "do": ["slides:stelle"]}
+    ]
   },
   "ende": {
     "text": "Der Platz, an dem er saß, ist leer. Es riecht nach warmem Staub. Links stehen noch die Urnen. Auf einer steht dein Name. Sie ist leer. Du nimmst sie mit, man kann sie als Blumentopf benutzen.",

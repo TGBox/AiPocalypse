@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.267.0
+
+- 2026-12-29 (e6f717d): feat: go on playing after every ending and attend your own funeral
+
 ## SemVer v0.266.0
 
-- 2026-12-29 (19fd3ef): feat: warn before choices that close off a group or a place for good
+- 2026-12-29 (61c8d7f): feat: warn before choices that close off a group or a place for good
 
 ## SemVer v0.265.0
 
