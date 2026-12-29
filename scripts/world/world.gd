@@ -1024,11 +1024,10 @@ func _menu_action(id: String, cell: Vector2i, unit: Unit) -> void:
 			else:
 				_combat_attack(unit)
 		"aim":
-			if battle == null and justice.is_crime(unit):
-				attack_peaceful(unit, hero)
-			elif battle == null:
-				start_battle(unit.group, hero)
-			_aim_at(unit)
+			if battle == null:
+				_threaten(unit, _aim_first.bind(unit))
+			else:
+				_aim_at(unit)
 		"rob":
 			_rob(unit)
 		"treat":
@@ -1037,6 +1036,14 @@ func _menu_action(id: String, cell: Vector2i, unit: Unit) -> void:
 			Company.toggle_order(state, unit.type)
 			Company.prepare(state, unit)
 			floats.add(unit, Language.t("Ich halte mich zurück.") if unit.flees else Language.t("Ich geh ran."))
+
+
+func _aim_first(unit: Unit) -> void:
+	if justice.is_crime(unit):
+		attack_peaceful(unit, hero)
+	else:
+		start_battle(unit.group, hero)
+	_aim_at(unit)
 
 
 func _rob(unit: Unit) -> void:
@@ -1636,8 +1643,28 @@ func _show_note(title: String, text: String, options: Array, look: Dictionary = 
 	_show_node("start")
 
 
-## An option can turn out differently than expected, see "twists".
+## Some answers have to be given twice.
 func _on_option(chosen: Dictionary) -> void:
+	_ask_first(Caution.warning(state, chosen, _dialog), str(chosen["text"]), _answer.bind(chosen))
+
+
+## Goes on at once if there is nothing to consider. Otherwise the player has to say yes.
+func _ask_first(warning: String, choice: String, go_on: Callable) -> void:
+	if warning == "":
+		go_on.call()
+		return
+	AudioManager.play("click")
+	var question: ConfirmWindow = ConfirmWindow.new(warning, choice)
+	question.theme = theme
+	question.agreed.connect(go_on)
+	if mode == Mode.EXPLORE: # Nobody walks on while the hero is thinking.
+		mode = Mode.WINDOW
+		question.closed.connect(func() -> void: mode = Mode.EXPLORE)
+	add_child(question)
+
+
+## An option can turn out differently than expected, see "twists".
+func _answer(chosen: Dictionary) -> void:
 	var option: Dictionary = Fate.version(state, chosen, "twists")
 	AudioManager.play("click")
 	var price: int = state.option_price(option)
@@ -1918,6 +1945,16 @@ func _apply_sky_to_battle() -> void:
 func _attack_from_peace(target: Unit) -> void:
 	if target == null or target.side == Unit.Team.PARTY or _is_off_limits(target):
 		return
+	_threaten(target, _strike_first.bind(target))
+
+
+## Turning on somebody peaceful needs a second yes.
+func _threaten(target: Unit, go_on: Callable) -> void:
+	var peaceful: bool = target.side == Unit.Team.NEUTRAL
+	_ask_first(Caution.violence(target) if peaceful else "", Language.t("%s angreifen.") % target.name, go_on)
+
+
+func _strike_first(target: Unit) -> void:
 	if justice.is_crime(target):
 		attack_peaceful(target, hero)
 	else:

@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.265.0
+
+- 2026-12-29 (0f0b803): feat: ask twice before sending someone home, starting a fight or ending the story
+
 ## SemVer v0.264.4
 
-- 2026-12-29 (cae59e1): fix: let companions walk home in sight instead of vanishing until the next visit
+- 2026-12-29 (01fa2f1): fix: let companions walk home in sight instead of vanishing until the next visit
 
 ## SemVer v0.264.3
 

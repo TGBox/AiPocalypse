@@ -36,6 +36,14 @@ static func gift(state: GameState, skill: String) -> int:
 	return total
 
 
+## Where somebody waits after being sent away. Some have moved since.
+static func home(state: GameState, id: String) -> String:
+	for other: Dictionary in data(id).get("homes", []):
+		if state.check_all(other["if"]):
+			return other["text"]
+	return data(id)["home"]
+
+
 ## Whoever keeps a copy at home does not die for good.
 static func has_backup(id: String) -> bool:
 	return data(id).get("backup", false)
