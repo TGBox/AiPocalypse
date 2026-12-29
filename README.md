@@ -122,6 +122,7 @@ AiPocalypse/
 - **Geräusch:** `scripts/core/sound_book.gd` beschreibt jedes Geräusch in wenigen Zeilen, `sound_clip.gd` liefert Rauschen, Töne und Hüllkurven. Mehrere Varianten pro Geräusch verhindern Eintönigkeit.
 - **Musik:** `data/music.json` enthält Noten (`A4 1.5` ist ein Ton mit anderthalb Schlägen, `-` eine Pause), `scripts/core/composer.gd` spielt sie auf erfundenen Instrumenten.
 - **Aussehen:** `look` in `data/units.json` bestimmt Frisur, Hut, Kleidung und Körperbau, `scripts/world/person_model.gd` baut danach ein räumliches Modell. `scripts/world/figure_studio.gd` fotografiert es für die Karte und für das Porträt.
+- **Bilder:** Kulissen, Dinge und Gegenstände sind Modelle wie die Figuren. `scripts/ui/stage_model.gd` baut sie in Bildkoordinaten, `scripts/ui/stage_props.gd` enthält Möbel und Fahrzeuge, `ScenePainter.stage` und `ScenePainter.piece` stellen sie ins Bild. Der Schlüssel muss alles nennen, was das Modell verändert, und ein Modell hat höchstens 175 Formen. `picture` in `data/items.json` wählt ein anderes Symbol als `icon`.
 - `tests/test_content.gd` findet tote Verweise, unbekannte Gegenstände und Gespräche ohne Ausgang.
 
 ### Texte und Sprachen
