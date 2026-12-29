@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.249.0
+
+- 2026-12-29 (ce151f4): feat(ui): draw the things around the monsters
+
 ## SemVer v0.248.0
 
-- 2026-12-29 (d6d1275): test(combat): cover the habits of the monsters
+- 2026-12-29 (26f04c8): test(combat): cover the habits of the monsters
 - 2026-12-29 (763fa85): feat(combat): add five kinds of monsters and let them roam city and country
 
 ## SemVer v0.247.0
