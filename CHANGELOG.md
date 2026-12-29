@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.257.0
+
+- 2026-12-29 (dec75f9): feat(ui): rework the pictures of random encounters
+
 ## SemVer v0.256.0
 
-- 2026-12-29 (39a35dc): feat(ui): build scenery and backdrops from solid models
+- 2026-12-29 (c21136a): feat(ui): build scenery and backdrops from solid models
 
 ## SemVer v0.255.0
 
