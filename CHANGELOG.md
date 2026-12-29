@@ -2,7 +2,9 @@
 
 ## SemVer v0.264.3
 
-- 2026-12-29 (0ef0803): test(figures): check that hands reach what they hold
+- 2026-12-29 (9bd968f): build: add a command that exports the newest version as an exe
+- 2026-12-29 (3b70094): Merge pull request #18 from TGBox/feature/details
+- 2026-12-29 (fd4c260): test(figures): check that hands reach what they hold
 - 2026-12-29 (bede0e8): fix(ui): put mop, scythe, sign, paddle and rule into hands
 
 ## SemVer v0.264.2

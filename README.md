@@ -34,6 +34,22 @@ Oder im Godot Project Manager auf **Importieren** klicken und die Datei `project
 godot --path .
 ```
 
+### Exe bauen
+
+```powershell
+.\build
+```
+
+Sucht unter allen lokalen Branches die höchste Version und legt sie als `builds/AiPocalypse.exe` ab. Der ausgecheckte Branch bleibt, wie er ist. In VS Code geht dasselbe mit `Strg+Umschalt+B`.
+
+| Zusatz | Wirkung |
+| --- | --- |
+| `-Run` | startet das Spiel danach |
+| `-Branch main` | baut genau diesen Branch, Tag oder Commit |
+| `-Here` | baut den Projektordner samt Änderungen ohne Commit |
+
+Godot muss im `PATH` oder in `GODOT_BIN` stehen, die Export-Vorlagen für seine Version müssen installiert sein.
+
 ---
 
 ## 🖱️ Steuerung

@@ -25,5 +25,17 @@
         "isDefault": true
       },
       "problemMatcher": []
-    }  ]
+    },
+    {
+      "label": "Neueste Version als Exe bauen",
+      "type": "shell",
+      "command": "powershell",
+      "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/scripts/build.ps1"],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    }
+  ]
 }
