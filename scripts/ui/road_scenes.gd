@@ -110,14 +110,15 @@ static func _picket(p: ScenePainter) -> void:
 	p.words(Language.t("FRÜHSCHICHT"), 40, -156, 11, Color(1.0, 0.72, 0.2), 74)
 	p.place()
 	var monk: Dictionary = {"kind": "person", "coat": "#5a4028", "hat": "", "skin": "#d8a982", "hair": "#4a3826", "robe": true, "hairdo": "bald"}
+	var step: float = 2.0 * p.sway(3.0)
+	p.board(-62, -144 + step, 58, 27, ScenePainter.PAPER, ScenePainter.WOOD, -44 + step)
+	p.words(Language.t("STECKER"), -33, -133 + step, 10, RED, 56)
+	p.words(Language.t("RAUS"), -33, -122 + step, 10, RED, 56)
 	for i: int in 3:
 		var one: Dictionary = monk.duplicate()
 		one["skin"] = ["#d8a982", "#e2b594", "#b07a58"][i]
 		one["beard"] = ["full", "", "goatee"][i]
-		p.person(one, -56.0 + i * 50.0, -2 + 2.0 * p.sway(3.0, i * 2.0), 1.75, [0.5, -0.1, -0.6][i])
-	p.board(-62, -144, 58, 27, ScenePainter.PAPER, ScenePainter.WOOD, -46, 0.03 * p.sway(3.0))
-	p.words(Language.t("STECKER"), -33, -133, 10, RED, 56)
-	p.words(Language.t("RAUS"), -33, -122, 10, RED, 56)
+		p.person(one, -56.0 + i * 50.0, -2 + 2.0 * p.sway(3.0, i * 2.0), 1.75, [0.5, -0.1, -0.6][i], 0.0, {"reach": [null, ScenePainter.grasp(Vector2(-33, -52), 6.0, -56, -2, 1.75, 0.5)]} if i == 0 else {})
 
 
 static func _breakdown(p: ScenePainter) -> void:
@@ -378,11 +379,16 @@ static func _boat_parade(p: ScenePainter) -> void:
 	p.person({"kind": "person", "coat": "#6a4a7a", "hat": "", "skin": "#e2b594", "hair": "#b88a3a", "hairdo": "long"}, -30, -38, 1.15, -0.4, row * 0.05, {"ready": true})
 	_boat(p, -42, -54, 1.0, green)
 	_boat(p, 16, -4, 1.75, RED.lightened(0.05), true)
-	p.person({"kind": "person", "coat": "#2f7a8a", "hat": "#e8e4d8", "hatkind": "cone", "skin": "#d8a982", "hair": "#4a3826", "beard": "moustache", "wear": "vest"}, 0, 26, 2.1, -0.2, row * 0.07, {"ready": true, "mouth": 0.9})
+	var stroke: float = snappedf(row, 0.5)
+	var lean: float = 0.15 + stroke * 0.15
+	var hands: Array = []
+	for along: float in [10.0, -17.0]:
+		hands.append(ScenePainter.grasp(Vector2(-21, -42) + Vector2(0, along).rotated(lean), 9.0, 0, 26, 2.1, -0.2, stroke * 0.07))
+	p.person({"kind": "person", "coat": "#2f7a8a", "hat": "#e8e4d8", "hatkind": "cone", "skin": "#d8a982", "hair": "#4a3826", "beard": "moustache", "wear": "vest"}, 0, 26, 2.1, -0.2, stroke * 0.07, {"mouth": 0.9, "reach": hands})
 	p.person({"kind": "person", "coat": "#a8402c", "hat": "#d8c070", "hatkind": "brim", "skin": "#e2b594", "hair": "#7a5230"}, 40, 28, 2.0, -0.3, row * 0.07, {"ready": true})
 	p.cut = -14.0
 	_boat(p, 16, -4, 1.75, RED.lightened(0.05))
-	p.piece("ruder", StageProps.oar, -22, -50, Vector3(9, 45, 61), 1.0, 0.5 + row * 0.35)
+	p.piece("ruder", StageProps.oar, -21, -42, Vector3(9, 45, 61), 1.0, lean)
 	if fmod(p.time, 3.0) < 1.6:
 		p.words("NABADA!", -14, -128, 18, Color(1, 0.9, 0.55), 130)
 
@@ -539,7 +545,6 @@ static func _undertaker(p: ScenePainter) -> void:
 
 static func _wanderer(p: ScenePainter) -> void:
 	p.town(-62)
-	p.person({"kind": "person", "coat": "#c8a050", "hat": "#d8c070", "hatkind": "brim", "skin": "#d0583c", "hair": "#2a1c14", "beard": "full", "wear": "rags", "trousers": "#7a6a4a", "glasses": "sun", "mark": "plaster"}, -14, 26, 3.4, -0.25, 0.02 * p.sway(1.3), {"ready": true, "mouth": maxf(0.0, p.sway(8.0)) if p.talking else 0.0})
 	p.stage("zollstock", func(s: StageModel) -> void:
 		for i: int in 8: # Two metres of folding rule, his only map.
 			var a: Vector2 = Vector2(14.0 + i * 8.0, -58.0 - i * 9.0 + (7.0 if i % 2 == 0 else -7.0))
@@ -551,3 +556,4 @@ static func _wanderer(p: ScenePainter) -> void:
 				s.box(at.x - 0.4, at.y - 1, 0.8, 5, 16, 6, INK_SOFT, Finish.WOOD, 0.0, (b - a).angle())
 			s.fresh()
 			s.ball(a.x, a.y, 14, Vector3(2.0, 2.0, 1.2), ScenePainter.STEEL, Finish.METAL))
+	p.person({"kind": "person", "coat": "#c8a050", "hat": "#d8c070", "hatkind": "brim", "skin": "#d0583c", "hair": "#2a1c14", "beard": "full", "wear": "rags", "trousers": "#7a6a4a", "glasses": "sun", "mark": "plaster"}, -14, 26, 3.4, -0.25, 0.02 * p.sway(1.3), {"reach": [null, ScenePainter.grasp(Vector2(18, -63), 7.0, -14, 26, 3.4, -0.25)], "mouth": maxf(0.0, p.sway(8.0)) if p.talking else 0.0})

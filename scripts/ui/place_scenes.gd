@@ -399,7 +399,6 @@ static func _stage(p: ScenePainter, node: String, manfred: bool) -> void:
 		p.shadow(-20, -18, 26, 5)
 		p.shadow(40, -18, 22, 4)
 		p.person({"coat": "#7a5a3a", "trousers": "#33302f", "shoes": "#2a1c12", "skin": "#d8a982", "hair": "#4a3826", "nose": "broad"}, 40, -18, 1.7, 0.5, 0.0 if not struck else 0.5)
-		p.person(death, -20, -18, 2.3, -0.2)
 		p.stage("sense", func(s: StageModel) -> void:
 			s.rod(-45, -16, -39, -142, 26, 1.9, WOOD.lightened(0.12), Finish.WOOD)
 			s.rod(-43, -80, -36, -78, 28, 1.4, WOOD.lightened(0.12), Finish.WOOD)
@@ -408,6 +407,7 @@ static func _stage(p: ScenePainter, node: String, manfred: bool) -> void:
 				var mid: Vector2 = (way[i] + way[i + 1]) / 2.0
 				s.slab(mid.x, mid.y, 26, Vector3(way[i].distance_to(way[i + 1]) / 2.0 + 1.0, 4.2 - i, 0.7), STEEL.lightened(0.25), Finish.METAL, 0.5, Vector3(0, 0, -(way[i + 1] - way[i]).angle()))
 				s.melt(1.0))
+		p.person(death, -20, -18, 2.3, -0.2, 0.0, {"reach": [ScenePainter.grasp(Vector2(-41.5, -82), 6.0, -20, -18, 2.3, -0.2)]})
 		if struck:
 			p.stage("theaterblut", func(s: StageModel) -> void:
 				s.ball(44, -14, 24, Vector3(17, 1.8, 6), ScenePainter.BLOOD, Finish.WET)
@@ -486,12 +486,13 @@ static func _caretaker(p: ScenePainter, node: String) -> void:
 		s.rod(60, -54, 73, -39, 16, 0.9, STEEL))
 	var reach: float = p.sway(1.6) * 5.0 if node == "start" else 0.0
 	p.shadow(4, -12, 30)
-	p.person({"coat": "#5a6a7a", "trousers": "#33302f", "shoes": "#2a1c12", "skin": "#d9bfa0", "hair": "#6b3f24", "hairdo": "bald"}, 4 + reach, -12, 2.5, -0.2, 0.0, {"headless": true})
 	p.piece("wischmopp", func(s: StageModel) -> void:
 		s.rod(0, -4, 0, -92, 0, 1.8, WOOD.lightened(0.2), Finish.WOOD)
 		s.box(-9, -8, 18, 5, 3, 6, RED, Finish.SHELL, 1.6)
 		for i: int in 11:
-			s.rod(-8 + i * 1.6, -4, -15 + i * 3, 6 + i % 2 * 2, i % 3 * 2, 2.0, ScenePainter.PAPER.darkened(0.06 * (i % 3)), Finish.CLOTH, 1.8), -44 + reach * 2.0, -14, Vector3(20, 98, 12), 1.0, 0.41)
+			s.rod(-8 + i * 1.6, -4, -15 + i * 3, 6 + i % 2 * 2, i % 3 * 2, 2.0, ScenePainter.PAPER.darkened(0.06 * (i % 3)), Finish.CLOTH, 1.8), -38 + reach, -14, Vector3(20, 98, 12), 1.0, 0.41)
+	var hands: Array = [ScenePainter.grasp(Vector2(-15.6, -65.4), 8.0, 4, -12, 2.5, -0.2), ScenePainter.grasp(Vector2(-8.5, -82), 9.0, 4, -12, 2.5, -0.2)]
+	p.person({"coat": "#5a6a7a", "trousers": "#33302f", "shoes": "#2a1c12", "skin": "#d9bfa0", "hair": "#6b3f24", "hairdo": "bald"}, 4 + reach, -12, 2.5, -0.2, 0.0, {"headless": true, "reach": hands})
 
 
 ## Three hundred years of letters, all with the same question.

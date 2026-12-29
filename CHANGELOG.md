@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.264.3
+
+- 2026-12-29 (bce3b4e): fix(ui): put mop, scythe, sign, paddle and rule into hands
+
 ## SemVer v0.264.2
 
-- 2026-12-29 (79fa025): fix(ui): give doctor, burglar and grumbler exactly two arms
+- 2026-12-29 (3979b07): fix(ui): give doctor, burglar and grumbler exactly two arms
 
 ## SemVer v0.264.1
 
