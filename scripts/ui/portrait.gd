@@ -86,9 +86,11 @@ func _face() -> String:
 func _draw_figure() -> void:
 	var in_jar: bool = look["kind"] == "jar"
 	if in_jar:
-		draw_set_transform_matrix(_base())
-		PickleJar.draw_back(self, _time)
-		draw_set_transform(Vector2.ZERO)
+		_painter.time = _time
+		_painter.talking = talking > 0.0
+		_painter.begin(self, size, _sharpness())
+		PickleJar.draw_back(_painter)
+		_painter.finish()
 	# A soft light behind the head keeps dark hair apart from the dark room.
 	for ring: int in (0 if in_jar else 6):
 		draw_circle(Vector2(size.x / 2.0, size.y * 0.42), size.y * (0.62 - ring * 0.08), Color(0.50, 0.46, 0.30, 0.05))
@@ -108,9 +110,9 @@ func _draw_figure() -> void:
 		# Whoever floats turns slowly and never quite stops.
 		draw_set_transform(Vector2(size.x / 2.0, size.y / 2.0 + sin(_time * 0.9) * 4.0), sin(_time * 0.6) * 0.05, Vector2.ONE / _sharpness())
 		draw_texture(_picture.texture, _picture.offset + _middle)
-		draw_set_transform_matrix(_base())
-		PickleJar.draw_front(self, _time, talking > 0.0)
-		draw_set_transform(Vector2.ZERO)
+		_painter.begin(self, size, _sharpness())
+		PickleJar.draw_front(_painter)
+		_painter.finish()
 		return
 	var nod: float = sin(_time * 1.6) * 1.5 + (sin(_time * 11.0) * 1.2 if talking > 0.0 else 0.0)
 	draw_set_transform(Vector2(size.x / 2.0, size.y / 2.0 + nod), 0.0, Vector2.ONE / _sharpness())
@@ -126,6 +128,8 @@ func _sharpness() -> float:
 func _photo(face: String) -> FigureStudio.Picture:
 	var kind: String = str(look["kind"])
 	var framing: Array = FRAMING.get(kind, FRAMING["person"])
+	if look.get("rider", false): # Whoever sits on top of the head wants to be seen as well.
+		framing = [44.0, 35.0, -0.30]
 	var share: float = float(look.get("size", 1.0))
 	var sharp: float = _sharpness()
 	# A little larger than the frame, because the head nods.

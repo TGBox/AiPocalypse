@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.264.0
+
+- 2026-12-29 (64a4f3a): feat(ui): rework the pickle jar
+
 ## SemVer v0.263.0
 
-- 2026-12-29 (bcc4e76): feat(ui): show every item as a solid model
+- 2026-12-29 (7d2f15c): feat(ui): show every item as a solid model
 
 ## SemVer v0.262.0
 
