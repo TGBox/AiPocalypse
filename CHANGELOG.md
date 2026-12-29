@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.259.0
+
+- 2026-12-29 (47baaee): feat(ui): rework the pictures of places and monsters
+
 ## SemVer v0.258.0
 
-- 2026-12-29 (94b69bb): feat(ui): rework the pictures of things and finds
+- 2026-12-29 (19a937f): feat(ui): rework the pictures of things and finds
 
 ## SemVer v0.257.0
 
