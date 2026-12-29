@@ -4,6 +4,8 @@ extends RefCounted
 ## Brushes for the pictures beside a conversation. Everything is measured in a space 200 high and
 ## about 165 wide, with the origin at the middle of the lower edge. Solid models come from the studio.
 
+## How far the camera looks down in pictures.
+const PITCH: float = 0.16
 const SKIN: Color = Color(0.85, 0.66, 0.51)
 const BONE: Color = BonesModel.BONE
 const BLOOD: Color = Color(0.50, 0.07, 0.05)
@@ -221,7 +223,7 @@ func model(key: String, maker: Callable, x: float, y: float, grow: float, yaw: f
 		if not rehearsal.has(name):
 			rehearsal[name] = (maker.call() as FigureModel).count
 		return
-	var found: FigureStudio.Picture = FigureStudio.picture(name, maker, yaw, detail, tile, origin, 0.16)
+	var found: FigureStudio.Picture = FigureStudio.picture(name, maker, yaw, detail, tile, origin, PITCH)
 	var place_key: String = "%s|%.2f|%.2f|%.0f" % [slot if slot != "" else key, detail, yaw, foot]
 	if found == null or found.texture == null:
 		found = _last.get(place_key)
@@ -265,6 +267,20 @@ func skull(look: Dictionary, x: float, y: float, grow: float, yaw: float = -0.3,
 func person(look: Dictionary, x: float, y: float, grow: float, yaw: float = -0.3, turn: float = 0.0, pose: Dictionary = {}, icon: String = "fist") -> void:
 	var face: Dictionary = _calm(pose)
 	model("person|%s|%s|%s" % [JSON.stringify(look), face, icon], PersonModel.build.bind(look, icon, face), x, y, grow * float(look.get("size", 1.0)), yaw, turn, Vector2(26, 66), false, "person|" + JSON.stringify(look))
+
+
+## Where a point of a person ends up in the picture, for whatever they hold in their hands.
+static func spot(at: Vector3, x: float, y: float, grow: float, yaw: float, turn: float = 0.0) -> Vector2:
+	var seen: Vector3 = Basis(Vector3.UP, yaw) * at
+	return Vector2(x, y) + Vector2(seen.x, seen.z * sin(PITCH) - seen.y * cos(PITCH)).rotated(turn) * grow
+
+
+## The other way round: where a hand has to be to end up at "target". "near" is how far it is in
+## front of the body, seen from here.
+static func grasp(target: Vector2, near: float, x: float, y: float, grow: float, yaw: float, turn: float = 0.0) -> Vector3:
+	var seen: Vector2 = (target - Vector2(x, y)).rotated(-turn) / grow
+	var high: float = (near * sin(PITCH) - seen.y) / cos(PITCH)
+	return (Basis(Vector3.UP, -yaw) * Vector3(seen.x, high, near)).snapped(Vector3.ONE * 0.1)
 
 
 ## Three positions of the mouth are enough, otherwise every frame would need a new picture.

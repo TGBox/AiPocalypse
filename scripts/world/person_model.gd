@@ -393,6 +393,14 @@ func _add_arms() -> void:
 	elif _icon in POLES:
 		hands[1] = Vector3(8.0, 25.0, 4.2 - _step * 1.5)
 		bend[1] = Vector3(1.6, -1.0, -1.6)
+	var reach: Array = _pose.get("reach", [])
+	for i: int in reach.size(): # A picture says where the hands are, null leaves one alone.
+		if reach[i] != null:
+			hands[i] = reach[i]
+			bend[i] = Vector3(i * 3.0 - 1.5, -2.2, -0.6)
+	var gloves: String = str(_look.get("gloves", ""))
+	var palm: Color = _skin if gloves == "" else Color(gloves)
+	var grip: int = Finish.SKIN if gloves == "" else Finish.LEATHER
 	var rolled: bool = _wear in ["suspenders", "rags", "patient"] or _look.get("apron", false)
 	var bare: float = 0.45 if rolled and _armor == "" and not _robe else 0.92
 	for i: int in 2:
@@ -408,9 +416,11 @@ func _add_arms() -> void:
 		if _wear == "stripes" and _armor == "":
 			for band: int in 3:
 				_m.paint_ball(shoulder.lerp(elbow, 0.35 + band * 0.5) if band < 2 else elbow.lerp(cuff, 0.55), Vector3(3.2, 0.8, 3.2), _second)
-		_m.limb(cuff, hands[i], 1.4 * lerpf(1.0, _wide, 0.5), 1.05, _skin, Finish.SKIN)
-		_m.ball(hands[i] + Vector3(0, -0.6, 0.3), Vector3(1.2, 1.6, 1.4), _skin, Finish.SKIN, Join.SOFT, 0.5)
-		_m.limb(hands[i] + Vector3(-0.6 * side, -0.4, 0.8), hands[i] + Vector3(-0.8 * side, -1.6, 1.7), 0.5, 0.4, _skin, Finish.SKIN, Join.SOFT, 0.4)
+		_m.limb(cuff, hands[i], 1.4 * lerpf(1.0, _wide, 0.5), 1.05, palm, grip)
+		_m.ball(hands[i] + Vector3(0, -0.6, 0.3), Vector3(1.2, 1.6, 1.4), palm, grip, Join.SOFT, 0.5)
+		_m.limb(hands[i] + Vector3(-0.6 * side, -0.4, 0.8), hands[i] + Vector3(-0.8 * side, -1.6, 1.7), 0.5, 0.4, palm, grip, Join.SOFT, 0.4)
+	if _pose.get("finger", false): # Raised, because somebody is right.
+		_m.limb(hands[1] + Vector3(-0.2, 0.4, 0.4), hands[1] + Vector3(-0.2, 4.0, 0.5), 0.6, 0.45, palm, grip, Join.SOFT, 0.4)
 	if fall < 0.5:
 		_add_weapon(hands, ready, strike)
 
@@ -543,9 +553,30 @@ func _add_head() -> void:
 		return
 	_add_hair(head)
 	_add_beard(head)
+	if str(_look.get("mask", "")) == "surgeon":
+		_add_surgeon_mask()
 	_add_glasses()
 	if Appearance.wears_hat(_look):
 		_add_hat()
+
+
+## Covers nose, mouth and chin. The ribbons run around the head and below the ears.
+func _add_surgeon_mask() -> void:
+	var cloth: Color = color_of(_look, "maskcolor", "#a9d0cb")
+	_m.ball(Vector3(0, -1.9, 1.3), Vector3(3.05, 2.35, 3.25), cloth, Finish.CLOTH)
+	_m.block(Vector3(0, -1.9, -2.6), Vector3(5, 5, 3.4), 0.1, cloth, Finish.CLOTH, Join.CUT, 0.2)
+	_m.ball(Vector3(0, -0.7, 3.7), Vector3(1.0, 1.0, 1.0), cloth, Finish.CLOTH, Join.SOFT, 0.8)
+	for i: int in 3:
+		_m.paint_block(Vector3(0, -1.1 - i * 0.85, 4.0), Vector3(2.7, 0.09, 3.0), cloth.darkened(0.3), Finish.CLOTH)
+	for side: float in [-1.0, 1.0]:
+		_m.limb(Vector3(2.8 * side, -0.9, 1.6), Vector3(3.45 * side, 0.7, -1.2), 0.2, 0.2, cloth.lightened(0.3), Finish.CLOTH)
+		_m.limb(Vector3(2.6 * side, -2.9, 1.4), Vector3(3.0 * side, -2.0, -1.6), 0.2, 0.2, cloth.lightened(0.3), Finish.CLOTH)
+
+
+## A dark strip around the head, the eyes are painted on top of it afterwards.
+func _add_eye_mask() -> void:
+	_m.paint_block(Vector3(0, 0.6, 0), Vector3(5, 1.15, 5), FigureModel.BLACK, Finish.CLOTH)
+	_m.limb(Vector3(0.5, 0.6, -4.0), Vector3(1.8, -1.8, -5.2), 0.5, 0.3, FigureModel.BLACK, Finish.CLOTH)
 
 
 func _add_stump() -> void:
@@ -589,6 +620,9 @@ func _add_face(head: int) -> void:
 	var awake: bool = not _pose.get("dead", false) and not _pose.get("blink", false)
 	_m.use_group(head)
 	_add_mark(mark)
+	if str(_look.get("mask", "")) == "eyes":
+		_add_eye_mask()
+		_m.use_group(head)
 	for side: float in [-1.0, 1.0]:
 		var at: Vector3 = Vector3(1.3 * side, 0.6, 3.0)
 		var tall: float = {"wide": 0.78, "narrow": 0.32, "tired": 0.36}.get(eyes, 0.55)
@@ -848,6 +882,12 @@ func _add_hat() -> void:
 			_m.block(Vector3(0, -3.4, 0), Vector3(8, 5.4, 8), 0.1, color, Finish.CLOTH, Join.CUT, 0.2)
 			_m.ring(Vector3(0, 2.4, -0.5), 3.55, 0.75, color.lightened(0.16), Finish.CLOTH)
 			_m.ball(Vector3(0, 7.2, -0.6), Vector3.ONE * 1.5, color.lightened(0.35), Finish.HAIR)
+		"surgeon":
+			_m.ball(Vector3(0, 2.3, -0.7), Vector3(3.95, 3.6, 4.25), color)
+			_m.block(Vector3(0, -3.2, 0), Vector3(8, 5.4, 8), 0.1, color, Finish.CLOTH, Join.CUT, 0.2)
+			_m.ring(Vector3(0, 2.3, -0.6), 3.7, 0.4, color.darkened(0.15), Finish.CLOTH)
+			for side: float in [-1.0, 1.0]:
+				_m.limb(Vector3(0, 2.0, -4.6), Vector3(1.3 * side, 0.0, -5.4), 0.4, 0.25, color.darkened(0.15), Finish.CLOTH)
 		"baseball":
 			_m.ball(Vector3(0, 2.4, -0.5), Vector3(3.9, 3.7, 4.0), color)
 			_m.block(Vector3(0, -2.6, 0), Vector3(8, 4.6, 8), 0.1, color, Finish.CLOTH, Join.CUT, 0.2)

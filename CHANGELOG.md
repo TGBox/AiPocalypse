@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.264.1
+
+- 2026-12-29 (1a41abd): fix(figures): let people hold things with their own hands and wear masks
+
 ## SemVer v0.264.0
 
-- 2026-12-29 (fdce46e): docs: explain how pictures are built
+- 2026-12-29 (0cb9d24): docs: explain how pictures are built
 - 2026-12-29 (6c68ddf): test(figures): check that every picture fits into the studio
 - 2026-12-29 (eaab4c9): feat(ui): rework the pickle jar
 
