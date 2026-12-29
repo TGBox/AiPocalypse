@@ -1,0 +1,25 @@
+{
+  "start": {
+    "text": "Eine Schaufensterpuppe im Anzug, Größe 50. Der Bauch lässt sich öffnen, früher stand dort eine Preistafel. Hinter der Tür tapst es, viele kleine Füße, und jemand schnüffelt am Türspalt.",
+    "options": [
+      {
+        "text": "Gelenke lösen, Bauch auf, Schild dran: „Zimmer frei“.",
+        "skill": "mechanics",
+        "min": 40,
+        "to": "frei"
+      },
+      {"text": "Ein Vesper in den Bauch legen und die Tür aufmachen.", "if": ["item:vesper"], "to": "frei"},
+      {"text": "Den Kopf hineinstecken und „Hallo“ rufen.", "to": "hallo"},
+      {"text": "Stehen lassen."}
+    ]
+  },
+  "hallo": {
+    "text": "„Hallo“, sagt der Bauch zurück. Es hallt sehr einladend. Hinter der Tür wird es ganz still. Dann klopft es, höflich, neunmal.",
+    "options": [{"text": "Interessant.", "to": "start"}]
+  },
+  "frei": {
+    "text": "Sie kommen im Gänsemarsch. Das Herz geht vor, die Lunge trägt die Tasche. Drinnen wird geschoben, getuschelt und einmal kurz gestritten, wer nach oben darf. Dann hebt die Puppe eine Hand, betrachtet sie und schüttelt sie sich selbst. „Angenehm“, sagt sie. „Neubert.“",
+    "do": ["flag:nachwuchs_frei", "lore:nachwuchs", "karma:3", "xp:240"],
+    "options": [{"text": "Willkommen, Herr Neubert."}]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "_start": [{"if": ["schmerz_an"], "to": "an"}, {"if": [], "to": "start"}],
+  "start": {
+    "text": "Ein Drehregler, groß wie ein Lenkrad: „Leiden, Haus 1 bis 4“. Er steht auf null. Darüber klebt ein Zettel in Kinderschrift: „Danke SPATZ!“ Durch die Scheibe daneben winken Patienten. Einer benutzt dazu den Arm eines anderen.",
+    "options": [
+      {"text": "Ganz langsam auf „erträglich“ drehen.", "skill": "medicine", "min": 45, "to": "sanft"},
+      {
+        "text": "Die Sicherung überbrücken und die Kurve glätten.",
+        "skill": "electronics",
+        "min": 50,
+        "to": "sanft"
+      },
+      {"text": "Einfach aufdrehen.", "to": "hart"},
+      {"text": "Lass sie lachen."}
+    ]
+  },
+  "sanft": {
+    "text": "Das Lachen wird leiser. Jemand sagt „Oh“. Jemand anderes sagt „Ach du liebe Zeit, mein Bein“. Dann setzen sie sich hin, einer nach dem anderen, und halten sich gegenseitig fest. Eine Frau weint, seit siebenundsiebzig Jahren zum ersten Mal. „Danke“, sagt sie. „Das ist ja furchtbar. Danke.“",
+    "do": ["flag:schmerz_an", "lore:gutgelaunte", "karma:4", "xp:220"],
+    "options": [{"text": "Gern geschehen."}]
+  },
+  "hart": {
+    "text": "Siebenundsiebzig Jahre Schmerz kommen auf einmal an. Es ist kein Schrei. Es ist eher ein Wetter. Die Scheibe springt, dir auch etwas im Ohr. Danach ist es still, und die meisten sitzen. Einige sehr.",
+    "do": ["flag:schmerz_an", "lore:gutgelaunte", "hurt:8", "karma:-2", "xp:120"],
+    "options": [{"text": "Hätte man auch langsamer machen können."}]
+  },
+  "an": {
+    "text": "Der Regler steht auf „erträglich“. Jemand hat den Zettel umgedreht. Auf der Rückseite steht: „Aua. Aber danke.“",
+    "options": [{"text": "Weitergehen."}]
+  }
+}

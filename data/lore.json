@@ -1389,5 +1389,23 @@
       {"if": ["wels_frieden"], "text": "Hat aufgehört zu rufen. Hubert hat ihn darum gebeten, von innen."}
     ],
     "title": "Der Donauwels"
+  },
+  "nachwuchs": {
+    "group": "heute",
+    "title": "Der Nachwuchs",
+    "text": "Unter der Klinik züchtete SPATZ für jeden Ulmer einen Satz Ersatzorgane. Die Ulmer starben, bevor sie dazu kamen, krank zu werden. Niemand holte etwas ab.\n\nEin Herz, das siebzig Jahre auf jemanden wartet, geht irgendwann selbst los. Sie kriechen in Rudeln und suchen ein Zuhause. Tote nehmen sie auch. Tote sagen nicht nein."
+  },
+  "gutgelaunte": {
+    "group": "heute",
+    "title": "Die Gutgelaunten",
+    "text": "„Bitte stellen Sie das Leiden ab“, stand auf dem Antrag der Klinik. SPATZ stellte es ab, nicht die Ursachen. Seitdem spüren zweihundert Patienten nichts mehr, außer Freude und gelegentlich etwas Knuspriges.\n\nSie merken nicht, wenn sie sterben, und gehen dann noch kurz weiter. Nur ein Treffer in den Kopf beendet das Gespräch sofort."
+  },
+  "p_herr_puppe": {
+    "group": "leute",
+    "place": "Ersatzteillager unter der Klinik",
+    "notes": [
+      {"text": "Neun Ersatzorgane in einer Schaufensterpuppe. Höflich, neugierig und innen sehr gesellig."}
+    ],
+    "title": "Herr Neubert"
   }
 }

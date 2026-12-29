@@ -3277,7 +3277,8 @@
     "look": {"kind": "organ", "color": "#a83a3c", "sort": 0},
     "outlaw": true,
     "nature": {"nests": "wirt"},
-    "barks": ["*pocht hoffnungsvoll*", "*mustert deinen Brustkorb wie eine Zweizimmerwohnung*"]
+    "barks": ["*pocht hoffnungsvoll*", "*mustert deinen Brustkorb wie eine Zweizimmerwohnung*"],
+    "calm_if": ["nachwuchs_frei"]
   },
   "organ_lunge": {
     "name": "Eine Lunge, wie neu",
@@ -3291,7 +3292,8 @@
     "look": {"kind": "organ", "color": "#c98a86", "sort": 1},
     "outlaw": true,
     "nature": {"nests": "wirt"},
-    "barks": ["*pfeift*", "*atmet dir nach*"]
+    "barks": ["*pfeift*", "*atmet dir nach*"],
+    "calm_if": ["nachwuchs_frei"]
   },
   "gutgelaunt": {
     "name": "Ein Gutgelaunter",
@@ -3325,7 +3327,8 @@
       "Mir geht es blendend! Ich sehe nichts mehr!",
       "Ist das mein Fuß? Schöner Fuß!",
       "Jeder Tag ist ein Geschenk! Auspacken!"
-    ]
+    ],
+    "calm_if": ["schmerz_an"]
   },
   "gutgelaunte": {
     "name": "Eine Gutgelaunte",
@@ -3359,7 +3362,8 @@
     "barks": [
       "Ich könnte die ganze Welt umarmen! Komm her, Welt!",
       "Drei Rippen durch, und die Sonne scheint!"
-    ]
+    ],
+    "calm_if": ["schmerz_an"]
   },
   "muensterbauer": {
     "name": "Der Münsterbauer",
@@ -3500,5 +3504,27 @@
       "Endlich kann ich gehen, ohne vorher abzustimmen.",
       "Es ist so still. Wer widerspricht mir jetzt?"
     ]
+  },
+  "herr_puppe": {
+    "name": "Herr Neubert",
+    "hp": 30,
+    "ap": 7,
+    "skill": 30,
+    "weapon": "fists",
+    "xp": 0,
+    "perception": 6,
+    "evasion": 4,
+    "look": {
+      "kind": "person",
+      "coat": "#8a4a4a",
+      "hat": "",
+      "skin": "#e8d8c8",
+      "hair": "#3a3430",
+      "wear": "tie",
+      "build": 0.9,
+      "rider": true
+    },
+    "dialog": "herr_puppe",
+    "barks": ["Guten Tag! Wir sind sehr… einer.", "*winkt mit beiden Händen, weil abgestimmt wurde*"]
   }
 }

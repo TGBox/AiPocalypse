@@ -1,0 +1,231 @@
+{
+  "name": "Ersatzteillager unter der Klinik",
+  "floor": "tile",
+  "tint": "#a4bcae",
+  "music": "praxis",
+  "live": true,
+  "place": "klinik",
+  "goals": [
+    {
+      "group": "station",
+      "if": ["!station_leer"],
+      "do": ["flag:station_leer", "say:Auf der Station lacht niemand mehr. Es ist fast schade."]
+    },
+    {
+      "group": "lager",
+      "if": ["!lager_leer"],
+      "do": [
+        "flag:lager_leer",
+        "say:Das Klopfen hat aufgehört. Ein einzelnes Etikett weht durch den Raum: „Bitte abholen.“"
+      ]
+    }
+  ],
+  "arrivals": [{"id": "keller_da", "if": [], "do": ["flag:keller_gesehen", "quest:ersatzteile:active"]}],
+  "floors": [
+    {"rect": [2, 11, 38, 5], "kind": "tile"},
+    {"rect": [2, 18, 12, 8], "kind": "tile"},
+    {"rect": [2, 2, 17, 8], "kind": "tile"},
+    {"rect": [21, 2, 19, 8], "kind": "metal"},
+    {"rect": [16, 18, 24, 8], "kind": "metal"}
+  ],
+  "entries": {"klinik": [6, 23]},
+  "exits": [],
+  "objects": [
+    {
+      "id": "treppe_lager",
+      "at": [3, 24],
+      "prop": "stairs",
+      "name": "Treppe nach oben",
+      "text": "Oben riecht es nach Suppe von 2071. Es ist der bessere Geruch.",
+      "exit": {"map": "klinik", "entry": "lager"}
+    },
+    {
+      "id": "tuer_station",
+      "at": [10, 10],
+      "prop": "door",
+      "name": "Station Frohsinn",
+      "text": "Jemand lacht. Jemand fällt um. Jemand lacht noch mehr."
+    },
+    {
+      "id": "tuer_organe",
+      "at": [26, 10],
+      "prop": "door",
+      "name": "Organlager",
+      "text": "„Abholung nur mit Körper.“ Von innen wird geklopft."
+    },
+    {
+      "id": "tuer_ruhe",
+      "at": [28, 16],
+      "prop": "door",
+      "name": "Ruheraum",
+      "text": "Hier liegen die, die nicht mehr gelacht haben."
+    },
+    {
+      "id": "regler",
+      "at": [14, 11],
+      "prop": "terminal",
+      "name": "Schmerzregler",
+      "text": "Steht auf null.",
+      "dialog": "regler"
+    },
+    {
+      "id": "puppe",
+      "at": [30, 11],
+      "prop": "plinth",
+      "name": "Schaufensterpuppe",
+      "text": "Größe 50, hohl, gut gekleidet.",
+      "dialog": "puppe",
+      "if": ["!nachwuchs_frei"]
+    },
+    {
+      "id": "kartei",
+      "at": [12, 23],
+      "prop": "desk",
+      "name": "Abholkartei",
+      "text": "Hunderttausend Karten, alphabetisch. Bei jedem Namen steht: „Teile bereit.“ Auch bei deinem.",
+      "lore": "nachwuchs",
+      "loot": {"pfandbon": 12}
+    },
+    {
+      "id": "kuehlfach",
+      "at": [24, 5],
+      "prop": "locker",
+      "name": "Kühlfach, Reihe N",
+      "text": "Nieren, nach Schuhgröße sortiert.",
+      "loot": {"ersatzniere": 2, "wundspray": 2}
+    },
+    {
+      "id": "spielzeug",
+      "at": [5, 6],
+      "prop": "chest",
+      "name": "Kiste mit Spielsachen",
+      "text": "Bauklötze, ein Ball, ein Finger. Der Finger ist am meisten bespielt.",
+      "loot": {"goldzahn": 2, "most": 1}
+    },
+    {
+      "id": "brett_station",
+      "at": [18, 11],
+      "prop": "board",
+      "name": "Stimmungsbarometer",
+      "text": "Siebenundsiebzig Jahre lang jeden Tag: „super“. Darunter eine Liste der Verstorbenen. Neben jedem Namen steht: „super“.",
+      "lore": "gutgelaunte",
+      "look": {
+        "kind": "person",
+        "coat": "#d4d0c0",
+        "hat": "",
+        "skin": "#dcb098",
+        "hair": "#5a3a2a",
+        "hairdo": "bun",
+        "wear": "rags",
+        "build": 0.75,
+        "mouth": "grin"
+      }
+    },
+    {
+      "id": "kittel",
+      "at": [37, 21],
+      "prop": "locker",
+      "name": "Schrank mit Kitteln",
+      "text": "In einer Tasche stecken Bons, in einer anderen ein Ohr. Das Ohr hört dich.",
+      "loot": {"pfandbon": 21, "skalpell": 1, "pflaster": 3},
+      "lock": {"skill": "locks", "min": 45, "text": "Die Klinke ist noch warm."}
+    }
+  ],
+  "units": [
+    {"id": "froh0", "type": "gutgelaunt", "at": [6, 6], "facing": 1, "side": "hostile", "group": "station"},
+    {"id": "froh1", "type": "gutgelaunte", "at": [11, 6], "facing": 2, "side": "hostile", "group": "station"},
+    {"id": "froh2", "type": "gutgelaunt", "at": [14, 5], "facing": 3, "side": "hostile", "group": "station"},
+    {"id": "froh3", "type": "gutgelaunte", "at": [16, 7], "facing": 1, "side": "hostile", "group": "station"},
+    {
+      "id": "organ0",
+      "type": "organ_herz",
+      "at": [25, 7],
+      "facing": 1,
+      "side": "hostile",
+      "group": "lager",
+      "if": ["!nachwuchs_frei"]
+    },
+    {
+      "id": "organ1",
+      "type": "organ_lunge",
+      "at": [29, 4],
+      "facing": 1,
+      "side": "hostile",
+      "group": "lager",
+      "if": ["!nachwuchs_frei"]
+    },
+    {
+      "id": "organ2",
+      "type": "organ_herz",
+      "at": [33, 7],
+      "facing": 1,
+      "side": "hostile",
+      "group": "lager",
+      "if": ["!nachwuchs_frei"]
+    },
+    {
+      "id": "organ3",
+      "type": "organ_lunge",
+      "at": [35, 5],
+      "facing": 1,
+      "side": "hostile",
+      "group": "lager",
+      "if": ["!nachwuchs_frei"]
+    },
+    {
+      "id": "organ4",
+      "type": "organ_herz",
+      "at": [28, 8],
+      "facing": 1,
+      "side": "hostile",
+      "group": "lager",
+      "if": ["!nachwuchs_frei"]
+    },
+    {
+      "id": "organ5",
+      "type": "organ_herz",
+      "at": [36, 7],
+      "facing": 1,
+      "side": "hostile",
+      "group": "lager",
+      "if": ["!nachwuchs_frei"]
+    },
+    {"id": "tot0", "type": "hungriger", "at": [32, 8], "facing": 1, "dead": true, "group": "tote"},
+    {"id": "tot1", "type": "pluenderin", "at": [26, 6], "facing": 1, "dead": true, "group": "tote"},
+    {"id": "tot2", "type": "pluenderer", "at": [36, 4], "facing": 1, "dead": true, "group": "tote"},
+    {"id": "tot3", "type": "hungriger", "at": [19, 21], "facing": 1, "dead": true, "group": "tote"},
+    {"id": "tot4", "type": "pluenderer", "at": [22, 21], "facing": 1, "dead": true, "group": "tote"},
+    {"id": "tot5", "type": "hungriger", "at": [25, 20], "facing": 1, "dead": true, "group": "tote"},
+    {"id": "neubert0", "type": "herr_puppe", "at": [31, 13], "facing": 1, "if": ["nachwuchs_frei"]}
+  ],
+  "rows": [
+    "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+    "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+    "WW.................WWkkkk..kkkk..kkkkk..WW",
+    "WW.B..B..B..B..B.t.WW...................WW",
+    "WW.................WW...................WW",
+    "WW.................WW...................WW",
+    "WW.................WW.........tt........WW",
+    "WW.................WW...................WW",
+    "WW.B..B......B.....WW.b..............cc.WW",
+    "WW.................WW...................WW",
+    "WWWWWWWWWW.WWWWWWWWWWWWWWW.WWWWWWWWWWWWWWW",
+    "WWv...................................ccWW",
+    "WW...............................u......WW",
+    "WW.............u........................WW",
+    "WW......................u...............WW",
+    "WW..................L...................WW",
+    "WWWWWWW..WWWWWWWWWWWWWWWWWWW.WWWWWWWWWWWWW",
+    "WWWWWWW..WWWWWWWWWWWWWWWWWWW.WWWWWWWWWWWWW",
+    "WW.kk.........WW.B..B..B..........kkk...WW",
+    "WW............WW........................WW",
+    "WW.......nn...WW........................WW",
+    "WW........s...WW........................WW",
+    "WW............WW........................WW",
+    "WW............WW........................WW",
+    "WW............WW........................WW",
+    "WW............WWb.....................ccWW",
+    "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+    "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"
+  ]
+}

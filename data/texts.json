@@ -698,6 +698,16 @@
       "text": "Den Donauwels aß das Fischerviertel drei Wochen lang. Es schmeckte nach Leuten, die man kannte. Man sprach beim Essen nicht darüber, aber man hob das Glas."
     },
     {
+      "if": ["schmerz_an"],
+      "art": "office",
+      "text": "In der Klinik wird wieder geweint. Agathe hat Taschentücher verteilt und einen Kalender aufgehängt. Am ersten Tag steht: „Tut weh.“ Am hundertsten: „Tut weniger weh.“ Es ist das schönste Buch, das dort je geschrieben wurde."
+    },
+    {
+      "if": ["nachwuchs_frei"],
+      "art": "hero",
+      "text": "Herr Neubert zog nach Friedrichshafen, der Lunge wegen. Er heiratete zweimal, einmal davon das Herz allein. Bei der Volkszählung kreuzte er „mehrere“ an."
+    },
+    {
       "if": ["!geht_weiter", "!ende_stelle"],
       "art": "hero",
       "text": "Und du? Du bekamst einen Teller Suppe und ein Bett, das eigentlich nicht existiert. Auf dem Kreuz, das sie für dich geschnitzt hatten, trocknet jetzt Wäsche. Im Buch steht neben der Zweihundert, mit Bleistift: „plus eins“."
@@ -998,6 +1008,19 @@
       "lines": [
         "Wenn aus der Donau jemand „Freibier“ ruft: Es gibt kein Freibier. Es gab nie eins.",
         "Geh nicht ans Wasser. Und wenn doch, dann mit jemandem, der langsamer ist."
+      ]
+    },
+    {
+      "if": ["!nachwuchs_frei"],
+      "lines": [
+        "Ich hab gestern ein Herz überfahren. Es hat sich entschuldigt und wollte einsteigen.",
+        "Lass keine Toten herumliegen. Da zieht sonst jemand ein."
+      ]
+    },
+    {
+      "if": ["!schmerz_an"],
+      "lines": [
+        "Wenn dich einer im Nachthemd umarmen will: Ziel auf den Kopf. Sonst umarmt er dich danach noch einmal."
       ]
     }
   ],

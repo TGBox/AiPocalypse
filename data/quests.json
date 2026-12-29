@@ -1887,5 +1887,54 @@
         "text": "Schorsch ist tot. Aus der Donau ruft jetzt eine Stimme mehr."
       }
     ]
+  },
+  "ersatzteile": {
+    "title": "Es klopft im Keller",
+    "notes": [
+      {
+        "text": "Unter der Klinik lacht und klopft es. Agathe traut sich nicht hinunter. SPATZ hat dort das Leiden abgestellt und Organe auf Vorrat gezüchtet. Beides wurde nie abgeholt."
+      },
+      {
+        "if": ["quest:ersatzteile:active", "!schmerz_an"],
+        "text": "Die Gutgelaunten spüren nichts. Sie sterben zu spät, außer man trifft den Kopf. Der Schmerzregler im Gang würde es ihnen erklären."
+      },
+      {
+        "if": ["quest:ersatzteile:active", "!nachwuchs_frei"],
+        "text": "Der Nachwuchs sucht ein Zuhause und nimmt auch Tote. Im Gang steht eine Schaufensterpuppe mit hohlem Bauch."
+      }
+    ],
+    "steps": [
+      {
+        "text": "Geh durch die Kellertür der Klinik nach unten.",
+        "done": "keller_gesehen",
+        "at": {"map": "klinik", "object": "tuer_lager"}
+      },
+      {
+        "text": "Kümmere dich um die Gutgelaunten: mit dem Schmerzregler im Gang oder von Hand.",
+        "done": "schmerz_an|station_leer",
+        "at": {"map": "ersatzteillager", "object": "regler"}
+      },
+      {
+        "text": "Kümmere dich um den Nachwuchs: mit der Puppe im Gang oder von Hand.",
+        "done": "nachwuchs_frei|lager_leer",
+        "at": {"map": "ersatzteillager", "object": "puppe"}
+      },
+      {
+        "text": "Sag Agathe, dass es im Keller ruhig ist.",
+        "done": "agathe_ruhe|agathe_tot",
+        "at": {"map": "klinik", "unit": "agathe"},
+        "if": ["schmerz_an|station_leer", "nachwuchs_frei|lager_leer"],
+        "variants": [
+          {"if": ["agathe_tot"], "text": "Agathe steht still. Im Keller ist es jetzt auch still."}
+        ]
+      }
+    ],
+    "outcomes": [
+      {
+        "if": ["agathe_tot", "!agathe_ruhe"],
+        "state": "failed",
+        "text": "Agathe steht still, die Suppe wird kalt. Niemand fragt mehr, was im Keller war."
+      }
+    ]
   }
 }

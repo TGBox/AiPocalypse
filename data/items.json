@@ -1669,5 +1669,15 @@
     "value": 20,
     "grams": 900,
     "icon": "book"
+  },
+  "ersatzniere": {
+    "name": "Ersatzniere, ungebraucht",
+    "text": "In Frischhaltefolie, mit Schleife. Passt jedem, der nicht so genau hinsieht. Sie zuckt vor Vorfreude.",
+    "type": "aid",
+    "value": 60,
+    "grams": 300,
+    "icon": "sausage",
+    "heal": 45,
+    "used": "Sie findet den Weg allein. Du spürst ein Klopfen, dann ein dankbares Seufzen, dann gar nichts mehr."
   }
 }

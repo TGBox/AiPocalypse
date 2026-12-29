@@ -22,6 +22,21 @@
     "text": "„Zwölf. Station Null, ganz hinten.“ Sie wird stolz. „SPATZ hat damals bestimmt, dass alle ihre Ruhe haben sollen. Der Professor hat gesagt: Dann bekommen sie eben Schlaf. Ruhe ist Ruhe, das hat er gelten lassen. Danach ist der Professor hinausgegangen, um für die anderen dasselbe zu versuchen.“\n\nSie schaut auf die Tür. „Er wollte zum Abendessen zurück sein.“",
     "do": ["quest:vierzehnter:active", "lore:schlaf"],
     "options": [
+      {
+        "text": "Im Keller ist jetzt Ruhe.",
+        "if": [
+          "quest:ersatzteile:active",
+          "schmerz_an|station_leer",
+          "nachwuchs_frei|lager_leer",
+          "!agathe_ruhe"
+        ],
+        "to": "ruhig"
+      },
+      {
+        "text": "Was klopft da im Keller?",
+        "if": ["!quest:ersatzteile:active", "!quest:ersatzteile:done"],
+        "to": "keller"
+      },
       {"text": "Einer von ihnen soll keine Schuhe haben.", "to": "schuhe"},
       {"text": "Ich will sie wecken.", "to": "wecken"}
     ]
@@ -41,11 +56,44 @@
   },
   "wieder": {
     "text": "„Der Herr Halm hat heute schon viermal ‚Moment mal‘ gesagt“, flüstert Agathe. „Ich habe ihm viermal gesagt: Ja, gern.“",
-    "options": [{"text": "Wo bekomme ich das Aufwachmittel?", "to": "wecken"}, {"text": "Ich passe auf."}]
+    "options": [
+      {
+        "text": "Im Keller ist jetzt Ruhe.",
+        "if": [
+          "quest:ersatzteile:active",
+          "schmerz_an|station_leer",
+          "nachwuchs_frei|lager_leer",
+          "!agathe_ruhe"
+        ],
+        "to": "ruhig"
+      },
+      {
+        "text": "Was klopft da im Keller?",
+        "if": ["!quest:ersatzteile:active", "!quest:ersatzteile:done"],
+        "to": "keller"
+      },
+      {"text": "Wo bekomme ich das Aufwachmittel?", "to": "wecken"},
+      {"text": "Ich passe auf."}
+    ]
   },
   "wach": {
     "text": "„Er ist gegangen“, sagt Agathe. „Zu Fuß. Er hat danke gesagt. Es hat noch nie jemand danke gesagt, der hier hinausging. Meistens war das Tuch davor.“",
     "options": [
+      {
+        "text": "Im Keller ist jetzt Ruhe.",
+        "if": [
+          "quest:ersatzteile:active",
+          "schmerz_an|station_leer",
+          "nachwuchs_frei|lager_leer",
+          "!agathe_ruhe"
+        ],
+        "to": "ruhig"
+      },
+      {
+        "text": "Was klopft da im Keller?",
+        "if": ["!quest:ersatzteile:active", "!quest:ersatzteile:done"],
+        "to": "keller"
+      },
       {"text": "Die anderen elf wecke ich auch noch.", "if": ["!alle_wach"]},
       {"text": "Sie haben gut aufgepasst.", "do": ["karma:1", "xp:20"], "to": "lob"}
     ]
@@ -56,6 +104,40 @@
   },
   "danach": {
     "text": "„Alle Betten leer“, sagt Agathe. „Und keines davon musste ich danach abkochen.“ Sie sieht sich um. „Bleiben Sie zum Essen? Es gibt Suppe. Ich habe eine neue angefangen, 2140.“",
-    "options": [{"text": "Ich habe schon gegessen."}]
+    "options": [
+      {
+        "text": "Im Keller ist jetzt Ruhe.",
+        "if": [
+          "quest:ersatzteile:active",
+          "schmerz_an|station_leer",
+          "nachwuchs_frei|lager_leer",
+          "!agathe_ruhe"
+        ],
+        "to": "ruhig"
+      },
+      {
+        "text": "Was klopft da im Keller?",
+        "if": ["!quest:ersatzteile:active", "!quest:ersatzteile:done"],
+        "to": "keller"
+      },
+      {"text": "Ich habe schon gegessen."}
+    ]
+  },
+  "keller": {
+    "text": "Sie rührt schneller. „Da unten sind die Zufriedenen. Zweihundert. Ich habe ihnen Suppe gebracht. Sie haben sich gefreut, über die Suppe und dann über meinen Arm.“ Sie zeigt einen Arm, der offensichtlich von einem Bürostuhl stammt. „Und dahinter klopft es. Aus den Kühlfächern. Wie wenn jemand abgeholt werden möchte.“",
+    "do": ["quest:ersatzteile:active"],
+    "options": [{"text": "Ich sehe nach."}, {"text": "Das klingt nach morgen."}]
+  },
+  "ruhig": {
+    "text": "Agathe hält den Kopf schief und horcht. Zum ersten Mal klappert nur noch ihr Wagen. „So still“, sagt sie. „Da kann ich ja wieder schlecht träumen.“ Sie holt etwas aus der untersten Schublade. „Das war für Patienten mit guter Führung.“",
+    "do": [
+      "flag:agathe_ruhe",
+      "quest:ersatzteile:done",
+      "item:wundspray:3",
+      "item:ersatzniere:1",
+      "karma:2",
+      "xp:180"
+    ],
+    "options": [{"text": "Danke, Schwester."}]
   }
 }

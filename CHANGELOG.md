@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.252.0
+
+- 2026-12-29 (70e9476): feat(world): open the spare parts store beneath the clinic
+
 ## SemVer v0.251.0
 
-- 2026-12-29 (400a8eb): feat(world): let something in the Danube call for help
+- 2026-12-29 (dfeb9a7): feat(world): let something in the Danube call for help
 
 ## SemVer v0.250.0
 
