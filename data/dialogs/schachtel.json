@@ -12,7 +12,12 @@
       {"text": "Ich brauche Ihr Zunftsiegel.", "to": "siegel"},
       {"text": "Was fischt man hier?", "to": "fischen"},
       {"text": "Wie kommt man unter das Stadthaus, ohne zu klingeln?", "if": ["!spur_fluss"], "to": "rohr"},
-      {"text": "Hier ist Grubers Stempel.", "if": ["item:zollstempel"], "to": "stempel"},
+      {
+        "text": "Hier ist Grubers Stempel.",
+        "if": ["item:zollstempel"],
+        "to": "stempel",
+        "sure": "Ohne diesen Stempel ist Gruber nur noch ein Mann mit Mütze. Er wird sich fragen, wer das war."
+      },
       {
         "text": "Bringt mich durch das Rohr zu SPATZ.",
         "if": ["spur_fluss", "!zunft_fahrt", "!knoten_da", "!zoll_stempel"],
@@ -52,7 +57,12 @@
       {"text": "Tipps?", "to": "tipp"},
       {"text": "Zeigen Sie mir Ihre Ware.", "do": ["trade:schachtel"]},
       {"text": "Wie kommt man unter das Stadthaus, ohne zu klingeln?", "if": ["!spur_fluss"], "to": "rohr"},
-      {"text": "Hier ist Grubers Stempel.", "if": ["item:zollstempel"], "to": "stempel"},
+      {
+        "text": "Hier ist Grubers Stempel.",
+        "if": ["item:zollstempel"],
+        "to": "stempel",
+        "sure": "Ohne diesen Stempel ist Gruber nur noch ein Mann mit Mütze. Er wird sich fragen, wer das war."
+      },
       {
         "text": "Bringt mich durch das Rohr zu SPATZ.",
         "if": ["spur_fluss", "!zunft_fahrt", "!knoten_da", "!zoll_stempel"],
@@ -92,7 +102,12 @@
         "if": ["!quest:zoll:done", "!item:zollstempel"],
         "to": "zoll"
       },
-      {"text": "Hier ist Grubers Stempel.", "if": ["item:zollstempel"], "to": "stempel"},
+      {
+        "text": "Hier ist Grubers Stempel.",
+        "if": ["item:zollstempel"],
+        "to": "stempel",
+        "sure": "Ohne diesen Stempel ist Gruber nur noch ein Mann mit Mütze. Er wird sich fragen, wer das war."
+      },
       {"text": "Ich hätte gern etwas gegen Welse.", "if": ["rep:zunft:35", "!harpune_da"], "to": "harpune"},
       {
         "text": "Ich möchte mich mit der Zunft vertragen.",

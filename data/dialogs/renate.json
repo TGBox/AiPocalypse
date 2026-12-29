@@ -28,7 +28,8 @@
         "text": "Hinausgehen. Man wird nur einmal gefressen.",
         "if": ["leitstelle_aus|leitstelle_tot"],
         "do": ["flag:gehege_offen", "quest:gehege:done", "karma:3", "xp:150"],
-        "to": "offen"
+        "to": "offen",
+        "sure": "Die Tür geht danach nicht mehr zu. Für die Familie nicht und für die Löwen auch nicht."
       },
       {
         "text": "Noch ist es draußen gefährlich. Ich kümmere mich erst um den Abholdienst.",
@@ -37,7 +38,8 @@
       {
         "text": "Bleiben. Hier klatscht wenigstens jemand.",
         "do": ["flag:gehege_bleibt", "quest:gehege:done", "xp:80", "item:vesper:2"],
-        "to": "bleibt"
+        "to": "bleibt",
+        "sure": "Dann bleiben sie. Auch die Kinder, und auch deren Kinder."
       },
       {"text": "Ich rede mit dem Wärter. Vielleicht geht beides.", "if": ["!waerter_tot"]},
       {"text": "Ich denke noch einmal darüber nach.", "if": ["waerter_tot"]}

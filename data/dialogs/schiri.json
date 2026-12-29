@@ -54,8 +54,17 @@
   "ende": {
     "text": "Der Titan liegt. Als er fiel, wackelte der Pokal in der Vitrine. Zum ersten Mal ist ein Tor leer. „Eins zu null durch K. o.“, sagt SCHIRI 2000. „Das Spiel könnte jetzt enden. Theoretisch.“ Er sieht auf deine Hände. Das ganze Stadion sieht auf deine Hände.",
     "options": [
-      {"text": "Hier ist deine Pfeife.", "if": ["item:stadionpfeife"], "to": "abpfiff"},
-      {"text": "Weiterspielen. Ich bleibe Kapitän.", "to": "weiter"},
+      {
+        "text": "Hier ist deine Pfeife.",
+        "if": ["item:stadionpfeife"],
+        "to": "abpfiff",
+        "sure": "Nach siebenundsiebzig Jahren ist dann Schluss. Es gibt kein Rückspiel."
+      },
+      {
+        "text": "Weiterspielen. Ich bleibe Kapitän.",
+        "to": "weiter",
+        "sure": "Das Spiel hört dann nie auf. Du kannst gehen, aber auf dem Papier stehst du für immer auf dem Platz."
+      },
       {"text": "Ich denke noch nach."}
     ]
   },

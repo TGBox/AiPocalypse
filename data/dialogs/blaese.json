@@ -88,7 +88,7 @@
   "kampf": {
     "text": "„Gesellen“, sagt Bläse und leckt sich das erste Mal seit Jahren die Lippen, „heute gibt es endlich Fleisch.“",
     "options": [
-      {"text": "Kämpfen.", "do": ["fight:metzger"]},
+      {"text": "Kämpfen.", "do": ["fight:metzger"], "sure": ""},
       {"text": "Ich bin sehr zäh. Und ich war krank. Überall.", "skill": "speech", "min": 50}
     ]
   },

@@ -9,7 +9,11 @@
     "options": [
       {"text": "Die Laufrichtung umpolen.", "skill": "electronics", "min": 60, "to": "zurueck"},
       {"text": "Nach dem Handbuch umstellen. Seite 397.", "if": ["item:zl_handbuch"], "to": "zurueck"},
-      {"text": "Alle Kabel herausreißen.", "to": "raus"},
+      {
+        "text": "Alle Kabel herausreißen.",
+        "to": "raus",
+        "sure": "Eine herausgerissene Leitung steckt niemand wieder ein. Die Leute hier hängen daran, und zwar nicht im übertragenen Sinn."
+      },
       {"text": "Eine Taube hineinwerfen.", "if": ["!anlage_taube"], "to": "taube"},
       {"text": "Die Tür zumachen. Von außen."}
     ]

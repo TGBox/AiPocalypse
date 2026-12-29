@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.266.0
+
+- 2026-12-29 (19fd3ef): feat: warn before choices that close off a group or a place for good
+
 ## SemVer v0.265.0
 
-- 2026-12-29 (0f0b803): feat: ask twice before sending someone home, starting a fight or ending the story
+- 2026-12-29 (08eaf1a): feat: ask twice before sending someone home, starting a fight or ending the story
 
 ## SemVer v0.264.4
 

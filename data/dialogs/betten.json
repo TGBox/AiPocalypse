@@ -14,12 +14,14 @@
       {
         "text": "Alle wecken.",
         "do": ["item:aufwachrest:-1", "flag:alle_wach", "flag:emma_wach", "karma:5", "xp:180"],
-        "to": "wach"
+        "to": "wach",
+        "sure": "Wer einmal wach ist, schläft in dieser Stadt so schnell nicht wieder ein. Sie werden dich fragen, was aus allem geworden ist."
       },
       {
         "text": "Schlafen lassen. Draußen ist es nicht besser.",
         "do": ["item:aufwachrest:-1", "flag:schlafen_lassen", "xp:60"],
-        "to": "lassen"
+        "to": "lassen",
+        "sure": "Du kommst dann nicht noch einmal mit derselben Frage. Sie schlafen weiter, für immer, und werden es dir nie vorwerfen."
       },
       {"text": "Ich muss darüber nachdenken."}
     ]

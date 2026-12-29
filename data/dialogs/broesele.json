@@ -105,6 +105,9 @@
   },
   "streit": {
     "text": "Der Stempelarm fährt aus. Auf dem Stempel steht VERSTORBEN, in Spiegelschrift, damit man es später auf deiner Stirn lesen kann. „Das Datum trage ich gleich nach.“",
-    "options": [{"text": "Kämpfen.", "do": ["fight:broesele", "karma:-2"]}, {"text": "Verzeihung."}]
+    "options": [
+      {"text": "Kämpfen.", "do": ["fight:broesele", "karma:-2"], "sure": ""},
+      {"text": "Verzeihung."}
+    ]
   }
 }
