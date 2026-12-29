@@ -1,5 +1,6 @@
 {
   "_start": [
+    {"if": ["quest:feier:active", "!rede_da"], "to": "feier"},
     {"if": ["quest:chronik:done"], "to": "danach"},
     {"if": ["quest:chronik:active", "lore:8"], "to": "genug"},
     {"if": ["quest:chronik:active"], "to": "warten"},
@@ -45,5 +46,23 @@
   "danach": {
     "text": "„Sonderausgabe“, sagt Adele und drückt dir ein Blatt in die Hand. Die Farbe ist noch feucht. „Auflage: eins. Leser: einer. Das ist die beste Quote seit siebenundsiebzig Jahren.“",
     "options": [{"text": "Ich hebe es auf."}]
+  },
+  "feier": {
+    "text": "„Ihre Beerdigung? Die war doch schon.“ Adele blättert. „Den Nachruf habe ich vor Wochen geschrieben, auf Verdacht. Er ist sehr gut. Sie leben nur leider noch, und das zieht den letzten Absatz herunter.“ Sie spannt ein neues Blatt ein. „Wie soll man sich an Sie erinnern?“",
+    "options": [
+      {"text": "Schreiben Sie, was war.", "do": ["flag:rede_da"], "to": "feier2"},
+      {"text": "Schreiben Sie etwas Schöneres.", "do": ["flag:rede_da", "flag:rede_schoen"], "to": "feier2"},
+      {
+        "text": "Lassen Sie den Namen frei. Dann kann man es öfter benutzen.",
+        "do": ["flag:rede_da", "flag:rede_leer"],
+        "to": "feier2"
+      },
+      {"text": "Das muss ich mir noch überlegen."}
+    ]
+  },
+  "feier2": {
+    "text": "Sie tippt elf Minuten, ohne dich anzusehen. Einmal lacht sie, und einmal sieht sie sehr lange auf ihre Hände. Dann klebt sie den Umschlag zu. „Nicht vorher lesen. Das bringt Unglück“, sagt sie. „Bei allen anderen hat es gestimmt.“",
+    "do": ["xp:40"],
+    "options": [{"text": "Danke. Glaube ich."}]
   }
 }

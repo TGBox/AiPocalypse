@@ -4,6 +4,7 @@
     "options": [
       {"text": "Acht Stunden schlafen.", "do": ["rest:8"]},
       {"text": "Eine Stunde die Augen zumachen.", "do": ["rest:1"]},
+      {"text": "Liegen bleiben. Hier hört meine Geschichte auf.", "if": ["finale"], "do": ["slides:ende"]},
       {"text": "Keine Zeit."}
     ]
   }

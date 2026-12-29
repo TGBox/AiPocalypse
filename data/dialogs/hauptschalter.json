@@ -6,7 +6,8 @@
       {
         "text": "Umlegen.",
         "do": ["flag:werk_aus", "quest:schicht:active", "rep:belegschaft:-20", "xp:120"],
-        "to": "gezogen"
+        "to": "gezogen",
+        "sure": "Dann steht das ganze Werk Donautal still. Achtzig Leute haben kein Licht, keine Arbeit und sehr viel Zeit, über dich nachzudenken."
       },
       {"text": "Hängen lassen. Beide."}
     ]

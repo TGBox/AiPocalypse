@@ -32,7 +32,7 @@ func _init() -> void:
 ## Call after every change. Shows the card once per chapter, as soon as the map is visible.
 func refresh(state: GameState, covered: bool) -> void:
 	var chapter: Dictionary = QuestGuide.chapter(state, GameState.MAIN_QUEST)
-	if covered or chapter.is_empty() or int(state.counters.get("kapitel", 0)) >= int(chapter["page"]):
+	if covered or chapter.is_empty() or state.quest_state(GameState.MAIN_QUEST) == "done" or int(state.counters.get("kapitel", 0)) >= int(chapter["page"]):
 		return
 	state.counters["kapitel"] = int(chapter["page"])
 	_number.text = Language.t("Kapitel %d") % chapter["number"]

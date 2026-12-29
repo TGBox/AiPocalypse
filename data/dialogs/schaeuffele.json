@@ -1,6 +1,8 @@
 {
   "_start": [
-    {"if": ["finale"], "to": "heimkehr"},
+    {"if": ["finale", "!weiter"], "to": "heimkehr"},
+    {"if": ["finale", "quest:feier:done"], "to": "abend"},
+    {"if": ["finale"], "to": "danach"},
     {"if": ["!auftrag"], "to": "start"},
     {"if": ["item:bescheinigung"], "to": "bescheinigt"},
     {"if": ["item:antrag"], "to": "antrag"},
@@ -126,18 +128,119 @@
   },
   "heim2": {
     "text": "„Ja. Es läuft.“ Man hört es. Man hört auch, dass jemand im Hof weint, jemand singt und jemand den Eimer umwirft. Hinter ihr stehen elf Särge an der Wand. In einem hat jemand Schnittlauch gesät. „Zweihundert Lebende. Alle Betten belegt.“\n\nIhr Finger fährt die Liste hinunter und wieder hinauf. „Und Sie. Sie hatten wir schon betrauert. Es gab Kuchen. Es war sehr schön, Sie hätten sich gefreut.“",
-    "options": [{"text": "Und das heißt?", "to": "heim3"}]
+    "options": [{"text": "Und das heißt?", "to": "heim3"}],
+    "alt": [
+      {
+        "if": ["ende_haelfte"],
+        "text": "„Ja. Es läuft. Für A bis K.“ Man hört es. Man hört auch, dass auf der anderen Seite des Hofs niemand mehr ruft. An der Wand stehen hundert Särge, und die hintere Reihe riecht frisch gehobelt. „Ich heiße Schäuffele“, sagt sie. „S. Ich trinke seit gestern bei einem Herrn Braun mit.“\n\nIhr Finger fährt die Liste hinunter und bleibt oben stehen. „Und Sie. Sie hatten wir schon betrauert. Es gab Kuchen. Es war sehr schön, Sie hätten sich gefreut.“"
+      },
+      {
+        "if": ["dry:1"],
+        "text": "„Ja. Es läuft.“ Man hört es. Man hört auch, dass jemand im Hof weint, und dass niemand fragt, warum. Hinter ihr stehen Särge an der Wand, mehr als vorher, und in keinem wächst Schnittlauch. „Betten haben wir jetzt genug“, sagt sie.\n\nIhr Finger fährt die Liste hinunter und wieder hinauf. „Und Sie. Sie hatten wir schon betrauert. Es gab Kuchen. Es war sehr schön, Sie hätten sich gefreut.“"
+      }
+    ]
   },
   "heim3": {
     "text": "Sie sieht dich lange an. Man merkt, dass sie sich an Verluste gewöhnt hat und dass ihr das Gegenteil Angst macht.\n\nDann reißt sie die Seite mit den Toten aus dem Buch, faltet sie zu einem Schiffchen und setzt es in den Eimer. Es schwimmt.\n\n„Setzen Sie sich“, sagt Direktorin Schäuffele. „Es gibt Suppe. Niemand ist drin, den Sie kannten.“",
     "options": [
-      {"text": "Mich setzen.", "do": ["slides:ende"]},
-      {"text": "Meinen Rucksack nehmen und wieder losgehen.", "do": ["flag:geht_weiter", "slides:ende"]}
+      {"text": "Die Suppe muss warten. Ich bin hier noch nicht fertig.", "to": "noch_was"},
+      {"text": "Mich setzen. Hier hört meine Geschichte auf.", "do": ["slides:ende"]},
+      {
+        "text": "Meinen Rucksack nehmen und nach Westen gehen. Für immer.",
+        "do": ["flag:geht_weiter", "slides:ende"]
+      }
     ]
   },
   "nummer_zwei": {
     "text": "„Nach fünfzig Minuten“, sagt sie. „Ich habe aufgerundet, damit es netter klingt.“ Sie blättert um. „Es gibt auch schon eine Nummer drei. Soll ich sie losschicken, oder fühlen Sie sich dann unter Druck gesetzt?“",
     "do": ["flag:zwei_rede", "xp:20"],
     "options": [{"text": "Warten Sie noch einen Tag."}, {"text": "Schicken Sie ruhig alle."}]
+  },
+  "noch_was": {
+    "text": "„Natürlich nicht“, sagt Schäuffele. Sie klingt erleichtert und ein wenig beleidigt. „Ihre Suppe bleibt stehen. Sie wird nicht besser, aber sie wird auch nicht weniger. Das Wasser läuft, und die Stadt steht noch, soweit sie vorher stand. Wann es zu Ende ist, sagen Sie. Sie finden mich hier.“\n\nSie räuspert sich. „Eines noch. Wir haben Sie beerdigt, und Sie waren nicht da. Das ist uns unangenehm.“",
+    "do": ["flag:weiter", "quest:wasser:done"],
+    "options": [{"text": "Ihr habt mich beerdigt?", "to": "feier"}, {"text": "Darüber reden wir später."}]
+  },
+  "feier": {
+    "text": "„In Abwesenheit. Die Rede war kurz, das Grab war geliehen, und den Kuchen hat Hedwig allein gegessen. So gehen wir nicht mit Leuten um.“ Sie schlägt das Buch auf, bei dir. „Wir holen das nach. Adele Stetter auf dem Münsterplatz soll die Rede schreiben, und Gustl gräbt. Und Sie kommen diesmal bitte. Es ist schließlich Ihre Beerdigung.“",
+    "do": ["quest:feier:active"],
+    "options": [{"text": "Ich werde da sein. Hoffentlich nicht pünktlich."}]
+  },
+  "danach": {
+    "text": "„Ihre Suppe steht noch da“, sagt Schäuffele. „Sie hat inzwischen eine Haut. Die Kinder haben ihr einen Namen gegeben, also essen Sie sie bitte bald, bevor sie zur Schule muss.“",
+    "options": [
+      {"text": "Ihr habt mich beerdigt?", "if": ["!quest:feier:active"], "to": "feier"},
+      {
+        "text": "Rede und Grab sind fertig. Bringen wir es hinter mich.",
+        "if": ["quest:feier:active", "rede_da", "grab_da"],
+        "to": "beerdigung"
+      },
+      {
+        "text": "Adele Stetter schreibt nichts mehr. Ich rede selbst.",
+        "if": ["quest:feier:active", "adele_tot", "!rede_da"],
+        "do": ["flag:rede_da", "flag:rede_selbst"],
+        "to": "danach"
+      },
+      {
+        "text": "Gustl gräbt nicht mehr. Ich habe eine Schaufel genommen.",
+        "if": ["quest:feier:active", "gustl_tot", "!grab_da"],
+        "do": ["flag:grab_da"],
+        "to": "danach"
+      },
+      {"text": "Mich setzen. Hier hört meine Geschichte auf.", "do": ["slides:ende"]},
+      {
+        "text": "Meinen Rucksack nehmen und nach Westen gehen. Für immer.",
+        "do": ["flag:geht_weiter", "slides:ende"]
+      },
+      {"text": "Ich komme wieder."}
+    ]
+  },
+  "beerdigung": {
+    "text": "Alle sind gekommen. Es gibt Stühle, Blumen aus Draht und einen Kuchen, auf dem dein Name steht, fast richtig geschrieben. Der Sarg ist offen, und jemand hat dir ein Kissen hineingelegt.\n\nSchäuffele öffnet den Umschlag. „{name} hinterlässt drei Paar Schuhe, eine offene Rechnung und zweihundert Leute, die sich gerade fragen, ob sie weinen sollen.“ Es ist alles wahr. Es ist sehr still, und jemand schaut auf deine Füße.\n\nSie sieht vom Blatt auf. „Wo möchten Sie eigentlich stehen?“",
+    "alt": [
+      {
+        "if": ["rede_selbst"],
+        "text": "Alle sind gekommen. Es gibt Stühle, Blumen aus Draht und einen Kuchen, auf dem dein Name steht, fast richtig geschrieben. Der Sarg ist offen, und jemand hat dir ein Kissen hineingelegt.\n\nSchäuffele öffnet den Umschlag. Er ist leer. „Es sollte wohl jemand selbst reden“, sagt sie und hält dir das Blatt hin. Du sagst, was man so sagt: dass es schnell ging, dass du nicht gelitten hast und dass du es selbst noch nicht glauben kannst. In der zweiten Reihe schluchzt jemand.\n\nSie sieht vom Blatt auf. „Wo möchten Sie eigentlich stehen?“"
+      },
+      {
+        "if": ["rede_schoen"],
+        "text": "Alle sind gekommen. Es gibt Stühle, Blumen aus Draht und einen Kuchen, auf dem dein Name steht, fast richtig geschrieben. Der Sarg ist offen, und jemand hat dir ein Kissen hineingelegt.\n\nSchäuffele öffnet den Umschlag. „{name} konnte fliegen, sprach elf Sprachen und roch bis zuletzt nach Vanille.“ Niemand widerspricht. Drei Leute sagen später, sie hätten dich fliegen sehen, und einer weint, weil er dich nie gerochen hat.\n\nSie sieht vom Blatt auf. „Wo möchten Sie eigentlich stehen?“"
+      },
+      {
+        "if": ["rede_leer"],
+        "text": "Alle sind gekommen. Es gibt Stühle, Blumen aus Draht und einen Kuchen, auf dem dein Name steht, fast richtig geschrieben. Der Sarg ist offen, und jemand hat dir ein Kissen hineingelegt.\n\nSchäuffele öffnet den Umschlag. „Hier liegt Punkt Punkt Punkt“, liest sie. „Punkt Punkt Punkt war immer für uns da.“ Es wird sehr viel geweint. Jeder hat jemanden eingesetzt, und dich vermutlich keiner.\n\nSie sieht vom Blatt auf. „Wo möchten Sie eigentlich stehen?“"
+      }
+    ],
+    "options": [
+      {"text": "Mich hineinlegen und zuhören.", "to": "liegen"},
+      {"text": "Ganz hinten. Ich möchte an der falschen Stelle lachen.", "to": "lachen"},
+      {"text": "Nirgends. Lesen Sie lieber die Namen von denen vor, die wirklich tot sind.", "to": "namen"}
+    ]
+  },
+  "liegen": {
+    "text": "Es ist bequem. Man versteht sofort, warum so viele es tun. Von unten klingt alles freundlicher, und die Leute zeigen dir ihre guten Seiten, vor allem die Nasenlöcher. Jemand legt dir eine Hand auf die Stirn. Jemand legt dir Kuchen auf die Brust.\n\nDann klappt der Deckel zu. „Versehen“, ruft jemand nach einer Weile durch das Holz, und nach einer weiteren Weile geht er wieder auf. Du bist noch nie so gut ausgeruht aufgestanden.",
+    "do": ["flag:feier_liegt", "heal:200", "quest:feier:done", "xp:250"],
+    "options": [{"text": "Danke, dass ihr gekommen seid."}]
+  },
+  "lachen": {
+    "text": "Du lachst bei „viel zu früh“. Erst drehen sich alle um, dann lacht ein Kind, dann Hedwigs Topf, und dann die ganze Burg. Es ist das lauteste Geräusch hier seit siebenundsiebzig Jahren. Ein Stück Decke kommt herunter und trifft niemanden, was die Leute noch lustiger finden.\n\nDer Sarg bleibt leer. „Den heben wir auf“, sagt Schäuffele und wischt sich die Augen. „Er läuft ja nicht weg. Sie auch nicht. Irgendwann.“",
+    "do": ["flag:feier_lacht", "karma:2", "quest:feier:done", "xp:250"],
+    "options": [{"text": "Danke, dass ihr gekommen seid."}]
+  },
+  "namen": {
+    "text": "Schäuffele legt den Umschlag weg und schlägt das große Buch auf. Sie liest alle vor, die losgezogen sind, um Wasser zu holen. Zu jedem Namen sagt jemand einen Satz. „Hat geschnarcht.“ „Schuldet mir einen Löffel.“ „War mein Sohn.“\n\nEs dauert bis in die Nacht. Am Ende legen sie die drei Paar Schuhe in deinen Sarg, die ohne Füße und den mit. Er ist genau groß genug.",
+    "do": ["flag:feier_namen", "karma:6", "quest:feier:done", "xp:250"],
+    "options": [{"text": "Danke, dass ihr gekommen seid."}]
+  },
+  "abend": {
+    "text": "„Sie sehen gut aus“, sagt Schäuffele. „Für jemanden, der eine so schöne Beerdigung hatte.“ Die Suppe steht am Fenster in der Sonne. Sie hat sich umgedreht.",
+    "options": [
+      {"text": "Mich setzen. Hier hört meine Geschichte auf.", "do": ["slides:ende"]},
+      {
+        "text": "Meinen Rucksack nehmen und nach Westen gehen. Für immer.",
+        "do": ["flag:geht_weiter", "slides:ende"]
+      },
+      {"text": "Ich komme wieder."}
+    ]
   }
 }

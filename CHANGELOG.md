@@ -1,8 +1,34 @@
 # Changelog
 
+## SemVer v0.268.0
+
+- 2026-12-29 (ca79e69): test: cover second questions and the life after the ending
+- 2026-12-29 (ff4bec1): feat: let nine people talk about what became of SPATZ
+
+## SemVer v0.267.1
+
+- 2026-12-29 (6636868): fix: do not credit skipped steps once the main quest is over
+
+## SemVer v0.267.0
+
+- 2026-12-29 (eed45c3): feat: go on playing after every ending and attend your own funeral
+
+## SemVer v0.266.0
+
+- 2026-12-29 (61c8d7f): feat: warn before choices that close off a group or a place for good
+
+## SemVer v0.265.0
+
+- 2026-12-29 (08eaf1a): feat: ask twice before sending someone home, starting a fight or ending the story
+
+## SemVer v0.264.4
+
+- 2026-12-29 (01fa2f1): fix: let companions walk home in sight instead of vanishing until the next visit
+
 ## SemVer v0.264.3
 
-- 2026-12-29 (9bd968f): build: add a command that exports the newest version as an exe
+- 2026-12-29 (16391fb): Merge pull request #19 from TGBox/feature/exe-befehl
+- 2026-12-29 (218f9b3): build: add a command that exports the newest version as an exe
 - 2026-12-29 (3b70094): Merge pull request #18 from TGBox/feature/details
 - 2026-12-29 (fd4c260): test(figures): check that hands reach what they hold
 - 2026-12-29 (bede0e8): fix(ui): put mop, scythe, sign, paddle and rule into hands

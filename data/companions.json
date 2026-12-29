@@ -343,6 +343,7 @@
   },
   "gary": {
     "home": "Neu-Ulm, Data-AL",
+    "homes": [{"if": ["!gary_frau"], "text": "Münsterplatz, am Kühlwagen"}],
     "start": 60,
     "extra": true,
     "gift": {"electronics": 15, "mechanics": 5},

@@ -18,10 +18,27 @@
   "backen": {
     "text": "„Man kann“, blubbert Hermann. „Jeden Tag. Für immer. Dafür bin ich da. Seit 2021 will mich keiner mehr füttern.“ Der Teig rückt näher. „Ich brauche Salz, Wärme und eine Familie. Trag mich zu jemandem. Aber nur zu einem. Ich fremdle.“",
     "options": [
-      {"text": "Zu den Leuten in der Schlange draußen.", "if": ["!emil_tot"], "to": "schlange"},
-      {"text": "Auf die Wilhelmsburg.", "to": "burg"},
-      {"text": "Zur Zunft ins Fischerviertel.", "to": "zunft"},
-      {"text": "In den Freistaat nach Neu-Ulm.", "to": "freistaat"},
+      {
+        "text": "Zu den Leuten in der Schlange draußen.",
+        "if": ["!emil_tot"],
+        "to": "schlange",
+        "sure": "Hermann kann nur einmal umziehen. Wer ihn bekommt, behält ihn, und irgendwann ist es umgekehrt."
+      },
+      {
+        "text": "Auf die Wilhelmsburg.",
+        "to": "burg",
+        "sure": "Hermann kann nur einmal umziehen. Wer ihn bekommt, behält ihn, und irgendwann ist es umgekehrt."
+      },
+      {
+        "text": "Zur Zunft ins Fischerviertel.",
+        "to": "zunft",
+        "sure": "Hermann kann nur einmal umziehen. Wer ihn bekommt, behält ihn, und irgendwann ist es umgekehrt."
+      },
+      {
+        "text": "In den Freistaat nach Neu-Ulm.",
+        "to": "freistaat",
+        "sure": "Hermann kann nur einmal umziehen. Wer ihn bekommt, behält ihn, und irgendwann ist es umgekehrt."
+      },
       {"text": "Ich überlege es mir."}
     ]
   },

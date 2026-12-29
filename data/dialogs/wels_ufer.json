@@ -23,7 +23,8 @@
     "options": [
       {
         "text": "Losreißen!",
-        "do": ["hurt:9", "flag:wels_gesehen", "quest:wels:active", "lore:donauwels", "fight:donauwels"]
+        "do": ["hurt:9", "flag:wels_gesehen", "quest:wels:active", "lore:donauwels", "fight:donauwels"],
+        "sure": ""
       }
     ]
   },

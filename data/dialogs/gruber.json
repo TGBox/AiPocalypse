@@ -71,7 +71,12 @@
   "warten": {
     "text": "„Und? Haben Sie das Buch?“ Er hat die Kelle schon in der Hand. Er hat sie immer schon in der Hand.",
     "options": [
-      {"text": "Hier ist das Fahrtenbuch.", "if": ["item:fahrtenbuch"], "to": "verrat"},
+      {
+        "text": "Hier ist das Fahrtenbuch.",
+        "if": ["item:fahrtenbuch"],
+        "to": "verrat",
+        "sure": "In diesem Buch stehen alle Fahrten der Zunft, mit Namen. Danach bist du im Fischerviertel kein Gast mehr."
+      },
       {
         "text": "Bevor du zumachst, lies Seite vierzig.",
         "if": ["item:fahrtenbuch", "known:mutter"],

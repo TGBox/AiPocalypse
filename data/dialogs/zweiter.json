@@ -12,7 +12,11 @@
       {"text": "Eine Stunde?", "to": "stunde"},
       {"text": "Dann gehen wir das zusammen an.", "to": "zusammen"},
       {"text": "Geh heim, Eugen. Einer von uns reicht.", "skill": "speech", "min": 35, "to": "heim"},
-      {"text": "Geh zu HEIDRUN und sag ihr, du wärst ich.", "to": "falsch"},
+      {
+        "text": "Geh zu HEIDRUN und sag ihr, du wärst ich.",
+        "to": "falsch",
+        "sure": "Eugen macht, was man ihm sagt. Er geht dann mit deinem Namen dorthin, wo man Leute mit deinem Namen erwartet."
+      },
       {"text": "Dann gewinnt der Schnellere.", "to": "rennen"}
     ]
   },
@@ -21,7 +25,11 @@
     "options": [
       {"text": "Dann gehen wir das zusammen an.", "to": "zusammen"},
       {"text": "Geh heim, Eugen. Einer von uns reicht.", "skill": "speech", "min": 35, "to": "heim"},
-      {"text": "Geh zu HEIDRUN und sag ihr, du wärst ich.", "to": "falsch"},
+      {
+        "text": "Geh zu HEIDRUN und sag ihr, du wärst ich.",
+        "to": "falsch",
+        "sure": "Eugen macht, was man ihm sagt. Er geht dann mit deinem Namen dorthin, wo man Leute mit deinem Namen erwartet."
+      },
       {
         "text": "Die Schuhe zurück. Und dann gewinnt der Schnellere.",
         "do": ["skillup:sneak:2"],

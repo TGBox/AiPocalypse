@@ -58,7 +58,8 @@
         "text": "Hier ist sie.",
         "if": ["item:hauptsicherung"],
         "do": ["item:hauptsicherung:-1"],
-        "to": "bringt"
+        "to": "bringt",
+        "sure": "Dann läuft das Werk wieder an. Im Münster wird man wissen, von wem die Sicherung kam."
       },
       {
         "text": "Ich habe in den Karton am Ende des Bandes gesehen.",

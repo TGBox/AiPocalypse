@@ -58,7 +58,8 @@
       {
         "text": "Karl hat ein Telefon unter dem Fell.",
         "if": ["karl_telefon", "!karl_verraten", "!feuerhueter_tot", "!karl_still"],
-        "to": "verrat"
+        "to": "verrat",
+        "sure": "Karl hat dir das anvertraut. In einem Stamm aus der Steinzeit gibt es für Verrat genau eine Strafe, und sie haben dafür Steine."
       },
       {"text": "Uga. Also noch nicht."},
       {"text": "Wo war noch mal was?", "to": "loewe"}
@@ -114,7 +115,8 @@
       {
         "text": "Karl hat ein Telefon unter dem Fell.",
         "if": ["karl_telefon", "!karl_verraten", "!feuerhueter_tot", "!karl_still"],
-        "to": "verrat"
+        "to": "verrat",
+        "sure": "Karl hat dir das anvertraut. In einem Stamm aus der Steinzeit gibt es für Verrat genau eine Strafe, und sie haben dafür Steine."
       },
       {"text": "Uga."}
     ]

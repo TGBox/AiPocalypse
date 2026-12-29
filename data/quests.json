@@ -49,7 +49,11 @@
         "if": ["knoten_da"],
         "text": "Du bist unten. SPATZ sitzt in der letzten Halle. Man kann mit ihm reden, ihn abschalten oder ihn etwas fragen, woran er seit siebenundsiebzig Jahren nicht gedacht hat."
       },
-      {"if": ["finale"], "text": "Es ist entschieden. Geh nach Hause, auf die Wilhelmsburg."}
+      {"if": ["finale"], "text": "Es ist entschieden. Geh nach Hause, auf die Wilhelmsburg."},
+      {
+        "if": ["weiter"],
+        "text": "Das Wasser läuft. Wie es mit dir weitergeht, entscheidest du. Wenn du fertig bist, steht bei Direktorin Schäuffele noch deine Suppe."
+      }
     ],
     "steps": [
       {
@@ -1042,6 +1046,16 @@
         "if": ["sprecher_tot", "!item:beschluss"],
         "state": "failed",
         "text": "Der Vorstand ist nicht mehr beschlussfähig. Das war er vorher auch nicht, aber jetzt ist es amtlich. Es bleibt bei null."
+      },
+      {
+        "if": ["finale", "!ende_beschluss", "item:beschluss"],
+        "state": "done",
+        "text": "Der Vorstand hat beschlossen, dass es für das Leid eine Untergrenze gibt. SPATZ hat es nicht mehr erfahren, denn da war schon alles entschieden. Es gilt trotzdem. Du hast es schriftlich."
+      },
+      {
+        "if": ["finale", "!ende_beschluss"],
+        "state": "failed",
+        "text": "Über SPATZ ist entschieden, ohne dass jemand den Vorstand gefragt hat. Er sitzt noch immer in der obersten Etage und ist gegen alles einstimmig."
       }
     ]
   },
@@ -1978,6 +1992,52 @@
         "if": ["frieder_tot", "!bauer_erzaehlt"],
         "state": "failed",
         "text": "Frieder ist wirklich tot. Er hätte es genossen."
+      }
+    ]
+  },
+  "feier": {
+    "title": "Die eigene Beerdigung",
+    "notes": [
+      {
+        "text": "Auf der Burg hat man dich beerdigt, als du weg warst. Schäuffele möchte es wiederholen, diesmal mit dir. Dafür braucht es eine Rede und ein Grab."
+      }
+    ],
+    "steps": [
+      {
+        "text": "Bitte Adele Stetter auf dem Münsterplatz um die Rede.",
+        "done": "rede_da",
+        "at": {"map": "platz", "unit": "adele"},
+        "variants": [
+          {
+            "if": ["adele_tot"],
+            "text": "Adele Stetter schreibt nichts mehr. Sag Schäuffele auf der Burg, dass du selbst redest.",
+            "at": {"map": "burg", "unit": "schaeuffele"}
+          }
+        ]
+      },
+      {
+        "text": "Lass dir von Gustl auf der Burg ein Grab ausheben. Er kennt dein Maß.",
+        "done": "grab_da",
+        "at": {"map": "burg", "unit": "gustl"},
+        "variants": [
+          {
+            "if": ["gustl_tot"],
+            "text": "Gustl liegt schon selbst. Sag Schäuffele, dass du die Schaufel nimmst.",
+            "at": {"map": "burg", "unit": "schaeuffele"}
+          }
+        ]
+      },
+      {
+        "text": "Geh zu Schäuffele und sei bei deiner Beerdigung dabei.",
+        "done": "feier_liegt|feier_lacht|feier_namen",
+        "at": {"map": "burg", "unit": "schaeuffele"}
+      }
+    ],
+    "outcomes": [
+      {
+        "if": ["schaeuffele_tot"],
+        "state": "failed",
+        "text": "Direktorin Schäuffele wollte dich beerdigen. Es ist anders herum gekommen. Das Grab war schon bezahlt, sie hat es genommen."
       }
     ]
   }

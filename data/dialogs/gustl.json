@@ -1,5 +1,6 @@
 {
   "_start": [
+    {"if": ["quest:feier:active", "!grab_da"], "to": "feier"},
     {"if": ["with:sieben", "quest:retoure:active"], "to": "sarg"},
     {"if": ["gustl_kennt"], "to": "wieder"},
     {"if": [], "to": "start"}
@@ -51,5 +52,19 @@
       {"text": "Wie viele liegen hier?", "to": "viele"},
       {"text": "Bis später. Senkrecht."}
     ]
+  },
+  "feier": {
+    "text": "„Eins achtundsiebzig“, sagt Gustl. „Habe ich mir gemerkt. Man merkt sich die Schönen.“ Er zeigt mit dem Spaten über den Hof. „Reihe zwei hätte ich, mit Blick auf die Pumpe. Oder das geliehene vom letzten Mal. Da liegt inzwischen der Lehrer drin, aber der rückt.“",
+    "options": [
+      {"text": "Reihe zwei. Ich nehme den Blick.", "do": ["flag:grab_da"], "to": "feier2"},
+      {"text": "Das geliehene. Wir werden uns schon vertragen.", "do": ["flag:grab_da"], "to": "feier2"},
+      {"text": "Nicht so tief. Ich möchte wieder heraus.", "do": ["flag:grab_da"], "to": "feier2"},
+      {"text": "Das eilt nicht."}
+    ]
+  },
+  "feier2": {
+    "text": "Er spuckt in die Hände. „Bis heute Abend. Wollen Sie Probe liegen?“ Du schüttelst den Kopf. „Sagen alle“, sagt Gustl. „Und hinterher beschwert sich nie einer.“",
+    "do": ["xp:40"],
+    "options": [{"text": "Das will ich hoffen."}]
   }
 }

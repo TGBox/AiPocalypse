@@ -127,6 +127,6 @@
   },
   "streit": {
     "text": "Das Lächeln dreht sich um hundertachtzig Grad. „Also geschlossen. Das ist bei Ihnen dann auch besser. Kollegen?“",
-    "options": [{"text": "Kämpfen.", "do": ["fight:heidrun"]}, {"text": "Kleiner Scherz."}]
+    "options": [{"text": "Kämpfen.", "do": ["fight:heidrun"], "sure": ""}, {"text": "Kleiner Scherz."}]
   }
 }

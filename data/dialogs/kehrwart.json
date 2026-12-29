@@ -86,7 +86,7 @@
   "streit": {
     "text": "„BELEIDIGUNG.“ Die Bürsten laufen an. Der Hosenträger schnalzt. „SIE SIND JETZT. EIN FLECK.“",
     "options": [
-      {"text": "Kämpfen.", "do": ["fight:kehrwart"]},
+      {"text": "Kämpfen.", "do": ["fight:kehrwart"], "sure": ""},
       {"text": "War nicht so gemeint!", "skill": "speech", "min": 40, "to": "warten2"}
     ]
   },

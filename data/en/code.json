@@ -845,5 +845,15 @@
   "Heute: Nase": "Today: nose",
   "Morgen: du": "Tomorrow: you",
   "Meer": "Sea",
-  "Dr.": "Dr"
+  "Dr.": "Dr",
+  "Damit endet deine Geschichte. Danach kommen nur noch der Abspann und das Hauptmenü.": "This ends your story. After it there are only the credits and the main menu.",
+  "Damit ist über SPATZ entschieden, und zwar endgültig. Einen zweiten Versuch gibt es nicht, für keinen von euch beiden.": "This settles the matter of SPATZ, for good. There is no second try, not for either of you.",
+  "Danach wird gekämpft. Mindestens einer von euch steht hinterher nicht mehr auf.": "This starts a fight. At least one of you will not get up again afterwards.",
+  "%s begleitet dich dann nicht mehr. Wiedersehen könnt ihr euch hier: %s.": "%s will no longer come with you. You can meet again here: %s.",
+  "%s hat dir nichts getan. Wer das sieht, vergisst es nicht, und wer tot ist, bleibt es.": "%s has done nothing to you. Whoever sees this will not forget it, and whoever is dead stays dead.",
+  "Alles, was du hier noch zu bereden hattest, hat sich dann auch erledigt.": "Whatever you still had to talk about here will be settled as well.",
+  "Bist du sicher?": "Are you sure?",
+  "Ja, genau das (J)": "Yes, exactly that (Y)",
+  "Nein, zurück (Esc)": "No, go back (Esc)",
+  "%s angreifen.": "Attack %s."
 }

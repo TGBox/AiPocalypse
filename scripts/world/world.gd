@@ -35,6 +35,8 @@ const CELLS_PER_MINUTE: int = 6
 const STEP_LOUDNESS: float = -13.0
 const TEARING_DAMAGE: int = 14
 const STEP_SOUNDS: Dictionary = {"wood": "step_wood", "dirt": "step_dirt", "metal": "step_metal"}
+## The hero has come home after the ending and decided to keep going.
+const GOES_ON: String = "weiter"
 ## Endings after which SPATZ is still sitting there.
 const SPARROW_STAYS: Array[String] = ["amt", "gewalt", "beschluss", "anruf", "retoure", "haelfte", "flaschen", "doktor"]
 const SILENT_KINDS: Array[String] = ["drone", "pigeon", "vacuum"]
@@ -198,7 +200,7 @@ func enter_map(map_id: String, cell: Vector2i) -> void:
 	PerfProbe.mark("Ort", str(map.def["name"]))
 	say(str(map.def["name"]) + ".", UiKit.AMBER)
 	refresh()
-	if map_id == GameState.START_MAP and state.flags.has("finale"):
+	if map_id == GameState.START_MAP and state.flags.has("finale") and not state.flags.has(GOES_ON):
 		_come_home()
 	elif not in_encounter():
 		_comment_on_place()
@@ -807,6 +809,9 @@ func _keep_busy() -> void:
 		if unit.side == Unit.Team.PARTY:
 			if distance > 3:
 				_step_towards(unit, hero.cell)
+		elif unit.homeward:
+			_step_towards(unit, unit.home)
+			unit.homeward = HexGrid.distance(unit.cell, unit.home) > 1
 		elif unit.wanders and _rng.randf() < 0.22:
 			var goal: Vector2i = unit.cell + HexGrid.DIRECTIONS[_rng.randi_range(0, 5)]
 			if HexGrid.distance(goal, unit.home) <= 4 and not map.blocked(goal) and not goal in occupied() and map.object_at(goal).is_empty():
@@ -1021,11 +1026,10 @@ func _menu_action(id: String, cell: Vector2i, unit: Unit) -> void:
 			else:
 				_combat_attack(unit)
 		"aim":
-			if battle == null and justice.is_crime(unit):
-				attack_peaceful(unit, hero)
-			elif battle == null:
-				start_battle(unit.group, hero)
-			_aim_at(unit)
+			if battle == null:
+				_threaten(unit, _aim_first.bind(unit))
+			else:
+				_aim_at(unit)
 		"rob":
 			_rob(unit)
 		"treat":
@@ -1034,6 +1038,14 @@ func _menu_action(id: String, cell: Vector2i, unit: Unit) -> void:
 			Company.toggle_order(state, unit.type)
 			Company.prepare(state, unit)
 			floats.add(unit, Language.t("Ich halte mich zurück.") if unit.flees else Language.t("Ich geh ran."))
+
+
+func _aim_first(unit: Unit) -> void:
+	if justice.is_crime(unit):
+		attack_peaceful(unit, hero)
+	else:
+		start_battle(unit.group, hero)
+	_aim_at(unit)
 
 
 func _rob(unit: Unit) -> void:
@@ -1633,8 +1645,28 @@ func _show_note(title: String, text: String, options: Array, look: Dictionary = 
 	_show_node("start")
 
 
-## An option can turn out differently than expected, see "twists".
+## Some answers have to be given twice.
 func _on_option(chosen: Dictionary) -> void:
+	_ask_first(Caution.warning(state, chosen, _dialog), str(chosen["text"]), _answer.bind(chosen))
+
+
+## Goes on at once if there is nothing to consider. Otherwise the player has to say yes.
+func _ask_first(warning: String, choice: String, go_on: Callable) -> void:
+	if warning == "":
+		go_on.call()
+		return
+	AudioManager.play("click")
+	var question: ConfirmWindow = ConfirmWindow.new(warning, choice)
+	question.theme = theme
+	question.agreed.connect(go_on)
+	if mode == Mode.EXPLORE: # Nobody walks on while the hero is thinking.
+		mode = Mode.WINDOW
+		question.closed.connect(func() -> void: mode = Mode.EXPLORE)
+	add_child(question)
+
+
+## An option can turn out differently than expected, see "twists".
+func _answer(chosen: Dictionary) -> void:
 	var option: Dictionary = Fate.version(state, chosen, "twists")
 	AudioManager.play("click")
 	var price: int = state.option_price(option)
@@ -1819,6 +1851,22 @@ func _send_home(id: String) -> void:
 	if id == "wackeldackel":
 		state.map_state("fischer")["gone"].erase("dackelwrack")
 		state.quests.erase("dackel")
+		if map.id == "fischer":
+			_catch_up()
+	for spec: Dictionary in map.def.get("units", []):
+		if spec["type"] == id:
+			_walk_home(spec, unit.cell)
+
+
+## Whoever lives on this map can be seen walking home from where they were sent away.
+func _walk_home(spec: Dictionary, from: Vector2i) -> void:
+	_appear(spec["id"])
+	var unit: Unit = find_unit(spec["type"])
+	if unit == null:
+		return
+	unit.cell = map.free_cell_near(from, occupied())
+	unit.homeward = unit.cell != unit.home
+	view.view_of(unit).ground = Vector2(unit.cell)
 
 
 ## Somebody of this map whose conditions hold by now shows up without a new visit.
@@ -1899,6 +1947,16 @@ func _apply_sky_to_battle() -> void:
 func _attack_from_peace(target: Unit) -> void:
 	if target == null or target.side == Unit.Team.PARTY or _is_off_limits(target):
 		return
+	_threaten(target, _strike_first.bind(target))
+
+
+## Turning on somebody peaceful needs a second yes.
+func _threaten(target: Unit, go_on: Callable) -> void:
+	var peaceful: bool = target.side == Unit.Team.NEUTRAL
+	_ask_first(Caution.violence(target) if peaceful else "", Language.t("%s angreifen.") % target.name, go_on)
+
+
+func _strike_first(target: Unit) -> void:
 	if justice.is_crime(target):
 		attack_peaceful(target, hero)
 	else:
@@ -2450,10 +2508,12 @@ func _decide_ending(id: String) -> void:
 		_remove_units("spatz")
 
 
+## The hero decides whether the story ends here. If nobody is left to ask, the empty room does.
 func _come_home() -> void:
 	var director: Unit = find_unit("schaeuffele")
 	if director == null or not director.alive():
-		finish_game()
+		var words: Dictionary = _texts["homecoming"]
+		_show_note(words["title"], words["text"], words["options"], SceneBook.look_for({}, "bett"))
 		return
 	start_dialog(director.dialog, director.name, director.look, {})
 
