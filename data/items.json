@@ -199,6 +199,7 @@
     "value": 0,
     "grams": 0,
     "icon": "fist",
+    "picture": "dentures",
     "natural": true,
     "crit": 10,
     "sound": "punch"
@@ -338,6 +339,7 @@
     "value": 90,
     "grams": 3800,
     "icon": "vest",
+    "picture": "coat",
     "block": 2,
     "absorb": 20,
     "evasion": 2,
@@ -427,6 +429,7 @@
     "value": 18,
     "grams": 220,
     "icon": "food",
+    "picture": "sausage",
     "heal": 26,
     "food": true,
     "used": "Du isst. Es schmeckt nach Schwein, Rauch und einer Zeit, in der das selbstverständlich war."
@@ -438,6 +441,7 @@
     "value": 0,
     "grams": 150,
     "icon": "badge",
+    "picture": "paddle",
     "keep": true
   },
   "ohr": {
@@ -447,6 +451,7 @@
     "value": 0,
     "grams": 20,
     "icon": "receipt",
+    "picture": "ear",
     "keep": true
   },
   "erwins_hand": {
@@ -681,6 +686,7 @@
     "value": 280,
     "grams": 3600,
     "icon": "vest",
+    "picture": "coat",
     "block": 2,
     "absorb": 28,
     "evasion": 6,
@@ -872,6 +878,7 @@
     "value": 0,
     "grams": 200,
     "icon": "seal",
+    "picture": "stamp",
     "keep": true
   },
   "fahrtenbuch": {
@@ -939,6 +946,7 @@
     "value": 10,
     "grams": 20,
     "icon": "receipt",
+    "picture": "plaster",
     "heal": 11,
     "used": "Du klebst dir einen Dinosaurier auf. Er sieht aus, als hätte er Schlimmeres erlebt."
   },
@@ -1017,6 +1025,7 @@
     "value": 0,
     "grams": 300,
     "icon": "spray",
+    "picture": "syringe",
     "keep": true
   },
   "aufwachrest": {
@@ -1026,6 +1035,7 @@
     "value": 0,
     "grams": 280,
     "icon": "spray",
+    "picture": "syringe",
     "keep": true
   },
   "tierarztschluessel": {
@@ -1035,6 +1045,7 @@
     "value": 0,
     "grams": 60,
     "icon": "badge",
+    "picture": "key",
     "keep": true
   },
   "stationsschluessel": {
@@ -1044,6 +1055,7 @@
     "value": 0,
     "grams": 40,
     "icon": "badge",
+    "picture": "key",
     "keep": true
   },
   "roentgenschuerze": {
@@ -1053,6 +1065,7 @@
     "value": 340,
     "grams": 7600,
     "icon": "vest",
+    "picture": "coat",
     "block": 4,
     "absorb": 32,
     "evasion": 2,
@@ -1113,6 +1126,7 @@
     "value": 0,
     "grams": 1400,
     "icon": "badge",
+    "picture": "laptop",
     "keep": true
   },
   "garys_flicken": {
@@ -1122,6 +1136,7 @@
     "value": 0,
     "grams": 10,
     "icon": "badge",
+    "picture": "plaster",
     "keep": true
   },
   "seil": {
@@ -1162,6 +1177,7 @@
     "value": 65,
     "grams": 1100,
     "icon": "vest",
+    "picture": "coat",
     "block": 1,
     "absorb": 10,
     "evasion": 6,
@@ -1190,7 +1206,8 @@
     "type": "misc",
     "value": 9,
     "grams": 60,
-    "icon": "tooth"
+    "icon": "tooth",
+    "picture": "dentures"
   },
   "loewe_bein": {
     "name": "Bein aus Elfenbein",
@@ -1214,7 +1231,8 @@
     "type": "misc",
     "value": 2,
     "grams": 30,
-    "icon": "pick"
+    "icon": "pick",
+    "picture": "key"
   },
   "loewe_ohr": {
     "name": "Ohr aus Elfenbein",
@@ -1254,6 +1272,7 @@
     "value": 210,
     "grams": 5200,
     "icon": "vest",
+    "picture": "coat",
     "block": 3,
     "absorb": 24,
     "evasion": 3,
@@ -1306,7 +1325,8 @@
     "type": "misc",
     "value": 2,
     "grams": 30,
-    "icon": "pick"
+    "icon": "pick",
+    "picture": "key"
   },
   "requisitensense": {
     "name": "Requisitensense",
@@ -1320,6 +1340,7 @@
     "value": 190,
     "grams": 2600,
     "icon": "cleaver",
+    "picture": "scythe",
     "crit": 14,
     "sound": "slice"
   },
@@ -1330,6 +1351,7 @@
     "value": 230,
     "grams": 1500,
     "icon": "vest",
+    "picture": "coat",
     "block": 1,
     "absorb": 14,
     "evasion": 12,
@@ -1341,7 +1363,8 @@
     "type": "misc",
     "value": 12,
     "grams": 10,
-    "icon": "receipt"
+    "icon": "receipt",
+    "picture": "rose"
   },
   "stadionpfeife": {
     "name": "Trillerpfeife des Schiedsrichters",
@@ -1403,7 +1426,8 @@
     "type": "misc",
     "value": 30,
     "grams": 120,
-    "icon": "seal"
+    "icon": "seal",
+    "picture": "paper"
   },
   "doktorurkunde": {
     "name": "Deine Doktorurkunde",
@@ -1411,7 +1435,8 @@
     "type": "misc",
     "value": 45,
     "grams": 120,
-    "icon": "seal"
+    "icon": "seal",
+    "picture": "paper"
   },
   "hirn_im_glas": {
     "name": "Hirn im Glas, unbenutzt",
@@ -1419,7 +1444,8 @@
     "type": "misc",
     "value": 55,
     "grams": 1600,
-    "icon": "dough"
+    "icon": "dough",
+    "picture": "brain"
   },
   "skalpell": {
     "name": "Skalpell der Anatomie",
@@ -1433,6 +1459,7 @@
     "value": 150,
     "grams": 60,
     "icon": "cleaver",
+    "picture": "scalpel",
     "crit": 22,
     "sound": "slice"
   },
@@ -1442,7 +1469,8 @@
     "type": "misc",
     "value": 2,
     "grams": 60,
-    "icon": "pick"
+    "icon": "pick",
+    "picture": "key"
   },
   "festungsschluessel": {
     "name": "Festungsschlüssel",
@@ -1450,7 +1478,8 @@
     "type": "misc",
     "value": 45,
     "grams": 2100,
-    "icon": "pick"
+    "icon": "pick",
+    "picture": "key"
   },
   "festungssaebel": {
     "name": "Säbel von 1859",
@@ -1464,6 +1493,7 @@
     "value": 180,
     "grams": 1100,
     "icon": "cleaver",
+    "picture": "sabre",
     "crit": 12,
     "sound": "slice"
   },
@@ -1474,6 +1504,7 @@
     "value": 240,
     "grams": 3400,
     "icon": "vest",
+    "picture": "coat",
     "block": 3,
     "absorb": 26,
     "evasion": 3,
@@ -1488,5 +1519,196 @@
     "icon": "spray",
     "heal": 36,
     "used": "Du reibst dich ein. Die Wunde schließt sich. Sie schließt auch ein bisschen Ärmel mit ein."
+  },
+  "zl_nudelholz": {
+    "name": "Nudelholz von Frau Kern",
+    "type": "weapon",
+    "kind": "melee",
+    "min": 7,
+    "max": 13,
+    "ap": 4,
+    "range": 1,
+    "value": 0,
+    "grams": 0,
+    "icon": "fist",
+    "natural": true,
+    "sound": "punch"
+  },
+  "zl_faeuste": {
+    "name": "Sechs Fäuste",
+    "type": "weapon",
+    "kind": "melee",
+    "min": 5,
+    "max": 9,
+    "ap": 3,
+    "range": 1,
+    "value": 0,
+    "grams": 0,
+    "icon": "fist",
+    "natural": true,
+    "sound": "punch"
+  },
+  "zl_teller": {
+    "name": "Geworfenes Geschirr",
+    "type": "weapon",
+    "kind": "gun",
+    "min": 5,
+    "max": 11,
+    "ap": 4,
+    "range": 7,
+    "value": 0,
+    "grams": 0,
+    "icon": "pistol",
+    "natural": true,
+    "magazine": 99,
+    "sound": "slice"
+  },
+  "wels_maul": {
+    "name": "Welsmaul",
+    "type": "weapon",
+    "kind": "melee",
+    "min": 8,
+    "max": 15,
+    "ap": 5,
+    "range": 4,
+    "value": 0,
+    "grams": 0,
+    "icon": "fist",
+    "natural": true,
+    "sound": "slice",
+    "crit": 8
+  },
+  "organ_biss": {
+    "name": "Kleiner Biss",
+    "type": "weapon",
+    "kind": "melee",
+    "min": 2,
+    "max": 4,
+    "ap": 3,
+    "range": 1,
+    "value": 0,
+    "grams": 0,
+    "icon": "fist",
+    "natural": true,
+    "sound": "slice"
+  },
+  "wirt_haende": {
+    "name": "Geliehene Hände",
+    "type": "weapon",
+    "kind": "melee",
+    "min": 4,
+    "max": 8,
+    "ap": 4,
+    "range": 1,
+    "value": 0,
+    "grams": 0,
+    "icon": "fist",
+    "natural": true,
+    "sound": "punch"
+  },
+  "gut_umarmung": {
+    "name": "Herzliche Umarmung",
+    "type": "weapon",
+    "kind": "melee",
+    "min": 5,
+    "max": 11,
+    "ap": 4,
+    "range": 1,
+    "value": 0,
+    "grams": 0,
+    "icon": "fist",
+    "natural": true,
+    "sound": "punch"
+  },
+  "gut_biss": {
+    "name": "Bussi",
+    "type": "weapon",
+    "kind": "melee",
+    "min": 4,
+    "max": 8,
+    "ap": 3,
+    "range": 1,
+    "value": 0,
+    "grams": 0,
+    "icon": "fist",
+    "natural": true,
+    "sound": "slice"
+  },
+  "bauer_kelle": {
+    "name": "Maurerkelle, dreißig Kilo",
+    "type": "weapon",
+    "kind": "melee",
+    "min": 10,
+    "max": 18,
+    "ap": 4,
+    "range": 1,
+    "value": 0,
+    "grams": 0,
+    "icon": "fist",
+    "natural": true,
+    "sound": "slice"
+  },
+  "bauer_stein": {
+    "name": "Geworfener Quader",
+    "type": "weapon",
+    "kind": "gun",
+    "min": 7,
+    "max": 13,
+    "ap": 5,
+    "range": 11,
+    "value": 0,
+    "grams": 0,
+    "icon": "pistol",
+    "natural": true,
+    "magazine": 99,
+    "sound": "punch"
+  },
+  "lehrling_hammer": {
+    "name": "Fäustel",
+    "type": "weapon",
+    "kind": "melee",
+    "min": 4,
+    "max": 9,
+    "ap": 4,
+    "range": 1,
+    "value": 0,
+    "grams": 0,
+    "icon": "fist",
+    "natural": true,
+    "sound": "punch"
+  },
+  "huberts_hut": {
+    "name": "Huberts Anglerhut",
+    "text": "Innen steht: „Finger weg, Schorsch.“ Der Hut ist unverdaut. Er ist das Zäheste an Hubert gewesen.",
+    "type": "misc",
+    "value": 12,
+    "grams": 200,
+    "icon": "hat"
+  },
+  "schlussstein": {
+    "name": "Der Schlussstein",
+    "text": "Achtzig Pfund, glatt geschliffen, mit einem Gesicht. Er trug ihn dort, wo andere ein Herz haben. Sammler zahlen dafür, Statiker weinen.",
+    "type": "misc",
+    "value": 260,
+    "grams": 4000,
+    "icon": "ore"
+  },
+  "zl_handbuch": {
+    "name": "Handbuch der Zusammenlegeanlage",
+    "text": "Vierhundert Seiten. Drei davon über das Zurück. „Bitte Mieter vorher beschriften“, steht dort, zweimal unterstrichen.",
+    "type": "misc",
+    "value": 20,
+    "grams": 900,
+    "icon": "book"
+  },
+  "ersatzniere": {
+    "name": "Ersatzniere, ungebraucht",
+    "text": "In Frischhaltefolie, mit Schleife. Passt jedem, der nicht so genau hinsieht. Sie zuckt vor Vorfreude.",
+    "type": "aid",
+    "value": 60,
+    "grams": 300,
+    "icon": "sausage",
+    "heal": 45,
+    "used": "Sie findet den Weg allein. Du spürst ein Klopfen, dann ein dankbares Seufzen, dann gar nichts mehr."
   }
 }

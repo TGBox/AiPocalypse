@@ -117,7 +117,7 @@ func test_maps_only_use_known_things() -> bool:
 		for spec: Variant in map.def.get("units", []):
 			if Content.unit(spec["type"]).is_empty():
 				problems.append("%s: unit %s" % [id, spec["type"]])
-			elif map.blocked(HexMap.to_cell(spec["at"])):
+			elif not Monster.can_enter(map, Unit.from_type(spec["type"]), HexMap.to_cell(spec["at"])):
 				problems.append("%s: %s stands in a wall" % [id, spec["type"]])
 		for zone: Variant in map.def.get("exits", []):
 			if zone.has("map") and not (Content.map(zone["map"])["entries"] as Dictionary).has(zone["entry"]):
@@ -204,7 +204,7 @@ func test_every_person_wears_something_that_can_be_drawn() -> bool:
 	var known: Dictionary = {
 		"hairdo": ["long", "braid", "bun", "bald", "curls", "mohawk", "tail", "bob", "slick", "buzz", "parted"],
 		"hatkind": ["cap", "brim", "helmet", "cook", "kerchief", "baseball", "lion"],
-		"wear": ["skirt", "coat", "uniform", "suspenders", "tie", "scarf", "rags", "zipper"],
+		"wear": ["skirt", "coat", "uniform", "suspenders", "tie", "scarf", "rags", "zipper", "patient"],
 	}
 	var units: Dictionary = Content.load_file("units")
 	for id: String in units:

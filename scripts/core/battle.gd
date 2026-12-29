@@ -21,9 +21,12 @@ var map: HexMap
 var hero: Unit
 var fighters: Array[Unit] = []
 var bystanders: Array[Unit] = []
+## Bodies that already lay here. Some monsters have plans for them.
+var fallen: Array[Unit] = []
 var order: Array[Unit] = []
 var round_number: int = 1
-## What happened between two turns: {unit, kind, amount}. Kinds: "bleed", "stand".
+## What happened between two turns: {unit, kind, amount}. Kinds: "bleed", "stand", "lightning"
+## and those of Monster.
 var events: Array[Dictionary] = []
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
@@ -87,6 +90,8 @@ func finished() -> bool:
 ## The hero may leave combat as soon as nobody hostile is close or in sight.
 func can_disengage() -> bool:
 	for enemy: Unit in enemies_of(hero):
+		if enemy.is_under:
+			continue
 		if HexGrid.distance(enemy.cell, hero.cell) < DISENGAGE_DISTANCE and map.sees(enemy.cell, hero.cell):
 			return false
 	return true
@@ -102,6 +107,7 @@ func provoke(unit: Unit) -> void:
 
 
 func end_turn() -> void:
+	Monster.end_turn(self, active())
 	if finished():
 		return
 	for i: int in order.size() * 3:
@@ -130,7 +136,7 @@ func _strike_lightning() -> void:
 		return
 	var victim: Unit = metal[rng.randi_range(0, metal.size() - 1)]
 	var damage: int = rng.randi_range(LIGHTNING_DAMAGE.x, LIGHTNING_DAMAGE.y)
-	victim.hp = maxi(1 if victim.is_hero else 0, victim.hp - damage)
+	Monster.hurt(self, victim, mini(damage, victim.hp - 1) if victim.is_hero else damage)
 	events.append({"unit": victim, "kind": "lightning", "amount": damage})
 
 
@@ -147,7 +153,7 @@ func _bleed(unit: Unit) -> bool:
 	if unit.bleeding <= 0:
 		return false
 	unit.bleeding -= 1
-	unit.hp = maxi(0, unit.hp - Wounds.BLEEDING_DAMAGE)
+	Monster.hurt(self, unit, Wounds.BLEEDING_DAMAGE)
 	events.append({"unit": unit, "kind": "bleed", "amount": Wounds.BLEEDING_DAMAGE})
 	return not unit.alive()
 
@@ -161,6 +167,7 @@ func _begin_turn() -> void:
 		unit.ap -= Wounds.GETTING_UP
 		events.append({"unit": unit, "kind": "stand", "amount": 0})
 	unit.ap = maxi(0, unit.ap)
+	Monster.begin_turn(self, unit)
 
 
 ## Everybody close to a bursting machine gets hurt. Returns {unit, damage} for each of them.
@@ -169,7 +176,7 @@ func blast(center: Unit) -> Array[Dictionary]:
 	for unit: Unit in fighters + bystanders:
 		if unit != center and unit.alive() and HexGrid.distance(unit.cell, center.cell) <= BLAST_REACH:
 			var damage: int = Rules.damage_after_armor(center.explodes + rng.randi_range(-2, 3), unit.armor)
-			unit.hp = maxi(0, unit.hp - damage)
+			Monster.hurt(self, unit, damage)
 			out.append({"unit": unit, "damage": damage})
 	return out
 
@@ -177,7 +184,7 @@ func blast(center: Unit) -> Array[Dictionary]:
 func step(unit: Unit, to: Vector2i) -> bool:
 	if unit.ap < unit.step_cost() or HexGrid.distance(unit.cell, to) != 1:
 		return false
-	if map.blocked(to) or to in occupied():
+	if not Monster.can_enter(map, unit, to) or to in occupied():
 		return false
 	unit.ap -= unit.step_cost()
 	unit.face(to)
@@ -194,6 +201,8 @@ static func attack_cost(unit: Unit, part: String, burst: bool) -> int:
 ## Empty text if the attack is possible, otherwise the reason why it is not.
 func why_not(attacker: Unit, target: Unit, part: String = "", burst: bool = false) -> String:
 	var distance: int = HexGrid.distance(attacker.cell, target.cell)
+	if target.is_under:
+		return Language.t("Unter Wasser")
 	if attacker.uses_gun():
 		var shots: int = int(attacker.weapon["burst"]["shots"]) if burst else 1
 		if attacker.loaded < shots:
@@ -250,9 +259,9 @@ func attack(attacker: Unit, target: Unit, part: String = "", burst: bool = false
 		elif roll >= 98 and attacker.luck < 9 and i == 0:
 			result["fumble"] = true
 			attacker.ap = 0
-	target.hp = maxi(0, target.hp - int(result["damage"]))
-	if result.get("deadly", false):
-		target.hp = 0
+	Monster.hurt(self, target, target.hp if result.get("deadly", false) else int(result["damage"]), part)
+	if int(result["damage"]) > 0:
+		Monster.after_hit(self, attacker, target, result)
 	return result
 
 
@@ -269,13 +278,14 @@ func _hit(attacker: Unit, target: Unit, part: String, result: Dictionary) -> voi
 		var wound: Dictionary = Wounds.pick(part, rng.randi_range(1, 100) + attacker.luck + attacker.crit_bonus)
 		rolled = roundi(rolled * float(wound["factor"]))
 		armor = {"block": 0, "absorb": floori(int(armor.get("absorb", 0)) / 2.0)}
-		result["wound"] = wound
-		result["deadly"] = Wounds.inflict(target, wound) or result.get("deadly", false)
+		if Monster.feels(target, wound, part):
+			result["wound"] = wound
+			result["deadly"] = Wounds.inflict(target, wound) or result.get("deadly", false)
 	elif weapon.get("ignores_armor", false) and target.is_machine:
 		armor = {}
 	if attacker.side == Unit.Team.HOSTILE:
 		rolled = roundi(rolled * float(Rules.DIFFICULTIES[difficulty]["damage"]))
-	result["damage"] = int(result["damage"]) + Rules.damage_after_armor(rolled, armor)
+	result["damage"] = int(result["damage"]) + roundi(Rules.damage_after_armor(rolled, armor) * Monster.softness(target, part))
 
 
 func reload(unit: Unit, available: int) -> int:
@@ -294,6 +304,9 @@ func decide(unit: Unit) -> Dictionary:
 	var target: Unit = _pick_target(unit)
 	if target == null:
 		return {"do": "wait"}
+	var habit: Dictionary = Monster.decide(self, unit, target)
+	if not habit.is_empty():
+		return habit
 	if unit.flees and float(unit.hp) / unit.max_hp < unit.flee_share:
 		return _flee(unit, target)
 	if unit.uses_gun() and unit.loaded <= 0:

@@ -401,6 +401,8 @@ func check(condition: String) -> bool:
 			return Chance.hits(self, part[1], int(part[2]))
 		"dry":
 			return dry_days >= int(part[1])
+		"night":
+			return is_night()
 	return flags.has(condition)
 
 

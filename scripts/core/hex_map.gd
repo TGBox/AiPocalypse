@@ -86,6 +86,10 @@ static func to_cell(pair: Variant) -> Vector2i:
 	return Vector2i(int(pair[0]), int(pair[1]))
 
 
+func is_water(cell: Vector2i) -> bool:
+	return symbol(cell) == "~" and object_at(cell).is_empty()
+
+
 func contains(cell: Vector2i) -> bool:
 	return Rect2i(Vector2i.ZERO, size).has_point(cell)
 

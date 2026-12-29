@@ -6,6 +6,9 @@ extends Node2D
 
 const PERSON_TILE: Array[Vector2i] = [Vector2i(120, 108), Vector2i(60, 82)]
 const CREATURE_TILE: Array[Vector2i] = [Vector2i(136, 124), Vector2i(68, 98)]
+## For creatures that do not fit into the usual picture.
+const LARGE_TILE: Array[Vector2i] = [Vector2i(220, 190), Vector2i(110, 150)]
+const LARGE: Array[String] = ["catfish", "builder"]
 ## Directions are rounded to this, otherwise there would be too many pictures.
 const YAW_STEP: float = PI / 12.0
 const WALK_FRAMES: int = 8
@@ -19,6 +22,7 @@ const HEIGHTS: Dictionary = {
 	"sparrow": 78.0, "sweeper": 48.0, "walker": 46.0, "vacuum": 16.0, "pigeon": 22.0, "dog": 26.0, "boar": 32.0, "mower": 22.0,
 	"diver": 52.0, "nymph": 54.0, "mortar": 42.0, "android": 50.0, "webbi": 50.0, "penguin": 29.0, "croc": 20.0, "silverfish": 18.0,
 	"olm": 20.0, "brain": 42.0, "dough": 30.0,
+	"merged": 52.0, "catfish": 24.0, "organ": 16.0, "builder": 88.0,
 }
 
 var unit: Unit = null
@@ -76,7 +80,7 @@ func _update_depth() -> void:
 ## Screen rectangle that counts as a click on this figure.
 func click_area() -> Rect2:
 	var height: float = float(HEIGHTS.get(kind(), 47.0)) * float(unit.look.get("size", 1.0))
-	var wide: float = 22.0 if kind() == "sparrow" else 11.0
+	var wide: float = {"sparrow": 22.0, "builder": 22.0, "catfish": 20.0, "merged": 16.0}.get(kind(), 11.0)
 	return Rect2(position + Vector2(-wide, -height), Vector2(wide * 2.0, height + 5))
 
 
@@ -168,7 +172,7 @@ func _photo(what: String) -> FigureStudio.Picture:
 	var is_hostile: bool = unit.side == Unit.Team.HOSTILE and not is_person
 	var turned: float = yaw()
 	var key: String = "%s|%s|%s|%d|%d|%.1f|%d" % [_look_text, icon, what, int(is_hostile), int(unit.is_hero), detail, roundi(turned / YAW_STEP)]
-	var tile: Array[Vector2i] = PERSON_TILE if is_person else CREATURE_TILE
+	var tile: Array[Vector2i] = PERSON_TILE if is_person else LARGE_TILE if kind() in LARGE else CREATURE_TILE
 	var maker: Callable = UnitView.build_model.bind(look.duplicate(), icon, what, unit.is_hero, is_hostile)
 	return FigureStudio.picture(key, maker, turned, detail, Vector2i(tile[0] * detail), Vector2i(tile[1] * detail))
 
@@ -203,7 +207,10 @@ func _draw_all() -> void:
 		ring.append(ring[0])
 		draw_polyline(ring, Color(0.95, 0.75, 0.25), 1.0)
 	var what: String = kind()
-	if fallen < 0.5 and not unit.down:
+	if unit.is_under and unit.alive():
+		_draw_lurker()
+		return
+	if fallen < 0.5 and not unit.down and what != "catfish":
 		_draw_shadow(what)
 	_update_picture()
 	if fallen > 0.0 and what != "nymph":
@@ -229,7 +236,7 @@ func _draw_all() -> void:
 
 ## Soft, with a hard core below the feet. It reaches away from the evening sun like the shadows of the houses.
 func _draw_shadow(what: String) -> void:
-	var wide: float = {"sparrow": 26.0, "walker": 19.0, "desk": 18.0, "boar": 15.0, "croc": 16.0, "olm": 16.0, "dough": 14.0, "mortar": 15.0, "pigeon": 6.0, "penguin": 7.0, "dog": 9.0}.get(what, 10.0)
+	var wide: float = {"sparrow": 26.0, "walker": 19.0, "desk": 18.0, "boar": 15.0, "croc": 16.0, "olm": 16.0, "dough": 14.0, "mortar": 15.0, "pigeon": 6.0, "penguin": 7.0, "dog": 9.0, "merged": 15.0, "organ": 7.0, "builder": 22.0}.get(what, 10.0)
 	wide *= float(unit.look.get("size", 1.0))
 	for ring: Array in [[1.35, 0.16], [1.0, 0.22], [0.65, 0.22]]:
 		draw_set_transform(Vector2(wide * 0.16, 0.5), 0.0, Vector2(1.0, 0.5))
@@ -242,6 +249,18 @@ func _draw_muzzle_flash() -> void:
 	var at: Vector2 = FigureStudio.project(muzzle * float(unit.look.get("size", 1.0)), yaw())
 	draw_circle(at, 4.5, Color(1.0, 0.70, 0.25, 0.45))
 	draw_circle(at, 2.5, Color(1.0, 0.95, 0.70))
+
+
+## Something is down there. A dark back, two whiskers and rings that come from nowhere.
+func _draw_lurker() -> void:
+	_draw_waves()
+	draw_set_transform(Vector2(sin(_time * 0.7) * 3.0, 0.0), 0.0, Vector2(1.0, 0.42))
+	draw_circle(Vector2.ZERO, 17.0, Color(0.03, 0.06, 0.07, 0.42))
+	draw_circle(Vector2(-3, 0), 11.0, Color(0.03, 0.06, 0.07, 0.40))
+	draw_set_transform(Vector2.ZERO)
+	for side: float in [-1.0, 1.0]:
+		var tip: Vector2 = Vector2(9.0 * side, -9.0 + sin(_time * 1.7 + side) * 2.0)
+		draw_polyline(PackedVector2Array([Vector2(5.0 * side, -1.0), Vector2(8.0 * side, -6.0), tip + Vector2(3.0 * side, 0)]), Color(0.42, 0.45, 0.38), 1.5)
 
 
 func _draw_waves() -> void:

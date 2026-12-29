@@ -678,6 +678,46 @@
       "text": "In der Bärengrube im Lonetal spielte noch lange jemand. Dann war der Akku leer. Man legte trotzdem weiter Beeren an den Rand."
     },
     {
+      "if": ["zl_frei"],
+      "art": "ruin",
+      "text": "In der Weststadt fehlen wieder zweihundert Wohnungen. Niemand beschwert sich. An den langen Abenden sitzen die Mieter eng beieinander, freiwillig, und jeder kratzt sich nur noch selbst."
+    },
+    {
+      "if": ["anlage_aus", "!zl_frei"],
+      "art": "ruin",
+      "text": "Die Zusammengelegten der Weststadt blieben zusammen. Nach zehn Jahren feierten die ersten goldene Hochzeit. Nach elf Jahren die erste Scheidung. Es war sehr laut und sehr eng."
+    },
+    {
+      "if": ["wels_frieden"],
+      "art": "river",
+      "text": "Der Donauwels wurde zahm. Hubert liest ihm jeden Abend vor. Wer nachts am Ufer steht, hört die Stimmen noch, aber sie rufen nicht mehr um Hilfe. Sie streiten über die Handlung."
+    },
+    {
+      "if": ["donauwels_tot", "!wels_frieden"],
+      "art": "river",
+      "text": "Den Donauwels aß das Fischerviertel drei Wochen lang. Es schmeckte nach Leuten, die man kannte. Man sprach beim Essen nicht darüber, aber man hob das Glas."
+    },
+    {
+      "if": ["schmerz_an"],
+      "art": "office",
+      "text": "In der Klinik wird wieder geweint. Agathe hat Taschentücher verteilt und einen Kalender aufgehängt. Am ersten Tag steht: „Tut weh.“ Am hundertsten: „Tut weniger weh.“ Es ist das schönste Buch, das dort je geschrieben wurde."
+    },
+    {
+      "if": ["nachwuchs_frei"],
+      "art": "hero",
+      "text": "Herr Neubert zog nach Friedrichshafen, der Lunge wegen. Er heiratete zweimal, einmal davon das Herz allein. Bei der Volkszählung kreuzte er „mehrere“ an."
+    },
+    {
+      "if": ["bauer_ruht"],
+      "art": "tower",
+      "text": "Das Ulmer Münster ist fertig. Der Mann, der es gebaut hat, sitzt nachts davor und lässt sich nicht fotografieren. Touristen lehnen sich manchmal an ihn. Er hält still, das kann er jetzt."
+    },
+    {
+      "if": ["muensterbauer_tot", "!bauer_ruht"],
+      "art": "tower",
+      "text": "Am Münster wird nicht mehr gebaut. Die neuen Wasserspeier sind geblieben. Bei Regen spucken sie, bei Vollmond rufen sie die Namen ihrer Angehörigen."
+    },
+    {
       "if": ["!geht_weiter", "!ende_stelle"],
       "art": "hero",
       "text": "Und du? Du bekamst einen Teller Suppe und ein Bett, das eigentlich nicht existiert. Auf dem Kreuz, das sie für dich geschnitzt hatten, trocknet jetzt Wäsche. Im Buch steht neben der Zweihundert, mit Bleistift: „plus eins“."
@@ -960,6 +1000,50 @@
       "if": ["!unsichtbar"],
       "lines": [
         "Im Lonetal wohnen Leute, die sieht SPATZ nicht. Haben alle eine Zahnlücke. Zufall, sag ich."
+      ]
+    },
+    {
+      "if": ["!zl_frei", "!anlage_aus"],
+      "lines": [
+        "Mein Schwager wohnt in der Weststadt. Und mein Nachbar. Und dessen Mutter. Ich grüße alle drei auf einmal.",
+        "Wenn du mit denen aus der Weststadt streitest: Ein Kopf ist schnell aus. Aber dann kommt der, der noch Kraft hat."
+      ]
+    },
+    {
+      "if": ["zl_frei"],
+      "lines": ["Mein Schwager hat jetzt ein eigenes Gesicht. Er hätte es behalten können, das andere."]
+    },
+    {
+      "if": ["!donauwels_tot", "!wels_frieden"],
+      "lines": [
+        "Wenn aus der Donau jemand „Freibier“ ruft: Es gibt kein Freibier. Es gab nie eins.",
+        "Geh nicht ans Wasser. Und wenn doch, dann mit jemandem, der langsamer ist."
+      ]
+    },
+    {
+      "if": ["!nachwuchs_frei"],
+      "lines": [
+        "Ich hab gestern ein Herz überfahren. Es hat sich entschuldigt und wollte einsteigen.",
+        "Lass keine Toten herumliegen. Da zieht sonst jemand ein."
+      ]
+    },
+    {
+      "if": ["!schmerz_an"],
+      "lines": [
+        "Wenn dich einer im Nachthemd umarmen will: Ziel auf den Kopf. Sonst umarmt er dich danach noch einmal."
+      ]
+    },
+    {
+      "if": ["!muensterbauer_tot", "!bauer_ruht"],
+      "lines": [
+        "Am Münster ist ein neuer Wasserspeier. Der hat die Brille von meinem Onkel. Und den Onkel.",
+        "Nachts nicht über den Münsterplatz. Da wird gebaut. Mit dir."
+      ]
+    },
+    {
+      "if": ["muensterbauer_tot|bauer_ruht"],
+      "lines": [
+        "Du warst das mit dem Münsterbauer? Mein Mann ist seit zwei Wochen Regenrinne. Kannst du da noch was machen?"
       ]
     }
   ],
@@ -1309,5 +1393,31 @@
       "b": "feuerhueter",
       "lines": ["Karl, brennt es?", "Emotional schon."]
     }
-  ]
+  ],
+  "monster": {
+    "head": [
+      "Ein Kopf hängt. Der nächste räuspert sich: „Endlich.“ Noch {n}.",
+      "„Der Herbert ist aus.“ „Dann fahre ich.“ Noch {n} Köpfe."
+    ],
+    "quarrel": [
+      "Die Köpfe streiten, wer das linke Bein hat. Das kostet Zeit.",
+      "Die Köpfe stimmen ab. Einer enthält sich, es ist die Hand."
+    ],
+    "shed": ["Das Gerüst bricht weg. Darunter ist {t} schneller und deutlich nackter."],
+    "late": ["{t} ist tot. {t} hat es noch nicht gemerkt.", "Das war tödlich. {t} winkt fröhlich ab."],
+    "notices": [
+      "{t} sieht an sich hinunter. „Ach so“, und fällt um.",
+      "{t} stirbt jetzt doch noch, mit bester Laune."
+    ],
+    "pulled": [
+      "Etwas zieht. {t} rutscht näher ans Maul.",
+      "{t} macht einen Schritt nach vorn. Es war nicht {t}s Idee."
+    ],
+    "under": ["{t} wird unter Wasser gedrückt und schluckt Donau. Das nächste Mal fehlt Luft."],
+    "nest": ["Etwas ist eingezogen. {t}.", "Der Brustkorb klappt zu wie eine Haustür. {t}."],
+    "build": [
+      "{t} mauert sich etwas ins Knie. Es war: {b}.",
+      "{t} nimmt Maß und schließt eine Lücke mit: {b}."
+    ]
+  }
 }

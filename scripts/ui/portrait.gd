@@ -13,6 +13,7 @@ const FRAMING: Dictionary = {
 	"mortar": [22.0, 48.0, -0.70], "vacuum": [8.0, 30.0, -0.40], "pigeon": [13.0, 26.0, -0.60, 2.0], "penguin": [18.0, 28.0, -0.40],
 	"croc": [9.0, 40.0, -0.75, 9.0], "mower": [10.0, 34.0, -0.45], "silverfish": [7.0, 34.0, -0.60],
 	"olm": [8.0, 40.0, -0.75, 9.0], "brain": [31.0, 30.0, -0.30], "dough": [14.0, 36.0, -0.30],
+	"merged": [36.0, 44.0, -0.25], "catfish": [13.0, 46.0, -0.45], "organ": [8.0, 24.0, -0.30], "builder": [58.0, 62.0, -0.30],
 	"jar": [40.2, 26.5, -0.22],
 }
 ## Nobody looks up to a talking head, so the camera is lower than on the map.
@@ -85,9 +86,11 @@ func _face() -> String:
 func _draw_figure() -> void:
 	var in_jar: bool = look["kind"] == "jar"
 	if in_jar:
-		draw_set_transform_matrix(_base())
-		PickleJar.draw_back(self, _time)
-		draw_set_transform(Vector2.ZERO)
+		_painter.time = _time
+		_painter.talking = talking > 0.0
+		_painter.begin(self, size, _sharpness())
+		PickleJar.draw_back(_painter)
+		_painter.finish()
 	# A soft light behind the head keeps dark hair apart from the dark room.
 	for ring: int in (0 if in_jar else 6):
 		draw_circle(Vector2(size.x / 2.0, size.y * 0.42), size.y * (0.62 - ring * 0.08), Color(0.50, 0.46, 0.30, 0.05))
@@ -107,9 +110,9 @@ func _draw_figure() -> void:
 		# Whoever floats turns slowly and never quite stops.
 		draw_set_transform(Vector2(size.x / 2.0, size.y / 2.0 + sin(_time * 0.9) * 4.0), sin(_time * 0.6) * 0.05, Vector2.ONE / _sharpness())
 		draw_texture(_picture.texture, _picture.offset + _middle)
-		draw_set_transform_matrix(_base())
-		PickleJar.draw_front(self, _time, talking > 0.0)
-		draw_set_transform(Vector2.ZERO)
+		_painter.begin(self, size, _sharpness())
+		PickleJar.draw_front(_painter)
+		_painter.finish()
 		return
 	var nod: float = sin(_time * 1.6) * 1.5 + (sin(_time * 11.0) * 1.2 if talking > 0.0 else 0.0)
 	draw_set_transform(Vector2(size.x / 2.0, size.y / 2.0 + nod), 0.0, Vector2.ONE / _sharpness())
@@ -125,6 +128,8 @@ func _sharpness() -> float:
 func _photo(face: String) -> FigureStudio.Picture:
 	var kind: String = str(look["kind"])
 	var framing: Array = FRAMING.get(kind, FRAMING["person"])
+	if look.get("rider", false): # Whoever sits on top of the head wants to be seen as well.
+		framing = [44.0, 35.0, -0.30]
 	var share: float = float(look.get("size", 1.0))
 	var sharp: float = _sharpness()
 	# A little larger than the frame, because the head nods.

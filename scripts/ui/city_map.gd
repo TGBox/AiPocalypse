@@ -51,6 +51,11 @@ func _draw_landmark(place: String, at: Vector2) -> void:
 			draw_line(at + Vector2(14, 10), at + Vector2(4, -14), INK, 3.0)
 			for i: int in 3:
 				draw_line(at + Vector2(0, 9 - i * 8), at + Vector2(0, 5 - i * 8), INK, 2.0)
+		"weststadt":
+			for i: int in 3:
+				draw_rect(Rect2(at + Vector2(-17 + i * 12, -6 - i % 2 * 9), Vector2(11, 18 + i % 2 * 9)), INK)
+				for y: int in 2 + i % 2:
+					draw_rect(Rect2(at + Vector2(-14 + i * 12, 6 - y * 7), Vector2(5, 3)), Color(0.85, 0.72, 0.40))
 		"stadion":
 			for ring: Array in [[17.0, INK], [12.0, Color(0.42, 0.50, 0.26)]]:
 				var oval: PackedVector2Array = PackedVector2Array()

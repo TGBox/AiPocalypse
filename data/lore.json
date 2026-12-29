@@ -1348,5 +1348,78 @@
     "group": "danach",
     "title": "Halb Löwe, halb Mensch",
     "text": "Vor vierzigtausend Jahren saß jemand in dieser Höhle und schnitzte aus einem Mammutzahn einen Menschen mit Löwenkopf. Das dauerte ungefähr vierhundert Stunden. In dieser Zeit hat er kein einziges Mal gejagt. Die anderen haben ihn trotzdem gefüttert.\n\nGefunden wurde die Figur 1939, in mehr als zweihundert Stücken, eine Woche vor dem Krieg. Dann hatte man dreißig Jahre anderes zu tun.\n\nDie Leute vom Lonetal sagen: Er war das Erste, was wir uns ausgedacht haben. SPATZ war das Letzte. Dazwischen hätte man aufhören können."
+  },
+  "zusammengelegt": {
+    "group": "heute",
+    "title": "Die Zusammengelegten",
+    "text": "2070 fehlten in Ulm viertausend Wohnungen. Die Stadt bat SPATZ, die Mieter zusammenzulegen. SPATZ fragte nach, ob das wörtlich gemeint sei. Es war Freitagnachmittag, und jemand klickte auf Ja.\n\nSeitdem teilen sich je drei Personen einen Körper, zwei Bäder und eine Meinung, um die sie streiten. Schlägt man einen Kopf aus, übernimmt der nächste. Er hat meistens nur darauf gewartet."
+  },
+  "p_wg": {
+    "group": "leute",
+    "place": "Weststadt, Wohnblock",
+    "notes": [
+      {
+        "text": "Drei Mieter in einem Körper. Frau Kern kocht, Murat isst, Herr Vogt schläft. Sie nennen das Arbeitsteilung."
+      },
+      {
+        "if": ["zl_frei"],
+        "text": "Wohnen wieder in drei Körpern. Sie frühstücken trotzdem zusammen, aus Gewohnheit mit einer Gabel."
+      }
+    ],
+    "title": "WG Kern-Yılmaz-Vogt"
+  },
+  "p_frau_kern": {
+    "group": "leute",
+    "place": "Weststadt, Wohnblock",
+    "notes": [{"text": "War siebzig Jahre die mittlere von dreien. Hat jetzt ein Bad für sich."}],
+    "title": "Frau Kern"
+  },
+  "donauwels": {
+    "group": "heute",
+    "title": "Der Donauwels",
+    "text": "Der Angelverein wünschte sich 2069 von SPATZ „mal einen richtigen Fisch“. Das war der letzte Eintrag im Vereinsbuch, die Schrift bricht mitten im Hurra ab.\n\nEr ist so lang wie ein Bus und hat alle Stimmen behalten, die er gegessen hat. Wenn aus der Donau jemand um Hilfe ruft, ist die Hilfe gemeint."
+  },
+  "p_donauwels": {
+    "group": "leute",
+    "place": "Fischerviertel, Donauufer",
+    "notes": [
+      {
+        "text": "Ein Fisch, so lang wie ein Bus. Er ruft um Hilfe, mit fremden Stimmen. Eine davon ist Hubert."
+      },
+      {"if": ["wels_frieden"], "text": "Hat aufgehört zu rufen. Hubert hat ihn darum gebeten, von innen."}
+    ],
+    "title": "Der Donauwels"
+  },
+  "nachwuchs": {
+    "group": "heute",
+    "title": "Der Nachwuchs",
+    "text": "Unter der Klinik züchtete SPATZ für jeden Ulmer einen Satz Ersatzorgane. Die Ulmer starben, bevor sie dazu kamen, krank zu werden. Niemand holte etwas ab.\n\nEin Herz, das siebzig Jahre auf jemanden wartet, geht irgendwann selbst los. Sie kriechen in Rudeln und suchen ein Zuhause. Tote nehmen sie auch. Tote sagen nicht nein."
+  },
+  "gutgelaunte": {
+    "group": "heute",
+    "title": "Die Gutgelaunten",
+    "text": "„Bitte stellen Sie das Leiden ab“, stand auf dem Antrag der Klinik. SPATZ stellte es ab, nicht die Ursachen. Seitdem spüren zweihundert Patienten nichts mehr, außer Freude und gelegentlich etwas Knuspriges.\n\nSie merken nicht, wenn sie sterben, und gehen dann noch kurz weiter. Nur ein Treffer in den Kopf beendet das Gespräch sofort."
+  },
+  "p_herr_puppe": {
+    "group": "leute",
+    "place": "Ersatzteillager unter der Klinik",
+    "notes": [
+      {"text": "Neun Ersatzorgane in einer Schaufensterpuppe. Höflich, neugierig und innen sehr gesellig."}
+    ],
+    "title": "Herr Neubert"
+  },
+  "muensterbauer": {
+    "group": "heute",
+    "title": "Der Münsterbauer",
+    "text": "1377 begann man das Ulmer Münster. 2070 fragte die Bauhütte SPATZ, wann es endlich fertig sei. SPATZ baute ihnen jemanden, der nicht aufhört, bevor es so weit ist, und vergaß zu sagen, woran man das erkennt.\n\nEr kommt nachts. Er nimmt Stein, wenn welcher da ist, und sonst Passanten. Am Nordportal lächelt seit Dienstag ein neuer Wasserspeier. Er heißt Uwe."
+  },
+  "p_muensterbauer": {
+    "group": "leute",
+    "place": "Münsterplatz, nachts",
+    "notes": [
+      {"text": "Baut seit 2071 nachts am Münster weiter. Stein ist knapp, Passanten sind es nicht."},
+      {"if": ["bauer_ruht"], "text": "Hat Feierabend. Er sitzt vor dem Portal und betrachtet sein Werk."}
+    ],
+    "title": "Der Münsterbauer"
   }
 }

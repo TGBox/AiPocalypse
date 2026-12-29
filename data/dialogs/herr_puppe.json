@@ -1,0 +1,29 @@
+{
+  "start": {
+    "text": "Herr Neubert verbeugt sich, erst links, dann rechts, dann stimmen sie sich ab. „Wir haben siebzig Jahre auf jemanden gewartet“, sagt er. „Dann haben wir gedacht: Werden wir halt selber jemand.“",
+    "options": [
+      {"text": "Und wer von euch denkt?", "to": "denkt"},
+      {"text": "Was habt ihr jetzt vor?", "to": "plan"},
+      {"text": "Haltet die Ohren steif.", "to": "ohren"}
+    ]
+  },
+  "denkt": {
+    "text": "„Die Milz“, sagt Herr Neubert. „Sie hatte sonst nie etwas zu tun. Sie macht das sehr gewissenhaft.“",
+    "options": [{"text": "Was habt ihr jetzt vor?", "to": "plan"}, {"text": "Grüßt sie von mir."}]
+  },
+  "plan": {
+    "text": "„Spazieren gehen. Das Herz möchte sich verlieben, die Lunge möchte ans Meer, und der Magen sagt, hier rieche es nach Suppe.“ Er greift in die Innentasche, tief, tiefer. „Hier. Wir hatten zwei davon.“",
+    "options": [
+      {
+        "text": "Das ist eine Niere.",
+        "if": ["!niere_geschenkt"],
+        "do": ["item:ersatzniere:1", "flag:niere_geschenkt"]
+      },
+      {"text": "Alles Gute, alle zusammen."}
+    ]
+  },
+  "ohren": {
+    "text": "Er überlegt. „Das wären dann noch zwei Teile, die uns fehlen“, sagt er höflich.",
+    "options": [{"text": "Kommt noch."}]
+  }
+}

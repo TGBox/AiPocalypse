@@ -12,6 +12,7 @@ const VARIANTS: Dictionary = {
 	"shot": 3, "boom": 2, "rifle": 2, "nail": 4, "zap": 3, "swing": 3, "punch": 3, "slice": 3,
 	"blower": 2, "wreath": 2, "flesh": 4, "clank": 4, "fall": 2, "scrap": 2, "splat": 2,
 	"open": 2, "bag": 2, "reload": 2, "bons": 2, "eat": 2, "spray": 1, "miss": 3,
+	"splash": 2, "growl": 2,
 	"click": 3, "rattle": 4, "snap": 2, "type": 4, "alarm": 1, "thunder": 3, "level": 1, "knell": 1,
 }
 
@@ -91,6 +92,11 @@ func sound(id: String) -> SoundClip:
 			return _clip(4.2).ring(0.0, _bell(130.8, 1.3), 0.45, 0.006).ring(1.8, _bell(130.8, 1.1), 0.25, 0.006).finish(0.55)
 		"level":
 			return _clip(1.7).ring(0.0, _mallet(392.0), 0.5, 0.004).ring(0.14, _mallet(493.9), 0.5, 0.004).ring(0.28, _mallet(587.3), 0.55, 0.004).ring(0.46, _mallet(784.0), 0.5, 0.004).finish(0.40)
+		"splash":
+			return _clip(1.0).noise(0.0, 0.35, _near(900.0), 260.0, 1.0, 0.010, 0.080).tone(0.02, 0.30, _near(150.0), 62.0, 0.4, 0.010, 0.070) \
+				.grains(0.16, 0.70, 30, 500.0, 1700.0, 0.35, 0.012).noise(0.20, 0.7, 420.0, 200.0, 0.4, 0.06, 0.20).finish(0.44)
+		"growl":
+			return _growl()
 		"rattle":
 			return _clip(0.12).ring(0.0, [[_near(540.0), 0.30, 0.010], [_near(910.0), 0.14, 0.008]], 0.8, 0.002).ring(0.045, [[_near(610.0), 0.24, 0.010]], 0.7, 0.002).noise(0.0, 0.05, 1700.0, 900.0, 0.12, 0.002, 0.008).finish(0.20)
 		"snap":
@@ -159,3 +165,11 @@ func _bell(base: float, decay: float) -> Array:
 
 func _mallet(base: float) -> Array:
 	return [[base, 0.9, 0.28], [base * 2.0, 0.12, 0.12], [base * 3.93, 0.10, 0.05]]
+
+
+## Somebody who has been dead for a while clears a throat that used to belong to somebody else.
+func _growl() -> SoundClip:
+	var clip: SoundClip = _clip(1.1).noise(0.0, 0.9, 260.0, 180.0, 0.5, 0.12, 0.25, SoundClip.Pass.BAND, 1.4)
+	for i: int in 11:
+		clip.tone(0.04 + i * 0.075, 0.09, _near(92.0 - i * 2.0), 70.0, 0.34, 0.010, 0.030)
+	return clip.grains(0.1, 0.8, 16, 240.0, 700.0, 0.25, 0.012).finish(0.42)

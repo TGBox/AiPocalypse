@@ -68,6 +68,18 @@ var down: bool = false
 ## Action points missing at the start of the next turn.
 var stunned_ap: int = 0
 var lost_weapon: String = ""
+## What makes a monster fight differently, see "nature" in data/units.json and core/monster.gd.
+var nature: Dictionary = {}
+## Heads that have already given up, for those who have several.
+var heads_lost: int = 0
+## Dead, but has not noticed yet. Falls over at the end of the next turn.
+var is_late: bool = false
+## Below the water, where nothing reaches it.
+var is_under: bool = false
+## Something has already helped itself to this body.
+var is_used: bool = false
+## Has lost its shell.
+var is_bare: bool = false
 ## Damage to everybody next to this unit when it breaks.
 var explodes: int = 0
 
@@ -101,6 +113,8 @@ static func from_type(unit_type: String) -> Unit:
 	unit.xp = int(data.get("xp", 0))
 	unit.loot = data.get("loot", {})
 	unit.explodes = int(data.get("explodes", 0))
+	unit.nature = data.get("nature", {})
+	unit.is_under = unit.nature.get("swims", false)
 	unit.equip(data.get("weapon", "fists"))
 	unit.loaded = int(unit.weapon.get("magazine", 0))
 	return unit

@@ -1,0 +1,219 @@
+{
+  "name": "Weststadt, Wohnblock",
+  "floor": "cobble",
+  "tint": "#b8a88c",
+  "music": "stadt",
+  "live": true,
+  "place": "weststadt",
+  "sky": true,
+  "floors": [
+    {"rect": [3, 2, 9, 8], "kind": "wood"},
+    {"rect": [13, 2, 9, 8], "kind": "wood"},
+    {"rect": [23, 2, 9, 8], "kind": "tile"},
+    {"rect": [33, 2, 8, 8], "kind": "wood"},
+    {"rect": [3, 11, 38, 4], "kind": "tile"},
+    {"rect": [3, 16, 12, 7], "kind": "wood"},
+    {"rect": [16, 16, 7, 8], "kind": "tile"},
+    {"rect": [24, 16, 17, 7], "kind": "metal"}
+  ],
+  "entries": {"city": [20, 31]},
+  "exits": [
+    {"rect": [0, 25, 1, 11], "to": "city"},
+    {"rect": [45, 25, 1, 11], "to": "city"},
+    {"rect": [14, 35, 14, 1], "to": "city"}
+  ],
+  "objects": [
+    {
+      "id": "tuer_w1",
+      "at": [7, 10],
+      "prop": "door",
+      "name": "Wohnung 1",
+      "text": "Am Klingelschild steht „Hausmeister“. Drei weitere Namen sind darübergeklebt."
+    },
+    {
+      "id": "tuer_w2",
+      "at": [17, 10],
+      "prop": "door",
+      "name": "Wohnung 2",
+      "text": "Vier Namen am Schild. Drei sind durchgestrichen, von innen."
+    },
+    {
+      "id": "tuer_w3",
+      "at": [27, 10],
+      "prop": "door",
+      "name": "Wohnung 3",
+      "text": "Von drinnen riecht es nach Badesalz.",
+      "lock": {"skill": "locks", "min": 35, "text": "Hier steckt noch ein Schlüssel. Und eine Hand."}
+    },
+    {
+      "id": "tuer_w4",
+      "at": [36, 10],
+      "prop": "door",
+      "name": "Wohnung 4",
+      "text": "„Bitte dreimal klingeln, wir sind zu dritt.“"
+    },
+    {
+      "id": "tuer_wasch",
+      "at": [30, 15],
+      "prop": "door",
+      "name": "Waschkeller",
+      "text": "Es brummt, warm und regelmäßig, wie ein großes Tier, das Socken frisst."
+    },
+    {
+      "id": "tuer_keller",
+      "at": [8, 15],
+      "prop": "door",
+      "name": "Fahrradraum",
+      "text": "Dahinter stehen Tandems. Alle für drei."
+    },
+    {
+      "id": "haustuer",
+      "at": [20, 24],
+      "prop": "door",
+      "name": "Haustür",
+      "text": "„Dieses Haus ist voll belegt. 212 Mieter, 71 Körper.“"
+    },
+    {
+      "id": "hausmeister_w",
+      "at": [5, 5],
+      "prop": "corpse",
+      "name": "Der Hausmeister der Weststadt",
+      "text": "Er wollte ein Handbuch zurückgeben. Zwei Leute haben an ihm gezogen, um ihn aufzunehmen. Sie wurden sich nicht einig.",
+      "loot": {"zl_handbuch": 1, "dietrich": 3},
+      "solid": false
+    },
+    {
+      "id": "schrank_w1",
+      "at": [11, 7],
+      "prop": "locker",
+      "name": "Hausmeisterschrank",
+      "text": "Ersatzköpfe für die Dusche. Nur für die Dusche, zum Glück.",
+      "loot": {"wundspray": 2, "pfandbon": 14}
+    },
+    {
+      "id": "album",
+      "at": [14, 8],
+      "prop": "desk",
+      "name": "Fotoalbum",
+      "text": "Drei Familien, drei Urlaube. Ab Seite zwölf passen alle auf ein Passbild.",
+      "loot": {"pfandbon": 11}
+    },
+    {
+      "id": "wanne",
+      "at": [30, 8],
+      "prop": "chest",
+      "name": "Badewanne",
+      "text": "Jemand ist hier eingeschlafen, 2071, in warmem Wasser. Es ist nicht mehr warm und nicht mehr Wasser.",
+      "loot": {"goldzahn": 2, "wundspray": 1, "most": 1}
+    },
+    {
+      "id": "mietvertrag",
+      "at": [19, 11],
+      "prop": "board",
+      "name": "Aushang der Hausverwaltung",
+      "text": "„Liebe Mieter, wir rücken zusammen! Termin: Freitag, ab acht. Bitte enge Kleidung.“ Darunter hat jemand geschrieben: „Welche Hand soll ich zum Unterschreiben nehmen?“",
+      "lore": "zusammengelegt",
+      "look": {"kind": "merged", "color": "#73503f"}
+    },
+    {
+      "id": "briefkaesten",
+      "at": [17, 20],
+      "prop": "mailbox",
+      "name": "Briefkästen",
+      "text": "Zweihundertzwölf Namen, einundsiebzig Kästen. In einem liegen Nachsendeanträge, für einzelne Finger.",
+      "loot": {"pfandbon": 9}
+    },
+    {
+      "id": "tandem",
+      "at": [5, 21],
+      "prop": "crate",
+      "name": "Kiste neben den Tandems",
+      "text": "Eine Kiste mit Einzelteilen. Von Fahrrädern, größtenteils.",
+      "loot": {"muni_naegel": 14, "pflaster": 2, "boeller": 1},
+      "lock": {"skill": "locks", "min": 55, "text": "Ein Zahlenschloss mit drei Meinungen."}
+    },
+    {
+      "id": "anlage",
+      "at": [32, 17],
+      "prop": "server",
+      "name": "Die Zusammenlegeanlage",
+      "text": "Vier Meter hoch, drei Eingänge, ein Ausgang.",
+      "dialog": "anlage"
+    }
+  ],
+  "units": [
+    {"id": "wg0", "type": "wg", "at": [37, 8], "facing": 1, "if": ["!zl_frei"]},
+    {"id": "kern0", "type": "frau_kern", "at": [37, 4], "facing": 1, "if": ["zl_frei"]},
+    {
+      "id": "zl1",
+      "type": "zusammengelegt",
+      "at": [18, 7],
+      "facing": 1,
+      "side": "hostile",
+      "group": "block2",
+      "if": ["!zl_frei"]
+    },
+    {
+      "id": "zl2",
+      "type": "zusammengelegt",
+      "at": [34, 20],
+      "facing": 4,
+      "side": "hostile",
+      "group": "keller",
+      "if": ["!zl_frei"]
+    },
+    {
+      "id": "zl3",
+      "type": "zusammengelegt",
+      "at": [8, 18],
+      "facing": 1,
+      "side": "hostile",
+      "group": "rad",
+      "if": ["!zl_frei", "level:6"]
+    },
+    {"id": "frei0", "type": "mieter", "at": [17, 7], "facing": 1, "if": ["zl_frei"]},
+    {"id": "frei1", "type": "mieterin", "at": [19, 6], "facing": 2, "if": ["zl_frei"]},
+    {"id": "frei2", "type": "mieter", "at": [12, 13], "facing": 3, "if": ["zl_frei"]},
+    {"id": "frei3", "type": "mieterin", "at": [26, 29], "facing": 4, "if": ["zl_frei"]},
+    {"id": "frei4", "type": "mieter", "at": [33, 20], "facing": 1, "if": ["zl_frei"]},
+    {"id": "frei5", "type": "mieterin", "at": [18, 27], "facing": 2, "if": ["zl_frei"]}
+  ],
+  "rows": [
+    "..............................................",
+    "..WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW....",
+    "..Wkk.......Wkkk......W......kk.W.nnn....W....",
+    "..W.......B.W.........W.B.......W.......BW....",
+    "..W.........W.........W.........W........W....",
+    "..W.........W....tts..W.........W........W....",
+    "..W..tts....W.........W.B.......W..stts..W....",
+    "..W.........W.........W.........W........W....",
+    "..W.........W.......B.W.........W........W....",
+    "..W.........W.........W.........W........W....",
+    "..WWWWW.WWWWWWWWW.WWWWWWWWW.WWWWWWWW.WWWWW....",
+    "..W......................................W....",
+    "..W.......u..............................W....",
+    "..W...........................u..........W....",
+    "..W......................................W....",
+    "..WWWWWW.WWWWWWWWWW..WWWWWWWWW.WWWWWWWWWWW....",
+    "..W............W.......W.nn...........nn.W....",
+    "..W.kk.......B.W.......W.................W....",
+    "..W............W.......W.................W....",
+    "..W............W.......W.................W....",
+    "..W......ccb...W.......W.................W....",
+    "..W............W.......W.................W....",
+    "..W............W.......W.cb.............cW....",
+    "..WWWWWWWWWWWWWW.......WWWWWWWWWWWWWWWWWWW....",
+    "..............................................",
+    "..............................................",
+    "..............................................",
+    "........aa..........u.........................",
+    "............L...................L.............",
+    "....................................u.........",
+    "............................ww................",
+    ".....T........................................",
+    "...............w........................T.....",
+    ".......................T......................",
+    "..............................................",
+    ".............................................."
+  ]
+}

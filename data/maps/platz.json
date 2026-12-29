@@ -250,6 +250,14 @@
       "name": "Großer Blumenkübel",
       "text": "Die Geranien sind vertrocknet, aber die Erde ist locker. Hier hat jemand gegraben, und zwar eilig.",
       "loot": {"pfandbon": 55, "dienstpistole": 1, "muni_klammern": 24, "wundspray": 2}
+    },
+    {
+      "id": "baustelle",
+      "at": [39, 7],
+      "prop": "barrel",
+      "name": "Nächtliche Baustelle",
+      "text": "Ein Haufen aus Quadern, Gerüst und Knochen, nach Größe sortiert.",
+      "dialog": "baustelle"
     }
   ],
   "units": [
@@ -264,7 +272,34 @@
     {"id": "doktor0", "type": "doktor", "at": [43, 34]},
     {"id": "rau0", "type": "rau", "at": [32, 50]},
     {"id": "zwerger0", "type": "zwerger", "at": [58, 13]},
-    {"id": "gary0", "type": "gary", "at": [46, 28], "facing": 1, "if": ["gary_frei", "!gary_frau"]}
+    {"id": "gary0", "type": "gary", "at": [46, 28], "facing": 1, "if": ["gary_frei", "!gary_frau"]},
+    {
+      "id": "bauer0",
+      "type": "muensterbauer",
+      "at": [41, 10],
+      "facing": 3,
+      "side": "hostile",
+      "group": "bauhuette",
+      "if": ["night", "level:6"]
+    },
+    {
+      "id": "lehrling0",
+      "type": "eingemauert",
+      "at": [44, 11],
+      "facing": 3,
+      "side": "hostile",
+      "group": "bauhuette",
+      "if": ["night", "level:6", "!muensterbauer_tot"]
+    },
+    {
+      "id": "lehrling1",
+      "type": "eingemauert",
+      "at": [39, 12],
+      "facing": 3,
+      "side": "hostile",
+      "group": "bauhuette",
+      "if": ["night", "level:6", "!muensterbauer_tot"]
+    }
   ],
   "rows": [
     "222222444444GGGGGGGGGGGGGGGGGGGGGGGGGGw..1111111111155555555555 ",

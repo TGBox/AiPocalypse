@@ -8,6 +8,16 @@
     "text": "Ein Mann liegt nicht auf dem Boden, aber er steht so da, als wäre das nur Zufall. „Frieder Häge. Ich bin seit Dienstag tot.“",
     "do": ["flag:frieder_kennt"],
     "options": [
+      {
+        "text": "Dich verbaut keiner mehr.",
+        "if": ["muensterbauer_tot|bauer_ruht", "!bauer_erzaehlt"],
+        "to": "frei"
+      },
+      {
+        "text": "Du siehst aus, als hättest du schlecht geschlafen.",
+        "if": ["!quest:bauer:active", "!quest:bauer:done", "!muensterbauer_tot", "!bauer_ruht"],
+        "to": "mass"
+      },
       {"text": "Du stehst.", "to": "stehst"},
       {"text": "Wie ist das passiert?", "to": "passiert"},
       {"text": "Mein Beileid.", "to": "beileid"}
@@ -47,11 +57,33 @@
   },
   "lebt": {
     "text": "„Ich bin jetzt halbtags tot“, sagt Frieder. „Vormittags. Man glaubt gar nicht, was man alles nicht muss.“",
-    "options": [{"text": "Genieß es."}]
+    "options": [
+      {
+        "text": "Dich verbaut keiner mehr.",
+        "if": ["muensterbauer_tot|bauer_ruht", "!bauer_erzaehlt"],
+        "to": "frei"
+      },
+      {
+        "text": "Du siehst aus, als hättest du schlecht geschlafen.",
+        "if": ["!quest:bauer:active", "!quest:bauer:done", "!muensterbauer_tot", "!bauer_ruht"],
+        "to": "mass"
+      },
+      {"text": "Genieß es."}
+    ]
   },
   "wieder": {
     "text": "„Immer noch tot. Es wird aber besser.“",
     "options": [
+      {
+        "text": "Dich verbaut keiner mehr.",
+        "if": ["muensterbauer_tot|bauer_ruht", "!bauer_erzaehlt"],
+        "to": "frei"
+      },
+      {
+        "text": "Du siehst aus, als hättest du schlecht geschlafen.",
+        "if": ["!quest:bauer:active", "!quest:bauer:done", "!muensterbauer_tot", "!bauer_ruht"],
+        "to": "mass"
+      },
       {
         "text": "Ich fühle dir mal den Puls.",
         "skill": "medicine",
@@ -69,5 +101,26 @@
       {"text": "Das war mein eigener Daumen. Noch einmal.", "to": "puls"},
       {"text": "Mein Beileid."}
     ]
+  },
+  "mass": {
+    "text": "„Nachts kommt einer und misst mich aus“, flüstert er. „So groß wie die Sparkasse. Ich stelle mich tot, das kann ich ja. Gestern hat er gesagt: ‚Passt. Oben links.‘“ Er schluckt. „Ich bin gern tot. Aber nicht als Wasserspeier.“",
+    "options": [{"text": "Wo finde ich ihn?", "to": "wo"}, {"text": "Du hättest eine schöne Aussicht."}]
+  },
+  "wo": {
+    "text": "„Seine Baustelle ist rechts vor dem Portal. Bei Tag steht da nur ein Haufen. Bei Nacht steht der Haufen auf.“ Er senkt die Stimme. „Geh nicht allein. Und wenn einer umfällt, lass ihn nicht neben ihm liegen. Den mauert er sich ein.“",
+    "do": ["quest:bauer:active"],
+    "options": [{"text": "Danke für den Tipp."}]
+  },
+  "frei": {
+    "text": "Frieder sieht zum Münster hoch und dann lange auf seine Hände. „Dann bleibe ich also am Stück“, sagt er. „Ich hatte mich schon ein bisschen gefreut. Hundertsechzig Meter! Meine Frau hätte hochschauen müssen.“ Er kramt in der Jacke. „Das war für mein Begräbnis. Trink etwas davon.“",
+    "do": [
+      "flag:bauer_erzaehlt",
+      "quest:bauer:done",
+      "item:pfandbon:110",
+      "item:most:1",
+      "karma:2",
+      "xp:150"
+    ],
+    "options": [{"text": "Auf dein Wohl, Frieder."}]
   }
 }

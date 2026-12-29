@@ -45,7 +45,9 @@
       "stadion": "Zwanzigtausend Plätze und nur neunzehn Leute. Endlich ein Stadion, in dem ich es aushalte.",
       "uni": "Drei Gehirne auf einem Tisch, und sie streiten sich trotzdem, wer oben sitzt.",
       "festung": "Meterdicke Mauern, ein Schloss und keiner klopft. Hier bleibe ich, wenn du mich nervst.",
-      "hoehle": "Kein Strom, keine Briefe, kein Dach. Die haben es begriffen. Bis auf das Dach."
+      "hoehle": "Kein Strom, keine Briefe, kein Dach. Die haben es begriffen. Bis auf das Dach.",
+      "weststadt": "Drei in einem Körper. Bei uns auf der Burg wären das drei Portionen gewesen.",
+      "ersatzteillager": "Mein Mann hat auch immer gelacht. Dann hab ich nachgesehen."
     },
     "warn": "Ich sag’s einmal: So geh ich nicht mehr lang mit.",
     "leave": "Ich geh zurück an mein Tor. Da weiß ich wenigstens, vor wem ich zusperre.",
@@ -63,7 +65,12 @@
       {"on": "karma-", "bond": 0, "line": "*nickt*"},
       {"on": "death", "bond": 0, "line": "*nickt langsamer*"}
     ],
-    "places": {"blautal": "*nickt dem Wasser zu*", "hq": "*nickt den Vorständen zu. Einer nickt zurück.*"},
+    "places": {
+      "blautal": "*nickt dem Wasser zu*",
+      "hq": "*nickt den Vorständen zu. Einer nickt zurück.*",
+      "weststadt": "*nickt. Dreimal.*",
+      "ersatzteillager": "*nickt dem Herz zu. Das Herz nickt zurück.*"
+    },
     "warn": "*nickt*",
     "leave": "*nickt*",
     "close": "*nickt begeistert*",
@@ -129,7 +136,9 @@
       "stadion": "Siebenundsiebzig Jahre rennen und kein Tor. Meine Ehe war kürzer und genauso.",
       "uni": "Studiert und in Essig eingelegt. Bei uns hieß das Gurke.",
       "festung": "Sieben Generationen auf einen Kerl gewartet, der nicht kommt. Kenne ich.",
-      "hoehle": "In Felle gewickelt und stolz darauf. Ich habe Bischöfe gekannt, die waren schlechter angezogen."
+      "hoehle": "In Felle gewickelt und stolz darauf. Ich habe Bischöfe gekannt, die waren schlechter angezogen.",
+      "weststadt": "Ich war fünfzig Jahre verheiratet. Das hier ist auch nicht viel anders.",
+      "ersatzteillager": "Ich könnte eine neue Hüfte brauchen. Aber eine, die nicht wegläuft."
     },
     "warn": "Kind, ich bin zu alt, um mich zu ärgern. Also ärger mich nicht.",
     "leave": "Ich hab schon mal einen stehen lassen. Das geht ganz leicht. Man dreht sich nur nicht um.",
@@ -188,7 +197,9 @@
       "stadion": "Hier hat nie einer Zeit zum Sterben. Ich wurde vom Platz gestellt.",
       "uni": "Der Junge auf der Treppe steht seit siebenundsiebzig Jahren auf meiner Liste. Unter „kommt gleich“.",
       "festung": "Hier unten hat jemand gewartet, dass ich komme. Und ich habe mich nicht getraut.",
-      "hoehle": "Hier war ich nie. Ich wusste nicht, dass hier jemand ist. Es tut mir leid, dass ich froh darüber bin."
+      "hoehle": "Hier war ich nie. Ich wusste nicht, dass hier jemand ist. Es tut mir leid, dass ich froh darüber bin.",
+      "weststadt": "Drei Namen, ein Puls. Dafür gab es bei uns nie eine Spalte.",
+      "ersatzteillager": "Bei uns hieß das Lager ‚Hoffnung‘. Ich habe nie gefragt."
     },
     "warn": "Ich habe schon einmal gekündigt. Es war gar nicht so schwer.",
     "leave": "Hiermit kündige ich. Erneut. Man bekommt Übung.",
@@ -234,7 +245,9 @@
       "donautal": "Hier hat sie gerufen.",
       "hq": "Buchstabe L. Geh du. Bitte.",
       "stollen": "Eng, dunkel, nass. Endlich ein schöner Ort.",
-      "wiblingen": "Dreißig Leute, die nicht aufhören zu reden. Ich geh gleich in die Gruft."
+      "wiblingen": "Dreißig Leute, die nicht aufhören zu reden. Ich geh gleich in die Gruft.",
+      "weststadt": "Drei Prozessoren, ein Gehäuse. Und keine Kühlung.",
+      "ersatzteillager": "Ersatzteile, die selbst nach dem Gerät suchen. Das ist gutes Design."
     },
     "warn": "Mir wird hier oben die Luft knapp. Es liegt nicht an der Luft.",
     "leave": "Ich geh wieder runter. Da ist es wenigstens ehrlich kalt.",
@@ -319,7 +332,9 @@
       "stadion": "Bitte dehnt euch vorher. Und nehmt die Säge aus dem Sanitätskasten.",
       "uni": "In der Anatomie winkt jemand. Es ist nur eine Hand. Ich habe zurückgewinkt.",
       "festung": "Ich höre einen Atem mit neun Metern Länge. Das ist kein medizinischer Begriff, aber bitte leise.",
-      "hoehle": "Sie haben mich begrüßt und einen Stein nach mir geworfen. Ich werte das als neutral."
+      "hoehle": "Sie haben mich begrüßt und einen Stein nach mir geworfen. Ich werte das als neutral.",
+      "weststadt": "Guten Tag! Ich lege jetzt drei Akten an. Oder eine dicke.",
+      "ersatzteillager": "Ich sehe hier zweihundert Patienten ohne Beschwerden. Das ist kein gutes Zeichen!"
     },
     "warn": "Ich mache mir Sorgen. Nicht um mich. Setzen Sie sich bitte einmal kurz hin.",
     "leave": "Ich glaube, ich helfe Ihnen gerade nicht. Ich warte in Neu-Ulm, bis Sie wieder Sie sind. Der Termin bleibt offen.",
@@ -373,7 +388,9 @@
       "stadion": "In Florida wäre hier wenigstens Werbung dazwischen.",
       "uni": "Die haben Rechner aus Gehirn. Lokal, ohne Netz. Ehrlich, das ist sauberer als mein Setup.",
       "festung": "Kein Netz, keine Fenster, keiner stört. Bester Serverraum der Stadt.",
-      "hoehle": "Steinzeitleute. Und einer spielt heimlich Snake. Ich hör das doch am Pling."
+      "hoehle": "Steinzeitleute. Und einer spielt heimlich Snake. Ich hör das doch am Pling.",
+      "weststadt": "Three people, one shirt. In Florida heißt das Studentenwohnheim.",
+      "ersatzteillager": "Dude, die Lunge hat mir zugewinkt."
     },
     "warn": "Ich bin aus Florida, ich halte viel aus. Aber du gibst dir gerade Mühe.",
     "leave": "Ich gehe zurück. Ich habe schon einmal siebenundsiebzig Jahre gewartet, ich kann das.",

@@ -24,6 +24,7 @@ const GRAB_DISTANCE: float = 6.0
 const TURN_DRAG: float = 110.0
 const FOLLOW_ATTEMPTS: int = 3
 const EARSHOT: int = 12
+const CRY_CHANCE: float = 0.10
 const TALK_PAUSE: float = 3.0
 const RUMOR_CHANCE: float = 0.4
 ## A rest this long mends broken bones. People are practical about it.
@@ -79,6 +80,9 @@ var _steps: int = 0
 var _cells: int = 0
 ## The weather that has been announced last.
 var _weather: String = ""
+var _was_dark: bool = false
+## Bodies that something walks around in, by what they are now.
+var _hosts: Dictionary = {}
 var _talk: Dictionary = {}
 var _talk_pause: float = 0.0
 var _told: Array[Dictionary] = []
@@ -176,6 +180,8 @@ func enter_map(map_id: String, cell: Vector2i) -> void:
 	map = HexMap.new(map_id, _plan_of(map_id))
 	state.cell = cell
 	units.clear()
+	_hosts.clear()
+	_was_dark = Atmosphere.is_dark(state.minutes)
 	_talk = {}
 	_restore_objects()
 	hero = state.make_hero_unit()
@@ -229,18 +235,22 @@ func _restore_objects() -> void:
 
 
 ## Things and people of a "live" map come and go as soon as their conditions change.
-func _catch_up() -> void:
+## Everywhere else only those who keep to the night do, when it falls and when it ends.
+func _catch_up(only_night: bool = false) -> void:
 	var saved: Dictionary = state.map_state()
+	var skips: Callable = func(data: Dictionary) -> bool: return only_night and not (data.get("if", []) as Array).any(func(condition: String) -> bool: return condition.ends_with("night"))
 	for object: Dictionary in map.objects.duplicate():
-		if not state.check_all(object.get("if", [])):
+		if not skips.call(object) and not state.check_all(object.get("if", [])):
 			map.remove_object(object)
 			view.remove_prop(HexMap.to_cell(object["at"]))
 	for raw: Dictionary in Content.map(map.id)["objects"]:
 		var present: bool = map.objects.any(func(object: Dictionary) -> bool: return object["id"] == raw["id"])
-		if not present and not raw["id"] in saved["gone"] and state.check_all(raw.get("if", [])):
+		if not present and not skips.call(raw) and not raw["id"] in saved["gone"] and state.check_all(raw.get("if", [])):
 			map.place_object(raw.duplicate(true))
 			view.show_object(map.objects.back())
 	for spec: Dictionary in map.def.get("units", []):
+		if skips.call(spec):
+			continue
 		var there: Array[Unit] = units.filter(func(unit: Unit) -> bool: return unit.id == str(spec["id"]) and unit.side != Unit.Team.PARTY)
 		if there.is_empty():
 			_appear(spec["id"])
@@ -279,9 +289,9 @@ func _spawn(spec: Dictionary) -> void:
 	unit.is_spared = Fate.is_protected(state, type)
 	Rules.toughen(unit, state.difficulty)
 	_soften(unit, spec)
-	if (saved["dead"] as Dictionary).has(unit.id):
+	if (saved["dead"] as Dictionary).has(unit.id) or spec.get("dead", false):
 		unit.hp = 0
-		unit.cell = HexMap.to_cell(saved["dead"][unit.id])
+		unit.cell = HexMap.to_cell((saved["dead"] as Dictionary).get(unit.id, spec["at"]))
 	units.append(unit)
 
 
@@ -592,6 +602,10 @@ func _refresh_sky() -> void:
 	view.set_ambience(state.minutes, weather)
 	if mode == Mode.CITY:
 		return
+	var dark: bool = Atmosphere.is_dark(state.minutes)
+	if dark != _was_dark and battle == null:
+		_was_dark = dark
+		_catch_up(true)
 	var tune: String = str(map.def.get("music", "stadt"))
 	if battle != null:
 		tune = "kampf"
@@ -759,6 +773,8 @@ func _show_cursor(cell: Vector2i) -> void:
 
 
 func _condition(unit: Unit) -> String:
+	if Monster.heads_left(unit) > 1:
+		return Language.t("noch %d Köpfe") % Monster.heads_left(unit)
 	var share: float = float(unit.hp) / unit.max_hp
 	if share >= 0.99:
 		return Language.t("unverletzt")
@@ -780,9 +796,12 @@ func _keep_busy() -> void:
 	if _talk.is_empty() and _rng.randf() < 0.12:
 		_start_talk()
 	for unit: Unit in units:
-		if not unit.alive() or unit.is_hero or unit.side == Unit.Team.HOSTILE:
+		if not unit.alive() or unit.is_hero:
 			continue
 		var distance: int = HexGrid.distance(unit.cell, hero.cell)
+		if unit.side == Unit.Team.HOSTILE:
+			_call_out(unit, distance)
+			continue
 		if not unit.barks.is_empty() and distance < EARSHOT and _rng.randf() < 0.035 and not unit in _talk.values():
 			floats.add(unit, _remark(unit))
 		if unit.side == Unit.Team.PARTY:
@@ -792,6 +811,13 @@ func _keep_busy() -> void:
 			var goal: Vector2i = unit.cell + HexGrid.DIRECTIONS[_rng.randi_range(0, 5)]
 			if HexGrid.distance(goal, unit.home) <= 4 and not map.blocked(goal) and not goal in occupied() and map.object_at(goal).is_empty():
 				_glide(unit, goal, WALK_TIME * 1.4)
+
+
+## Some creatures wait for company and are heard long before they are seen.
+func _call_out(unit: Unit, distance: int) -> void:
+	var cries: Array = Content.unit(unit.type).get("cries", [])
+	if not cries.is_empty() and distance < EARSHOT * 2 and _rng.randf() < CRY_CHANCE:
+		floats.add(unit, str(cries[_rng.randi_range(0, cries.size() - 1)]))
 
 
 ## Something from the person's own life, or gossip about what the hero has done.
@@ -851,6 +877,7 @@ func _look_for_trouble() -> bool:
 		if unit.side != Unit.Team.HOSTILE or not unit.alive():
 			continue
 		var reach: int = Rules.spot_distance(unit.perception, sneaking, state.skill("sneak"), Atmosphere.sight_loss(state) if map.is_outside() else 0)
+		reach = mini(reach, int(unit.nature.get("wakes", reach)))
 		if HexGrid.distance(unit.cell, hero.cell) <= reach and map.sees(unit.cell, hero.cell):
 			spotted = unit
 			break
@@ -1845,6 +1872,7 @@ func start_battle(group: String, first: Unit) -> void:
 	_alarmed.clear()
 	battle = Battle.new(map, hero, fighting, watching)
 	battle.difficulty = state.difficulty
+	battle.fallen = units.filter(func(unit: Unit) -> bool: return not unit.alive())
 	_apply_sky_to_battle()
 	battle.start(first if first != null else hero)
 	PerfProbe.mark("Kampf", "beginnt, %d Gegner" % battle.enemies_of(hero).size())
@@ -2052,8 +2080,13 @@ func _next_turn() -> void:
 ## Bleeding and getting up happen between the turns.
 func _show_events() -> void:
 	var words: Dictionary = Content.load_file("wounds")
-	for event: Dictionary in battle.events:
+	var events: Array[Dictionary] = battle.events.duplicate()
+	battle.events.clear()
+	for event: Dictionary in events:
 		var unit: Unit = event["unit"]
+		if (_texts["monster"] as Dictionary).has(event["kind"]):
+			_show_habit(unit, event["kind"], event["amount"])
+			continue
 		if event["kind"] == "lightning":
 			_show_lightning(unit, event["amount"])
 			continue
@@ -2066,7 +2099,91 @@ func _show_events() -> void:
 		view.add_stain(unit, 6)
 		if not unit.alive():
 			_kill(unit, unit if unit.side == Unit.Team.PARTY else hero, false)
-	battle.events.clear()
+
+
+## Something only a monster does, in the words of data/texts.json.
+func _show_habit(unit: Unit, kind: String, amount: int) -> void:
+	var lines: Array = _texts["monster"][kind]
+	say(str(lines[_rng.randi_range(0, lines.size() - 1)]).format({"t": unit.name, "n": amount}), UiKit.RED if unit.side == Unit.Team.PARTY else UiKit.AMBER)
+	match kind:
+		"head":
+			AudioManager.play("snap")
+			view.add_stain(unit, 10)
+			view.shake(2.0)
+		"shed":
+			AudioManager.play("scrap")
+			view.add_impact(unit, 14)
+			view.shake(6.0)
+		"pulled":
+			AudioManager.play("swing")
+			_slide(unit)
+		"under":
+			AudioManager.play("splash")
+		"notices":
+			_kill(unit, unit if unit.side == Unit.Team.PARTY else hero, false)
+
+
+## Moved by somebody else, without lifting a foot.
+func _slide(unit: Unit) -> void:
+	var unit_view: UnitView = view.view_of(unit)
+	if unit_view == null:
+		return
+	var tween: Tween = unit_view.create_tween()
+	tween.tween_property(unit_view, "ground", Vector2(unit.cell), 0.18)
+	if unit.is_hero:
+		tween.tween_callback(view.reveal_around.bind(unit))
+
+
+func _dive(unit: Unit) -> void:
+	unit.is_under = true
+	AudioManager.play("splash", -4.0)
+	refresh()
+	await _pause(0.3)
+
+
+## The guest disappears in the body, and the body gets up.
+func _nest(unit: Unit, body: Unit) -> void:
+	var host: Unit = Monster.nest(battle, unit, body)
+	Rules.toughen(host, state.difficulty)
+	units.erase(unit)
+	view.remove_unit(unit)
+	state.map_state()["gone"].append(unit.id)
+	view.view_of(body).visible = false
+	_hosts[host] = body
+	units.append(host)
+	view.add_unit(host)
+	view.view_of(host).fallen = 1.0
+	AudioManager.play("growl")
+	_show_habit(host, "nest", 0)
+	refresh()
+	await _pause(0.6)
+
+
+## The guest is dead. The body may lie down again, with everything in its pockets.
+func _leave_host(host: Unit) -> void:
+	var body: Unit = _hosts[host]
+	_hosts.erase(host)
+	body.cell = host.cell
+	var body_view: UnitView = view.view_of(body)
+	body_view.ground = Vector2(host.cell)
+	body_view.torn = true
+	body_view.visible = true
+	units.erase(host)
+	view.remove_unit(host)
+	if (state.map_state()["dead"] as Dictionary).has(body.id):
+		state.map_state()["dead"][body.id] = [host.cell.x, host.cell.y]
+
+
+func _build_in(unit: Unit, body: Unit) -> void:
+	unit.face(body.cell)
+	view.view_of(unit).strike = 1.0
+	AudioManager.play("scrap")
+	var gained: int = Monster.build(unit, body)
+	view.view_of(body).torn = true
+	floats.add(unit, "+%d" % gained, UiKit.GREEN, 1.3)
+	say(str((_texts["monster"]["build"] as Array).pick_random()).format({"t": unit.name, "b": body.name}), UiKit.RED)
+	refresh()
+	await _pause(0.5)
 
 
 func _show_lightning(unit: Unit, damage: int) -> void:
@@ -2098,6 +2215,14 @@ func _computer_turn(unit: Unit) -> void:
 				await _glide(unit, target, FIGHT_STEP_TIME)
 			"attack":
 				await _strike(unit, next["target"], next["part"], next["burst"])
+			"dive":
+				await _dive(unit)
+				return
+			"nest":
+				await _nest(unit, next["body"])
+				return
+			"build":
+				await _build_in(unit, next["body"])
 			"reload":
 				battle.reload(unit, 99)
 				say(Language.t("%s lädt nach.") % unit.name)
@@ -2143,6 +2268,9 @@ func _strike(attacker: Unit, target: Unit, part: String, burst: bool) -> void:
 		if result["critical"] or damage > 14:
 			view.shake(3.0)
 	_report(attacker, target, result, burst)
+	var manners: Array = Content.unit(attacker.type).get("manners", [])
+	if not manners.is_empty() and hits > 0 and attacker.side == Unit.Team.HOSTILE:
+		floats.add(attacker, str(manners[_rng.randi_range(0, manners.size() - 1)]))
 	if _is_companion(target) and target.alive() and not target in _alarmed and target.hp < target.max_hp * Company.WOUNDED_SHARE:
 		_alarmed.append(target)
 		floats.add(target, str(Company.data(target.type)["wounded"]), UiKit.RED)
@@ -2150,6 +2278,7 @@ func _strike(attacker: Unit, target: Unit, part: String, burst: bool) -> void:
 			say(Language.t("%s ist schwer verletzt und kann sterben! Rechtsklick zum Verarzten.") % target.name, UiKit.RED)
 	if not target.alive():
 		_kill(target, attacker, result["critical"] or int(result["damage"]) >= TEARING_DAMAGE)
+	_show_events()
 	refresh()
 	await _pause(0.28)
 
@@ -2203,6 +2332,10 @@ func _kill(unit: Unit, killer: Unit, brutal: bool) -> void:
 	say(_pick_line(key).format({"t": unit.name}), UiKit.AMBER)
 	if unit.explodes > 0 and battle != null:
 		_blow_up(unit, killer)
+	if _hosts.has(unit):
+		state.count_kill(unit.type)
+		_leave_host(unit)
+		return
 	if unit.is_guest:
 		return
 	if unit.side == Unit.Team.PARTY:
@@ -2216,6 +2349,9 @@ func _kill(unit: Unit, killer: Unit, brutal: bool) -> void:
 			say(Language.t("%s ist tot. %s wartet vergeblich.") % [unit.name, home], UiKit.RED)
 		_hear_opinions("death")
 	else:
+		if map.is_water(unit.cell): # Whoever dies in the river is washed ashore, with everything inside.
+			unit.cell = map.free_cell_near(unit.cell, occupied())
+			_slide(unit)
 		state.map_state()["dead"][unit.id] = [unit.cell.x, unit.cell.y]
 		_leave_wares(unit)
 		if killer.side == Unit.Team.PARTY:

@@ -10,7 +10,7 @@ const Join = FigureModel.Join
 const KINDS: Array[String] = [
 	"vacuum", "drone", "pigeon", "guard", "walker", "sweeper", "desk", "clerk", "kiosk", "delegate", "dog", "sparrow",
 	"boar", "mower", "diver", "nymph", "mortar", "android", "webbi", "penguin", "croc", "silverfish",
-	"olm", "brain", "dough",
+	"olm", "brain", "dough", "merged", "catfish", "organ", "builder",
 ]
 const UPRIGHT: Basis = Basis(Vector3(1, 0, 0), Vector3(0, 0, 1), Vector3(0, -1, 0))
 const DARK: Color = Color(0.20, 0.21, 0.23)
@@ -74,6 +74,7 @@ func _add(kind: String) -> void:
 		"olm": _add_olm()
 		"brain": _add_brain()
 		"dough": _add_dough()
+		"merged", "catfish", "organ", "builder": MonsterModel.add_to(_m, _look, _pose, _angry)
 
 
 # --- Shared parts -------------------------------------------------------------

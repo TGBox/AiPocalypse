@@ -1,18 +1,25 @@
 class_name TraitPicture
 extends Control
 
-## Small moving picture for every quirk a hero can start with, painted in a space of 240 by 130.
+## Small moving picture for every quirk a hero can start with. The origin is at the middle of
+## the lower edge, everything is measured in a space of 240 by 130.
 
+const Finish = FigureModel.Finish
+const Join = FigureModel.Join
 const SPACE: Vector2 = Vector2(240, 130)
-const SKIN: Color = Color(0.85, 0.66, 0.51)
-const BLOOD: Color = Color(0.52, 0.07, 0.05)
+const SKIN: Color = ScenePainter.SKIN
+const BLOOD: Color = ScenePainter.BLOOD
 const BONE: Color = Color(0.90, 0.87, 0.76)
-const WOOD: Color = Color(0.48, 0.32, 0.18)
-const STEEL: Color = Color(0.68, 0.71, 0.74)
-const INK: Color = Color(0.08, 0.07, 0.07)
+const WOOD: Color = ScenePainter.WOOD
+const STEEL: Color = ScenePainter.STEEL
+const INK: Color = ScenePainter.INK
+const LINEN: Color = Color(0.86, 0.82, 0.70)
+const HIDE: Color = Color(0.50, 0.51, 0.53)
+const GOLD: Color = Color(0.82, 0.62, 0.22)
 
 var quirk: String = ""
 
+var _painter: ScenePainter = ScenePainter.new()
 var _time: float = 0.0
 
 
@@ -31,352 +38,474 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
-	draw_rect(Rect2(Vector2.ZERO, size), _sky())
-	var zoom: float = maxf(size.x / SPACE.x, size.y / SPACE.y)
-	draw_set_transform((size - SPACE * zoom) / 2.0, 0.0, Vector2(zoom, zoom))
-	match quirk:
-		"kehrwoche": _draw_broom()
-		"bruddler": _draw_grumbler()
-		"vereinsmeier": _draw_doctor()
-		"flink": _draw_hurry()
-		"kaltmamsell": _draw_hide()
-		"abitur": _draw_studies()
-		"gluecklos": _draw_lucky()
-		"drastisch": _draw_mess()
-		"vorbelastet": _draw_burglar()
-	draw_set_transform(Vector2.ZERO)
+	draw_rect(Rect2(Vector2.ZERO, size), Color(0.10, 0.10, 0.09))
+	_painter.time = _time
+	_painter.begin_wide(self, size, clampf(snappedf(get_viewport().get_screen_transform().get_scale().x, 0.25), 1.0, 2.0), SPACE)
+	paint(quirk, _painter)
+	_painter.finish()
 	for y: int in range(0, int(size.y), 3):
-		draw_line(Vector2(0, y), Vector2(size.x, y), Color(0, 0, 0, 0.16), 1.0)
+		draw_line(Vector2(0, y), Vector2(size.x, y), Color(0, 0, 0, 0.13), 1.0)
 	draw_rect(Rect2(Vector2.ZERO, size), Color(0, 0, 0, 0.6), false, 2.0)
 
 
-func _sky() -> Color:
-	return {
-		"kehrwoche": Color(0.30, 0.27, 0.22), "bruddler": Color(0.34, 0.20, 0.14), "vereinsmeier": Color(0.17, 0.30, 0.29), "flink": Color(0.55, 0.36, 0.17),
-		"kaltmamsell": Color(0.24, 0.26, 0.33), "abitur": Color(0.19, 0.25, 0.22), "gluecklos": Color(0.60, 0.48, 0.26), "drastisch": Color(0.25, 0.05, 0.06),
-		"vorbelastet": Color(0.10, 0.13, 0.22),
-	}.get(quirk, Color(0.2, 0.2, 0.2))
-
-
-func _shape(points: Array, color: Color) -> void:
-	var out: PackedVector2Array = PackedVector2Array()
-	for i: int in range(0, points.size(), 2):
-		out.append(Vector2(float(points[i]), float(points[i + 1])))
-	draw_colored_polygon(out, color)
-
-
-func _oval(center: Vector2, radius: Vector2, color: Color) -> void:
-	var out: PackedVector2Array = PackedVector2Array()
-	for i: int in 20:
-		out.append(center + Vector2.from_angle(TAU * i / 20.0) * radius)
-	draw_colored_polygon(out, color)
-
-
-func _limb(points: Array, width: float, color: Color) -> void:
-	var out: PackedVector2Array = PackedVector2Array()
-	for i: int in range(0, points.size(), 2):
-		out.append(Vector2(float(points[i]), float(points[i + 1])))
-	draw_polyline(out, color, width)
-	draw_circle(out[0], width / 2.0, color)
-	draw_circle(out[out.size() - 1], width / 2.0, color)
+static func paint(id: String, p: ScenePainter) -> void:
+	match id:
+		"kehrwoche": _broom(p)
+		"bruddler": _grumbler(p)
+		"vereinsmeier": _doctor(p)
+		"flink": _hurry(p)
+		"kaltmamsell": _hide(p)
+		"abitur": _studies(p)
+		"gluecklos": _lucky(p)
+		"drastisch": _mess(p)
+		"vorbelastet": _burglar(p)
 
 
 ## A stairwell, a clean strip through something red, and what the broom has collected.
-func _draw_broom() -> void:
-	for i: int in 4:
-		draw_rect(Rect2(150 + i * 24, 78 - i * 20, 120, 20), Color(0.40, 0.36, 0.30).darkened(i * 0.06))
-		draw_line(Vector2(150 + i * 24, 78 - i * 20), Vector2(240, 78 - i * 20), Color(0.55, 0.50, 0.41), 2.0)
-	draw_rect(Rect2(0, 98, 240, 32), Color(0.44, 0.40, 0.33))
-	_oval(Vector2(92, 113), Vector2(76, 13), BLOOD)
-	var push: float = sin(_time * 1.8) * 16.0
-	_shape([20, 104, 112 + push, 104, 116 + push, 122, 20, 122], Color(0.58, 0.53, 0.44))
+static func _broom(p: ScenePainter) -> void:
+	var push: float = 14.0 * p.sway(1.8)
+	p.stage("treppenhaus", func(s: StageModel) -> void:
+		s.box(-124, -136, 248, 104, -40, 6, Color(0.50, 0.46, 0.36), Finish.PLASTER)
+		s.box(-124, -76, 248, 44, -39, 6, Color(0.30, 0.38, 0.32), Finish.TILES, 0.2)
+		s.slab(0, -14, -16, Vector3(124, 22, 2), Color(0.46, 0.42, 0.35), Finish.TILES, 0.2, Vector3(-0.5, 0, 0))
+		for i: int in 5:
+			s.box(38 + i * 20, -44 - i * 18, 100, 19, -8 - i * 5, 22, Color(0.56, 0.52, 0.44), Finish.ROCK, 1.0)
+			s.rod(46 + i * 20, -46 - i * 18, 46 + i * 20, -84 - i * 18, -4 - i * 5, 1.2, STEEL.darkened(0.4))
+		s.rod(42, -82, 130, -161, -4, 2.4, WOOD, Finish.WOOD, 2.4, -24)
+		s.box(-22, -120, 44, 26, -37, 3, LINEN, Finish.CLOTH, 0.4))
+	p.words(Language.t("Kehrwoche"), 0, -104, 9, INK, 40)
+	p.stage("lache", func(s: StageModel) -> void:
+		s.ball(-24, -16, 0, Vector3(80, 12, 2), BLOOD, Finish.WET)
+		s.melt(3.0)
+		s.ball(44, -12, 0, Vector3(22, 6, 2), BLOOD, Finish.WET)
+		s.ball(-80, -8, 0, Vector3(24, 5, 2), BLOOD, Finish.WET))
+	p.worn([-104, -25, -10 + push, -26, -4 + push, -7, -108, -6], Color(0.66, 0.61, 0.50))
 	for i: int in 3:
-		draw_line(Vector2(24, 108 + i * 5), Vector2(108 + push, 108 + i * 5), Color(0.66, 0.61, 0.51), 1.0)
-	var head: Vector2 = Vector2(118 + push, 110)
-	draw_line(head, head + Vector2(-54, -92), WOOD.darkened(0.4), 7.0)
-	draw_line(head, head + Vector2(-54, -92), WOOD.lightened(0.15), 4.0)
-	_limb([head.x - 62, 20, head.x - 40, 44], 9.0, SKIN)
-	_limb([head.x - 50, 0, head.x - 28, 64], 9.0, SKIN.darkened(0.1))
-	_shape([head.x - 13, 106, head.x + 11, 100, head.x + 22, 123, head.x - 8, 125], Color(0.76, 0.62, 0.28))
-	for i: int in 5:
-		draw_line(head + Vector2(-9 + i * 5, -4 - i), head + Vector2(-6 + i * 6, 14), Color(0.52, 0.40, 0.16), 1.5)
-	_oval(Vector2(162 + push * 0.6, 117), Vector2(22, 9), Color(0.26, 0.21, 0.17))
-	_limb([160 + push * 0.6, 114, 164 + push * 0.6, 98], 5.0, BONE)
-	for i: int in 4:
-		draw_line(Vector2(164 + push * 0.6, 98), Vector2(157 + i * 5 + push * 0.6, 88 + absi(i - 1) * 2), BONE, 2.5)
-	draw_circle(Vector2(176 + push * 0.6, 111), 7, BONE)
-	draw_circle(Vector2(174 + push * 0.6, 110), 1.8, INK)
-	draw_circle(Vector2(179 + push * 0.6, 110), 1.8, INK)
-	for i: int in 5:
-		draw_circle(Vector2(140 + i * 9 + push * 0.6, 98 - fmod(_time * 14.0 + i * 11.0, 26.0)), 2.0, Color(0.75, 0.70, 0.60, 0.35))
+		p.line(-100, -21 + i * 5, -12 + push, -21 + i * 5, Color(0.86, 0.82, 0.70, 0.6), 0.8)
+	p.shadow(38 + push * 0.6, -8, 34, 7)
+	p.piece("kehricht", func(s: StageModel) -> void:
+		s.ball(0, 0, 0, Vector3(27, 13, 12), Color(0.30, 0.25, 0.20), Finish.ROCK)
+		for i: int in 12:
+			s.ball(-24 + i * 4.3, 6 - 13 * sin(i * 0.27), 8 + i % 3, Vector3(4, 3, 3), Color(0.36, 0.31, 0.25).darkened(0.1 * (i % 3)), Finish.ROCK)
+		for i: int in 3:
+			s.rod(-20 + i * 9, -6, -26 + i * 11, -17 + i * 3, 4, 1.5, BONE, Finish.SHELL), 40 + push * 0.6, -14, Vector3(32, 22, 14))
+	p.skull({}, 54 + push * 0.6, -16, 1.35, -0.4, 0.3)
+	p.thing("hand", 34 + push * 0.6, -20, 1.0, -0.2, -PI / 2.0 + 0.1 * p.sway(3.0), BONE)
+	p.piece("besen", func(s: StageModel) -> void:
+		s.rod(-62, -108, 0, 0, 0, 2.6, WOOD.lightened(0.12), Finish.WOOD)
+		s.slab(1, 1, 0, Vector3(15, 4, 6), WOOD, Finish.WOOD, 1.6, Vector3(0, 0, 0.18))
+		for i: int in 15:
+			s.rod(-13 + i * 2, 4 - i * 0.35, -17 + i * 2.8, 20 - i * 0.3, 1 + i % 3 * 2 - 2, 1.5, Color(0.78, 0.62, 0.27).darkened(0.14 * (i % 3)), Finish.HAIR, 1.0)
+		for i: int in 2: # Whoever sweeps has rolled up the sleeves.
+			var x: float = -24.0 - i * 19.0
+			var y: float = -42.0 - i * 33.0
+			s.rod(x - 40, y - 12 - i * 10, x - 8, y - 1, 6, 6.4 + i * 0.4, SKIN, Finish.SKIN, 4.6)
+			s.melt(2.0)
+			s.ball(x - 1, y, 5, Vector3(6, 5.4, 5), SKIN, Finish.SKIN)
+			for k: int in 4:
+				s.rod(x - 2 + k * 1.5, y - 5 + k * 2.8, x + 4 + k * 1.3, y - 4 + k * 2.8, 5, 1.7, SKIN, Finish.SKIN)
+			s.fresh()
+			s.rod(x - 62, y - 22 - i * 14, x - 32, y - 10 - i * 8, 6, 9.4, Color(0.42, 0.30, 0.44), Finish.CLOTH, 8.0), -3 + push, -24, Vector3(112, 118, 26))
+	for i: int in 6:
+		p.glow(20 + i * 8 + push * 0.6, -30 - fmod(p.time * 14.0 + i * 11.0, 30.0), 6, Color(0.75, 0.70, 0.60, 0.35))
 
 
 ## A face like a rainy Monday, a raised finger and a speech balloon full of complaints.
-func _draw_grumbler() -> void:
-	var nod: float = sin(_time * 5.0) * 1.5
-	_shape([10, 130, 24, 100, 104, 100, 120, 130], Color(0.34, 0.38, 0.30))
-	_oval(Vector2(64, 72 + nod), Vector2(36, 42), SKIN)
-	_oval(Vector2(64, 82 + nod), Vector2(9, 12), SKIN.darkened(0.12))
-	_shape([26, 52 + nod, 34, 28 + nod, 64, 20 + nod, 94, 28 + nod, 102, 52 + nod, 84, 42 + nod, 44, 42 + nod], Color(0.24, 0.26, 0.22))
-	for side: float in [-1.0, 1.0]:
-		_oval(Vector2(64 + side * 15, 66 + nod), Vector2(7, 4), Color(0.93, 0.90, 0.82))
-		draw_circle(Vector2(64 + side * 15 + 2, 67 + nod), 2.5, INK)
-		draw_line(Vector2(64 + side * 4, 62 + nod), Vector2(64 + side * 26, 53 + nod), Color(0.52, 0.49, 0.45), 6.0)
-		_limb([64 + side * 3, 92 + nod, 64 + side * 18, 95 + nod, 64 + side * 27, 104 + nod], 7.0, Color(0.58, 0.55, 0.50))
-	draw_arc(Vector2(64, 115 + nod), 10, PI * 1.2, PI * 1.8, 8, Color(0.30, 0.10, 0.08), 3.0)
-	_limb([112, 130, 118, 104, 122, 84 + nod * 3.0], 9.0, SKIN)
-	_oval(Vector2(117, 108), Vector2(11, 9), SKIN.darkened(0.06))
-	_shape([132, 14, 230, 10, 234, 74, 160, 78, 134, 92, 142, 74, 128, 70], Color(0.93, 0.90, 0.80))
-	var shown: int = int(fmod(_time * 1.6, 5.0)) + 1
-	for i: int in mini(shown, 4):
-		var from: Vector2 = Vector2(140, 24 + i * 13)
-		var line: PackedVector2Array = PackedVector2Array()
+static func _grumbler(p: ScenePainter) -> void:
+	p.stage("stammtisch", func(s: StageModel) -> void:
+		s.box(-124, -136, 248, 140, -40, 6, Color(0.36, 0.23, 0.15), Finish.BOARDS, 0.6)
+		s.box(-124, -48, 248, 5, -36, 6, WOOD, Finish.WOOD)
+		for i: int in 3: # Antlers of whoever contradicted him
+			s.box(-112 + i * 27, -126, 16, 14, -35, 3, WOOD.lightened(0.1), Finish.WOOD, 3)
+			for side: float in [-1.0, 1.0]:
+				s.rod(-104 + i * 27 + 2 * side, -120, -104 + i * 27 + 8 * side, -131, -31, 1.2, BONE, Finish.SHELL, 0.7))
+	var look: Dictionary = {"kind": "person", "skin": "#d3a080", "hair": "#8c877c", "face": "square", "brows": "thick", "eyes": "narrow", "mouth": "grim", "nose": "broad", "beard": "handlebar", "wear": "suspenders", "coat": "#55603f", "hatkind": "cap", "hat": "#4a4a38", "build": 1.2}
+	p.piece("sprechblase", func(s: StageModel) -> void:
+		s.box(-50, -34, 100, 66, 0, 5, Color(0.92, 0.89, 0.80), Finish.PLASTER, 5)
+		s.melt(1.0)
+		s.rod(-40, 18, -60, 42, -3, 7, Color(0.92, 0.89, 0.80), Finish.PLASTER, 0.6), 66, -84, Vector3(64, 38, 46))
+	for i: int in mini(int(fmod(p.time * 1.6, 5.0)) + 1, 4):
+		var points: Array = []
 		for j: int in 13:
-			line.append(from + Vector2(j * 6.4, sin(j * 2.1 + i) * 3.6))
-		draw_polyline(line, Color(0.42, 0.10, 0.08), 2.0)
-	draw_string(UiKit.head_font(), Vector2(190, 68), "!!", HORIZONTAL_ALIGNMENT_LEFT, -1, 30, Color(0.72, 0.12, 0.08))
+			points.append_array([22 + j * 6.0, -106 + i * 13 + sin(j * 2.1 + i) * 3.4])
+		p.path(points, Color(0.42, 0.10, 0.08), 1.8)
+	p.words("!!", 104, -58, 22, Color(0.72, 0.12, 0.08), 30)
+	var wag: float = snappedf(p.sway(5.0), 0.5)
+	p.person(look, -56, 78 + 0.8 * p.sway(5.0), 4.1, 0.18, 0.0, {"mouth": absf(p.sway(5.0)), "reach": [null, Vector3(12.5 + wag * 0.7, 31.0 + wag * 0.8, 8.0)], "finger": true})
 
 
 ## Operating lamp, a saw, a patient who has changed his mind, and a doubtful diploma.
-func _draw_doctor() -> void:
-	_shape([120, 10, 186, 10, 224, 130, 82, 130], Color(1.0, 0.97, 0.75, 0.13))
-	_oval(Vector2(153, 9), Vector2(36, 9), Color(0.62, 0.66, 0.64))
-	_oval(Vector2(153, 12), Vector2(26, 5), Color(1.0, 0.96, 0.72))
-	draw_rect(Rect2(20, 12, 52, 38), WOOD)
-	draw_rect(Rect2(24, 16, 44, 30), Color(0.92, 0.88, 0.74))
-	draw_string(UiKit.head_font(), Vector2(30, 35), "DR.", HORIZONTAL_ALIGNMENT_LEFT, -1, 19, INK)
-	draw_line(Vector2(28, 40), Vector2(56, 40), Color(0.55, 0.12, 0.10), 2.0)
-	draw_circle(Vector2(61, 40), 4, Color(0.72, 0.14, 0.10))
-	draw_rect(Rect2(96, 108, 140, 8), Color(0.48, 0.52, 0.52))
-	_shape([98, 108, 112, 92, 150, 86, 196, 90, 214, 108], Color(0.80, 0.86, 0.82))
-	_oval(Vector2(160, 92), Vector2(13, 6), BLOOD)
-	_oval(Vector2(222, 100), Vector2(12, 11), SKIN.lerp(Color(0.6, 0.7, 0.6), 0.3))
-	for x: float in [217.0, 226.0]:
-		draw_circle(Vector2(x, 97), 3.4, Color.WHITE)
-		draw_circle(Vector2(x - 1, 97), 1.4, INK)
-	_oval(Vector2(220, 106), Vector2(4, 3), INK)
-	for i: int in 2:
-		_oval(Vector2(100, 98 - i * 3), Vector2(5, 8), SKIN)
-	draw_line(Vector2(97, 100), Vector2(86, 114), Color(0.85, 0.80, 0.60), 1.5)
-	draw_rect(Rect2(76, 112, 16, 10), Color(0.92, 0.86, 0.62))
-	var saw: float = sin(_time * 6.0) * 9.0
-	_shape([50, 130, 60, 76, 74, 66, 98, 66, 112, 78, 116, 130], Color(0.86, 0.88, 0.85))
-	draw_circle(Vector2(86, 48), 20, SKIN)
-	_shape([67, 50, 105, 50, 102, 66, 86, 71, 70, 66], Color(0.56, 0.76, 0.74))
-	_shape([65, 42, 70, 26, 102, 26, 107, 42], Color(0.56, 0.76, 0.74).darkened(0.15))
-	draw_circle(Vector2(86, 32), 7, STEEL)
-	draw_circle(Vector2(86, 32), 4, Color(1.0, 0.95, 0.70))
-	for x: float in [79.0, 94.0]:
-		draw_circle(Vector2(x, 46), 2.4, INK)
-	_limb([104, 80, 126, 94, 138 + saw, 80], 9.0, Color(0.86, 0.88, 0.85))
-	draw_circle(Vector2(140 + saw, 79), 5, SKIN)
-	_shape([140 + saw, 74, 186 + saw, 84, 184 + saw, 91, 142 + saw, 84], STEEL)
-	for i: int in 8:
-		_shape([146 + saw + i * 5, 85 + i, 151 + saw + i * 5, 86 + i, 147 + saw + i * 5, 90 + i], STEEL.darkened(0.2))
+static func _doctor(p: ScenePainter) -> void:
+	p.stage("op", func(s: StageModel) -> void:
+		s.box(-124, -136, 248, 140, -44, 6, Color(0.30, 0.44, 0.42), Finish.TILES, 0.2)
+		s.box(-108, -122, 54, 40, -39, 4, WOOD, Finish.WOOD, 1.2)
+		s.box(-104, -118, 46, 32, -37.6, 3, LINEN, Finish.CLOTH, 0.3)
+		s.plate(-64, -92, -36, 4, 1.4, Color(0.66, 0.10, 0.08), Finish.GLASS)
+		s.rod(42, -140, 42, -122, -20, 3, STEEL)
+		s.drum(42, -124, -20, 36, 9, STEEL.lightened(0.15), Finish.METAL, 4)
+		for i: int in 5:
+			s.ball(18 + i * 12, -113, -12 + 5 * sin(i * 0.8), Vector3(5, 3, 5), Color(1.0, 0.96, 0.76), Finish.GLOW)
+		s.box(-10, -30, 134, 7, 0, 34, STEEL, Finish.METAL, 1.6)
+		for x: float in [0.0, 106.0]:
+			s.rod(x, -24, x, 4, -8, 3, STEEL.darkened(0.3))
+		s.ball(34, -38, -10, Vector3(42, 16, 13), Color(0.82, 0.88, 0.84), Finish.CLOTH)
+		s.melt(6.0)
+		s.ball(-2, -34, -10, Vector3(14, 9, 12), Color(0.82, 0.88, 0.84), Finish.CLOTH)
+		s.ball(70, -38, -10, Vector3(18, 13, 14), Color(0.82, 0.88, 0.84), Finish.CLOTH)
+		s.stain()
+		s.ball(40, -50, 2, Vector3(17, 9, 9), BLOOD, Finish.WET)
+		s.ball(28, -36, 4, Vector3(4, 14, 6), BLOOD, Finish.WET)
+		s.fresh()
+		for i: int in 2: # Bare feet, one with a label
+			s.ball(-15, -39 + i * 2, -14 + i * 10, Vector3(5, 9, 4), SKIN.lerp(Color(0.6, 0.7, 0.6), 0.3), Finish.SKIN))
+	p.words(Language.t("Dr."), -84, -99, 14, INK, 40)
+	p.line(-100, -93, -70, -93, Color(0.55, 0.12, 0.10), 1.4)
+	p.sheet(-22, -20, 12, 9, 0.2, LINEN)
+	p.head({"skin": "#c9b496", "hair": "#4a3826", "eyes": "wide", "hairdo": "wild", "coat": "#c8d4cc"}, 82, -43, 1.75, -0.8, 1.35 + 0.06 * p.sway(9.0), {"mouth": 1.0})
+	_sheet_end(p, 70, -40)
+	p.glow(42, -70, 74, Color(1.0, 0.97, 0.75, 0.20))
+	var saw: float = snappedf(p.sway(6.0), 0.5) * 2.4
+	var hand: Vector3 = Vector3(11.0 + saw * cos(0.45), 29.5, 9.0 + saw * sin(0.45))
+	var grip: Vector2 = ScenePainter.spot(hand, -40, 28, 2.8, 0.45)
+	p.piece("saege", func(s: StageModel) -> void:
+		s.slab(35, 1, 0, Vector3(30, 7, 0.8), STEEL.lightened(0.15), Finish.METAL, 0.4, Vector3(0, 0, -0.08))
+		s.stain()
+		s.ball(42, 8, 0, Vector3(20, 5, 5), BLOOD, Finish.WET)
+		s.fresh()
+		for i: int in 13:
+			s.slab(9 + i * 4.4, 7 + i * 0.36, 0, Vector3(2, 2, 0.7), STEEL.lightened(0.1), Finish.METAL, 0.1, Vector3(0, 0, PI / 4.0))
+		s.box(-7, -7, 16, 15, 3, 6, WOOD, Finish.WOOD, 3), grip.x, grip.y, Vector3(68, 24, 24))
+	p.person({"kind": "person", "skin": "#d8a982", "wear": "labcoat", "coat": "#8fb8b0", "hatkind": "surgeon", "hat": "#6fa8a2", "mask": "surgeon", "gloves": "#b2d6d1", "eyes": "wide", "brows": "thick", "extra": "", "hair": "#4a3826"}, -40, 28, 2.8, 0.45, 0.0, {"reach": [Vector3(1.0, 26.5, 11.0), hand]})
 
 
 ## Too many legs for one person, breakfast in both hands.
-func _draw_hurry() -> void:
-	draw_rect(Rect2(0, 106, 240, 24), Color(0.30, 0.24, 0.18))
+static func _hurry(p: ScenePainter) -> void:
+	p.fade(-130, -20, Color(0.38, 0.24, 0.14), Color(0.78, 0.52, 0.24))
+	for i: int in 2: # The town cannot keep up.
+		p.piece("vorbei|%d" % i, func(s: StageModel) -> void:
+			for k: int in 6:
+				var x: float = -118.0 + k * 40.0
+				var high: float = 44.0 + 26.0 * Painter.noise(Vector2i(k + i * 6, 5))
+				s.box(x, -high, 37, high + 4, -20, 10, Color(0.42, 0.28, 0.18).lightened(0.08 * (k % 3)), Finish.PLASTER, 0.6)
+				s.slab(x + 18.5, -high, -24, Vector3(13, 13, 5), Color(0.40, 0.20, 0.13), Finish.TILES, 0.6, Vector3(0, 0, PI / 4.0))
+				for w: int in 4:
+					s.box(x + 7 + w % 2 * 14, -high + 14 + w / 2 * 18, 7, 10, -19, 3, Color(0.86, 0.58, 0.24) if (w + k) % 5 == 0 else Color(0.10, 0.07, 0.06), Finish.GLASS, 0.6), fposmod(-p.time * 90.0 + i * 240.0, 480.0) - 240.0, -20, Vector3(122, 104, 6), 1.0, 0.0, 0.0, false, Color(1, 1, 1, 0.8))
+	p.stage("gehsteig", func(s: StageModel) -> void:
+		s.slab(0, -9, -6, Vector3(124, 16, 2), Color(0.36, 0.31, 0.27), Finish.TILES, 0.4, Vector3(-0.5, 0, 0)))
 	for i: int in 9:
-		var y: float = 14.0 + i * 11.0
-		var x: float = fmod(300.0 - _time * 260.0 + i * 67.0, 300.0)
-		x = x + 300.0 if x < 0.0 else x
-		draw_line(Vector2(x - 60, y), Vector2(x, y), Color(1.0, 0.90, 0.66, 0.30), 2.0)
+		var x: float = fposmod(300.0 - p.time * 260.0 + i * 67.0, 300.0) - 120.0
+		p.line(x - 60, -116 + i * 11, x, -116 + i * 11, Color(1.0, 0.90, 0.66, 0.35), 1.6)
+	p.shadow(0, -7, 34, 6)
+	var look: Dictionary = {"kind": "person", "skin": "#d8a982", "hair": "#5a3420", "hairdo": "wild", "eyes": "wide", "coat": "#a8382a", "wear": "scarf", "scarf": "#d0a03a", "trousers": "#34445a", "hatkind": "none"}
+	var step: int = int(p.time * 14.0)
+	var arms: Array = [Vector3(-8.5, 35.0, -8.5), Vector3(1.8, 34.5, 10.5)]
+	var mug: Vector2 = ScenePainter.spot(arms[0], -12, -8, 1.75, 0.95, 0.14)
+	var bite: Vector2 = ScenePainter.spot(arms[1], -12, -8, 1.75, 0.95, 0.14)
+	for i: int in 4: # The same person, a moment ago
+		var phase: float = ((step - (3 - i) * 2) % 8) * TAU / 8.0
+		if i == 3:
+			p.piece("becher", func(s: StageModel) -> void:
+				s.drum(0, -7, 0, 7, 15, LINEN, Finish.SHELL, 1.6)
+				s.drum(0, -7.6, 0, 5.6, 1.4, Color(0.20, 0.11, 0.06), Finish.WET)
+				s.hoop(9, 0, 0, 4, 1.4, LINEN, Finish.SHELL), mug.x - 9, mug.y + 1, Vector3(16, 14, 12), 0.9, -0.4 + 0.2 * p.sway(9.0))
+			p.person(look, -12, -8, 1.75, 0.95, 0.14, {"walk": snappedf(fposmod(phase, TAU), 0.01), "mouth": 1.0, "reach": arms})
+		else:
+			p.model("eile|%.2f" % fposmod(phase, TAU), PersonModel.build.bind(look, "fist", {"walk": fposmod(phase, TAU), "reach": arms}), -12.0 - (3 - i) * 13.0, -8, 1.75, 0.95, 0.14, Vector2(26, 66), false, "eile", Color(1, 1, 1, 0.22 + 0.13 * i))
+	p.piece("wurstsemmel", func(s: StageModel) -> void:
+		s.ball(0, -4, 0, Vector3(15, 7, 9), Color(0.80, 0.54, 0.24), Finish.LEATHER)
+		s.ball(0, 5, 0, Vector3(14, 5, 9), Color(0.72, 0.46, 0.20), Finish.LEATHER)
+		s.box(-15, -1, 30, 4, 9, 18, Color(0.74, 0.28, 0.22), Finish.WET, 2)
+		for i: int in 5:
+			s.ball(-12 + i * 6, 2.6, 8, Vector3(4, 2, 3), Color(0.40, 0.58, 0.22), Finish.GRASS), bite.x + 2, bite.y - 5 + p.sway(14.0) * 0.6, Vector3(18, 14, 13), 0.62, -0.15)
 	for i: int in 6:
-		var turn: float = _time * 15.0 + i * TAU / 6.0
-		var foot: Vector2 = Vector2(118 + cos(turn) * 32.0, 100 + minf(0.0, sin(turn) * 22.0))
-		_limb([112, 74, (112 + foot.x) / 2.0 + 9, (74 + foot.y) / 2.0 - 4, foot.x, foot.y], 9.0, Color(0.23, 0.27, 0.34, 0.35 + 0.11 * i))
-		_oval(foot + Vector2(5, 2), Vector2(9, 4), Color(INK, 0.35 + 0.11 * i))
-	_shape([98, 78, 106, 38, 132, 34, 128, 78], Color(0.66, 0.22, 0.16))
-	_limb([110, 46, 84, 56, 66, 44], 8.0, Color(0.56, 0.18, 0.14))
-	_limb([128, 44, 150, 56, 160, 36], 8.0, Color(0.72, 0.26, 0.18))
-	_oval(Vector2(132, 22), Vector2(14, 16), SKIN)
-	_shape([118, 26, 106, 20, 115, 16, 102, 9, 117, 9, 113, 1, 127, 5, 135, 0, 147, 9, 130, 13], Color(0.35, 0.20, 0.12))
-	draw_circle(Vector2(138, 19), 4, Color.WHITE)
-	draw_circle(Vector2(139, 19), 1.6, INK)
-	_oval(Vector2(141, 29), Vector2(5, 4), INK)
-	_shape([146, 24, 170, 20, 176, 28, 170, 36, 148, 33], Color(0.80, 0.58, 0.28))
-	draw_line(Vector2(150, 29), Vector2(172, 28), Color(0.62, 0.20, 0.16), 3.0)
-	draw_rect(Rect2(54, 30, 15, 15), Color(0.90, 0.88, 0.80))
-	draw_arc(Vector2(54, 38), 5, PI * 0.5, PI * 1.5, 8, Color(0.90, 0.88, 0.80), 2.5)
-	for i: int in 5:
-		var fall: float = fmod(_time * 1.3 + i * 0.2, 1.0)
-		draw_circle(Vector2(58 - fall * 44.0, 30 - sin(fall * PI) * 15.0 + fall * 24.0), 2.5, Color(0.28, 0.16, 0.08))
-		draw_circle(Vector2(96 - fall * 70.0, 68 + fall * 38.0), 2.6, BLOOD)
+		var fall: float = fmod(p.time * 1.3 + i * 0.17, 1.0)
+		p.piece("kaffeetropfen", func(s: StageModel) -> void:
+			s.ball(0, 0, 0, Vector3(3, 2.6, 2.6), Color(0.28, 0.15, 0.07), Finish.WET), mug.x - 14 - fall * 48, mug.y - 8 - sin(fall * PI) * 16 + fall * 26, Vector3(4, 4, 4))
 
 
 ## Bullets fall off a grey chest. The handbag next to it shows where this is going.
-func _draw_hide() -> void:
-	var hide: Color = Color(0.52, 0.53, 0.55)
-	_shape([14, 130, 18, 68, 40, 46, 108, 46, 132, 68, 136, 130], hide)
-	_shape([14, 130, 18, 68, 40, 46, 52, 46, 44, 130], hide.darkened(0.2))
-	_oval(Vector2(74, 24), Vector2(21, 25), hide.lightened(0.06))
-	for side: float in [-1.0, 1.0]:
-		_oval(Vector2(74 + side * 24, 24), Vector2(8, 12), hide.darkened(0.1))
-		draw_circle(Vector2(74 + side * 8, 20), 2.6, INK)
-		draw_line(Vector2(74 + side * 3, 13), Vector2(74 + side * 14, 14), hide.darkened(0.5), 2.0)
-	draw_line(Vector2(66, 38), Vector2(82, 36), hide.darkened(0.55), 2.5)
-	for i: int in 15:
-		var from: Vector2 = Vector2(28 + Painter.noise(Vector2i(i, 61)) * 88.0, 58 + Painter.noise(Vector2i(i, 62)) * 66.0)
-		draw_polyline(PackedVector2Array([from, from + Vector2(7, 3), from + Vector2(12, -1), from + Vector2(18, 3)]), hide.darkened(0.32), 1.5)
+static func _hide(p: ScenePainter) -> void:
+	p.stage("schaufenster", func(s: StageModel) -> void:
+		s.box(-124, -136, 248, 140, -44, 6, Color(0.28, 0.30, 0.40), Finish.PLASTER)
+		s.box(30, -16, 100, 22, -4, 30, WOOD, Finish.WOOD, 1.6)
+		s.box(26, -20, 108, 5, 0, 36, WOOD.lightened(0.1), Finish.WOOD, 1.6)
+		s.box(34, -118, 92, 4, -36, 10, WOOD, Finish.WOOD)
+		for i: int in 3: # Purses made of the last ones
+			s.box(40 + i * 28, -134, 20, 16, -30, 6, HIDE.darkened(0.1 * i), Finish.LEATHER, 3)
+			s.ball(50 + i * 28, -128, -26, Vector3(1.6, 1.6, 1.6), GOLD, Finish.METAL))
+	p.stage("dickhaut", func(s: StageModel) -> void:
+		s.ball(-46, -2, 0, Vector3(54, 76, 26), HIDE, Finish.LEATHER)
+		s.melt(8.0)
+		for side: float in [-1.0, 1.0]:
+			s.rod(-46 + 40 * side, -62, -46 + 60 * side, 4, 2, 17, HIDE, Finish.LEATHER, 13)
+			s.ball(-46 + 19 * side, -48, 18, Vector3(22, 16, 10), HIDE, Finish.LEATHER)
+		s.ball(-46, -98, 4, Vector3(20, 23, 18), HIDE.lightened(0.05), Finish.LEATHER)
+		s.fresh()
+		for side: float in [-1.0, 1.0]:
+			s.ball(-46 + 23 * side, -99, 2, Vector3(9, 12, 3), HIDE.darkened(0.08), Finish.LEATHER, Vector3(0, 0.4 * side, 0))
+			s.ball(-46 + 8 * side, -101, 20, Vector3(3.6, 2.6, 2.4), Color(0.92, 0.90, 0.84), Finish.GLASS)
+			s.ball(-45.4 + 8 * side, -100.8, 22, Vector3(1.6, 1.9, 1.2), INK, Finish.GLASS)
+			s.rod(-46 + 3 * side, -106, -46 + 14 * side, -107, 20, 2.0, HIDE.darkened(0.25), Finish.LEATHER, 1.6)
+		s.ball(-46, -94, 23, Vector3(5.4, 7, 5), HIDE.lightened(0.02), Finish.LEATHER)
+		s.rod(-54, -84, -38, -85.6, 20, 1.2, HIDE.darkened(0.6), Finish.LEATHER)
+		for i: int in 34: # Folds and scars
+			var x: float = -84.0 + fmod(i * 31.7, 76.0)
+			var y: float = -66.0 + fmod(i * 17.3, 66.0)
+			var out: float = 26.0 * sqrt(maxf(0.05, 1.0 - pow((x + 46.0) / 56.0, 2.0) - pow((y + 2.0) / 78.0, 2.0)))
+			s.rod(x, y, x + 9, y + 3 * sin(i * 1.3), out + (6 if y < -40 else 1), 0.9, HIDE.darkened(0.30), Finish.LEATHER, 0.4)
+		for i: int in 4: # Some got stuck
+			s.ball(-70 + i * 17, -58 + i % 2 * 22, 29, Vector3(2.4, 2.4, 3), GOLD, Finish.METAL))
 	for i: int in 4:
-		var t: float = fmod(_time * 0.9 + i * 0.25, 1.0)
-		var at: Vector2 = Vector2(240, 60 + i * 13)
+		var t: float = fmod(p.time * 0.9 + i * 0.25, 1.0)
+		var at: Vector2 = Vector2(lerpf(130.0, 14.0, t / 0.45), -72 + i * 13)
 		if t < 0.45:
-			at.x = lerpf(240.0, 126.0, t / 0.45)
-			draw_line(at, at + Vector2(24, 0), Color(1.0, 0.85, 0.5, 0.4), 2.0)
+			p.line(at.x + 4, at.y, at.x + 34, at.y, Color(1.0, 0.85, 0.5, 0.45), 1.6)
 		else:
 			var fall: float = (t - 0.45) / 0.55
-			at = Vector2(126 + fall * 26.0, 60 + i * 13 - sin(fall * PI) * 14.0 + fall * (66.0 - i * 13.0))
-		_oval(at, Vector2(5, 3), Color(0.86, 0.66, 0.30))
-	_shape([170, 72, 224, 72, 232, 118, 162, 118], hide.darkened(0.08))
-	_shape([170, 72, 224, 72, 220, 90, 174, 90], hide.lightened(0.08))
-	draw_arc(Vector2(197, 73), 20, PI, TAU, 16, hide.darkened(0.35), 4.0)
-	draw_rect(Rect2(192, 86, 10, 8), Color(0.86, 0.70, 0.32))
-	for i: int in 3:
-		draw_polyline(PackedVector2Array([Vector2(172 + i * 18, 102), Vector2(178 + i * 18, 105), Vector2(184 + i * 18, 101)]), hide.darkened(0.35), 1.5)
-	draw_line(Vector2(212, 74), Vector2(212, 54), BONE, 1.5)
-	_shape([192, 32, 224, 32, 224, 54, 192, 54], Color(0.93, 0.88, 0.70))
-	draw_string(UiKit.head_font(), Vector2(195, 50), "49,-", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, INK)
+			at = Vector2(14 + fall * 24.0, -72 + i * 13 - sin(fall * PI) * 14.0 + fall * (68.0 - i * 13.0))
+		p.piece("geschoss", func(s: StageModel) -> void:
+			s.rod(2, 0, 7, 0, 0, 3, Color(0.78, 0.46, 0.27), Finish.METAL)
+			s.ball(0, 0, 0, Vector3(6, 3, 3), Color(0.78, 0.46, 0.27), Finish.METAL), at.x, at.y, Vector3(12, 8, 8), 1.0, 0.0 if t < 0.45 else t * 20.0)
+	p.piece("handtasche", func(s: StageModel) -> void:
+		for i: int in 8: # The handle
+			var a: float = PI + i * PI / 8.0
+			s.rod(cos(a) * 20, -20 + sin(a) * 26, cos(a + PI / 8.0) * 20, -20 + sin(a + PI / 8.0) * 26, 0, 2.6, HIDE.darkened(0.3), Finish.LEATHER)
+			s.melt(1.0)
+		s.fresh()
+		s.box(-32, -22, 64, 46, 8, 16, HIDE.darkened(0.04), Finish.LEATHER, 7)
+		s.box(-31, -23, 62, 22, 10, 18, HIDE.lightened(0.06), Finish.LEATHER, 6)
+		for i: int in 9:
+			s.rod(-24 + i * 6, 8 + i % 3 * 4, -18 + i * 6, 9 + i % 2 * 5, 8.4, 0.8, HIDE.darkened(0.35), Finish.LEATHER, 0.4)
+		for i: int in 14:
+			s.rod(-28 + i * 4.2, -3.6, -26 + i * 4.2, -3.6, 10.6, 0.5, LINEN, Finish.HAIR)
+		s.box(-6, -8, 12, 12, 13, 4, GOLD, Finish.METAL, 2)
+		s.ball(0, -1, 13, Vector3(1.6, 2.4, 1.4), INK, Finish.METAL)
+		for side: float in [-1.0, 1.0]:
+			s.hoop(20 * side, -21, 6, 3, 1.0, GOLD), 78, -43, Vector3(36, 52, 28))
+	p.place(Vector2(100, -66), 0.12 * p.sway(1.6))
+	p.line(0, 0, 0, 12, LINEN, 0.8)
+	p.sheet(0, 19, 27, 14, 0.0, LINEN)
+	p.words("49,-", 0, 23, 11, INK, 27)
+	p.place()
 
 
 ## Two terms of medicine. The practical part winks.
-func _draw_studies() -> void:
-	for i: int in 3:
-		draw_rect(Rect2(8, 10 + i * 26, 68, 4), WOOD)
-		for j: int in 6:
-			var tall: float = 14.0 + Painter.noise(Vector2i(i, j + 70)) * 7.0
-			draw_rect(Rect2(10 + j * 11, 10 + i * 26 - tall, 8, tall), [Color(0.55, 0.20, 0.16), Color(0.26, 0.36, 0.48), Color(0.58, 0.48, 0.24)][(i + j) % 3])
-	draw_rect(Rect2(70, 94, 170, 9), STEEL.darkened(0.2))
-	draw_rect(Rect2(92, 103, 7, 27), STEEL.darkened(0.4))
-	draw_rect(Rect2(208, 103, 7, 27), STEEL.darkened(0.4))
-	var pale: Color = Color(0.68, 0.76, 0.64)
-	_shape([122, 94, 130, 76, 176, 70, 240, 76, 240, 94], Color(0.86, 0.90, 0.88))
-	_oval(Vector2(104, 80), Vector2(20, 16), pale)
-	_shape([86, 74, 88, 64, 104, 61, 120, 66, 122, 74, 104, 69], Color(0.22, 0.20, 0.18))
-	draw_line(Vector2(92, 79), Vector2(101, 79), INK, 2.0)
-	var wink: bool = fmod(_time, 2.6) > 0.5
-	if wink:
-		_oval(Vector2(113, 79), Vector2(6, 5), Color.WHITE)
-		draw_circle(Vector2(114, 79), 2.4, INK)
-	else:
-		draw_line(Vector2(108, 79), Vector2(118, 79), INK, 2.0)
-	draw_arc(Vector2(104, 84), 7, 0.3, PI - 0.3, 8, Color(0.35, 0.14, 0.12), 2.0)
-	_limb([170, 76, 166, 50, 156, 40 + sin(_time * 4.0) * 4.0], 7.0, pale)
-	for i: int in 4:
-		draw_line(Vector2(156, 40 + sin(_time * 4.0) * 4.0), Vector2(148 + i * 5, 30 + sin(_time * 4.0) * 4.0), pale, 2.5)
-	var cap: Vector2 = Vector2(202, 46)
-	_shape([cap.x - 15, cap.y, cap.x + 15, cap.y, cap.x + 13, cap.y + 14, cap.x - 13, cap.y + 14], INK)
-	_shape([cap.x - 32, cap.y - 2, cap.x, cap.y - 14, cap.x + 32, cap.y - 2, cap.x, cap.y + 9], Color(0.16, 0.16, 0.19))
-	draw_polyline(PackedVector2Array([cap + Vector2(0, -3), cap + Vector2(26, 4), cap + Vector2(26, 18)]), Color(0.86, 0.68, 0.26), 2.0)
-	draw_polyline(PackedVector2Array([cap + Vector2(-7, -12), cap + Vector2(-2, -4), cap + Vector2(-9, 0), cap + Vector2(-3, 8)]), _sky().lightened(0.1), 3.0)
-	_shape([20, 118, 44, 112, 68, 118, 68, 130, 44, 124, 20, 130], BONE)
+static func _studies(p: ScenePainter) -> void:
+	p.stage("anatomie", func(s: StageModel) -> void:
+		s.box(-124, -136, 248, 140, -44, 6, Color(0.30, 0.38, 0.33), Finish.TILES, 0.2)
+		for i: int in 3:
+			s.box(-118, -112 + i * 27, 76, 4, -26, 14, WOOD, Finish.WOOD)
+			for j: int in 9:
+				var tall: float = 15.0 + Painter.noise(Vector2i(i, j + 70)) * 7.0
+				s.box(-116 + j * 8, -112 + i * 27 - tall, 7, tall, -28, 9, [Color(0.55, 0.20, 0.16), Color(0.24, 0.35, 0.50), Color(0.60, 0.48, 0.22), Color(0.26, 0.42, 0.28)][(i * 2 + j) % 4], Finish.LEATHER, 1.0, 0.12 if j == 7 else 0.0)
+				s.box(-115.6 + j * 8, -112 + i * 27 - tall * 0.75, 6, 1.6, -27.6, 1, GOLD, Finish.METAL, 0.2)
+		s.box(-54, -34, 180, 6, 0, 34, STEEL, Finish.METAL, 1.6)
+		for x: float in [-38.0, 86.0]:
+			s.rod(x, -30, x, 4, -6, 3, STEEL.darkened(0.3))
+		s.box(-110, -16, 56, 5, 6, 30, Color(0.44, 0.18, 0.14), Finish.LEATHER, 1)
+		for side: float in [-1.0, 1.0]:
+			s.slab(-82 + 13 * side, -19, 4, Vector3(14, 1.6, 12), LINEN, Finish.CLOTH, 0.6, Vector3(0.6, 0, 0.12 * side))
+		s.ball(38, -42, -12, Vector3(40, 14, 13), Color(0.84, 0.88, 0.85), Finish.CLOTH)
+		s.melt(7.0)
+		s.ball(80, -40, -12, Vector3(40, 11, 13), Color(0.84, 0.88, 0.85), Finish.CLOTH)
+		s.ball(118, -46, -12, Vector3(10, 14, 12), Color(0.84, 0.88, 0.85), Finish.CLOTH)
+		s.fresh()
+		for i: int in 9:
+			s.rod(6 + i * 12, -50 + i % 3 * 3, 10 + i * 12, -32, 0.6 + i % 2, 1.4, Color(0.78, 0.83, 0.80), Finish.CLOTH, 0.8))
+	p.head({"skin": "#a9b89a", "hair": "#2a2520", "hairdo": "slick", "mouth": "smile", "mark": "stitches", "coat": "#c8d4cc"}, -6, -43, 2.3, 0.8, -1.4, {"blink": fmod(p.time, 2.6) < 0.5})
+	_sheet_end(p, 8, -40)
+	p.thing("hand", 45, -66, 1.7, 0.0, -PI / 2.0 + 0.12 * p.sway(4.0), Color(0.66, 0.74, 0.62))
+	_sheet_end(p, 45, -39)
+	p.piece("doktorhut", func(s: StageModel) -> void:
+		var cloth: Color = Color(0.16, 0.16, 0.20)
+		s.drum(0, -2, 0, 15, 12, cloth, Finish.CLOTH, 2)
+		s.slab(0, -4, 0, Vector3(23, 1.6, 23), cloth.lightened(0.04), Finish.CLOTH, 0.6, Vector3(0.35, PI / 4.0, 0))
+		s.carve(0.2)
+		s.slab(-16, -12, 0, Vector3(1.6, 14, 14), cloth, Finish.CLOTH, 0.2, Vector3(0, 0, 0.5))
+		s.fresh()
+		s.ball(0, -7, 1, Vector3(2.4, 1.6, 2.4), GOLD, Finish.METAL)
+		s.rod(0, -6, 24, 0, 10, 0.9, GOLD, Finish.HAIR)
+		s.rod(24, 0, 24, 11, 10, 0.9, GOLD, Finish.HAIR)
+		s.rod(24, 11, 24, 21, 10, 1.6, GOLD, Finish.HAIR, 3), 84, -88 + 2 * p.sway(1.5), Vector3(36, 24, 26))
+
+
+## A fold of the sheet, so that whatever looks out from under it belongs to somebody.
+static func _sheet_end(p: ScenePainter, x: float, y: float) -> void:
+	p.piece("laken", func(s: StageModel) -> void:
+		s.ball(0, 0, 0, Vector3(12, 10, 11), Color(0.84, 0.88, 0.85), Finish.CLOTH)
+		s.melt(4.0)
+		for side: float in [-1.0, 1.0]:
+			s.ball(12 * side, 4, 0, Vector3(9, 7, 9), Color(0.84, 0.88, 0.85), Finish.CLOTH), x, y, Vector3(26, 14, 14))
 
 
 ## Everybody else on this picture is dead. The one who whistles has noticed nothing.
-func _draw_lucky() -> void:
-	draw_circle(Vector2(34, 32), 18, Color(1.0, 0.86, 0.42))
-	for i: int in 10:
-		var ray: Vector2 = Vector2.from_angle(TAU * i / 10.0 + _time * 0.3)
-		draw_line(Vector2(34, 32) + ray * 23.0, Vector2(34, 32) + ray * 31.0, Color(1.0, 0.86, 0.42), 3.0)
-	_shape([0, 96, 70, 88, 150, 92, 240, 86, 240, 130, 0, 130], Color(0.28, 0.36, 0.18))
-	for stone: Vector2 in [Vector2(20, 92), Vector2(56, 88), Vector2(204, 86)]:
-		draw_rect(Rect2(stone + Vector2(-10, -16), Vector2(20, 22)), Color(0.55, 0.55, 0.53))
-		draw_circle(stone + Vector2(0, -16), 10, Color(0.55, 0.55, 0.53))
-		draw_line(stone + Vector2(0, -20), stone + Vector2(0, -6), Color(0.32, 0.32, 0.31), 2.0)
-		draw_line(stone + Vector2(-5, -15), stone + Vector2(5, -15), Color(0.32, 0.32, 0.31), 2.0)
-	_oval(Vector2(178, 114), Vector2(30, 9), Color(0.14, 0.11, 0.08))
-	var step: float = sin(_time * 5.0)
-	_limb([112, 84, 112 + step * 8.0, 112], 6.0, Color(0.26, 0.28, 0.36))
-	_limb([112, 84, 112 - step * 8.0, 112], 6.0, Color(0.26, 0.28, 0.36))
-	_shape([103, 86, 105, 58, 121, 58, 122, 86], Color(0.76, 0.58, 0.22))
-	_limb([106, 63, 98, 82], 5.0, Color(0.66, 0.48, 0.18))
-	_oval(Vector2(114, 46), Vector2(11, 12), SKIN)
-	_shape([102, 42, 104, 33, 124, 33, 126, 42], Color(0.36, 0.20, 0.12))
-	draw_line(Vector2(115, 45), Vector2(119, 45), INK, 1.5)
-	draw_circle(Vector2(125, 51), 1.8, INK)
-	for i: int in 2:
-		var note: Vector2 = Vector2(134 + i * 13 + sin(_time * 2.0 + i) * 2.0, 40 - i * 9)
-		draw_circle(note, 3, INK)
-		draw_line(note + Vector2(2.5, 0), note + Vector2(2.5, -11), INK, 1.5)
-	var drop: float = fmod(_time * 0.7, 1.0)
-	var safe: Vector2 = Vector2(76, -34 + minf(1.0, drop * 1.6) * 122.0)
-	draw_rect(Rect2(safe, Vector2(24, 26)), STEEL.darkened(0.4))
-	draw_rect(Rect2(safe + Vector2(3, 3), Vector2(18, 20)), STEEL.darkened(0.2))
-	draw_circle(safe + Vector2(12, 13), 4, INK)
-	if drop > 0.62:
+static func _lucky(p: ScenePainter) -> void:
+	p.fade(-130, -40, Color(0.46, 0.44, 0.40), Color(0.88, 0.70, 0.38))
+	p.glow(-86, -98, 62, Color(1.0, 0.80, 0.36, 0.8))
+	p.piece("sonne", func(s: StageModel) -> void:
+		s.ball(0, 0, 0, Vector3(17, 17, 10), Color(1.0, 0.84, 0.36), Finish.GLOW)
+		for i: int in 12:
+			var ray: Vector2 = Vector2.from_angle(i * TAU / 12.0)
+			s.rod(ray.x * 21, ray.y * 21, ray.x * (28 + i % 2 * 4), ray.y * (28 + i % 2 * 4), 0, 2.2, Color(1.0, 0.80, 0.32), Finish.GLOW, 0.6), -86, -98, Vector3(34, 34, 34), 1.0, p.time * 0.2)
+	p.stage("friedhof", func(s: StageModel) -> void:
+		s.ball(-70, -20, -44, Vector3(90, 24, 16), Color(0.34, 0.36, 0.18), Finish.GRASS)
+		s.ball(70, -20, -48, Vector3(100, 32, 16), Color(0.30, 0.33, 0.17), Finish.GRASS)
+		s.slab(0, -14, -10, Vector3(126, 24, 3), Color(0.30, 0.37, 0.17), Finish.GRASS, 1.0, Vector3(-0.5, 0, 0))
 		for i: int in 5:
-			draw_circle(Vector2(68 + i * 10, 114 - (drop - 0.62) * 20.0), 5, Color(0.72, 0.64, 0.46, 1.0 - drop))
-	for i: int in 4:
-		draw_circle(Vector2(150, 104) + Vector2.from_angle(TAU * i / 4.0 + 0.8) * 4.0, 4, Color(0.42, 0.72, 0.30))
-	draw_line(Vector2(150, 104), Vector2(152, 114), Color(0.32, 0.55, 0.22), 2.0)
+			var x: float = [-104, -68, -30, 88, 112][i]
+			var tall: float = [30, 26, 22, 30, 24][i]
+			var stone: Color = Color(0.56, 0.56, 0.54).darkened(0.05 * (i % 3))
+			s.box(x - 10, -36 - tall + 10, 20, tall, -14, 5, stone, Finish.ROCK, 1.6, 0.06 * (i % 3 - 1))
+			s.melt(1.0)
+			s.plate(x, -36 - tall + 10, -16.5, 10, 2.5, stone, Finish.ROCK, 1.2)
+			s.fresh()
+			s.rod(x, -26 - tall - 5, x, -26 - tall + 10, -13, 1.2, stone.darkened(0.4), Finish.ROCK)
+			s.rod(x - 5, -26 - tall, x + 5, -26 - tall, -13, 1.2, stone.darkened(0.4), Finish.ROCK)
+			s.ball(x, -26, -10, Vector3(12, 3.4, 5), Color(0.30, 0.22, 0.14), Finish.ROCK)
+		s.ball(58, -14, 2, Vector3(33, 8, 3), Color(0.30, 0.21, 0.13), Finish.ROCK)
+		s.ball(58, -13, 4, Vector3(27, 5.6, 3), Color(0.05, 0.04, 0.03), Finish.ROCK)
+		for i: int in 26:
+			var x: float = -118.0 + fmod(i * 53.0, 236.0)
+			s.rod(x, -4 - i % 5 * 5, x + 2 - i % 3 * 2, -12 - i % 5 * 5, 4, 0.9, Color(0.42, 0.50, 0.22), Finish.GRASS, 0.2))
+	p.bones("lap", {"coat": "#4c5560", "trousers": "#38322c", "hat": ""}, 100, -12, 0.8, -0.4)
+	p.shadow(4, -9, 16, 5)
+	p.person({"kind": "person", "skin": "#d8a982", "hair": "#6b3f24", "coat": "#c29a3c", "wear": "suspenders", "hatkind": "baseball", "hat": "#8a3b2a", "mouth": "smile"}, 4, -8, 1.55, 0.75, 0.0, {"walk": snappedf(fmod(p.time * 5.0, TAU), TAU / 8.0), "blink": true})
+	for i: int in 2:
+		p.words("♪", 32 + i * 13 + 2 * p.sway(2.0, i), -90 - i * 10, 15, INK, 20, false)
+	var drop: float = fmod(p.time * 0.7, 1.0)
+	var fall: float = minf(1.0, drop * 1.6)
+	p.shadow(-36, -8, 18 * fall, 5 * fall)
+	p.piece("tresor", func(s: StageModel) -> void:
+		s.box(-15, -17, 30, 32, 6, 22, STEEL.darkened(0.35), Finish.METAL, 2)
+		s.box(-11, -13, 22, 24, 8, 4, STEEL.darkened(0.15), Finish.METAL, 1.4)
+		s.plate(-2, -1, 8, 5.4, 1.6, STEEL.lightened(0.1))
+		s.plate(-2, -1, 10, 2, 1.2, INK)
+		s.rod(5, -4, 5, 5, 9.4, 1.2, GOLD)
+		for i: int in 4:
+			s.ball(-9 + i % 2 * 18, -11 + i / 2 * 20, 8.4, Vector3(1.2, 1.2, 0.8), INK, Finish.METAL)
+		for x: float in [-11.0, 11.0]:
+			s.ball(x, 16, 2, Vector3(3, 2.4, 3), INK, Finish.METAL), -36, -176 + fall * 152.0, Vector3(20, 22, 22), 1.0, 0.0 if fall >= 1.0 else 0.25)
+	if drop > 0.62:
+		for i: int in 6:
+			p.glow(-60 + i * 10, -8 - (drop - 0.62) * 22.0, 15, Color(0.72, 0.64, 0.46, 1.0 - drop))
+	p.piece("kleeblatt", func(s: StageModel) -> void:
+		s.rod(0, 0, 2, 13, 0, 0.9, Color(0.32, 0.55, 0.22), Finish.GRASS)
+		for i: int in 4:
+			var way: Vector2 = Vector2.from_angle(TAU * i / 4.0 + 0.8)
+			for side: float in [-1.0, 1.0]:
+				var leaf: Vector2 = way * 5.6 + way.orthogonal() * 1.8 * side
+				s.ball(leaf.x, leaf.y, 1, Vector3(3.4, 3.4, 1.4), Color(0.38, 0.68, 0.26), Finish.GRASS), 28, -20, Vector3(11, 11, 15), 1.0, 0.1 * p.sway(1.4))
 
 
 ## Death as a stage play. The front rows were told to bring an umbrella.
-func _draw_mess() -> void:
-	_shape([60, 130, 96, 8, 144, 8, 180, 130], Color(1.0, 0.85, 0.65, 0.12))
-	draw_rect(Rect2(0, 104, 240, 26), Color(0.36, 0.22, 0.13))
-	_oval(Vector2(120, 112), Vector2(56, 8), BLOOD)
-	var beat: float = fmod(_time * 0.55, 1.0)
+static func _mess(p: ScenePainter) -> void:
+	p.stage("buehne", func(s: StageModel) -> void:
+		s.box(-124, -136, 248, 110, -50, 6, Color(0.24, 0.07, 0.07), Finish.CLOTH)
+		s.slab(0, -18, -20, Vector3(124, 20, 2), Color(0.42, 0.26, 0.15), Finish.BOARDS, 0.4, Vector3(-0.6, 0, 0))
+		s.box(-124, -8, 248, 14, 4, 8, WOOD.darkened(0.2), Finish.WOOD, 1.0)
+		s.ball(0, -18, -4, Vector3(58, 7, 4), BLOOD, Finish.WET)
+		s.melt(3.0)
+		s.ball(46, -13, -2, Vector3(20, 4, 4), BLOOD, Finish.WET)
+		s.rod(-26, -14, -26, 0, 5, 2.4, BLOOD, Finish.WET, 1.8)
+		s.rod(8, -12, 8, -3, 5, 2.4, BLOOD, Finish.WET, 1.8)
+		s.fresh()
+		for side: float in [-1.0, 1.0]:
+			for i: int in 7:
+				s.rod((120 - i * 7) * side, -134, (118 - i * 5.4) * side, -10, -10 - i % 2 * 5, 5.4, Color(0.62, 0.09, 0.09).darkened(0.12 * (i % 2)), Finish.CLOTH, 5)
+			s.rod(76 * side, -58, 122 * side, -52, -2, 2.4, GOLD, Finish.HAIR)
+		for i: int in 9:
+			s.ball(-112 + i * 28, -130, -4, Vector3(17, 16, 7), Color(0.68, 0.11, 0.10).darkened(0.06 * (i % 2)), Finish.CLOTH)
+			s.ball(-112 + i * 28, -113, -2, Vector3(2, 4, 2), GOLD, Finish.HAIR))
+	p.glow(0, -60, 86, Color(1.0, 0.85, 0.65, 0.25))
+	var beat: float = fmod(p.time * 0.55, 1.0)
 	var burst: float = sqrt(beat)
-	for i: int in 13:
-		var way: Vector2 = Vector2.from_angle(-PI * (0.06 + i * 0.073))
-		var reach: float = (46.0 + Painter.noise(Vector2i(i, 81)) * 52.0) * burst
-		var at: Vector2 = Vector2(120, 98) + way * reach + Vector2(0, beat * beat * 46.0)
-		var turn: Vector2 = Vector2.from_angle(beat * 9.0 + i)
-		match i % 5:
-			0:
-				draw_line(at - turn * 11.0, at + turn * 11.0, BONE, 4.5)
-				draw_circle(at - turn * 11.0, 4, BONE)
-				draw_circle(at + turn * 11.0, 4, BONE)
+	for i: int in 14:
+		var way: Vector2 = Vector2.from_angle(-PI * (0.06 + i * 0.068))
+		var at: Vector2 = Vector2(0, -32) + way * (46.0 + Painter.noise(Vector2i(i, 81)) * 52.0) * burst + Vector2(0, beat * beat * 46.0)
+		var turn: float = beat * 9.0 + i
+		match i % 7:
+			0, 3:
+				p.piece("knochen", func(s: StageModel) -> void:
+					s.rod(-10, 0, 10, 0, 0, 2.4, BONE, Finish.SHELL)
+					s.melt(1.0)
+					for k: int in 4:
+						s.ball(-11 + k % 2 * 22, -2.2 + k / 2 * 4.4, 0, Vector3(3.2, 3.0, 3), BONE, Finish.SHELL), at.x, at.y, Vector3(16, 16, 16), 1.0, turn)
 			1:
-				draw_line(at, at + turn * 15.0, SKIN, 7.0)
-				draw_circle(at + turn * 17.0, 5, SKIN.lightened(0.08))
-				draw_circle(at, 4, BLOOD.lightened(0.15))
-			2:
-				draw_circle(at, 6, Color.WHITE)
-				draw_circle(at + turn * 2.0, 2.6, INK)
+				p.thing("hand", at.x, at.y, 0.95, 0.0, turn, SKIN)
+			2, 5:
+				p.piece("augapfel", func(s: StageModel) -> void:
+					s.rod(0, 0, -12, 3, 0, 1.4, BLOOD.lightened(0.15), Finish.WET, 0.7)
+					s.ball(0, 0, 0, Vector3(6.4, 6.4, 6.4), Color(0.96, 0.94, 0.90), Finish.GLASS)
+					s.stain()
+					s.ball(3, 0, 5.6, Vector3(3.4, 3.4, 3), Color(0.25, 0.48, 0.66), Finish.GLASS)
+					s.ball(3.4, 0, 6.6, Vector3(1.6, 1.6, 2), INK, Finish.GLASS), at.x, at.y, Vector3(14, 14, 14), 1.0, turn)
+			4 when i == 4:
+				p.skull({}, at.x, at.y + 6, 1.0, 0.0, turn * 0.3)
 			_:
-				draw_circle(at, 5.0 - (i % 3), BLOOD.lightened(0.2))
-				draw_line(at, at - way * 13.0, Color(BLOOD.lightened(0.1), 0.6), 3.0)
-	for side: float in [-1.0, 1.0]:
-		for i: int in 3:
-			var x: float = 120.0 + side * (116.0 - i * 15.0)
-			_shape([x - 9, 0, x + 9, 0, x + 8 - side * 3.0, 112, x - 8 - side * 3.0, 112], Color(0.60, 0.09, 0.09).darkened(0.16 * i))
-	for i: int in 8:
-		draw_circle(Vector2(8 + i * 32, 4), 17, Color(0.68, 0.11, 0.10))
-	draw_line(Vector2(0, 2), Vector2(240, 2), Color(0.86, 0.68, 0.28), 5.0)
-	for i: int in 6:
-		draw_circle(Vector2(20 + i * 40, 132), 12, INK)
-	_shape([64, 120, 82, 104, 100, 104, 118, 120], Color(0.20, 0.26, 0.40))
-	draw_line(Vector2(91, 104), Vector2(91, 130), INK, 2.0)
+				p.piece("spritzer", func(s: StageModel) -> void:
+					s.ball(0, 0, 0, Vector3(4.6, 4.2, 4), BLOOD.lightened(0.12), Finish.WET)
+					s.melt(1.5)
+					s.rod(0, 0, -12, 0, 0, 2.6, BLOOD.lightened(0.12), Finish.WET, 0.6), at.x, at.y, Vector3(16, 16, 16), 1.0, way.angle())
+	p.stage("publikum", func(s: StageModel) -> void:
+		for i: int in 7:
+			var x: float = -108.0 + i * 36.0
+			if i == 2:
+				continue
+			s.ball(x, -10, 20, Vector3(8, 9, 8), [Color(0.24, 0.16, 0.10), Color(0.52, 0.48, 0.42), Color(0.12, 0.10, 0.09)][i % 3], Finish.HAIR)
+			s.ball(x, 6, 18, Vector3(17, 9, 9), Color(0.16, 0.16, 0.20), Finish.CLOTH)
+		for i: int in 6: # The umbrella of whoever has been here before
+			var a: float = PI + i * PI / 6.0
+			s.ball(-36 + cos(a + PI / 12.0) * 15, -8 + sin(a + PI / 12.0) * 5, 24, Vector3(9, 11, 9), Color(0.20, 0.28, 0.46).lightened(0.06 * (i % 2)), Finish.CLOTH)
+			s.melt(2.0)
+		s.fresh()
+		s.rod(-36, -20, -36, -27, 24, 1.0, STEEL)
+		s.ball(-44, -16, 32, Vector3(5, 3, 3), BLOOD, Finish.WET))
 
 
 ## A coffin at night. Somebody works on the lock from outside, somebody else helps from inside.
-func _draw_burglar() -> void:
-	draw_circle(Vector2(202, 26), 15, Color(0.93, 0.90, 0.74))
-	draw_circle(Vector2(196, 22), 13, Color(0.10, 0.13, 0.22))
-	draw_rect(Rect2(0, 108, 240, 22), Color(0.13, 0.17, 0.12))
-	_shape([92, 112, 80, 62, 100, 40, 212, 40, 226, 62, 214, 112], WOOD.darkened(0.25))
-	_shape([98, 106, 88, 64, 104, 47, 208, 47, 218, 64, 208, 106], WOOD)
-	for i: int in 3:
-		draw_line(Vector2(96, 60 + i * 15), Vector2(212, 60 + i * 15), WOOD.darkened(0.2), 1.5)
-	draw_line(Vector2(160, 51), Vector2(160, 80), WOOD.darkened(0.55), 5.0)
-	draw_line(Vector2(149, 60), Vector2(171, 60), WOOD.darkened(0.55), 5.0)
-	draw_rect(Rect2(92, 74, 22, 24), Color(0.68, 0.52, 0.24))
-	draw_circle(Vector2(103, 83), 4, INK)
-	_shape([101, 84, 105, 84, 107, 94, 99, 94], INK)
-	var work: float = sin(_time * 5.0)
-	var peek: float = clampf(sin(_time * 0.9) * 3.0, 0.0, 1.0)
-	for i: int in 4:
-		_limb([182 + i * 8, 48, 182 + i * 8, 48 - 13.0 * peek], 6.0, BONE)
-	_limb([20, 116, 34, 84, 58, 76], 22.0, INK)
-	draw_circle(Vector2(42, 56), 17, SKIN)
-	_shape([24, 52, 60, 52, 60, 62, 24, 62], INK)
-	_shape([23, 48, 28, 34, 54, 32, 61, 46], Color(0.22, 0.24, 0.30))
-	draw_circle(Vector2(49, 57), 3.4, Color.WHITE)
-	draw_circle(Vector2(50 + peek, 57 - peek * 1.5), 1.7, INK)
-	_limb([48, 82, 70, 92 + work, 84, 87 + work * 2.0], 9.0, Color(0.16, 0.17, 0.22))
-	draw_circle(Vector2(85, 87 + work * 2.0), 5.5, SKIN)
-	draw_line(Vector2(87, 86 + work * 2.0), Vector2(103, 86), STEEL, 2.5)
+static func _burglar(p: ScenePainter) -> void:
+	p.fade(-130, -18, Color(0.06, 0.08, 0.15), Color(0.17, 0.22, 0.34))
+	for i: int in 14:
+		p.oval(-116 + fmod(i * 67.0, 232.0), -126 + fmod(i * 23.0, 44.0), 0.7, 0.7, Color(1, 1, 0.9, 0.4 + 0.3 * p.sway(2.0, i)))
+	p.glow(86, -104, 46, Color(0.9, 0.9, 0.7, 0.4))
+	p.stage("nacht", func(s: StageModel) -> void:
+		s.ball(86, -104, -40, Vector3(15, 15, 6), Color(0.95, 0.92, 0.76), Finish.ROCK)
+		s.carve(0.5)
+		s.ball(78, -108, -34, Vector3(13, 13, 14), Color(0.95, 0.92, 0.76), Finish.ROCK)
+		s.fresh()
+		s.slab(0, -10, -10, Vector3(126, 18, 3), Color(0.17, 0.23, 0.15), Finish.GRASS, 1.0, Vector3(-0.5, 0, 0))
+		for i: int in 5:
+			s.rod(-116 + i * 14, -20, -116 + i * 14, -50, -30, 1.4, INK.lightened(0.1))
+			s.rod(-116 + i * 14, -50, -116 + i * 14, -56, -30, 2.0, INK.lightened(0.1), Finish.METAL, 0.2)
+		s.rod(-124, -44, -56, -44, -30, 1.2, INK.lightened(0.1)))
+	p.shadow(34, -10, 80, 9)
+	p.stage("sarg", func(s: StageModel) -> void:
+		s.box(-22, -84, 118, 72, 0, 34, WOOD, Finish.WOOD, 3)
+		s.carve(0.3)
+		for y: float in [-1.0, 1.0]:
+			s.slab(-30, -48 + 42 * y, 0, Vector3(20, 14, 60), WOOD, Finish.WOOD, 0.2, Vector3(0, 0, 0.9 * y))
+			s.slab(104, -48 + 42 * y, 0, Vector3(20, 14, 60), WOOD, Finish.WOOD, 0.2, Vector3(0, 0, -0.9 * y))
+		s.fresh()
+		s.box(-14, -76, 102, 56, 2.4, 4, WOOD.lightened(0.07), Finish.BOARDS, 1.6)
+		s.box(34, -70, 5, 42, 5, 4, GOLD.darkened(0.2), Finish.METAL, 1)
+		s.box(23, -60, 27, 5, 5.4, 4, GOLD.darkened(0.2), Finish.METAL, 1)
+		s.box(-16, -58, 22, 24, 6, 5, GOLD, Finish.METAL, 2)
+		s.plate(-5, -49, 6.6, 3.8, 1, INK)
+		s.slab(-5, -42, 6.6, Vector3(1.8, 5, 1), INK, Finish.METAL, 0.3)
+		for x: float in [18.0, 66.0]:
+			s.hoop(x, -28, 5, 5, 1.4, GOLD)
+		for i: int in 8:
+			s.ball(-10 + i % 4 * 31, -73 + i / 4 * 50, 4.4, Vector3(1.6, 1.6, 1), GOLD, Finish.METAL))
+	var peek: float = clampf(p.sway(0.9) * 3.0, 0.0, 1.0)
+	p.piece("finger", func(s: StageModel) -> void:
+		for i: int in 4:
+			s.rod(-14 + i * 8, 0, -14 + i * 8, -10 + absf(i - 1.4) * 2, 0, 2.2, BONE, Finish.SHELL, 1.8)
+			s.ball(-14 + i * 8, -10 + absf(i - 1.4) * 2, 0, Vector3(2.8, 2.6, 2.6), BONE, Finish.SHELL)
+			s.rod(-14 + i * 8, -10 + absf(i - 1.4) * 2, -14 + i * 8, -3, 5, 1.8, BONE, Finish.SHELL, 1.3), 66, -78 - 6 * peek, Vector3(22, 18, 6 + 0.1 * roundf(peek * 3.0)))
+	var work: float = p.sway(5.0)
+	var hand: Vector3 = Vector3(9.0, 36.0 + snappedf(work, 0.5) * 0.5, 10.0)
+	var grip: Vector2 = ScenePainter.spot(hand, -56, 24, 2.15, 0.65)
+	p.piece("dietrich", func(s: StageModel) -> void:
+		s.rod(-6, 0, 21, 0, 5, 1.1, STEEL.lightened(0.3))
+		s.rod(21, 0, 22, 4, 5, 1.0, STEEL.lightened(0.3)), grip.x, grip.y, Vector3(26, 8, 8), 1.0, 0.05 * work)
+	p.person({"kind": "person", "skin": "#d8a982", "hair": "#26201a", "wear": "stripes", "coat": "#23242c", "scarf": "#d8d2c0", "hatkind": "beanie", "hat": "#2c303c", "mask": "eyes", "gloves": "#2a2622", "beard": "stubble", "eyes": "wide"}, -56, 24, 2.15, 0.65, 0.0, {"reach": [Vector3(0.0, 29.0, 11.0), hand]})

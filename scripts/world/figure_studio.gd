@@ -8,6 +8,8 @@ const SHEET: Vector2i = Vector2i(1024, 768)
 const MAX_SLOTS: int = 24
 ## Time for building models per frame while somebody plays.
 const BUILD_BUDGET_USEC: int = 5000
+## Large pictures share a frame only up to this size, so that the graphics card keeps up.
+const SHEET_BUDGET: int = 260000
 const MAX_PIXELS: int = 40000000
 ## Above this size eyes are part of the model, below they are set as single pixels.
 const DOTS_UP_TO: float = 1.5
@@ -104,6 +106,7 @@ func _process(_delta: float) -> void:
 	var since: int = Time.get_ticks_usec()
 	var pen: Vector2i = Vector2i.ZERO
 	var row: int = 0
+	var area: int = 0
 	for key: String in _waiting.keys():
 		var job: Job = _waiting[key]
 		if pen.x + job.tile.x > SHEET.x:
@@ -112,6 +115,9 @@ func _process(_delta: float) -> void:
 		if pen.y + job.tile.y > SHEET.y or _on_sheet.size() >= MAX_SLOTS:
 			break
 		if not _on_sheet.is_empty() and Time.get_ticks_usec() - since > BUILD_BUDGET_USEC:
+			break
+		area += job.tile.x * job.tile.y
+		if not _on_sheet.is_empty() and area > SHEET_BUDGET:
 			break
 		job.place = pen
 		pen.x += job.tile.x

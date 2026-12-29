@@ -1,0 +1,79 @@
+{
+  "_start": [
+    {"if": ["wels_frieden"], "to": "ruhe"},
+    {"if": ["donauwels_tot"], "to": "tot"},
+    {"if": ["wels_gesehen"], "to": "wieder"},
+    {"if": [], "to": "start"}
+  ],
+  "start": {
+    "text": "Draußen in der Donau winkt eine Hand. „Hilfe!“, ruft jemand. „Ich kann nicht schwimmen!“ Es klingt überzeugend. Die Hand ist allerdings an nichts befestigt.",
+    "options": [
+      {"text": "Genau hinsehen.", "skill": "survival", "min": 35, "to": "sehen"},
+      {"text": "„Ich komme!“ Und hinwaten.", "to": "hinein"},
+      {"text": "Drei Schritte zurückgehen."}
+    ]
+  },
+  "sehen": {
+    "text": "Unter der Hand sind Barteln. Hinter den Barteln ist ein Maul, so breit wie ein Garagentor. „Hilfe“, sagt das Maul geduldig. „Freibier.“ Es probiert offenbar alles durch, was schon einmal funktioniert hat.",
+    "do": ["flag:wels_gesehen", "quest:wels:active", "lore:donauwels", "xp:60"],
+    "options": [{"text": "Verstanden.", "to": "wieder"}]
+  },
+  "hinein": {
+    "text": "Das Wasser ist wirklich warm. Es ist deswegen warm, weil es Atem ist. Etwas schließt sich um dein Bein und zieht.",
+    "options": [
+      {
+        "text": "Losreißen!",
+        "do": ["hurt:9", "flag:wels_gesehen", "quest:wels:active", "lore:donauwels", "fight:donauwels"]
+      }
+    ]
+  },
+  "wieder": {
+    "text": "„Hilfe“, ruft es. Dann, mit einer anderen Stimme: „Mama?“ Dann: „Ist hier noch frei?“ Eine der Stimmen flucht, sehr müde und auf Schwäbisch, dass er jetzt endlich schlafen will.",
+    "options": [
+      {"text": "„Hubert? Der Schorsch lässt grüßen!“", "if": ["hubert_bekannt"], "to": "hubert"},
+      {
+        "text": "Den Böller in ein Vesper wickeln und hinwerfen.",
+        "if": ["item:boeller", "item:vesper", "!wels_bauch"],
+        "to": "boeller"
+      },
+      {"text": "Ihn mit Steinen wecken und kämpfen.", "do": ["fight:donauwels"]},
+      {"text": "Drei Schritte zurückgehen."}
+    ]
+  },
+  "boeller": {
+    "text": "Er schluckt es am Stück. Es macht „Habe die Ehre“, tief drinnen. Der ganze Fluss rülpst. Sieben Stimmen sagen gleichzeitig „Au“, und ein Stiefel treibt an die Oberfläche.",
+    "do": ["item:boeller:-1", "item:vesper:-1", "flag:wels_bauch", "xp:90"],
+    "options": [{"text": "Das war erst die Vorspeise."}]
+  },
+  "hubert": {
+    "text": "Das Maul geht auf, aber anders als sonst. Weit hinten brennt Licht. Dort sitzt ein bärtiger Mann auf einem Bierkasten, vor einem kleinen Ofen, und hält die Hand über die Augen. „Der Schorsch? Lebt der noch?“",
+    "options": [
+      {"text": "Halt durch, ich hole dich heraus!", "to": "raus"},
+      {"text": "Wie wohnt es sich da?", "to": "wohnen"}
+    ]
+  },
+  "wohnen": {
+    "text": "„Warm. Trocken, meistens. Der Fisch kommt von selbst.“ Hubert zeigt auf eine Tapete aus Ansichtskarten. „Nur das Rufen macht mich fertig. Der sammelt Stimmen, und nachts probiert er sie durch. Meine auch.“",
+    "options": [
+      {"text": "Dann sag ihm, er soll damit aufhören.", "to": "frieden"},
+      {"text": "Komm heraus.", "to": "raus"}
+    ]
+  },
+  "raus": {
+    "text": "„Heraus? Wohin?“ Hubert lacht so laut, dass der Fisch Schluckauf bekommt. „Bei euch ist die Welt untergegangen. Hier drin ist Dienstag.“",
+    "options": [{"text": "Dann bring ihm wenigstens bei, keine Leute zu holen.", "to": "frieden"}]
+  },
+  "frieden": {
+    "text": "Hubert klopft an die Magenwand, zweimal lang, einmal kurz. Der Wels schließt die Augen, wie eine Katze. „Er will nur Gesellschaft“, sagt Hubert. „Wie wir alle. Er kaut halt dabei. Ich lese ihm ab jetzt etwas vor.“ Das Licht wird kleiner. „Und sag dem Schorsch, das mit dem Lottoschein war gelogen. Der liegt bei mir. Es waren nur fünf Richtige.“",
+    "do": ["flag:wels_frieden", "quest:wels:active", "karma:3", "xp:260"],
+    "options": [{"text": "Gute Nacht, Hubert."}]
+  },
+  "ruhe": {
+    "text": "Der Wels liegt im Schilf und hört zu. Aus seinem Bauch liest jemand den Fahrplan von 2070 vor, mit verteilten Rollen.",
+    "options": [{"text": "Nicht stören."}]
+  },
+  "tot": {
+    "text": "Die Donau ist still. Manchmal steigt noch eine Blase auf, und wenn sie platzt, sagt sie „Freibier“.",
+    "options": [{"text": "Weitergehen."}]
+  }
+}

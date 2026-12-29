@@ -78,10 +78,11 @@ func _chip(battle: Battle, hero: Unit, unit: Unit, hero_turn: bool, burst: bool)
 	chip.add_theme_stylebox_override("hover", UiKit.box(Color(0.16, 0.13, 0.08, 0.92), UiKit.AMBER, 2, 6))
 	var name: Label = UiKit.label(unit.name, 19, UiKit.PAPER)
 	name.position = Vector2(8, 3)
-	name.size = Vector2(150, 22)
 	name.clip_text = true
+	name.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	chip.add_child(name)
 	var reason: String = battle.why_not(hero, unit, "", burst)
+	name.set_deferred("size", Vector2(172 if reason == "" else 138, 22)) # Before that it is as wide as its text.
 	var note: Label = UiKit.label("%d %%" % battle.chance(hero, unit, "", burst) if reason == "" else _short(reason), 19, UiKit.AMBER if reason == "" and hero_turn else Color(0.62, 0.58, 0.48))
 	note.position = Vector2(150, 3)
 	note.size = Vector2(78, 22)

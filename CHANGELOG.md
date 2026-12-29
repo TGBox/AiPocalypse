@@ -1,8 +1,106 @@
 # Changelog
 
+## SemVer v0.264.3
+
+- 2026-12-29 (0ef0803): test(figures): check that hands reach what they hold
+- 2026-12-29 (bede0e8): fix(ui): put mop, scythe, sign, paddle and rule into hands
+
+## SemVer v0.264.2
+
+- 2026-12-29 (3979b07): fix(ui): give doctor, burglar and grumbler exactly two arms
+
+## SemVer v0.264.1
+
+- 2026-12-29 (791f85e): fix(figures): let people hold things with their own hands and wear masks
+
+## SemVer v0.264.0
+
+- 2026-12-29 (0cb9d24): docs: explain how pictures are built
+- 2026-12-29 (6c68ddf): test(figures): check that every picture fits into the studio
+- 2026-12-29 (eaab4c9): feat(ui): rework the pickle jar
+
+## SemVer v0.263.0
+
+- 2026-12-29 (7d2f15c): feat(ui): show every item as a solid model
+
+## SemVer v0.262.0
+
+- 2026-12-29 (04c66c2): feat(ui): rework the slides before and after the game
+
+## SemVer v0.261.0
+
+- 2026-12-29 (d40dad7): feat(ui): rework the pictures of the quirks
+
+## SemVer v0.260.0
+
+- 2026-12-29 (65cc67e): feat(ui): rework the surprises in cupboards and chests
+
+## SemVer v0.259.0
+
+- 2026-12-29 (2cdfe0a): feat(ui): rework the pictures of places and monsters
+
+## SemVer v0.258.0
+
+- 2026-12-29 (19a937f): feat(ui): rework the pictures of things and finds
+
+## SemVer v0.257.0
+
+- 2026-12-29 (605775f): feat(ui): rework the pictures of random encounters
+
+## SemVer v0.256.0
+
+- 2026-12-29 (c21136a): feat(ui): build scenery and backdrops from solid models
+
+## SemVer v0.255.0
+
+- 2026-12-29 (a40269e): feat(figures): rework the five monsters in detail
+
+## SemVer v0.254.0
+
+- 2026-12-29 (7219b0a): feat(figures): add materials and room for finer models
+
+## SemVer v0.253.0
+
+- 2026-12-29 (4987864): docs: describe the monsters
+- 2026-12-29 (ede0e89): feat(world): let the minster builder work on the square at night
+
+## SemVer v0.252.0
+
+- 2026-12-29 (477170b): feat(world): open the spare parts store beneath the clinic
+
+## SemVer v0.251.0
+
+- 2026-12-29 (dfeb9a7): feat(world): let something in the Danube call for help
+
+## SemVer v0.250.0
+
+- 2026-12-29 (81ab90c): feat(world): add the block of flats where SPATZ solved the housing shortage
+
+## SemVer v0.249.0
+
+- 2026-12-29 (eae42fa): feat(ui): draw the things around the monsters
+
+## SemVer v0.248.0
+
+- 2026-12-29 (26f04c8): test(combat): cover the habits of the monsters
+- 2026-12-29 (763fa85): feat(combat): add five kinds of monsters and let them roam city and country
+
+## SemVer v0.247.0
+
+- 2026-12-29 (1af0861): feat(figures): model merged tenants, catfish, organs, the minster builder and a very wide grin
+
+## SemVer v0.246.0
+
+- 2026-12-29 (5416b43): feat(combat): give creatures habits like spare heads, diving and moving into the dead
+
+## SemVer v0.245.1
+
+- 2026-12-29 (4b474ff): fix(ui): keep long enemy names clear of the hit chance
+
 ## SemVer v0.245.0
 
-- 2026-12-28 (f56517d): docs: list the new places and their conditions
+- 2026-12-29 (39a0516): Merge pull request #17 from TGBox/feature/orte
+- 2026-12-28 (4f8e734): docs: list the new places and their conditions
 - 2026-12-28 (748bd10): test(content): make sure one-time things and calm conditions can be reached
 - 2026-12-28 (dd3a10d): feat(maps): add the lion-man cave and people the machines cannot see
 

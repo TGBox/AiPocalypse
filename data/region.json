@@ -414,6 +414,30 @@
       "name": "Ein Reh",
       "once": true,
       "if": ["unsichtbar"]
+    },
+    {
+      "id": "nachwuchs_land",
+      "weight": 3,
+      "kind": "fight",
+      "text": "Zwei Plünderer streiten sich um einen Koffer der Uniklinik. Er pocht. Dann geht er von innen auf.",
+      "units": ["pluenderer", "organ_herz", "organ_lunge", "organ_herz", "pluenderin"],
+      "if": ["!finale", "!nachwuchs_frei", "level:3"]
+    },
+    {
+      "id": "gutgelaunte_land",
+      "weight": 2,
+      "kind": "fight",
+      "text": "Ein Krankenhausausflug ohne Krankenhaus kommt dir entgegen. Alle singen. Zwei haben keinen Kiefer und singen trotzdem.",
+      "units": ["gutgelaunte", "gutgelaunt", "gutgelaunte", "gutgelaunt"],
+      "if": ["!finale", "!schmerz_an", "level:4"]
+    },
+    {
+      "id": "zusammengelegte_land",
+      "weight": 1,
+      "kind": "fight",
+      "text": "Auf dem Feldweg steht ein Umzugskarton mit sechs Schuhen. Dahinter richten sich die Besitzer auf, alle auf einmal, alle am selben Hals.",
+      "units": ["zusammengelegt", "zusammengelegt"],
+      "if": ["!finale", "!zl_frei", "level:6"]
     }
   ]
 }

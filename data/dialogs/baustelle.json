@@ -1,0 +1,57 @@
+{
+  "_start": [
+    {"if": ["muensterbauer_tot"], "to": "tot"},
+    {"if": ["bauer_ruht"], "to": "ruht"},
+    {"if": ["bauer_bekannt"], "to": "wieder"},
+    {"if": [], "to": "start"}
+  ],
+  "start": {
+    "text": "Ein Haufen aus Quadern, Gerüststangen und Knochen, sauber nach Größe sortiert. Ein Handschuh guckt heraus. Er ist noch warm. Auf einem Brett steht mit Kreide: „Heute: Nase (Nordseite). Morgen: der Dünne vom Platz.“",
+    "do": ["flag:bauer_bekannt", "quest:bauer:active", "lore:muensterbauer", "xp:40"],
+    "options": [{"text": "Näher ansehen.", "to": "wieder"}, {"text": "Weggehen, bevor es dunkel wird."}]
+  },
+  "wieder": {
+    "text": "Bei Tag rührt sich nichts. Nur ganz unten, wo eine Hüfte sein könnte, atmet es Mörtel. Die Gerüstschellen sind von Hand angezogen, sehr fest, von einer sehr großen Hand.",
+    "options": [
+      {
+        "text": "Die Schellen lockern, eine nach der anderen.",
+        "if": ["!bauer_locker"],
+        "skill": "mechanics",
+        "min": 50,
+        "to": "locker"
+      },
+      {"text": "Ein Schild malen: „FERTIG“.", "to": "schild"},
+      {"text": "In Ruhe lassen."}
+    ]
+  },
+  "locker": {
+    "text": "Du drehst siebzehn Schellen halb auf. Es sieht aus wie vorher. Wenn er heute Nacht aufsteht, wird er sich wundern, und zwar im Fallen.",
+    "do": ["flag:bauer_locker", "xp:110"],
+    "options": [{"text": "Gute Nacht."}]
+  },
+  "schild": {
+    "text": "Du malst „FERTIG“ auf ein Brett und lehnst es an den Haufen. Eine Hand aus Stein kommt heraus, nimmt die Kreide und schreibt darunter: „NEIN. BARCELONA HÖHER.“ Dann zieht sie sich zurück.",
+    "do": ["flag:bauer_schild_versucht"],
+    "options": [
+      {
+        "text": "„Barcelona ist gefallen. Der Rekord gehört wieder Ulm.“",
+        "if": ["turm_fertig"],
+        "to": "fertig"
+      },
+      {"text": "Da hat er recht. Noch."}
+    ]
+  },
+  "fertig": {
+    "text": "Lange passiert nichts. Dann wischt die Hand das „NEIN“ weg, ganz vorsichtig, mit dem Daumen. Der Haufen seufzt, und Staub von siebenhunderteinundsiebzig Jahren rieselt heraus. „Fertig“, sagt etwas tief unten. Es klingt, als würde es das Wort zum ersten Mal benutzen und sehr mögen.",
+    "do": ["flag:bauer_ruht", "karma:4", "xp:360"],
+    "options": [{"text": "Schönen Feierabend."}]
+  },
+  "ruht": {
+    "text": "Der Haufen ist weg. An der Stelle sitzt nachts jemand und schaut nach oben. Auf dem Brett steht: „FERTIG“, dreimal unterstrichen, und darunter: „Bitte nicht anlehnen.“",
+    "options": [{"text": "Weitergehen."}]
+  },
+  "tot": {
+    "text": "Ein Haufen Steine. Diesmal nur Steine. Jemand hat schon angefangen, daraus eine Mauer zu bauen, und sieht sich dabei ständig um.",
+    "options": [{"text": "Weitergehen."}]
+  }
+}

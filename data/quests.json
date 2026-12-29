@@ -1803,5 +1803,182 @@
         "text": "Die Löwin ist tot. Der Stamm hat sie nach altem Brauch bestattet, mit Ocker, Muscheln und Virenschutz."
       }
     ]
+  },
+  "wohnraum": {
+    "title": "Drei Zimmer, ein Mieter",
+    "notes": [
+      {
+        "text": "In der Weststadt hat SPATZ den Wohnungsmangel gelöst und Mieter zusammengelegt, je drei in einen Körper. Die meisten sind darüber böse geworden. Die Anlage im Waschkeller läuft noch."
+      },
+      {"if": ["zl_frei"], "text": "Die Anlage lief rückwärts. Im ganzen Block sortieren Leute ihre Arme."},
+      {
+        "if": ["anlage_aus"],
+        "text": "Die Anlage ist Schrott. Es kommen keine neuen dazu, aber auch keiner mehr auseinander."
+      }
+    ],
+    "steps": [
+      {
+        "text": "Such im Block in der Weststadt die Anlage im Waschkeller. Sie lässt sich zerstören, oder mit Elektronik oder dem Handbuch rückwärts laufen.",
+        "done": "zl_frei|anlage_aus",
+        "at": {"map": "weststadt", "object": "anlage"}
+      },
+      {
+        "text": "Erzähl es der WG im Erdgeschoss, ganz rechts.",
+        "done": "wg_dank|wg_tot|frau_kern_tot",
+        "at": {"map": "weststadt", "unit": "wg"},
+        "if": ["zl_frei|anlage_aus"],
+        "variants": [
+          {
+            "if": ["zl_frei"],
+            "text": "Rede mit Frau Kern. Sie steht jetzt auf eigenen Beinen, beiden.",
+            "at": {"map": "weststadt", "unit": "frau_kern"}
+          }
+        ]
+      }
+    ],
+    "outcomes": [
+      {
+        "if": ["wg_tot", "!wg_dank"],
+        "state": "failed",
+        "text": "Die WG ist tot, dreistimmig. Die Wohnung ist jetzt frei. Es gibt schon Bewerber."
+      },
+      {
+        "if": ["frau_kern_tot", "!wg_dank"],
+        "state": "failed",
+        "text": "Frau Kern hatte drei Tage lang ein eigenes Leben. Du hast es beendet."
+      }
+    ]
+  },
+  "wels": {
+    "title": "Hubert ruft",
+    "notes": [
+      {
+        "text": "Schorsch hört nachts seinen toten Freund Hubert aus der Donau rufen. Deshalb springt er immer wieder hinein. Hubert wurde vor zwei Jahren von etwas geholt, das länger war als sein Boot."
+      },
+      {
+        "if": ["wels_gesehen"],
+        "text": "Der Donauwels ruft mit den Stimmen seiner Opfer. Er taucht auf, sobald jemand am Ufer steht, und zieht ihn ins Wasser. Wer drei Schritte zurückgeht, ist sicher."
+      },
+      {"if": ["wels_frieden"], "text": "Hubert lebt. Er wohnt im Wels, mietfrei, und will nicht heraus."}
+    ],
+    "steps": [
+      {
+        "text": "Geh ans Donauufer, östlich des Stegs beim Fluggerät, und sieh nach, wer da ruft.",
+        "done": "wels_gesehen|donauwels_tot|wels_frieden",
+        "at": {"map": "fischer", "object": "wels_ufer"}
+      },
+      {
+        "text": "Bring den Wels zum Schweigen. Mit Gewalt, mit einem Köder oder indem du Hubert antwortest.",
+        "done": "donauwels_tot|wels_frieden",
+        "at": {"map": "fischer", "object": "wels_ufer"}
+      },
+      {
+        "text": "Sag Schorsch am Steg, was mit Hubert ist.",
+        "done": "wels_erzaehlt|schorsch_tot",
+        "at": {"map": "fischer", "unit": "schorsch"},
+        "if": ["donauwels_tot|wels_frieden"],
+        "variants": [{"if": ["schorsch_tot"], "text": "Schorsch ist tot. Er springt nicht mehr."}]
+      }
+    ],
+    "outcomes": [
+      {
+        "if": ["schorsch_tot", "!wels_erzaehlt"],
+        "state": "failed",
+        "text": "Schorsch ist tot. Aus der Donau ruft jetzt eine Stimme mehr."
+      }
+    ]
+  },
+  "ersatzteile": {
+    "title": "Es klopft im Keller",
+    "notes": [
+      {
+        "text": "Unter der Klinik lacht und klopft es. Agathe traut sich nicht hinunter. SPATZ hat dort das Leiden abgestellt und Organe auf Vorrat gezüchtet. Beides wurde nie abgeholt."
+      },
+      {
+        "if": ["quest:ersatzteile:active", "!schmerz_an"],
+        "text": "Die Gutgelaunten spüren nichts. Sie sterben zu spät, außer man trifft den Kopf. Der Schmerzregler im Gang würde es ihnen erklären."
+      },
+      {
+        "if": ["quest:ersatzteile:active", "!nachwuchs_frei"],
+        "text": "Der Nachwuchs sucht ein Zuhause und nimmt auch Tote. Im Gang steht eine Schaufensterpuppe mit hohlem Bauch."
+      }
+    ],
+    "steps": [
+      {
+        "text": "Geh durch die Kellertür der Klinik nach unten.",
+        "done": "keller_gesehen",
+        "at": {"map": "klinik", "object": "tuer_lager"}
+      },
+      {
+        "text": "Kümmere dich um die Gutgelaunten: mit dem Schmerzregler im Gang oder von Hand.",
+        "done": "schmerz_an|station_leer",
+        "at": {"map": "ersatzteillager", "object": "regler"}
+      },
+      {
+        "text": "Kümmere dich um den Nachwuchs: mit der Puppe im Gang oder von Hand.",
+        "done": "nachwuchs_frei|lager_leer",
+        "at": {"map": "ersatzteillager", "object": "puppe"}
+      },
+      {
+        "text": "Sag Agathe, dass es im Keller ruhig ist.",
+        "done": "agathe_ruhe|agathe_tot",
+        "at": {"map": "klinik", "unit": "agathe"},
+        "if": ["schmerz_an|station_leer", "nachwuchs_frei|lager_leer"],
+        "variants": [
+          {"if": ["agathe_tot"], "text": "Agathe steht still. Im Keller ist es jetzt auch still."}
+        ]
+      }
+    ],
+    "outcomes": [
+      {
+        "if": ["agathe_tot", "!agathe_ruhe"],
+        "state": "failed",
+        "text": "Agathe steht still, die Suppe wird kalt. Niemand fragt mehr, was im Keller war."
+      }
+    ]
+  },
+  "bauer": {
+    "title": "Fertig wird es nie",
+    "notes": [
+      {
+        "text": "Nachts baut etwas am Münster weiter, groß wie ein Haus. Es nimmt Stein, und wenn keiner da ist, Passanten. Frieder wurde schon ausgemessen."
+      },
+      {
+        "if": ["bauer_bekannt"],
+        "text": "Der Münsterbauer kommt nach Einbruch der Dunkelheit. Er wirft Quader, wenn man weit weg steht, und mauert sich Tote ins Knie. Halb kaputt verliert er das Gerüst und wird schneller. An seiner Baustelle vor dem Portal lässt sich bei Tag etwas vorbereiten."
+      },
+      {
+        "if": ["bauer_schild_versucht", "!bauer_ruht"],
+        "text": "Er hört auf, wenn das Münster fertig ist. Dafür muss der Rekord zurück nach Ulm und ein Schild an die Baustelle."
+      }
+    ],
+    "steps": [
+      {
+        "text": "Sieh dir bei Tag die Baustelle vor dem Münsterportal an.",
+        "done": "bauer_bekannt|muensterbauer_tot|bauer_ruht",
+        "at": {"map": "platz", "object": "baustelle"}
+      },
+      {
+        "text": "Komm nachts auf den Münsterplatz und stell den Münsterbauer. Oder gib ihm einen Grund, Feierabend zu machen.",
+        "done": "muensterbauer_tot|bauer_ruht",
+        "at": {"map": "platz", "object": "baustelle"}
+      },
+      {
+        "text": "Sag Frieder auf dem Münsterplatz, dass er nicht verbaut wird.",
+        "done": "bauer_erzaehlt|frieder_tot",
+        "at": {"map": "platz", "unit": "frieder"},
+        "if": ["muensterbauer_tot|bauer_ruht"],
+        "variants": [
+          {"if": ["frieder_tot"], "text": "Frieder ist tot, diesmal gründlich. Niemand misst ihn mehr aus."}
+        ]
+      }
+    ],
+    "outcomes": [
+      {
+        "if": ["frieder_tot", "!bauer_erzaehlt"],
+        "state": "failed",
+        "text": "Frieder ist wirklich tot. Er hätte es genossen."
+      }
+    ]
   }
 }

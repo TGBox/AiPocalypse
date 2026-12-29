@@ -10,7 +10,7 @@
     {"rect": [1, 1, 19, 12], "kind": "wood"},
     {"rect": [21, 1, 30, 12], "kind": "marble"}
   ],
-  "entries": {"region": [25, 33]},
+  "entries": {"region": [25, 33], "lager": [5, 25]},
   "exits": [{"rect": [21, 35, 10, 1], "to": "region"}],
   "objects": [
     {
@@ -254,6 +254,14 @@
       "text": "Ein Schrank mit zwölf Schläuchen. Er atmet, und zwölf Leute machen mit.",
       "dialog": "kopie_k",
       "look": {"kind": "webbi", "color": "#eef0f1"}
+    },
+    {
+      "id": "tuer_lager",
+      "at": [4, 24],
+      "prop": "hatch",
+      "name": "Kellertür „Ersatzteile“",
+      "text": "Eine Stahltür mit Bullauge. Von unten kommt Gelächter herauf, und dazwischen ein Klopfen, wie neun kleine Fäuste.",
+      "exit": {"map": "ersatzteillager", "entry": "klinik"}
     }
   ],
   "units": [

@@ -1,0 +1,58 @@
+{
+  "_start": [
+    {"if": ["anlage_aus", "!wg_dank"], "to": "schrott"},
+    {"if": ["wg_dank"], "to": "danach"},
+    {"if": ["quest:wohnraum:active"], "to": "wieder"},
+    {"if": [], "to": "start"}
+  ],
+  "start": {
+    "text": "In der Tür steht eine Wohngemeinschaft. Sie hat fünf Beine und drei Meinungen. „Herein!“, sagt Frau Kern. „Nicht herein!“, sagt Murat. Der dritte Kopf schläft und trägt eine Krawatte. „Das ist der Herr Vogt“, sagt Frau Kern. „Er zahlt die Miete.“",
+    "options": [
+      {"text": "Wie ist das passiert?", "to": "wie"},
+      {"text": "Wie ist das so, zu dritt?", "to": "wieso"},
+      {"text": "Ich komme später wieder."}
+    ]
+  },
+  "wieso": {
+    "text": "„Man ist nie einsam“, sagt Frau Kern. „Man ist NIE einsam“, sagt Murat. Es klingt anders. „Einmal war ich verliebt“, sagt er dann. „Wir hatten ein Abendessen bei Kerzenschein. Zu viert.“",
+    "options": [{"text": "Wie ist das passiert?", "to": "wie"}, {"text": "Klingt eng."}]
+  },
+  "wie": {
+    "text": "„Die Stadt wollte Haushalte zusammenlegen, wegen der Wohnungsnot“, sagt Frau Kern. „Wir haben alle drei unterschrieben. Für eine größere Küche!“ Ein Arm zeigt nach unten. „Die Anlage steht im Waschkeller. Zwischen Trockner und Trockner. Die anderen aus dem Haus sind … also, die sind nicht mehr nett. Die suchen immer noch Mitbewohner.“",
+    "options": [
+      {"text": "Kann man das rückgängig machen?", "to": "zurueck"},
+      {"text": "Ich mache die Anlage kaputt.", "to": "kaputt"}
+    ]
+  },
+  "zurueck": {
+    "text": "„Es gab ein Handbuch!“, ruft Murat. „Der Hausmeister hatte es. Wohnung eins. Er wollte es zurückgeben, da kamen ihm zwei Nachmieter entgegen.“ Herr Vogt öffnet ein Auge. „Dann will ich aber das Bad“, sagt er und schläft weiter.",
+    "do": ["quest:wohnraum:active", "lore:zusammengelegt"],
+    "options": [{"text": "Ich sehe nach."}]
+  },
+  "kaputt": {
+    "text": "„Ja!“, sagt Murat. „Nein!“, sagt Frau Kern. „Wenn sie kaputt ist, bleiben wir so. Für immer.“ Alle drei sehen sich an, soweit das geht. „Also … wenn es nicht anders geht.“",
+    "do": ["quest:wohnraum:active", "lore:zusammengelegt"],
+    "options": [
+      {"text": "Und wenn man sie rückwärts laufen lässt?", "to": "zurueck"},
+      {"text": "Ich überlege mir etwas."}
+    ]
+  },
+  "wieder": {
+    "text": "„Und?“, fragen zwei Köpfe. Der dritte schnarcht und tritt dir gegen das Schienbein.",
+    "options": [{"text": "Wo war das Handbuch?", "to": "zurueck"}, {"text": "Ich bin dran."}]
+  },
+  "schrott": {
+    "text": "„Es ist so still unten“, sagt Frau Kern. Sie hat verstanden. Lange sagt keiner etwas. „Na gut“, sagt Murat. „Dann brauchen wir einen Putzplan.“ Er nimmt ihre Hand. Es ist zwar seine, aber es zählt.",
+    "options": [
+      {"text": "Es tut mir leid.", "do": ["flag:wg_dank", "quest:wohnraum:done", "xp:120", "item:vesper:3"]},
+      {
+        "text": "Immerhin kommt keiner mehr dazu.",
+        "do": ["flag:wg_dank", "quest:wohnraum:done", "xp:120", "item:vesper:3"]
+      }
+    ]
+  },
+  "danach": {
+    "text": "Auf dem Putzplan steht dreimal „Herr Vogt“. Er schläft.",
+    "options": [{"text": "Schönen Tag euch dreien."}]
+  }
+}

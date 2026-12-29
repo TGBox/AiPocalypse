@@ -76,6 +76,7 @@ Im Kampf hat jede Figur Aktionspunkte (AP) für Schritte, Angriffe und Gegenstä
 - **Umland:** Vom Stadtrand führt eine zweite Karte nach Neu-Ulm, ins Blautal, ins Donautal, zum Kloster Wiblingen, zum Sender Ermingen, zur Klinik am Eselsberg, in den Tiergarten, zur Universität, nach Altheim/Alb und zur Löwenmensch-Höhle. Unbekanntes Land ist schwarz, bis man dort war.
 - **Orte in der Stadt:** Museum Brot und Kunst, Theater Ulm und Donaustadion haben eigene Karten und Missionen. Darunter verbinden die Gänge der Bundesfestung acht Orte miteinander.
 - **Orte, die sich ändern:** Karten mit `"live": true` lassen Dinge und Leute sofort kommen und gehen, wenn sich ihre `if`-Bedingung ändert. `calm_if` an Einheiten beendet Feindschaft, `weak_if` schwächt sie.
+- **Monster:** Zusammengelegte Haushalte, Donauwels, Nachwuchs, Gutgelaunte und nachts der Münsterbauer. Was sie im Kampf anders machen, steht unter `nature` in `data/units.json`, erklärt in `scripts/core/monster.gd`.
 - **Gruppen:** Vier Gruppen merken sich, wem du hilfst. Freunde öffnen Türen und geben Rabatt, Feinde schießen.
 - **Begleitung:** Sechs Leute und Geräte gehen mit, haben eine Meinung zu deinen Taten und können sterben. Verarzten geht mit Rechtsklick.
 - **Folgen:** Fast jeder kann sterben, und Missionen, Gespräche und Enden richten sich danach. Wer etwas sieht, hilft, flieht oder erzählt es weiter. Nur wer für die Hauptmission noch gebraucht wird, ist geschützt.
@@ -121,6 +122,7 @@ AiPocalypse/
 - **Geräusch:** `scripts/core/sound_book.gd` beschreibt jedes Geräusch in wenigen Zeilen, `sound_clip.gd` liefert Rauschen, Töne und Hüllkurven. Mehrere Varianten pro Geräusch verhindern Eintönigkeit.
 - **Musik:** `data/music.json` enthält Noten (`A4 1.5` ist ein Ton mit anderthalb Schlägen, `-` eine Pause), `scripts/core/composer.gd` spielt sie auf erfundenen Instrumenten.
 - **Aussehen:** `look` in `data/units.json` bestimmt Frisur, Hut, Kleidung und Körperbau, `scripts/world/person_model.gd` baut danach ein räumliches Modell. `scripts/world/figure_studio.gd` fotografiert es für die Karte und für das Porträt.
+- **Bilder:** Kulissen, Dinge und Gegenstände sind Modelle wie die Figuren. `scripts/ui/stage_model.gd` baut sie in Bildkoordinaten, `scripts/ui/stage_props.gd` enthält Möbel und Fahrzeuge, `ScenePainter.stage` und `ScenePainter.piece` stellen sie ins Bild. Der Schlüssel muss alles nennen, was das Modell verändert, und ein Modell hat höchstens 175 Formen. `picture` in `data/items.json` wählt ein anderes Symbol als `icon`.
 - `tests/test_content.gd` findet tote Verweise, unbekannte Gegenstände und Gespräche ohne Ausgang.
 
 ### Texte und Sprachen
