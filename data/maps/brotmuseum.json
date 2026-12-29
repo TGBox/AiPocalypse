@@ -1,0 +1,200 @@
+{
+  "name": "Museum Brot und Kunst",
+  "floor": "cobble",
+  "tint": "#b8a890",
+  "music": "stadt",
+  "live": true,
+  "place": "brotmuseum",
+  "sky": true,
+  "floors": [
+    {"rect": [0, 28, 52, 14], "kind": "cobble"},
+    {"rect": [6, 4, 40, 22], "kind": "wood"},
+    {"rect": [19, 4, 14, 10], "kind": "marble"},
+    {"rect": [34, 4, 13, 10], "kind": "tile"}
+  ],
+  "entries": {"city": [2, 32], "tuer": [26, 28], "festung": [42, 6]},
+  "exits": [{"rect": [0, 28, 1, 6], "to": "city"}, {"rect": [51, 28, 1, 7], "to": "city"}],
+  "objects": [
+    {
+      "id": "tuer_museum",
+      "at": [26, 26],
+      "prop": "door",
+      "name": "Museum Brot und Kunst",
+      "text": "„Eintritt frei. Essen und Trinken nicht gestattet.“ Jemand hat „und Trinken“ durchgestrichen. Es wird nicht mehr gebraucht."
+    },
+    {
+      "id": "oskar",
+      "at": [20, 33],
+      "prop": "corpse",
+      "name": "Oskar",
+      "text": "Letzter in der Schlange. Er hält eine Wartemarke: Nummer 1.",
+      "solid": false
+    },
+    {
+      "id": "gaestebuch",
+      "at": [30, 24],
+      "prop": "desk",
+      "name": "Gästebuch",
+      "text": "„Sehr schön.“ „Sehr schön, aber hungrig.“ „Sehr hungrig.“ „Hunger.“ Die letzten zwölf Seiten hat jemand gegessen."
+    },
+    {
+      "id": "vitrine",
+      "at": [26, 8],
+      "prop": "vitrine",
+      "name": "Das letzte Brot",
+      "text": "Goldbraun.",
+      "dialog": "vitrine",
+      "holds": "bread",
+      "owner": "museumswache",
+      "if": ["!hermann_frei", "!brot_geholt"]
+    },
+    {
+      "id": "vitrine_leer",
+      "at": [26, 8],
+      "prop": "vitrine",
+      "name": "Leere Vitrine",
+      "text": "Roter Samt mit einem Abdruck. Zwei Besucher stehen davor und sind ergriffen.",
+      "if": ["!hermann_frei", "brot_geholt"]
+    },
+    {
+      "id": "vitrine_neu",
+      "at": [26, 8],
+      "prop": "vitrine",
+      "name": "Frisches Brot",
+      "text": "„Bitte anfassen.“ Es ist noch warm, und vor der Vitrine steht jemand und schnuppert seit zwei Stunden.",
+      "holds": "bread",
+      "if": ["hermann_frei"]
+    },
+    {
+      "id": "ohr_vitrine",
+      "at": [9, 20],
+      "prop": "vitrine",
+      "name": "Gebäck, ungenießbar",
+      "text": "Ein kleines Hörnchen, sehr alt, sehr weiß, sehr gut geschnitzt. „Herkunft unbekannt, evtl. Seitan.“",
+      "holds": "ivory",
+      "loot": {"loewe_ohr": 1},
+      "owner": "museumswache",
+      "lock": {"skill": "locks", "min": 40, "text": "Ein Vitrinenschloss. Es klemmt vor Mehl."},
+      "if": ["!ohr_weg"]
+    },
+    {
+      "id": "hostien",
+      "at": [14, 20],
+      "prop": "vitrine",
+      "name": "Hostien, 1000 Stück",
+      "text": "„Der Leib des Herrn, Großpackung.“ Es fehlen neunhundertsechzig.",
+      "holds": "wafers",
+      "loot": {"vesper": 1},
+      "owner": "museumswache"
+    },
+    {
+      "id": "bild_ernte",
+      "at": [37, 16],
+      "prop": "board",
+      "name": "Gemälde: Die Ernte",
+      "text": "Drei Bauern im Kornfeld. Jemand hat das Korn abgeleckt."
+    },
+    {
+      "id": "bild_mahl",
+      "at": [44, 17],
+      "prop": "board",
+      "name": "Gemälde: Das Abendmahl",
+      "text": "Es sind nur noch zwölf. Der dreizehnte wurde herausgeschnitten, er saß neben dem Brot."
+    },
+    {
+      "id": "kruste",
+      "at": [36, 24],
+      "prop": "plinth",
+      "name": "Skulptur: Kruste IV",
+      "text": "Beton, 2024. Hat drei Bissspuren.",
+      "lore": "brot"
+    },
+    {
+      "id": "tuer_back",
+      "at": [40, 14],
+      "prop": "door",
+      "name": "Backstube",
+      "text": "Die Tür wölbt sich leicht nach außen. Dann nach innen. Dann nach außen.",
+      "lock": {
+        "skill": "locks",
+        "min": 55,
+        "key": "backschluessel",
+        "text": "Teig quillt aus dem Schlüsselloch. Er zieht deinen Dietrich hinein und gibt ihn sauber zurück."
+      }
+    },
+    {
+      "id": "mehlkiste",
+      "at": [36, 5],
+      "prop": "crate",
+      "name": "Mehlkiste",
+      "text": "Leer, bis auf einen Dienstausweis: „Dieter, Nachtwache.“ Er ist leicht angedaut.",
+      "loot": {"pfandbon": 19, "dietrich": 3, "kaffee": 1}
+    },
+    {
+      "id": "festung_brotmuseum",
+      "at": [42, 5],
+      "prop": "hatch",
+      "name": "Klappe zur Bundesfestung",
+      "text": "Eine Klappe mit Bundesadler, der die Augen zuhat. Darunter geht es in die Festung.",
+      "exit": {"map": "festung", "entry": "brotmuseum"}
+    }
+  ],
+  "units": [
+    {"id": "kuratorin0", "type": "kuratorin", "at": [24, 9], "facing": 1},
+    {"id": "wache0", "type": "museumswache", "at": [22, 11], "facing": 1},
+    {"id": "wache1", "type": "museumswache", "at": [30, 9], "facing": 3},
+    {"id": "wache2", "type": "museumswache", "at": [14, 14], "facing": 0},
+    {"id": "wache3", "type": "museumswache", "at": [28, 23], "facing": 2},
+    {"id": "emil0", "type": "emil", "at": [25, 28], "facing": 4, "if": ["!hermann_schlange"]},
+    {"id": "emil1", "type": "emil", "at": [24, 33], "facing": 1, "if": ["hermann_schlange"]},
+    {"id": "hungriger0", "type": "hungriger", "at": [24, 29], "facing": 4},
+    {"id": "hungriger1", "type": "hungriger", "at": [23, 30], "facing": 4},
+    {"id": "hungriger2", "type": "hungriger", "at": [22, 31], "facing": 4},
+    {"id": "hungriger3", "type": "hungriger", "at": [21, 32], "facing": 4},
+    {"id": "hermann0", "type": "hermann", "at": [41, 8], "facing": 1}
+  ],
+  "rows": [
+    "2222222222222222222222222222222222222222222222222222",
+    "2222222222222222222222222222222222222222222222222222",
+    "....................................................",
+    ".....qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq.....",
+    ".....q............q..............q............q.....",
+    ".....q............q.x..........x.qk..........kq.....",
+    ".....q............q..............qk..........kq.....",
+    ".....q..c...c.....q..............qk...........q.....",
+    ".....q............q..............q............q.....",
+    ".....q............q..............q............q.....",
+    ".....q............q..............q............q.....",
+    ".....q............q..............q............q.....",
+    ".....q..c...c.....q.x..........x.q...ttt.....Bq.....",
+    ".....q............q..............q............q.....",
+    ".....q............qqqqqqq..qqqqqqqqqqqqq.qqqqqq.....",
+    ".....q............q..............q............q.....",
+    ".....q............q..............q............q.....",
+    ".....q..c...c.....q..............q............q.....",
+    ".....q............q..............q............q.....",
+    ".....q............q..............q............q.....",
+    ".....q................................p...p...q.....",
+    ".....q................................p...p...q.....",
+    ".....q............q..............q............q.....",
+    ".....q............q..............q............q.....",
+    ".....q.b.......b..q..nnn.........q............q.....",
+    ".....q............q..............q............q.....",
+    ".....qqqqqqqqqqqqqqqqqqqqq.qqqqqqqqqqqqqqqqqqqq.....",
+    "....................................................",
+    "....................................................",
+    "....................................................",
+    "...w...........L.....................L..............",
+    "..........T.........T............T..........T.......",
+    "....................................................",
+    "....................................................",
+    "3333333.............................................",
+    "3333333...................................1111111111",
+    "3333333...................................1111111111",
+    "3333333...................................1111111111",
+    "3333333.....u.............................1111111111",
+    "3333333.......................u.........w.1111111111",
+    "3333333...................................1111111111",
+    "3333333...................................1111111111"
+  ]
+}

@@ -51,3 +51,21 @@ func _draw_landmark(place: String, at: Vector2) -> void:
 			draw_line(at + Vector2(14, 10), at + Vector2(4, -14), INK, 3.0)
 			for i: int in 3:
 				draw_line(at + Vector2(0, 9 - i * 8), at + Vector2(0, 5 - i * 8), INK, 2.0)
+		"stadion":
+			for ring: Array in [[17.0, INK], [12.0, Color(0.42, 0.50, 0.26)]]:
+				var oval: PackedVector2Array = PackedVector2Array()
+				for i: int in 20:
+					oval.append(at + Vector2(cos(i * TAU / 20.0), sin(i * TAU / 20.0) * 0.68) * float(ring[0]))
+				draw_colored_polygon(oval, ring[1])
+			draw_line(at + Vector2(0, -8), at + Vector2(0, 8), INK, 1.0)
+		"brotmuseum":
+			draw_colored_polygon(PackedVector2Array([at + Vector2(-14, 12), at + Vector2(-14, -6), at + Vector2(0, -15), at + Vector2(14, -6), at + Vector2(14, 12)]), INK)
+			draw_circle(at + Vector2(-3, 3), 5.0, Color(0.85, 0.72, 0.40))
+			draw_circle(at + Vector2(3, 3), 5.0, Color(0.85, 0.72, 0.40))
+		"theater":
+			for side: float in [-1.0, 1.0]:
+				var mask: Vector2 = at + Vector2(7 * side, 2 * side)
+				draw_circle(mask, 9.0, INK)
+				for eye: float in [-3.0, 3.0]:
+					draw_circle(mask + Vector2(eye, -2), 1.6, Color(0.85, 0.72, 0.40))
+				draw_arc(mask + Vector2(0, 5.0 + 3.0 * side), 4.0, PI if side > 0 else 0.0, TAU if side > 0 else PI, 8, Color(0.85, 0.72, 0.40), 1.5)

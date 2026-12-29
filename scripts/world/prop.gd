@@ -21,12 +21,12 @@ const WALLS: Dictionary = {
 }
 const STUMP_HEIGHT: float = 7.0
 ## Things with a long side. They are mirrored when the camera looks along the other axis.
-const TURNING: Array[String] = ["pew", "chair", "bed", "fence", "sandbags", "stairs", "boat", "glider", "wreck", "shelf", "server", "vending", "locker", "altar", "socket", "corpse", "dogwreck", "clock", "van", "coffin"]
-const ANIMATED: Array[String] = ["candles", "server", "terminal", "socket", "altar", "lamp", "clock", "display", "radio", "ticket", "mast"]
+const TURNING: Array[String] = ["pew", "goal", "chair", "bed", "fence", "sandbags", "stairs", "boat", "glider", "wreck", "shelf", "server", "vending", "locker", "altar", "socket", "corpse", "dogwreck", "clock", "van", "coffin"]
+const ANIMATED: Array[String] = ["candles", "server", "terminal", "socket", "altar", "lamp", "clock", "display", "radio", "ticket", "mast", "hearth"]
 const LIGHTS: Dictionary = {
 	"lamp": Color(1.0, 0.82, 0.5), "candles": Color(1.0, 0.7, 0.35), "terminal": Color(0.4, 1.0, 0.5),
 	"server": Color(0.35, 0.7, 1.0), "socket": Color(0.5, 0.7, 1.0), "altar": Color(1.0, 0.7, 0.4),
-	"display": Color(1.0, 0.4, 0.25), "lift": Color(0.8, 0.9, 1.0), "vending": Color(0.9, 0.5, 0.4),
+	"hearth": Color(1.0, 0.6, 0.25), "display": Color(1.0, 0.4, 0.25), "lift": Color(0.8, 0.9, 1.0), "vending": Color(0.9, 0.5, 0.4),
 }
 
 static var windows_lit: bool = false
@@ -252,6 +252,9 @@ func _draw_kind(tone: float, base: Vector2) -> void:
 			draw_rect(Rect2(-16, -50, 32, 18), Color(0.12, 0.05, 0.04))
 			var red: Color = Color(1.0, 0.25, 0.12, 0.75 + 0.25 * sin(_time * 5.0))
 			draw_string(UiKit.head_font(), Vector2(-16, -34), str(object.get("shows", "17")), HORIZONTAL_ALIGNMENT_CENTER, 32, 18, red)
+		"vitrine": _draw_vitrine(base)
+		"goal": _draw_goal()
+		"hearth": _draw_hearth()
 		"clock":
 			Painter.box(self, base, Vector2(0.9, 0.5), 60, Color(0.38, 0.26, 0.20))
 			draw_circle(Vector2(-5, -44), 11, Color(0.70, 0.55, 0.20))
@@ -598,6 +601,53 @@ func _draw_server() -> void:
 			var on: bool = sin(_time * (2.0 + Painter.noise(cell, row * 4 + i) * 7.0) + i * 2.0 + row) > 0.0
 			var spot: Vector2 = Painter.face(Vector2.ZERO, true, 0.2 + i * 0.17, h + 2.5)
 			draw_rect(Rect2(spot, Vector2(1, 1)), Color(0.35, 0.95, 0.55) if on else Color(0.55, 0.18, 0.10))
+
+
+## A glass case on a plinth. "holds" names what lies in it.
+func _draw_vitrine(base: Vector2) -> void:
+	Painter.box(self, base, Vector2(0.8, 0.8), 16, Color(0.36, 0.24, 0.15))
+	Painter.box(self, base + Vector2(0, -16), Vector2(0.7, 0.7), 1, Color(0.52, 0.14, 0.12))
+	match str(object.get("holds", "")):
+		"bread":
+			Painter.limb(self, Vector2(-5, -21), Vector2(5, -21), 7.0, Color(0.68, 0.42, 0.18))
+			for i: int in 3:
+				draw_line(Vector2(-4 + i * 4, -24), Vector2(-3 + i * 4, -20), Color(0.92, 0.80, 0.58), 1.0)
+		"ivory": Painter.limb(self, Vector2(-3, -19), Vector2(4, -22), 3.0, Color(0.90, 0.84, 0.68))
+		"wafers":
+			for i: int in 3:
+				draw_circle(Vector2(-4 + i * 4, -20), 2.0, Color(0.94, 0.92, 0.86))
+	var glass: Color = Color(0.75, 0.90, 0.95, 0.75)
+	draw_rect(Rect2(-11, -37, 22, 20), Color(glass, 0.12))
+	draw_rect(Rect2(-11, -37, 22, 20), glass, false, 1.0)
+	draw_line(Vector2(-8, -34), Vector2(-3, -26), Color(1, 1, 1, 0.5), 1.0)
+
+
+func _draw_goal() -> void:
+	var white: Color = Color(0.86, 0.84, 0.78)
+	var posts: Array[Vector2] = [Vector2(30, -22), Vector2(-30, 23)]
+	for i: int in 7:
+		var foot: Vector2 = posts[0].lerp(posts[1], i / 6.0)
+		draw_line(foot + Vector2(0, -34), foot + Vector2(13, 4), Color(white, 0.35), 1.0)
+	for i: int in 4:
+		var low: Vector2 = Vector2(3.0 * i, -34 + 10.0 * i)
+		draw_line(posts[0] + low, posts[1] + low, Color(white, 0.35), 1.0)
+	for foot: Vector2 in posts:
+		Painter.limb(self, foot, foot + Vector2(0, -34), 3.0, white)
+	Painter.limb(self, posts[0] + Vector2(0, -34), posts[1] + Vector2(0, -34), 3.0, white)
+
+
+## Two sticks and ash, until somebody helps.
+func _draw_hearth() -> void:
+	draw_colored_polygon(Painter.diamond(Vector2(0, 2), 0.7), Color(0.13, 0.12, 0.11))
+	for i: int in 7:
+		var way: Vector2 = Vector2.from_angle(TAU * i / 7.0) * Vector2(12, 7)
+		draw_circle(way + Vector2(0, 2), 3.0, Color(0.40, 0.38, 0.35).darkened(i % 3 * 0.12))
+	Painter.limb(self, Vector2(-7, 3), Vector2(6, -2), 2.0, Color(0.45, 0.30, 0.17))
+	Painter.limb(self, Vector2(-5, -2), Vector2(7, 4), 2.0, Color(0.38, 0.25, 0.14))
+	if object.get("lit", false):
+		for i: int in 3:
+			var high: float = 15.0 - i * 4.0 + 3.0 * sin(_time * 9.0 + i * 2.0)
+			draw_colored_polygon(PackedVector2Array([Vector2(-7 + i * 2, 2), Vector2(sin(_time * 6.0 + i) * 2.0, -high), Vector2(7 - i * 2, 2)]), [Color(0.85, 0.28, 0.10), Color(1.0, 0.58, 0.16), Color(1.0, 0.88, 0.45)][i])
 
 
 func _draw_candles() -> void:

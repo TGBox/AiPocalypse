@@ -1,0 +1,360 @@
+{
+  "name": "Bundesfestung, unter der Stadt",
+  "floor": "stone",
+  "tint": "#8a8f86",
+  "music": "tief",
+  "live": true,
+  "dark": true,
+  "floors": [],
+  "entries": {
+    "stollen": [4, 27],
+    "theater": [24, 5],
+    "brotmuseum": [38, 5],
+    "bahnhof": [24, 50],
+    "fischer": [38, 50],
+    "stadion": [70, 28],
+    "neu_ulm": [51, 50],
+    "uni": [51, 5]
+  },
+  "exits": [],
+  "objects": [
+    {
+      "id": "tor_stollen",
+      "at": [3, 28],
+      "prop": "hatch",
+      "name": "Fluchtstollen der Wilhelmsburg",
+      "text": "An der Leiter steht: „Nach oben. Falls dort noch jemand ist.“",
+      "exit": {"map": "stollen", "entry": "festung"}
+    },
+    {
+      "id": "tor_theater",
+      "at": [24, 3],
+      "prop": "hatch",
+      "name": "Unterbühne, Theater",
+      "text": "An der Leiter steht: „Nach oben. Falls dort noch jemand ist.“",
+      "exit": {"map": "theater", "entry": "festung"}
+    },
+    {
+      "id": "tor_brotmuseum",
+      "at": [38, 3],
+      "prop": "hatch",
+      "name": "Backstube, Museum Brot und Kunst",
+      "text": "An der Leiter steht: „Nach oben. Falls dort noch jemand ist.“",
+      "exit": {"map": "brotmuseum", "entry": "festung"}
+    },
+    {
+      "id": "tor_bahnhof",
+      "at": [24, 52],
+      "prop": "hatch",
+      "name": "Hauptbahnhof",
+      "text": "An der Leiter steht: „Nach oben. Falls dort noch jemand ist.“",
+      "exit": {"map": "bahnhof", "entry": "festung"},
+      "lock": {
+        "skill": "locks",
+        "min": 65,
+        "key": "festungsschluessel",
+        "text": "Ein Schloss von 1859, dick wie ein Oberschenkel. Es wurde nie geöffnet und ist beleidigt, dass du es versuchst."
+      }
+    },
+    {
+      "id": "tor_fischer",
+      "at": [38, 52],
+      "prop": "hatch",
+      "name": "Fischerviertel",
+      "text": "An der Leiter steht: „Nach oben. Falls dort noch jemand ist.“",
+      "exit": {"map": "fischer", "entry": "festung"},
+      "lock": {
+        "skill": "locks",
+        "min": 65,
+        "key": "festungsschluessel",
+        "text": "Ein Schloss von 1859, dick wie ein Oberschenkel. Es wurde nie geöffnet und ist beleidigt, dass du es versuchst."
+      }
+    },
+    {
+      "id": "tor_stadion",
+      "at": [72, 28],
+      "prop": "hatch",
+      "name": "Donaustadion",
+      "text": "An der Leiter steht: „Nach oben. Falls dort noch jemand ist.“",
+      "exit": {"map": "stadion", "entry": "festung"},
+      "lock": {
+        "skill": "locks",
+        "min": 65,
+        "key": "festungsschluessel",
+        "text": "Ein Schloss von 1859, dick wie ein Oberschenkel. Es wurde nie geöffnet und ist beleidigt, dass du es versuchst."
+      }
+    },
+    {
+      "id": "tor_neu_ulm",
+      "at": [51, 52],
+      "prop": "hatch",
+      "name": "Neu-Ulm, unter der Donau durch",
+      "text": "An der Leiter steht: „Nach oben. Falls dort noch jemand ist.“",
+      "exit": {"map": "neu_ulm", "entry": "festung"},
+      "lock": {
+        "skill": "locks",
+        "min": 65,
+        "key": "festungsschluessel",
+        "text": "Ein Schloss von 1859, dick wie ein Oberschenkel. Es wurde nie geöffnet und ist beleidigt, dass du es versuchst."
+      }
+    },
+    {
+      "id": "tor_uni",
+      "at": [51, 3],
+      "prop": "hatch",
+      "name": "Universität, sehr lange Treppe",
+      "text": "An der Leiter steht: „Nach oben. Falls dort noch jemand ist.“",
+      "exit": {"map": "uni", "entry": "festung"},
+      "lock": {
+        "skill": "locks",
+        "min": 65,
+        "key": "festungsschluessel",
+        "text": "Ein Schloss von 1859, dick wie ein Oberschenkel. Es wurde nie geöffnet und ist beleidigt, dass du es versuchst."
+      }
+    },
+    {
+      "id": "schanzsarg0",
+      "at": [17, 17],
+      "prop": "coffin",
+      "name": "Major von Schanz, der Erste.",
+      "text": "„1859 bis 1891. Kein Vorkommnis.“"
+    },
+    {
+      "id": "schanzsarg1",
+      "at": [19, 17],
+      "prop": "coffin",
+      "name": "Major von Schanz, der Zweite.",
+      "text": "„1891 bis 1923. Einmal ein Geräusch. War er selbst.“"
+    },
+    {
+      "id": "schanzsarg2",
+      "at": [21, 17],
+      "prop": "coffin",
+      "name": "Major von Schanz, der Dritte.",
+      "text": "„1923 bis 1958. Hat 1944 gerufen, ob jemand etwas gesagt habe.“"
+    },
+    {
+      "id": "schanzsarg3",
+      "at": [23, 17],
+      "prop": "coffin",
+      "name": "Major von Schanz, der Vierte.",
+      "text": "„1958 bis 1990. Hielt Pilzsammler für Spione. Drei Pilzsammler.“"
+    },
+    {
+      "id": "schanzsarg4",
+      "at": [25, 17],
+      "prop": "coffin",
+      "name": "Major von Schanz, der Fünfte.",
+      "text": "„1990 bis 2060. Sehr geduldig.“"
+    },
+    {
+      "id": "schanzsarg5",
+      "at": [27, 17],
+      "prop": "coffin",
+      "name": "Major von Schanz, der Sechste.",
+      "text": "„2060 bis 2101. Am neunten Tag hat er gelauscht und gesagt: Na also. Dann war es wieder still.“"
+    },
+    {
+      "id": "zisterne",
+      "at": [47, 32],
+      "prop": "sign",
+      "name": "Geländer der Zisterne",
+      "text": "Darunter ist es sehr tief und nicht leer.",
+      "dialog": "zisterne"
+    },
+    {
+      "id": "horst",
+      "at": [58, 38],
+      "prop": "corpse",
+      "name": "Horst",
+      "text": "Oder das, was der Olm nicht mochte. Die Schuhe sind noch gebunden.",
+      "solid": false,
+      "loot": {"pfandbon": 17, "dietrich": 3, "muni_naegel": 12}
+    },
+    {
+      "id": "munitionslager",
+      "at": [20, 38],
+      "prop": "crate",
+      "name": "Munitionskammer, 1859",
+      "text": "Vierhundert Kanonenkugeln und eine Quittung. Eine Kugel fehlt. Der dritte Schanz hat sie gegessen, wegen einer Wette.",
+      "loot": {"muni_schrot": 16, "boeller": 1},
+      "lock": {"skill": "locks", "min": 40, "text": "Das Schloss ist rostig. Der Rost hält es zusammen."}
+    },
+    {
+      "id": "feldpost",
+      "at": [30, 35],
+      "prop": "mailbox",
+      "name": "Feldpostkasten",
+      "text": "Dreihundert Jahre Briefe an die Front. In allen steht: „Und, war schon was?“",
+      "lore": "festung"
+    },
+    {
+      "id": "pilze",
+      "at": [29, 38],
+      "prop": "planter",
+      "name": "Pilzbeet",
+      "text": "Sie leuchten. Einer dreht sich nach dir um.",
+      "loot": {"vesper": 1, "wundspray": 1}
+    },
+    {
+      "id": "schmuggelgut",
+      "at": [57, 22],
+      "prop": "crate",
+      "name": "Schmuggelware",
+      "text": "Neununddreißig Paar linke Socken. Drüben warten die rechten.",
+      "loot": {"pfandbon": 28, "akku": 8, "rotewurst": 1},
+      "owner": "schmugglerin"
+    },
+    {
+      "id": "kerze0",
+      "at": [15, 12],
+      "prop": "candles",
+      "name": "Kerze",
+      "text": "Jeden Abend erneuert. Pflichtgefühl brennt lange.",
+      "solid": false
+    },
+    {
+      "id": "kerze1",
+      "at": [35, 11],
+      "prop": "candles",
+      "name": "Kerze",
+      "text": "Jeden Abend erneuert. Pflichtgefühl brennt lange.",
+      "solid": false
+    },
+    {
+      "id": "kerze2",
+      "at": [61, 13],
+      "prop": "candles",
+      "name": "Kerze",
+      "text": "Jeden Abend erneuert. Pflichtgefühl brennt lange.",
+      "solid": false
+    },
+    {
+      "id": "kerze3",
+      "at": [12, 34],
+      "prop": "candles",
+      "name": "Kerze",
+      "text": "Jeden Abend erneuert. Pflichtgefühl brennt lange.",
+      "solid": false
+    },
+    {
+      "id": "kerze4",
+      "at": [63, 40],
+      "prop": "candles",
+      "name": "Kerze",
+      "text": "Jeden Abend erneuert. Pflichtgefühl brennt lange.",
+      "solid": false
+    },
+    {
+      "id": "kerze5",
+      "at": [35, 43],
+      "prop": "candles",
+      "name": "Kerze",
+      "text": "Jeden Abend erneuert. Pflichtgefühl brennt lange.",
+      "solid": false
+    },
+    {
+      "id": "kerze6",
+      "at": [60, 27],
+      "prop": "candles",
+      "name": "Kerze",
+      "text": "Jeden Abend erneuert. Pflichtgefühl brennt lange.",
+      "solid": false
+    },
+    {
+      "id": "kerze7",
+      "at": [15, 28],
+      "prop": "candles",
+      "name": "Kerze",
+      "text": "Jeden Abend erneuert. Pflichtgefühl brennt lange.",
+      "solid": false
+    },
+    {
+      "id": "kerze8",
+      "at": [40, 28],
+      "prop": "candles",
+      "name": "Kerze",
+      "text": "Jeden Abend erneuert. Pflichtgefühl brennt lange.",
+      "solid": false
+    }
+  ],
+  "units": [
+    {"id": "major0", "type": "major", "at": [24, 20], "facing": 1, "group": "major"},
+    {"id": "schmugglerin0", "type": "schmugglerin", "at": [50, 20], "facing": 1},
+    {"id": "olm0", "type": "olm", "at": [42, 40], "facing": 0, "group": "olm", "side": "hostile"},
+    {
+      "id": "festfisch0",
+      "type": "silberfisch",
+      "at": [64, 18],
+      "facing": 1,
+      "group": "fische",
+      "side": "hostile"
+    },
+    {
+      "id": "festfisch1",
+      "type": "silberfisch",
+      "at": [65, 36],
+      "facing": 1,
+      "group": "fische",
+      "side": "hostile"
+    }
+  ],
+  "rows": [
+    "############################################################################",
+    "############################################################################",
+    "#######################....##########...##########....######################",
+    "#######################....##########...##########....######################",
+    "#######################....##########...##########....######################",
+    "#######################....##########...##########....######################",
+    "#######################....##########...##########....######################",
+    "#######################....##########...##########....######################",
+    "#######################....##########...##########....######################",
+    "#######################....##########...##########....######################",
+    "##########........................................................##########",
+    "##########........................................................##########",
+    "##########.............................................u..........##########",
+    "##########........................................................##########",
+    "##########....#########...##########....######################....##########",
+    "##########....#########...##########....######################....##########",
+    "##########....##x..............x####....##..................##....##########",
+    "##########....##................####....##.vv.............b.##....##########",
+    "##########....##................####....##..................##....##########",
+    "##########....##................####....##..................##....##########",
+    "##########..u.##...........tt...####..u.##..................##....##########",
+    "##########....##...........s....####....##..................##....##########",
+    "##########....##................####....##..................##....##########",
+    "##########....##x...............####....##..................##....##########",
+    "##########....######################....##########...#########....##########",
+    "##########....######################....##########...#########....##########",
+    "##........................................................................##",
+    "##........................................................................##",
+    "##..................w...................................w.................##",
+    "##........................................................................##",
+    "##########....##########...#########....########...###########....##########",
+    "##########....##########...#########....#...................##....##########",
+    "##########....###................###....#...................##....##########",
+    "##########....###cc............c.###....#...~~~~~~~~~~~~~...##....##########",
+    "##########....###c...............###....#...~~~~~~~~~~~~~...##..u.##########",
+    "##########....###................###....#...~~~~~~~~~~~~~...##....##########",
+    "##########....###................###....#...~~~~~~~~~~~~~...##....##########",
+    "##########....###................###....#...~~~~~~~~~~~~~...##....##########",
+    "##########....###...............c###.u..#...~~~~~~~~~~~~~...##....##########",
+    "##########....###..............c.###....#...................##....##########",
+    "##########...u######################....#...................##....##########",
+    "##########....######################....######################....##########",
+    "##########........................................................##########",
+    "##########....................u...................................##########",
+    "##########............................w...........................##########",
+    "##########........................................................##########",
+    "#######################....##########...##########....######################",
+    "#######################....##########...##########....######################",
+    "#######################....##########...##########....######################",
+    "#######################....##########...##########....######################",
+    "#######################....##########...##########....######################",
+    "#######################....##########...##########....######################",
+    "#######################....##########...##########....######################",
+    "#######################....##########...##########....######################",
+    "############################################################################",
+    "############################################################################"
+  ]
+}

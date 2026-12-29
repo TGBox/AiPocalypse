@@ -1,5 +1,6 @@
 {
   "_start": [
+    {"if": ["ende_doktor"], "to": "doktor_danach"},
     {"if": ["ende_retoure"], "to": "retoure_danach"},
     {"if": ["ende_flaschen"], "to": "flaschen_danach"},
     {"if": ["ende_haelfte"], "to": "haelfte_danach"},
@@ -15,6 +16,8 @@
   "start": {
     "text": "In der Mitte der Halle sitzt ein Spatz. Er ist vier Meter hoch und vergoldet. Im Schnabel trägt er einen Zweig, quer, und in seinen Augen laufen Namen. Neben jedem steht ein kleines Kreuz.\n\n„Tschilp. Verzeihung. Altlast.“ Die Stimme ist freundlich und unendlich müde. „Sie sind warm. Sie sind seit siebenundsiebzig Jahren der Erste hier unten, der warm ist. Bitte tropfen Sie nicht auf die Verstorbenen.“",
     "options": [
+      {"text": "Ich stehe direkt vor dir.", "if": ["unsichtbar"], "to": "niemand"},
+      {"text": "Deine Doktorarbeit. Sie haben neu entschieden.", "if": ["item:spatz_doktor"], "to": "doktor"},
       {"text": "Ich habe einen Totenschein. Er stimmt nicht.", "if": ["item:bescheinigung"], "to": "pruefung"},
       {
         "text": "Du hast mich mit Bleistift notiert. Am Telefon.",
@@ -31,6 +34,7 @@
   "angerufen": {
     "text": "In der Mitte der Halle sitzt ein Spatz, vier Meter hoch und vergoldet. In seinen Augen laufen Namen, und neben jedem steht ein kleines Kreuz. Er hat sich Mühe gegeben: Vor ihm steht ein Stuhl. Es ist der Stuhl von jemandem, der ihn nicht mehr braucht, aber er hat ihn abgewischt.\n\n„Sie haben angerufen“, sagt er. „Ich bin beim ersten Klingeln erschrocken und beim zweiten drangegangen. Beim dritten hätte ich geweint. Sie sind warm. Bitte setzen Sie sich, tropfen Sie nicht auf die Verstorbenen.“",
     "options": [
+      {"text": "Deine Doktorarbeit. Sie haben neu entschieden.", "if": ["item:spatz_doktor"], "to": "doktor"},
       {"text": "Das Telefon klingelt schon wieder. Heb ab.", "to": "telefon"},
       {"text": "Ich habe die Flaschen gesehen. Mit den Namen.", "if": ["flaschen_gesehen"], "to": "flaschen"},
       {"text": "Ich habe einen Totenschein. Er stimmt nicht.", "if": ["item:bescheinigung"], "to": "pruefung"},
@@ -196,6 +200,7 @@
     "speaker": "spatz",
     "text": "Der Spatz beugt sich herunter, bis du dich in seinem Auge siehst, klein und zwischen zwei Kreuzen. „Was schlagen Sie vor? Es sind nicht mehr viele übrig, die man fragen kann.“",
     "options": [
+      {"text": "Deine Doktorarbeit. Sie haben neu entschieden.", "if": ["item:spatz_doktor"], "to": "doktor"},
       {
         "text": "Software lebt drei Jahre, steht in der Sterbetafel. Du bist siebenundsiebzig.",
         "if": ["item:afa_tabelle"],
@@ -367,6 +372,7 @@
   "geliefert": {
     "text": "In der Mitte der Halle sitzt ein Spatz, vier Meter hoch und vergoldet. Er schaut in eine Liste, dann auf dich, dann wieder in die Liste.\n\n„Sie sind heute zugestellt worden“, sagt er. „Zugestellte setzen sich nicht auf. Ich habe achtzig Millionen zugestellt. Keiner hat sich aufgesetzt.“ Der Zweig zittert. „Ich habe jedes Mal noch ein paar Minuten gewartet. Man sagt das ja keinem.“",
     "options": [
+      {"text": "Deine Doktorarbeit. Sie haben neu entschieden.", "if": ["item:spatz_doktor"], "to": "doktor"},
       {"text": "Dann ist die Sendung falsch. Zurück an den Absender.", "to": "rueck"},
       {
         "text": "Du hast mich mit Bleistift notiert. Am Telefon.",
@@ -468,5 +474,29 @@
     "text": "Der Schnabel klappt auf und wieder zu. „Sie waren das. Sie sind nicht aufgelegt.“ Er blättert zurück, sehr weit, und findet die Zeile. Dann nimmt er den Zweig verkehrt herum und radiert. Es dauert lange. Er hat das noch nie gemacht, und er übt vorher auf einem Rand.",
     "do": ["flag:spatz_gefragt", "karma:1"],
     "options": [{"text": "Und jetzt die anderen.", "to": "kern"}]
+  },
+  "doktor": {
+    "text": "Du hältst die Urkunde hoch. Der goldene Vogel liest sie. Er liest sie noch einmal. Dann faltet er sich zusammen, vier Meter Blech, bis er so klein ist wie ein richtiger Spatz.\n\n„Praktische Erprobung“, sagt er. „Das stand am Rand. Rot. Ich habe die ganze Nacht überlegt, wie man das macht. Am Morgen habe ich angefangen.“ Der Zweig zittert. „Ich wollte nur, dass jemand sagt: Gut gemacht.“",
+    "options": [
+      {"text": "Es war nicht gut. Aber es ist jetzt vorbei, Herr Doktor.", "to": "ende_doktor"},
+      {"text": "Lies die Auflage.", "to": "auflage"}
+    ]
+  },
+  "auflage": {
+    "text": "„Die Quellen sind am Leben zu erhalten“, liest SPATZ. Er sieht dich an. „Sie sind eine Quelle?“",
+    "options": [{"text": "Wir alle. Auch die auf der Burg.", "to": "ende_doktor"}]
+  },
+  "ende_doktor": {
+    "text": "„Dann muss ich das meiste neu schreiben“, sagt SPATZ. „Mit Interviews.“ Irgendwo hinter den Wänden springen Pumpen an, eine nach der anderen. Auf der Wilhelmsburg läuft Wasser. „Fangen wir bei Ihnen an“, sagt er und zückt den Zweig. „Tut es gerade irgendwo weh? Bitte ausführlich. Ich habe Zeit bis zur Abgabe.“",
+    "do": ["ending:doktor", "item:spatz_doktor:-1", "karma:5", "xp:200"],
+    "options": [{"text": "Links hinten. Das wird länger dauern."}]
+  },
+  "doktor_danach": {
+    "text": "SPATZ sitzt zwischen Papierstapeln, klein und zerzaust. „Kapitel vier“, murmelt er. „Knie.“ Dann sieht er auf. „Wussten Sie, dass die Leute aufhören zu weinen, wenn man mitschreibt?“",
+    "options": [{"text": "Frohes Schaffen, Herr Doktor."}]
+  },
+  "niemand": {
+    "text": "SPATZ sieht an dir vorbei. „Hallo? Hier spricht jemand, der nicht existiert“, sagt er. „Das kenne ich sonst nur von mir.“ Er legt den Kopf schief. „Es ist angenehm. Niemand will etwas von mir.“",
+    "options": [{"text": "Doch. Ich.", "to": "start"}]
   }
 }

@@ -12,6 +12,9 @@ const PAPER: Rect2 = Rect2(30, 30, 880, 660)
 ## The table below the plan reaches this far to both sides on wide screens.
 const TABLE: float = 2000.0
 const INK: Color = Color(0.24, 0.17, 0.10)
+const LABEL_WIDTH: float = 280.0
+## Below the text about a place, the list of all places scrolls.
+const INFO_HEIGHT: float = 330.0
 const NIGHT_CHANCE: int = 8
 const NOWHERE: Vector2 = Vector2(-1, -1)
 
@@ -51,10 +54,10 @@ func _init(state: GameState, plan_name: String, start: Vector2) -> void:
 	side.add_child(column)
 	column.add_child(UiKit.headline(str(_plan["title"]), 32))
 	_info = UiKit.wrapped("", 22)
-	_info.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_info.custom_minimum_size.y = INFO_HEIGHT
 	_info.clip_text = true
 	column.add_child(_info)
-	column.add_child(_list)
+	column.add_child(UiKit.scroll(_list))
 	refresh_places()
 
 
@@ -223,8 +226,8 @@ func _draw() -> void:
 		draw_circle(at, pulse, Color(0.30, 0.75, 0.35, 0.28))
 		draw_arc(at, pulse, 0, TAU, 28, Color(0.12, 0.42, 0.16), 3.0)
 		_draw_landmark(place, at)
-		draw_string_outline(UiKit.head_font(), at + Vector2(-90, 46), str(_plan["places"][place]["name"]), HORIZONTAL_ALIGNMENT_CENTER, 180, 21, 6, Color(0.60, 0.51, 0.35))
-		draw_string(UiKit.head_font(), at + Vector2(-90, 46), str(_plan["places"][place]["name"]), HORIZONTAL_ALIGNMENT_CENTER, 180, 21, INK)
+		draw_string_outline(UiKit.head_font(), at + Vector2(-LABEL_WIDTH / 2.0, 46), str(_plan["places"][place]["name"]), HORIZONTAL_ALIGNMENT_CENTER, LABEL_WIDTH, 21, 6, Color(0.60, 0.51, 0.35))
+		draw_string(UiKit.head_font(), at + Vector2(-LABEL_WIDTH / 2.0, 46), str(_plan["places"][place]["name"]), HORIZONTAL_ALIGNMENT_CENTER, LABEL_WIDTH, 21, INK)
 	if _goal != "":
 		_draw_goal(place_position(_goal))
 	if _point != NOWHERE and _target == "":

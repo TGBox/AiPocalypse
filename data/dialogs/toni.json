@@ -1,0 +1,44 @@
+{
+  "_start": [{"if": ["runde3"], "to": "pleite"}, {"if": [], "to": "start"}],
+  "start": {
+    "text": "Ein Mann mit Krawatte und nichts darunter winkt mit einem Bündel Zettel. „Wetten? Auf den Neuen, also dich? Eins zu drei! Auf deine Beerdigung? Eins zu eins Komma null eins.“",
+    "options": [
+      {
+        "text": "Dreißig auf mich, Runde eins.",
+        "if": ["!runde1", "!wette1"],
+        "price": 30,
+        "do": ["flag:wette1"],
+        "to": "drauf"
+      },
+      {
+        "text": "Dreißig auf mich, Runde zwei.",
+        "if": ["runde1", "!runde2", "!wette2"],
+        "price": 30,
+        "do": ["flag:wette2"],
+        "to": "drauf"
+      },
+      {
+        "text": "Sechzig auf mich, gegen den Titan.",
+        "if": ["runde2", "!runde3", "!wette3"],
+        "price": 60,
+        "do": ["flag:wette3"],
+        "to": "drauf"
+      },
+      {"text": "Der Titan. Hat der eine Schwäche?", "if": ["!runde3"], "to": "tipp"},
+      {"text": "Ich setze nie auf Verlierer."}
+    ]
+  },
+  "drauf": {
+    "text": "Er zählt, leckt am Zettel, lächelt mit einem Zahn. „Wenn du stirbst, gehört der Einsatz mir. Wenn du gewinnst, zahl ich dreifach. Beides wäre schade.“",
+    "options": [{"text": "Bis gleich."}]
+  },
+  "tipp": {
+    "text": "„Pst.“ Er sieht zum Tor. „Die Knie. Siebenundsiebzig Jahre im Stehen. Ohne seine Schoner sind die wie Zwieback. Aber die liegen in der Gästekabine, und das wäre Betrug.“ Er zwinkert. „Betrug nehme ich eins zu fünf.“",
+    "do": ["flag:knie_tipp"],
+    "options": [{"text": "Interessant."}]
+  },
+  "pleite": {
+    "text": "Toto-Toni sitzt auf einem leeren Koffer. „Siebenundsiebzig Jahre“, sagt er. „Siebenundsiebzig Jahre hat keiner gewonnen. Es war so ein schönes Geschäft.“",
+    "options": [{"text": "Wetten, dass du dich erholst?"}]
+  }
+}

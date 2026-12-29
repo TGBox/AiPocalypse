@@ -1,0 +1,29 @@
+{
+  "_start": [{"if": ["olm_satt|olm_tot"], "to": "laut"}, {"if": [], "to": "start"}],
+  "start": {
+    "text": "Eine Frau in Dunkelgrau hält dir einen Zettel hin: „PSST. DER OLM HÖRT.“ Sie blättert um: „WARE?“ Sie blättert um: „ODER TOT?“",
+    "options": [
+      {"text": "Auf „Ware“ zeigen.", "do": ["trade:schmugglerin"]},
+      {"text": "Auf „Olm“ zeigen und fragend schauen.", "to": "olm"},
+      {"text": "Auf Zehenspitzen gehen."}
+    ]
+  },
+  "olm": {
+    "text": "Sie blättert lange. „BLIND. HÖRT ALLES. HATTE HORST.“ Nächste Seite: „MAG WURST. MAG LIEDER. MAG KEINE NIESER.“ Letzte Seite, kleiner: „HORST HAT GENIEST.“",
+    "options": [
+      {"text": "Verständnisvoll nicken."},
+      {"text": "Auf „Ware“ zeigen.", "do": ["trade:schmugglerin"]}
+    ]
+  },
+  "laut": {
+    "text": "„ENDLICH!“, brüllt Frau Leise. „VIERZEHN JAHRE! WISSEN SIE, WIE VIELE WITZE ICH MIR GEMERKT HABE?“ Sie holt Luft. Es sind sehr viele, und alle handeln von Horst.",
+    "options": [
+      {"text": "Zeig mir lieber die Ware.", "do": ["trade:schmugglerin"]},
+      {"text": "Einen. Aber nur einen.", "to": "witz"}
+    ]
+  },
+  "witz": {
+    "text": "„Kommt Horst zum Olm“, sagt sie. Dann denkt sie nach. „Mehr war es eigentlich nicht.“",
+    "options": [{"text": "Sehr gut."}]
+  }
+}

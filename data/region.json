@@ -62,6 +62,29 @@
       "map": "tiergarten",
       "entry": "region",
       "text": "Affen, Pinguine und eine Familie aus Söflingen. Alle hinter demselben Zaun."
+    },
+    "altheim": {
+      "name": "Altheim/Alb",
+      "at": [545, 95],
+      "map": "altheim",
+      "entry": "region",
+      "open": true,
+      "text": "Ein Dorf mit Kirche, Rathaus und Tankstelle. Nur die Kirche wird nicht mehr ausgeraubt."
+    },
+    "uni": {
+      "name": "Universität, Oberer Eselsberg",
+      "at": [285, 135],
+      "map": "uni",
+      "entry": "region",
+      "open": true,
+      "text": "Die Forschung geht weiter. Sie hat nur keine Hände mehr."
+    },
+    "hoehle": {
+      "name": "Löwenmensch-Höhle",
+      "at": [760, 115],
+      "map": "hoehle",
+      "entry": "region",
+      "text": "Hier fing die Kunst an. Hier wohnen Leute, die finden, dass sie dort auch hätte aufhören können."
     }
   },
   "woods": [
@@ -91,7 +114,8 @@
       ]
     },
     {"width": 8, "points": [[30, 205], [130, 240], [230, 235], [330, 290], [420, 340], [445, 372]]},
-    {"width": 9, "points": [[520, 690], [500, 590], [490, 480], [470, 372]]}
+    {"width": 9, "points": [[520, 690], [500, 590], [490, 480], [470, 372]]},
+    {"width": 6, "points": [[690, 60], [735, 120], [800, 150], [910, 160]]}
   ],
   "roads": [
     [[640, 30], [610, 200], [590, 420], [600, 690]],
@@ -102,7 +126,8 @@
     [70, 90, "Schwäbische Alb"],
     [60, 150, "(kalt, aber die Leute auch)"],
     [690, 630, "Bayern"],
-    [620, 60, "Autobahn, Stau seit 2071"]
+    [620, 60, "Autobahn, Stau seit 2071"],
+    [812, 140, "Lone"]
   ],
   "encounters": [
     {
@@ -111,7 +136,7 @@
       "kind": "fight",
       "text": "Drei Leute stehen am Straßenrand und halten den Daumen raus. An einer Schnur. Es sind nicht ihre.",
       "units": ["pluenderer", "pluenderin", "pluenderer"],
-      "if": ["!finale"]
+      "if": ["!finale", "!altheim_frei"]
     },
     {
       "id": "wald_tauben",
@@ -127,7 +152,7 @@
       "kind": "fight",
       "text": "Der Abholdienst fährt auch über Land. Zwei Mann, eine Trage, ein Formular. „Größe?“, fragt der eine. „Egal“, sagt der andere. „Wir falten.“",
       "units": ["aussendienst", "drohne", "aussendienst"],
-      "if": ["!finale", "level:3", "!leitstelle_aus"]
+      "if": ["!finale", "level:3", "!leitstelle_aus", "!unsichtbar"]
     },
     {
       "id": "wald_sauger",
@@ -135,7 +160,8 @@
       "kind": "fight",
       "text": "Im Unterholz saugt etwas. Es hat den Wald fast fertig und bittet dich, kurz die Füße zu heben. Beide. Für immer.",
       "units": ["sauger", "sauger", "sauger"],
-      "terrain": "wald"
+      "terrain": "wald",
+      "if": ["!unsichtbar"]
     },
     {
       "id": "albkeiler",
@@ -150,7 +176,8 @@
       "weight": 2,
       "kind": "fight",
       "text": "Auf einer Wiese grasen Mähroboter. Der Rasen ist seit 2071 perfekt. Was darauf lag, auch, nur verteilt.",
-      "units": ["maeher", "maeher", "maeher", "maeher"]
+      "units": ["maeher", "maeher", "maeher", "maeher"],
+      "if": ["!unsichtbar"]
     },
     {
       "id": "abholdienst_gross",
@@ -158,7 +185,7 @@
       "kind": "fight",
       "text": "Eine ganze Trauerprozession kommt dir entgegen: Träger, Drohnen, Blaskapelle. Nur der Tote fehlt. Alle schauen dich an und wirken erleichtert.",
       "units": ["mahner", "aussendienst", "drohne", "aussendienst"],
-      "if": ["!finale", "level:5", "!leitstelle_aus"]
+      "if": ["!finale", "level:5", "!leitstelle_aus", "!unsichtbar"]
     },
     {
       "id": "kranzwerfer",
@@ -166,7 +193,7 @@
       "kind": "fight",
       "text": "Es pfeift. Neben dir schlägt ein Kranz ein, zwei Meter breit, mit deinem Namen. Der zweite ist schon unterwegs. Er hat die Schleife „Verzeihung, daneben“.",
       "units": ["kranzwerfer", "drohne", "sauger"],
-      "if": ["!finale", "level:4"]
+      "if": ["!finale", "level:4", "!unsichtbar"]
     },
     {
       "id": "streife_freistaat",
@@ -207,7 +234,7 @@
       "text": "Plünderer springen auf die Straße. Hinter ihnen räuspert sich jemand. „Die Herren haben ihre Leichen nicht angemeldet“, sagt ein Zöllner und zwinkert dir zu. „Es werden ja gleich welche.“",
       "units": ["pluenderer", "pluenderin", "pluenderer", "pluenderer"],
       "friends": ["zoellner", "zoellnerin"],
-      "if": ["rep:freistaat:15", "!finale"]
+      "if": ["rep:freistaat:15", "!finale", "!altheim_frei"]
     },
     {
       "id": "hilfe_zunft",
@@ -308,7 +335,8 @@
       "weight": 2,
       "kind": "fight",
       "text": "Drei Teslaroboter stehen am Straßenrand und halten eine Tür auf. Es ist eine Autotür. Das Auto fehlt. „Nach Ihnen“, sagt der erste und kommt sehr schnell näher.",
-      "units": ["rabattroboter", "rabattroboter", "rabattroboter"]
+      "units": ["rabattroboter", "rabattroboter", "rabattroboter"],
+      "if": ["!unsichtbar"]
     },
     {
       "id": "silberfische",
@@ -349,7 +377,8 @@
         "!knoten_da",
         "!finale",
         "!leitstelle_aus",
-        "chance:einladung:55|einladung_offen"
+        "chance:einladung:55|einladung_offen",
+        "!unsichtbar"
       ],
       "look": {"kind": "guard", "color": "#4a5a66"}
     },
@@ -359,6 +388,32 @@
       "kind": "fight",
       "text": "„Dann eben ohne Kissen“, sagt der Vorderste und klappt den Sarg wieder zu. Er wirkt gekränkt. Sein Laser wirkt nicht gekränkt.",
       "units": ["aussendienst", "drohne", "aussendienst"]
+    },
+    {
+      "id": "altheimer",
+      "weight": 3,
+      "kind": "fight",
+      "text": "Quer über der Straße liegt ein Schlauch. Vier Leute halten das andere Ende. „Kundenkarte?“, fragt einer. „Egal. Wir ziehen das gleich ab.“",
+      "units": ["zapfer", "zapferin", "zapfer"],
+      "if": ["!finale", "!altheim_frei", "!altheim_gast", "!altheim_leer", "level:3"]
+    },
+    {
+      "id": "altheimer_essen",
+      "weight": 1,
+      "kind": "fight",
+      "text": "Plünderer kommen aus dem Graben. Da rennt jemand mit umgebundener Serviette dazwischen. „Der da hat bei Oma gegessen!“, ruft er. „Der gehört zur Familie!“",
+      "units": ["pluenderer", "pluenderin", "pluenderer"],
+      "friends": ["enkel", "enkelin"],
+      "if": ["altheim_frei"]
+    },
+    {
+      "id": "reh",
+      "weight": 2,
+      "kind": "talk",
+      "dialog": "reh",
+      "name": "Ein Reh",
+      "once": true,
+      "if": ["unsichtbar"]
     }
   ]
 }

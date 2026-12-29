@@ -1,0 +1,25 @@
+{
+  "_start": [{"if": ["brot_geholt"], "to": "weg"}, {"if": [], "to": "start"}],
+  "start": {
+    "text": "Panzerglas, zwei Schlösser, ein Hygrometer. Darin liegt es auf rotem Samt: das letzte Brot der Welt. Am Glas sind auf Mundhöhe matte Stellen.",
+    "options": [
+      {"text": "Die Schlösser knacken.", "skill": "locks", "min": 60, "to": "auf"},
+      {"text": "Sich hinknien und von unten hineinsehen.", "skill": "electronics", "min": 25, "to": "unten"},
+      {"text": "Nur schauen."}
+    ]
+  },
+  "unten": {
+    "text": "Von unten sieht man eine Naht. Brot hat keine Naht. Jemand hat mit dem Fingernagel etwas in den Boden geritzt: „Gips. Es tut mir leid. Es war köstlich.“",
+    "do": ["flag:brot_wahrheit", "quest:brot:active", "xp:90"],
+    "options": [{"text": "Das erzähle ich keinem. Oder allen."}]
+  },
+  "auf": {
+    "text": "Klick. Klick. Das Glas geht auf, und sechsundfünfzig Jahre alte Luft kommt heraus. Du nimmst den Laib. Er ist erstaunlich schwer. An seine Stelle legst du, was gerade da ist: deinen linken Handschuh.",
+    "do": ["item:brotlaib:1", "flag:brot_geholt", "quest:brot:active", "xp:120", "karma:-1"],
+    "options": [{"text": "Gehen, ohne zu rennen."}]
+  },
+  "weg": {
+    "text": "In der Vitrine liegt nichts mehr oder ein Handschuh. Zwei Besucher stehen davor und sind ergriffen.",
+    "options": [{"text": "Moderne Kunst."}]
+  }
+}

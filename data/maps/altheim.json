@@ -1,0 +1,413 @@
+{
+  "name": "Altheim/Alb",
+  "floor": "grass",
+  "tint": "#c4b48e",
+  "music": "umland",
+  "live": true,
+  "place": "altheim",
+  "sky": true,
+  "goals": [
+    {
+      "group": "tankstelle",
+      "if": ["!altheim_frei", "!tankstelle_leer", "dora_tot"],
+      "do": [
+        "flag:tankstelle_leer",
+        "say:Die Tankstelle ist still. Eine Säule zählt noch weiter, aus Gewohnheit."
+      ]
+    },
+    {
+      "group": "ratswache",
+      "if": ["!altheim_frei", "!rathaus_leer", "schultes_tot"],
+      "do": ["flag:rathaus_leer", "say:Im Rathaus von Altheim ist jetzt niemand mehr dagegen."]
+    },
+    {
+      "group": "tankstelle",
+      "if": ["tankstelle_leer", "rathaus_leer", "!altheim_leer"],
+      "do": ["flag:altheim_leer", "karma:-2"]
+    },
+    {
+      "group": "ratswache",
+      "if": ["tankstelle_leer", "rathaus_leer", "!altheim_leer"],
+      "do": ["flag:altheim_leer", "karma:-2"]
+    }
+  ],
+  "floors": [
+    {"rect": [0, 25, 64, 7], "kind": "asphalt"},
+    {"rect": [34, 32, 28, 14], "kind": "slab"},
+    {"rect": [14, 18, 30, 7], "kind": "cobble"},
+    {"rect": [19, 4, 24, 14], "kind": "wood"},
+    {"rect": [39, 37, 14, 8], "kind": "tile"},
+    {"rect": [56, 37, 5, 8], "kind": "metal"}
+  ],
+  "entries": {"region": [3, 28], "platz": [31, 26]},
+  "exits": [{"rect": [0, 24, 1, 9], "to": "region"}, {"rect": [63, 24, 1, 9], "to": "region"}],
+  "objects": [
+    {
+      "id": "schild_altheim",
+      "at": [5, 24],
+      "prop": "sign",
+      "name": "Ortsschild",
+      "text": "„Altheim (Alb), Alb-Donau-Kreis.“ Darunter gesprüht: „Letzter Halt. Für immer.“ Darunter, in Schönschrift: „Bitte Schuhe abputzen.“"
+    },
+    {
+      "id": "kartoffeltopf",
+      "at": [7, 34],
+      "prop": "barrel",
+      "name": "Großer Topf",
+      "text": "Kartoffeln für zwanzig. Seit sechs Jahren jeden Tag frisch. Die Schalen sind inzwischen ein eigener Hügel mit Gras darauf."
+    },
+    {
+      "id": "hungerbrunnen",
+      "at": [22, 24],
+      "prop": "fountain",
+      "name": "Hungerbrunnen",
+      "text": "Auf der Alb gibt es Quellen, die nur fließen, wenn schlechte Zeiten kommen. Diese hier läuft seit 2071 durch. Jemand hat einen Eimer daruntergestellt, dann eine Wanne, dann ein Schwimmbecken."
+    },
+    {
+      "id": "tuer_rathaus",
+      "at": [30, 18],
+      "prop": "door",
+      "name": "Rathaus Altheim",
+      "text": "Schönes Fachwerk. An einen Balken hat jemand „Tretet ein“ geschnitzt und an den nächsten „Tretet nicht“. Beide haben Stiefelabdrücke."
+    },
+    {
+      "id": "tafel_rat",
+      "at": [29, 12],
+      "prop": "board",
+      "name": "Wahlergebnis",
+      "text": "„Der Schultes: 100 %. Ungültig: 41. Die Ungültigen liegen hinter der Kirche.“"
+    },
+    {
+      "id": "schreibtisch_schultes",
+      "at": [34, 6],
+      "prop": "desk",
+      "name": "Schreibtisch des Schultes",
+      "text": "Unbezahlte Rechnungen seit 2128. Darauf liegt, als Briefbeschwerer, ein kleines Bein aus Elfenbein. Rechts steht ein Glas für ein Gebiss. Es ist leer, aber feucht.",
+      "loot": {"loewe_bein": 1, "pfandbon": 14},
+      "lock": {
+        "skill": "locks",
+        "min": 35,
+        "text": "Eine Schublade mit Zahlenschloss. Der Schultes hat sein Geburtsjahr genommen und sich dabei verrechnet."
+      }
+    },
+    {
+      "id": "rat0",
+      "at": [21, 5],
+      "prop": "corpse",
+      "name": "Gemeinderat",
+      "text": "Er war dagegen. Man sieht noch, womit man ihn überzeugt hat.",
+      "solid": false
+    },
+    {
+      "id": "rat1",
+      "at": [23, 5],
+      "prop": "corpse",
+      "name": "Gemeinderat",
+      "text": "Sie hebt die Hand. Jemand hat sie mit einem Besenstiel festgebunden.",
+      "solid": false
+    },
+    {
+      "id": "rat2",
+      "at": [25, 5],
+      "prop": "corpse",
+      "name": "Gemeinderat",
+      "text": "Er war dagegen. Man sieht noch, womit man ihn überzeugt hat.",
+      "solid": false
+    },
+    {
+      "id": "rat3",
+      "at": [27, 5],
+      "prop": "corpse",
+      "name": "Gemeinderat",
+      "text": "Sie hebt die Hand. Jemand hat sie mit einem Besenstiel festgebunden.",
+      "solid": false
+    },
+    {
+      "id": "rat4",
+      "at": [22, 8],
+      "prop": "corpse",
+      "name": "Gemeinderat",
+      "text": "Er war dagegen. Man sieht noch, womit man ihn überzeugt hat.",
+      "solid": false
+    },
+    {
+      "id": "rat5",
+      "at": [25, 8],
+      "prop": "corpse",
+      "name": "Gemeinderat",
+      "text": "Sie hebt die Hand. Jemand hat sie mit einem Besenstiel festgebunden.",
+      "solid": false
+    },
+    {
+      "id": "gemeindekasse",
+      "at": [42, 9],
+      "prop": "locker",
+      "name": "Gemeindekasse",
+      "text": "„Für die neue Glocke.“ Die alte hat jemand über den vorigen Bürgermeister gestülpt. Man hört ihn bei Ostwind.",
+      "loot": {"pfandbon": 55, "muni_klammern": 20, "wundspray": 2},
+      "lock": {"skill": "locks", "min": 45, "text": "Drei Schlösser hintereinander. Zwei sind aufgemalt."}
+    },
+    {
+      "id": "wegweiser",
+      "at": [12, 30],
+      "prop": "sign",
+      "name": "Wegweiser",
+      "text": "„Löwenmensch-Höhle, Lonetal.“ Darunter, mit Blut: „Nicht klopfen.“",
+      "once": ["place:hoehle", "xp:15"],
+      "once_text": "Die Höhle steht jetzt auf deiner Karte. Das Blut ist noch feucht."
+    },
+    {
+      "id": "arrest",
+      "at": [40, 16],
+      "prop": "corpse",
+      "name": "Ein Bewerber",
+      "text": "Er ist bei der Wahl gegen den Schultes angetreten. Auf seinem Plakat steht „Ein frischer Wind“. Es zieht tatsächlich durch ihn hindurch.",
+      "solid": false,
+      "loot": {"pfandbon": 8, "vesper": 1},
+      "lore": "altheim"
+    },
+    {
+      "id": "kirche_altheim",
+      "at": [9, 16],
+      "prop": "board",
+      "name": "Tür der Marienkirche",
+      "text": "Zugenagelt, von innen. Auf dem Aushang steht: „Gottesdienst fällt aus. Beerdigungen durchgehend.“"
+    },
+    {
+      "id": "saeule1",
+      "at": [42, 34],
+      "prop": "pump",
+      "name": "Säule eins",
+      "text": "„Normal.“ Der Zeiger steht auf Null. Der Kunde daneben auch."
+    },
+    {
+      "id": "saeule2",
+      "at": [46, 34],
+      "prop": "pump",
+      "name": "Säule zwei",
+      "text": "„Super.“ Darunter hat jemand geschrieben: „Na ja.“"
+    },
+    {
+      "id": "saeule3",
+      "at": [50, 34],
+      "prop": "pump",
+      "name": "Säule drei",
+      "text": "„Diesel.“ Am Schlauch klebt ein Pflaster mit Bärchen."
+    },
+    {
+      "id": "saeule4",
+      "at": [54, 34],
+      "prop": "pump",
+      "name": "Säule vier",
+      "text": "Die einzige, die noch läuft.",
+      "dialog": "zapfsaeule"
+    },
+    {
+      "id": "preistafel",
+      "at": [58, 32],
+      "prop": "board",
+      "name": "Preistafel",
+      "text": "„A 1,79. B 1,85. AB 2,10. Null auf Anfrage.“ Der Preis steigt vor den Feiertagen."
+    },
+    {
+      "id": "tuer_tanke",
+      "at": [45, 36],
+      "prop": "door",
+      "name": "Tankstellenshop",
+      "text": "Eine Glocke bimmelt. Es ist ein Zahn an einer Schnur."
+    },
+    {
+      "id": "tuer_wasch",
+      "at": [58, 36],
+      "prop": "door",
+      "name": "Waschanlage",
+      "text": "„Bitte Antenne einfahren und Fenster schließen.“ Jemand hat dazugeschrieben: „Und Mund.“",
+      "lock": {
+        "skill": "locks",
+        "min": 45,
+        "key": "waschschluessel",
+        "text": "Ein Vorhängeschloss, frisch geölt. Hoffentlich geölt."
+      }
+    },
+    {
+      "id": "heisse_theke",
+      "at": [50, 44],
+      "prop": "counter",
+      "name": "Heiße Theke",
+      "text": "Seit 2071 warm gehalten. Die Bockwurst ist inzwischen so hart, dass man sie im Kampf als Zeugen aufruft.",
+      "loot": {"vesper": 2, "kaffee": 1}
+    },
+    {
+      "id": "kanister",
+      "at": [47, 43],
+      "prop": "crate",
+      "name": "Regal mit Kanistern",
+      "text": "Fünf Liter, zehn Liter, Tante Lore. Alles sauber beschriftet.",
+      "loot": {"akku": 5, "schrott": 2, "wundspray": 1},
+      "owner": "dora"
+    },
+    {
+      "id": "kofferraum",
+      "at": [33, 29],
+      "prop": "chest",
+      "name": "Offener Kofferraum",
+      "text": "Ein Warndreieck, eine Decke, ein Beifahrer. Das Warndreieck ist unbenutzt.",
+      "loot": {"muni_naegel": 14, "pfandbon": 11}
+    },
+    {
+      "id": "grabhaufen",
+      "at": [15, 17],
+      "prop": "plinth",
+      "name": "Frische Gräber",
+      "text": "Neun Hügel, ordentlich geharkt. Auf jedem steckt ein Tankbeleg."
+    }
+  ],
+  "units": [
+    {
+      "id": "zapfer0",
+      "type": "zapfer",
+      "at": [44, 32],
+      "group": "tankstelle",
+      "side": "hostile",
+      "calm_if": ["altheim_gast"],
+      "if": ["!altheim_frei"]
+    },
+    {
+      "id": "zapferin0",
+      "type": "zapferin",
+      "at": [52, 32],
+      "group": "tankstelle",
+      "side": "hostile",
+      "calm_if": ["altheim_gast"],
+      "if": ["!altheim_frei"]
+    },
+    {
+      "id": "zapfer1",
+      "type": "zapfer",
+      "at": [43, 38],
+      "group": "tankstelle",
+      "side": "hostile",
+      "calm_if": ["altheim_gast"],
+      "if": ["!altheim_frei"]
+    },
+    {
+      "id": "zapfer2",
+      "type": "zapfer",
+      "at": [29, 16],
+      "group": "ratswache",
+      "side": "hostile",
+      "calm_if": ["altheim_gast"],
+      "if": ["!altheim_frei"]
+    },
+    {
+      "id": "zapferin1",
+      "type": "zapferin",
+      "at": [34, 16],
+      "group": "ratswache",
+      "side": "hostile",
+      "calm_if": ["altheim_gast"],
+      "if": ["!altheim_frei"]
+    },
+    {
+      "id": "zapfer3",
+      "type": "zapfer",
+      "at": [37, 9],
+      "group": "ratswache",
+      "side": "hostile",
+      "calm_if": ["altheim_gast"],
+      "if": ["!altheim_frei"]
+    },
+    {
+      "id": "zapferin2",
+      "type": "zapferin",
+      "at": [26, 20],
+      "group": "ratswache",
+      "side": "hostile",
+      "calm_if": ["altheim_gast"],
+      "if": ["!altheim_frei"]
+    },
+    {"id": "siggi0", "type": "siggi", "at": [12, 28], "facing": 3},
+    {
+      "id": "dora0",
+      "type": "dora",
+      "at": [49, 38],
+      "facing": 0,
+      "group": "tankstelle",
+      "side": "hostile",
+      "calm_if": ["altheim_gast"],
+      "if": ["!altheim_frei"]
+    },
+    {
+      "id": "schultes0",
+      "type": "schultes",
+      "at": [24, 9],
+      "facing": 0,
+      "group": "ratswache",
+      "side": "hostile",
+      "calm_if": ["altheim_gast"],
+      "if": ["!altheim_frei"]
+    },
+    {"id": "dora1", "type": "dora", "at": [28, 21], "facing": 1, "if": ["altheim_frei"]},
+    {"id": "schultes1", "type": "schultes", "at": [36, 21], "facing": 1, "if": ["altheim_frei"]},
+    {"id": "enkel0", "type": "enkelin", "at": [30, 21], "facing": 1, "if": ["altheim_frei"]},
+    {"id": "enkel1", "type": "enkel", "at": [32, 21], "facing": 1, "if": ["altheim_frei"]},
+    {"id": "enkel2", "type": "enkelin", "at": [34, 21], "facing": 1, "if": ["altheim_frei"]},
+    {"id": "enkel3", "type": "enkel", "at": [28, 23], "facing": 4, "if": ["altheim_frei"]},
+    {"id": "enkel4", "type": "enkelin", "at": [30, 23], "facing": 4, "if": ["altheim_frei"]},
+    {"id": "enkel5", "type": "enkel", "at": [34, 23], "facing": 4, "if": ["altheim_frei"]},
+    {"id": "enkel6", "type": "enkelin", "at": [36, 23], "facing": 4, "if": ["altheim_frei"]},
+    {"id": "hiltrud0", "type": "hiltrud", "at": [8, 32], "facing": 0, "if": ["!altheim_frei"]},
+    {"id": "hiltrud1", "type": "hiltrud", "at": [32, 23], "facing": 4, "if": ["altheim_frei"]},
+    {"id": "traugott0", "type": "traugott", "at": [58, 42], "facing": 0, "if": ["!traugott_frei"]}
+  ],
+  "rows": [
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "................................................................",
+    "................................................................",
+    "..GGGGGGGGGGGG....HHHHHHHHHHHHHHHHHHHHHHHHHH....111111111111....",
+    "..GGGGGGGGGGGG....Hk...........H..........kH....111111111111....",
+    "..GGGGGGGGGGGG....Hk..s.s.s....H..........kH....111111111111....",
+    "..GGGGGGGGGGGG....H..ttttttt...H..........kH....111111111111....",
+    "..GGGGGGGGGGGG....H..ttttttt...H...........H....111111111111....",
+    "..GGGGGGGGGGGG....H..s.ss.ss...H...........H..T.111111111111....",
+    "..GGGGGGGGGGGG....H............H...........H....111111111111....",
+    "..GGGGGGGGGGGG..T.H............H...........H....111111111111....",
+    "..GGGGGGGGGGGG....HHHHHHH.HHHHHHHHHHH.HHHHHH....................",
+    "..GGGGGGGGGGGG....H........................H....................",
+    "..GGGGGGGGGGGG....H........................H....................",
+    "..GGGGGGGGGGGG....H.....nnn.......pp..pp...H....333333333333....",
+    "..GGGGGGGGGGGG....H........................H....333333333333....",
+    "..................H.B......................H....333333333333....",
+    "..................H........................H..T.333333333333....",
+    "..................HHHHHHHHHHHH.HHHHHHHHHHHHH....333333333333....",
+    "...T............................................333333333333....",
+    "................................................333333333333....",
+    "............................s.s.s.s.s...........................",
+    ".....w....................u.tttttttttt........................T.",
+    "............................s.s.s.s.s...............w...........",
+    "................L.............................L.................",
+    "...........x....................................................",
+    "...........x............................................aa......",
+    "........aa.x..................w.........u.......................",
+    "....................u...........................................",
+    "................................................................",
+    "........a..x.....................w.......................u......",
+    "...........x..............................P.......P.............",
+    "................................................................",
+    ".T..................................L.......................L...",
+    "...............T................................................",
+    "................................................................",
+    "..22222222222..................T......WWWWWWW.WWWWWWWW.qqq.qqq..",
+    "..22222222222....55555555555..........W..............W.q.....q..",
+    "..22222222222....55555555555..........W.............bW.q.....q..",
+    "..22222222222....55555555555..........W..............W.q.....q..",
+    "..22222222222....55555555555..........W.........nnn..W.q.....q..",
+    "..22222222222....55555555555..........W..............W.q.....q..",
+    "..22222222222....55555555555..T.......Wkkk..kkk......W.q.....q..",
+    "..22222222222....55555555555..........W..............W.q.....q..",
+    ".................55555555555..........W.cc..........vW.q.....q..",
+    ".................................T....WWWWWWWWWWWWWWWW.qqqqqqq..",
+    "................................................................",
+    "................................................................"
+  ]
+}

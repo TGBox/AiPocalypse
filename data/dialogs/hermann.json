@@ -1,0 +1,88 @@
+{
+  "_start": [{"if": ["hermann_frei"], "to": "frei"}, {"if": [], "to": "start"}],
+  "start": {
+    "text": "Der Teig füllt das halbe Zimmer. Er hebt und senkt sich. Oben schwimmt eine Dienstmütze. Eine Blase platzt. „Hunger?“, fragt sie. Die nächste platzt. „Ich nicht mehr. Ich hatte Dieter.“",
+    "options": [
+      {"text": "Du hast den Nachtwächter gegessen?", "to": "dieter"},
+      {"text": "Kann man aus dir Brot backen?", "to": "backen"},
+      {"text": "Ich komme wieder, wenn ich satt bin."}
+    ]
+  },
+  "dieter": {
+    "text": "Blubb. „Er hat sich dazugelegt. Er sagte, ich sei der Einzige, der warm ist.“ Blubb. „Er ist noch da. Verteilt.“ Eine kleine Blase, etwas tiefer: „Hallo“, sagt Dieter.",
+    "options": [
+      {"text": "Hallo, Dieter.", "do": ["karma:1"], "to": "backen"},
+      {"text": "Mir ist nicht gut."}
+    ]
+  },
+  "backen": {
+    "text": "„Man kann“, blubbert Hermann. „Jeden Tag. Für immer. Dafür bin ich da. Seit 2021 will mich keiner mehr füttern.“ Der Teig rückt näher. „Ich brauche Salz, Wärme und eine Familie. Trag mich zu jemandem. Aber nur zu einem. Ich fremdle.“",
+    "options": [
+      {"text": "Zu den Leuten in der Schlange draußen.", "if": ["!emil_tot"], "to": "schlange"},
+      {"text": "Auf die Wilhelmsburg.", "to": "burg"},
+      {"text": "Zur Zunft ins Fischerviertel.", "to": "zunft"},
+      {"text": "In den Freistaat nach Neu-Ulm.", "to": "freistaat"},
+      {"text": "Ich überlege es mir."}
+    ]
+  },
+  "schlange": {
+    "text": "Vierzehn Hungrige tragen neunhundert Kilo Teig auf die Straße, mit der Vorsicht von Leuten, die ihr Mittagessen siezen. Abends riecht die ganze Salzstadelgasse nach Brot. Es ist ein Geruch, bei dem Türen aufgehen, die seit Jahrzehnten zu waren. Hinter einer saß noch jemand.",
+    "do": [
+      "flag:hermann_frei",
+      "flag:hermann_schlange",
+      "quest:brot:done",
+      "karma:8",
+      "xp:320",
+      "item:frisches_brot:4",
+      "remove:hermann"
+    ],
+    "options": [{"text": "Hinten anstellen."}]
+  },
+  "burg": {
+    "text": "Du füllst Hermann in elf Eimer. Auf der Burg backen sie noch in der Nacht. Zweihundert Leute, die laut Akte tot sind, streiten sich um das Endstück. Vor dem Museum wird die Schlange kürzer. Nicht, weil jemand drankommt.",
+    "do": [
+      "flag:hermann_frei",
+      "flag:hermann_burg",
+      "quest:brot:done",
+      "water:1",
+      "xp:280",
+      "item:frisches_brot:4",
+      "remove:hermann"
+    ],
+    "options": [{"text": "Lasst es euch schmecken."}]
+  },
+  "zunft": {
+    "text": "Die Zunft holt ihn mit einem Leichenwagen ab, es war der einzige mit Hubmatte. Ab morgen gibt es Fischbrötchen. Fisch gibt es nicht. Sie sagen, das Brötchen sei die Hauptsache und den Rest solle man nicht fragen.",
+    "do": [
+      "flag:hermann_frei",
+      "flag:hermann_zunft",
+      "quest:brot:done",
+      "rep:zunft:18",
+      "rep:freistaat:-5",
+      "xp:280",
+      "item:frisches_brot:3",
+      "item:pfandbon:60",
+      "remove:hermann"
+    ],
+    "options": [{"text": "Ich frage nicht."}]
+  },
+  "freistaat": {
+    "text": "Hermann überquert die Donau in einem Weißbierfass. Der Zoll notiert ihn als „Person, ledig“. Drüben machen sie Brezen aus ihm. Er sagt, die Verrenkungen täten ihm gut.",
+    "do": [
+      "flag:hermann_frei",
+      "flag:hermann_freistaat",
+      "quest:brot:done",
+      "rep:freistaat:18",
+      "rep:zunft:-5",
+      "xp:280",
+      "item:frisches_brot:3",
+      "item:pfandbon:60",
+      "remove:hermann"
+    ],
+    "options": [{"text": "Servus, Hermann."}]
+  },
+  "frei": {
+    "text": "Ein Rest Teig in der Ecke hebt sich. „Grüß die Familie“, blubbert er.",
+    "options": [{"text": "Mache ich."}]
+  }
+}

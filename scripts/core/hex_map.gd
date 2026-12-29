@@ -70,6 +70,12 @@ func add_object(object: Dictionary) -> void:
 	_objects_by_cell[to_cell(object["at"])] = object
 
 
+## For something that turns up while the hero is already here.
+func place_object(object: Dictionary) -> void:
+	add_object(object)
+	_refresh_point(to_cell(object["at"]))
+
+
 func remove_object(object: Dictionary) -> void:
 	objects.erase(object)
 	_objects_by_cell.erase(to_cell(object["at"]))

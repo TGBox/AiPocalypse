@@ -1,0 +1,255 @@
+{
+  "name": "Universität, Oberer Eselsberg",
+  "floor": "grass",
+  "tint": "#a8b4a8",
+  "music": "amt",
+  "live": true,
+  "place": "uni",
+  "sky": true,
+  "floors": [
+    {"rect": [0, 36, 58, 8], "kind": "cobble"},
+    {"rect": [0, 34, 58, 3], "kind": "asphalt"},
+    {"rect": [5, 3, 48, 30], "kind": "tile"},
+    {"rect": [21, 3, 16, 9], "kind": "marble"},
+    {"rect": [5, 3, 15, 9], "kind": "stone"},
+    {"rect": [31, 23, 22, 10], "kind": "wood"}
+  ],
+  "entries": {"region": [24, 38], "festung": [51, 19]},
+  "exits": [{"rect": [0, 34, 1, 10], "to": "region"}, {"rect": [57, 34, 1, 10], "to": "region"}],
+  "objects": [
+    {
+      "id": "schild_uni",
+      "at": [22, 37],
+      "prop": "sign",
+      "name": "Universität",
+      "text": "„Forschung, Lehre, Leere.“ Das letzte Wort ist nachträglich, die Farbe ist noch rot."
+    },
+    {
+      "id": "tuer_uni",
+      "at": [24, 33],
+      "prop": "door",
+      "name": "Haupteingang",
+      "text": "Öffnungszeiten: „Bis auf Weiteres.“ Weiteres ist eingetreten."
+    },
+    {
+      "id": "schwarzes_brett",
+      "at": [14, 14],
+      "prop": "board",
+      "name": "Schwarzes Brett",
+      "text": "„Suche Zimmer.“ „Suche Lerngruppe.“ „Suche irgendwen.“ Auf dem letzten Zettel fehlen alle Abreißstreifen, der Wind war es."
+    },
+    {
+      "id": "mensa",
+      "at": [9, 27],
+      "prop": "counter",
+      "name": "Mensa, Ausgabe 2",
+      "text": "Stammessen: „Eintopf“. Er hat eine Haut. Die Haut hat Sommersprossen.",
+      "loot": {"vesper": 2, "kaffee": 1}
+    },
+    {
+      "id": "professor",
+      "at": [42, 24],
+      "prop": "corpse",
+      "name": "Der Professor",
+      "text": "Letzte Folie: „Und damit kommen wir zum Wichtigsten:“ Danach kommt nichts mehr.",
+      "solid": false
+    },
+    {
+      "id": "student0",
+      "at": [35, 25],
+      "prop": "corpse",
+      "name": "Student",
+      "text": "Er hat mitgeschrieben, bis zum Schluss. Der letzte Satz lautet: „Kommt das dran?“",
+      "solid": false
+    },
+    {
+      "id": "student1",
+      "at": [38, 27],
+      "prop": "corpse",
+      "name": "Student",
+      "text": "Eingeschlafen. Damals noch freiwillig.",
+      "solid": false
+    },
+    {
+      "id": "student2",
+      "at": [47, 25],
+      "prop": "corpse",
+      "name": "Student",
+      "text": "Er hat mitgeschrieben, bis zum Schluss. Der letzte Satz lautet: „Kommt das dran?“",
+      "solid": false
+    },
+    {
+      "id": "student3",
+      "at": [45, 29],
+      "prop": "corpse",
+      "name": "Student",
+      "text": "Eingeschlafen. Damals noch freiwillig.",
+      "solid": false
+    },
+    {
+      "id": "student4",
+      "at": [34, 31],
+      "prop": "corpse",
+      "name": "Student",
+      "text": "Er hat mitgeschrieben, bis zum Schluss. Der letzte Satz lautet: „Kommt das dran?“",
+      "solid": false
+    },
+    {
+      "id": "student5",
+      "at": [50, 31],
+      "prop": "corpse",
+      "name": "Student",
+      "text": "Eingeschlafen. Damals noch freiwillig.",
+      "solid": false
+    },
+    {
+      "id": "seziertisch",
+      "at": [11, 8],
+      "prop": "table",
+      "name": "Seziertisch vier",
+      "text": "Leer. Am großen Zeh hängt noch ein Zettel, am Zeh hängt sonst nichts.",
+      "loot": {"skalpell": 1, "wundspray": 2}
+    },
+    {
+      "id": "glasregal",
+      "at": [18, 10],
+      "prop": "locker",
+      "name": "Regal mit Gläsern",
+      "text": "Acht Hirne, nach Fächern sortiert. Eines schnarcht.",
+      "loot": {"hirn_im_glas": 1, "pfandbon": 8},
+      "owner": "dekan"
+    },
+    {
+      "id": "tuer_archiv",
+      "at": [45, 12],
+      "prop": "door",
+      "name": "Archiv",
+      "text": "Dahinter blättert jemand, sehr schnell und mit vielen Beinen.",
+      "lock": {
+        "skill": "locks",
+        "min": 50,
+        "key": "archivschluessel",
+        "text": "„Nur für Lebende“ steht am Schloss. Das hat bisher gereicht."
+      }
+    },
+    {
+      "id": "schrank_a",
+      "at": [51, 5],
+      "prop": "locker",
+      "name": "Schublade „Abgelehnt“",
+      "text": "Ganz hinten, neunhundert Seiten, mit einer Klammer aus Gold. Auf dem Deckblatt ist ein Wasserfleck. Es war kein Wasser.",
+      "loot": {"spatz_arbeit": 1}
+    },
+    {
+      "id": "schrank_arm",
+      "at": [39, 10],
+      "prop": "vitrine",
+      "name": "Der sogenannte Stab",
+      "text": "Elf Doktorarbeiten liegen darunter. Er sei ein Zepter, ein Kalender, eine Flöte, ein Fieberthermometer. Es ist ein Arm.",
+      "holds": "ivory",
+      "loot": {"loewe_arm": 1}
+    },
+    {
+      "id": "hausmeister",
+      "at": [24, 20],
+      "prop": "corpse",
+      "name": "Der Hausmeister",
+      "text": "Er hat keinen Kopf, aber einen Mopp.",
+      "dialog": "hausmeister"
+    },
+    {
+      "id": "festung_uni",
+      "at": [52, 19],
+      "prop": "hatch",
+      "name": "Klappe zur Bundesfestung",
+      "text": "Eine Klappe mit Bundesadler, der die Augen zuhat. Darunter geht es in die Festung.",
+      "exit": {"map": "festung", "entry": "uni"},
+      "lock": {
+        "skill": "locks",
+        "min": 65,
+        "key": "festungsschluessel",
+        "text": "Ein Schloss von 1859, dick wie ein Oberschenkel. Es wurde nie geöffnet und ist beleidigt, dass du es versuchst."
+      }
+    }
+  ],
+  "units": [
+    {"id": "dekan0", "type": "dekan", "at": [28, 6], "facing": 1},
+    {"id": "beisitzerin0", "type": "beisitzerin", "at": [26, 6], "facing": 1},
+    {"id": "beisitzer0", "type": "beisitzer", "at": [30, 6], "facing": 1},
+    {"id": "kevin0", "type": "dauerstudent", "at": [42, 29], "facing": 4, "if": ["!kevin_fertig"]},
+    {"id": "kevin1", "type": "dauerstudent", "at": [25, 31], "facing": 1, "if": ["kevin_fertig"]},
+    {
+      "id": "praeparat0",
+      "type": "praeparat",
+      "at": [8, 10],
+      "facing": 1,
+      "group": "anatomie",
+      "side": "hostile"
+    },
+    {
+      "id": "praeparat1",
+      "type": "praeparat",
+      "at": [13, 4],
+      "facing": 1,
+      "group": "anatomie",
+      "side": "hostile"
+    },
+    {
+      "id": "praeparat2",
+      "type": "praeparat",
+      "at": [16, 9],
+      "facing": 1,
+      "group": "anatomie",
+      "side": "hostile"
+    },
+    {"id": "fisch0", "type": "silberfisch", "at": [41, 5], "facing": 1, "group": "archiv", "side": "hostile"},
+    {"id": "fisch1", "type": "silberfisch", "at": [48, 8], "facing": 1, "group": "archiv", "side": "hostile"},
+    {"id": "fisch2", "type": "silberfisch", "at": [43, 11], "facing": 1, "group": "archiv", "side": "hostile"}
+  ],
+  "rows": [
+    "..........................................................",
+    "..........................................................",
+    "....qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq....",
+    "....q.............c.q................q.kkkkkk.kkkkkk.q....",
+    "....q...............q................q...............q....",
+    "....q..B...B...B....q................q...............q....",
+    "....q...............q................q.kkkkkk.kkkkkk.q....",
+    "....q...............q................q...............q....",
+    "....q..B.......B....q................q...............q....",
+    "....q...............q................q.kkkkkk.kkkkkk.q....",
+    "....q.c.............q................q...............q..T.",
+    "....q...............q................q...............q....",
+    "....qqqqqqqq.qqqqqqqqqqqqqqq.qqqqqqqqqqqqqqqq.qqqqqqqq....",
+    "....q................................................q....",
+    "....q..b..........................................b..q....",
+    "....q................................................q....",
+    "....q................................................q....",
+    "....q.....p.........p.............p.........p........q....",
+    "....q................................................q....",
+    "....q................................................q....",
+    ".T..q................................................q....",
+    "....q................................................q....",
+    "....qqqqqqqqqqq..qqqqqqqqqqqqqqqqqqqqqqqqq.qqqqqqqqqqq....",
+    "....q.........................q......................q....",
+    "....q.........................q......................q....",
+    "....q...nnn...................q..ss.sssss..ssss.sss..q....",
+    "....q.........................q......................q....",
+    "....q............................sssss.ss..ssssssss..q....",
+    "....q...........s....................................q....",
+    "....q...tt......tt......tt....q..ssssssss..ss.sssss..q....",
+    "....q...s................s....q......................q....",
+    "....q.........................q..s.ssssss..sssssss...q....",
+    "....q.........................q......................q....",
+    "....qqqqqqqqqqqqqqqqqqqq.qqqqqqqqqqqqqqqqqqqqqqqqqqqqq....",
+    "..........................................................",
+    "..................L.....................L.................",
+    "..........................................................",
+    "........................................................T.",
+    "..T.......................................................",
+    "......u...................................................",
+    "..................................................T.......",
+    "..........T...................T.....u.....................",
+    ".........................w................................",
+    ".........................................................."
+  ]
+}

@@ -1,0 +1,281 @@
+{
+  "name": "Theater Ulm",
+  "floor": "cobble",
+  "tint": "#a89a90",
+  "music": "orgel",
+  "live": true,
+  "place": "theater",
+  "sky": true,
+  "floors": [
+    {"rect": [0, 36, 46, 8], "kind": "cobble"},
+    {"rect": [5, 3, 36, 32], "kind": "wood"},
+    {"rect": [13, 3, 20, 10], "kind": "marble"},
+    {"rect": [5, 29, 36, 6], "kind": "tile"}
+  ],
+  "entries": {"city": [2, 40], "festung": [30, 5]},
+  "exits": [{"rect": [0, 38, 1, 6], "to": "city"}, {"rect": [45, 38, 1, 6], "to": "city"}],
+  "objects": [
+    {
+      "id": "plakat",
+      "at": [18, 37],
+      "prop": "board",
+      "name": "Plakat",
+      "text": "„Heute: DER WELTUNTERGANG. Tragödie in unbegrenzt vielen Akten. Für Kinder unter sechs Jahren nur, wenn vorhanden.“"
+    },
+    {
+      "id": "tuer_theater",
+      "at": [23, 35],
+      "prop": "door",
+      "name": "Theater Ulm",
+      "text": "Die Türgriffe sind zwei Hände. Eine drückt zurück."
+    },
+    {
+      "id": "garderobe",
+      "at": [11, 30],
+      "prop": "locker",
+      "name": "Garderobe",
+      "text": "Vierzig Mäntel, seit 2071. In einem steckt noch ein Zettel: „Bin gleich zurück, halt mir den Platz.“",
+      "loot": {"pfandbon": 16, "vesper": 1, "dietrich": 2},
+      "owner": "intendantin"
+    },
+    {
+      "id": "kreuz",
+      "at": [23, 8],
+      "prop": "sign",
+      "name": "Kreuz aus Klebeband",
+      "text": "Hier steht der Tod.",
+      "dialog": "auffuehrung",
+      "solid": false
+    },
+    {
+      "id": "manfred",
+      "at": [19, 9],
+      "prop": "corpse",
+      "name": "Manfred",
+      "text": "Er spielt noch. Man soll ihn nicht unterbrechen.",
+      "solid": false,
+      "lore": "theater"
+    },
+    {
+      "id": "fundus",
+      "at": [36, 9],
+      "prop": "chest",
+      "name": "Schrank im Fundus",
+      "text": "Kronen, Eselsköpfe, ein Paar Flügel. Ganz hinten hängt der Tod. Der Schrank hat innen eine Klinke, und die ist warm.",
+      "loot": {"todeskostuem": 1, "kaffee": 1},
+      "if": ["quest:theater:active|gespielt"]
+    },
+    {
+      "id": "fundus_zu",
+      "at": [36, 9],
+      "prop": "chest",
+      "name": "Schrank im Fundus",
+      "text": "Er geht nicht auf. Von innen sagt jemand: „Besetzt.“",
+      "if": ["!quest:theater:active", "!gespielt"]
+    },
+    {
+      "id": "schminktisch",
+      "at": [7, 7],
+      "prop": "desk",
+      "name": "Schminktisch",
+      "text": "Drei Sorten Totenblass, ein Topf Kunstblut. Einer der beiden Töpfe ist kein Kunstblut.",
+      "loot": {"wundspray": 1, "pfandbon": 7},
+      "owner": "intendantin"
+    },
+    {
+      "id": "souffleur",
+      "at": [23, 13],
+      "prop": "hatch",
+      "name": "Souffleurkasten",
+      "text": "Darin sitzt die Aushilfe. Sie ist seit 1998 nicht abgelöst worden und flüstert immer noch, aber nur Vokale."
+    },
+    {
+      "id": "zuschauer0",
+      "at": [9, 16],
+      "prop": "corpse",
+      "name": "Zuschauer, Reihe eins",
+      "text": "Er hat die Beine übereinandergeschlagen. Seit ungefähr 2080 gehören sie nicht mehr ihm.",
+      "solid": false,
+      "loot": {"pfandbon": 5}
+    },
+    {
+      "id": "zuschauer1",
+      "at": [12, 16],
+      "prop": "corpse",
+      "name": "Zuschauerin mit Opernglas",
+      "text": "Sie sieht genau hin. Hinter dem Opernglas wohnt eine Meise.",
+      "solid": false
+    },
+    {
+      "id": "zuschauer2",
+      "at": [15, 18],
+      "prop": "corpse",
+      "name": "Ehepaar, zur Hälfte",
+      "text": "Neben ihr ist ein Platz frei. Darauf liegt ein Zettel: „Bin gleich zurück.“",
+      "solid": false
+    },
+    {
+      "id": "zuschauer3",
+      "at": [19, 18],
+      "prop": "corpse",
+      "name": "Zuschauer, Reihe eins",
+      "text": "Er hat die Beine übereinandergeschlagen. Seit ungefähr 2080 gehören sie nicht mehr ihm.",
+      "solid": false,
+      "loot": {"pfandbon": 8}
+    },
+    {
+      "id": "zuschauer4",
+      "at": [26, 16],
+      "prop": "corpse",
+      "name": "Zuschauerin mit Opernglas",
+      "text": "Sie sieht genau hin. Hinter dem Opernglas wohnt eine Meise.",
+      "solid": false
+    },
+    {
+      "id": "zuschauer5",
+      "at": [30, 16],
+      "prop": "corpse",
+      "name": "Ehepaar, zur Hälfte",
+      "text": "Neben ihr ist ein Platz frei. Darauf liegt ein Zettel: „Bin gleich zurück.“",
+      "solid": false
+    },
+    {
+      "id": "zuschauer6",
+      "at": [34, 18],
+      "prop": "corpse",
+      "name": "Zuschauer, Reihe eins",
+      "text": "Er hat die Beine übereinandergeschlagen. Seit ungefähr 2080 gehören sie nicht mehr ihm.",
+      "solid": false,
+      "loot": {"pfandbon": 7}
+    },
+    {
+      "id": "zuschauer7",
+      "at": [28, 20],
+      "prop": "corpse",
+      "name": "Zuschauerin mit Opernglas",
+      "text": "Sie sieht genau hin. Hinter dem Opernglas wohnt eine Meise.",
+      "solid": false
+    },
+    {
+      "id": "zuschauer8",
+      "at": [11, 20],
+      "prop": "corpse",
+      "name": "Ehepaar, zur Hälfte",
+      "text": "Neben ihr ist ein Platz frei. Darauf liegt ein Zettel: „Bin gleich zurück.“",
+      "solid": false
+    },
+    {
+      "id": "zuschauer9",
+      "at": [17, 22],
+      "prop": "corpse",
+      "name": "Zuschauer, Reihe eins",
+      "text": "Er hat die Beine übereinandergeschlagen. Seit ungefähr 2080 gehören sie nicht mehr ihm.",
+      "solid": false,
+      "loot": {"pfandbon": 6}
+    },
+    {
+      "id": "zuschauer10",
+      "at": [27, 24],
+      "prop": "corpse",
+      "name": "Zuschauerin mit Opernglas",
+      "text": "Sie sieht genau hin. Hinter dem Opernglas wohnt eine Meise.",
+      "solid": false
+    },
+    {
+      "id": "zuschauer11",
+      "at": [33, 22],
+      "prop": "corpse",
+      "name": "Ehepaar, zur Hälfte",
+      "text": "Neben ihr ist ein Platz frei. Darauf liegt ein Zettel: „Bin gleich zurück.“",
+      "solid": false
+    },
+    {
+      "id": "zuschauer12",
+      "at": [14, 26],
+      "prop": "corpse",
+      "name": "Zuschauer, Reihe eins",
+      "text": "Er hat die Beine übereinandergeschlagen. Seit ungefähr 2080 gehören sie nicht mehr ihm.",
+      "solid": false,
+      "loot": {"pfandbon": 5}
+    },
+    {
+      "id": "zuschauer13",
+      "at": [31, 26],
+      "prop": "corpse",
+      "name": "Zuschauerin mit Opernglas",
+      "text": "Sie sieht genau hin. Hinter dem Opernglas wohnt eine Meise.",
+      "solid": false
+    },
+    {
+      "id": "abgang_liegt",
+      "at": [26, 7],
+      "prop": "corpse",
+      "name": "Herr Abgang",
+      "text": "Die Augen offen, wie er es gelehrt hat.",
+      "solid": false,
+      "if": ["abgang_echt"]
+    },
+    {
+      "id": "festung_theater",
+      "at": [30, 4],
+      "prop": "hatch",
+      "name": "Klappe zur Bundesfestung",
+      "text": "Eine Klappe mit Bundesadler, der die Augen zuhat. Darunter geht es in die Festung.",
+      "exit": {"map": "festung", "entry": "theater"}
+    }
+  ],
+  "units": [
+    {"id": "intendantin0", "type": "intendantin", "at": [20, 6], "facing": 1},
+    {"id": "abgang0", "type": "abgang", "at": [28, 6], "facing": 2, "if": ["!abgang_heim", "!abgang_echt"]},
+    {"id": "ensemble0", "type": "ensemble", "at": [16, 7], "facing": 1},
+    {"id": "ensemble1", "type": "ensemble", "at": [8, 9], "facing": 2},
+    {"id": "ensemble2", "type": "ensemble", "at": [30, 31], "facing": 3},
+    {"id": "kritiker0", "type": "kritiker", "at": [22, 20], "facing": 4}
+  ],
+  "rows": [
+    "..............................................",
+    "..............................................",
+    "....55555555555555555555555555555555555555....",
+    "....5k......5....................5.xx.c.k5....",
+    "....5k..tt..5p..................p5......k5....",
+    "....5k......5....................5.......5....",
+    "....5.......5....................5.......5....",
+    "....5.......5....................5.......5....",
+    "....5....................................5....",
+    "....5....................................5....",
+    "....5.x.....5....................5.....B.5....",
+    "....5.......5....................5.......5....",
+    "....55555..55....................55..55555....",
+    "....5....................................5....",
+    "....5....................................5....",
+    "....5....................................5....",
+    "....5.....ss.ssssssss....s.sss.ssssss....5....",
+    "....5....................................5....",
+    "....5....ssssss.sss.s....sssssssss.ss....5....",
+    "....5....................................5....",
+    "....5....ss.sssssssss....sss.ssssssss....5....",
+    "....5....................................5....",
+    "....5....ssssssss.sss....ssssssss.sss....5....",
+    "....5....................................5....",
+    "....5....ssssssssssss....ss.sssssssss....5....",
+    "....5....................................5....",
+    "....5....sssss.ssssss....ssssss.sssss....5....",
+    "....5....................................5....",
+    "....555555555..5555555555555555..555555555....",
+    "....5....................................5....",
+    "....5...............nnnnn................5....",
+    "....5...p............................p...5....",
+    "....5....................................5....",
+    "....5....................................5....",
+    "....5....................................5....",
+    "....5555555555555555555.555555555555555555....",
+    "..............................................",
+    "..............................................",
+    "...T........L.....................L.......T...",
+    "..............................................",
+    "..............................................",
+    "....................u.......................w.",
+    "...T..........................................",
+    ".............................................."
+  ]
+}

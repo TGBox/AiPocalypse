@@ -1,0 +1,72 @@
+{
+  "_start": [
+    {"if": ["hermann_schlange"], "to": "satt"},
+    {"if": ["brot_verteilt"], "to": "gips"},
+    {"if": ["quest:brot:active"], "to": "warten"},
+    {"if": [], "to": "start"}
+  ],
+  "start": {
+    "text": "Vierzehn Leute stehen vor dem Museum, einer dünner als der andere. „Hinten anstellen“, sagt der Erste. „Heute ist es so weit, hab ich im Gefühl.“ Er hat es seit vier Jahren im Gefühl. Ansonsten hat er wenig darin.",
+    "options": [
+      {"text": "Worauf wartet ihr?", "to": "worauf"},
+      {"text": "Wer ist der da hinten?", "to": "oskar"},
+      {"text": "Ich stelle mich nicht an."}
+    ]
+  },
+  "oskar": {
+    "text": "„Oskar. Er hat die Schlange eröffnet. Dann ist er umgefallen und wurde aus Fairness nach hinten verlegt.“ Emil winkt ihm zu. „Er beschwert sich nie. Guter Mann.“",
+    "options": [{"text": "Worauf wartet ihr?", "to": "worauf"}]
+  },
+  "worauf": {
+    "text": "„Auf das Brot. Das letzte. Drinnen, hinter Glas.“ Hinter ihm stöhnt jemand bei dem Wort Glas. „Die Frau Doktor sagt, es ist Kulturgut. Ich sage: Schneid mir eine Scheibe Kultur ab.“",
+    "options": [
+      {"text": "Ich hole euch das Brot.", "to": "los"},
+      {"text": "Hier sind zwei Vesper. Teilt sie euch.", "if": ["item:vesper:2"], "to": "vesper"},
+      {"text": "Viel Glück euch."}
+    ]
+  },
+  "vesper": {
+    "text": "Vierzehn Leute teilen zwei Vesper. Sie tun es mit einem Lineal. Auch Oskar bekommt seinen Teil. Nach einer Weile isst Emil ihn „in seinem Sinne“.",
+    "do": ["item:vesper:-2", "karma:4", "xp:50"],
+    "options": [{"text": "Ich hole euch das Brot.", "to": "los"}, {"text": "Guten Appetit."}]
+  },
+  "los": {
+    "text": "Die ganze Schlange nimmt den Hut ab, wer keinen hat, nimmt den von Oskar. „Wenn du es bringst“, sagt Emil, „bekommst du das Endstück.“",
+    "do": ["quest:brot:active", "lore:brot"],
+    "options": [{"text": "Das Endstück. Einverstanden."}]
+  },
+  "warten": {
+    "text": "Emil sieht auf deine Hände. Alle sehen auf deine Hände.",
+    "options": [
+      {"text": "Hier ist das Brot. Lasst es euch schmecken.", "if": ["item:brotlaib"], "to": "geben"},
+      {"text": "Es ist aus Gips. Es war immer aus Gips.", "if": ["brot_wahrheit"], "to": "wahr"},
+      {"text": "Noch nicht."},
+      {"text": "Hier sind zwei Vesper. Teilt sie euch.", "if": ["item:vesper:2"], "to": "vesper"}
+    ]
+  },
+  "geben": {
+    "text": "Sie brechen es nicht. Sie halten es erst eine Weile. Dann verteilt Emil, jeder bekommt ein Stück, und dann hört man es knirschen, vierzehnmal. Keiner sagt etwas. Eine Frau spuckt einen Zahn in die Hand und kaut weiter. „Ein bisschen trocken“, sagt Emil. Ihm laufen Tränen herunter. „Aber gut.“",
+    "do": ["item:brotlaib:-1", "flag:brot_verteilt", "quest:brot:done", "karma:1", "xp:180"],
+    "options": [{"text": "Lasst es euch schmecken."}, {"text": "Leute, das ist Gips.", "to": "wahr"}]
+  },
+  "wahr": {
+    "text": "„Pst“, sagt Emil. Er sieht sich um. „Das wissen wir seit drei Jahren. Aber wenn man es sagt, ist es keine Schlange mehr. Dann sind wir nur noch vierzehn Leute, die auf der Straße verhungern.“",
+    "do": ["flag:brot_wahrheit", "quest:brot:active"],
+    "options": [
+      {"text": "In der Backstube lebt etwas.", "if": ["!hermann_tot"], "to": "teig"},
+      {"text": "Ich habe nichts gesagt."}
+    ]
+  },
+  "teig": {
+    "text": "„Der Hermann?“, fragt Emil. Es wird unruhig in der Schlange. „Der hat den Nachtwächter gefressen. Andererseits … der Nachtwächter hat ganz ordentlich ausgesehen.“ Er schluckt. „Als Zutat.“",
+    "options": [{"text": "Ich rede mit ihm."}]
+  },
+  "gips": {
+    "text": "„Es liegt uns noch im Magen“, sagt Emil zufrieden. „Alle vier Pfund. Seit gestern bin ich schwerer als mein Vater.“ Die Schlange steht jetzt für den Nachtisch an.",
+    "options": [{"text": "Mahlzeit."}]
+  },
+  "satt": {
+    "text": "Statt der Schlange steht da ein Tisch. Emil hat Mehl im Gesicht und Backen wie ein Mensch. „Hier, dein Endstück“, sagt er. Oskar sitzt mit am Tisch. Er wurde wieder nach vorn verlegt.",
+    "options": [{"text": "Danke, Emil.", "do": ["heal:full"]}]
+  }
+}

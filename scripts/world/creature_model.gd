@@ -10,6 +10,7 @@ const Join = FigureModel.Join
 const KINDS: Array[String] = [
 	"vacuum", "drone", "pigeon", "guard", "walker", "sweeper", "desk", "clerk", "kiosk", "delegate", "dog", "sparrow",
 	"boar", "mower", "diver", "nymph", "mortar", "android", "webbi", "penguin", "croc", "silverfish",
+	"olm", "brain", "dough",
 ]
 const UPRIGHT: Basis = Basis(Vector3(1, 0, 0), Vector3(0, 0, 1), Vector3(0, -1, 0))
 const DARK: Color = Color(0.20, 0.21, 0.23)
@@ -70,6 +71,9 @@ func _add(kind: String) -> void:
 		"penguin": _add_penguin()
 		"croc": _add_croc()
 		"silverfish": _add_silverfish()
+		"olm": _add_olm()
+		"brain": _add_brain()
+		"dough": _add_dough()
 
 
 # --- Shared parts -------------------------------------------------------------
@@ -805,3 +809,87 @@ func _add_nymph() -> void:
 	for i: int in 3:
 		_m.ball(Vector3(3.6 - i * 0.4, 4.6 - i * 0.4, 1.8 - i * 2.0), Vector3(1.6, 1.0, 1.6), [Color(0.96, 0.94, 0.96), Color(0.94, 0.70, 0.80), Color(0.96, 0.94, 0.96)][i], Finish.CLOTH)
 	_m.use_group(head)
+
+
+## Blind, pale and very long. Has been smiling in the dark since before there were people.
+func _add_olm() -> void:
+	var gills: Color = Color(0.78, 0.22, 0.26)
+	for z: float in [9.0, -9.0]:
+		for side: float in [-1.0, 1.0]:
+			var shift: float = 0.0 if z * side > 0.0 else PI
+			var foot: Vector3 = Vector3(8.6 * side, 0.9 + _lift(shift) * 1.2, z + _stride(shift) * 3.0)
+			_leg(Vector3(4.0 * side, 5.0, z), foot, 1.6, 1.1, Vector3(2.4 * side, 1.8, 0), _color, Finish.SKIN)
+			for toe: float in [-1.0, 0.0, 1.0]:
+				_m.limb(foot, foot + Vector3(1.6 * side + toe * 0.4, -0.4, 1.6 + toe), 0.5, 0.35, _color.darkened(0.08), Finish.SKIN)
+	var last: Vector3 = Vector3(0, 6.0, 12.0)
+	for i: int in 8:
+		var next: Vector3 = Vector3(sin(_idle + _walk * 0.5 - i * 0.8) * 0.5 * i, 6.0 - i * 0.42, 12.0 - (i + 1) * 5.4)
+		_m.limb(last, next, 5.4 - i * 0.52, 5.4 - (i + 1) * 0.52, _color, Finish.SKIN, Join.NEW if i == 0 else Join.SOFT, 1.4)
+		last = next
+	_m.block(last + Vector3(0, 1.6, 4.0), Vector3(0.4, 3.0, 7.0), 0.4, _color.lightened(0.12), Finish.SKIN)
+	var head: Vector3 = Vector3(0, 7.2, 18.0 + _hit * 4.0)
+	_m.ball(head, Vector3(5.8, 4.0, 6.6), _color.lightened(0.05), Finish.SKIN)
+	_m.ball(head + Vector3(0, 0.2, 5.4), Vector3(4.6, 2.8, 3.8), _color.lightened(0.05), Finish.SKIN, Join.SOFT, 2.0)
+	var gape: float = 0.5 + _hit * 2.4 + float(_pose.get("mouth", 0.0)) * 1.2
+	_m.paint_ball(head + Vector3(0, -1.0, 7.6), Vector3(4.2, gape, 3.0), Color(0.30, 0.05, 0.08), Finish.SKIN)
+	for side: float in [-1.0, 1.0]:
+		_m.paint_limb(head + Vector3(3.6 * side, -0.8, 6.0), head + Vector3(4.8 * side, 0.8, 3.6), 0.35, Color(0.45, 0.16, 0.18), Finish.SKIN)
+		_m.paint_ball(head + Vector3(3.4 * side, 1.8, 3.8), Vector3(0.7, 0.7, 1.4), _color.darkened(0.2), Finish.SKIN)
+		for i: int in 3:
+			var wave: float = sin(_idle + i + side) * 0.8
+			var root: Vector3 = head + Vector3(4.6 * side, 1.4, -2.6 - i * 1.4)
+			var tip: Vector3 = root + Vector3((6.6 - i) * side, 5.4 - i * 2.4 + wave, -2.4 - i)
+			_m.limb(root, tip, 0.9, 0.5, gills, Finish.SKIN)
+			for twig: int in 3:
+				var knot: Vector3 = root.lerp(tip, 0.4 + twig * 0.28)
+				_m.limb(knot, knot + Vector3(1.0 * side, 2.6, -1.2), 0.6, 0.25, gills.lightened(0.15), Finish.SKIN)
+
+
+## A professor, reduced to the essential part. Rolls to the lecture hall on a tea trolley.
+func _add_brain() -> void:
+	for x: float in [-1.0, 1.0]:
+		for z: float in [-1.0, 1.0]:
+			_wheel(Vector3(5.6 * x, 2.2, 5.0 * z), 2.2, 0.6)
+			_m.limb(Vector3(5.6 * x, 3.0, 5.0 * z), Vector3(5.6 * x, 21.0, 5.0 * z), 0.5, 0.5, FigureModel.STEEL, Finish.METAL)
+	_m.block(Vector3(0, 8.0, 0), Vector3(7.0, 0.6, 6.4), 0.4, Color(0.45, 0.30, 0.17), Finish.WOOD)
+	_m.block(Vector3(0, 9.8, 0), Vector3(4.4, 1.2, 3.4), 0.3, _color, Finish.LEATHER)
+	_m.block(Vector3(0, 21.0, 0), Vector3(7.0, 0.6, 6.4), 0.4, Color(0.45, 0.30, 0.17), Finish.WOOD)
+	_m.disc(Vector3(0, 23.6, 0), 6.4, 2.0, 0.6, Color(0.55, 0.76, 0.74), Finish.GLASS)
+	_m.disc(Vector3(0, 25.6, 0), 6.6, 0.4, 0.3, FigureModel.STEEL, Finish.METAL)
+	var pulse: float = 1.0 + sin(_idle) * 0.02 + float(_pose.get("mouth", 0.0)) * 0.05
+	var flesh: Color = Color(0.86, 0.60, 0.60)
+	for side: float in [-1.0, 1.0]:
+		_m.ball(Vector3(2.7 * side, 31.0, 0), Vector3(3.6, 5.0, 6.0) * pulse, flesh, Finish.SKIN, Join.NEW if side < 0.0 else Join.SOFT, 0.4)
+		for i: int in 5:
+			var z: float = -4.0 + i * 2.0
+			_m.paint_limb(Vector3(0.6 * side, 35.6 - absf(z) * 0.3, z), Vector3(5.8 * side, 30.0 + (i % 2) * 1.6, z + 1.2 * (i % 2)), 0.5, flesh.darkened(0.35), Finish.SKIN)
+		var eye: Vector3 = Vector3(3.0 * side + sin(_idle + side) * 0.5, 30.0, 9.6 + _hit * 3.0)
+		_m.limb(Vector3(2.4 * side, 29.0, 5.0), eye, 0.5, 0.4, flesh.darkened(0.15), Finish.SKIN)
+		_m.ball(eye, Vector3.ONE * 1.7, PAPER, Finish.SHELL)
+		_m.mark(eye + Vector3(0, 0, 1.7), Vector3(0, 0, 1), Vector2(1, 1), _glow() if _angry else FigureModel.BLACK)
+		_m.ring(eye + Vector3(0, 0, 0.8), 2.0, 0.25, Color(0.75, 0.60, 0.25), Finish.METAL, Join.NEW, UPRIGHT)
+	_m.block(Vector3(0, 37.0, -0.4), Vector3(6.0, 0.4, 6.0), 0.2, FigureModel.BLACK, Finish.CLOTH, Join.NEW, 0.0, Basis(Vector3.UP, PI / 4.0))
+	_m.disc(Vector3(0, 35.8, -0.4), 3.6, 1.0, 0.3, FigureModel.BLACK, Finish.CLOTH)
+	_m.limb(Vector3(0, 37.6, -0.4), Vector3(6.4, 36.0 + sin(_idle) * 0.4, 1.0), 0.3, 0.3, _color.lightened(0.2), Finish.CLOTH)
+
+
+## Sourdough that nobody has fed for a while. It has helped itself.
+func _add_dough() -> void:
+	var breath: float = sin(_idle) * 0.5
+	for i: int in 7:
+		var way: Vector3 = Basis(Vector3.UP, i * TAU / 7.0 + 0.3) * Vector3(0, 0, 1)
+		_m.ball(way * (8.4 + _stride(i) * 0.8) + Vector3(0, 2.6, 0), Vector3(5.0, 3.0, 5.0), _color.darkened(0.06), Finish.SKIN, Join.NEW if i == 0 else Join.SOFT, 2.6)
+	_m.ball(Vector3(0, 9.0 + breath, 0), Vector3(9.4 - breath * 0.4, 9.6 + breath, 8.8), _color, Finish.SKIN, Join.SOFT, 3.0)
+	_m.ball(Vector3(0.8, 19.0 + breath * 1.6, 0.6), Vector3(6.6, 6.0, 6.2), _color.lightened(0.05), Finish.SKIN, Join.SOFT, 3.0)
+	for side: float in [-1.0, 1.0]:
+		var hand: Vector3 = Vector3(14.0 * side, 9.0 + breath * 2.0, 5.0).lerp(Vector3(5.0 * side, 17.0, 17.0), _hit)
+		_m.limb(Vector3(7.6 * side, 12.0, 1.0), hand, 2.8, 1.9, _color, Finish.SKIN, Join.SOFT, 2.4)
+		_m.ball(Vector3(2.6 * side + 0.8, 20.6 + breath * 1.6, 5.8), Vector3(1.7, 2.0, 1.2), PAPER, Finish.SHELL)
+		_m.mark(Vector3(2.6 * side + 0.8, 20.6 + breath * 1.6, 7.0), Vector3(0.2 * side, 0, 0.95), Vector2(1, 2), _glow() if _angry else FigureModel.BLACK)
+	var mouth: float = 0.5 + float(_pose.get("mouth", 0.0)) * 1.6 + _hit * 2.0
+	_m.paint_ball(Vector3(0.8, 16.6 + breath * 1.6, 6.4), Vector3(3.2, mouth, 2.4), Color(0.36, 0.20, 0.12), Finish.SKIN)
+	for i: int in 9:
+		var spot: Vector3 = Basis(Vector3.UP, i * 2.4) * Vector3(0, 5.0 + (i % 4) * 2.8, 8.6 - (i % 4) * 0.5)
+		_m.ball(spot, Vector3.ONE * (0.8 + 0.4 * (i % 3) + breath * 0.2), _color.lightened(0.14), Finish.SKIN)
+	# Somebody's name badge. He used to be on guard here.
+	_m.block(Vector3(-3.4, 11.4, 8.6), Vector3(2.0, 1.1, 0.3), 0.2, Color(0.24, 0.34, 0.50), Finish.SHELL)

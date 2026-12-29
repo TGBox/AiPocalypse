@@ -11,7 +11,7 @@
     {"rect": [8, 2, 2, 30], "kind": "stone"},
     {"rect": [10, 4, 10, 26], "kind": "tile"}
   ],
-  "entries": {"city": [21, 28], "platz": [93, 13]},
+  "entries": {"city": [21, 28], "platz": [93, 13], "festung": [15, 30]},
   "exits": [
     {"rect": [95, 8, 1, 11], "map": "platz", "entry": "hirsch", "place": "platz", "minutes": 45},
     {"rect": [34, 25, 6, 1], "to": "city"},
@@ -171,6 +171,20 @@
       "prop": "sign",
       "name": "Wegweiser",
       "text": "„Zentrum: Hirschstraße, immer geradeaus. Friedhof: egal wohin.“"
+    },
+    {
+      "id": "festung_bahnhof",
+      "at": [14, 30],
+      "prop": "hatch",
+      "name": "Klappe zur Bundesfestung",
+      "text": "Eine Klappe mit Bundesadler, der die Augen zuhat. Darunter geht es in die Festung.",
+      "exit": {"map": "festung", "entry": "bahnhof"},
+      "lock": {
+        "skill": "locks",
+        "min": 65,
+        "key": "festungsschluessel",
+        "text": "Ein Schloss von 1859, dick wie ein Oberschenkel. Es wurde nie geöffnet und ist beleidigt, dass du es versuchst."
+      }
     }
   ],
   "units": [

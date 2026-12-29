@@ -1,0 +1,17 @@
+{
+  "start": {
+    "text": "Der Steinhauer schlägt einen Stein auf einen Stein. Links hat er fünf Finger, rechts drei. „Uga“, sagt er. „Faustkeil. Hält ewig. Garantie auf den Stein, nicht auf die Hand.“",
+    "options": [
+      {"text": "Zeig mir deine Steine.", "do": ["trade:steinhauer"]},
+      {"text": "Was hast du früher gemacht?", "to": "frueher"},
+      {"text": "Uga."}
+    ]
+  },
+  "frueher": {
+    "text": "„Chirurg“, sagt er und schlägt sich auf den Daumen. „Das hier ist ehrlicher. Der Stein verklagt dich nicht.“",
+    "options": [
+      {"text": "Zeig mir deine Steine.", "do": ["trade:steinhauer"]},
+      {"text": "Alles Gute für den Daumen."}
+    ]
+  }
+}

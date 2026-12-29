@@ -1,0 +1,53 @@
+{
+  "_start": [
+    {"if": ["karl_feuer"], "to": "warm"},
+    {"if": ["karl_still"], "to": "still"},
+    {"if": [], "to": "start"}
+  ],
+  "start": {
+    "text": "Ein Mann im Fell reibt zwei Stöcke aneinander. Seine Hände sind bis zum Ellbogen schwarz, das Holz ist sauber. „Gleich“, sagt er. „Uga. Gleich.“ Unter dem Fell macht es leise Pling.",
+    "options": [
+      {"text": "Was hat da Pling gemacht?", "to": "pling"},
+      {"text": "Nimm trockenes Holz.", "skill": "electronics", "min": 30, "to": "feuer"},
+      {"text": "Viel Erfolg."}
+    ]
+  },
+  "pling": {
+    "text": "Er sieht sich um. „Ein Vogel“, sagt er. Es macht wieder Pling. „Ein kranker Vogel.“ Dann zieht er dich hinter einen Felsen. „Bitte. Ich habe Level zweihundertelf. Wenn die das merken, komme ich in die Bärengrube. Da ist noch der Bär von letztem Jahr drin. Also das, was er übrig gelassen hat, und er.“",
+    "do": ["flag:karl_telefon"],
+    "options": [
+      {"text": "Ich sage nichts.", "to": "still0"},
+      {"text": "Was ist dir das wert?", "to": "wert"},
+      {"text": "Das muss die Löwin wissen.", "do": ["flag:karl_telefon"]}
+    ]
+  },
+  "wert": {
+    "text": "Er gibt dir einen Beutel. Darin sind Bons, ein Zahn und ein Ladekabel. „Das Kabel brauche ich mittwochs“, sagt er.",
+    "do": ["flag:karl_still", "item:pfandbon:35", "item:goldzahn:1", "karma:-1"],
+    "options": [{"text": "Welcher Mittwoch?"}]
+  },
+  "still0": {
+    "text": "„Du bist ein guter Uga“, flüstert er. „Wenn du trockenes Holz findest, sag Bescheid. Das hier ist aus dem Fluss. Ich hab es erst nach sechs Jahren gemerkt, da war es mir peinlich.“",
+    "do": ["flag:karl_still", "karma:2", "xp:50"],
+    "options": [
+      {"text": "Verstehe."},
+      {"text": "Mit dem Akku geht es schneller.", "skill": "electronics", "min": 30, "to": "feuer"}
+    ]
+  },
+  "feuer": {
+    "text": "Du hältst zwei Drähte an sein Telefon, dann an einen Fellrest. Es stinkt, es knistert, es brennt. Der Stamm fällt auf die Knie. Karl steht im Licht, mit offenem Mund, zum ersten Mal seit elf Jahren warm. „Ich war das“, sagt er. Du lässt ihn.",
+    "do": ["flag:karl_feuer", "flag:karl_still", "karma:4", "xp:120", "item:rohes_mammut:4"],
+    "options": [{"text": "Er war das."}]
+  },
+  "warm": {
+    "text": "„Hast du es gesehen?“, fragt Karl. „Es ist orange. Mir hat nie jemand gesagt, dass es orange ist.“",
+    "options": [{"text": "Leg nach.", "do": ["heal:full", "time:20"]}, {"text": "Schönes Feuer, Karl."}]
+  },
+  "still": {
+    "text": "„Gleich“, sagt Karl laut. „Level zweihundertvierzehn“, sagt er leise.",
+    "options": [
+      {"text": "Mit dem Akku geht es schneller.", "skill": "electronics", "min": 30, "to": "feuer"},
+      {"text": "Weiter so."}
+    ]
+  }
+}

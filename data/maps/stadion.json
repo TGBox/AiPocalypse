@@ -1,0 +1,242 @@
+{
+  "name": "Donaustadion",
+  "floor": "asphalt",
+  "tint": "#a8b098",
+  "music": "stadt",
+  "live": true,
+  "place": "stadion",
+  "sky": true,
+  "waves": {
+    "runde1": {
+      "at": [45, 21],
+      "units": ["stuermer", "stuermer", "stuermer"],
+      "friends": [{"if": [], "units": ["spieler"]}]
+    },
+    "runde2": {
+      "at": [45, 21],
+      "units": ["stuermer", "verteidiger", "stuermer", "verteidiger"],
+      "friends": [{"if": [], "units": ["spieler"]}]
+    },
+    "runde3": {
+      "at": [47, 22],
+      "units": ["titan", "verteidiger", "stuermer"],
+      "friends": [{"if": [], "units": ["spieler", "spieler"]}]
+    }
+  },
+  "goals": [
+    {
+      "group": "begegnung",
+      "if": ["!runde3", "runde3_los"],
+      "do": ["flag:runde3", "say:Der Titan fällt. Es dauert drei Sekunden, und man hört es in Neu-Ulm."]
+    },
+    {
+      "group": "begegnung",
+      "if": ["runde3", "wette3"],
+      "do": [
+        "unflag:wette3",
+        "item:pfandbon:180",
+        "say:Toto-Toni zahlt hundertachtzig Bons und einen Teil seiner Würde."
+      ]
+    },
+    {
+      "group": "begegnung",
+      "if": ["runde1", "!runde2", "runde2_los"],
+      "do": [
+        "flag:runde2",
+        "say:Zweite Runde: ausgewechselt, alle vier. Die Ränge toben, neunzehn Leute stark."
+      ]
+    },
+    {
+      "group": "begegnung",
+      "if": ["runde2", "wette2"],
+      "do": [
+        "unflag:wette2",
+        "item:pfandbon:90",
+        "say:Toto-Toni zahlt neunzig Bons. Seine Hand lässt nur langsam los."
+      ]
+    },
+    {
+      "group": "begegnung",
+      "if": ["!runde1"],
+      "do": [
+        "flag:runde1",
+        "say:Erste Runde: ausgewechselt, alle drei. Jemand wirft eine Rose, jemand einen Zahn."
+      ]
+    },
+    {
+      "group": "begegnung",
+      "if": ["runde1", "wette1"],
+      "do": [
+        "unflag:wette1",
+        "item:pfandbon:90",
+        "say:Toto-Toni zahlt neunzig Bons. Er lächelt wie jemand mit Magenschmerzen."
+      ]
+    }
+  ],
+  "floors": [
+    {"rect": [0, 0, 66, 46], "kind": "asphalt"},
+    {"rect": [12, 10, 40, 24], "kind": "grass"},
+    {"rect": [6, 40, 54, 6], "kind": "cobble"},
+    {"rect": [60, 17, 5, 9], "kind": "tile"}
+  ],
+  "entries": {"city": [31, 43], "festung": [4, 31]},
+  "exits": [{"rect": [0, 41, 1, 5], "to": "city"}, {"rect": [65, 41, 1, 5], "to": "city"}],
+  "objects": [
+    {
+      "id": "schild_stadion",
+      "at": [28, 41],
+      "prop": "sign",
+      "name": "Donaustadion",
+      "text": "„Heute: SPATZEN gegen GÄSTE. Anpfiff 1. Mai 2071, 15:30 Uhr. Restkarten.“"
+    },
+    {
+      "id": "anzeigetafel",
+      "at": [32, 5],
+      "prop": "display",
+      "name": "Anzeigetafel",
+      "text": "„0 : 0. Minute 90 + 40.768.211. Zuschauer: 19 (lebend).“",
+      "shows": "0:0"
+    },
+    {
+      "id": "linienrichter",
+      "at": [52, 33],
+      "prop": "corpse",
+      "name": "Der Linienrichter",
+      "text": "Er hat die Pfeife verschluckt.",
+      "dialog": "linienrichter"
+    },
+    {
+      "id": "eckfahne",
+      "at": [12, 33],
+      "prop": "corpse",
+      "name": "Eckfahne",
+      "text": "Mittelfeldspieler, 2071 bis 2099. Er wollte nie weg vom Platz."
+    },
+    {
+      "id": "eckfahne2",
+      "at": [12, 10],
+      "prop": "corpse",
+      "name": "Eckfahne",
+      "text": "Linksaußen. Er steht noch immer sehr weit außen."
+    },
+    {
+      "id": "schoner",
+      "at": [64, 22],
+      "prop": "locker",
+      "name": "Spind des Titans",
+      "text": "Ein Foto seiner Mutter, im Tor. Daneben ein Haken für Knieschoner aus Autoreifen.",
+      "lock": {
+        "skill": "locks",
+        "min": 45,
+        "text": "Ein Vorhängeschloss, so groß wie dein Kopf. Seine Proportionen sind andere."
+      },
+      "once": ["flag:titan_knie", "xp:60"],
+      "once_text": "Du nimmst die Knieschoner mit. Ohne sie wird der Titan heute jeden Schritt spüren."
+    },
+    {
+      "id": "tor_heim",
+      "at": [12, 22],
+      "prop": "goal",
+      "name": "Tor der Spatzen",
+      "text": "Unberührt seit 2071. Im Netz hängen zwei Vögel und ein Torwart."
+    },
+    {
+      "id": "tor_gast",
+      "at": [52, 22],
+      "prop": "goal",
+      "name": "Tor der Gäste",
+      "text": "Der Boden davor ist einen halben Meter tief ausgetreten, in der Form zweier Füße."
+    },
+    {
+      "id": "pokal",
+      "at": [34, 39],
+      "prop": "plinth",
+      "name": "Der Pokal",
+      "text": "Er wird jeden Sonntag geputzt. Darin schwimmt ein Goldfisch. Er ist Ehrenpräsident."
+    },
+    {
+      "id": "trainerbank",
+      "at": [30, 34],
+      "prop": "crate",
+      "name": "Sanitätskiste",
+      "text": "Ein Schwamm, eine Säge, ein Beichtformular. Für jede Verletzung das Passende.",
+      "loot": {"wundspray": 2, "pflaster": 2},
+      "owner": "trainerin"
+    },
+    {
+      "id": "festung_stadion",
+      "at": [4, 30],
+      "prop": "hatch",
+      "name": "Klappe zur Bundesfestung",
+      "text": "Eine Klappe mit Bundesadler, der die Augen zuhat. Darunter geht es in die Festung.",
+      "exit": {"map": "festung", "entry": "stadion"},
+      "lock": {
+        "skill": "locks",
+        "min": 65,
+        "key": "festungsschluessel",
+        "text": "Ein Schloss von 1859, dick wie ein Oberschenkel. Es wurde nie geöffnet und ist beleidigt, dass du es versuchst."
+      }
+    }
+  ],
+  "units": [
+    {"id": "schiri0", "type": "schiri", "at": [31, 22], "facing": 1},
+    {"id": "toni0", "type": "toni", "at": [36, 36], "facing": 3},
+    {"id": "trainerin0", "type": "trainerin", "at": [27, 34], "facing": 1},
+    {"id": "spieler0", "type": "spieler", "at": [22, 18], "facing": 0},
+    {"id": "spieler1", "type": "spieler", "at": [24, 27], "facing": 0},
+    {"id": "spieler2", "type": "spieler", "at": [18, 22], "facing": 0},
+    {"id": "fan0", "type": "fan", "at": [20, 7], "facing": 1},
+    {"id": "fan1", "type": "fan", "at": [31, 7], "facing": 1},
+    {"id": "fan2", "type": "fan", "at": [43, 7], "facing": 1},
+    {"id": "fan3", "type": "fan", "at": [14, 36], "facing": 4},
+    {"id": "fan4", "type": "fan", "at": [41, 36], "facing": 4}
+  ],
+  "rows": [
+    "..................................................................",
+    "..................................................................",
+    "..................................................................",
+    "......####################################################........",
+    "......####################################################........",
+    "......##................................................##........",
+    "......##..ssssssss.ssssssss.ssssssss.ssssssss.ssssssss..##....T...",
+    "......##................................................##........",
+    "..T...##..ssssssss.ssssssss.ssssssss.ssssssss.ssssssss..##........",
+    "......##................................................##........",
+    "......##..L...........................................L.##........",
+    "......##................................................##........",
+    "......##................................................##........",
+    "......##................................................##........",
+    "......##....................................u...........##........",
+    "......##............u...................................##........",
+    "......##................................................##.WWWWWWW",
+    "......##................................................##.W.....W",
+    "......##................................................##.W...b.W",
+    "......##................................................##.W.....W",
+    "...T..##.........................................................W",
+    "......##.........................................................W",
+    "......##................................................##.W.....W",
+    "......##................................................##.W.....W",
+    "......##................................................##.W.....W",
+    "......##................................................##.W...b.W",
+    "......##................................................##.WWWWWWW",
+    "......##................................................##........",
+    "......##................................................##........",
+    "......##................................................##........",
+    "......##....................u...........................##........",
+    "......##................................................##........",
+    "......##................................................##........",
+    "..T...##..L...........................................L.##..w.....",
+    "......##................................................##........",
+    "......##..ssssssss.ssssssss.s........ssssssss.ssssssss..##........",
+    "......##................................................##........",
+    "......########################....########################........",
+    "..................................................................",
+    "..................................................................",
+    "..............................................................T...",
+    "..................................................................",
+    "....................w.............................................",
+    "....T.......u.....................................................",
+    "..................................................................",
+    ".................................................................."
+  ]
+}

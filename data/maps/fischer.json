@@ -10,7 +10,7 @@
     {"rect": [23, 5, 14, 12], "kind": "wood"},
     {"rect": [38, 24, 13, 8], "kind": "stone"}
   ],
-  "entries": {"city": [4, 21], "gasse": [20, 3]},
+  "entries": {"city": [4, 21], "gasse": [20, 3], "festung": [4, 31]},
   "exits": [
     {"rect": [1, 18, 1, 5], "to": "city"},
     {"rect": [53, 18, 1, 8], "to": "city"},
@@ -165,6 +165,20 @@
       "text": "Er hat sich beim Wirt beschwert. Der Löffel steckt. Es war einer für Suppe, keiner für Dessert, da legt man hier Wert drauf.",
       "solid": false,
       "loot": {"most": 1}
+    },
+    {
+      "id": "festung_fischer",
+      "at": [3, 31],
+      "prop": "hatch",
+      "name": "Klappe zur Bundesfestung",
+      "text": "Eine Klappe mit Bundesadler, der die Augen zuhat. Darunter geht es in die Festung.",
+      "exit": {"map": "festung", "entry": "fischer"},
+      "lock": {
+        "skill": "locks",
+        "min": 65,
+        "key": "festungsschluessel",
+        "text": "Ein Schloss von 1859, dick wie ein Oberschenkel. Es wurde nie geöffnet und ist beleidigt, dass du es versuchst."
+      }
     }
   ],
   "units": [

@@ -1,0 +1,122 @@
+{
+  "_start": [
+    {"if": ["unsichtbar"], "to": "weg"},
+    {"if": ["loewe_ganz"], "to": "zahn"},
+    {"if": ["quest:loewe:active"], "to": "warten"},
+    {"if": [], "to": "start"}
+  ],
+  "start": {
+    "text": "Vor dem Feuer, das nicht brennt, sitzt eine Gestalt mit Löwenkopf. „Uga“, sagt sie würdevoll. Sie sieht zum Eingang, ob jemand zuhört. „Entschuldigung. Nach außen wirken wir gern konsequent. Setz dich. Hast du ein Gerät dabei, das mitdenkt?“",
+    "options": [
+      {"text": "Nur meinen Kopf.", "to": "kopf"},
+      {"text": "Uga.", "to": "uga"},
+      {"text": "Was macht ihr hier?", "to": "stamm"}
+    ]
+  },
+  "uga": {
+    "text": "Der ganze Stamm dreht sich um. Eine Jägerin wischt sich eine Träne weg. „Fast ohne Akzent“, flüstert die Löwin.",
+    "do": ["xp:25"],
+    "options": [{"text": "Uga uga?", "to": "stamm"}]
+  },
+  "kopf": {
+    "text": "„Das haben sie bei SPATZ auch gesagt“, sagt sie. „Nur ein Kopf. Dann waren es viele.“",
+    "options": [{"text": "Was macht ihr hier?", "to": "stamm"}]
+  },
+  "stamm": {
+    "text": "„Wir haben überlegt, ab wann es schiefging“, sagt die Löwin. „Computer? Dampf? Pflug? Wir haben abgestimmt. Alles nach dem Faustkeil war ein Fehler. Seitdem geht es uns prima. Letzten Winter ist nur ein Drittel erfroren.“",
+    "options": [
+      {"text": "Und SPATZ lässt euch in Ruhe?", "to": "spatz"},
+      {"text": "Der Löwenmensch da, der ist kaputt.", "to": "loewe"}
+    ]
+  },
+  "spatz": {
+    "text": "„Er weiß nicht, dass es uns gibt.“ Sie zeigt ihre Zähne. Hinten links ist eine Lücke. Der ganze Stamm macht den Mund auf, überall dieselbe Lücke. „Seit 2071 bekommt jeder bei der Geburt eine Nummer. In den Backenzahn. SPATZ sieht keine Menschen. Er sieht Backenzähne.“",
+    "options": [
+      {"text": "Ihr zieht also Zähne.", "to": "ziehen"},
+      {"text": "Mir tut plötzlich alles weh.", "to": "ziehen"}
+    ]
+  },
+  "ziehen": {
+    "text": "„Mit dem Faustkeil. Es dauert drei Schläge. Beim ersten schreit man, beim zweiten schreit der Steinhauer.“ Sie seufzt. „Früher hat der Löwenmensch dabei die Hand gehalten. Ohne ihn sterben uns die Leute dabei weg, vor Angst. Er ist zerbrochen, und drei Stücke sind verkauft worden, als Karl noch Schulden hatte.“",
+    "options": [{"text": "Wo sind die Stücke?", "to": "loewe"}, {"text": "Ich behalte meine Zähne."}]
+  },
+  "loewe": {
+    "text": "Auf einem Stein steht er, einunddreißig Zentimeter hoch, ohne linkes Bein, ohne Ohr, mit nur einem Arm. Er lächelt. „Das Bein ging nach Altheim“, sagt sie, „das Ohr ins Brotmuseum, der Arm an die Universität. Bring sie mir. Dann nehme ich dich aus der Welt, und du darfst trotzdem noch darin herumlaufen.“",
+    "options": [
+      {"text": "Ich bringe ihn euch zusammen.", "do": ["quest:loewe:active", "lore:loewenmensch"]},
+      {"text": "Ich bleibe lieber sichtbar."}
+    ]
+  },
+  "warten": {
+    "text": "„Uga?“, fragt die Löwin. Es heißt in diesem Fall: Hast du die Stücke?",
+    "options": [
+      {
+        "text": "Bein, Ohr und Arm. Alles da.",
+        "if": ["item:loewe_bein", "item:loewe_ohr", "item:loewe_arm"],
+        "to": "ganz"
+      },
+      {
+        "text": "Karl hat ein Telefon unter dem Fell.",
+        "if": ["karl_telefon", "!karl_verraten", "!feuerhueter_tot", "!karl_still"],
+        "to": "verrat"
+      },
+      {"text": "Uga. Also noch nicht."},
+      {"text": "Wo war noch mal was?", "to": "loewe"}
+    ]
+  },
+  "verrat": {
+    "text": "Es wird sehr still in der Höhle. Karl nimmt langsam das Telefon heraus. Neun Prozent Akku. „Ich hab nur das Schlangenspiel gespielt“, sagt er. Der Stamm führt ihn zur Bärengrube. Man hört ihn fallen, dann das Telefon, dann einen Klingelton. Die Löwin nimmt den Kopf ab. Darunter ist sie sehr müde. „Danke“, sagt sie. „Ich wusste es seit Jahren. Ich hätte es gern weiter nicht gewusst.“",
+    "do": ["flag:karl_verraten", "remove:feuerhueter", "karma:-6", "item:baerenfell:1", "xp:80"],
+    "options": [{"text": "Uga."}]
+  },
+  "ganz": {
+    "text": "Sie setzt die Stücke an, mit Birkenpech und angehaltenem Atem. Es macht dreimal leise klick. Der Löwenmensch steht. Niemand sagt Uga. Nach vierzigtausend Jahren fällt auch denen, die alles verlernt haben, nichts Besseres ein, als still zu sein.",
+    "do": [
+      "item:loewe_bein:-1",
+      "item:loewe_ohr:-1",
+      "item:loewe_arm:-1",
+      "flag:loewe_ganz",
+      "karma:4",
+      "xp:300",
+      "item:faustkeil:1"
+    ],
+    "options": [
+      {"text": "Und jetzt mein Zahn.", "to": "zahn"},
+      {"text": "Den Zahn behalte ich. Der Löwe gehört euch.", "to": "nur"}
+    ]
+  },
+  "nur": {
+    "text": "„Kluge Entscheidung“, sagt sie. „Tapfer wäre eine andere gewesen.“ Der Steinhauer wirkt erleichtert und sehr enttäuscht. „Falls du es dir überlegst: Der Hammer läuft nicht weg.“",
+    "do": ["quest:loewe:done"],
+    "options": [{"text": "Uga."}]
+  },
+  "zahn": {
+    "text": "Du liegst auf einem Stein, in der Hand eine Figur, die schon andere Hände gehalten haben. Der Steinhauer spuckt in seine acht Finger. „Du verschwindest für alles, was von SPATZ kommt“, sagt die Löwin. „Für Menschen leider nicht.“",
+    "options": [{"text": "Schlag zu.", "to": "schlag"}, {"text": "Moment. Ich muss noch etwas essen."}]
+  },
+  "schlag": {
+    "text": "Eins. Zwei. Bei drei schreit der Steinhauer. Dann hält er etwas Kleines ins Licht, auf dem eine sehr lange Zahl steht. Er wirft es dem nächsten Reh hinterher. „Ab heute“, sagt die Löwin, „holt der Abholdienst dieses Reh.“\n\nDu fühlst dich leicht. Vor allem links hinten.",
+    "do": ["flag:unsichtbar", "hurt:14", "xp:200"],
+    "options": [
+      {"text": "Danke. Ich gehe jetzt.", "do": ["quest:loewe:done"]},
+      {"text": "Nehmt meinen Namen auch noch.", "do": ["quest:loewe:done"], "to": "name"}
+    ]
+  },
+  "name": {
+    "text": "Sie schreibt deinen Namen mit Ocker auf eine Rinde und legt sie ins Feuer. Es brennt immer noch nicht. Karl entschuldigt sich. Also isst sie die Rinde. „Ab jetzt heißt du Uga“, sagt sie kauend. „Wie wir alle. Das macht die Post sehr einfach.“",
+    "do": ["call:Uga", "xp:60"],
+    "options": [{"text": "Uga!"}]
+  },
+  "weg": {
+    "text": "„Wer ist da?“, fragt die Löwin und lacht so, dass der Kopf verrutscht. Sie macht den Witz bei jedem. „Wie geht es dem Reh?“",
+    "options": [
+      {"text": "Es hat Post bekommen."},
+      {
+        "text": "Karl hat ein Telefon unter dem Fell.",
+        "if": ["karl_telefon", "!karl_verraten", "!feuerhueter_tot", "!karl_still"],
+        "to": "verrat"
+      },
+      {"text": "Uga."}
+    ]
+  }
+}

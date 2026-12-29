@@ -1,0 +1,69 @@
+{
+  "_start": [
+    {"if": ["altheim_frei"], "to": "daheim"},
+    {"if": ["altheim_schultes"], "to": "chef"},
+    {"if": ["dora_tot", "schultes_auftrag"], "to": "lohn"},
+    {"if": ["dora_tot"], "to": "lohn"},
+    {"if": [], "to": "start"}
+  ],
+  "start": {
+    "text": "Im Ratssaal sitzen zwölf Gemeinderäte um einen Tisch. Elf davon sind Skelette, der zwölfte ist nur sehr dünn und bewegt sich nicht, bis du wegsiehst. Am Kopfende thront ein breiter Mann mit Silberkette. Er knackt eine Nuss, mit einem Gebiss. „Wer dafür ist, bleibt sitzen“, sagt der Schultes. „Einstimmig.“",
+    "options": [
+      {"text": "Das sind die Zähne deiner Oma.", "to": "zaehne"},
+      {"text": "Was ist mit den Räten passiert?", "to": "raete"},
+      {"text": "Was hältst du von Diesel-Dora?", "to": "dora"},
+      {"text": "Ich enthalte mich."}
+    ]
+  },
+  "raete": {
+    "text": "„Sie waren dagegen“, sagt er. „Jetzt sind sie dafür. Das nennt man Überzeugungsarbeit.“ Er klopft dem Nächsten auf die Schulter. Der Kopf nickt noch eine Weile nach.",
+    "options": [{"text": "Und die Zähne?", "to": "zaehne"}, {"text": "Verstehe. Sehr überzeugend."}]
+  },
+  "zaehne": {
+    "text": "„Welche Zähne?“ Er schiebt die Hand mit dem Gebiss unter den Tisch. Unter dem Tisch sagt es: „Ellenbogen runter.“ Der Schultes nimmt die Ellenbogen herunter. Er schwitzt. „Du sagst ihr nichts“, flüstert er.",
+    "options": [
+      {
+        "text": "Sie weiß es schon. Sie weiß alles. Gib sie her, dann sage ich, du hättest sie geputzt.",
+        "skill": "speech",
+        "min": 50,
+        "to": "her"
+      },
+      {"text": "Fünfzig Bons. Und eine Nusszange.", "price": 50, "to": "her"},
+      {"text": "Was wäre dir Dora wert?", "to": "dora"},
+      {"text": "Ich komme wieder."}
+    ]
+  },
+  "her": {
+    "text": "Er legt das Gebiss in deine Hand wie eine scharfe Granate. „Sag ihr, ich hab es nur aufbewahrt“, sagt er. „Und dass ich die Jacke anhatte.“",
+    "do": ["item:hiltruds_gebiss:1", "flag:gebiss_her", "quest:altheim:active", "xp:80"],
+    "options": [{"text": "Bis um sechs."}]
+  },
+  "dora": {
+    "text": "„Meine Schwester. Sitzt auf der einzigen Zapfsäule zwischen hier und Heidenheim und zahlt keine Steuern.“ Er knackt eine Nuss, sehr langsam. „Wenn die Tankstelle eine neue Leitung bräuchte, wäre das der Gemeinde hundertzwanzig Bons wert. Elf waren dafür, einer schweigt noch.“",
+    "options": [
+      {"text": "Angenommen.", "do": ["flag:schultes_auftrag", "quest:altheim:active"]},
+      {"text": "Und die Zähne?", "to": "zaehne"},
+      {"text": "Vertagt."}
+    ]
+  },
+  "lohn": {
+    "text": "„Die Tankstelle ist herrenlos“, stellt der Schultes fest. „Beziehungsweise damenlos.“ Er zählt Bons ab und lässt die Gemeinderäte dabei zusehen. „Ein Beinchen leg ich drauf. Aus Elfenbein. Es lag auf den Rechnungen, aber wir zahlen ja keine.“",
+    "do": [
+      "flag:altheim_schultes",
+      "flag:altheim_gast",
+      "quest:altheim:done",
+      "item:pfandbon:120",
+      "karma:-3",
+      "xp:200"
+    ],
+    "options": [{"text": "Die Sitzung ist geschlossen."}]
+  },
+  "chef": {
+    "text": "„Ich habe eine Straße nach dir benannt“, sagt der Schultes. „Es ist eine Sackgasse. Am Ende steht ein Pfosten, daran haben wir schon mal geübt.“",
+    "options": [{"text": "Zu viel der Ehre."}]
+  },
+  "daheim": {
+    "text": "Der Schultes trägt eine Serviette statt der Kette. „Ich bin abgewählt worden“, sagt er. „Mit einer Stimme.“ Er sieht zum Kopfende des Tisches. „Es war eine sehr laute Stimme.“",
+    "options": [{"text": "Iss auf."}]
+  }
+}

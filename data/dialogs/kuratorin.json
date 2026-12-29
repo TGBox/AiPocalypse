@@ -1,0 +1,121 @@
+{
+  "_start": [
+    {"if": ["hermann_frei"], "to": "neu"},
+    {"if": ["brot_wahrheit"], "to": "offen"},
+    {"if": ["!item:brotlaib", "brot_geholt"], "to": "leer"},
+    {"if": ["item:brotlaib"], "to": "leer"},
+    {"if": [], "to": "start"}
+  ],
+  "start": {
+    "text": "Neben der Vitrine lehnt eine Frau, die aussieht wie der Stiel eines Besens mit Brille. Sie sieht das Brot an. Das Brot sieht aus, als hätte es sie schon einmal gegessen. „Führung?“, haucht sie. „Bitte nicht zu laut. Ich falle leicht um.“",
+    "options": [
+      {"text": "Draußen verhungern Leute.", "to": "draussen"},
+      {"text": "Warum essen Sie es nicht selbst?", "to": "selbst"},
+      {"text": "Dieses Gebäck da hinten hat Ohren.", "if": ["!ohr_weg", "quest:loewe:active"], "to": "ohr"},
+      {"text": "Ich schaue mich nur um."}
+    ]
+  },
+  "draussen": {
+    "text": "„Ich weiß. Ich habe Fenster.“ Sie hält sich an der Vitrine fest. „Wenn ich es aufschneide, haben vierzehn Leute einen Tag lang Brot. Wenn ich es nicht aufschneide, hat die ganze Stadt eines.“",
+    "options": [
+      {
+        "text": "Dann schneiden Sie nur eine Scheibe ab. Für sich.",
+        "skill": "speech",
+        "min": 50,
+        "to": "scheibe"
+      },
+      {"text": "Ein Brot, das keiner isst, ist ein Stein.", "to": "stein"},
+      {"text": "Verstehe."}
+    ]
+  },
+  "stein": {
+    "text": "Sie lacht. Es klingt, als würde man eine Tüte zusammenfalten. „Sie haben keine Ahnung, wie recht Sie haben“, sagt sie und sieht zur Seite.",
+    "options": [
+      {"text": "Was meinen Sie damit?", "skill": "speech", "min": 35, "to": "scheibe"},
+      {"text": "Schönen Tag noch."}
+    ]
+  },
+  "selbst": {
+    "text": "„Ich habe geschworen, es zu bewachen. Mein Vorgänger auch.“ Ihr Magen knurrt, und zwei Wachen laden durch. „Er hat dann gekündigt. Im Winter 2093. Mit vollem Mund.“",
+    "options": [
+      {"text": "Mit vollem Mund?", "skill": "speech", "min": 35, "to": "scheibe"},
+      {"text": "Draußen verhungern Leute.", "to": "draussen"}
+    ]
+  },
+  "scheibe": {
+    "text": "Ihre Hand zittert über dem Glas. „Gut“, flüstert sie. „Sie sind der Erste, der mich fragt, ob ICH Hunger habe.“ Sie dreht den Laib um. Auf der Unterseite steht: „Gips, 2093. Es tut mir leid. Es war köstlich.“\n\n„Ich habe vierzig Jahre lang einen Stein bewacht“, sagt sie. „Aber wissen Sie was? Es sind trotzdem jeden Tag Leute gekommen, die danach nicht gesprungen sind.“",
+    "do": ["flag:brot_wahrheit", "quest:brot:active", "xp:150"],
+    "options": [
+      {"text": "Und was blubbert da hinter der Tür?", "to": "hermann"},
+      {"text": "Geben Sie es mir. Für die draußen.", "to": "geben"},
+      {"text": "Es bleibt unser Geheimnis.", "do": ["karma:1"]}
+    ]
+  },
+  "geben": {
+    "text": "Sie legt dir den Laib in die Arme wie einen Säugling. „Sagen Sie ihnen nichts“, sagt sie. „Oder alles. Ich habe vergessen, was höflicher ist.“",
+    "do": ["item:brotlaib:1", "flag:brot_geholt"],
+    "options": [{"text": "Ich denke darüber nach."}]
+  },
+  "hermann": {
+    "text": "„Hermann“, sagt sie. „Ein Sauerteig. Der Nachtwächter sollte ihn füttern. Das hat er dann getan, nur einmal und mit allem, was er hatte.“ Sie drückt dir einen Schlüssel in die Hand. „Wenn er Sie mag, zieht er Fäden.“",
+    "do": ["item:backschluessel:1"],
+    "options": [{"text": "Und wenn nicht?", "to": "wenn"}]
+  },
+  "wenn": {"text": "„Dann auch.“", "options": [{"text": "Gut zu wissen."}]},
+  "ohr": {
+    "text": "Sie putzt die Brille. „Das Hörnchen? Das liegt hier seit meinem Vorvorgänger. Es ist zu hart für eine Laugenstange und zu klein für einen Schinken.“ Sie zuckt mit den Schultern, man hört es klappern. „Dreißig Bons, für neue Scheiben.“",
+    "options": [
+      {"text": "Dreißig Bons für ein Hörnchen mit Gehör.", "price": 30, "to": "ohr_kauf"},
+      {"text": "Essen Sie erst einmal etwas. Hier, ein Vesper.", "if": ["item:vesper"], "to": "ohr_vesper"},
+      {"text": "Zu teuer."}
+    ]
+  },
+  "ohr_kauf": {
+    "text": "Du bekommst das Ohr in einer Brötchentüte. Sie ist von 2071 und noch knusprig.",
+    "do": ["item:loewe_ohr:1", "flag:ohr_weg"],
+    "options": [{"text": "Danke."}]
+  },
+  "ohr_vesper": {
+    "text": "Sie isst, sehr langsam, mit geschlossenen Augen. Zwei Wachen drehen sich taktvoll um und weinen in ihre Mützen. „Nehmen Sie das Hörnchen“, sagt sie danach. „Nehmen Sie von mir aus die Heizung.“",
+    "do": ["item:vesper:-1", "item:loewe_ohr:1", "flag:ohr_weg", "karma:3", "xp:60"],
+    "options": [{"text": "Nur das Hörnchen."}]
+  },
+  "offen": {
+    "text": "„Ich wache weiter“, sagt Dr. Krume. „Man gewöhnt sich an einen Stein. Er enttäuscht einen nur einmal.“",
+    "options": [
+      {
+        "text": "Was blubbert da hinter der Tür?",
+        "if": ["!item:backschluessel", "!hermann_tot"],
+        "to": "hermann"
+      },
+      {"text": "Geben Sie mir das Brot. Für die draußen.", "if": ["!brot_geholt"], "to": "geben"},
+      {"text": "Dieses Gebäck da hinten hat Ohren.", "if": ["!ohr_weg", "quest:loewe:active"], "to": "ohr"},
+      {"text": "Halten Sie durch."}
+    ]
+  },
+  "leer": {
+    "text": "Dr. Krume bewacht eine leere Vitrine. „Es war nie leichter“, sagt sie.",
+    "options": [
+      {
+        "text": "Was blubbert da hinter der Tür?",
+        "if": ["!item:backschluessel", "!hermann_tot"],
+        "to": "hermann"
+      },
+      {"text": "Dieses Gebäck da hinten hat Ohren.", "if": ["!ohr_weg", "quest:loewe:active"], "to": "ohr"},
+      {"text": "Schönen Tag noch."}
+    ]
+  },
+  "neu": {
+    "text": "In der Vitrine liegt ein frisches Brot. Davor steht ein Schild: „Bitte anfassen.“ Dr. Krume hat Krümel am Kragen und schämt sich kein bisschen.",
+    "options": [
+      {"text": "Ein Stück für unterwegs.", "if": ["!stueck_heute"], "to": "stueck"},
+      {"text": "Dieses Gebäck da hinten hat Ohren.", "if": ["!ohr_weg", "quest:loewe:active"], "to": "ohr"},
+      {"text": "Schöne Ausstellung."}
+    ]
+  },
+  "stueck": {
+    "text": "„Zwei“, sagt sie. „Bilden Sie sich.“",
+    "do": ["flag:stueck_heute", "item:frisches_brot:2"],
+    "options": [{"text": "Danke."}]
+  }
+}

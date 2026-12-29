@@ -479,6 +479,9 @@ func apply(effect: String) -> String:
 		"rewind":
 			minutes = maxi(START_MINUTE, minutes - int(part[1]) * 60)
 			return Language.t("Es ist auf einmal %s Stunden früher.") % part[1]
+		"call":
+			hero["name"] = part[1].format({"name": hero["name"]})
+			return Language.t("Man nennt dich jetzt %s.") % hero["name"]
 		"residents":
 			residents = clampi(residents + int(part[1]), 0, RESIDENTS)
 		"skillup":

@@ -1522,5 +1522,286 @@
         "at": {"map": "neu_ulm", "object": "schatzgrab"}
       }
     ]
+  },
+  "altheim": {
+    "title": "Um sechs wird gegessen",
+    "notes": [
+      {
+        "text": "In Altheim auf der Alb hausen Räuber, und alle neunzehn sind Hiltruds Enkel. Sie würde sie zum Essen rufen, aber der Schultes hat ihr das Gebiss weggenommen. Ohne Zähne klingt sie nicht bedrohlich, nur feucht."
+      },
+      {
+        "if": ["item:hiltruds_gebiss"],
+        "text": "Du hast Hiltruds Gebiss. Es wird Zeit, dass jemand in diesem Dorf den Mund aufmacht."
+      }
+    ],
+    "steps": [
+      {
+        "text": "Besorg Hiltruds Gebiss. Der Schultes hat es im Rathaus von Altheim und knackt damit Nüsse. Diesel-Dora an der Tankstelle würde ihn auch gern los sein.",
+        "done": "item:hiltruds_gebiss|altheim_dora|altheim_schultes",
+        "at": {"map": "altheim", "unit": "schultes"},
+        "variants": [
+          {
+            "if": ["schultes_tot"],
+            "text": "Nimm dem toten Schultes im Rathaus von Altheim das Gebiss ab. Er hält es fest, oder es ihn."
+          }
+        ]
+      },
+      {
+        "text": "Bring Oma Hiltrud am Dorfrand von Altheim ihr Gebiss, bevor es kalt wird.",
+        "done": "altheim_frei",
+        "at": {"map": "altheim", "unit": "hiltrud"},
+        "if": ["item:hiltruds_gebiss"]
+      }
+    ],
+    "outcomes": [
+      {
+        "if": ["hiltrud_tot"],
+        "state": "failed",
+        "text": "Hiltrud ist tot. Neunzehn Räuber stehen um eine Küche herum und wissen nicht, wie man den Herd anmacht."
+      },
+      {
+        "if": ["altheim_leer"],
+        "state": "failed",
+        "text": "Von Hiltruds Enkeln in Altheim kommt keiner mehr zum Essen. Sie hat trotzdem für zwanzig gedeckt."
+      },
+      {
+        "if": ["altheim_dora"],
+        "state": "done",
+        "text": "Diesel-Dora hat das Dorf. Hiltrud bekommt jetzt jeden Tag Besuch. Er bringt einen Schlauch mit."
+      },
+      {
+        "if": ["altheim_schultes"],
+        "state": "done",
+        "text": "Der Schultes hat das Dorf. Er hat Hiltrud zur Ehrenbürgerin ernannt und ihr Gebiss ins Wappen aufgenommen."
+      }
+    ]
+  },
+  "brot": {
+    "title": "Das letzte Brot",
+    "notes": [
+      {
+        "text": "Vor dem Museum Brot und Kunst stehen Hungrige seit vier Jahren Schlange. Drinnen liegt das letzte Brot der Welt hinter Glas und wird von Leuten bewacht, die auch Hunger haben."
+      },
+      {
+        "if": ["brot_wahrheit"],
+        "text": "Das letzte Brot ist aus Gips. Das echte hat 2093 jemand gegessen. Aber unten in der Backstube blubbert etwas, das größer ist als ein Brot."
+      }
+    ],
+    "steps": [
+      {
+        "text": "Hol das Brot aus der Vitrine im Museum Brot und Kunst. Rede mit der Kuratorin, knack das Schloss oder such einen dritten Weg.",
+        "done": "item:brotlaib|brot_wahrheit|hermann_frei",
+        "at": {"map": "brotmuseum", "object": "vitrine"}
+      },
+      {
+        "text": "Bring Emil vor dem Museum das Brot. Oder sieh dir vorher die Unterseite an.",
+        "done": "brot_verteilt|brot_wahrheit|hermann_frei",
+        "at": {"map": "brotmuseum", "unit": "emil"},
+        "if": ["item:brotlaib"],
+        "variants": [
+          {
+            "if": ["emil_tot"],
+            "text": "Emil ist tot. Die Schlange ist einen Platz aufgerückt. Sieh in der Backstube nach, ob es dort noch etwas anderes gibt.",
+            "at": {"map": "brotmuseum", "unit": "hermann"}
+          }
+        ]
+      },
+      {
+        "text": "Geh in die Backstube hinter der Ausstellung und rede mit dem Teig. Nimm ihn ernst, er ist älter als du.",
+        "done": "hermann_frei|brot_verteilt",
+        "at": {"map": "brotmuseum", "unit": "hermann"},
+        "if": ["brot_wahrheit"]
+      }
+    ],
+    "outcomes": [
+      {
+        "if": ["hermann_tot", "!brot_verteilt"],
+        "state": "failed",
+        "text": "Hermann ist tot. Er riecht jetzt sehr gut. Neues Brot wird es nicht mehr geben."
+      }
+    ]
+  },
+  "theater": {
+    "title": "Der Tod ist krank",
+    "notes": [
+      {
+        "text": "Im Theater Ulm ist der Darsteller des Todes gestorben. Das Publikum hielt es für eine sehr mutige Inszenierung. Intendantin Fall braucht bis heute Abend einen neuen Tod."
+      },
+      {
+        "if": ["gespielt"],
+        "text": "Du hast den Tod gespielt. Was die Leute jetzt über dich erzählen, hast du dir selbst geschrieben."
+      }
+    ],
+    "steps": [
+      {
+        "text": "Such im Fundus hinter der Bühne das Kostüm „Der Tod“. Der Schrank klemmt, oder jemand hält ihn von innen zu.",
+        "done": "item:todeskostuem|gespielt",
+        "at": {"map": "theater", "object": "fundus"}
+      },
+      {
+        "text": "Geh auf die Bühne des Theaters und stell dich auf das Kreuz. Der Rest ist Handwerk.",
+        "done": "gespielt",
+        "at": {"map": "theater", "object": "kreuz"},
+        "if": ["item:todeskostuem"]
+      }
+    ],
+    "outcomes": [
+      {
+        "if": ["intendantin_tot"],
+        "state": "failed",
+        "text": "Leonore Fall ist tot. Der Vorhang fiel zum ersten Mal seit 2071. Er traf niemanden mehr."
+      }
+    ]
+  },
+  "spiel": {
+    "title": "Nur noch vierzig Millionen Minuten",
+    "notes": [
+      {
+        "text": "Im Donaustadion läuft seit 2071 dasselbe Spiel. Den Spatzen fehlt ein Mann, und du bist der Einzige auf dem Gelände, der noch beide Knie hat."
+      },
+      {
+        "if": ["runde1"],
+        "text": "Du stehst auf dem Feld. Dreimal Einwurf, dreimal Tote. Danach darf jemand das Spiel beenden, wenn er sich traut."
+      }
+    ],
+    "steps": [
+      {
+        "text": "Rede mit SCHIRI 2000 am Mittelkreis des Donaustadions und spiel die erste Runde.",
+        "done": "runde1",
+        "at": {"map": "stadion", "unit": "schiri"}
+      },
+      {
+        "text": "Spiel die zweite Runde. Vorher darf man wetten.",
+        "done": "runde2",
+        "at": {"map": "stadion", "unit": "schiri"}
+      },
+      {
+        "text": "Spiel gegen den Titan. Er steht seit 77 Jahren im Tor und hat inzwischen Wurzeln. In der Gästekabine liegen seine Knieschoner, falls dir jemand davon erzählt.",
+        "done": "runde3",
+        "at": {"map": "stadion", "unit": "schiri"}
+      },
+      {
+        "text": "Beende das Spiel, oder lass es weiterlaufen. Die Pfeife steckte zuletzt im Linienrichter.",
+        "done": "abgepfiffen|stadion_weiter",
+        "at": {"map": "stadion", "unit": "schiri"}
+      }
+    ],
+    "outcomes": [
+      {
+        "if": ["schiri_tot", "!abgepfiffen"],
+        "state": "failed",
+        "text": "SCHIRI 2000 ist kaputt. Niemand kann das Spiel mehr beenden. Beide Mannschaften haben den Anstoß wiederholt."
+      }
+    ]
+  },
+  "doktor": {
+    "title": "Mündliche Prüfung",
+    "notes": [
+      {
+        "text": "In der Universität am Oberen Eselsberg tagt noch immer der Prüfungsausschuss: drei Gehirne in Gläsern. Sie haben 2071 eine Doktorarbeit abgelehnt. Der Kandidat hieß S. P. Atz."
+      },
+      {
+        "if": ["spatz_promoviert"],
+        "text": "SPATZ hat bestanden, mit einer Auflage. Jemand müsste ihm die Urkunde bringen."
+      }
+    ],
+    "steps": [
+      {
+        "text": "Besteh die mündliche Prüfung bei Dekan Wulst in der Universität. Zwei von drei Gehirnen müssen nicken, sinngemäß.",
+        "done": "doktor|spatz_promoviert",
+        "at": {"map": "uni", "unit": "dekan"}
+      },
+      {
+        "text": "Such im Archiv der Universität die abgelehnte Arbeit von S. P. Atz. Im Archiv lebt etwas zwischen den Regalen.",
+        "done": "item:spatz_arbeit|spatz_promoviert",
+        "at": {"map": "uni", "object": "schrank_a"}
+      },
+      {
+        "text": "Leg dem Prüfungsausschuss die Arbeit von S. P. Atz noch einmal vor.",
+        "done": "spatz_promoviert",
+        "at": {"map": "uni", "unit": "dekan"},
+        "if": ["item:spatz_arbeit"]
+      }
+    ],
+    "outcomes": [
+      {
+        "if": ["dekan_tot"],
+        "state": "failed",
+        "text": "Dekan Wulst ist tot. Er war der Letzte, der noch jemanden durchfallen lassen konnte. An der Universität haben seitdem alle bestanden, es ist nur keiner da."
+      }
+    ]
+  },
+  "angriff": {
+    "title": "Der Feind kommt nicht",
+    "notes": [
+      {
+        "text": "Unter Ulm liegen die Gänge der Bundesfestung. Major von Schanz bewacht sie und hat den Schlüssel zu allen Toren. Er gibt ihn nur dem Feind oder seinem Nachfolger, und beide lassen auf sich warten."
+      },
+      {
+        "if": ["item:festungsschluessel"],
+        "text": "Du hast den Festungsschlüssel. Damit kommst du unter der Stadt fast überallhin, ohne dass dich oben jemand sieht."
+      }
+    ],
+    "steps": [
+      {
+        "text": "Besorg den Festungsschlüssel von Major von Schanz in den Gängen unter der Stadt. Sei sein Feind, sein Friede oder sein Ende.",
+        "done": "item:festungsschluessel",
+        "at": {"map": "festung", "unit": "major"},
+        "variants": [
+          {
+            "if": ["major_tot"],
+            "text": "Der Major ist gefallen. Nimm ihm den Festungsschlüssel ab, er hält ihn noch vorschriftsmäßig."
+          }
+        ]
+      }
+    ],
+    "outcomes": [
+      {
+        "if": ["major_tot", "item:festungsschluessel"],
+        "state": "done",
+        "text": "Major von Schanz ist im ersten Gefecht der Bundesfestung gefallen. Er hat dabei gelächelt. Es steht jetzt eins zu null."
+      }
+    ]
+  },
+  "loewe": {
+    "title": "Halb Löwe, halb verschwunden",
+    "notes": [
+      {
+        "text": "Die Löwin vom Lonetal kann Leute vor SPATZ verschwinden lassen. Dafür braucht sie den Löwenmenschen in einem Stück. Es fehlen ein Bein, ein Ohr und ein Arm, und jedes liegt bei jemandem, der es für etwas anderes hält."
+      },
+      {
+        "if": ["unsichtbar"],
+        "text": "Du hast einen Zahn weniger, und für SPATZ gibt es dich nicht mehr. Seine Maschinen sehen durch dich hindurch."
+      }
+    ],
+    "steps": [
+      {
+        "text": "Such das Elfenbein-Bein in Altheim. Dort liegt es als Briefbeschwerer auf Rechnungen.",
+        "done": "item:loewe_bein|loewe_ganz",
+        "at": {"map": "altheim", "object": "schreibtisch_schultes"}
+      },
+      {
+        "text": "Such das Elfenbein-Ohr im Museum Brot und Kunst. Dort hält man es für ein Gebäck.",
+        "done": "item:loewe_ohr|loewe_ganz",
+        "at": {"map": "brotmuseum", "object": "ohr_vitrine"}
+      },
+      {
+        "text": "Such den Elfenbein-Arm in der Universität am Oberen Eselsberg. Dort gibt es elf Doktorarbeiten über ihn.",
+        "done": "item:loewe_arm|loewe_ganz",
+        "at": {"map": "uni", "object": "schrank_arm"}
+      },
+      {
+        "text": "Bring der Löwin im Lonetal Bein, Ohr und Arm. Iss vorher nichts Hartes.",
+        "done": "loewe_ganz",
+        "at": {"map": "hoehle", "unit": "loewenfrau"}
+      }
+    ],
+    "outcomes": [
+      {
+        "if": ["loewenfrau_tot"],
+        "state": "failed",
+        "text": "Die Löwin ist tot. Der Stamm hat sie nach altem Brauch bestattet, mit Ocker, Muscheln und Virenschutz."
+      }
+    ]
   }
 }

@@ -10,7 +10,7 @@
     {"rect": [38, 24, 16, 14], "kind": "dirt"},
     {"rect": [3, 11, 9, 6], "kind": "wood"}
   ],
-  "entries": {"data_al": [46, 14], "region": [14, 3], "sued": [28, 37]},
+  "entries": {"data_al": [46, 14], "region": [14, 3], "sued": [28, 37], "festung": [23, 37]},
   "exits": [
     {"rect": [12, 0, 5, 1], "to": "region"},
     {"rect": [18, 39, 20, 1], "to": "region"},
@@ -171,6 +171,20 @@
       "name": "Grab „Leer“",
       "text": "„Hier ruht Leer. Unvergessen.“ Die Blumen sind frisch. Das ist beunruhigend.",
       "loot": {"pfandbon": 65, "boeller": 1, "muni_schrot": 10}
+    },
+    {
+      "id": "festung_neu_ulm",
+      "at": [22, 37],
+      "prop": "hatch",
+      "name": "Klappe zur Bundesfestung",
+      "text": "Eine Klappe mit Bundesadler, der die Augen zuhat. Darunter geht es in die Festung.",
+      "exit": {"map": "festung", "entry": "neu_ulm"},
+      "lock": {
+        "skill": "locks",
+        "min": 65,
+        "key": "festungsschluessel",
+        "text": "Ein Schloss von 1859, dick wie ein Oberschenkel. Es wurde nie geöffnet und ist beleidigt, dass du es versuchst."
+      }
     }
   ],
   "units": [

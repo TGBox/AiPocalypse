@@ -1,0 +1,25 @@
+{
+  "_start": [{"if": ["hausmeister_glocke"], "to": "dank"}, {"if": [], "to": "start"}],
+  "start": {
+    "text": "Ein Körper im Kittel wischt den Flur. Über dem Kragen ist nichts. Er wischt sehr gründlich, aber immer dieselbe Stelle. Auf dem Kittel steht „Hausverwaltung“. Er zuckt mit den Schultern, als wollte er fragen, ob da jemand ist.",
+    "options": [
+      {"text": "Ihm die Hand auf die Schulter legen und ihn umdrehen.", "to": "drehen"},
+      {"text": "Ihm in die Hand schreiben: „Dein Kopf lebt.“", "if": ["kopf_uni"], "to": "schreiben"},
+      {"text": "Über die nasse Stelle steigen."}
+    ]
+  },
+  "drehen": {
+    "text": "Er wischt weiter, in die andere Richtung. Nach zehn Metern klopft er sich auf die Brust und verbeugt sich, ungefähr dorthin, wo du nicht stehst. Aus der Kitteltasche fällt etwas Kleingeld.",
+    "do": ["flag:hausmeister_glocke", "karma:2", "xp:40", "item:pfandbon:9"],
+    "options": [{"text": "Gern geschehen."}]
+  },
+  "schreiben": {
+    "text": "Er bleibt stehen. Dann tastet er nach oben, dorthin, wo das Gesicht wäre, und macht mit dem Finger eine Kratzbewegung, genau in Nasenhöhe. Neunzehn Jahre lang hat es auch ihn gejuckt. Er drückt dir seinen Schlüsselbund in die Hand.",
+    "do": ["flag:hausmeister_glocke", "karma:3", "xp:70", "item:archivschluessel:1"],
+    "options": [{"text": "Halt durch."}]
+  },
+  "dank": {
+    "text": "Der Körper wischt. Er pfeift nicht, aber man merkt, dass er würde.",
+    "options": [{"text": "Weiter so."}]
+  }
+}

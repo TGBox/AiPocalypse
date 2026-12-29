@@ -1,0 +1,47 @@
+{
+  "_start": [{"if": ["kevin_fertig"], "to": "fertig"}, {"if": [], "to": "start"}],
+  "start": {
+    "text": "Auf den Stufen des Hörsaals sitzt ein junger Mann mit sehr altem Bart. „Psst“, sagt er. „Vorlesung.“ Vorn am Pult liegt seit 2071 der Professor. „Er macht gerade eine Kunstpause.“",
+    "options": [
+      {"text": "Was studierst du?", "to": "was"},
+      {"text": "Der Professor ist tot.", "to": "tot"},
+      {"text": "Ich will nicht stören."}
+    ]
+  },
+  "was": {
+    "text": "„Zukunftsforschung“, sagt Kevin. „Sieht gut aus auf dem Papier.“ Er rechnet nach. „Ich hab mich eingeschrieben wegen der billigen Fahrkarte. Dann fuhr nichts mehr.“",
+    "options": [
+      {"text": "Und der Prüfungsausschuss?", "to": "ausschuss"},
+      {"text": "Der Professor ist tot.", "to": "tot"}
+    ]
+  },
+  "ausschuss": {
+    "text": "„Kleiner Tipp: Furche mag Rückfragen. Rinde mag Untergrenzen. Und beim Dekan ist es egal, der ist nur einsam.“ Er kratzt sich am Bart. Es fällt eine Mensakarte heraus.",
+    "options": [{"text": "Danke, Kevin."}, {"text": "Mach doch selbst deinen Abschluss.", "to": "abschluss"}]
+  },
+  "abschluss": {
+    "text": "Er wird blass. „Und dann?“, fragt er. „Dann bin ich fertig. Weißt du, wie viele Leute, die fertig waren, noch leben?“",
+    "options": [
+      {
+        "text": "Draußen backen sie wieder Brot. Sie brauchen einen, der zählt.",
+        "if": ["hermann_frei"],
+        "to": "geht"
+      },
+      {"text": "Einer steht vor dir.", "skill": "speech", "min": 45, "to": "geht"},
+      {"text": "Auch wieder wahr."}
+    ]
+  },
+  "geht": {
+    "text": "Kevin steht auf. Man hört jedes Semester einzeln in den Knien. Er legt dem Professor den Studienausweis auf die Brust. „Danke für alles“, sagt er. „Vor allem für die Pausen.“",
+    "do": ["flag:kevin_fertig", "karma:4", "xp:120", "item:kaffee:2", "item:pfandbon:18"],
+    "options": [{"text": "Alles Gute, Kevin."}]
+  },
+  "tot": {
+    "text": "„Klar ist er tot“, flüstert Kevin. „Aber er hat noch nicht gesagt, dass die Stunde zu Ende ist.“",
+    "options": [{"text": "Und der Prüfungsausschuss?", "to": "ausschuss"}, {"text": "Weiter zuhören."}]
+  },
+  "fertig": {
+    "text": "Kevin steht am Ausgang und schaut hinaus. „Ist das immer so hell?“, fragt er.",
+    "options": [{"text": "Nur tagsüber."}]
+  }
+}

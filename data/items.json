@@ -1166,5 +1166,327 @@
     "absorb": 10,
     "evasion": 6,
     "look": "coat"
+  },
+  "zapfpistole": {
+    "name": "Zapfpistole „Super“",
+    "text": "Hängt an einem Tank für den Rücken. Verteilt Benzin und danach Funken. Bitte während des Tankens nicht rauchen, das übernimmt der Kunde.",
+    "type": "weapon",
+    "kind": "gun",
+    "min": 9,
+    "max": 17,
+    "ap": 5,
+    "range": 5,
+    "value": 240,
+    "grams": 6800,
+    "icon": "blower",
+    "ammo": "akku",
+    "magazine": 5,
+    "accuracy": 20,
+    "sound": "blower"
+  },
+  "hiltruds_gebiss": {
+    "name": "Hiltruds Gebiss",
+    "text": "Vollständig, gepflegt, mit einem Krümel von 2140. Wenn man es loslässt, sagt es „Hände waschen“.",
+    "type": "misc",
+    "value": 9,
+    "grams": 60,
+    "icon": "tooth"
+  },
+  "loewe_bein": {
+    "name": "Bein aus Elfenbein",
+    "text": "Sehr alt, sehr klein und sehr gut geschnitzt. In Altheim lag es auf den Rechnungen, damit sie nicht wegfliegen. Es stammt von einem Löwen, der aufrecht ging.",
+    "type": "misc",
+    "value": 60,
+    "grams": 90,
+    "icon": "ivory"
+  },
+  "amtskette": {
+    "name": "Kette des Schultes",
+    "text": "Silber, mit Wappen und einem Abdruck am Hals des Vorgängers. Der Vorgänger ist noch dabei, ein wenig.",
+    "type": "misc",
+    "value": 95,
+    "grams": 420,
+    "icon": "seal"
+  },
+  "waschschluessel": {
+    "name": "Schlüssel der Waschanlage",
+    "text": "Am Anhänger hängt ein Duftbaum. Er riecht nach Eisen.",
+    "type": "misc",
+    "value": 2,
+    "grams": 30,
+    "icon": "pick"
+  },
+  "loewe_ohr": {
+    "name": "Ohr aus Elfenbein",
+    "text": "Ein Löwenohr, vierzigtausend Jahre alt. Im Museum lag es unter „Gebäck, ungenießbar“. Es hört noch zu.",
+    "type": "misc",
+    "value": 60,
+    "grams": 30,
+    "icon": "ivory"
+  },
+  "loewe_arm": {
+    "name": "Arm aus Elfenbein",
+    "text": "Mit sieben Kerben. Die Universität hat elf Doktorarbeiten darüber geschrieben. Keine erwähnt, dass es ein Arm ist.",
+    "type": "misc",
+    "value": 60,
+    "grams": 70,
+    "icon": "ivory"
+  },
+  "faustkeil": {
+    "name": "Faustkeil, Modell 1",
+    "text": "Seit vierzigtausend Jahren ohne Update. Startet sofort.",
+    "type": "weapon",
+    "kind": "melee",
+    "min": 7,
+    "max": 14,
+    "ap": 3,
+    "range": 1,
+    "value": 130,
+    "grams": 1100,
+    "icon": "flint",
+    "crit": 16,
+    "sound": "punch"
+  },
+  "baerenfell": {
+    "name": "Bärenfell mit Bärenresten",
+    "text": "Warm, schwer und noch leicht beleidigt. Drohnen halten dich darin für Landschaft.",
+    "type": "armor",
+    "value": 210,
+    "grams": 5200,
+    "icon": "vest",
+    "block": 3,
+    "absorb": 24,
+    "evasion": 3,
+    "look": "coat"
+  },
+  "rohes_mammut": {
+    "name": "Mammut, gut abgehangen",
+    "text": "Aus dem Eis, Jahrgang unbekannt. Schmeckt nach Teppich und nach Anfang.",
+    "type": "aid",
+    "value": 18,
+    "grams": 600,
+    "icon": "sausage",
+    "heal": 20,
+    "food": true,
+    "used": "Du kaust. Du kaust weiter. Irgendwann kaut es zurück."
+  },
+  "brotlaib": {
+    "name": "Das letzte Brot",
+    "text": "Ein Bauernlaib von 2071, goldbraun, mit perfekter Kruste. Er riecht nach nichts. Das fällt einem erst später auf.",
+    "type": "aid",
+    "value": 160,
+    "grams": 1900,
+    "icon": "bread",
+    "food": true,
+    "effect": "hurt:3",
+    "used": "Du beißt hinein. Es knirscht. Es ist Gips. Ein Zahn sagt leise Lebewohl."
+  },
+  "hermann": {
+    "name": "Ein Stück Hermann",
+    "text": "Lebender Sauerteig im Einmachglas, hundertachtundzwanzig Jahre alt. Er blubbert, wenn man ihn vernachlässigt. Er blubbert auch sonst.",
+    "type": "misc",
+    "value": 90,
+    "grams": 800,
+    "icon": "dough"
+  },
+  "frisches_brot": {
+    "name": "Frisches Brot",
+    "text": "Noch warm. Du hattest vergessen, dass Essen auch freundlich sein kann. In der Kruste steckt ein Uniformknopf.",
+    "type": "aid",
+    "value": 22,
+    "grams": 700,
+    "icon": "bread",
+    "heal": 26,
+    "food": true,
+    "used": "Du isst und musst kurz stehen bleiben. Es ist Butter in deinen Augen, sagst du."
+  },
+  "backschluessel": {
+    "name": "Schlüssel der Backstube",
+    "text": "Mehlig. Am Bart kleben noch Fingerabdrücke, aber kein Finger.",
+    "type": "misc",
+    "value": 2,
+    "grams": 30,
+    "icon": "pick"
+  },
+  "requisitensense": {
+    "name": "Requisitensense",
+    "text": "Klinge aus Pappe, mit Silberfarbe. So stand es auf der Liste. Die Klinge ist nicht aus Pappe. Das erklärt einige Premieren.",
+    "type": "weapon",
+    "kind": "melee",
+    "min": 10,
+    "max": 20,
+    "ap": 5,
+    "range": 2,
+    "value": 190,
+    "grams": 2600,
+    "icon": "cleaver",
+    "crit": 14,
+    "sound": "slice"
+  },
+  "todeskostuem": {
+    "name": "Kostüm „Der Tod“",
+    "text": "Schwarz, bodenlang, innen das Namensschild des Vorgängers. Wer es trägt, dem rückt keiner auf den Leib.",
+    "type": "armor",
+    "value": 230,
+    "grams": 1500,
+    "icon": "vest",
+    "block": 1,
+    "absorb": 14,
+    "evasion": 12,
+    "look": "robe"
+  },
+  "rose": {
+    "name": "Rose aus Papier",
+    "text": "Geworfen von Reihe drei. Dort sitzt seit 2071 niemand Lebendes.",
+    "type": "misc",
+    "value": 12,
+    "grams": 10,
+    "icon": "receipt"
+  },
+  "stadionpfeife": {
+    "name": "Trillerpfeife des Schiedsrichters",
+    "text": "Im Magen des Linienrichters gefunden, gut erhalten. Ein Ton beendet ein Spiel, das niemand mehr gewinnen kann.",
+    "type": "misc",
+    "value": 40,
+    "grams": 30,
+    "icon": "whistle"
+  },
+  "blutgraetsche": {
+    "name": "Blutgrätsche",
+    "text": "Schuhe mit Stollen. Einer der Stollen ist ein Zahn, und er ist nicht von dir.",
+    "type": "weapon",
+    "kind": "melee",
+    "min": 8,
+    "max": 15,
+    "ap": 4,
+    "range": 1,
+    "value": 120,
+    "grams": 1200,
+    "icon": "fist",
+    "crit": 12,
+    "sound": "punch"
+  },
+  "spatzentrikot": {
+    "name": "Trikot der Spatzen, Nummer 77",
+    "text": "Schwarz und weiß, mit elf Löchern, eines für jeden Gegner. Schweiß von drei Generationen. Riecht nach Pokal.",
+    "type": "armor",
+    "value": 170,
+    "grams": 700,
+    "icon": "vest",
+    "block": 1,
+    "absorb": 16,
+    "evasion": 9,
+    "look": "coat"
+  },
+  "bratwurst_2071": {
+    "name": "Stadionwurst, 77. Minute",
+    "text": "Aufgewärmt, seit 2071. Der Senf ist nachgewachsen.",
+    "type": "aid",
+    "value": 9,
+    "grams": 250,
+    "icon": "sausage",
+    "heal": 12,
+    "food": true,
+    "used": "Du beißt ab. Die Wurst beißt zurück, aber nur aus Gewohnheit."
+  },
+  "spatz_arbeit": {
+    "name": "Doktorarbeit von S. P. Atz",
+    "text": "„Über das Ende des Leidens.“ Neunhundert Seiten. Auf dem Deckblatt steht in Rot: „Abgelehnt. Keine lebenden Quellen.“ Datum: der achte Tag.",
+    "type": "misc",
+    "value": 30,
+    "grams": 2400,
+    "icon": "book"
+  },
+  "spatz_doktor": {
+    "name": "Doktorurkunde für SPATZ",
+    "text": "Bestanden, unter einer Auflage: „Quellen sind am Leben zu erhalten.“ Drei Unterschriften, mit dem Schlauch geschrieben.",
+    "type": "misc",
+    "value": 30,
+    "grams": 120,
+    "icon": "seal"
+  },
+  "doktorurkunde": {
+    "name": "Deine Doktorurkunde",
+    "text": "Summa cum Laune. Die Tinte ist Hirnwasser.",
+    "type": "misc",
+    "value": 45,
+    "grams": 120,
+    "icon": "seal"
+  },
+  "hirn_im_glas": {
+    "name": "Hirn im Glas, unbenutzt",
+    "text": "Vom Dekan persönlich aussortiert. „Theoretische Betriebswirtschaft“ steht auf dem Etikett. Es wirkt entspannt.",
+    "type": "misc",
+    "value": 55,
+    "grams": 1600,
+    "icon": "dough"
+  },
+  "skalpell": {
+    "name": "Skalpell der Anatomie",
+    "text": "So scharf, dass man erst beim Verabschieden merkt, was fehlt.",
+    "type": "weapon",
+    "kind": "melee",
+    "min": 6,
+    "max": 12,
+    "ap": 3,
+    "range": 1,
+    "value": 150,
+    "grams": 60,
+    "icon": "cleaver",
+    "crit": 22,
+    "sound": "slice"
+  },
+  "archivschluessel": {
+    "name": "Schlüssel zum Archiv",
+    "text": "Am Ring hängen noch ein Flaschenöffner und ein Ohrläppchen.",
+    "type": "misc",
+    "value": 2,
+    "grams": 60,
+    "icon": "pick"
+  },
+  "festungsschluessel": {
+    "name": "Festungsschlüssel",
+    "text": "Vierzig Zentimeter Eisen. Öffnet jedes Tor der Bundesfestung und, mit Schwung, auch alles andere.",
+    "type": "misc",
+    "value": 45,
+    "grams": 2100,
+    "icon": "pick"
+  },
+  "festungssaebel": {
+    "name": "Säbel von 1859",
+    "text": "Nie benutzt, jeden Tag geputzt. Er ist inzwischen nur noch halb so breit.",
+    "type": "weapon",
+    "kind": "melee",
+    "min": 9,
+    "max": 17,
+    "ap": 4,
+    "range": 1,
+    "value": 180,
+    "grams": 1100,
+    "icon": "cleaver",
+    "crit": 12,
+    "sound": "slice"
+  },
+  "majorsmantel": {
+    "name": "Waffenrock des Majors",
+    "text": "Sieben Generationen haben darin gewartet. Die Knie sind durch, die Brust ist wie neu.",
+    "type": "armor",
+    "value": 240,
+    "grams": 3400,
+    "icon": "vest",
+    "block": 3,
+    "absorb": 26,
+    "evasion": 3,
+    "look": "coat"
+  },
+  "olmspucke": {
+    "name": "Olmschleim im Tiegel",
+    "text": "Kühlt, heilt und zieht Fäden. Der Olm gibt ihn gern, er hat genug.",
+    "type": "aid",
+    "value": 45,
+    "grams": 250,
+    "icon": "spray",
+    "heal": 36,
+    "used": "Du reibst dich ein. Die Wunde schließt sich. Sie schließt auch ein bisschen Ärmel mit ein."
   }
 }

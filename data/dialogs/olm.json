@@ -1,0 +1,19 @@
+{
+  "start": {
+    "text": "Neun Meter Blässe liegen im Wasser und atmen. Wo Augen sein müssten, ist nur Haut. Der Olm schiebt dir die Schnauze entgegen und schnüffelt an deinem Gesicht. Dann legt er den Kopf in deinen Schoß. Dein Schoß knackt.",
+    "options": [
+      {"text": "Hinter den Kiemen kraulen.", "if": ["!olm_gekrault"], "to": "kraulen"},
+      {"text": "Ihm etwas vorsingen.", "to": "singen"},
+      {"text": "Vorsichtig aufstehen."}
+    ]
+  },
+  "kraulen": {
+    "text": "Er schnurrt. Es klingt wie ein Güterzug mit Gefühlen. Aus den Kiemen läuft Schleim, sehr viel, und wo er auf deine Kratzer tropft, schließen sie sich.",
+    "do": ["flag:olm_gekrault", "heal:full", "item:olmspucke:3", "xp:60"],
+    "options": [{"text": "Ein paar Tiegel abfüllen."}]
+  },
+  "singen": {
+    "text": "Du singst das Einzige, was dir einfällt, ein Schlaflied. Der Olm singt mit, eine Oktave unter allem. In der ganzen Stadt wackeln die Tassen, und die Leute nicken im Schlaf.",
+    "options": [{"text": "Gute Nacht, Großer.", "do": ["time:30"]}]
+  }
+}

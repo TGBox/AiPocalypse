@@ -1,0 +1,25 @@
+{
+  "_start": [{"if": ["gezapft"], "to": "leer"}, {"if": [], "to": "start"}],
+  "start": {
+    "text": "Säule vier. Auf der Anzeige steht: „5,4 Liter. Danke für Ihren Einkauf.“ Am Zapfhahn hängt eine Kanüle, frisch gewischt. Daneben klebt ein Schild: „Bitte nach dem Tanken nicht mehr selbst fahren.“",
+    "options": [
+      {"text": "Etwas für die Reiseapotheke abfüllen.", "skill": "medicine", "min": 40, "to": "gut"},
+      {"text": "Selbst spenden, einen halben Liter.", "to": "spende"},
+      {"text": "Den Hahn wieder einhängen."}
+    ]
+  },
+  "gut": {
+    "text": "Du füllst drei Beutel ab und beschriftest sie. Auf einem steht schon etwas: „Karl-Heinz, Jahrgang 2119, trocken.“",
+    "do": ["flag:gezapft", "item:wundspray:3", "xp:50"],
+    "options": [{"text": "Einpacken."}]
+  },
+  "spende": {
+    "text": "Es kitzelt, dann rauscht es, dann siehst du sehr schöne Farben. Unten im Ausgabefach liegen fünfzehn Bons und ein Kugelschreiber. „Danke, Typ gut durchblutet.“",
+    "do": ["flag:gezapft", "hurt:12", "item:pfandbon:15"],
+    "options": [{"text": "Kurz hinsetzen."}]
+  },
+  "leer": {
+    "text": "Säule vier ist außer Betrieb. Sie gluckst noch ein wenig, wie nach einem guten Essen.",
+    "options": [{"text": "Wohl bekomm’s."}]
+  }
+}

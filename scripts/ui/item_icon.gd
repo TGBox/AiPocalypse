@@ -139,6 +139,30 @@ func _draw() -> void:
 			var gold: Color = Color(0.92, 0.72, 0.22)
 			draw_colored_polygon(PackedVector2Array([Vector2(-9, -8), Vector2(-3, -10), Vector2(0, -8), Vector2(3, -10), Vector2(9, -8), Vector2(8, 1), Vector2(5, 11), Vector2(2, 3), Vector2(-2, 3), Vector2(-5, 11), Vector2(-8, 1)]), gold)
 			draw_line(Vector2(-5, -6), Vector2(-6, 0), gold.lightened(0.6), 2.0)
+		"whistle":
+			draw_circle(Vector2(-3, 2), 7, metal)
+			draw_colored_polygon(PackedVector2Array([Vector2(-3, -5), Vector2(14, -5), Vector2(14, 0), Vector2(3, 0)]), metal)
+			draw_circle(Vector2(-3, 2), 3, dark)
+			draw_arc(Vector2(-11, -6), 4, 0.6, TAU - 0.6, 10, Color(0.70, 0.18, 0.14), 1.5)
+		"bread":
+			draw_colored_polygon(PackedVector2Array([Vector2(-15, 6), Vector2(-16, 0), Vector2(-10, -7), Vector2(0, -9), Vector2(10, -7), Vector2(16, 0), Vector2(15, 6)]), Color(0.60, 0.36, 0.16))
+			for i: int in 3:
+				draw_line(Vector2(-9 + i * 7, -5), Vector2(-5 + i * 7, 1), Color(0.90, 0.76, 0.50), 2.0)
+		"dough":
+			draw_rect(Rect2(-10, -3, 20, 13), Color(0.66, 0.78, 0.80))
+			draw_circle(Vector2(-4, -4), 6, Color(0.90, 0.82, 0.66))
+			draw_circle(Vector2(5, -3), 5, Color(0.90, 0.82, 0.66))
+			for x: float in [-5.0, 0.0]:
+				draw_circle(Vector2(x, -5), 1.2, dark)
+		"ivory":
+			var ivory: Color = Color(0.90, 0.82, 0.62)
+			draw_colored_polygon(PackedVector2Array([Vector2(-12, 5), Vector2(-9, -6), Vector2(0, -9), Vector2(11, -5), Vector2(13, 3), Vector2(4, 8)]), ivory)
+			draw_polyline(PackedVector2Array([Vector2(-6, -3), Vector2(0, 0), Vector2(7, -2)]), ivory.darkened(0.45), 1.5)
+			draw_line(Vector2(-3, 4), Vector2(5, 4), ivory.darkened(0.45), 1.5)
+		"flint":
+			draw_colored_polygon(PackedVector2Array([Vector2(0, -11), Vector2(8, -1), Vector2(6, 9), Vector2(-6, 9), Vector2(-9, 0)]), Color(0.44, 0.42, 0.40))
+			draw_polyline(PackedVector2Array([Vector2(0, -11), Vector2(1, 0), Vector2(6, 9)]), Color(0.72, 0.70, 0.66), 1.0)
+			draw_line(Vector2(1, 0), Vector2(-9, 0), Color(0.72, 0.70, 0.66), 1.0)
 		"twig":
 			draw_line(Vector2(-16, 4), Vector2(16, -4), Color(0.85, 0.65, 0.20), 2.0)
 			draw_line(Vector2(0, 0), Vector2(6, -8), Color(0.85, 0.65, 0.20), 2.0)

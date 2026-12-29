@@ -1,0 +1,51 @@
+{
+  "_start": [
+    {"if": ["altheim_frei"], "to": "daheim"},
+    {"if": ["altheim_gast"], "to": "offen"},
+    {"if": [], "to": "start"}
+  ],
+  "start": {
+    "text": "Eine Schranke aus Leitplanken. Dahinter steht ein großer Junge mit Nagelgewehr und Krümeln im Bart. „Halt“, sagt er. „Altheim. Eintritt zwanzig Bons. Pro Bein zehn.“",
+    "options": [
+      {"text": "Hier, zwanzig. Für beide Beine.", "price": 20, "to": "bezahlt"},
+      {
+        "text": "Deine Oma schickt mich. Sie sagt, du sollst eine Jacke anziehen.",
+        "if": ["known:p_hiltrud", "!hiltrud_tot"],
+        "to": "jacke"
+      },
+      {"text": "Und wenn ich auf einem Bein hüpfe?", "skill": "speech", "min": 40, "to": "huepfen"},
+      {"text": "Was gibt es hier überhaupt?", "to": "gibt"},
+      {"text": "Ich gehe außen herum."}
+    ]
+  },
+  "gibt": {
+    "text": "„Tankstelle, da ist die Dora. Rathaus, da ist der Schultes. Und die Kirche, da liegen die, die das verwechselt haben.“ Er zählt an den Fingern mit. Es sind vier. Er stockt.",
+    "options": [
+      {"text": "Zwanzig Bons, bitte sehr.", "price": 20, "to": "bezahlt"},
+      {"text": "Ich überlege es mir."}
+    ]
+  },
+  "huepfen": {
+    "text": "Er rechnet. Man sieht es ihm an, es dauert. „Zehn“, sagt er. Du hüpfst. Nach drei Metern nimmst du das andere Bein dazu. „He“, sagt er, „das ist …“ Er rechnet wieder. Bis er fertig ist, bist du im Dorf.",
+    "do": ["flag:altheim_gast", "xp:60"],
+    "options": [{"text": "Weiterhüpfen."}]
+  },
+  "bezahlt": {
+    "text": "Er beißt in jeden Bon einzeln. „Du bist jetzt Gast“, sagt er. „Gäste werden erst abends ausgeraubt.“ Er sieht nach der Sonne. „Hast noch.“",
+    "do": ["flag:altheim_gast"],
+    "options": [{"text": "Sehr gastfreundlich."}]
+  },
+  "jacke": {
+    "text": "Er wird rot bis unter die Mütze. „Sag ihr, mir ist nicht kalt“, murmelt er und zieht eine Jacke an. In der Jacke steckt noch jemand anders, er schüttelt ihn heraus. „Geh halt rein. Aber sag ihr nichts von dem da.“",
+    "do": ["flag:altheim_gast", "xp:60"],
+    "options": [{"text": "Ich habe nichts gesehen."}]
+  },
+  "offen": {
+    "text": "„Ah, der Gast.“ Siggi hebt die Schranke. Sie ist eigentlich immer oben, er hält nur gern etwas fest.",
+    "options": [{"text": "Danke, Siggi."}]
+  },
+  "daheim": {
+    "text": "„Kein Eintritt mehr“, sagt Siggi. „Oma sagt, wer kommt, der kriegt zwanzig Klöße statt einer Rechnung.“ Er schluckt. „Ich hab beide Beine voll.“",
+    "options": [{"text": "Mahlzeit."}]
+  }
+}

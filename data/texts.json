@@ -188,6 +188,11 @@
       "text": "Jeden Morgen steht in Ulm vor jeder Tür eine volle Flasche, auf der ein Name steht. Wer umzieht, muss es nur dem Vogel sagen.\nEr klingelt, geht drei Schritte zurück und wartet. Meistens macht jemand auf. Er erschrickt immer noch jedes Mal, vor Freude."
     },
     {
+      "if": ["ende_doktor"],
+      "art": "sparrow",
+      "text": "Dr. SPATZ arbeitet seitdem an der zweiten Auflage. Er geht von Tür zu Tür und fragt, was wehtut. Er schreibt alles auf und tut nichts dagegen. Den meisten genügt das.\nDie Arbeit hat inzwischen elftausend Seiten und eine Widmung: „Für alle, die noch da sind. Entschuldigung.“"
+    },
+    {
       "if": ["ende_haelfte"],
       "art": "fort",
       "text": "Auf der Wilhelmsburg lief das Wasser für hundert Leute. Es waren die mit A bis K. Man gab den anderen noch ein paar Tage lang etwas ab, dann wurde es unübersichtlich.\nSeitdem heißen auf der Burg alle Kinder Anton oder Anna. Man will kein Risiko mehr eingehen."
@@ -563,6 +568,116 @@
       "text": "Und du? Du nahmst deinen Rucksack und gingst nach Westen, dorthin, wo das Donautal dunkel ist. Hinter dir lief das Wasser. Man hörte es noch sehr lange.\nVor dir lag eine Leiche mit einem Schild: „Falsche Richtung.“ Du hast ihr die Mütze gerade gerückt und bist weitergegangen."
     },
     {
+      "if": ["altheim_frei", "!hiltrud_tot"],
+      "art": "river",
+      "text": "In Altheim läutet um sechs keine Glocke. Es ruft nur jemand. Im Umkreis von zwanzig Kilometern waschen sich seitdem alle die Hände, auch Leute, die gar nicht eingeladen sind."
+    },
+    {
+      "if": ["altheim_dora", "!dora_tot"],
+      "art": "ruin",
+      "text": "Diesel-Dora eröffnete eine zweite Tankstelle und danach eine dritte. Man erkennt ihre Stammkunden daran, dass sie frieren."
+    },
+    {
+      "if": ["altheim_schultes", "!schultes_tot"],
+      "art": "ledger",
+      "text": "Der Schultes von Altheim gewann noch vier Wahlen. Bei der letzten war er der einzige Wähler und hat sich trotzdem verzählt."
+    },
+    {
+      "if": ["altheim_leer", "!hiltrud_tot"],
+      "art": "ruin",
+      "text": "Hiltrud deckt noch jeden Abend für zwanzig. Sie sagt, einer komme bestimmt. Manchmal setzt sich ein Wildschwein dazu. Es isst anständig."
+    },
+    {
+      "if": ["hermann_schlange"],
+      "art": "river",
+      "text": "Vor dem Museum gibt es keine Schlange mehr, nur noch einen Tisch. Hermann wird jeden Morgen gefüttert. Dieter auch, aus Höflichkeit."
+    },
+    {
+      "if": ["hermann_burg"],
+      "art": "fort",
+      "text": "Auf der Wilhelmsburg gab es jeden Tag Brot. Es schmeckte leicht nach Nachtwächter. Nach einem Jahr wollte keiner mehr etwas anderes."
+    },
+    {
+      "if": ["hermann_zunft|hermann_freistaat"],
+      "art": "river",
+      "text": "Hermann wuchs. Als sein neues Zuhause zu klein wurde, zog er sich über die Donau, als Brücke. Man geht darauf sehr weich und sollte nicht stehen bleiben."
+    },
+    {
+      "if": ["brot_verteilt", "!hermann_frei"],
+      "art": "ruin",
+      "text": "Die vierzehn aus der Schlange haben das letzte Brot der Welt gegessen. Man fand sie später am Donauufer, aufrecht und sehr schwer. Sie gelten heute als Denkmal."
+    },
+    {
+      "if": ["stueck_held"],
+      "art": "figure",
+      "text": "Im Theater Ulm läuft dein Leben jeden Donnerstag, mit gutem Ausgang. Der Darsteller hat eine Kartoffelnase. Du hast dich damit abgefunden."
+    },
+    {
+      "if": ["stueck_monster"],
+      "art": "ruin",
+      "text": "Im Theater Ulm bist du der Bösewicht. Kinder werden mit deinem Namen ins Bett geschickt. Sie schlafen erstaunlich gut."
+    },
+    {
+      "if": ["stueck_komoedie"],
+      "art": "tower",
+      "text": "Im Theater Ulm wird jetzt gelacht. In der ersten Woche fielen neunundzwanzig Kiefer herunter. Die Sammelstelle ist an der Garderobe."
+    },
+    {
+      "if": ["abgepfiffen"],
+      "art": "river",
+      "text": "Die Spieler aus dem Donaustadion gingen heim. Sie mussten sich erst eines suchen. Sonntags treffen sie sich am Fluss und schauen einem Ball hinterher, bis er weg ist."
+    },
+    {
+      "if": ["stadion_weiter"],
+      "art": "tower",
+      "text": "Im Donaustadion wird noch gespielt. Du bist in der zweiundvierzigmillionsten Minute gefallen. Man hat dich an die Eckfahne gestellt, mit Blick aufs Tor."
+    },
+    {
+      "if": ["doktor"],
+      "art": "ledger",
+      "text": "Dein Doktortitel wurde nie anerkannt, denn es gab niemanden mehr, der ihn hätte anerkennen können. Auf deinem Grabstein steht er trotzdem. Er nimmt die Hälfte der Breite ein."
+    },
+    {
+      "if": ["kevin_fertig"],
+      "art": "tower",
+      "text": "Kevin verließ die Universität nach siebenundsiebzig Jahren mit einem Schein in Zukunftsforschung. Er sagte eine schöne voraus. Bisher hält sie."
+    },
+    {
+      "if": ["major_frieden"],
+      "art": "fort",
+      "text": "Major von Schanz feierte seinen Sieg jedes Jahr am selben Tag. Zum ersten Mal kamen Leute. Vierzigtausend waren es nicht, aber der Kuchen reichte."
+    },
+    {
+      "if": ["major_vorhut", "!major_tot"],
+      "art": "fort",
+      "text": "Der Major wartet noch. Jeden Morgen um sechs lüftet er. Manchmal bleibt jemand auf der Durchreise stehen, hebt die Hände und ruft „Attacke“, einfach aus Freundlichkeit."
+    },
+    {
+      "if": ["major_tot"],
+      "art": "ruin",
+      "text": "Der siebte Sarg in der Bundesfestung trägt die Aufschrift: „Ein Vorkommnis.“ Die anderen sechs wären neidisch."
+    },
+    {
+      "if": ["olm_satt", "!olm_tot"],
+      "art": "river",
+      "text": "In der Zisterne unter Ulm wird wieder jeden Tag ein Strich gemacht. Es sind keine Würmer mehr. Man fragt am besten nicht, was, und zählt abends die Dackel."
+    },
+    {
+      "if": ["unsichtbar"],
+      "art": "figure",
+      "text": "Du bist nie wieder in einer Liste aufgetaucht. Zu deiner Beerdigung kamen elf Menschen und ein Reh. Das Reh hielt sich für dich."
+    },
+    {
+      "if": ["karl_feuer", "!feuerhueter_tot"],
+      "art": "river",
+      "text": "Im Lonetal brennt seitdem ein Feuer. Karl lässt keinen nah heran. In der dritten Generation gilt er als der, der es den Göttern gestohlen hat, und keiner erwähnt den Akku."
+    },
+    {
+      "if": ["karl_verraten"],
+      "art": "ruin",
+      "text": "In der Bärengrube im Lonetal spielte noch lange jemand. Dann war der Akku leer. Man legte trotzdem weiter Beeren an den Rand."
+    },
+    {
       "if": ["!geht_weiter", "!ende_stelle"],
       "art": "hero",
       "text": "Und du? Du bekamst einen Teller Suppe und ein Bett, das eigentlich nicht existiert. Auf dem Kreuz, das sie für dich geschnitzt hatten, trocknet jetzt Wäsche. Im Buch steht neben der Zweihundert, mit Bleistift: „plus eins“."
@@ -779,7 +894,74 @@
       "if": ["gary_tot"],
       "lines": ["Den Mann aus dem Kühlwagen hat’s erwischt. Siebenundsiebzig Jahre frisch, und dann so was."]
     },
-    {"if": ["adele_tot"], "lines": ["Die Adele ist tot, und keiner schreibt den Nachruf. Fällt was auf?"]}
+    {"if": ["adele_tot"], "lines": ["Die Adele ist tot, und keiner schreibt den Nachruf. Fällt was auf?"]},
+    {
+      "if": ["altheim_frei"],
+      "lines": ["Auf der Alb sagen die Räuber neuerdings Grüß Gott. Mir war’s vorher fast lieber."]
+    },
+    {"if": ["altheim_dora"], "lines": ["In Altheim gibt’s wieder Benzin. Schmeckt aber nach Onkel."]},
+    {
+      "if": ["!altheim_frei", "!altheim_dora", "!altheim_schultes"],
+      "lines": [
+        "Mein Vetter war in Altheim tanken. Er ist jetzt sehr leicht und möchte nicht darüber reden."
+      ]
+    },
+    {
+      "if": ["!hermann_frei", "!brot_geholt"],
+      "lines": [
+        "Im Museum liegt noch ein echtes Brot. Mein Bruder hat es gesehen. Er redet seitdem nur noch von Butter."
+      ]
+    },
+    {
+      "if": ["hermann_frei"],
+      "lines": [
+        "Riechst du das? Brot. Ich hab die Tür aufgemacht, und da standen meine Nachbarn. Ich dachte, die sind tot."
+      ]
+    },
+    {"if": ["stueck_held"], "lines": ["Ich hab das Stück über dich gesehen. In echt bist du kleiner."]},
+    {
+      "if": ["stueck_monster"],
+      "lines": ["Bleib da stehen. Ich hab das Stück gesehen. Ich weiß, wie der zweite Akt ausgeht."]
+    },
+    {"if": ["stueck_komoedie"], "lines": ["Mach das noch mal mit der Banane!"]},
+    {"if": ["!gespielt"], "lines": ["Im Theater suchen sie einen neuen Tod. Der alte hat es übertrieben."]},
+    {
+      "if": ["!abgepfiffen", "!stadion_weiter"],
+      "lines": ["Mein Opa spielt noch im Donaustadion. Linke Eckfahne."]
+    },
+    {
+      "if": ["abgepfiffen"],
+      "lines": ["Hast du es gehört? Einen Pfiff. Und dann haben im Osten alle geweint."]
+    },
+    {
+      "if": ["stadion_weiter"],
+      "lines": ["Kapitän! Darf ich mal die Binde anfassen? Oh. Die ist angewachsen."]
+    },
+    {
+      "if": ["doktor"],
+      "lines": ["Herr oder Frau Doktor! Ich hab da was am Zeh. Nein, am anderen. Den hab ich dabei, Moment."]
+    },
+    {
+      "if": ["!doktor"],
+      "lines": ["Mein Kind soll mal studieren. Aber nicht oben am Eselsberg. Da behalten sie den Kopf."]
+    },
+    {
+      "if": ["!item:festungsschluessel"],
+      "lines": [
+        "Unter der Stadt sind Gänge. Mein Onkel ist im Theater hinein und beim Olm wieder heraus. Also, hinten."
+      ]
+    },
+    {"if": ["olm_satt"], "lines": ["Heute Nacht hat der Boden gesungen. Bariton, würd ich sagen."]},
+    {
+      "if": ["unsichtbar"],
+      "lines": ["Hab ich gerade mit jemandem geredet? Die Drohne sagt, hier steht keiner."]
+    },
+    {
+      "if": ["!unsichtbar"],
+      "lines": [
+        "Im Lonetal wohnen Leute, die sieht SPATZ nicht. Haben alle eine Zahnlücke. Zufall, sag ich."
+      ]
+    }
   ],
   "talks": [
     {
@@ -1069,6 +1251,63 @@
       "a": "emma",
       "b": "wurster",
       "lines": ["Machen Sie mal Aah.", "Aah.", "Da drin ist es dunkel. Das ist wahrscheinlich nicht gut."]
+    },
+    {
+      "map": "altheim",
+      "a": "siggi",
+      "b": "hiltrud",
+      "lines": ["Oma, ich hab die Jacke an!", "Daf ift nicht deine Jacke, Figgi."]
+    },
+    {
+      "map": "altheim",
+      "a": "zapfer",
+      "b": "dora",
+      "lines": ["Chefin, Säule zwei hat geniest.", "Dann ist sie noch nicht leer."]
+    },
+    {
+      "map": "brotmuseum",
+      "a": "museumswache",
+      "b": "kuratorin",
+      "lines": [
+        "Frau Doktor, darf ich kurz an das Wort Semmel denken?",
+        "Eine Minute. Und nicht laut kauen."
+      ]
+    },
+    {
+      "map": "brotmuseum",
+      "a": "hungriger",
+      "b": "emil",
+      "lines": ["Rückt es vor?", "Oskar ist ein Stück gerutscht. Zählt das?"]
+    },
+    {
+      "map": "theater",
+      "a": "intendantin",
+      "b": "abgang",
+      "lines": ["Und jetzt dasselbe noch einmal, aber mit Reue!", "Ich bin schon tot, Leonore.", "Eben!"]
+    },
+    {
+      "map": "stadion",
+      "a": "spieler",
+      "b": "trainerin",
+      "lines": ["Trainerin, ich hab nur noch ein Bein.", "Dann bist du jetzt Linksfuß."]
+    },
+    {
+      "map": "uni",
+      "a": "beisitzer",
+      "b": "dekan",
+      "lines": ["Dekan, mich juckt es.", "Wo denn?", "In der Erinnerung."]
+    },
+    {
+      "map": "hoehle",
+      "a": "jaegerin",
+      "b": "steinhauer",
+      "lines": ["Uga?", "Nein, die Hydraulik im Knie.", "UGA."]
+    },
+    {
+      "map": "hoehle",
+      "a": "loewenfrau",
+      "b": "feuerhueter",
+      "lines": ["Karl, brennt es?", "Emotional schon."]
     }
   ]
 }

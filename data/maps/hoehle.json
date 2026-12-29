@@ -1,0 +1,153 @@
+{
+  "name": "Löwenmensch-Höhle, Lonetal",
+  "floor": "grass",
+  "tint": "#a8b08a",
+  "music": "tief",
+  "live": true,
+  "place": "hoehle",
+  "sky": true,
+  "floors": [
+    {"rect": [0, 0, 24, 40], "kind": "grass"},
+    {"rect": [7, 19, 8, 3], "kind": "wood"},
+    {"rect": [0, 18, 26, 5], "kind": "dirt"},
+    {"rect": [24, 9, 27, 27], "kind": "stone"}
+  ],
+  "entries": {"region": [2, 20], "hoehle": [27, 20]},
+  "exits": [{"rect": [0, 17, 1, 7], "to": "region"}],
+  "objects": [
+    {
+      "id": "schild_lone",
+      "at": [4, 17],
+      "prop": "sign",
+      "name": "Holzschild",
+      "text": "Eingeritzt: ein Kasten, durchgestrichen. Ein Rad, durchgestrichen. Ein Pflug, durchgestrichen. Das Schild, durchgestrichen."
+    },
+    {
+      "id": "grabung",
+      "at": [20, 10],
+      "prop": "crate",
+      "name": "Grabungskiste von 1939",
+      "text": "Ein Zettel: „Grabung abgebrochen, komme gleich wieder.“ Datum: 25. August 1939. Die Butterbrote liegen noch da.",
+      "loot": {"werkzeug": 1, "pfandbon": 18, "vesper": 1}
+    },
+    {
+      "id": "feuerstelle",
+      "at": [35, 20],
+      "prop": "hearth",
+      "name": "Feuerstelle",
+      "text": "Zwei Stöcke, viel Asche von anderer Leute Feuer.",
+      "lit": false,
+      "if": ["!karl_feuer"]
+    },
+    {
+      "id": "feuer",
+      "at": [35, 20],
+      "prop": "hearth",
+      "name": "Karls Feuer",
+      "text": "Es ist orange.",
+      "lit": true,
+      "if": ["karl_feuer"]
+    },
+    {
+      "id": "loewenmensch_stein",
+      "at": [35, 11],
+      "prop": "plinth",
+      "name": "Der Löwenmensch",
+      "text": "Er lächelt, wie jemand, der das Ende schon kennt.",
+      "lore": "loewenmensch"
+    },
+    {
+      "id": "hoehlenbild",
+      "at": [30, 13],
+      "prop": "board",
+      "name": "Höhlenmalerei",
+      "text": "Frisch.",
+      "dialog": "hoehlenbild"
+    },
+    {
+      "id": "baerengrube",
+      "at": [37, 32],
+      "prop": "hatch",
+      "name": "Bärengrube",
+      "text": "Es riecht nach Bär.",
+      "dialog": "baerengrube"
+    },
+    {
+      "id": "geraetegrab",
+      "at": [48, 18],
+      "prop": "chest",
+      "name": "Gerätegrab",
+      "text": "Hier hat der Stamm seine Geräte begraben, jedes mit einem Kreuz. Auf einem steht „Toaster, zu früh“.",
+      "loot": {"akku": 18, "schrott": 4, "goldzahn": 1},
+      "owner": "steinhauer"
+    },
+    {
+      "id": "felle",
+      "at": [47, 21],
+      "prop": "bed",
+      "name": "Schlafplatz",
+      "text": "Zwölf Felle für achtzehn Leute. Im Winter geht es irgendwann auf."
+    },
+    {
+      "id": "uwe",
+      "at": [41, 25],
+      "prop": "corpse",
+      "name": "Uwe",
+      "text": "Ein Neandertaler, seit vierzigtausend Jahren hier. Der Stamm fragt ihn vor jeder Entscheidung. Er war noch nie dagegen.",
+      "solid": false
+    }
+  ],
+  "units": [
+    {"id": "loewenfrau0", "type": "loewenfrau", "at": [36, 17], "facing": 0},
+    {"id": "karl0", "type": "feuerhueter", "at": [33, 20], "facing": 1},
+    {"id": "steinhauer0", "type": "steinhauer", "at": [40, 22], "facing": 3},
+    {"id": "jaegerin0", "type": "jaegerin", "at": [26, 20], "facing": 3},
+    {"id": "jaegerin1", "type": "jaegerin", "at": [45, 19], "facing": 3},
+    {"id": "jaegerin2", "type": "jaegerin", "at": [32, 25], "facing": 1},
+    {"id": "spaeher0", "type": "drohne", "at": [17, 8], "group": "spaeher", "side": "hostile"},
+    {"id": "spaeher1", "type": "sauger", "at": [19, 31], "group": "spaeher", "side": "hostile"},
+    {"id": "spaeher2", "type": "drohne", "at": [5, 30], "group": "spaeher", "side": "hostile"}
+  ],
+  "rows": [
+    "........~~~~............##############################",
+    "........~~~~............##############################",
+    "......Tb~~~~............##############################",
+    "........~~~~Tb.T..b.....##############################",
+    "........~~~~..T..b.T.b..##############################",
+    ".......b~~~~............##############################",
+    "........~~~~.....T......##############################",
+    ".........~~~~...........##############################",
+    "........u~~~~...........##############################",
+    "u....T.T.~~~~b..........#######.........##############",
+    "..u......~~~~...........#######.........##############",
+    ".........~~~~....T......#######.........##############",
+    ".........~~~~...........######.............###########",
+    ".........~~~~...........#####...............##########",
+    "...b......~~~~.......T..####.............u..##########",
+    ".........T~~~~........Tu####.u..............##########",
+    "..........~~~~..........####......................####",
+    "..........~~~~..........####.......................###",
+    "..........~~~~.....................................###",
+    "...................................................###",
+    "...................................................###",
+    "...................................................###",
+    "........~~~~...................................u...###",
+    "........~~~~............####......................####",
+    "........~~~~............####................##########",
+    "........~~~~............####................##########",
+    "........~~~~.T.TT.....T.####..u.............##########",
+    "........~~~~............####...............###########",
+    ".........~~~~..........T#####.............############",
+    "T........~~~~.....T.....#########.........############",
+    "........T~~~~...........#########.........############",
+    ".........~~~~...T.......#########..c......############",
+    ".........~~~~...........#########.........############",
+    ".........~~~~...........#########......u..############",
+    ".........~~~~..u........#########.........############",
+    "..........~~~~..........##########.......#############",
+    ".b.T......~~~~....T.u...##############################",
+    "..........~~~~.T........##############################",
+    "..........~~~~..........##############################",
+    ".T...T....~~~~..........##############################"
+  ]
+}

@@ -1,8 +1,79 @@
 # Changelog
 
+## SemVer v0.245.0
+
+- 2026-12-28 (f56517d): docs: list the new places and their conditions
+- 2026-12-28 (748bd10): test(content): make sure one-time things and calm conditions can be reached
+- 2026-12-28 (dd3a10d): feat(maps): add the lion-man cave and people the machines cannot see
+
+## SemVer v0.244.0
+
+- 2026-12-28 (36577c4): feat(maps): connect the city with the tunnels of the old fortress
+
+## SemVer v0.243.0
+
+- 2026-12-28 (d82f764): feat(maps): add the university, an oral exam and a second opinion for SPATZ
+
+## SemVer v0.242.0
+
+- 2026-12-28 (b7feb48): feat(maps): add the stadium and a match that has been going on since 2071
+
+## SemVer v0.241.0
+
+- 2026-12-28 (39d9e7b): feat(maps): add the theatre, where the hero has to play Death
+
+## SemVer v0.240.0
+
+- 2026-12-28 (2427615): feat(maps): add the Museum of Bread with its last loaf and a sourdough called Hermann
+
+## SemVer v0.239.0
+
+- 2026-12-28 (75d9c40): feat(items): add the three missing parts of the lion-man and well-aged mammoth
+
+## SemVer v0.238.0
+
+- 2026-12-28 (9149f51): feat(maps): put a signpost to the cave in Altheim
+
+## SemVer v0.237.1
+
+- 2026-12-28 (f191be2): fix(ui): keep long place names and long lists readable on the maps
+
+## SemVer v0.237.0
+
+- 2026-12-28 (10637ce): feat(ui): paint fourteen scenes for the new places
+
+## SemVer v0.236.0
+
+- 2026-12-28 (aa25245): feat(world): let things and people come and go while the hero watches
+
+## SemVer v0.235.0
+
+- 2026-12-28 (dfc5912): feat(ui): add display cases, goals and a hearth that can be lit
+
+## SemVer v0.234.0
+
+- 2026-12-28 (f16b2b7): feat(maps): add Altheim with its petrol station, town hall and nineteen grandchildren
+
+## SemVer v0.233.0
+
+- 2026-12-28 (56de723): feat(ui): give things in the new places their own pictures
+
+## SemVer v0.232.0
+
+- 2026-12-28 (18196d2): feat(ui): draw landmarks for six new places on the maps
+
+## SemVer v0.231.0
+
+- 2026-12-28 (1ce0e5f): feat(ui): add figures and icons for the places around the city
+
+## SemVer v0.230.0
+
+- 2026-12-28 (8dfb884): feat(world): let places calm their guards and react to a won fight
+
 ## SemVer v0.229.1
 
-- 2026-12-28 (237e68e): docs: explain leads, chance and surprises
+- 2026-12-28 (6c4b0ae): Merge pull request #16 from TGBox/feature/schicksal
+- 2026-12-28 (8b2542a): docs: explain leads, chance and surprises
 - 2026-12-28 (0f2cad9): fix(dialogs): let Ohm and Schachtel listen even before the first favour
 
 ## SemVer v0.229.0

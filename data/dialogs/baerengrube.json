@@ -1,0 +1,19 @@
+{
+  "start": {
+    "text": "Ein Loch, vier Meter tief. Unten liegt ein Bär. Er ist seit einem Jahr tot oder seit einem Jahr satt.",
+    "options": [
+      {"text": "Hinunterrufen.", "if": ["karl_verraten"], "to": "ruf"},
+      {"text": "Eine Blume hinunterwerfen.", "if": ["!blume"], "to": "blume"},
+      {"text": "Nicht so nah an den Rand."}
+    ]
+  },
+  "ruf": {
+    "text": "Lange nichts. Dann, sehr leise, ein Schlangenspiel. Level zweihundertfünfzehn.",
+    "options": [{"text": "Er lebt also noch."}]
+  },
+  "blume": {
+    "text": "Unten nimmt etwas die Blume. Du hörst es kauen, dann rülpsen, dann fliegt ein Schuh herauf. Er ist in deiner Größe. Der andere kommt nicht.",
+    "do": ["flag:blume", "xp:30", "item:schrott:1"],
+    "options": [{"text": "Danke?"}]
+  }
+}

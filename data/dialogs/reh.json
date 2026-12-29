@@ -1,0 +1,19 @@
+{
+  "start": {
+    "text": "Auf der Straße steht ein sehr mageres Reh. Um es herum stehen drei Leute vom Abholdienst mit einem Sarg und einem Klemmbrett. „Sie sind einundvierzig Kilo leichter als im Bild“, sagt der eine zum Reh. „Kommt vor“, sagt der andere. „Trauer.“",
+    "options": [
+      {"text": "Laut in die Hände klatschen.", "to": "klatsch"},
+      {"text": "Das Reh steht für mich gerade.", "to": "geh"}
+    ]
+  },
+  "klatsch": {
+    "text": "Das Reh springt davon, mit deiner Nummer im Bauch. Der Abholdienst rennt hinterher und ruft, es möge bitte stehen bleiben, es sei verstorben. Einer verliert dabei seine Tasche.",
+    "do": ["karma:2", "xp:60", "item:akku:10", "item:wundspray:2"],
+    "options": [{"text": "Die Tasche nehmen."}]
+  },
+  "geh": {
+    "text": "Der Deckel geht zu. Von innen klopft ein Huf, sehr höflich. Du siehst dem Wagen nach und bist offiziell tot. Diesmal stimmt es für alle.",
+    "do": ["karma:-3", "xp:60"],
+    "options": [{"text": "Ruhe sanft."}]
+  }
+}

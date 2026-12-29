@@ -1,0 +1,90 @@
+{
+  "_start": [
+    {"if": ["abgepfiffen"], "to": "aus"},
+    {"if": ["runde3"], "to": "ende"},
+    {"if": ["runde2"], "to": "drei"},
+    {"if": ["runde1"], "to": "zwei"},
+    {"if": ["quest:spiel:active"], "to": "eins"},
+    {"if": [], "to": "start"}
+  ],
+  "start": {
+    "text": "Am Mittelkreis steht ein schwarzer Automat und hält eine gelbe Karte hoch. Der Mann, dem er sie zeigt, ist ein Skelett. „Reklamieren zwecklos“, sagt SCHIRI 2000. Dann dreht sich der Kopf zu dir. „Neunzigste Minute plus Nachspielzeit. Den Spatzen fehlt ein Spieler. Haben Sie Knie?“",
+    "options": [
+      {"text": "Zwei. Ich spiele mit.", "to": "los"},
+      {"text": "Warum pfeifst du nicht einfach ab?", "to": "pfiff"},
+      {"text": "Ich bin nur Zuschauer."}
+    ]
+  },
+  "pfiff": {
+    "text": "„Das Spiel endet mit einem Pfiff“, sagt der Automat. „Ich habe keine Pfeife. Der Linienrichter hat sie. In sich.“ Er deutet auf eine Eckfahne. Die Eckfahne trägt eine Hose. „Ich habe ihn dreimal verwarnt.“",
+    "options": [
+      {"text": "Zwei Knie. Ich spiele mit.", "to": "los"},
+      {"text": "Dann frage ich den Linienrichter."}
+    ]
+  },
+  "los": {
+    "text": "„Regeln“, sagt SCHIRI 2000. „Erstens: Der Ball ist rund. Zweitens: Der Ball ist weg, seit 2094. Drittens: Wer liegt, ist ausgewechselt.“ Die Ränge fangen an zu klatschen, die mit Händen. „Drei Runden. Waffen sind erlaubt, wenn sie nicht ablenken.“",
+    "do": ["quest:spiel:active", "lore:nachspielzeit"],
+    "options": [{"text": "Anpfiff. Sinngemäß.", "do": ["wave:runde1"]}, {"text": "Ich wärme mich erst auf."}]
+  },
+  "eins": {
+    "text": "„Bereit?“ Er hebt den Arm. Der Arm quietscht. Zwanzigtausend Plätze halten den Atem an, neunzehn davon mit Lunge.",
+    "options": [{"text": "Erste Runde.", "do": ["wave:runde1"]}, {"text": "Noch nicht."}]
+  },
+  "zwei": {
+    "text": "„Ausgewechselt: drei. Eingewechselt: drei Cousins.“ Der Automat notiert es sauber. „Zweite Runde. Die Gäste stellen um. Auf Rache.“",
+    "options": [
+      {"text": "Zweite Runde.", "do": ["flag:runde2_los", "wave:runde2"]},
+      {"text": "Halbzeit. Ich brauche eine Wurst."}
+    ]
+  },
+  "drei": {
+    "text": "„Letzte Runde.“ Im Tor der Gäste bewegt sich etwas, das du für das Tor gehalten hast. „Der Titan. Seit siebenundsiebzig Jahren ohne Gegentor. Er schläft im Stehen, und er träumt von Leuten wie Ihnen.“",
+    "options": [
+      {"text": "Dritte Runde.", "do": ["flag:runde3_los", "wave:runde3"]},
+      {"text": "Ich schreibe noch schnell mein Testament."}
+    ],
+    "alt": [
+      {
+        "if": ["titan_knie"],
+        "text": "„Letzte Runde.“ Der Titan steht im Tor der Gäste und sucht seine Knieschoner. Er hat noch nie etwas gesucht, er wirkt gekränkt. „Er ist heute nicht ganz fit“, notiert der Automat."
+      }
+    ]
+  },
+  "ende": {
+    "text": "Der Titan liegt. Als er fiel, wackelte der Pokal in der Vitrine. Zum ersten Mal ist ein Tor leer. „Eins zu null durch K. o.“, sagt SCHIRI 2000. „Das Spiel könnte jetzt enden. Theoretisch.“ Er sieht auf deine Hände. Das ganze Stadion sieht auf deine Hände.",
+    "options": [
+      {"text": "Hier ist deine Pfeife.", "if": ["item:stadionpfeife"], "to": "abpfiff"},
+      {"text": "Weiterspielen. Ich bleibe Kapitän.", "to": "weiter"},
+      {"text": "Ich denke noch nach."}
+    ]
+  },
+  "abpfiff": {
+    "text": "Er setzt die Pfeife an ein Gesicht, das keinen Mund hat. Es dauert. Dann hält sie jemand für ihn, ein kleiner Junge in Schwarz-Weiß, geboren in der einunddreißigmillionsten Minute, und pfeift.\n\nEs ist ein dünner Ton. Danach ist es so still, dass man die Donau hört. Ein Spieler fragt: „Und was macht man jetzt?“ Keiner weiß es. Dann sagt die Trainerin: „Heimgehen.“ Sie muss das Wort erklären.",
+    "do": [
+      "item:stadionpfeife:-1",
+      "flag:abgepfiffen",
+      "quest:spiel:done",
+      "karma:8",
+      "xp:320",
+      "item:pfandbon:60"
+    ],
+    "options": [{"text": "Heimgehen."}]
+  },
+  "weiter": {
+    "text": "Die Ränge brüllen deinen Namen, falsch, aber laut. Man näht dir die Binde an den Arm, direkt. „Nachspielzeit“, sagt SCHIRI 2000, und du könntest schwören, dass er glücklich klingt. „Mindestens noch einmal so lange.“",
+    "do": [
+      "flag:stadion_weiter",
+      "quest:spiel:done",
+      "karma:-2",
+      "xp:300",
+      "item:blutgraetsche:1",
+      "item:pfandbon:120"
+    ],
+    "options": [{"text": "Auf geht’s."}]
+  },
+  "aus": {
+    "text": "SCHIRI 2000 steht am Mittelkreis. „Ich habe jetzt Feierabend“, sagt er. „Ich habe nachgesehen, was das ist. Es dauert auch neunzig Minuten.“",
+    "options": [{"text": "Setz dich hin. Das hilft."}, {"text": "Gutes Spiel."}]
+  }
+}

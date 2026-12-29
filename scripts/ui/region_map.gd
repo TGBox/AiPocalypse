@@ -133,3 +133,16 @@ func _draw_landmark(place: String, at: Vector2) -> void:
 			draw_colored_polygon(PackedVector2Array([at + Vector2(-16, 8), at + Vector2(-4, -6), at + Vector2(6, -3), at + Vector2(16, 6), at + Vector2(4, 11)]), INK)
 			for i: int in 4:
 				draw_line(at + Vector2(-14 + i * 9, -12), at + Vector2(-14 + i * 9, 13), Color(INK, 0.6), 1.5)
+		"altheim":
+			draw_colored_polygon(PackedVector2Array([at + Vector2(-16, 12), at + Vector2(-16, 0), at + Vector2(-9, -9), at + Vector2(-2, 0), at + Vector2(-2, 12)]), INK)
+			draw_rect(Rect2(at + Vector2(3, -6), Vector2(8, 18)), INK)
+			draw_rect(Rect2(at + Vector2(5, -3), Vector2(4, 4)), Color(0.85, 0.72, 0.40))
+			draw_polyline(PackedVector2Array([at + Vector2(11, 8), at + Vector2(15, 8), at + Vector2(15, -4), at + Vector2(12, -8)]), INK, 2.0)
+		"hoehle":
+			draw_colored_polygon(PackedVector2Array([at + Vector2(-17, 12), at + Vector2(-13, -7), at + Vector2(-2, -15), at + Vector2(11, -9), at + Vector2(17, 12)]), Color(INK, 0.75))
+			draw_colored_polygon(PackedVector2Array([at + Vector2(-7, 12), at + Vector2(-5, 1), at + Vector2(1, -4), at + Vector2(7, 2), at + Vector2(8, 12)]), Color(0.85, 0.80, 0.66))
+		"uni":
+			draw_rect(Rect2(at + Vector2(-16, -4), Vector2(32, 16)), INK)
+			for i: int in 3:
+				draw_rect(Rect2(at + Vector2(-13 + i * 10, -12), Vector2(5, 9)), INK)
+			draw_circle(at + Vector2(0, 4), 5.0, Color(0.85, 0.62, 0.60))

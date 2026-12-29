@@ -1,0 +1,107 @@
+{
+  "_start": [
+    {"if": ["gespielt"], "to": "vorbei"},
+    {"if": ["!quest:theater:active"], "to": "leer"},
+    {"if": ["!item:todeskostuem"], "to": "nackt"},
+    {"if": [], "to": "start"}
+  ],
+  "leer": {
+    "text": "Ein Kreuz aus Klebeband. Hier steht der Tod, wenn er auftritt. Jetzt liegt hier Manfred.",
+    "options": [{"text": "Vorsichtig über Manfred steigen."}]
+  },
+  "nackt": {
+    "text": "Du stehst auf dem Kreuz. Vierzig Schädel sehen dich an. Ohne Kostüm bist du nur ein Mensch auf einer Bühne, und davon haben sie genug gesehen.",
+    "options": [{"text": "Kostüm suchen."}]
+  },
+  "start": {
+    "text": "Es wird dunkel. Der Lappen hebt sich. Du stehst im Licht, schwarz bis zum Boden, in der Hand die Sense. Auf der Bühne spielt ein Mann dich. Er hat eine Kartoffelnase und einen Buckel. „Ich bin von der Burg!“, ruft er. „Und ich habe Durst!“",
+    "options": [
+      {"text": "„Dann komm mit. Ich kenne einen Brunnen.“", "to": "akt2"},
+      {"text": "„Den Durst hast du bald los.“", "to": "akt2"},
+      {"text": "„Text?“", "to": "text"}
+    ]
+  },
+  "text": {
+    "text": "Aus dem Souffleurkasten kommt eine Knochenhand und hält einen Zettel hoch. Darauf steht: „Keine Ahnung.“ Das Publikum schweigt anerkennend.",
+    "options": [{"text": "„Ich bin der Tod. Ich habe Zeit.“", "to": "akt2"}]
+  },
+  "akt2": {
+    "text": "Zweiter Akt. Dein Doppelgänger steigt über Pappleichen. „Das war ich nicht!“, ruft er bei jeder. Bei der letzten sagt er: „Gut, das war ich.“ Dann bleibt er vor dir stehen. Das ganze Haus hält den Atem an, die meisten schon länger. Jetzt sagt der Tod, was dieser Mensch gewesen ist.",
+    "options": [
+      {"text": "„Ein guter Mensch. Ich nehme dich als Letzten.“", "to": "held"},
+      {"text": "„Einer wie ich. Fang schon mal ohne mich an.“", "to": "monster"},
+      {"text": "Auf der Bananenschale ausrutschen.", "to": "komoedie"}
+    ],
+    "alt": [
+      {
+        "if": ["altheim_leer"],
+        "text": "Zweiter Akt. Dein Doppelgänger steht in einem Dorf vor einem langen Tisch. Neunzehn Stühle sind leer, auf dem zwanzigsten sitzt eine Puppe mit Schürze. „Essen!“, ruft jemand aus der Kulisse. Keiner kommt. Es ist sehr still im Saal. Jetzt sagt der Tod, was dieser Mensch gewesen ist."
+      },
+      {
+        "if": ["altheim_frei"],
+        "text": "Zweiter Akt. Dein Doppelgänger hält ein riesiges Gebiss hoch wie ein Schwert. Neunzehn Räuber waschen sich pantomimisch die Hände. In Reihe sechs wischt sich ein Skelett eine Träne weg, sie war eine Spinne. Jetzt sagt der Tod, was dieser Mensch gewesen ist."
+      },
+      {
+        "if": ["karl_verraten"],
+        "text": "Zweiter Akt. Dein Doppelgänger zeigt mit dem Finger auf einen Mann im Fell. Der Mann fällt durch die Falltür. Er fällt lange. Unten klingelt etwas. Jetzt sagt der Tod, was dieser Mensch gewesen ist."
+      }
+    ]
+  },
+  "held": {
+    "text": "„Zu dick aufgetragen“, zischt jemand aus Reihe drei. Aber dann steht Reihe vier auf, geschlossen, und bricht durch den Boden. Papierrosen fliegen. Dein Doppelgänger weint echte Tränen, er war in letzter Zeit sehr allein. Morgen erzählt es die halbe Stadt, und die andere Hälfte wird behaupten, sie sei dabei gewesen.",
+    "do": [
+      "flag:gespielt",
+      "flag:stueck_held",
+      "time:120",
+      "quest:theater:done",
+      "item:requisitensense:1",
+      "item:pfandbon:55",
+      "item:rose:1",
+      "xp:240",
+      "karma:8"
+    ],
+    "options": [{"text": "Verbeugen."}]
+  },
+  "monster": {
+    "text": "Du hebst die Sense. Dein Doppelgänger kniet sich hin, wie geprobt. Die Klinge sollte aus Pappe sein. Es war Herr Abgang unter der Kartoffelnase. Er sieht dich erstaunt an, dann glücklich. „DAS“, flüstert er, „war es.“ Der Saal tobt, soweit er kann.",
+    "do": [
+      "flag:gespielt",
+      "flag:stueck_monster",
+      "time:120",
+      "quest:theater:done",
+      "item:requisitensense:1",
+      "item:pfandbon:55",
+      "item:rose:1",
+      "xp:240",
+      "flag:abgang_echt",
+      "karma:-8"
+    ],
+    "options": [{"text": "Vorhang. Schnell."}],
+    "alt": [
+      {
+        "if": ["abgang_heim"],
+        "text": "Du hebst die Sense. Die Klinge sollte aus Pappe sein. Zum Glück steckt unter der Kartoffelnase heute nur eine Schaufensterpuppe, denn Herr Abgang ist nach Hause gegangen. Der Kopf rollt trotzdem bis in Reihe drei. Der Saal tobt, soweit er kann."
+      }
+    ]
+  },
+  "komoedie": {
+    "text": "Der Tod rutscht aus, dreht sich zweimal und landet mit dem Gesicht in einer Pappleiche. Stille. Dann, zum ersten Mal seit 2071, klappert es. Erst ein Kiefer, dann vierzig. Es klingt wie ein Hagel auf Porzellan. Leonore Fall hält sich an der Kulisse fest. „Sie lachen“, sagt sie. „Seit siebenundsiebzig Jahren spiele ich die falsche Gattung.“",
+    "do": [
+      "flag:gespielt",
+      "flag:stueck_komoedie",
+      "time:120",
+      "quest:theater:done",
+      "item:requisitensense:1",
+      "item:pfandbon:55",
+      "item:rose:1",
+      "xp:240",
+      "karma:3",
+      "water:1"
+    ],
+    "options": [{"text": "Noch einmal ausrutschen."}]
+  },
+  "vorbei": {
+    "text": "Auf dem Kreuz liegen Papierrosen und ein Kiefer. Der Applaus hallt noch, oder es zieht.",
+    "options": [{"text": "Zugabe verweigern."}]
+  }
+}

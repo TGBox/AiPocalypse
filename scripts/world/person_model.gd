@@ -781,6 +781,16 @@ func _add_hat() -> void:
 			_m.ball(Vector3(0, 2.2, 5.4), Vector3(2.8, 0.4, 3.6), color.darkened(0.3), Finish.CLOTH)
 			_m.ball(Vector3(0, 6.1, -0.5), Vector3.ONE * 0.45, color.darkened(0.3), Finish.CLOTH)
 			_m.paint_ball(Vector3(0, 3.9, 3.0), Vector3(1.1, 0.9, 1.4), color.lightened(0.6))
+		"lion":
+			# A mask: a mane all around, round ears and a muzzle over the nose.
+			for i: int in 12:
+				var way: Vector3 = Vector3(sin(i * TAU / 12.0), cos(i * TAU / 12.0), 0)
+				_m.limb(way * 3.4 + Vector3(0, 0.4, 0.2), way * (6.6 + (i % 2) * 1.2) + Vector3(0, 0.2, -1.4), 2.0, 0.7, color.darkened(0.12 * (i % 2)), Finish.HAIR)
+			for side: float in [-1.0, 1.0]:
+				_m.ball(Vector3(3.4 * side, 5.2, 0.4), Vector3(1.5, 1.6, 0.8), color.lightened(0.2), Finish.HAIR)
+			_m.ball(Vector3(0, 3.6, 1.8), Vector3(3.6, 1.7, 2.6), color.lightened(0.2), Finish.HAIR)
+			_m.ball(Vector3(0, -0.6, 4.4), Vector3(1.9, 1.3, 1.5), color.lightened(0.34), Finish.HAIR)
+			_m.ball(Vector3(0, 0.2, 5.7), Vector3(0.9, 0.6, 0.6), FigureModel.BLACK, Finish.SHELL)
 		"band":
 			_m.ring(Vector3(0, 2.5, -0.5), 3.65, 0.55, color, Finish.CLOTH)
 			_m.limb(Vector3(0.6, 2.2, -4.2), Vector3(1.6, -1.6, -5.4), 0.6, 0.4, color.darkened(0.15), Finish.CLOTH)
