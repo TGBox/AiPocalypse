@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.248.0
+
+- 2026-12-29 (273463a): feat(combat): add five kinds of monsters and let them roam city and country
+
 ## SemVer v0.247.0
 
-- 2026-12-29 (4181283): feat(figures): model merged tenants, catfish, organs, the minster builder and a very wide grin
+- 2026-12-29 (1af0861): feat(figures): model merged tenants, catfish, organs, the minster builder and a very wide grin
 
 ## SemVer v0.246.0
 

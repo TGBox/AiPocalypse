@@ -236,6 +236,22 @@
       "kind": "fight",
       "text": "„Dann eben ohne Kissen“, sagt der Vorderste und klappt den Sarg wieder zu. Er wirkt gekränkt. Sein Laser wirkt nicht gekränkt.",
       "units": ["aussendienst", "drohne", "aussendienst"]
+    },
+    {
+      "id": "zusammengelegte_stadt",
+      "weight": 2,
+      "kind": "fight",
+      "text": "An der Ecke streiten drei Leute über den Weg. Es ist lange nur ein Schatten. Dann kommt er um die Ecke, mit fünf Beinen, und alle drei sagen gleichzeitig: „Nachmieter!“",
+      "units": ["zusammengelegt"],
+      "if": ["!finale", "!zl_frei", "level:4"]
+    },
+    {
+      "id": "gutgelaunte_stadt",
+      "weight": 2,
+      "kind": "fight",
+      "text": "Drei Leute im Nachthemd laufen lachend auf dich zu. Einer verliert dabei einen Arm und dreht sich nicht um. „Neue Freunde!“",
+      "units": ["gutgelaunt", "gutgelaunte", "gutgelaunt"],
+      "if": ["!finale", "!schmerz_an", "level:3"]
     }
   ]
 }

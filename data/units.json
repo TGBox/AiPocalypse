@@ -341,30 +341,25 @@
     ]
   },
   "wirt": {
-    "name": "Wirt Schräg",
-    "hp": 35,
-    "ap": 6,
-    "skill": 40,
-    "weapon": "fists",
-    "xp": 0,
+    "name": "%s, wieder unterwegs",
+    "hp": 28,
+    "ap": 7,
+    "skill": 54,
+    "weapon": "wirt_haende",
+    "xp": 40,
+    "perception": 5,
+    "evasion": 2,
     "look": {
       "kind": "person",
-      "coat": "#6d4a34",
+      "coat": "#5a5a50",
       "hat": "",
-      "skin": "#cf9a74",
-      "hair": "#241b14",
-      "beard": true,
-      "hairdo": "bald",
-      "wear": "suspenders",
-      "build": 1.25,
-      "apron": true
+      "skin": "#8a9484",
+      "hair": "#4a4a44",
+      "wear": "rags",
+      "rider": true
     },
-    "dialog": "wirt",
-    "barks": [
-      "Das Haus ist gerade. Ulm ist schief.",
-      "Suppe rutscht nach links! Mitgehen! Die Augen nicht mitessen, die gehören zum Service!"
-    ],
-    "wares": "wirt"
+    "nature": {"soft": {"head": 1.6}},
+    "barks": ["Links… Fuß. Nein. Der andere links.", "Hallo, ich bin… einen Moment… Bernd?"]
   },
   "blaese": {
     "name": "Metzgermeister Bläse",
@@ -3225,5 +3220,189 @@
     },
     "dialog": "steinhauer",
     "barks": ["Klopf. Klopf. Daumen. Klopf."]
+  },
+  "zusammengelegt": {
+    "name": "Zusammengelegter Haushalt",
+    "hp": 30,
+    "ap": 8,
+    "skill": 60,
+    "weapon": "zl_nudelholz",
+    "xp": 95,
+    "perception": 6,
+    "evasion": 4,
+    "look": {"kind": "merged", "color": "#73503f"},
+    "loot": {"pfandbon": 9, "vesper": 1},
+    "outlaw": true,
+    "nature": {
+      "heads": [{"weapon": "zl_nudelholz"}, {"weapon": "zl_teller"}, {"weapon": "zl_faeuste"}],
+      "soft": {"head": 1.6}
+    },
+    "barks": [
+      "Wer hat schon wieder mein Bein benutzt?",
+      "Links! – Rechts! – Ich steige aus.",
+      "Wir haben Platz für einen Vierten!",
+      "Nicht mit vollem Mund. Das ist auch meiner."
+    ]
+  },
+  "donauwels": {
+    "name": "Der Donauwels",
+    "hp": 105,
+    "ap": 9,
+    "skill": 62,
+    "weapon": "wels_maul",
+    "xp": 180,
+    "perception": 5,
+    "evasion": 4,
+    "armor": {"block": 2, "absorb": 20},
+    "look": {"kind": "catfish", "color": "#4a5046"},
+    "loot": {"goldzahn": 4, "pfandbon": 46, "huberts_hut": 1, "wundspray": 2},
+    "outlaw": true,
+    "mute": true,
+    "nature": {"swims": true, "wakes": 5, "drags": true, "soft": {"head": 1.3}},
+    "cries": ["Hilfe! Ich kann nicht schwimmen!", "Komm näher, das Wasser ist warm!", "Mama?", "Freibier!"]
+  },
+  "organ_herz": {
+    "name": "Ein Herz, nie abgeholt",
+    "hp": 9,
+    "ap": 9,
+    "skill": 50,
+    "weapon": "organ_biss",
+    "xp": 14,
+    "perception": 5,
+    "evasion": 12,
+    "look": {"kind": "organ", "color": "#a83a3c", "sort": 0},
+    "outlaw": true,
+    "nature": {"nests": "wirt"},
+    "barks": ["*pocht hoffnungsvoll*", "*mustert deinen Brustkorb wie eine Zweizimmerwohnung*"]
+  },
+  "organ_lunge": {
+    "name": "Eine Lunge, wie neu",
+    "hp": 8,
+    "ap": 9,
+    "skill": 50,
+    "weapon": "organ_biss",
+    "xp": 14,
+    "perception": 5,
+    "evasion": 12,
+    "look": {"kind": "organ", "color": "#c98a86", "sort": 1},
+    "outlaw": true,
+    "nature": {"nests": "wirt"},
+    "barks": ["*pfeift*", "*atmet dir nach*"]
+  },
+  "gutgelaunt": {
+    "name": "Ein Gutgelaunter",
+    "hp": 32,
+    "ap": 8,
+    "skill": 56,
+    "weapon": "gut_umarmung",
+    "xp": 48,
+    "perception": 5,
+    "evasion": 3,
+    "look": {
+      "kind": "person",
+      "coat": "#c8d8d4",
+      "hat": "",
+      "skin": "#e8c8b0",
+      "hair": "#b09050",
+      "wear": "rags",
+      "build": 0.85,
+      "mouth": "grin"
+    },
+    "loot": {"pfandbon": 3},
+    "outlaw": true,
+    "nature": {"painless": true, "late": true},
+    "manners": [
+      "Oh, war das dein Arm? Der steht dir!",
+      "Verzeihung! Hihi!",
+      "Nicht böse sein!",
+      "Das tut MIR ja gar nicht weh!"
+    ],
+    "barks": [
+      "Mir geht es blendend! Ich sehe nichts mehr!",
+      "Ist das mein Fuß? Schöner Fuß!",
+      "Jeder Tag ist ein Geschenk! Auspacken!"
+    ]
+  },
+  "gutgelaunte": {
+    "name": "Eine Gutgelaunte",
+    "hp": 26,
+    "ap": 9,
+    "skill": 54,
+    "weapon": "gut_biss",
+    "xp": 48,
+    "perception": 6,
+    "evasion": 6,
+    "look": {
+      "kind": "person",
+      "coat": "#d4d0c0",
+      "hat": "",
+      "skin": "#dcb098",
+      "hair": "#5a3a2a",
+      "hairdo": "bun",
+      "wear": "rags",
+      "build": 0.75,
+      "mouth": "grin"
+    },
+    "loot": {"pflaster": 1},
+    "outlaw": true,
+    "nature": {"painless": true, "late": true},
+    "manners": [
+      "Oh, war das dein Arm? Der steht dir!",
+      "Verzeihung! Hihi!",
+      "Nicht böse sein!",
+      "Das tut MIR ja gar nicht weh!"
+    ],
+    "barks": [
+      "Ich könnte die ganze Welt umarmen! Komm her, Welt!",
+      "Drei Rippen durch, und die Sonne scheint!"
+    ]
+  },
+  "muensterbauer": {
+    "name": "Der Münsterbauer",
+    "hp": 210,
+    "ap": 9,
+    "skill": 70,
+    "weapon": "bauer_kelle",
+    "xp": 320,
+    "perception": 7,
+    "evasion": 0,
+    "armor": {"block": 5, "absorb": 40},
+    "look": {"kind": "builder", "color": "#8d857a"},
+    "loot": {"goldzahn": 5, "pfandbon": 38, "schlussstein": 1},
+    "outlaw": true,
+    "nature": {"far": "bauer_stein", "builds": 22, "sheds": 0.5},
+    "barks": [
+      "Stein fehlt.",
+      "Halt still. Ecke fehlt noch.",
+      "Du passt. Oben links.",
+      "Siebenhunderteinundsiebzig Jahre. Fast fertig."
+    ]
+  },
+  "eingemauert": {
+    "name": "Lehrling, halb verputzt",
+    "hp": 34,
+    "ap": 7,
+    "skill": 50,
+    "weapon": "lehrling_hammer",
+    "xp": 45,
+    "perception": 5,
+    "evasion": 2,
+    "armor": {"block": 2, "absorb": 25},
+    "look": {
+      "kind": "person",
+      "coat": "#a8a298",
+      "hat": "#c8a040",
+      "skin": "#9a968e",
+      "hair": "#8a867e",
+      "hatkind": "cap",
+      "wear": "suspenders",
+      "build": 0.95
+    },
+    "loot": {"pfandbon": 4},
+    "outlaw": true,
+    "barks": [
+      "Ich wollte nur ein Foto vom Turm machen.",
+      "Er zahlt nicht, aber man ist versorgt. In der Wand."
+    ]
   }
 }
