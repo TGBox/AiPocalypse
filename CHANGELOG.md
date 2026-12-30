@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.291.6
+
+- 2026-12-31 (054026f): perf(world): look only at tall things when the hero moves
+
 ## SemVer v0.291.5
 
-- 2026-12-31 (f4dbaeb): perf(world): draw figures, marks and hints only when they changed
+- 2026-12-31 (5fdaba1): perf(world): draw figures, marks and hints only when they changed
 
 ## SemVer v0.291.4
 

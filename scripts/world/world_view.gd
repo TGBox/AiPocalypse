@@ -60,6 +60,8 @@ var _hero_light: PointLight2D = PointLight2D.new()
 var _props: Dictionary = {}
 ## Things out of sight that still have to be drawn anew.
 var _late: Dictionary = {}
+## Things high enough to hide somebody.
+var _tall: Array[Prop] = []
 var _views: Dictionary = {}
 var _fresh: bool = true
 var _glow: GradientTexture2D = GradientTexture2D.new()
@@ -120,6 +122,7 @@ func _build_map(new_map: HexMap, units: Array[Unit]) -> void:
 		child.queue_free()
 	_props.clear()
 	_late.clear()
+	_tall.clear()
 	_views.clear()
 	_lamps.clear()
 	_fresh = true
@@ -145,6 +148,8 @@ func _build_map(new_map: HexMap, units: Array[Unit]) -> void:
 func _add_prop(kind: String, cell: Vector2i, object: Dictionary) -> void:
 	var prop: Prop = Prop.create(kind, cell, map, object)
 	_props[cell] = prop
+	if prop.is_tall():
+		_tall.append(prop)
 	_actors.add_child(prop)
 	if Prop.LIGHTS.has(kind) and (kind != "candles" or (cell.x + cell.y) % 2 == 0) and object.get("lit", true):
 		var light: PointLight2D = PointLight2D.new()
@@ -177,6 +182,7 @@ func show_object(object: Dictionary) -> void:
 func remove_prop(cell: Vector2i) -> void:
 	if _props.has(cell):
 		_late.erase(_props[cell])
+		_tall.erase(_props[cell])
 		(_props[cell] as Prop).queue_free()
 		_props.erase(cell)
 
@@ -379,15 +385,14 @@ func _reveal(hero: Unit) -> void:
 	if view == null:
 		return
 	_hero_light.position = view.position + Vector2(0, -16)
-	for cell: Vector2i in _props:
-		var prop: Prop = _props[cell]
-		if not prop.is_tall():
-			continue
+	for prop: Prop in _tall:
 		var offset: Vector2 = prop.position - view.position
 		var hides: bool = offset.y > 2.0 and offset.y < (138.0 if prop.kind == "house" else 92.0) and absf(offset.x) < 58.0
 		if flat:
 			hides = prop.gives_way()
-		prop.modulate.a = FADE_ALPHA if hides else 1.0
+		var seen: float = FADE_ALPHA if hides else 1.0
+		if prop.modulate.a != seen:
+			prop.modulate.a = seen
 
 
 func _cut_walls() -> void:
