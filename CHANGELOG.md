@@ -2,7 +2,8 @@
 
 ## SemVer v0.287.0
 
-- 2026-12-30 (f8ffaad): feat(world): let people work, drink, pray and sleep at their own hours
+- 2026-12-30 (79f2c2d): test(routine): check that everybody can get where the hour wants them
+- 2026-12-30 (37f93fa): feat(world): let people work, drink, pray and sleep at their own hours
 
 ## SemVer v0.286.1
 
