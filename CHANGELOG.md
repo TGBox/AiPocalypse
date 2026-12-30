@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.279.0
+
+- 2026-12-30 (811450c): feat(ui): draw the notice board, five funerals and five missing pieces
+
 ## SemVer v0.278.0
 
-- 2026-12-30 (822b479): feat(quest): add the notice board with work that changes every game
+- 2026-12-30 (f8df984): feat(quest): add the notice board with work that changes every game
 
 ## SemVer v0.277.0
 
