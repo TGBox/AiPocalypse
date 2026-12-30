@@ -1678,7 +1678,7 @@ func start_dialog(id: String, speaker: String, look: Dictionary, object: Diction
 	state.store_hero_unit(hero)
 	if id == Ancestry.GRAVE:
 		HeirScenes.ancestor = state.ancestor["look"]
-	_dialog = Jobs.board(state) if id == Jobs.DIALOG else Ancestry.grave(state) if id == Ancestry.GRAVE else Content.dialog(id)
+	_dialog = Jobs.board(state) if id == Jobs.DIALOG else Ancestry.grave(state) if id == Ancestry.GRAVE else Gazette.edition(state) if id == Gazette.DIALOG else Content.dialog(id)
 	PerfProbe.mark("Gespräch", speaker)
 	var interlude: Dictionary = Interlude.next(state, id)
 	state.learn("p_" + id)

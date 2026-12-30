@@ -350,6 +350,14 @@
       },
       "loot": {"wundspray": 1, "vesper": 1, "muni_klammern": 12, "dietrich": 2},
       "if": ["probe_an"]
+    },
+    {
+      "id": "zeitungskasten",
+      "at": [23, 17],
+      "prop": "mailbox",
+      "name": "Südwest-Kurier",
+      "text": "Ein Zeitungskasten. Die Schlagzeile ist frisch, die Taube nicht.",
+      "dialog": "kurier"
     }
   ],
   "units": [

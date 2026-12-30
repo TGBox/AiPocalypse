@@ -15,7 +15,7 @@ const RED: Color = Color(0.70, 0.18, 0.13)
 const BONE: Color = Color(0.90, 0.87, 0.76)
 
 const SHOE: String = "ratschuh"
-const NEWS: String = "zeitung"
+const NEWS: String = "kurier"
 const IDS: Array[String] = [SHOE, NEWS]
 
 

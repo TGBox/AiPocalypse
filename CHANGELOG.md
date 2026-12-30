@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.289.0
+
+- 2026-12-30 (6bf45ea): feat(world): print a daily newspaper with news, small ads and obituaries in advance
+
 ## SemVer v0.288.0
 
-- 2026-12-30 (7deb810): feat(quests): let missions and the city move on while the hero is elsewhere
+- 2026-12-30 (9fb2ae3): feat(quests): let missions and the city move on while the hero is elsewhere
 
 ## SemVer v0.287.0
 
