@@ -2,7 +2,8 @@
 
 ## SemVer v0.291.1
 
-- 2026-12-31 (a531cee): fix(balance): let enemies learn only half as fast on the hard setting
+- 2026-12-31 (3dd86be): test(robot): play the whole game from the practice yard to Stuttgart
+- 2026-12-31 (581960f): fix(balance): let enemies learn only half as fast on the hard setting
 
 ## SemVer v0.291.0
 

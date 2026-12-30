@@ -192,6 +192,18 @@ godot --headless --path . -s tools/balance.gd -- runs=20 difficulty=normal
 
 Spielt 25 Kämpfe vom Fluchtstollen bis FRIEDA mit Schütze, Schläger und Redner und zeigt Siege, übriges Leben, Runden und Pfandbons. `alone=1` spielt ohne Begleitung, `only=Redner` nur eine Figur.
 
+### Das ganze Spiel spielen lassen
+
+```bash
+godot --headless --fixed-fps 60 --path . res://tools/robot/robot.tscn -- seed=1 hero=0 difficulty=normal lead=dienst ending=anruf
+```
+
+Ein Roboter spielt vom Übungshof bis Stuttgart, mit denselben Klicks wie ein Mensch. Die letzte Zeile sagt, wie weit er kam (`DURCHGESPIELT bis …` oder `FESTGEFAHREN bei …`). `load=<Datei>` setzt einen Spielstand fort, `language=en` spielt auf Englisch. Eigene Spielstände bleiben unberührt.
+
+### Feedback von Testern
+
+F8 oder **Menü → Feedback** packt Notiz, Bildschirmfoto und Spielstand in eine Zip-Datei unter `user://feedback`. Wer eine solche Datei auf das Spielfenster zieht, spielt genau an dieser Stelle weiter.
+
 ---
 
 ## 📦 Git LFS & Git Hooks
