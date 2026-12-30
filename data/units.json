@@ -4028,5 +4028,43 @@
       "Und ich sage immer noch: links herum.",
       "Wir fahren im Kreis. Aber das darf man ja nicht sagen."
     ]
+  },
+  "puppe_eins": {
+    "name": "Nummer eins, nachgebaut",
+    "hp": 16,
+    "ap": 0,
+    "skill": 0,
+    "weapon": "fists",
+    "xp": 5,
+    "machine": true,
+    "mute": true,
+    "outlaw": true,
+    "perception": 1,
+    "evasion": -25,
+    "look": {"kind": "dummy", "color": "#c8641e"},
+    "loot": {},
+    "barks": ["(raschelt vorwurfsvoll)"],
+    "nature": {"stuffed": true, "wakes": 0}
+  },
+  "puppe_zwei": {
+    "name": "Nummer zwei, nachgebaut",
+    "hp": 14,
+    "ap": 0,
+    "skill": 0,
+    "weapon": "fists",
+    "xp": 5,
+    "machine": true,
+    "mute": true,
+    "outlaw": true,
+    "perception": 1,
+    "evasion": -25,
+    "look": {"kind": "dummy", "color": "#7a6a30", "plated": true},
+    "loot": {},
+    "barks": ["(die Rübe nickt)"],
+    "nature": {
+      "stuffed": true,
+      "wakes": 0,
+      "soft": {"torso": 0.0, "arms": 0.0, "legs": 0.0, "groin": 0.0, "head": 2.0}
+    }
   }
 }

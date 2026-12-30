@@ -1,5 +1,18 @@
 {
   "_start": [
+    {
+      "if": [
+        "quest:probe:active",
+        "dead:burg:puppe2",
+        "open:burg:uebungstruhe",
+        "missionen_gesehen",
+        "!with:kerstin",
+        "!stollen_frei"
+      ],
+      "to": "lehre_fertig"
+    },
+    {"if": ["auftrag", "!probe_da", "!stollen_frei"], "to": "lehre"},
+    {"if": ["quest:probe:active", "!with:kerstin", "!stollen_frei"], "to": "lehre_laeuft"},
     {"if": ["with:kerstin"], "to": "dabei"},
     {"if": ["!auftrag"], "to": "start"},
     {"if": ["stollen_frei", "!kerstin_tor"], "to": "tor"},
@@ -56,5 +69,67 @@
   "ulm": {
     "text": "„Zu viel Himmel. Und dieser Turm. Baut man so was, weil man an Gott glaubt, oder damit man ein Ziel hat beim Springen?“",
     "options": [{"text": "Zweiteres."}, {"text": "Ersteres."}]
+  },
+  "lehre": {
+    "text": "„Halt.“ Kerstin dreht den Lauf deiner Pistole mit einem Finger von deinem Bauch weg. „Der Stollen ist zu. Den Schlüssel hab ich. Die drei vor dir hat keiner gefragt, ob sie wissen, wo bei dem Ding vorne ist. Vom Ersten kam ein Brief. Da stand es dann drin.“\n\nSie zeigt nach hinten in den Hof. „Ich hab die ersten beiden nachgebaut. Aus Stroh. Man muss ja üben, und die Echten waren nicht mehr stabil.“",
+    "options": [
+      {
+        "text": "Zeig es mir.",
+        "do": ["flag:probe_da", "flag:probe_an", "quest:probe:active", "track:probe"],
+        "to": "lehre_an"
+      },
+      {"text": "Und Nummer drei?", "to": "lehre_drei"},
+      {
+        "text": "Vorne ist, wo es laut wird. Gib mir den Schlüssel.",
+        "do": ["flag:probe_da", "flag:probe_nein"],
+        "to": "schluessel"
+      }
+    ]
+  },
+  "lehre_drei": {
+    "text": "„Der war im Schuh. Den hab ich behalten.“ Sie hält ihn dir hin. „Nimm ihn mit. Er redet seitdem ununterbrochen. Kurt meint, das ist die Zunge.“",
+    "options": [
+      {
+        "text": "Zeig es mir.",
+        "do": ["flag:probe_da", "flag:probe_an", "quest:probe:active", "track:probe"],
+        "to": "lehre_an"
+      },
+      {
+        "text": "Vorne ist, wo es laut wird. Gib mir den Schlüssel.",
+        "do": ["flag:probe_da", "flag:probe_nein"],
+        "to": "schluessel"
+      }
+    ]
+  },
+  "lehre_an": {
+    "text": "„Nummer eins hält still, das hat er früher nie. Einfach draufhalten. Nummer zwei hat eine Ofentür vor dem Bauch, da brauchst du den Kopf. Seinen. Dann die Truhe. Den Schlüssel hab ich verschluckt, zu Übungszwecken.“ Sie überlegt. „Das hätte ich andersherum machen sollen. Erst üben.“",
+    "options": [{"text": "Bis gleich."}]
+  },
+  "lehre_laeuft": {
+    "text": "„Lass dir Zeit. Die beiden laufen nicht weg. Das haben sie auch draußen nicht geschafft.“",
+    "options": [
+      {"text": "Was war noch mal dran?", "do": ["hint"]},
+      {"text": "Ich kann das jetzt. Lassen wir es gut sein.", "do": ["quest:probe:done"], "to": "schluessel"},
+      {"text": "Ich übe noch."}
+    ]
+  },
+  "lehre_fertig": {
+    "text": "Kerstin geht einmal um Nummer zwei herum und hebt die Rübe auf. „Sauber. Die gibt’s heute Abend.“ Sie drückt dir eine Schachtel Klammern in die Hand und den Schlüssel zum Stollen. „Du bist seit vierzehn Jahren die erste Person, bei der ich ein gutes Gefühl habe. Tu mir einen Gefallen und komm am Stück zurück. Ich habe kein Stroh mehr.“",
+    "do": [
+      "flag:probe_fertig",
+      "item:muni_klammern:20",
+      "quest:probe:done",
+      "xp:60",
+      "bond:kerstin:5",
+      "track:wasser"
+    ],
+    "options": [{"text": "Zum Stollen geht es dort entlang?", "to": "warten"}, {"text": "Danke, Kerstin."}]
+  },
+  "schluessel": {
+    "text": "Sie sieht dich lange an, von oben nach unten, wie sonst nur Gustl. Dann löst sie den Schlüssel vom Bund. „Das hat der Dritte auch gesagt. Fast wörtlich.“ Aus dem Schuh an ihrem Gürtel kommt ein Husten.",
+    "options": [
+      {"text": "Was liegt denn unten im Stollen?", "to": "saugt"},
+      {"text": "Ich mach mich auf den Weg."}
+    ]
   }
 }

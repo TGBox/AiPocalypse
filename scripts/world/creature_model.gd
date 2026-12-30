@@ -10,7 +10,7 @@ const Join = FigureModel.Join
 const KINDS: Array[String] = [
 	"vacuum", "drone", "pigeon", "guard", "walker", "sweeper", "desk", "clerk", "kiosk", "delegate", "dog", "sparrow",
 	"boar", "mower", "diver", "nymph", "mortar", "android", "webbi", "penguin", "croc", "silverfish",
-	"olm", "brain", "dough", "merged", "catfish", "organ", "builder", "scales",
+	"olm", "brain", "dough", "merged", "catfish", "organ", "builder", "scales", "dummy",
 ]
 const UPRIGHT: Basis = Basis(Vector3(1, 0, 0), Vector3(0, 0, 1), Vector3(0, -1, 0))
 const DARK: Color = Color(0.20, 0.21, 0.23)
@@ -68,6 +68,7 @@ func _add(kind: String) -> void:
 		"mortar": _add_mortar()
 		"android": _add_android()
 		"scales": _add_scales()
+		"dummy": _add_dummy()
 		"webbi": _add_webbi()
 		"penguin": _add_penguin()
 		"croc": _add_croc()
@@ -314,6 +315,62 @@ func _add_scales() -> void:
 		else: # One shoe. The other one ran away.
 			_m.ball(pan + Vector3(0.6, 0.2, 1.4), Vector3(1.9, 1.3, 3.6), Color(0.20, 0.13, 0.09), Finish.LEATHER)
 			_m.limb(pan + Vector3(0.6, 0.6, -0.8), pan + Vector3(0.6, 2.8, -1.2), 1.6, 1.7, Color(0.20, 0.13, 0.09), Finish.LEATHER, Join.SOFT, 0.6)
+
+
+## Sacks, straw and a broom handle in the clothes of somebody who has gone out for a moment.
+## With "plated" there is an oven door in front of the chest, so that only the head is worth a shot.
+func _add_dummy() -> void:
+	var straw: Color = Color(0.76, 0.62, 0.30)
+	var sack: Color = Color(0.62, 0.52, 0.36)
+	var wood: Color = Color(0.40, 0.28, 0.17)
+	var lean: float = sin(_idle) * 0.4
+	for i: int in 4:
+		var way: Vector3 = Basis(Vector3.UP, i * PI / 2.0 + 0.4) * Vector3(0, 0, 8.4)
+		_m.limb(Vector3(0, 6.5, 0), way + Vector3(0, 0.9, 0), 1.3, 1.1, wood, Finish.WOOD)
+	_m.limb(Vector3(0, 2, 0), Vector3(lean, 45, 0), 1.3, 1.1, wood, Finish.WOOD)
+	_m.limb(Vector3(-15, 32.5, -0.4), Vector3(15, 34, -0.4), 1.2, 1.1, wood, Finish.WOOD)
+	_m.ball(Vector3(lean * 0.4, 21.5, 0), Vector3(6.2, 7.0, 5.0), sack, Finish.CLOTH)
+	_m.ball(Vector3(lean * 0.6, 29.5, 0), Vector3(7.4, 7.0, 5.2), _color, Finish.CLOTH, Join.SOFT, 2.4)
+	_m.paint_block(Vector3(0, 27.0, 4), Vector3(9, 0.9, 6), PAPER, Finish.CLOTH)
+	_m.paint_block(Vector3(0, 23.6, 4), Vector3(9, 0.9, 6), PAPER, Finish.CLOTH)
+	for side: float in [-1.0, 1.0]:
+		_m.limb(Vector3(5.6 * side, 33, 0), Vector3(12.6 * side, 32.0 + side * 0.6, 0.4), 2.7, 2.2, _color.darkened(0.12), Finish.CLOTH)
+		_m.limb(Vector3(3.0 * side, 17, 0.4), Vector3(3.8 * side, 8.4, 0.8), 2.5, 2.1, Color(0.27, 0.26, 0.30), Finish.CLOTH)
+		for i: int in 5: # What sticks out of the sleeves used to be a bed.
+			_m.limb(Vector3(12.4 * side, 32.4, 0.4), Vector3((15.8 + i % 2) * side, 29.6 + i * 1.5, -1.6 + i * 0.9), 0.5, 0.25, straw, Finish.HAIR)
+			_m.limb(Vector3(3.8 * side, 8.8, 0.8), Vector3((2.0 + i * 0.9) * side, 5.6 + i % 2, 1.0 + i % 3), 0.45, 0.25, straw.darkened(0.1), Finish.HAIR)
+	for i: int in 9:
+		var a: float = i * TAU / 9.0
+		_m.limb(Vector3(sin(a) * 2.6 + lean, 36.0, cos(a) * 2.2), Vector3(sin(a) * 5.0 + lean, 34.6 + i % 2, cos(a) * 4.4), 0.5, 0.25, straw, Finish.HAIR)
+	var head: Vector3 = Vector3(lean, 41.8, 0.6)
+	if _look.get("plated", false):
+		_m.block(Vector3(0, 27.2, 5.8), Vector3(7.0, 8.2, 0.9), 1.0, Color(0.23, 0.24, 0.26), Finish.METAL)
+		_m.block(Vector3(0, 28.4, 6.7), Vector3(4.6, 3.6, 0.4), 0.6, FigureModel.BLACK, Finish.GLASS)
+		_m.limb(Vector3(-4.6, 34.0, 7.4), Vector3(4.6, 34.0, 7.4), 0.6, 0.6, FigureModel.STEEL, Finish.METAL)
+		for i: int in 3:
+			_m.ball(Vector3(-3.4 + i * 3.4, 21.6, 6.9), Vector3(1.0, 1.0, 0.6), FigureModel.BRASS, Finish.METAL)
+		for side: float in [-1.0, 1.0]: # Two pot lids look after the shoulders.
+			_m.disc(Vector3(8.4 * side, 34.6, 1.0), 3.8, 0.5, 0.4, FigureModel.STEEL, Finish.METAL, Join.NEW, Basis(Vector3.BACK, -0.6 * side))
+		_m.ball(head, Vector3(6.6, 6.2, 6.2), Color(0.56, 0.34, 0.50), Finish.SKIN) # A very large turnip
+		_m.ball(head + Vector3(0, -3.6, 0), Vector3(5.0, 3.6, 4.8), Color(0.88, 0.82, 0.66), Finish.SKIN, Join.SOFT, 1.6)
+		for i: int in 4:
+			_m.limb(head + Vector3(0, 5.6, 0), head + Vector3(-3.0 + i * 2.0, 11.0 - absf(i - 1.5), -1.0 + i % 2), 0.8, 1.2, Color(0.30, 0.44, 0.20), Finish.GRASS)
+		for i: int in 3:
+			_m.ring(head + Vector3(0, 0.6, 5.7), 1.2 + i * 1.5, 0.34, Color(0.74, 0.12, 0.10) if i % 2 == 0 else PAPER, Finish.PLASTER, Join.NEW, UPRIGHT)
+		_m.ball(Vector3(-4.4, 2.2, 6.0), Vector3(2.2, 1.6, 4.0), Color(0.24, 0.15, 0.10), Finish.LEATHER) # The one shoe that came back
+		_m.limb(Vector3(-4.4, 2.8, 3.6), Vector3(-4.4, 6.4, 3.0), 2.0, 2.0, Color(0.24, 0.15, 0.10), Finish.LEATHER, Join.SOFT, 1.0)
+	else:
+		_m.disc(head + Vector3(0, 0.4, 0), 5.0, 5.2, 0.6, FigureModel.STEEL, Finish.METAL)
+		_m.disc(head + Vector3(0, -4.4, 0), 5.5, 0.5, 0.3, FigureModel.STEEL.darkened(0.2), Finish.METAL)
+		for side: float in [-1.0, 1.0]:
+			_m.paint_ball(head + Vector3(2.0 * side, 1.6, 4.8), Vector3(1.1, 1.3 if side > 0.0 else 0.6, 1.2), FigureModel.BLACK)
+			_m.limb(head + Vector3(5.0 * side, -3.0, 0), head + Vector3(5.6 * side, -7.4, 0), 0.4, 0.4, FigureModel.STEEL)
+		for i: int in 7:
+			_m.paint_ball(head + Vector3(-2.7 + i * 0.9, -2.0 - (1.0 - pow((i - 3.0) / 3.0, 2.0)) * 1.1, 4.8), Vector3(0.6, 0.5, 1.0), Color(0.60, 0.10, 0.09))
+		_m.block(Vector3(3.2, 31.6, 5.0), Vector3(2.6, 1.9, 0.4), 0.2, PAPER, Finish.PLASTER, Join.NEW, 0.0, Basis(Vector3.BACK, 0.12)) # His letter
+		_m.paint_block(Vector3(3.2, 31.9, 5.4), Vector3(1.8, 0.25, 0.5), FigureModel.BLACK)
+		_m.paint_block(Vector3(3.2, 31.0, 5.4), Vector3(1.4, 0.25, 0.5), FigureModel.BLACK)
+		_m.ball(Vector3(-2.6, 27.8, 4.9), Vector3(1.5, 1.5, 0.9), FigureModel.BLACK, Finish.CLOTH) # The hole in the vest
 
 
 func _add_desk() -> void:

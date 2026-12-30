@@ -62,6 +62,12 @@
         "at": {"map": "burg", "unit": "schaeuffele"}
       },
       {
+        "text": "Kerstin am Tor hat den Einstieg in den Stollen abgesperrt. Üb bei ihr oder lehn ab, dann gibt sie dir den Schlüssel.",
+        "done": "stollen_frei|quest:probe:done|probe_nein|kerstin_tot",
+        "at": {"map": "burg", "unit": "kerstin"},
+        "sub": "probe"
+      },
+      {
         "text": "Steig im Burghof durch die Eisentür und geh durch den Fluchtstollen hinaus in die Stadt.",
         "done": "stollen_frei",
         "at": {"map": "stollen", "object": "ausgang"}
@@ -387,6 +393,12 @@
       }
     ],
     "steps": [
+      {
+        "text": "Kerstin am Tor hat den Einstieg in den Stollen abgesperrt. Üb bei ihr oder lehn ab, dann gibt sie dir den Schlüssel.",
+        "done": "stollen_frei|quest:probe:done|probe_nein|kerstin_tot",
+        "at": {"map": "burg", "unit": "kerstin"},
+        "sub": "probe"
+      },
       {
         "text": "Steig im Burghof durch die Eisentür und geh durch den Stollen bis zum Ausstieg am Michelsberg.",
         "done": "stollen_frei",
@@ -2266,6 +2278,53 @@
         "if": ["nele_tot"],
         "state": "failed",
         "text": "Nele sagt gar nichts mehr. In Stuttgart nennt man das vorbildlich."
+      }
+    ]
+  },
+  "probe": {
+    "title": "Wo bei dem Ding vorne ist",
+    "notes": [
+      {
+        "text": "Drei wurden vor dir hinuntergeschickt, und keinem hat jemand etwas gezeigt. Kerstin hat daraus gelernt: Sie hat die ersten beiden nachgebaut, aus Stroh, und hinten im Hof aufgestellt."
+      },
+      {
+        "if": ["dead:burg:puppe2", "open:burg:uebungstruhe"],
+        "text": "Beide liegen, die Truhe ist offen. Kerstin will es trotzdem noch von dir hören."
+      }
+    ],
+    "steps": [
+      {
+        "text": "Erschieß Nummer eins hinten im Burghof. Sie ist aus Stroh und trägt es mit Fassung.",
+        "done": "dead:burg:puppe1",
+        "at": {"map": "burg", "unit": "puppe_eins"}
+      },
+      {
+        "text": "Nummer zwei hat eine Ofentür vor dem Bauch. Drück V und ziel auf die Rübe.",
+        "done": "dead:burg:puppe2",
+        "at": {"map": "burg", "unit": "puppe_zwei"}
+      },
+      {
+        "text": "Knack die Übungstruhe daneben. Was drin ist, gehört dir.",
+        "done": "open:burg:uebungstruhe",
+        "at": {"map": "burg", "object": "uebungstruhe"}
+      },
+      {"text": "Drück M und sieh nach, was du eigentlich vorhattest.", "done": "missionen_gesehen"},
+      {
+        "text": "Melde dich bei Kerstin am Tor ab.",
+        "done": "probe_fertig",
+        "at": {"map": "burg", "unit": "kerstin"}
+      }
+    ],
+    "outcomes": [
+      {
+        "if": ["kerstin_tot"],
+        "state": "failed",
+        "text": "Kerstin kann dir nichts mehr beibringen. Außer, dass man auch stehend sterben kann."
+      },
+      {
+        "if": ["stollen_frei", "kerstin_tor"],
+        "state": "done",
+        "text": "Du bist durch den Stollen gekommen. Kerstin sagt, das zählt als Prüfung. Nummer zwei steht noch da und wirkt erleichtert."
       }
     ]
   }

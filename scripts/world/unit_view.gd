@@ -22,7 +22,7 @@ const HEIGHTS: Dictionary = {
 	"sparrow": 78.0, "sweeper": 48.0, "walker": 46.0, "vacuum": 16.0, "pigeon": 22.0, "dog": 26.0, "boar": 32.0, "mower": 22.0,
 	"diver": 52.0, "nymph": 54.0, "mortar": 42.0, "android": 50.0, "webbi": 50.0, "penguin": 29.0, "croc": 20.0, "silverfish": 18.0,
 	"olm": 20.0, "brain": 42.0, "dough": 30.0,
-	"merged": 52.0, "catfish": 24.0, "organ": 16.0, "builder": 88.0, "scales": 58.0,
+	"merged": 52.0, "catfish": 24.0, "organ": 16.0, "builder": 88.0, "scales": 58.0, "dummy": 48.0,
 }
 
 var unit: Unit = null

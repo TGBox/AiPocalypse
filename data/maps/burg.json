@@ -103,7 +103,12 @@
       "prop": "hatch",
       "name": "Einstieg in den Fluchtstollen",
       "text": "Eine Eisentür im Boden. Auf der Innenseite sind Kratzer. Auf der Außenseite steht: „Nicht öffnen, sie beruhigen sich.“",
-      "exit": {"map": "stollen", "entry": "burg"}
+      "exit": {
+        "map": "stollen",
+        "entry": "burg",
+        "if": ["stollen_frei|quest:probe:done|probe_nein|kerstin_tot"],
+        "barred": "Kerstin hat ein Vorhängeschloss davorgehängt, und an dem hängt ein Zettel: „Erst üben, dann sterben. Schlüssel bei mir am Tor. K.“"
+      }
     },
     {
       "id": "tor",
@@ -331,6 +336,20 @@
       "dialog": "postbote",
       "solid": false,
       "if": ["winter_da"]
+    },
+    {
+      "id": "uebungstruhe",
+      "at": [2, 10],
+      "prop": "chest",
+      "name": "Übungstruhe",
+      "text": "Kerstin hat den Schlüssel verschluckt. Zu Übungszwecken, sagt sie.",
+      "lock": {
+        "skill": "locks",
+        "min": 10,
+        "text": "Ein Vorhängeschloss von einem Kindertagebuch. Es hat schon schlimmere Geheimnisse gehütet."
+      },
+      "loot": {"wundspray": 1, "vesper": 1, "muni_klammern": 12, "dietrich": 2},
+      "if": ["probe_an"]
     }
   ],
   "units": [
@@ -352,7 +371,25 @@
     {"id": "abgang_burg", "type": "abgang", "at": [19, 11], "if": ["einzug_abgang"]},
     {"id": "halm_burg", "type": "halm", "at": [23, 24], "if": ["einzug_halm"]},
     {"id": "dauerstudent_burg", "type": "dauerstudent", "at": [22, 11], "if": ["einzug_dauerstudent"]},
-    {"id": "jupp_burg", "type": "jupp", "at": [28, 21], "if": ["einzug_renate"]}
+    {"id": "jupp_burg", "type": "jupp", "at": [28, 21], "if": ["einzug_renate"]},
+    {
+      "id": "puppe1",
+      "type": "puppe_eins",
+      "at": [7, 10],
+      "side": "hostile",
+      "group": "uebung1",
+      "facing": 0,
+      "if": ["probe_an"]
+    },
+    {
+      "id": "puppe2",
+      "type": "puppe_zwei",
+      "at": [4, 11],
+      "side": "hostile",
+      "group": "uebung2",
+      "facing": 0,
+      "if": ["probe_an", "dead:burg:puppe1"]
+    }
   ],
   "rows": [
     "##################################",
@@ -384,5 +421,14 @@
     "#.................#.#............#",
     "##################################"
   ],
-  "live": true
+  "live": true,
+  "goals": [
+    {
+      "group": "uebung1",
+      "do": [
+        "appear:puppe2",
+        "say:Stroh rieselt. Nummer eins hat es hinter sich, zum zweiten Mal. Weiter hinten steht Nummer zwei, mit einer Ofentür vor dem Bauch."
+      ]
+    }
+  ]
 }

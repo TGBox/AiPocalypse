@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.286.0
+
+- 2026-12-30 (846661d): feat(burg): add a practice yard and lock the tunnel until it is done or declined
+
 ## SemVer v0.285.0
 
-- 2026-12-30 (aba975e): feat(ui): let a talking shoe explain the controls when they are needed
+- 2026-12-30 (efe4267): feat(ui): let a talking shoe explain the controls when they are needed
 
 ## SemVer v0.284.0
 
