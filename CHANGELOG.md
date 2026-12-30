@@ -2,7 +2,8 @@
 
 ## SemVer v0.276.0
 
-- 2026-12-30 (27dc49d): feat(ulm): add the fight over the town after SPATZ, with a vote of the dead
+- 2026-12-30 (47e1919): test(ulm): cover the rules, the urns and every result
+- 2026-12-30 (c8a8d21): feat(ulm): add the fight over the town after SPATZ, with a vote of the dead
 
 ## SemVer v0.275.0
 
