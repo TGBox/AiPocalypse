@@ -72,6 +72,7 @@ func _build_plate() -> void:
 	var monitor: PanelContainer = UiKit.panel(UiKit.screen_box(7))
 	monitor.add_child(saved)
 	column.add_child(monitor)
+	UiKit.keep_size(_plate) # Large enough already.
 	# The keyboard starts on the first entry that can be used.
 	ready.connect(buttons[0].grab_focus)
 
@@ -81,7 +82,7 @@ func _entry(text: String, target: Signal) -> Button:
 	button.custom_minimum_size = ENTRY
 	button.focus_mode = Control.FOCUS_ALL
 	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	button.add_theme_font_size_override("font_size", 32)
+	UiKit.size_text(button, 32)
 	for state: String in ["normal", "hover", "pressed", "disabled", "focus"]:
 		var style: StyleBoxFlat = UiKit.box(Color(0.10, 0.08, 0.07, 0.55), Color(0, 0, 0, 0), 0, 6)
 		style.content_margin_left = 26

@@ -53,7 +53,7 @@ func _build_words() -> Control:
 	_words.placeholder_text = Language.t("Was ist passiert, und was hättest du erwartet?")
 	_words.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_words.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
-	_words.add_theme_font_size_override("font_size", 23)
+	UiKit.size_text(_words, 23, true)
 	_words.add_theme_color_override("font_color", UiKit.GREEN)
 	_words.add_theme_color_override("font_placeholder_color", UiKit.GREEN_DIM)
 	_words.add_theme_color_override("caret_color", UiKit.GREEN)

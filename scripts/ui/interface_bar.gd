@@ -55,19 +55,26 @@ func _init() -> void:
 	_build_weapon()
 	_build_life()
 	_build_clock()
+	UiKit.keep_size(_fixed)
 
 
 ## The monitor is exactly as high as its lines, so none of them is ever cut in half.
 func _build_log() -> void:
-	var line_height: float = UiKit.body_font().get_height(LOG_SIZE)
 	_monitor.position = Vector2(22, 12)
-	_monitor.size = Vector2(LOG_WIDTH, line_height * VISIBLE_LINES + 16)
 	add_child(_monitor)
 	_log.scroll_following = true
 	_log.bbcode_enabled = true
-	_log.add_theme_font_size_override("normal_font_size", LOG_SIZE)
+	UiKit.size_text(_log, LOG_SIZE, true, &"normal_font_size")
 	_log.add_theme_constant_override("line_separation", 0)
 	_monitor.add_child(_log)
+	_log.theme_changed.connect(_fit_log)
+	_fit_log()
+
+
+func _fit_log() -> void:
+	var room: float = UiKit.body_font().get_height(LOG_SIZE) * VISIBLE_LINES
+	var line_height: float = UiKit.body_font().get_height(TextSize.text(LOG_SIZE))
+	_monitor.size = Vector2(_monitor.size.x if _monitor.size.x > LOG_WIDTH else LOG_WIDTH, line_height * floorf(room / line_height) + 16)
 
 
 func _stretch() -> void:
@@ -184,7 +191,7 @@ func _build_clock() -> void:
 	_combat_box.add_child(_end_turn)
 	var leave: Button = UiKit.key_button(Language.t("Aufhören"), "", func() -> void: action.emit("end_combat"), Language.t("Kampf verlassen, wenn niemand in der Nähe ist, oder die Waffe senken, wenn du angefangen hast"))
 	leave.custom_minimum_size = Vector2(122, 30)
-	leave.add_theme_font_size_override("font_size", 15)
+	UiKit.size_text(leave, 15)
 	_combat_box.add_child(leave)
 	_fixed.add_child(_combat_box)
 

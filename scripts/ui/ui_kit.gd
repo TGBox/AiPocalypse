@@ -14,6 +14,8 @@ const METAL_LIGHT: Color = Color(0.45, 0.39, 0.30)
 const METAL_DARK: Color = Color(0.13, 0.11, 0.09)
 const SCREEN: Color = Color(0.025, 0.075, 0.035)
 const TEXT_SIZE: int = 23
+const BUTTON_SIZE: int = 20
+const SIZE: StringName = &"text_size"
 ## Longer names of keys do not fit on a button and stand only in its tooltip.
 const KEY_LETTERS: int = 4
 
@@ -57,7 +59,7 @@ static func screen_box(margin: int = 12) -> StyleBoxFlat:
 static func theme() -> Theme:
 	var out: Theme = Theme.new()
 	out.default_font = body_font()
-	out.default_font_size = TEXT_SIZE
+	size_theme(out)
 	out.set_stylebox("panel", "PanelContainer", metal_box())
 	out.set_color("font_color", "Label", GREEN)
 	out.set_color("default_color", "RichTextLabel", GREEN)
@@ -70,7 +72,6 @@ static func theme() -> Theme:
 	out.set_color("font_hover_color", "Button", Color(1.0, 0.95, 0.80))
 	out.set_color("font_disabled_color", "Button", Color(0.48, 0.44, 0.37))
 	out.set_font("font", "Button", head_font())
-	out.set_font_size("font_size", "Button", 20)
 	out.set_stylebox("slider", "HSlider", box(METAL_DARK, METAL_LIGHT, 2, 4))
 	out.set_stylebox("grabber_area", "HSlider", box(GREEN_DIM, METAL_LIGHT, 2, 4))
 	out.set_stylebox("grabber_area_highlight", "HSlider", box(GREEN, AMBER, 2, 4))
@@ -83,16 +84,50 @@ static func theme() -> Theme:
 	return out
 
 
+## Gives a text its size and remembers what it is at normal size, see TextSize.
+static func size_text(target: Control, size: int, is_read: bool = false, property: StringName = &"font_size") -> void:
+	target.set_meta(SIZE, [property, size, is_read])
+	target.add_theme_font_size_override(property, TextSize.text(size) if is_read else TextSize.caption(size))
+
+
+## Everything below keeps its normal size, because there is no room for more.
+static func keep_size(root: Node) -> void:
+	if root.has_meta(SIZE):
+		var kept: Array = root.get_meta(SIZE)
+		root.remove_meta(SIZE)
+		(root as Control).add_theme_font_size_override(kept[0], kept[1])
+	for child: Node in root.get_children():
+		keep_size(child)
+
+
+## After another size has been chosen.
+static func resize_texts(root: Node) -> void:
+	if root.has_meta(SIZE):
+		var kept: Array = root.get_meta(SIZE)
+		size_text(root as Control, kept[1], kept[2], kept[0])
+	if root is Control and (root as Control).theme != null:
+		size_theme((root as Control).theme)
+	for child: Node in root.get_children():
+		resize_texts(child)
+
+
+## The sizes of everything that has none of its own.
+static func size_theme(target: Theme) -> void:
+	target.default_font_size = TextSize.text(TEXT_SIZE)
+	target.set_font_size("font_size", "Button", TextSize.caption(BUTTON_SIZE))
+
+
 static func label(text: String, size: int = TEXT_SIZE, color: Color = GREEN) -> Label:
 	var out: Label = Label.new()
 	out.text = text
-	out.add_theme_font_size_override("font_size", size)
+	size_text(out, size)
 	out.add_theme_color_override("font_color", color)
 	return out
 
 
 static func wrapped(text: String, size: int = TEXT_SIZE, color: Color = GREEN) -> Label:
 	var out: Label = label(text, size, color)
+	size_text(out, size, true)
 	out.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	out.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	return out
@@ -117,7 +152,7 @@ static func button(text: String, action: Callable, tooltip: String = "") -> Butt
 ## Button that shows its key in the corner. The key belongs to an action of KeyMap, "menu" is always Esc.
 static func key_button(text: String, key: String, action: Callable, tooltip: String = "") -> Button:
 	var out: Button = button(text, action, tooltip)
-	out.add_theme_font_size_override("font_size", 18)
+	size_text(out, 18)
 	if key != "":
 		out.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		var mark: Label = label("", 17, Color(1.0, 0.86, 0.50, 0.75))
@@ -152,7 +187,7 @@ static func screen_button(text: String, action: Callable, color: Color = GREEN, 
 	out.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	out.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	out.add_theme_font_override("font", body_font())
-	out.add_theme_font_size_override("font_size", size)
+	size_text(out, size, true)
 	out.add_theme_color_override("font_color", color)
 	out.add_theme_color_override("font_hover_color", AMBER)
 	out.add_theme_color_override("font_disabled_color", GREEN_DIM.darkened(0.2))
@@ -197,6 +232,8 @@ static func center(control: Control, fixed: Vector2) -> void:
 	control.offset_right = fixed.x / 2.0
 	control.offset_top = -fixed.y / 2.0
 	control.offset_bottom = fixed.y / 2.0
+	control.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	control.grow_vertical = Control.GROW_DIRECTION_BOTH
 
 
 static func clear(node: Node) -> void:

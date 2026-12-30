@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.295.0
+
+- 2026-12-31 (5a046ca): feat(ui): offer three sizes of letters
+
 ## SemVer v0.294.0
 
-- 2026-12-31 (e81a5fa): feat(keys): let the player choose every key
+- 2026-12-31 (2e96f97): feat(keys): let the player choose every key
 
 ## SemVer v0.293.0
 

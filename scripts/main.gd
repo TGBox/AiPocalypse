@@ -12,6 +12,7 @@ func _ready() -> void:
 	WallSight.load_choice()
 	Lessons.load_choice()
 	KeyMap.load_choice()
+	TextSize.load_choice()
 	theme = UiKit.theme()
 	get_window().files_dropped.connect(_on_files_dropped)
 	show_title()

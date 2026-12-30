@@ -29,7 +29,7 @@ func _init() -> void:
 	content.add_child(UiKit.wrapped(Language.t("Wer weglaufen will, läuft über den Kartenrand. Wer liegen bleibt, wird durchsucht."), 21, UiKit.PAPER))
 	var footer: HBoxContainer = UiKit.row(12)
 	content.add_child(footer)
-	footer.add_child(UiKit.button(Language.t("Bedienung ändern"), func() -> void: get_parent().add_child(ComfortWindow.new())))
+	footer.add_child(UiKit.button(Language.t("Schrift, Tasten, Controller"), func() -> void: get_parent().add_child(ComfortWindow.new())))
 	var advice: Button = UiKit.button("", func() -> void: Lessons.choose(not Lessons.on))
 	var show: Callable = func() -> void: advice.text = Language.t("Ratschläge von Nummer drei: an") if Lessons.on else Language.t("Ratschläge von Nummer drei: aus")
 	advice.pressed.connect(show)

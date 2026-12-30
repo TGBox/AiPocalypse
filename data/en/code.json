@@ -1,6 +1,10 @@
 {
+  "Schrift": "Text size",
+  "Groß": "Large",
+  "Sehr groß": "Very large",
+  "So groß sind Gespräche, Hinweise und Meldungen.": "This is how large talks, hints and messages are.",
   "Bedienung": "Handling",
-  "Bedienung ändern": "Change the handling",
+  "Schrift, Tasten, Controller": "Text size, keys, controller",
   "Klick auf eine Taste und drück dann die neue. Esc und die Ziffern 1 bis 9 bleiben, wie sie sind.": "Click a key and then press the new one. Esc and the digits 1 to 9 stay as they are.",
   "Alle Tasten zurücksetzen": "Reset all keys",
   "Neue Taste für „%s“. Esc lässt alles beim Alten.": "New key for “%s”. Esc leaves everything as it was.",

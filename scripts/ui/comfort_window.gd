@@ -1,7 +1,7 @@
 class_name ComfortWindow
 extends GameWindow
 
-## How the game is handled: one line per action with its key. A click on the key waits for a new one.
+## How the game is handled: the size of the texts, and one line per action with its key. A click on the key waits for a new one.
 
 const HINT: String = "Klick auf eine Taste und drück dann die neue. Esc und die Ziffern 1 bis 9 bleiben, wie sie sind."
 
@@ -9,10 +9,12 @@ var _keys: Dictionary = {}
 var _waiting: String = ""
 var _note: Label = UiKit.wrapped("", 21, UiKit.AMBER)
 var _reset: Button = null
+var _sizes: Dictionary = {}
 
 
 func _init() -> void:
 	super(Language.t("Bedienung"), Vector2(1080, 660))
+	content.add_child(_size_row())
 	var columns: HBoxContainer = UiKit.row(24)
 	var monitor: VBoxContainer = add_monitor(content)
 	monitor.add_child(columns)
@@ -31,6 +33,31 @@ func _init() -> void:
 	_reset = UiKit.button(Language.t("Alle Tasten zurücksetzen"), _start_over)
 	footer.add_child(_reset)
 	_show(Language.t(HINT))
+
+
+func _size_row() -> Control:
+	var line: HBoxContainer = UiKit.row(10)
+	line.add_child(UiKit.label(Language.t("Schrift"), 22, UiKit.PAPER))
+	for id: String in TextSize.STEPS:
+		var button: Button = UiKit.button(Language.t(TextSize.STEPS[id]["name"]), choose_size.bind(id))
+		_sizes[id] = button
+		line.add_child(button)
+	line.add_child(UiKit.wrapped(Language.t("So groß sind Gespräche, Hinweise und Meldungen."), 21, UiKit.PAPER))
+	_light_size()
+	return line
+
+
+func choose_size(id: String) -> void:
+	TextSize.choose(id)
+	TextSize.save_choice()
+	_light_size()
+	if is_inside_tree():
+		UiKit.resize_texts(get_tree().root)
+
+
+func _light_size() -> void:
+	for id: String in _sizes:
+		UiKit.light_up(_sizes[id], id == TextSize.step)
 
 
 func _line(action: String) -> Control:

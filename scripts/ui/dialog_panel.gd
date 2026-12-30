@@ -38,7 +38,7 @@ func _init() -> void:
 	_name = UiKit.headline("", 26)
 	words.add_child(_name)
 	_text.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_text.add_theme_font_size_override("normal_font_size", 25)
+	UiKit.size_text(_text, 25, true, &"normal_font_size")
 	_text.add_theme_color_override("default_color", Color(0.74, 1.0, 0.76))
 	words.add_child(_text)
 	var answers: PanelContainer = UiKit.panel(UiKit.screen_box(14))

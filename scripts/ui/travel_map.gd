@@ -54,9 +54,10 @@ func _init(state: GameState, plan_name: String, start: Vector2) -> void:
 	side.add_child(column)
 	column.add_child(UiKit.headline(str(_plan["title"]), 32))
 	_info = UiKit.wrapped("", 22)
-	_info.custom_minimum_size.y = INFO_HEIGHT
-	_info.clip_text = true
-	column.add_child(_info)
+	var words: ScrollContainer = UiKit.scroll(_info)
+	words.custom_minimum_size.y = INFO_HEIGHT
+	words.size_flags_vertical = Control.SIZE_FILL
+	column.add_child(words)
 	column.add_child(UiKit.scroll(_list))
 	refresh_places()
 
