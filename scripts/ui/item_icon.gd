@@ -64,11 +64,11 @@ func _draw() -> void:
 
 static func model(s: StageModel, kind: String) -> void:
 	match kind:
-		"fist", "hand", "ear", "tooth", "dentures", "ivory", "dough", "brain", "sausage", "food", "bread", "bottle", "cup": _provisions(s, kind)
+		"fist", "hand", "ear", "tooth", "dentures", "ivory", "bust", "dough", "brain", "sausage", "food", "bread", "bottle", "cup": _provisions(s, kind)
 		"broom", "press", "cleaver", "sword", "prod", "pole", "umbrella", "sabre", "scythe", "scalpel", "paddle": _hand_weapon(s, kind)
 		"pistol", "rifle", "nailgun", "shotgun", "blower", "ammo": _firearm(s, kind)
 		"vest", "harness", "coat", "hat": _clothes(s, kind)
-		"receipt", "paper", "badge", "seal", "book", "rose", "plaster", "stamp": _document(s, kind)
+		"receipt", "paper", "badge", "seal", "book", "rose", "plaster", "stamp", "placard": _document(s, kind)
 		_: _tool(s, kind)
 
 
@@ -137,6 +137,23 @@ static func _provisions(s: StageModel, kind: String) -> void:
 			s.fresh()
 			for i: int in 3:
 				s.rod(8 + i * 6, -10 + i % 2 * 2, 11 + i * 6, 2, 8.6, 0.5, IVORY.darkened(0.5), Finish.HAIR)
+		"bust": # A goddess who has lost her position.
+			var bronze: Color = Color(0.36, 0.50, 0.42)
+			s.rod(0, 20, 0, 8, 0, 8, bronze, Finish.METAL, 7)
+			s.melt(2.0)
+			s.ball(0, -4, 1, Vector3(12, 15, 12), bronze, Finish.METAL)
+			s.rod(0, -4, 0, 1, 13, 1.6, bronze, Finish.METAL, 2.4)
+			s.fresh()
+			for i: int in 9:
+				var a: float = -1.5 + i * 0.375
+				s.ball(sin(a) * 13, -8 - cos(a) * 9, 0, Vector3(4, 4, 5), bronze.darkened(0.15), Finish.METAL)
+			s.ball(0, -10, -11, Vector3(7, 7, 6), bronze.darkened(0.15), Finish.METAL)
+			for side: float in [-1.0, 1.0]:
+				s.ball(4.6 * side, -4, 11, Vector3(2.4, 1.3, 1.4), bronze.lightened(0.25), Finish.METAL)
+				s.rod(2.0 * side, -8, 7.4 * side, -8 - side, 11, 0.8, bronze.darkened(0.3), Finish.METAL)
+			s.rod(-3, 6, 3, 5, 11, 0.9, bronze.darkened(0.35), Finish.METAL)
+			s.rod(-6, -14, 8, 2, 11.4, 0.4, FigureModel.BLACK, Finish.METAL)
+			s.ball(0, 21, 0, Vector3(8, 2, 8), FigureModel.BRASS, Finish.ROCK)
 		"dough":
 			s.drum(0, -4, 0, 17, 25, Color(0.66, 0.80, 0.80), Finish.GLASS, 3)
 			s.ball(-7, -8, 3, Vector3(11, 9, 11), Color(0.90, 0.81, 0.63), Finish.SKIN)
@@ -476,6 +493,14 @@ static func _document(s: StageModel, kind: String) -> void:
 			else:
 				for i: int in 6:
 					s.slab(-8 + i * 3.4, 20.6 - i * 0.3, 0, Vector3(1.6, 1.6, 1), PAPER, Finish.CLOTH, 0.2, Vector3(0, 0, PI / 4.0))
+		"placard":
+			s.hoop(0, -17, 0, 4, 0.8, FigureModel.STEEL)
+			s.slab(0, 3, 0, Vector3(27, 15, 1.6), Color(0.72, 0.55, 0.34), Finish.WOOD, 1.2)
+			s.slab(0, 3, 1.4, Vector3(24, 12, 0.6), Color(0.93, 0.90, 0.80), Finish.PLASTER, 0.6)
+			for i: int in 5:
+				s.rod(-18 + i * 9, -1, -13 + i * 9, -1, 2.4, 1.0, Color(0.25, 0.22, 0.20), Finish.CLOTH)
+			for i: int in 3:
+				s.rod(-12 + i * 10, 8, -5 + i * 10, 8, 2.4, 1.9, Color(0.72, 0.12, 0.10), Finish.CLOTH)
 		"badge":
 			s.rod(-8, -14, -16, -26, -2, 1.2, Color(0.20, 0.36, 0.56), Finish.CLOTH)
 			s.rod(8, -14, 16, -26, -2, 1.2, Color(0.20, 0.36, 0.56), Finish.CLOTH)

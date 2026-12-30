@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.280.0
+
+- 2026-12-30 (f6f2dd6): feat(ui): model FRIEDA, a pair of scales with the manners of an aunt
+
 ## SemVer v0.279.1
 
-- 2026-12-30 (5eb3c76): fix(world): let things a greeting announces appear right away
+- 2026-12-30 (4d50639): fix(world): let things a greeting announces appear right away
 
 ## SemVer v0.279.0
 

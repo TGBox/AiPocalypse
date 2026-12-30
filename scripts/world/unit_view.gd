@@ -8,7 +8,7 @@ const PERSON_TILE: Array[Vector2i] = [Vector2i(120, 108), Vector2i(60, 82)]
 const CREATURE_TILE: Array[Vector2i] = [Vector2i(136, 124), Vector2i(68, 98)]
 ## For creatures that do not fit into the usual picture.
 const LARGE_TILE: Array[Vector2i] = [Vector2i(220, 190), Vector2i(110, 150)]
-const LARGE: Array[String] = ["catfish", "builder"]
+const LARGE: Array[String] = ["catfish", "builder", "scales"]
 ## Directions are rounded to this, otherwise there would be too many pictures.
 const YAW_STEP: float = PI / 12.0
 const WALK_FRAMES: int = 8
@@ -22,7 +22,7 @@ const HEIGHTS: Dictionary = {
 	"sparrow": 78.0, "sweeper": 48.0, "walker": 46.0, "vacuum": 16.0, "pigeon": 22.0, "dog": 26.0, "boar": 32.0, "mower": 22.0,
 	"diver": 52.0, "nymph": 54.0, "mortar": 42.0, "android": 50.0, "webbi": 50.0, "penguin": 29.0, "croc": 20.0, "silverfish": 18.0,
 	"olm": 20.0, "brain": 42.0, "dough": 30.0,
-	"merged": 52.0, "catfish": 24.0, "organ": 16.0, "builder": 88.0,
+	"merged": 52.0, "catfish": 24.0, "organ": 16.0, "builder": 88.0, "scales": 58.0,
 }
 
 var unit: Unit = null
@@ -236,7 +236,7 @@ func _draw_all() -> void:
 
 ## Soft, with a hard core below the feet. It reaches away from the evening sun like the shadows of the houses.
 func _draw_shadow(what: String) -> void:
-	var wide: float = {"sparrow": 26.0, "walker": 19.0, "desk": 18.0, "boar": 15.0, "croc": 16.0, "olm": 16.0, "dough": 14.0, "mortar": 15.0, "pigeon": 6.0, "penguin": 7.0, "dog": 9.0, "merged": 15.0, "organ": 7.0, "builder": 22.0}.get(what, 10.0)
+	var wide: float = {"sparrow": 26.0, "walker": 19.0, "desk": 18.0, "boar": 15.0, "croc": 16.0, "olm": 16.0, "dough": 14.0, "mortar": 15.0, "pigeon": 6.0, "penguin": 7.0, "dog": 9.0, "merged": 15.0, "organ": 7.0, "builder": 22.0, "scales": 15.0}.get(what, 10.0)
 	wide *= float(unit.look.get("size", 1.0))
 	for ring: Array in [[1.35, 0.16], [1.0, 0.22], [0.65, 0.22]]:
 		draw_set_transform(Vector2(wide * 0.16, 0.5), 0.0, Vector2(1.0, 0.5))
