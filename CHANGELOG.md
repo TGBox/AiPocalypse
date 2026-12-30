@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.291.1
+
+- 2026-12-31 (a531cee): fix(balance): let enemies learn only half as fast on the hard setting
+
 ## SemVer v0.291.0
 
-- 2026-12-31 (8576462): feat(feedback): pack game, picture and note into one file for testers
+- 2026-12-31 (50bd5e1): feat(feedback): pack game, picture and note into one file for testers
 
 ## SemVer v0.290.4
 

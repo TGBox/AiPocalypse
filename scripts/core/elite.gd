@@ -35,6 +35,7 @@ static func season(state: GameState, unit: Unit) -> void:
 	var how: Dictionary = data()["season"]
 	var party: Array = how["party"]
 	var steps: float = clampi(state.level() - int(how["from"]), 0, int(how["most"])) * factor * float(party[mini(state.companions.size(), party.size() - 1)])
+	steps *= float(Rules.DIFFICULTIES[state.difficulty].get("season", 1.0)) # They are tough enough there as it is.
 	unit.max_hp = roundi(unit.max_hp * (1.0 + float(how["life"]) * steps))
 	unit.hp = unit.max_hp
 	unit.guns += roundi(float(how["skill"]) * steps)
