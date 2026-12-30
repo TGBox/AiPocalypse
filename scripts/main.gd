@@ -47,10 +47,19 @@ func show_editor() -> void:
 		var state: GameState = GameState.create(choice)
 		state.cell = HexMap.to_cell(Content.map(GameState.START_MAP)["entries"]["start"])
 		GameManager.start(state)
-		var intro: SlideShow = SlideShow.new(Content.texts()["intro"])
+		var intro: SlideShow = SlideShow.new(_opening(state))
 		intro.finished.connect(play)
 		_switch(intro))
 	_switch(editor)
+
+
+## A descendant hears first what became of the family.
+func _opening(state: GameState) -> Array:
+	if state.ancestor.is_empty():
+		return Content.texts()["intro"]
+	HeirScenes.ancestor = state.ancestor["look"]
+	return (Ancestry.words()["intro"] as Array).map(func(slide: Dictionary) -> Dictionary:
+		return {"art": slide["art"], "text": str(slide["text"]).replace("{ahn}", str(state.ancestor["name"]))})
 
 
 func load_slot(slot: int) -> void:

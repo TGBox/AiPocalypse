@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.284.0
+
+- 2026-12-30 (baffcf7): feat(ui): start a new game as a descendant of an earlier hero
+
 ## SemVer v0.283.0
 
-- 2026-12-30 (45722c7): feat(heritage): remember heroes, their graves and what runs in the family
+- 2026-12-30 (f1c23f7): feat(heritage): remember heroes, their graves and what runs in the family
 
 ## SemVer v0.282.0
 
