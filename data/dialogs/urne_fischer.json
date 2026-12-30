@@ -1,0 +1,61 @@
+{
+  "_start": [{"if": ["urne_fischer"], "to": "leer"}, {"if": [], "to": "start"}],
+  "start": {
+    "text": "Am Steg steht ein Eimer mit der Aufschrift „Wahllokal“. Darin schwimmt die Urne. Daran hängt eine Leine ins Wasser. Unten im Fluss stehen ungefähr zweihundert Wähler in einer Reihe, mit Steinen an den Füßen, und einer hat den Arm noch oben.",
+    "options": [
+      {"text": "Mitnehmen, so wie sie ist.", "to": "ehrlich"},
+      {"text": "Den mit dem erhobenen Arm drannehmen.", "to": "arm", "if": ["!arm_unten"]},
+      {"text": "Etwas umfüllen.", "to": "mogeln"},
+      {"text": "Noch stehen lassen."}
+    ]
+  },
+  "ehrlich": {
+    "text": "Du ziehst die Leine ein. Die Zettel sind nass, aber lesbar. Meistens steht darauf: „Höher bitte.“ Auf einem steht: „Der hinter mir drängelt.“",
+    "do": ["flag:urne_fischer", "add:urnen:1", "add:stimme_tote:1", "karma:1", "xp:90"],
+    "options": [{"text": "Alles der Reihe nach."}]
+  },
+  "mogeln": {
+    "text": "Nasse Zettel kleben gut. Man kann zwei Stimmen zu einer machen, oder eine zu zweien. Der Mann mit dem erhobenen Arm sieht dich an. Er kann nichts dafür, er sieht jeden an.",
+    "options": [
+      {
+        "text": "Für die Zunft nachhelfen.",
+        "do": ["flag:urne_fischer", "add:urnen:1", "add:stimme_zunft:1", "karma:-2", "xp:60"],
+        "to": "voll"
+      },
+      {
+        "text": "Für die Steckerzieher nachhelfen.",
+        "do": ["flag:urne_fischer", "add:urnen:1", "add:stimme_stecker:1", "karma:-2", "xp:60"],
+        "to": "voll"
+      },
+      {
+        "text": "Für den Freistaat nachhelfen.",
+        "do": ["flag:urne_fischer", "add:urnen:1", "add:stimme_freistaat:1", "karma:-2", "xp:60"],
+        "to": "voll"
+      },
+      {
+        "text": "Für die Belegschaft nachhelfen.",
+        "do": ["flag:urne_fischer", "add:urnen:1", "add:stimme_belegschaft:1", "karma:-2", "xp:60"],
+        "to": "voll"
+      },
+      {
+        "text": "Für mich nachhelfen.",
+        "do": ["flag:urne_fischer", "add:urnen:1", "add:stimme_ich:1", "karma:-2", "xp:60"],
+        "to": "voll"
+      },
+      {"text": "Doch nicht.", "to": "start"}
+    ]
+  },
+  "voll": {
+    "text": "Du schüttest um, was umzuschütten ist. Etwas bleibt an den Fingern. Es ist ein Wechselwähler.",
+    "options": [{"text": "Hände abwischen."}]
+  },
+  "leer": {
+    "text": "Hier stand die Urne. Der Kranz im Staub ist noch da, und eine Schlange von Wählern, die niemandem sagt, dass sie zu spät sind.",
+    "options": [{"text": "Weitergehen."}]
+  },
+  "arm": {
+    "text": "Du sagst: „Ja, bitte?“ Eine Blase steigt auf und platzt. Es klingt wie: „Toilette?“\n\nDu ziehst ihn herauf und setzt ihn auf den Steg. Er wirkt erleichtert. In seiner Faust ist eine Münze von 2071. Es war sein Trinkgeld für den Fährmann, und er wollte die ganze Zeit nur zahlen.",
+    "do": ["karma:2", "xp:70", "item:pfandbon:15", "flag:arm_unten"],
+    "options": [{"text": "Und jetzt die Urne.", "if": ["!urne_fischer"], "to": "start"}]
+  }
+}

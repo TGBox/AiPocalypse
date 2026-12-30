@@ -248,6 +248,66 @@
       "text": "Die Zunft hat Schachtel nachts über die Donau gebracht, ohne Stempel, mit einer Laterne und einem sehr langen Lied. Es war die einzige Fahrt, für die sie selbst bezahlt hätte."
     },
     {
+      "if": ["ulm_zunft"],
+      "art": "river",
+      "text": "Die Zunft regierte Ulm vom Wasser aus. Man musste zu jeder Sitzung hinausrudern. Der Stadtrat hatte achtzehn Mitglieder und elf Schwimmwesten, das hat die Beschlüsse beschleunigt."
+    },
+    {
+      "if": ["ulm_stecker"],
+      "art": "plug",
+      "text": "Die Steckerzieher machten es dunkel. Ulm wurde die ruhigste Stadt der Welt. Geburten gab es überraschend viele, und niemand konnte sagen, wem sie ähnlich sahen."
+    },
+    {
+      "if": ["ulm_freistaat"],
+      "art": "office",
+      "text": "Ulm wurde der Vorgarten des Freistaats. Es gab Geranien, eine Hymne und einen Zaun. Im Sommer kam der Staat zum Gießen. Er hatte es im Kreuz, also halfen ihm alle."
+    },
+    {
+      "if": ["ulm_belegschaft"],
+      "art": "office",
+      "text": "Die Belegschaft führte in Ulm den Feierabend ein. Um vier Uhr fiel alles hin und blieb liegen. In den Akten gilt es bis heute als die friedlichste Massenpanik der Geschichte."
+    },
+    {
+      "if": ["ulm_alle"],
+      "art": "fort",
+      "text": "Vier Leute regierten Ulm auf einem Stuhl. Er kippte oft. Jedes Mal fielen sie auf dieselbe Seite, und das nannten sie Politik.\nDen Balkon hat man nie repariert. Wer schwört, springt jetzt ins Heu. Es kommen nur noch Leute, die es ernst meinen."
+    },
+    {
+      "if": ["ulm_tote"],
+      "art": "ledger",
+      "text": "Die Toten regierten Ulm mit absoluter Mehrheit. Sie erließen kein einziges Gesetz und brachen keins. Einmal im Jahr stellte man ihnen Klappstühle hin und fragte, ob es so recht sei. Es hat nie jemand etwas gesagt."
+    },
+    {
+      "if": ["ulm_konrad"],
+      "art": "ledger",
+      "text": "Bruder Konrad regierte elf Jahre lang aus der Urne. Er war beliebt. Als ihn eine Katze umwarf, fiel er nach links, und seitdem hat Ulm ein Schwimmbad."
+    },
+    {
+      "if": ["ulm_ich"],
+      "art": "hero",
+      "text": "{name} schwor auf dem Weinhof, und niemand widersprach, denn die Einwände lagen noch dort. Man nannte es eine Alleinregierung. Es war vor allem sehr allein."
+    },
+    {
+      "if": ["ulm_keiner"],
+      "art": "fort",
+      "text": "Niemand regierte Ulm. Man wartete eine Weile, ob das schlimm würde. Dann machte einer das Licht an, ein anderer den Müll, und wenn etwas entschieden werden musste, fragte man die Taube."
+    },
+    {
+      "if": ["tot_keiner"],
+      "art": "fort",
+      "text": "In Ulm galt weiterhin niemand als tot. Der Friedhof stand leer, die Häuser waren voll. Bei Tisch wurde wenig gesprochen, aber das war in Schwaben auch vorher so."
+    },
+    {
+      "if": ["tot_ich"],
+      "art": "ledger",
+      "text": "Jeden Morgen kamen Leute zu {name} und nannten Namen. Man schrieb sie auf und sagte: „Mal sehen.“ Die Schlange wurde nie kürzer. Manchmal standen zwei darin und meinten einander."
+    },
+    {
+      "if": ["tot_selbst"],
+      "art": "river",
+      "text": "Der Abholdienst kam nur noch auf Anruf. Meistens rief niemand an. Liesl fuhr trotzdem jeden Sonntag eine Runde, mit Frau Hämmerle auf dem Beifahrersitz."
+    },
+    {
       "if": ["name_selbst", "!praktikum_tot"],
       "art": "hero",
       "text": "Maja wurde ein Jahr später zur Vertretung der Direktion gewählt. Ihr Grabstein steht noch immer im Hof, mit Namen und ohne Datum. Sie frühstückt gern daran."

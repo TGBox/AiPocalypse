@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.276.0
+
+- 2026-12-30 (27dc49d): feat(ulm): add the fight over the town after SPATZ, with a vote of the dead
+
 ## SemVer v0.275.0
 
-- 2026-12-30 (0d6576b): feat(ulm): draw the oath, the ballot urns and the depot
+- 2026-12-30 (c7a1f62): feat(ulm): draw the oath, the ballot urns and the depot
 
 ## SemVer v0.274.0
 

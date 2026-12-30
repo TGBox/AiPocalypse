@@ -1,0 +1,183 @@
+{
+  "_start": [
+    {"if": ["ulm_neu"], "to": "danach"},
+    {"if": ["wahl_da", "num:urnen:4", "band_geloest"], "to": "start"},
+    {"if": ["wahl_da"], "to": "warten"},
+    {"if": [], "to": "still"}
+  ],
+  "still": {
+    "text": "Eine Bronzeglocke, daumendick mit Taubendreck. Darauf steht: „Reichen und Armen.“ Der Rest ist unter den Tauben.",
+    "options": [{"text": "In Ruhe lassen."}]
+  },
+  "warten": {
+    "text": "Wer jetzt läutet, muss etwas zum Auszählen haben und jemanden, der dabei nicht abgeholt wird. Es fehlen noch Urnen, oder der Abholdienst hört noch auf das Gerät im Örlinger Tal.",
+    "options": [{"text": "Noch nicht."}]
+  },
+  "start": {
+    "text": "Du stellst die vier Urnen auf die Brüstung des Balkons. Unten steht ganz Ulm: etwa zweihundertvierzig Lebende und, auf Klappstühlen, die Wähler. Es ist kein Montag, aber niemand merkt es.\n\nDie vier Bewerber kämmen sich. Der Ausrufer reicht dir das Buch. „Du hast gezählt“, flüstert er. „Also sag du es. Hinterher will es ja doch keiner gewesen sein.“",
+    "options": [
+      {
+        "text": "Es hat die Zunft gewonnen.",
+        "if": ["num:stimme_zunft:2"],
+        "sure": "Dann gehört Ulm der Zunft. Der Freistaat wird das nicht hinnehmen.",
+        "to": "zunft"
+      },
+      {
+        "text": "Es haben die Steckerzieher gewonnen.",
+        "if": ["num:stimme_stecker:2"],
+        "sure": "Dann gehört Ulm den Steckerziehern. Die Belegschaft wird das nicht hinnehmen.",
+        "to": "stecker"
+      },
+      {
+        "text": "Es hat der Freistaat gewonnen.",
+        "if": ["num:stimme_freistaat:2"],
+        "sure": "Dann gehört Ulm zum Freistaat. Die Zunft wird das nicht hinnehmen.",
+        "to": "freistaat"
+      },
+      {
+        "text": "Es hat die Belegschaft gewonnen.",
+        "if": ["num:stimme_belegschaft:2"],
+        "sure": "Dann gehört Ulm der Belegschaft. Die Steckerzieher werden das nicht hinnehmen.",
+        "to": "belegschaft"
+      },
+      {
+        "text": "Alle vier. Ein Stuhl, vier Beine.",
+        "if": ["ja_zunft", "ja_stecker", "ja_freistaat", "ja_belegschaft"],
+        "to": "alle"
+      },
+      {"text": "Die Toten haben gewonnen. Sie wollen ihre Ruhe.", "if": ["num:stimme_tote:2"], "to": "tote"},
+      {"text": "Es hat Bruder Konrad gewonnen.", "if": ["konrad_dabei"], "to": "konrad"},
+      {
+        "text": "Ich habe gewonnen.",
+        "sure": "Dann gehört Ulm dir. Alle vier Bewerber sind bewaffnet und haben sich gerade gekämmt.",
+        "to": "ich"
+      },
+      {
+        "text": "Es war keiner. Geht nach Hause.",
+        "sure": "Dann gehört Ulm niemandem. Das hatten wir schon einmal, sieben Jahre lang.",
+        "to": "keiner"
+      },
+      {"text": "Noch einmal nachzählen."}
+    ]
+  },
+  "zunft": {
+    "text": "Butz schwört auf einen Karpfen. „Reichen und Armen ein gemeiner Mann“, sagt er, „und allen anderen ein Platz am Fenster.“ Der Karpfen zappelt. Unten lädt jemand durch. Es ist der Staat, er ist vom Koffer aufgestanden.",
+    "do": [
+      "flag:ulm_neu",
+      "quest:nachfolge:done",
+      "xp:600",
+      "flag:schwur_da",
+      "flag:ulm_zunft",
+      "rep:zunft:30",
+      "rep:freistaat:-30"
+    ],
+    "options": [{"text": "Alle Mann an Deck!", "do": ["wave:gegen_zunft"]}]
+  },
+  "stecker": {
+    "text": "Schwester Finster schwört, zum Glockenstuhl gewandt. Dann bläst sie die Kerze aus, und zweihundert Leute sagen gleichzeitig „Au“. Aus der Dunkelheit kommt Licht. Es sind Helmlampen, und sie kommen schnell näher.",
+    "do": [
+      "flag:ulm_neu",
+      "quest:nachfolge:done",
+      "xp:600",
+      "flag:schwur_da",
+      "flag:ulm_stecker",
+      "rep:stecker:30",
+      "rep:belegschaft:-30"
+    ],
+    "options": [{"text": "Licht aus!", "do": ["wave:gegen_stecker"]}]
+  },
+  "freistaat": {
+    "text": "Loibl schwört in Tracht. Der Staat hält ihr den Koffer als Rednerpult. „Hiermit wird Ulm zum schönsten Vorgarten Bayerns“, sagt sie. Aus dem Fischerviertel antwortet ein Nebelhorn. Es klingt beleidigt.",
+    "do": [
+      "flag:ulm_neu",
+      "quest:nachfolge:done",
+      "xp:600",
+      "flag:schwur_da",
+      "flag:ulm_freistaat",
+      "rep:freistaat:30",
+      "rep:zunft:-30"
+    ],
+    "options": [{"text": "Gott mit dir, du Vorgarten.", "do": ["wave:gegen_freistaat"]}]
+  },
+  "belegschaft": {
+    "text": "Kächele schwört, und zwar in Schichten. Um vier legt sie das Buch weg, mitten im Satz, und geht. Der Jubel ist groß und endet pünktlich. Dann kommen Mönche die Gasse herauf, mit Zangen.",
+    "do": [
+      "flag:ulm_neu",
+      "quest:nachfolge:done",
+      "xp:600",
+      "flag:schwur_da",
+      "flag:ulm_belegschaft",
+      "rep:belegschaft:30",
+      "rep:stecker:-30"
+    ],
+    "options": [{"text": "Überstunden!", "do": ["wave:gegen_belegschaft"]}]
+  },
+  "alle": {
+    "text": "Sie passen nicht auf den Balkon. Sie passen nicht auf den Stuhl. Also schwören sie hintereinander, jeder ein Viertel: Butz sagt „Reichen“, Finster „und Armen“, Loibl „ein gemeiner“, Kächele „Mann, ist das hoch“. Dann bricht der Balkon ab.\n\nAlle vier liegen unten im Heu und lachen. Es liegt seit 2071 dort, für genau diesen Fall. Zum ersten Mal seit siebenundsiebzig Jahren hat Ulm eine Regierung und einen Gips.",
+    "do": [
+      "flag:ulm_neu",
+      "quest:nachfolge:done",
+      "xp:600",
+      "flag:schwur_da",
+      "flag:ulm_alle",
+      "karma:8",
+      "rep:zunft:15",
+      "rep:stecker:15",
+      "rep:freistaat:15",
+      "rep:belegschaft:15",
+      "xp:250"
+    ],
+    "options": [{"text": "Es lebe das Heu."}]
+  },
+  "tote": {
+    "text": "Du liest vor, was auf den Zetteln steht. „Bitte leiser.“ „Höher.“ „Entschuldigung.“ „Ruhe.“ Nach dem vierzigsten nimmt der Steuermann die Mütze ab. Nach dem hundertsten setzen sich die vier Bewerber zu den Wählern auf die Klappstühle. Man hört die Donau.\n\nSeitdem regieren die Toten. Sie haben noch keinen einzigen Fehler gemacht.",
+    "do": [
+      "flag:ulm_neu",
+      "quest:nachfolge:done",
+      "xp:600",
+      "flag:schwur_da",
+      "flag:ulm_tote",
+      "karma:5",
+      "xp:200"
+    ],
+    "options": [{"text": "Einstimmig."}]
+  },
+  "konrad": {
+    "text": "Du hältst Bruder Konrad in die Höhe. Es ist kurz still. „Wer?“, fragt jemand. „Der Konrad“, sagt ein anderer, „der war immer anständig.“ Die vier Bewerber sehen sich an. Gegen jeden von ihnen gibt es etwas einzuwenden, gegen Konrad nichts.\n\nEr bekommt die Amtskette. Sie passt genau um den Deckel. Entscheidungen trifft er durch Umfallen: links ja, rechts nein.",
+    "do": [
+      "flag:ulm_neu",
+      "quest:nachfolge:done",
+      "xp:600",
+      "flag:schwur_da",
+      "flag:ulm_konrad",
+      "karma:2",
+      "xp:250"
+    ],
+    "options": [{"text": "Er schweigt sich gut ein."}]
+  },
+  "ich": {
+    "text": "„Ich schwöre“, sagst du, und weiter kommst du nicht. Unten hören vier Leute auf, sich zu kämmen. „Zum ersten Mal“, sagt Loibl, „sind wir uns einig.“ Butz hat eine Harpune im Hosenbein. Er war den ganzen Tag schon so gelaufen.",
+    "do": [
+      "flag:ulm_neu",
+      "quest:nachfolge:done",
+      "xp:600",
+      "flag:schwur_da",
+      "flag:ulm_ich",
+      "karma:-6",
+      "rep:zunft:-15",
+      "rep:stecker:-15",
+      "rep:freistaat:-15",
+      "rep:belegschaft:-15"
+    ],
+    "options": [{"text": "Dann wird jetzt ausgezählt.", "do": ["fight:schwur"], "sure": ""}]
+  },
+  "keiner": {
+    "text": "Es bleibt lange still. Dann geht einer. Dann noch einer. Die vier Bewerber stehen allein auf dem Platz und merken, dass sie Hunger haben. Loibl hat Brot. Kächele hat ein Messer. Butz hat den Karpfen, Finster hat eine Kerze, aber sie sagt nicht, woher.\n\nAm Abend sitzen sie immer noch da. Regiert hat an diesem Tag niemand, und es ist nichts passiert. Das hat alle sehr nachdenklich gemacht.",
+    "do": ["flag:ulm_neu", "quest:nachfolge:done", "xp:600", "flag:schwur_da", "flag:ulm_keiner", "karma:1"],
+    "options": [{"text": "Guten Appetit."}]
+  },
+  "danach": {
+    "text": "Die Glocke schwingt noch ein wenig nach. Die Tauben haben den Eid bereits übernommen.",
+    "options": [{"text": "Weitergehen."}]
+  }
+}

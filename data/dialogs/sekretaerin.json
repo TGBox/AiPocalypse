@@ -1,0 +1,66 @@
+{
+  "_start": [
+    {"if": ["ulm_neu"], "to": "danach"},
+    {"if": ["!nachfolge_da"], "to": "zu"},
+    {"if": ["ja_freistaat"], "to": "ja"},
+    {"if": [], "to": "start"}
+  ],
+  "zu": {
+    "text": "„Erst den Ausrufer fragen“, heißt es. „Der steht da drüben und schreit. Man kann ihn nicht verfehlen, man hat es versucht.“",
+    "options": [{"text": "Gut."}]
+  },
+  "start": {
+    "text": "„Der Freistaat ist bereit, Ulm aufzunehmen“, sagt Loibl. „Als Vorgarten.“ Hinter ihr sitzt ein Zöllner auf einem Koffer. „Das ist der Staat“, erklärt sie. „Wir haben ihn mitgebracht, damit ihm nichts passiert.“",
+    "options": [
+      {"text": "Und was fehlt dir wirklich?", "to": "wunsch"},
+      {"text": "Und wenn die anderen gewinnen?", "to": "andere"},
+      {"text": "Ich überlege es mir."}
+    ]
+  },
+  "wunsch": {
+    "text": "Sie zieht die Mundwinkel hoch wie eine Fahne. Dann lässt sie sie fallen. „Es sind noch zweiundsechzig. Jede Woche singen wir die Hymne, und jede Woche ist sie leiser. Letzten Sonntag war ich die Einzige bei der zweiten Stimme. Die erste fehlte auch.“",
+    "options": [
+      {"text": "Dann singen wir jetzt. Alle.", "skill": "speech", "min": 50, "to": "danke"},
+      {"text": "Elf Särge auf der Burg singen den Bass mit. Ich frage sie.", "to": "chor"},
+      {
+        "text": "Ein Grammophon bauen. Dann singt der Chor von 2070.",
+        "needs": {"schrott": 4, "akku": 2},
+        "to": "grammo"
+      },
+      {"text": "Mal sehen."}
+    ]
+  },
+  "ja": {
+    "text": "Loibl summt. Der Staat auf dem Koffer summt mit.",
+    "options": [{"text": "Bis zum Schwören."}]
+  },
+  "danke": {
+    "text": "Ihr singt. Niemand kennt den Text, also singt ihr über Suppe. In der dritten Strophe machen die Zunftleute mit, in der vierten jemand aus einem Fenster, der seit Jahren als tot gilt. Loibl steht stramm und heult. „So laut war es zuletzt 2093“, sagt sie. „Da hat uns jemand angegriffen.“",
+    "do": ["flag:ja_freistaat", "rep:freistaat:8", "xp:120", "karma:2"],
+    "options": [{"text": "Abgemacht."}]
+  },
+  "danach": {
+    "text": "„Wir bleiben beobachtend“, sagt Loibl. Sie hat ein Fernglas. Es zeigt auf die Bäckerei.",
+    "alt": [
+      {
+        "if": ["ulm_freistaat"],
+        "text": "„Willkommen im Vorgarten!“, ruft Loibl. In jedem Fenster steht ein Geranientopf. In manchen wächst etwas anderes, aber es grüßt."
+      }
+    ],
+    "options": [{"text": "Alles Gute."}]
+  },
+  "chor": {
+    "text": "Sie prüft, ob du sie verhöhnst. Du verhöhnst sie. Aber dann sagt der Staat auf dem Koffer: „Bass hat uns immer gefehlt.“ Loibl setzt sich zu ihm. „Dann machen wir das eben so“, sagt sie. „Die einen singen, die anderen schweigen, und zusammen ist es eine Hymne.“",
+    "do": ["flag:ja_freistaat", "rep:freistaat:5", "xp:90"],
+    "options": [{"text": "Zweistimmig."}]
+  },
+  "grammo": {
+    "text": "Das Ding kratzt, dann singt ein Chor aus dreihundert Kehlen, die alle nicht mehr da sind. Der Staat steht vom Koffer auf. Als die Platte hängt, merkt es keiner. Sie singen „Gott mit di, Gott mit di, Gott mit di“, bis es dunkel wird.",
+    "do": ["flag:ja_freistaat", "rep:freistaat:8", "xp:130"],
+    "options": [{"text": "Ich lasse es laufen."}]
+  },
+  "andere": {
+    "text": "„Dann erkennen wir das Ergebnis nicht an“, sagt Loibl. „Wir erkennen auch die Donau nicht an und den Dienstag. Man muss Prinzipien haben, sonst ist man nur ein Mann auf einem Koffer.“ Der Staat sieht zu Boden.",
+    "options": [{"text": "Und was fehlt dir wirklich?", "to": "wunsch"}, {"text": "Ich überlege es mir."}]
+  }
+}

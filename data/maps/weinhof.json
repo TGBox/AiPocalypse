@@ -1,0 +1,140 @@
+{
+  "name": "Weinhof, Schwörhaus",
+  "floor": "cobble",
+  "tint": "#c8a87c",
+  "music": "stadt",
+  "live": true,
+  "place": "weinhof",
+  "sky": true,
+  "floors": [{"rect": [13, 2, 20, 12], "kind": "wood"}],
+  "entries": {"city": [23, 33]},
+  "exits": [{"rect": [20, 37, 7, 1], "to": "city"}, {"rect": [45, 14, 1, 8], "to": "city"}],
+  "waves": {
+    "gegen_zunft": {"at": [23, 34], "units": ["zoellner", "zoellnerin", "zoellner"]},
+    "gegen_stecker": {"at": [23, 34], "units": ["werkschutz", "werkschutz", "werkschutz"]},
+    "gegen_freistaat": {"at": [23, 34], "units": ["zunftwache", "zunftwache", "zunftwache"]},
+    "gegen_belegschaft": {"at": [23, 34], "units": ["steckerwache", "steckerwache", "steckerwache"]}
+  },
+  "arrivals": [
+    {
+      "id": "weinhof_da",
+      "do": [
+        "flag:weinhof_da",
+        "say:Der Weinhof ist voll. Vier Gruppen stehen in vier Ecken und schreien die Mitte an. In der Mitte steht niemand, aber er bekommt viel ab."
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "id": "tuer_schwur",
+      "at": [22, 14],
+      "prop": "door",
+      "name": "Schwörhaus",
+      "text": "Seit 1397 hat hier der Oberbürgermeister jedes Jahr geschworen, „Reichen und Armen ein gemeiner Mann“ zu sein. Gemein waren alle. Den Rest hat man nicht nachgeprüft."
+    },
+    {
+      "id": "schwoerglocke",
+      "at": [23, 17],
+      "prop": "bell",
+      "name": "Schwörglocke",
+      "text": "Wer sie läutet, muss danach etwas versprechen. Sie hängt deshalb schon lange still.",
+      "dialog": "schwoerglocke"
+    },
+    {
+      "id": "schwurbuch",
+      "at": [22, 3],
+      "prop": "desk",
+      "name": "Buch der Eide",
+      "text": "Hundertsiebenundsechzig Eide, einer frommer als der andere. Beim letzten steht nur: „Ich schwöre, das geht wieder weg.“ Datum: 12. März 2071.",
+      "lore": "schwur"
+    },
+    {
+      "id": "modell",
+      "at": [29, 3],
+      "prop": "vitrine",
+      "name": "Stadtmodell",
+      "text": "Ulm im Maßstab eins zu fünfhundert. Jemand hat für jeden Toten einen Reiskorn hineingelegt. Man sieht keine Straßen mehr."
+    },
+    {
+      "id": "ratskiste",
+      "at": [32, 7],
+      "prop": "chest",
+      "name": "Kiste der Ratsherren",
+      "text": "Sitzkissen, Schnupftabak und ein Hammer. Der Hammer war für die Abstimmungen.",
+      "loot": {"pfandbon": 38, "wundspray": 2, "most": 2, "muni_naegel": 18},
+      "lock": {
+        "skill": "locks",
+        "min": 60,
+        "text": "Vier Schlösser, für jede Partei eins. Drei sind schon offen."
+      }
+    },
+    {
+      "id": "aushang_regel",
+      "at": [27, 16],
+      "prop": "board",
+      "name": "Aushang des Abholdienstes",
+      "text": "„Tot ist, wer die heutige Voraussetzung erfüllt. Die heutige Voraussetzung hängt aus.“ Darunter kleben Zettel übereinander, daumendick. Der unterste sagt: „kein Puls“."
+    },
+    {
+      "id": "ausgeruhter",
+      "at": [19, 29],
+      "prop": "corpse",
+      "name": "Jemand, der saß",
+      "text": "Er hat sich nur kurz hingesetzt. Der Abholdienst kam mit zwei Mann und einem Stempel. Den Stuhl haben sie dagelassen, aus Pietät.",
+      "loot": {"pfandbon": 12, "kaffee": 1},
+      "solid": false,
+      "if": ["num:tot_regel:2"]
+    }
+  ],
+  "units": [
+    {"id": "ausrufer0", "type": "ausrufer", "at": [21, 19], "facing": 1},
+    {"id": "steuermann0", "type": "steuermann", "at": [13, 20], "facing": 1, "group": "schwur"},
+    {"id": "schwester0", "type": "schwester_dunkel", "at": [32, 20], "facing": 2, "group": "schwur"},
+    {"id": "sekretaerin0", "type": "sekretaerin", "at": [32, 27], "facing": 3, "group": "schwur"},
+    {"id": "betriebsrat0", "type": "betriebsrat", "at": [13, 27], "facing": 0, "group": "schwur"},
+    {"id": "w_zunft", "type": "zunftwache", "at": [11, 21], "facing": 1},
+    {"id": "w_stecker", "type": "steckerwache", "at": [34, 21], "facing": 2},
+    {"id": "w_zoll", "type": "zoellner", "at": [34, 28], "facing": 3},
+    {"id": "w_werk", "type": "werkschutz", "at": [11, 26], "facing": 0}
+  ],
+  "rows": [
+    "222222222............................444444444",
+    "222222222...WWWWWWWWWWWWWWWWWWWWWW...444444444",
+    "222222222...Wkkk...............kkW...444444444",
+    "222222222...W.......nn.nn........W...444444444",
+    "222222222...W....................W...444444444",
+    "222222222...W..P....P....P....P..W...444444444",
+    "222222222...W....................W...444444444",
+    "222222222...W....................W...444444444",
+    "222222222...W...ppp.......ppp....W...444444444",
+    "222222222...W....................W...444444444",
+    "222222222...W...ppp.......ppp....W...444444444",
+    "222222222...W....................W...444444444",
+    "222222222...Wg..................gW...444444444",
+    "222222222...W....................W...444444444",
+    "222222222...WWWWWWWWWW.WWWWWWWWWWW............",
+    "222222222.....................................",
+    "222222222.....................................",
+    "222222222..L......................L...........",
+    "222222222.....................................",
+    "222222222.....................u...............",
+    "222222222...........u..............w..........",
+    "222222222.....................................",
+    "222222222............................111111111",
+    "222222222............................111111111",
+    "222222222.....T................T.....111111111",
+    "222222222............................111111111",
+    "222222222........u...................111111111",
+    "222222222.w...............u..........111111111",
+    "222222222............................111111111",
+    "222222222.....T...st...........T.....111111111",
+    "222222222..L.......s..............L..111111111",
+    "222222222........m........m.m........111111111",
+    "222222222...............w............111111111",
+    "222222222............................111111111",
+    "33333333333333333333.......3333333333111111111",
+    "33333333333333333333.......3333333333111111111",
+    "33333333333333333333.......3333333333111111111",
+    "33333333333333333333.......3333333333111111111"
+  ]
+}

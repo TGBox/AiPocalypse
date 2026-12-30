@@ -1,0 +1,66 @@
+{
+  "_start": [
+    {"if": ["ulm_neu"], "to": "danach"},
+    {"if": ["!nachfolge_da"], "to": "zu"},
+    {"if": ["ja_zunft"], "to": "ja"},
+    {"if": [], "to": "start"}
+  ],
+  "zu": {
+    "text": "„Erst den Ausrufer fragen“, heißt es. „Der steht da drüben und schreit. Man kann ihn nicht verfehlen, man hat es versucht.“",
+    "options": [{"text": "Gut."}]
+  },
+  "start": {
+    "text": "„Ulm ist eine Hafenstadt“, sagt Butz. „Alles, was hier weggeht, geht über mich. Gib der Zunft die Stadt, und jeder bekommt eine Kreuzfahrt. Einfach, mit Seeblick, Rückweg nicht vorgesehen.“",
+    "options": [
+      {"text": "Und was fehlt dir wirklich?", "to": "wunsch"},
+      {"text": "Und wenn die anderen gewinnen?", "to": "andere"},
+      {"text": "Ich überlege es mir."}
+    ]
+  },
+  "wunsch": {
+    "text": "Er sieht auf seine Hände. „1.400 Leute habe ich nach Wien geschickt. Jedem habe ich einen Zettel in die Tasche gesteckt: ‚Bitte um kurze Rückmeldung.‘“ Er schnieft in den Schal. „Nicht einmal eine Karte. Ich glaube, die trinken dort meinen Gruß einfach weg.“",
+    "options": [
+      {"text": "Eine Antwort aus Wien fälschen.", "skill": "office", "min": 45, "to": "danke"},
+      {
+        "text": "Einen Zettel vom Wels: Er hat alle persönlich begrüßt.",
+        "if": ["donauwels_tot|wels_frieden"],
+        "to": "wels"
+      },
+      {"text": "[Trinken] Auf alle, die nicht geschrieben haben.", "needs": {"most": 2}, "to": "trinken"},
+      {"text": "Mal sehen."}
+    ]
+  },
+  "ja": {
+    "text": "„Bitte keine weiteren“, murmelt Butz und lächelt. „So schreibt nur jemand, der einen mag.“",
+    "options": [{"text": "Bis zum Schwören."}]
+  },
+  "danke": {
+    "text": "Butz liest den Zettel sehr langsam. „‚Alle gut angekommen. Bitte keine weiteren.‘“ Er faltet ihn und steckt ihn in die Mütze, dorthin, wo sonst das Bier ist. „Sie haben geantwortet“, sagt er. „Von mir aus kann jeder mitregieren.“",
+    "do": ["flag:ja_zunft", "rep:zunft:8", "xp:120", "karma:2"],
+    "options": [{"text": "Abgemacht."}]
+  },
+  "danach": {
+    "text": "„Die Donau fließt noch“, sagt Butz. „Das ist mehr, als man von den meisten hier sagen kann.“",
+    "alt": [
+      {
+        "if": ["ulm_zunft"],
+        "text": "Butz trägt eine Kette aus Karpfenschuppen. „Bürgermeister zur See“, sagt er. „Ab Montag fahren wir alle Straßen auf Wasser um. Es ist schon jemand ertrunken, wir sind also im Plan.“"
+      }
+    ],
+    "options": [{"text": "Alles Gute."}]
+  },
+  "wels": {
+    "text": "Er denkt lange darüber nach, wo die 1.400 wirklich geblieben sind, und wie groß der Wels war. „Alle?“, fragt er. „Alle“, sagst du. „Dann waren sie wenigstens zusammen“, sagt Butz. Er weint, aber gefasst, wie bei einem Stapellauf.",
+    "do": ["flag:ja_zunft", "rep:zunft:8", "xp:160"],
+    "options": [{"text": "Und jetzt regiert ihr zusammen."}]
+  },
+  "trinken": {
+    "text": "Ihr trinkt auf jeden einzeln. Bei „Huber, Karl“ fallt ihr beide vom Fass. „Weißt du“, sagt Butz vom Boden, „vielleicht muss ich gar nicht alles lenken. Vielleicht reicht es, wenn ich mitfahre.“ Der Abholdienst sieht herüber. Ihr steht schnell auf.",
+    "do": ["flag:ja_zunft", "rep:zunft:8", "xp:120", "time:60"],
+    "options": [{"text": "Prost, Huber."}]
+  },
+  "andere": {
+    "text": "„Wenn Bayern gewinnt, schwimme ich“, sagt Butz. „Wenn die Mönche gewinnen, sehe ich nicht mehr, wohin. Und wenn die mit dem Helm gewinnt, darf die Donau nur noch bis vier fließen.“",
+    "options": [{"text": "Und was fehlt dir wirklich?", "to": "wunsch"}, {"text": "Ich überlege es mir."}]
+  }
+}

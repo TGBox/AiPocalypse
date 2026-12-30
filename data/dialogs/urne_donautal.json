@@ -1,0 +1,55 @@
+{
+  "_start": [{"if": ["urne_donautal"], "to": "leer"}, {"if": [], "to": "start"}],
+  "start": {
+    "text": "Neben der Stechuhr im Werk steht die Urne auf einem Rollwagen, zwischen zwei Helmen. Die dreitausend von der Frühschicht haben abgestimmt, durch Stempeln. Jeder Zettel trägt eine Uhrzeit. Alle sind von 6.00 Uhr, nur einer von 6.04, und der ist unterschrieben: „Entschuldigung.“",
+    "options": [
+      {"text": "Mitnehmen, so wie sie ist.", "to": "ehrlich"},
+      {"text": "Etwas umfüllen.", "to": "mogeln"},
+      {"text": "Noch stehen lassen."}
+    ]
+  },
+  "ehrlich": {
+    "text": "Du schiebst sie hinaus. Hinter dir macht die Stechuhr „pling“. Dreitausend Tote haben jetzt Pause. Es ist die erste, und man hört, wie sie sie genießen: gar nicht.",
+    "do": ["flag:urne_donautal", "add:urnen:1", "add:stimme_tote:1", "karma:1", "xp:90"],
+    "options": [{"text": "Mahlzeit."}]
+  },
+  "mogeln": {
+    "text": "Die Stechuhr nimmt auch leere Karten. Man kann damit Leute zur Wahl schicken, die es nie gegeben hat. Sie wären sogar pünktlich.",
+    "options": [
+      {
+        "text": "Für die Zunft nachhelfen.",
+        "do": ["flag:urne_donautal", "add:urnen:1", "add:stimme_zunft:1", "karma:-2", "xp:60"],
+        "to": "voll"
+      },
+      {
+        "text": "Für die Steckerzieher nachhelfen.",
+        "do": ["flag:urne_donautal", "add:urnen:1", "add:stimme_stecker:1", "karma:-2", "xp:60"],
+        "to": "voll"
+      },
+      {
+        "text": "Für den Freistaat nachhelfen.",
+        "do": ["flag:urne_donautal", "add:urnen:1", "add:stimme_freistaat:1", "karma:-2", "xp:60"],
+        "to": "voll"
+      },
+      {
+        "text": "Für die Belegschaft nachhelfen.",
+        "do": ["flag:urne_donautal", "add:urnen:1", "add:stimme_belegschaft:1", "karma:-2", "xp:60"],
+        "to": "voll"
+      },
+      {
+        "text": "Für mich nachhelfen.",
+        "do": ["flag:urne_donautal", "add:urnen:1", "add:stimme_ich:1", "karma:-2", "xp:60"],
+        "to": "voll"
+      },
+      {"text": "Doch nicht.", "to": "start"}
+    ]
+  },
+  "voll": {
+    "text": "Du schüttest um, was umzuschütten ist. Etwas bleibt an den Fingern. Es ist ein Wechselwähler.",
+    "options": [{"text": "Hände abwischen."}]
+  },
+  "leer": {
+    "text": "Hier stand die Urne. Der Kranz im Staub ist noch da, und eine Schlange von Wählern, die niemandem sagt, dass sie zu spät sind.",
+    "options": [{"text": "Weitergehen."}]
+  }
+}

@@ -2105,5 +2105,69 @@
         "at": {"map": "burg", "object": "ratsglocke"}
       }
     ]
+  },
+  "nachfolge": {
+    "title": "Reichen und Armen",
+    "notes": [
+      {
+        "text": "SPATZ sagt nicht mehr, wer tot ist. Jetzt sagt es ein Anrufbeantworter, und der ist großzügig. Auf dem Weinhof streiten vier Gruppen um die Stadt."
+      },
+      {
+        "if": ["wahl_da"],
+        "text": "Gewählt wird mit Urnen, von den Toten, denn nur die stehen im Verzeichnis. Wer die vier Urnen holt, kann sie zählen, wie er will."
+      },
+      {
+        "if": ["tisch_idee"],
+        "text": "Vielleicht einigen sich die vier, wenn jeder bekommt, was ihm wirklich fehlt."
+      },
+      {"if": ["band_geloest"], "text": "Der Abholdienst holt nur noch Leute, die es ernst meinen."},
+      {
+        "if": ["ulm_neu"],
+        "text": "Die Schwörglocke hat geläutet. Was auch immer das jetzt ist, es ist eine Regierung."
+      }
+    ],
+    "steps": [
+      {
+        "text": "Hör dir auf dem Weinhof den Ausrufer an.",
+        "done": "nachfolge_da",
+        "at": {"map": "weinhof", "unit": "ausrufer"}
+      },
+      {
+        "text": "Fahr zum Betriebshof des Abholdienstes im Örlinger Tal und kümmere dich im Büro um den Anrufbeantworter. Wagen neun kann dich hinfahren, wenn du dich hinlegst.",
+        "done": "band_geloest",
+        "at": {"map": "betriebshof", "object": "tonband"}
+      },
+      {
+        "text": "Frag den Ausrufer, wie gewählt wird.",
+        "done": "wahl_da",
+        "at": {"map": "weinhof", "unit": "ausrufer"}
+      },
+      {
+        "text": "Hol die Wahlurne aus dem Münster.",
+        "done": "urne_muenster",
+        "at": {"map": "muenster", "object": "wahlurne"}
+      },
+      {
+        "text": "Hol die Wahlurne vom Steg im Fischerviertel.",
+        "done": "urne_fischer",
+        "at": {"map": "fischer", "object": "wahlurne"}
+      },
+      {
+        "text": "Hol die Wahlurne vom Friedhof in Neu-Ulm.",
+        "done": "urne_neu_ulm",
+        "at": {"map": "neu_ulm", "object": "wahlurne"}
+      },
+      {
+        "text": "Hol die Wahlurne aus dem Werk im Donautal.",
+        "done": "urne_donautal",
+        "at": {"map": "donautal", "object": "wahlurne"}
+      },
+      {
+        "text": "Läute die Schwörglocke auf dem Weinhof und verkünde das Ergebnis.",
+        "done": "ulm_neu",
+        "at": {"map": "weinhof", "object": "schwoerglocke"}
+      }
+    ],
+    "outcomes": []
   }
 }

@@ -85,6 +85,13 @@
       "map": "hoehle",
       "entry": "region",
       "text": "Hier fing die Kunst an. Hier wohnen Leute, die finden, dass sie dort auch hätte aufhören können."
+    },
+    "betriebshof": {
+      "name": "Betriebshof Abholdienst",
+      "at": [512, 222],
+      "map": "betriebshof",
+      "entry": "region",
+      "text": "Neun Wagen, ein Anrufbeantworter. Beide nehmen alles auf."
     }
   },
   "woods": [

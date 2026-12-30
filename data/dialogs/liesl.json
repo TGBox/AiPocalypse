@@ -1,0 +1,56 @@
+{
+  "_start": [
+    {"if": ["band_geloest"], "to": "frei"},
+    {"if": ["liesl_ruhe"], "to": "ruhe"},
+    {"if": [], "to": "start"}
+  ],
+  "start": {
+    "text": "„Bitte hinten einsteigen“, sagt der Wagen. „Oder, warte. Du gehst ja noch.“ Der Scheinwerfer mustert dich. „Ich bin die Liesl. Die anderen Wagen holen jetzt jeden, der gähnt. Ich finde das übertrieben. Ich habe hinten eine Dame, die sagt auch nichts dazu, und sie sagt das sehr überzeugend.“",
+    "options": [
+      {"text": "Wie kommt man ins Büro?", "to": "buero"},
+      {"text": "Wer ist die Dame?", "to": "dame"},
+      {"text": "Kannst du deine Kollegen beruhigen?", "to": "ruhig"},
+      {"text": "Gute Fahrt."}
+    ]
+  },
+  "dame": {
+    "text": "„Frau Hämmerle. Seit 2084. Ich sollte sie zum Friedhof bringen, aber wir haben uns so gut unterhalten.“ Hinten klappert es zustimmend. „Sie ist etwas dünn geworden. Aber wer nicht?“",
+    "options": [
+      {
+        "text": "Grüß Gott, Frau Hämmerle.",
+        "if": ["!liesl_gruss"],
+        "do": [
+          "flag:liesl_gruss",
+          "say:Frau Hämmerle nickt. Der Wagen steht. Du denkst nicht weiter darüber nach.",
+          "xp:20"
+        ],
+        "to": "start"
+      },
+      {"text": "Wie kommt man ins Büro?", "to": "buero"}
+    ]
+  },
+  "buero": {
+    "text": "„Durch die Tür. Das machen die wenigsten, die meisten werden getragen.“ Sie blinkt nachdenklich. „Dort steht das Gerät. Es heißt Anrufbeantworter, aber es ruft niemand an, und es antwortet trotzdem. Das macht etwas mit einem.“",
+    "options": [{"text": "Kannst du deine Kollegen beruhigen?", "to": "ruhig"}, {"text": "Danke, Liesl."}]
+  },
+  "ruhig": {
+    "text": "„Wenn du dich hinten hineinlegst, fahre ich dich zur Rampe. Dann bist du Ware, und Ware schießt man nicht. Du müsstest nur ein bisschen kälter gucken.“",
+    "options": [{"text": "Neben Frau Hämmerle legen.", "to": "fahrt"}, {"text": "Ich laufe lieber."}]
+  },
+  "fahrt": {
+    "text": "Es ist eng, aber gepflegt. Frau Hämmerle riecht nach Lavendel und Keller. Draußen fragt eine Maschine: „TOT?“ Liesl sagt: „Zwei Stück.“ Dann hält sie genau vor dem Büro. „Trinkgeld ist nicht nötig“, sagt sie. „Frau Hämmerle hat dir etwas in die Tasche gesteckt.“\n\nEs ist ein Hustenbonbon von 2069.",
+    "do": ["flag:liesl_ruhe", "heal:10", "xp:80"],
+    "options": [{"text": "Aussteigen, möglichst tot.", "do": ["goto:betriebshof:buero"]}]
+  },
+  "ruhe": {
+    "text": "„Na, wieder warm geworden?“, fragt Liesl. „Das vergeht.“",
+    "options": [
+      {"text": "Noch einmal zum Büro, bitte.", "do": ["goto:betriebshof:buero"]},
+      {"text": "Bis später."}
+    ]
+  },
+  "frei": {
+    "text": "„Heute habe ich niemanden geholt“, sagt Liesl. „Ich bin einfach so gefahren. Frau Hämmerle durfte vorn sitzen.“ Sie hupt einmal, ganz kurz, aus Freude. Drüben fällt jemand vor Schreck um. „Hoppla“, sagt Liesl. „Das zählt.“",
+    "options": [{"text": "Fahr vorsichtig."}]
+  }
+}

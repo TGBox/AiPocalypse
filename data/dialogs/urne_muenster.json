@@ -1,0 +1,61 @@
+{
+  "_start": [{"if": ["urne_muenster"], "to": "leer"}, {"if": [], "to": "start"}],
+  "start": {
+    "text": "Auf einem Seitenaltar stehen zwei Urnen. Auf der einen steht „Wahl“, auf der anderen „Bruder Konrad“. Der Wahlleiter sitzt daneben und ist aus Wachs, oder er war es nicht immer. Vor ihm liegt eine Liste mit 6.200 Namen. Alle sind abgehakt.",
+    "options": [
+      {"text": "Mitnehmen, so wie sie ist.", "to": "ehrlich"},
+      {"text": "Bruder Konrad mitnehmen. Er sieht aus, als wüsste er, was er will.", "to": "konrad"},
+      {"text": "Etwas umfüllen.", "to": "mogeln"},
+      {"text": "Noch stehen lassen."}
+    ]
+  },
+  "ehrlich": {
+    "text": "Du nimmst die mit „Wahl“. Innen raschelt es feierlich. Auf den Zetteln steht fast überall dasselbe: „Bitte leiser.“",
+    "do": ["flag:urne_muenster", "add:urnen:1", "add:stimme_tote:1", "karma:1", "xp:90"],
+    "options": [{"text": "Wird ausgerichtet."}]
+  },
+  "mogeln": {
+    "text": "Bruder Konrad hat Platz. Er war ein großer Mann, aber das ist jetzt nur noch eine Handvoll. Ein paar Zettel mehr fallen da nicht auf.",
+    "options": [
+      {
+        "text": "Für die Zunft nachhelfen.",
+        "do": ["flag:urne_muenster", "add:urnen:1", "add:stimme_zunft:1", "karma:-2", "xp:60"],
+        "to": "voll"
+      },
+      {
+        "text": "Für die Steckerzieher nachhelfen.",
+        "do": ["flag:urne_muenster", "add:urnen:1", "add:stimme_stecker:1", "karma:-2", "xp:60"],
+        "to": "voll"
+      },
+      {
+        "text": "Für den Freistaat nachhelfen.",
+        "do": ["flag:urne_muenster", "add:urnen:1", "add:stimme_freistaat:1", "karma:-2", "xp:60"],
+        "to": "voll"
+      },
+      {
+        "text": "Für die Belegschaft nachhelfen.",
+        "do": ["flag:urne_muenster", "add:urnen:1", "add:stimme_belegschaft:1", "karma:-2", "xp:60"],
+        "to": "voll"
+      },
+      {
+        "text": "Für mich nachhelfen.",
+        "do": ["flag:urne_muenster", "add:urnen:1", "add:stimme_ich:1", "karma:-2", "xp:60"],
+        "to": "voll"
+      },
+      {"text": "Doch nicht.", "to": "start"}
+    ]
+  },
+  "voll": {
+    "text": "Du schüttest um, was umzuschütten ist. Etwas bleibt an den Fingern. Es ist ein Wechselwähler.",
+    "options": [{"text": "Hände abwischen."}]
+  },
+  "leer": {
+    "text": "Hier stand die Urne. Der Kranz im Staub ist noch da, und eine Schlange von Wählern, die niemandem sagt, dass sie zu spät sind.",
+    "options": [{"text": "Weitergehen."}]
+  },
+  "konrad": {
+    "text": "Du nimmst die falsche Urne, mit voller Absicht. Eine Stimme aus dem Beichtstuhl sagt: „Das ist aber der Konrad.“ Du sagst: „Ich weiß.“ Die Stimme überlegt. „Hat er denn gewonnen?“ — „Bis jetzt ja.“",
+    "do": ["flag:urne_muenster", "flag:konrad_dabei", "add:urnen:1", "add:stimme_konrad:1", "xp:110"],
+    "options": [{"text": "Komm, Konrad."}]
+  }
+}

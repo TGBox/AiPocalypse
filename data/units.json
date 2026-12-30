@@ -3530,5 +3530,157 @@
     },
     "dialog": "herr_puppe",
     "barks": ["Guten Tag! Wir sind sehr… einer.", "*winkt mit beiden Händen, weil abgestimmt wurde*"]
+  },
+  "ausrufer": {
+    "name": "Ausrufer Nusser",
+    "hp": 30,
+    "ap": 7,
+    "skill": 56,
+    "weapon": "fists",
+    "xp": 60,
+    "perception": 6,
+    "evasion": 6,
+    "look": {
+      "kind": "person",
+      "coat": "#8a2f3a",
+      "hat": "#2a2a34",
+      "hatkind": "brim",
+      "skin": "#e0b090",
+      "hair": "#c8b08a",
+      "beard": "handlebar",
+      "wear": "uniform",
+      "trousers": "#d8d0b8",
+      "build": 1.2
+    },
+    "dialog": "ausrufer",
+    "barks": [
+      "Hört, hört! Und wer nichts mehr hört, meldet sich beim Abholdienst!",
+      "Achtung, eine Durchsage: Atmen bleibt vorerst erlaubt!"
+    ],
+    "needed": ["!ulm_neu"]
+  },
+  "steuermann": {
+    "name": "Steuermann Butz",
+    "hp": 46,
+    "ap": 7,
+    "skill": 56,
+    "weapon": "harpune",
+    "xp": 60,
+    "perception": 6,
+    "evasion": 6,
+    "look": {
+      "kind": "person",
+      "coat": "#2f5163",
+      "hat": "#d0c79c",
+      "hatkind": "cap",
+      "skin": "#c98f69",
+      "hair": "#d8d4c8",
+      "beard": "full",
+      "wear": "scarf",
+      "scarf": "#b5452f",
+      "build": 1.25
+    },
+    "dialog": "steuermann",
+    "faction": "zunft",
+    "barks": [
+      "Ein Schiff braucht einen, der lenkt. Und ein paar, die über Bord gehen.",
+      "Ich habe 1.400 Leute die Donau hinuntergebracht. Beschwert hat sich keiner."
+    ]
+  },
+  "schwester_dunkel": {
+    "name": "Schwester Finster",
+    "hp": 46,
+    "ap": 7,
+    "skill": 56,
+    "weapon": "stromabnehmer",
+    "xp": 60,
+    "perception": 6,
+    "evasion": 6,
+    "look": {
+      "kind": "person",
+      "coat": "#3a3350",
+      "hat": "#1e1a2a",
+      "skin": "#e6cdb8",
+      "hair": "#2a2422",
+      "robe": true,
+      "glasses": true
+    },
+    "dialog": "schwester",
+    "faction": "stecker",
+    "barks": [
+      "Es werde dunkel. Au. Wer hat hier einen Schemel hingestellt?",
+      "Eine Kerze ist auch nur eine Glühbirne mit Ausreden."
+    ]
+  },
+  "sekretaerin": {
+    "name": "Staatssekretärin Loibl",
+    "hp": 46,
+    "ap": 7,
+    "skill": 56,
+    "weapon": "zollgewehr",
+    "xp": 60,
+    "perception": 6,
+    "evasion": 6,
+    "look": {
+      "kind": "person",
+      "coat": "#3f5f8a",
+      "hat": "",
+      "skin": "#e8c8b0",
+      "hair": "#8a3a22",
+      "hairdo": "bob",
+      "wear": "tie",
+      "trousers": "#22344c",
+      "glasses": true
+    },
+    "dialog": "sekretaerin",
+    "faction": "freistaat",
+    "barks": [
+      "Der Freistaat bietet Ulm die Freiheit an. Es ist noch eine übrig.",
+      "Wir haben neun Uniformen. Sie haben keine. Denken Sie einmal darüber nach."
+    ]
+  },
+  "betriebsrat": {
+    "name": "Betriebsrätin Kächele",
+    "hp": 46,
+    "ap": 7,
+    "skill": 56,
+    "weapon": "nagelgewehr",
+    "xp": 60,
+    "perception": 6,
+    "evasion": 6,
+    "look": {
+      "kind": "person",
+      "coat": "#c07a2e",
+      "hat": "#e0b030",
+      "hatkind": "helmet",
+      "skin": "#c89a78",
+      "hair": "#4a3826",
+      "hairdo": "tail",
+      "wear": "suspenders",
+      "build": 1.15
+    },
+    "dialog": "betriebsrat",
+    "faction": "belegschaft",
+    "barks": [
+      "Tot sein ist auch Arbeit. Und zwar unbezahlte!",
+      "Wir fordern die Viertagewoche. Für die Lebenden drei."
+    ]
+  },
+  "oberpacker": {
+    "name": "Oberpacker, sechsbeinig gerechnet",
+    "outlaw": true,
+    "hp": 120,
+    "ap": 8,
+    "skill": 66,
+    "weapon": "stempelarm",
+    "xp": 240,
+    "machine": true,
+    "perception": 7,
+    "evasion": 6,
+    "luck": 6,
+    "armor": {"block": 6, "absorb": 35},
+    "look": {"kind": "walker", "color": "#c0a040", "size": 1.35},
+    "loot": {"schrott": 8, "akku": 6, "muni_schrot": 12},
+    "barks": ["BITTE ARME AN DEN KÖRPER. AN IRGENDEINEN.", "SIE PASSEN NOCH. ICH FALTE."]
   }
 }

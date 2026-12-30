@@ -1,0 +1,88 @@
+{
+  "_start": [{"if": ["band_geloest"], "to": "fertig"}, {"if": [], "to": "start"}],
+  "start": {
+    "text": "Das rote Lämpchen blinkt. „Sie haben den Anschluss von SPATZ gewählt. SPATZ ist nicht da. Wenn Sie wissen wollen, ob jemand tot ist: Im Zweifel ja. Wenn Sie selbst gestorben sind, sprechen Sie bitte nach dem Ton.“\n\nEs piept. Irgendwo im Hof fährt ein Wagen los.",
+    "options": [
+      {"text": "Nach dem Ton sprechen.", "to": "ton"},
+      {"text": "Die Nachrichten abhören.", "if": ["!band_gehoert"], "to": "hoeren"},
+      {"text": "Die Ansage neu aufnehmen.", "skill": "electronics", "min": 50, "to": "neu"},
+      {
+        "text": "Die Ansage neu aufnehmen. Die richtige Taste kennst du aus dem Handbuch von Gary.",
+        "if": ["item:garys_flicken|item:garys_laptop"],
+        "to": "neu"
+      },
+      {
+        "text": "Es auf den Boden werfen.",
+        "sure": "Ohne Ansage wird der Abholdienst stehen bleiben, wo er ist. Mit allem, was hinten drin ist.",
+        "to": "kaputt"
+      },
+      {"text": "Die Zimmerpflanze gießen und gehen."}
+    ]
+  },
+  "hoeren": {
+    "text": "„Sie haben. Einunddreißigtausend. Und vier. Neue Nachrichten.“ Die meisten sind Atmen. Dann keins mehr. Eine Frau sagt: „Hallo? Ich wollte nur sagen, der Kuchen ist im Ofen.“ Ein Mann: „Ich bin nicht tot, ich bin aus Senden.“ Die letzte ist von SPATZ selbst: „Hallo, hier ist SPATZ. Ich wollte nur einmal wissen, wie sich das anhört.“ Lange Pause. „Schön.“",
+    "do": ["flag:band_gehoert", "xp:80"],
+    "options": [{"text": "Und wie drückt man hier auf Aufnahme?", "to": "knopf"}]
+  },
+  "knopf": {
+    "text": "In der letzten Sekunde hört man SPATZ murmeln: „Aufnahme ist der rote Knopf, den man gedrückt hält. Wie bei einem Hals.“ Das hilft.",
+    "options": [{"text": "Den roten Knopf gedrückt halten.", "to": "neu"}, {"text": "Später."}]
+  },
+  "ton": {
+    "text": "Du sagst deinen Namen. „Danke, {name}“, sagt das Gerät. „Ein Wagen ist unterwegs.“ Du siehst aus dem Fenster. Der Wagen steht drei Meter weiter und fährt trotzdem los.",
+    "options": [{"text": "Das war ein Missverständnis.", "to": "start"}]
+  },
+  "neu": {
+    "text": "Das Band dreht sich. Alle neun Wagen auf dem Hof stellen den Motor ab und lauschen. Was du jetzt sagst, ist ab heute die Wahrheit. Du solltest dich vorher räuspern.",
+    "options": [
+      {"text": "„Tot ist, wer es selbst sagt.“", "to": "selbst"},
+      {"text": "„Tot ist niemand mehr.“", "to": "keiner"},
+      {
+        "text": "„Tot ist, wen ich nenne.“",
+        "sure": "Dann entscheidest du über jeden in dieser Stadt. Die Leute werden es erfahren. Und sie werden vorbeikommen.",
+        "to": "ich"
+      },
+      {"text": "Noch einmal überlegen.", "to": "start"}
+    ]
+  },
+  "selbst": {
+    "text": "Es knackt. Neun Wagen wiederholen es leise, wie Kinder. „Tot ist, wer es selbst sagt.“ Dann geht im Sortierraum die Tür auf, und fünf Leute klettern vom Stapel. Einer bleibt liegen und sagt: „Ich.“ Man respektiert das.",
+    "do": ["flag:band_geloest", "xp:320", "flag:tot_selbst", "karma:5"],
+    "options": [{"text": "Schöne Grüße an die Zweifler."}]
+  },
+  "keiner": {
+    "text": "„Tot ist niemand mehr.“ Die Wagen denken darüber nach. Dann fahren sie los, alle auf einmal, zum Friedhof, und beginnen zurückzubringen. Bis zum Abend sitzen vor vielen Häusern wieder Großeltern auf der Bank. Manche nur zum Teil. Beschwert hat sich bisher keiner, und das ist ja das Schöne an ihnen.",
+    "do": ["flag:band_geloest", "xp:320", "flag:tot_keiner", "karma:1"],
+    "options": [{"text": "Das wird ein Familienfest."}]
+  },
+  "ich": {
+    "text": "„Tot ist, wen {name} nennt.“ Neun Scheinwerfer drehen sich zu dir. Es ist ein warmes Gefühl. Dann fragt Wagen vier: „Und wen nennst du?“ Alle warten. Du merkst, dass dir sofort jemand einfällt. Es ist ein Name, bei dem du dich selbst erschrickst.",
+    "do": ["flag:band_geloest", "xp:320", "flag:tot_ich"],
+    "options": [
+      {"text": "Vorerst niemanden.", "do": ["karma:-3"]},
+      {
+        "text": "Den Mann, der im Kino hinter mir gehustet hat.",
+        "do": [
+          "karma:-6",
+          "residents:-1",
+          "say:Ein Wagen fährt los. Er kommt sehr schnell zurück. Es war offenbar bekannt, wer gemeint ist."
+        ]
+      }
+    ]
+  },
+  "kaputt": {
+    "text": "Das Gerät zerspringt. Aus dem Lautsprecher kommt noch: „Sie haben den Ansch…“ Draußen gehen neun Motoren aus. In einem ruft jemand: „Hallo? Wir stehen!“ Du machst die Klappen einzeln auf. Man klatscht. Bei Wagen vier diskutieren sie, ob das jetzt ein Freispruch war.",
+    "do": ["flag:band_geloest", "xp:320", "flag:band_kaputt", "karma:2"],
+    "options": [{"text": "Alle aussteigen."}]
+  },
+  "fertig": {
+    "text": "Das Lämpchen ist grün. Du hast keine neuen Nachrichten. Die Zimmerpflanze hat ein Blatt bekommen.",
+    "alt": [
+      {
+        "if": ["band_kaputt"],
+        "text": "Plastiksplitter und ein sehr langes Band. Die Zimmerpflanze hat sich darin eingewickelt und sieht zum ersten Mal zufrieden aus."
+      }
+    ],
+    "options": [{"text": "Weitergehen."}]
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "_start": [
+    {"if": ["ulm_neu"], "to": "danach"},
+    {"if": ["band_geloest", "nachfolge_da"], "to": "frei"},
+    {"if": ["nachfolge_da"], "to": "heute"},
+    {"if": [], "to": "start"}
+  ],
+  "start": {
+    "text": "„Bekanntmachung!“, brüllt der Mann. Dann sieht er dich und wird leise. „Du bist doch der Mensch, der bei SPATZ war. Gott sei Dank. Er sagt nicht mehr, wer tot ist, und jetzt sagt es irgendwer. Gestern hieß es: Tot ist, wer liegt. Meine Frau hat geschlafen.“\n\n„Und da drüben streiten vier Leute, wem die Stadt gehört. Es gibt nur einen Schlüssel, und den hat vermutlich jemand verschluckt.“",
+    "do": ["flag:nachfolge_da", "quest:nachfolge:active", "place:betriebshof"],
+    "options": [
+      {"text": "Wo ist deine Frau jetzt?", "to": "frau"},
+      {"text": "Wer sagt dem Abholdienst, was gilt?", "to": "dienst"},
+      {"text": "Und wie wird man hier Chef?", "to": "wahl"}
+    ]
+  },
+  "frau": {
+    "text": "„Zurück“, sagt er. „Sie ist auf der Ladefläche aufgewacht und hat gefragt, ob das Frühstück inbegriffen ist. Seitdem schläft sie im Stehen, wie ein Pferd. Sie sagt, es geht. Aber sie tritt.“",
+    "options": [
+      {"text": "Wer sagt dem Abholdienst, was gilt?", "to": "dienst"},
+      {"text": "Und wie wird man hier Chef?", "to": "wahl"}
+    ]
+  },
+  "dienst": {
+    "text": "„Die Wagen kommen aus dem Betriebshof im Örlinger Tal, nördlich der Stadt. Dort steht ein Anrufbeantworter. Der hat jetzt das Sagen.“ Er schluckt. „Es war immer so ein freundliches Gerät.“",
+    "options": [{"text": "Und wie wird man hier Chef?", "to": "wahl"}, {"text": "Ich fahre hin."}]
+  },
+  "wahl": {
+    "text": "„Durch Wahl! Wir sind doch keine Tiere.“ Er senkt die Stimme. „Es gibt ein Problem. SPATZ hat uns alle für tot erklärt, also stehen im Wählerverzeichnis nur Tote. Einunddreißigtausend. Die Lebenden sind nicht eingetragen.“\n\n„Also haben wir die Urnen dorthin gebracht, wo die Wähler sind. Vier Stück: ins Münster, ins Fischerviertel, nach Neu-Ulm und ins Donautal. Man muss sie nur noch einsammeln. Und sie bitte nicht mit den anderen Urnen verwechseln.“",
+    "do": ["flag:wahl_da"],
+    "options": [
+      {"text": "Die Toten haben gewählt?", "to": "tote"},
+      {"text": "Ich hole die Urnen.", "do": ["flag:wahl_da"]}
+    ]
+  },
+  "tote": {
+    "text": "„Wahlbeteiligung hundert Prozent“, sagt er stolz. „So ernst hat das hier noch keiner genommen. Einer hat drei Wochen lang überlegt. Wir haben ihn dann umgedreht, da war sein Kreuz auf der Rückseite.“",
+    "options": [{"text": "Ich hole die Urnen.", "do": ["flag:wahl_da"]}]
+  },
+  "heute": {
+    "text": "Er entrollt ein Blatt, räuspert sich und liest: „Tot ist ab heute, wer liegt.“ Er sieht zu den Leuten, die auf einmal alle sehr gerade stehen.",
+    "alt": [
+      {
+        "if": ["num:tot_regel:5"],
+        "text": "Er flüstert nur noch: „Tot ist ab heute, wer widerspricht.“ Hinter ihm sagt jemand: „Das ist doch …“, und zwei freundliche Maschinen nehmen ihn unter den Armen. Der Platz ist jetzt sehr einverstanden mit allem."
+      },
+      {
+        "if": ["num:tot_regel:4"],
+        "text": "„Tot ist ab heute, wer über vierzig ist.“ Er liest es zweimal, und beim zweiten Mal zittert das Blatt. „Ich bin neununddreißig“, sagt er laut in alle Richtungen. Sein Schnurrbart ist schlohweiß."
+      },
+      {
+        "if": ["num:tot_regel:3"],
+        "text": "„Tot ist ab heute, wer gähnt.“ Niemand sagt etwas. Man sieht siebzig Leute mit zusammengebissenen Zähnen und Tränen in den Augen. Dann gähnt eine Taube."
+      },
+      {
+        "if": ["num:tot_regel:2"],
+        "text": "„Tot ist ab heute, wer sitzt.“ Der ganze Platz steht auf. Nur einer nicht. Er sagt: „Ich habe es im Kreuz.“ Es waren keine schlechten letzten Worte."
+      }
+    ],
+    "options": [
+      {"text": "Wo sitzt der, der das bestimmt?", "to": "dienst"},
+      {"text": "Wie war das mit den Urnen?", "to": "wahl"},
+      {"text": "Wer hat die besten Karten?", "to": "stand"},
+      {"text": "Danke. Ich bleibe in Bewegung."}
+    ]
+  },
+  "stand": {
+    "text": "„Der Steuermann verspricht allen eine Reise. Die Schwester verspricht allen Dunkelheit. Die Frau aus Bayern verspricht Bayern. Und die mit dem Helm verspricht Feierabend.“ Er überlegt. „Eigentlich versprechen sie alle dasselbe.“",
+    "options": [{"text": "Und wenn sich alle vier einigen?", "to": "alle"}, {"text": "Ich komme wieder."}]
+  },
+  "alle": {
+    "text": "Er lacht, bis er sieht, dass du es ernst meinst. „Dann müsste jeder von ihnen etwas bekommen, was ihm wirklich fehlt. Frag sie halt. Bisher hat sie jeder nur gefragt, was sie wollen.“",
+    "do": ["flag:tisch_idee"],
+    "options": [{"text": "Ich komme wieder."}]
+  },
+  "frei": {
+    "text": "„Heute keine Durchsage“, sagt er und klingt heiser vor Glück. „Niemand hat etwas über mich beschlossen. Ich habe mich hingesetzt! Zweimal! Einmal davon im Liegen!“",
+    "alt": [
+      {
+        "if": ["tot_ich"],
+        "text": "„Die heutige Durchsage kommt von dir“, sagt er und schlägt die Hacken zusammen. „Es sind schon Leute da, die wissen wollen, ob du ihren Schwager kennst.“ Hinter ihm steht eine Schlange. Alle haben Fotos dabei."
+      },
+      {
+        "if": ["tot_keiner"],
+        "text": "„Tot ist niemand mehr“, liest er vor. „Das freut die Leute. Die Leute in Reihe vier auch. Drei haben schon nach ihrer alten Wohnung gefragt.“"
+      }
+    ],
+    "options": [
+      {"text": "Wie war das mit den Urnen?", "to": "wahl"},
+      {"text": "Wer hat die besten Karten?", "to": "stand"},
+      {"text": "Genieß es."}
+    ]
+  },
+  "danach": {
+    "text": "„Bekanntmachung!“, brüllt er. „Es gibt nichts bekannt zu machen!“ Der Platz jubelt. Es ist die beliebteste Durchsage seit 2071, er macht sie jetzt jede Stunde.",
+    "options": [{"text": "Weiter so."}]
+  }
+}

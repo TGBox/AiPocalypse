@@ -78,6 +78,13 @@
       "entry": "city",
       "open": true,
       "text": "212 Mieter, 71 Körper. Die Wohnungsnot ist gelöst."
+    },
+    "weinhof": {
+      "name": "Weinhof, Schwörhaus",
+      "at": [352, 392],
+      "map": "weinhof",
+      "entry": "city",
+      "text": "Hier schwört man. Meistens beim Hinfallen."
     }
   },
   "stollen_exit": [430, 120],
@@ -237,6 +244,14 @@
         "!unsichtbar"
       ],
       "look": {"kind": "guard", "color": "#4a5a66"}
+    },
+    {
+      "id": "stichprobe",
+      "weight": 4,
+      "kind": "talk",
+      "dialog": "stichprobe",
+      "name": "Eine Stichprobe",
+      "if": ["quest:nachfolge:active", "!band_geloest"]
     },
     {
       "id": "abholung",

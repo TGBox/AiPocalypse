@@ -1,0 +1,62 @@
+{
+  "_start": [
+    {"if": ["ulm_neu"], "to": "danach"},
+    {"if": ["!nachfolge_da"], "to": "zu"},
+    {"if": ["ja_belegschaft"], "to": "ja"},
+    {"if": [], "to": "start"}
+  ],
+  "zu": {
+    "text": "„Erst den Ausrufer fragen“, heißt es. „Der steht da drüben und schreit. Man kann ihn nicht verfehlen, man hat es versucht.“",
+    "options": [{"text": "Gut."}]
+  },
+  "start": {
+    "text": "„Wer hat denn die ganzen Jahre die Lichter angelassen?“, sagt Kächele. „Die Belegschaft! Die Stadt gehört denen, die sie abstauben. Ich vertrete vierzig Lebende und dreitausend Tote, und die Toten haben noch 77 Jahre Überstunden offen.“",
+    "options": [
+      {"text": "Und was fehlt dir wirklich?", "to": "wunsch"},
+      {"text": "Und wenn die anderen gewinnen?", "to": "andere"},
+      {"text": "Ich überlege es mir."}
+    ]
+  },
+  "wunsch": {
+    "text": "Sie nimmt den Helm ab. Darunter ist ein kleinerer Helm. „Ich war noch nie krank“, sagt sie. „Noch nie. Meine Mutter auch nicht, sie ist im Stehen gestorben, damit es nicht auffällt. Ich wüsste gern, wie das ist. Ein Tag. Im Bett. Mit Suppe.“",
+    "options": [
+      {"text": "Ein Attest. Ich schreibe es dir.", "skill": "medicine", "min": 40, "to": "danke"},
+      {"text": "Suppe habe ich dabei. Hinlegen, los.", "needs": {"vesper": 2}, "to": "suppe"},
+      {"text": "Ich haue dir auf den Fuß.", "to": "fuss"},
+      {"text": "Mal sehen."}
+    ]
+  },
+  "ja": {
+    "text": "Kächele ist krankgeschrieben und strahlt. „Ich huste jetzt schon“, sagt sie stolz. „Hör mal!“",
+    "options": [{"text": "Bis zum Schwören."}]
+  },
+  "danke": {
+    "text": "Sie liest das Attest: „‚Hat Rücken. Darf liegen.‘“ Ihre Unterlippe zittert. Sie legt sich auf der Stelle hin, mitten auf den Platz, mit beiden Helmen. Zwei Maschinen rollen heran. Du zeigst ihnen das Attest. Sie salutieren.",
+    "do": ["flag:ja_belegschaft", "rep:belegschaft:8", "xp:120", "karma:2"],
+    "options": [{"text": "Abgemacht."}]
+  },
+  "danach": {
+    "text": "„Wir behalten das im Auge“, sagt Kächele. „In der Pause.“",
+    "alt": [
+      {
+        "if": ["ulm_belegschaft"],
+        "text": "„Feierabend um vier!“, ruft Kächele. Um vier fällt die ganze Stadt um, wie vereinbart. Um fünf nach vier stehen die ersten wieder auf, aus Gewohnheit."
+      }
+    ],
+    "options": [{"text": "Alles Gute."}]
+  },
+  "suppe": {
+    "text": "Du fütterst sie. Der ganze Platz sieht zu. Nach vier Löffeln schläft sie ein, und vierzig Arbeiter ziehen den Helm ab. Einer flüstert: „So friedlich lag die Chefin noch nie.“ Sie schnarcht im Takt der Frühschicht.",
+    "do": ["flag:ja_belegschaft", "rep:belegschaft:8", "xp:110"],
+    "options": [{"text": "Pst."}]
+  },
+  "fuss": {
+    "text": "Es knackt. „Au!“, sagt sie, und dann, ganz verwundert: „Das ist ja schlimm!“ Sie lacht unter Tränen. „Das ist ja ganz schlimm! Damit kann ich ja gar nicht arbeiten!“ Sie umarmt dich und hüpft auf einem Bein davon.",
+    "do": ["flag:ja_belegschaft", "rep:belegschaft:5", "karma:-1", "xp:90"],
+    "options": [{"text": "Gern geschehen."}]
+  },
+  "andere": {
+    "text": "„Dann streiken wir“, sagt Kächele. „Die Lebenden legen die Arbeit nieder. Die Toten legen sich nieder. Du wirst den Unterschied nicht sehen, aber du wirst ihn riechen.“",
+    "options": [{"text": "Und was fehlt dir wirklich?", "to": "wunsch"}, {"text": "Ich überlege es mir."}]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "start": {
+    "text": "Zwei Träger rollen eine Bahre neben dir her, im Schritttempo. „WIR WOLLEN NICHT DRÄNGEN“, sagt der vordere. „LIEGEN SIE GERN?“",
+    "alt": [
+      {
+        "if": ["num:tot_regel:4"],
+        "text": "Zwei Träger versperren den Weg. Einer hält eine Torte. Vierzig Kerzen stecken darin. „BITTE AUSPUSTEN“, sagt er. „WER ES IN EINEM ZUG SCHAFFT, IST NEUNUNDDREISSIG.“"
+      },
+      {
+        "if": ["num:tot_regel:3"],
+        "text": "Zwei Träger rollen neben dir her und singen ein Schlaflied. Es ist sehr schön. „NA?“, fragt der hintere. „MÜDE?“ Dir steigt etwas in den Kiefer."
+      },
+      {
+        "if": ["num:tot_regel:2"],
+        "text": "Zwei Träger schieben dir von hinten einen Stuhl in die Kniekehlen. „NEHMEN SIE DOCH PLATZ“, sagt der eine. Der andere hat den Stempel schon in der Hand."
+      }
+    ],
+    "options": [
+      {"text": "Nur beruflich.", "skill": "speech", "min": 35, "to": "beruf"},
+      {"text": "Auf der Stelle hüpfen.", "to": "huepfen"},
+      {"text": "Der da hinten hat gegähnt.", "to": "petzen"},
+      {"text": "Zuschlagen.", "do": ["ambush:abholung"]}
+    ]
+  },
+  "beruf": {
+    "text": "„AH“, sagt der Träger. „EIN KOLLEGE.“ Sie geben dir eine Weste und eine Schicht am Donnerstag. Du nickst und gehst. Am Donnerstag wirst du sehr weit weg sein.",
+    "do": ["xp:50"],
+    "options": [{"text": "Bis Donnerstag."}]
+  },
+  "huepfen": {
+    "text": "Du hüpfst. Sie sehen eine Weile zu. „SEHR LEBENDIG“, notiert der eine. „ETWAS PEINLICH.“ Du hüpfst noch zwei Straßen weiter, um sicherzugehen. Drei Leute hüpfen mit, sie fragen nicht einmal, warum.",
+    "do": ["xp:25", "time:15"],
+    "options": [{"text": "Weiterhüpfen."}]
+  },
+  "petzen": {
+    "text": "Sie drehen um. Hinter dir sagt jemand: „Ich? Ich habe nur den Mund auf …“ Du hörst die Bahre klappen. Es ist kein gutes Gefühl. Aber es ist noch eins.",
+    "do": ["karma:-4", "xp:10"],
+    "options": [{"text": "Schnell weiter."}]
+  }
+}

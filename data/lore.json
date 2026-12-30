@@ -1426,5 +1426,61 @@
     "group": "danach",
     "title": "Zoller, Post",
     "text": "Der Postbote von 2119 wurde nicht ausgelost. Er hat das kurze Los heimlich gegen seines getauscht, damit Fräulein Schäuffele keine Zutat wird. In der Küche hat er selbst nachgewürzt.\n\nSie hat zwei Teller gegessen, weil er sie darum gebeten hatte. Es ist die am besten zugestellte Nachricht in der Geschichte der Burg."
+  },
+  "p_ausrufer": {
+    "group": "leute",
+    "place": "Weinhof",
+    "notes": [
+      {
+        "text": "Liest seit SPATZ’ Ende jeden Morgen vor, wer tot ist. Er hat eine schöne Stimme und inzwischen auch Angst vor dem Gähnen."
+      }
+    ],
+    "title": "Ausrufer Nusser"
+  },
+  "p_steuermann": {
+    "group": "leute",
+    "place": "Weinhof",
+    "notes": [
+      {"text": "Will Ulm für die Zunft. Hat 1.400 Tote nach Wien gebracht und nie eine Antwort bekommen."}
+    ],
+    "title": "Steuermann Butz"
+  },
+  "p_schwester": {
+    "group": "leute",
+    "place": "Weinhof",
+    "notes": [
+      {
+        "text": "Will Ulm für die Steckerzieher und das Licht aus. Hat 31 blaue Flecken, alle vom selben Tisch."
+      }
+    ],
+    "title": "Schwester Finster"
+  },
+  "p_sekretaerin": {
+    "group": "leute",
+    "place": "Weinhof",
+    "notes": [
+      {"text": "Will Ulm für den Freistaat. Der ganze Staat ist mit ihr angereist, er sitzt da drüben."}
+    ],
+    "title": "Staatssekretärin Loibl"
+  },
+  "p_betriebsrat": {
+    "group": "leute",
+    "place": "Weinhof",
+    "notes": [
+      {
+        "text": "Will Ulm für die Belegschaft, mit Pausenregelung. Vertritt auch die Toten, die zahlen am zuverlässigsten."
+      }
+    ],
+    "title": "Betriebsrätin Kächele"
+  },
+  "schwur": {
+    "group": "davor",
+    "title": "Reichen und Armen",
+    "text": "Seit 1397 schwor in Ulm jedes Jahr am vorletzten Montag im Juli der Bürgermeister vom Balkon. Danach fuhr die ganze Stadt auf der Donau spazieren und fiel hinein. Beides galt als Verfassung.\n\n2071 fiel der Montag aus. SPATZ hat an seiner Stelle geschworen, elf Sekunden lang. Es war der einzige Eid, der je eingehalten wurde."
+  },
+  "regeln": {
+    "group": "danach",
+    "title": "Wie das Wort immer weiter wurde",
+    "text": "SPATZ hat dem Abholdienst täglich gesagt, wer tot ist. Seit er schweigt, fragt der Abholdienst beim Anrufbeantworter nach. Der sagt: „Im Zweifel ja.“\n\nEin Wagen, der leer heimkommt, gilt als defekt. Darum hat jeder Wagen angefangen zu zweifeln."
   }
 }
