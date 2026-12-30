@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.290.2
+
+- 2026-12-30 (2c866df): fix(maps): open the airlock of the town house from the inside
+
 ## SemVer v0.290.1
 
-- 2026-12-30 (7d8728e): fix(travel): go on walking after a conversation on the city plan
+- 2026-12-30 (fc4ed4a): fix(travel): go on walking after a conversation on the city plan
 
 ## SemVer v0.290.0
 

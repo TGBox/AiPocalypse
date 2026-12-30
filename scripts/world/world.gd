@@ -1375,6 +1375,10 @@ func _try_lock(object: Dictionary) -> bool:
 		say((Language.t("%s: Der Schlüssel passt. Offen.") if lock["skill"] == "locks" else Language.t("%s: Es piept freundlich. Offen.")) % object["name"])
 		_open_object(object)
 		return true
+	if HexMap.is_inside(lock, hero.cell):
+		say(Language.t("%s: Von dieser Seite ist es nur ein Knopf.") % object["name"])
+		_open_object(object)
+		return true
 	if justice.keeps_off(object):
 		return false
 	_teach("schloss")
