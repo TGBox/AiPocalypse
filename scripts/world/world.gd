@@ -1921,7 +1921,7 @@ func _gain(effect: String) -> void:
 	if state.level() > before:
 		PerfProbe.mark("Stufe", str(state.level()))
 		AudioManager.play("level")
-		say(Language.t("Neue Stufe! Klick oben rechts oder drück C."), UiKit.AMBER)
+		say(KeyMap.fill(Language.t("Neue Stufe! Klick oben rechts oder drück {key:character}.")), UiKit.AMBER)
 	_state_changed()
 
 
@@ -2055,7 +2055,7 @@ func start_battle(group: String, first: Unit) -> void:
 	say(_texts["combat"]["start"], UiKit.RED)
 	if not state.flags.has("zielhilfe"):
 		state.flags["zielhilfe"] = true
-		say(Language.t("Mit V suchst du dir den Körperteil aus. Kopf, Beine, was dir gerade fehlt."), UiKit.AMBER)
+		say(KeyMap.fill(Language.t("Mit {key:aim} suchst du dir den Körperteil aus. Kopf, Beine, was dir gerade fehlt.")), UiKit.AMBER)
 	_next_turn()
 
 

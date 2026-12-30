@@ -66,7 +66,7 @@ func test_texts_name_the_current_key() -> bool:
 ## No text may promise a key for something that does not exist.
 func test_every_named_key_exists() -> bool:
 	var named: RegEx = RegEx.create_from_string("\\{key:([^}]*)\\}")
-	var paths: PackedStringArray = ["res://data/lessons.json", "res://data/en/lessons.json", "res://data/en/code.json"]
+	var paths: PackedStringArray = ["res://data/lessons.json", "res://data/quests.json", "res://data/en/quests.json", "res://data/en/lessons.json", "res://data/en/code.json"]
 	return Array(paths).all(func(path: String) -> bool: return named.search_all(FileAccess.get_file_as_string(path)).all(func(found: RegExMatch) -> bool: return KeyMap.DEFAULTS.has(found.get_string(1))))
 
 

@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.296.1
+
+- 2026-12-31 (3209f94): fix(keys): name the chosen key in missions and messages as well
+
 ## SemVer v0.296.0
 
-- 2026-12-31 (d6dbc62): feat(input): play with a controller
+- 2026-12-31 (b392345): feat(input): play with a controller
 
 ## SemVer v0.295.0
 

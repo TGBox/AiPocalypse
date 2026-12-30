@@ -2299,7 +2299,7 @@
         "at": {"map": "burg", "unit": "puppe_eins"}
       },
       {
-        "text": "Nummer zwei hat eine Ofentür vor dem Bauch. Drück V und ziel auf die Rübe.",
+        "text": "Nummer zwei hat eine Ofentür vor dem Bauch. Drück {key:aim} und ziel auf die Rübe.",
         "done": "dead:burg:puppe2",
         "at": {"map": "burg", "unit": "puppe_zwei"}
       },
@@ -2308,7 +2308,7 @@
         "done": "open:burg:uebungstruhe",
         "at": {"map": "burg", "object": "uebungstruhe"}
       },
-      {"text": "Drück M und sieh nach, was du eigentlich vorhattest.", "done": "missionen_gesehen"},
+      {"text": "Drück {key:quests} und sieh nach, was du eigentlich vorhattest.", "done": "missionen_gesehen"},
       {
         "text": "Melde dich bei Kerstin am Tor ab.",
         "done": "probe_fertig",
