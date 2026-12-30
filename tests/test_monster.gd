@@ -117,4 +117,13 @@ func test_every_habit_has_words() -> bool:
 	for kind: String in ["head", "quarrel", "shed", "late", "notices", "pulled", "under", "nest", "build"]:
 		if (words.get(kind, []) as Array).is_empty():
 			return false
-	return str(Content.unit("wirt")["name"]).contains("%s")
+	return str(Content.unit("nestwirt")["name"]).contains("%s")
+
+
+## The guest of a dead body once took the name of the innkeeper, and with it his job.
+func test_the_innkeeper_is_not_a_monster() -> bool:
+	var units: Dictionary = Content.load_file("units")
+	for id: String in units:
+		if units[id].get("nature", {}).has("nests") and units[units[id]["nature"]["nests"]].has("dialog"):
+			return false
+	return units["wirt"]["dialog"] == "wirt" and (units["wirt"]["name"] as String).find("%s") < 0

@@ -341,6 +341,32 @@
     ]
   },
   "wirt": {
+    "name": "Wirt Schräg",
+    "hp": 35,
+    "ap": 6,
+    "skill": 40,
+    "weapon": "fists",
+    "xp": 0,
+    "look": {
+      "kind": "person",
+      "coat": "#6d4a34",
+      "hat": "",
+      "skin": "#cf9a74",
+      "hair": "#241b14",
+      "beard": true,
+      "hairdo": "bald",
+      "wear": "suspenders",
+      "build": 1.25,
+      "apron": true
+    },
+    "dialog": "wirt",
+    "barks": [
+      "Das Haus ist gerade. Ulm ist schief.",
+      "Suppe rutscht nach links! Mitgehen! Die Augen nicht mitessen, die gehören zum Service!"
+    ],
+    "wares": "wirt"
+  },
+  "nestwirt": {
     "name": "%s, wieder unterwegs",
     "hp": 28,
     "ap": 7,
@@ -3276,7 +3302,7 @@
     "evasion": 12,
     "look": {"kind": "organ", "color": "#a83a3c", "sort": 0},
     "outlaw": true,
-    "nature": {"nests": "wirt"},
+    "nature": {"nests": "nestwirt"},
     "barks": ["*pocht hoffnungsvoll*", "*mustert deinen Brustkorb wie eine Zweizimmerwohnung*"],
     "calm_if": ["nachwuchs_frei"]
   },
@@ -3291,7 +3317,7 @@
     "evasion": 12,
     "look": {"kind": "organ", "color": "#c98a86", "sort": 1},
     "outlaw": true,
-    "nature": {"nests": "wirt"},
+    "nature": {"nests": "nestwirt"},
     "barks": ["*pfeift*", "*atmet dir nach*"],
     "calm_if": ["nachwuchs_frei"]
   },

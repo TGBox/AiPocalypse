@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.286.1
+
+- 2026-12-30 (18518f7): fix(units): bring back the innkeeper, whose place a monster had taken
+
 ## SemVer v0.286.0
 
-- 2026-12-30 (3f539cc): test(lessons): cover the advice, the practice yard and the locked tunnel
+- 2026-12-30 (5dfafb1): test(lessons): cover the advice, the practice yard and the locked tunnel
 - 2026-12-30 (2b0e15a): feat(burg): add a practice yard and lock the tunnel until it is done or declined
 
 ## SemVer v0.285.0
