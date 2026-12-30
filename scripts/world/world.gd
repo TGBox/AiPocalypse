@@ -218,13 +218,17 @@ func _plan_of(map_id: String) -> Dictionary:
 
 ## What a map does once when the hero arrives under certain conditions.
 func _greet_arrival() -> void:
+	var greeted: bool = false
 	for greeting: Dictionary in map.def.get("arrivals", []):
 		var key: String = "ankunft_" + str(greeting["id"])
 		if state.flags.has(key) or not state.check_all(greeting.get("if", [])):
 			continue
 		state.flags[key] = true
+		greeted = true
 		for effect: Variant in greeting["do"]:
 			_run_effect(str(effect))
+	if greeted: # Whatever the greeting talks about is there right away.
+		_catch_up()
 
 
 func _restore_objects() -> void:
