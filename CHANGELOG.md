@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.291.5
+
+- 2026-12-31 (f4dbaeb): perf(world): draw figures, marks and hints only when they changed
+
 ## SemVer v0.291.4
 
-- 2026-12-31 (72cfc91): perf(props): draw a box in one go instead of three polygons
+- 2026-12-31 (8361fd4): perf(props): draw a box in one go instead of three polygons
 
 ## SemVer v0.291.3
 

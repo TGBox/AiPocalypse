@@ -15,6 +15,7 @@ var wounded: Array[Unit] = []
 var names: bool = false
 
 var _texts: Array[Dictionary] = []
+var _was_busy: bool = false
 
 
 func _init(world_view: WorldView) -> void:
@@ -39,7 +40,10 @@ func _process(delta: float) -> void:
 		entry["life"] = float(entry["life"]) - delta
 		entry["rise"] = float(entry["rise"]) + delta * 9.0
 	_texts = _texts.filter(func(entry: Dictionary) -> bool: return float(entry["life"]) > 0.0)
-	queue_redraw()
+	var busy: bool = not _texts.is_empty() or not wounded.is_empty() or names or hint != ""
+	if busy or _was_busy: # Once more after the last word, to wipe it away.
+		queue_redraw()
+	_was_busy = busy
 
 
 func _draw_life(unit: Unit) -> void:

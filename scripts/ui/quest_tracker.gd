@@ -18,6 +18,7 @@ var goal: Vector2i = Vector2i(-1, -1)
 var goal_unit: Unit = null
 
 var _view: WorldView = null
+var _pointed: bool = false
 var _panel: PanelContainer = UiKit.panel(UiKit.box(Color(0.04, 0.05, 0.03, 0.86), UiKit.METAL_LIGHT, 2, 9))
 var _chapter: Label = UiKit.label("", 19, UiKit.GREEN)
 var _title: Label = UiKit.headline("", 23)
@@ -108,7 +109,10 @@ func _process(delta: float) -> void:
 		_news_left -= delta
 		_news.modulate.a = clampf(_news_left, 0.0, 1.0)
 		_news.visible = _news_left > 0.0
-	queue_redraw()
+	var points: bool = goal.x >= 0 or goal_unit != null
+	if points or _pointed:
+		queue_redraw()
+	_pointed = points
 
 
 func _draw() -> void:

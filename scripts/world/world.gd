@@ -20,6 +20,8 @@ const VICTIM_STANDING: int = -12
 const EDGE: float = 12.0
 const SCROLL_SPEED: float = 760.0
 ## A held right mouse button moves the map after this distance. Less than that is a plain right click.
+## A resting mouse looks again after so many frames.
+const HOVER_PAUSE: int = 6
 const GRAB_DISTANCE: float = 6.0
 ## Way of the mouse with the middle button held that turns the camera by a quarter.
 const TURN_DRAG: float = 110.0
@@ -50,6 +52,7 @@ var battle: Battle = null
 var mode: Mode = Mode.BUSY
 var armed: bool = false
 var attack_mode: String = "single"
+var _hover_place: Vector2 = Vector2.INF
 var sneaking: bool = false
 var floats: FloatLayer = null
 var combat_hud: CombatHud = null
@@ -790,6 +793,10 @@ func _update_hover() -> void:
 
 func _find_hover() -> void:
 	var mouse: Vector2 = view.get_local_mouse_position()
+	var place: Vector2 = view.to_world(mouse)
+	if place == _hover_place and Engine.get_process_frames() % HOVER_PAUSE != 0: # Only what is below a resting mouse may move.
+		return
+	_hover_place = place
 	if not Rect2(Vector2.ZERO, view.size).has_point(mouse):
 		floats.hint = ""
 		view.hover = Vector2i(-1, -1)
