@@ -1,0 +1,288 @@
+{
+  "_start": [
+    {"if": ["winter_da", "!winter_vorbei"], "to": "winter"},
+    {"if": ["num:burg_tage:1", "!rat_1"], "to": "r1"},
+    {"if": ["num:burg_tage:3", "!rat_2"], "to": "r2"},
+    {"if": ["num:burg_tage:5", "!rat_3"], "to": "r3"},
+    {"if": ["num:burg_tage:7", "!rat_4"], "to": "r4"},
+    {"if": ["num:burg_tage:9", "!rat_5"], "to": "r5"},
+    {"if": [], "to": "ruhe"}
+  ],
+  "ruhe": {
+    "text": "Du läutest. Dreißig Leute kommen, stellen sich im Kreis auf und warten. Es gibt nichts zu entscheiden. Sie bleiben trotzdem noch eine Weile stehen, weil es im Kreis windstill ist.",
+    "options": [{"text": "Die Glocke loslassen."}]
+  },
+  "r1": {
+    "text": "Familie Mutschler steht im Kreis, alle vier. Der Vater sitzt. Er ist seit Montag tot, und sie haben ihn jeden Tag zum Essen mitgebracht, wegen der Portion. „Er hat halt keinen Hunger“, sagt die Tochter. „Aber anstellen kann er sich noch.“\n\nEmpörung im Kreis. Einer ruft, der Mutschler habe gestern vorgedrängelt.",
+    "options": [
+      {
+        "text": "Lasst ihm den Platz. Und den Teller.",
+        "do": ["flag:rat_1", "flag:rat_tischgast", "karma:3"],
+        "to": "r1a"
+      },
+      {"text": "Tote essen nicht. Portion gestrichen.", "do": ["flag:rat_1", "karma:-1"], "to": "r1b"},
+      {
+        "text": "Er kann bleiben, aber er muss arbeiten. Wir brauchen eine Vogelscheuche.",
+        "do": ["flag:rat_1", "flag:rat_scheuche", "xp:60"],
+        "to": "r1c"
+      }
+    ]
+  },
+  "r1a": {
+    "text": "Die Mutschlers verbeugen sich. Der Vater auch, etwas tiefer als geplant. Beim Abendessen reicht ihm jemand das Salz. Am nächsten Tag bringen noch zwei Familien ihren Großvater mit.",
+    "options": [{"text": "Guten Appetit, Herr Mutschler."}]
+  },
+  "r1b": {
+    "text": "Man trägt ihn hinaus. Die Tochter sagt: „Er hat noch nie so schnell den Tisch verlassen.“ Am Abend steht sein Teller trotzdem da. Er ist leer, und niemand will es gewesen sein.",
+    "options": [{"text": "Vielleicht hatte er doch Hunger."}]
+  },
+  "r1c": {
+    "text": "Herr Mutschler steht jetzt im Beet, mit Hut und ausgebreiteten Armen. Die Krähen machen einen Bogen um ihn. „Zu Lebzeiten hat er nie im Garten geholfen“, sagt seine Frau. Sie ist sehr gerührt.",
+    "options": [{"text": "Er blüht richtig auf."}]
+  },
+  "r2": {
+    "text": "„Im Brunnen wohnt jemand“, sagt ein Kind. Alle lachen. Dann sagt der Brunnen: „Ja.“\n\nEs ist der Mann, der vor drei Jahren nachsehen wollte, ob das Wünschen geholfen hat. Er heißt Eberle. Man hat ihn für tot gehalten, weil niemand hineingerufen hat. Gelebt hat er von Moos und von dem, was die Leute hineinwerfen. „Dreihundertelf Münzen“, ruft er stolz. „Und einen Zahn!“",
+    "options": [
+      {
+        "text": "Ein Seil, sofort. Er kommt heraus.",
+        "do": ["flag:rat_2", "flag:rat_brunnen_frei", "karma:3", "xp:60"],
+        "to": "r2a"
+      },
+      {
+        "text": "Fragt ihn, ob er überhaupt heraus will.",
+        "do": ["flag:rat_2", "flag:rat_brunnen_bleibt", "karma:1", "xp:80"],
+        "to": "r2b"
+      },
+      {
+        "text": "Er soll erst einmal das Geld heraufschicken.",
+        "do": ["flag:rat_2", "karma:-4", "item:pfandbon:90"],
+        "to": "r2c"
+      }
+    ]
+  },
+  "r2a": {
+    "text": "Es braucht sechs Leute. Eberle blinzelt in den Himmel wie in eine Lampe. Seine Fingernägel sind so lang, dass man ihn sofort im Garten anstellt. „Und?“, fragt er. „Hat es geholfen?“ Auf dem Zettel am Grund stand „WASSER“.",
+    "options": [{"text": "Kommt darauf an, wann du gefragt hast."}]
+  },
+  "r2b": {
+    "text": "Es ist lange still. „Hier unten ist es ruhig“, sagt der Brunnen. „Und alle sind so nett, sie werfen einem Geld zu und wünschen einem was.“ Seitdem lässt man ihm mittags eine Portion hinunter. Wer Kummer hat, setzt sich an den Rand und erzählt. Eberle sagt immer dasselbe: „Von hier unten sieht das ganz klein aus.“",
+    "options": [{"text": "Mahlzeit, Herr Eberle."}]
+  },
+  "r2c": {
+    "text": "Der Eimer kommt herauf, voll Münzen, obenauf ein Zahn. „Und jetzt ich“, ruft Eberle. Man sieht einander an. Man sieht dich an. Bis zum Abend ruft er noch. Danach werfen die Kinder nichts mehr hinein, und keiner setzt sich mehr an den Rand.",
+    "options": [{"text": "Neunzig Bons sind neunzig Bons."}]
+  },
+  "r3": {
+    "text": "Zwei Tragen im Kreis. Auf der einen liegt Kurt Abeles Enkelin, sechs, mit Fieber. Auf der anderen liegt die alte Frau Schempp, die als Einzige weiß, wie man die Pumpe zum Laufen bringt, wenn sie wieder stehen bleibt. Beide haben dasselbe. Es gibt noch eine Dosis.\n\nDie Enkelin sagt: „Die Oma darf.“ Frau Schempp sagt: „Halt den Mund, Kind, ich verhandle hier.“",
+    "options": [
+      {
+        "text": "Das Kind bekommt sie.",
+        "do": ["flag:rat_3", "residents:-1", "karma:2", "flag:schempp_tot"],
+        "to": "r3a"
+      },
+      {
+        "text": "Frau Schempp bekommt sie. Die Pumpe hält uns alle am Leben.",
+        "do": ["flag:rat_3", "residents:-1", "karma:-2", "water:3", "flag:enkelin_tot"],
+        "to": "r3b"
+      },
+      {
+        "text": "Beide bekommen die Hälfte, und ich bleibe bei ihnen sitzen.",
+        "skill": "medicine",
+        "min": 50,
+        "do": ["flag:rat_3", "karma:5", "xp:180", "time:600"],
+        "to": "r3c"
+      },
+      {
+        "text": "Agathe, mach auf. Wir haben eine Krankenstube.",
+        "if": ["num:raum_krank:1", "einzug_agathe"],
+        "do": ["flag:rat_3", "karma:5", "xp:180"],
+        "to": "r3d"
+      }
+    ]
+  },
+  "r3a": {
+    "text": "Das Fieber sinkt noch in der Nacht. Frau Schempp verlangt Papier. Sie zeichnet bis zum Morgen die Pumpe auf, Schraube für Schraube, und schreibt unten hin: „Für das Kind. Wenn sie groß ist. Nicht für den Maier.“ Dann legt sie den Stift hin, sehr ordentlich, parallel zur Tischkante.",
+    "options": [{"text": "Den Plan gut aufheben."}]
+  },
+  "r3b": {
+    "text": "Frau Schempp steht nach zwei Tagen wieder an der Pumpe. Sie redet mit niemandem. An den Druckmesser hat sie ein kleines Paar Schuhe gehängt, Größe siebenundzwanzig, und die Pumpe läuft besser als je zuvor. Man hört sie abends mit ihr sprechen. Mit der Pumpe, vermutlich.",
+    "options": [{"text": "Leise gehen."}]
+  },
+  "r3c": {
+    "text": "Zehn Stunden, zwei Eimer, ein Lied, das keiner von euch zu Ende kann. Gegen Morgen schlafen beide. Beide atmen. Frau Schempp macht ein Auge auf. „Eine halbe Dosis“, sagt sie. „Dann schulden Sie mir ja noch eine halbe.“",
+    "options": [{"text": "Ich schreibe es an."}]
+  },
+  "r3d": {
+    "text": "Agathe rollt beide hinein, wirft einen Blick auf die eine Dosis und wirft sie weg. „Abgelaufen, 2069“, sagt sie. „Damit hätten Sie eine umgebracht und die andere enttäuscht.“ Dann kocht sie Suppe. Es dauert drei Tage, und beide überleben, vor allem die Suppe.",
+    "options": [{"text": "Gut, dass wir gefragt haben."}]
+  },
+  "r4": {
+    "text": "Vor dem Tor stehen elf Leute aus der Weststadt. Sie haben einen Handwagen, eine Ziege und eine Kiste. „Wir essen wenig“, ruft der Älteste. Die Ziege sieht aus, als könnte sie das bestätigen.\n\nIm Kreis wird gerechnet. Elf Leute sind sechs Töpfe, bis sie arbeiten können. Jemand fragt leise, was eine Ziege wert ist.",
+    "options": [
+      {
+        "text": "Aufmachen. Alle elf. Und die Ziege.",
+        "if": ["num:vorrat:6"],
+        "do": ["flag:rat_4", "flag:rat_fremde_da", "add:vorrat:-6", "residents:11", "karma:5", "xp:120"],
+        "to": "r4a"
+      },
+      {"text": "Kein Platz. Es tut mir leid.", "do": ["flag:rat_4", "karma:-3"], "to": "r4b"},
+      {"text": "Was ist in der Kiste?", "to": "r4c"}
+    ]
+  },
+  "r4a": {
+    "text": "Das Tor geht auf. Niemand sagt etwas, dann nimmt Vroni dem Ältesten den Handwagen ab. Die Ziege frisst als Erstes den Aushang mit den Wasserständen. Seitdem ist die Stimmung besser.",
+    "options": [{"text": "Willkommen. Bitte hinten anstellen."}]
+  },
+  "r4b": {
+    "text": "Sie nicken, als hätten sie es ausgerechnet. Am Morgen sitzen elf Leute vor dem Tor, ordentlich nebeneinander, mit Raureif in den Wimpern. Die Ziege steht dabei und wartet, dass einer aufsteht. Kerstin geht an diesem Tag nicht hinaus.",
+    "do": ["residents:0", "add:vorrat:2"],
+    "options": [{"text": "Die Ziege holen wir herein."}]
+  },
+  "r4c": {
+    "text": "„Unser Zwölfter“, sagt der Älteste. „Er hat gesagt, wenn wir niemanden finden, sollen wir ihn unterwegs essen. Wir haben es nicht fertiggebracht. Er war Vegetarier.“ In der Kiste liegt er, die Hände gefaltet, mit einer Rübe darin.",
+    "options": [
+      {
+        "text": "Aufmachen. Alle zwölf.",
+        "if": ["num:vorrat:6"],
+        "do": ["flag:rat_4", "flag:rat_fremde_da", "add:vorrat:-6", "residents:11", "karma:5", "xp:140"],
+        "to": "r4a"
+      },
+      {"text": "Kein Platz. Es tut mir leid.", "do": ["flag:rat_4", "karma:-3"], "to": "r4b"}
+    ]
+  },
+  "r5": {
+    "text": "Die Kinder haben Maier beerdigt. Zum Spielen. Er liegt bis zum Kinn im Beet, mit Blumen, und eine Siebenjährige hält die Rede. „Er war alt“, sagt sie. „Und jetzt ist er weg.“ Maier hustet. „Pscht“, sagt sie.\n\nDie Eltern sind sich nicht einig, ob das gesund ist. Maier sagt, es sei das erste Mal seit Jahren, dass ihm der Rücken nicht wehtut.",
+    "alt": [
+      {
+        "if": ["maier_tot"],
+        "text": "Die Kinder haben Maier ausgegraben. Zum Spielen. Er sitzt im Beet, mit Hut, und eine Siebenjährige erklärt ihm, was er alles verpasst hat. „Und dann kam Wasser“, sagt sie. „Du hättest nur noch ein bisschen warten müssen.“\n\nDie Eltern sind sich nicht einig, ob das gesund ist. Maier sieht zufrieden aus, soweit noch etwas da ist, das so aussehen kann."
+      }
+    ],
+    "options": [
+      {"text": "Ausgraben, abwaschen, Hausaufgaben.", "do": ["flag:rat_5", "karma:1", "xp:40"], "to": "r5a"},
+      {
+        "text": "Liegen lassen. Er hat es sich verdient.",
+        "do": ["flag:rat_5", "karma:2", "xp:60"],
+        "to": "r5b"
+      },
+      {"text": "Eintritt verlangen.", "do": ["flag:rat_5", "item:pfandbon:45", "xp:40"], "to": "r5c"}
+    ]
+  },
+  "r5a": {
+    "text": "Die Kinder waschen ihn, sehr gründlich, mit der Bürste für die Rüben. Die Trauerrede müssen sie zur Strafe zweihundertmal abschreiben. Schäuffele hebt alle zweihundert auf. „Man weiß nie“, sagt sie.",
+    "options": [{"text": "Stimmt auch wieder."}]
+  },
+  "r5b": {
+    "text": "Am nächsten Tag liegen vier Leute im Beet. Am übernächsten gibt es eine Warteliste. Die Kinder tragen kleine schwarze Hüte und sind sehr streng. „Augen zu“, sagen sie. „Und nicht über die Arbeit reden.“",
+    "options": [{"text": "Tragt mich für Donnerstag ein."}]
+  },
+  "r5c": {
+    "text": "Es kommen Leute aus dem Fischerviertel. Einer weint so sehr, dass Maier ihm aus dem Beet heraus sein Beileid ausspricht. Der Mann geht als neuer Mensch nach Hause. Die Kinder verlangen inzwischen zwanzig Prozent.",
+    "options": [{"text": "Kultur darf etwas kosten."}]
+  },
+  "winter": {
+    "text": "Alle sind da. Der Atem steht über ihnen wie eine zweite, dünnere Versammlung. In der Mitte steht der Topf. Hedwig hat ihn umgedreht. Es fällt ein Lorbeerblatt heraus.\n\n„2119 haben wir gelost“, sagt einer der Alten. „Es war ein gutes Gulasch“, sagt ein anderer, und dann schaut er sehr lange auf seine Schuhe. Zweihundert Leute sehen dich an. Einige sehen dabei auf deine Oberschenkel.",
+    "options": [
+      {
+        "text": "Die Speisekammer aufschließen. Es reicht für alle.",
+        "if": ["num:vorrat:24"],
+        "do": [
+          "flag:winter_vorbei",
+          "quest:winter:done",
+          "add:vorrat:-10",
+          "flag:winter_satt",
+          "karma:6",
+          "xp:500"
+        ],
+        "to": "w_satt"
+      },
+      {
+        "text": "Hermann fragen. Er wächst nach.",
+        "if": ["hermann_burg"],
+        "do": ["flag:winter_vorbei", "quest:winter:done", "flag:winter_teig", "karma:5", "xp:450"],
+        "to": "w_teig"
+      },
+      {
+        "text": "Im Eis am Donauufer liegt ein Wels von zwei Tonnen.",
+        "if": ["donauwels_tot"],
+        "do": [
+          "flag:winter_vorbei",
+          "quest:winter:done",
+          "flag:winter_wels",
+          "karma:4",
+          "xp:450",
+          "add:vorrat:15"
+        ],
+        "to": "w_wels"
+      },
+      {
+        "text": "Die Toten aus Reihe vier. Sie haben nichts mehr vor.",
+        "sure": "Danach wird auf der Burg nie wieder jemand einen Eintopf essen, ohne vorher das Totenbuch aufzuschlagen.",
+        "do": [
+          "flag:winter_vorbei",
+          "quest:winter:done",
+          "flag:winter_tote",
+          "karma:-4",
+          "xp:300",
+          "add:vorrat:10"
+        ],
+        "to": "w_tote"
+      },
+      {
+        "text": "Lose ziehen. Wie damals.",
+        "sure": "Jemand aus diesem Kreis wird heute Abend auf dem Tisch stehen, und nicht, um eine Rede zu halten.",
+        "to": "w_los"
+      },
+      {"text": "Noch nicht. Ich besorge vorher etwas."}
+    ]
+  },
+  "w_satt": {
+    "text": "Du schließt auf. Es ist sehr still, als die Leute hineinsehen. Rüben, Brot, Würste, Regale voll. Jemand fängt an zu lachen, und dann muss er sich setzen.\n\nEs gibt Eintopf. Er enthält ausschließlich Zutaten. Hedwig stellt einen Teller auf den Platz neben Schäuffele, voll bis zum Rand, und niemand fragt, für wen. Am Morgen ist er leer. Man einigt sich darauf, dass es die Ziege war.",
+    "options": [{"text": "Guten Appetit. Alle."}]
+  },
+  "w_teig": {
+    "text": "„Nehmt“, sagt Hermann. Er sagt es weich, wie alles. Er teilt sich von selbst, in zweihundert gleiche Stücke und ein größeres für die Kinder. Es tue nicht weh, sagt er, es sei eher wie ausatmen.\n\nIm Ofen singen die Brote leise. Am Morgen ist Hermann wieder so groß wie vorher, und alle haben ein warmes Gefühl im Bauch, das ihnen Fragen stellt.",
+    "options": [{"text": "Danke, Hermann."}]
+  },
+  "w_wels": {
+    "text": "Vierzig Leute, drei Schlitten, eine Säge. In seinem Magen finden sie zwei Fahrräder, ein Klavier und einen Angler, der höflich fragt, ob er noch bleiben könne, bis es taut.\n\nEs gibt Gulasch. Fischgulasch. Die Alten essen den ersten Löffel mit geschlossenen Augen und den zweiten mit offenen. „Schmeckt gar nicht nach Post“, sagt einer. Er weint dabei ein wenig.",
+    "options": [{"text": "Mit Paprika."}]
+  },
+  "w_tote": {
+    "text": "Gustl gräbt die ganze Nacht. Er entschuldigt sich bei jedem einzeln. „Reihe vier ist noch gut“, sagt er. „Reihe drei ist mehr etwas für Brühe.“ Hedwig bringt von sich aus Erwin. „Er hat es ja schriftlich.“\n\nVor dem Essen liest Schäuffele die Zutaten vor, mit Geburtsdatum. Danach ist es so still, dass man das Kauen hört. Niemand ist gestorben. Es fühlt sich nur an, als müsste man sich dafür bei jemandem bedanken, und der ist gerade verdaut.",
+    "options": [{"text": "Aufessen gehört sich so."}]
+  },
+  "w_los": {
+    "text": "Zweihundert Halme, einer kurz. Sie gehen im Kreis herum, sehr langsam. Kurt Abele zieht lang. Vroni zieht lang und muss sich übergeben. Dann ist der Halm bei dir.\n\nDu ziehst den kurzen. Natürlich. Du bist schließlich da, und das ist hier noch keinem gut bekommen.",
+    "options": [
+      {
+        "text": "Den kurzen Halm hochhalten. „Mit Paprika, bitte.“",
+        "do": ["flag:winter_vorbei", "quest:winter:done", "flag:winter_ich", "karma:8", "xp:500", "hurt:60"],
+        "to": "w_ich"
+      },
+      {
+        "text": "Ihn unauffällig gegen den von Herrn Krautter tauschen.",
+        "sure": "Herr Krautter ist einundsiebzig und hat dir einmal eine Decke geliehen. Er schaut gerade woandershin.",
+        "do": [
+          "flag:winter_vorbei",
+          "quest:winter:done",
+          "flag:winter_los",
+          "karma:-15",
+          "xp:200",
+          "residents:-1",
+          "add:vorrat:4"
+        ],
+        "to": "w_krautter"
+      }
+    ]
+  },
+  "w_ich": {
+    "text": "Es ist lange still. Dann steht Hedwig auf, das Messer in der Hand, geht um dich herum und misst mit den Augen. „An dem ist nichts dran“, sagt sie. „Nur Lauferei und Wundspray. Das macht den ganzen Topf bitter.“\n\nSie nimmt ein Stück. Es ist kein großes Stück, und du hattest davon zwei. Dann holt jeder, was er unter der Matratze versteckt hat. Es sind einunddreißig Dosen, ein Schinken und eine Gans, die noch lebt und sehr beleidigt ist. Es reicht bis zum Frühjahr.",
+    "do": ["add:vorrat:12"],
+    "options": [{"text": "Welches Stück war das eigentlich?"}]
+  },
+  "w_krautter": {
+    "text": "„Na so was“, sagt Herr Krautter und dreht den Halm im Licht. „Ich habe noch nie etwas gewonnen.“ Er zieht die Schuhe aus und stellt sie ordentlich nebeneinander. Er fragt, ob seine Decke jemand braucht. Er sieht dabei dich an, sehr freundlich.\n\nEs ist ein gutes Gulasch. Du bekommst zwei Teller. Niemand sagt etwas. Um neun am nächsten Morgen fehlt er, und alle merken es gleichzeitig.",
+    "options": [{"text": "Aufessen."}]
+  }
+}

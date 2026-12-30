@@ -1,5 +1,6 @@
 {
   "_start": [
+    {"if": ["einzug_halm"], "to": "burg_da"},
     {"if": ["leitung_frei"], "to": "danach"},
     {"if": ["halm_bereit"], "to": "bereit"},
     {"if": [], "to": "start"}
@@ -29,7 +30,33 @@
   },
   "danach": {
     "text": "„Er ist drangegangen“, sagt Halm. Er sagt es zu den Socken, zum Pult und zum Fenster. „Ich habe siebenundsiebzig Jahre geschlafen, und er hat am zweiten Klingeln abgenommen.“",
-    "options": [{"text": "Ruhen Sie sich aus.", "to": "ruhe"}]
+    "options": [
+      {
+        "text": "Auf der Wilhelmsburg ist ein Bett frei. Kommen Sie mit.",
+        "if": ["beds", "!einzug_halm"],
+        "to": "burg_ein"
+      },
+      {"text": "Ruhen Sie sich aus.", "to": "ruhe"}
+    ]
   },
-  "ruhe": {"text": "„Um Gottes willen“, sagt Halm. „Nie wieder.“", "options": [{"text": "Verstehe."}]}
+  "ruhe": {
+    "text": "„Um Gottes willen“, sagt Halm. „Nie wieder.“",
+    "options": [
+      {
+        "text": "Auf der Wilhelmsburg ist ein Bett frei. Kommen Sie mit.",
+        "if": ["beds", "!einzug_halm"],
+        "to": "burg_ein"
+      },
+      {"text": "Verstehe."}
+    ]
+  },
+  "burg_ein": {
+    "text": "„Ein Bett?“ Halm weicht zurück, bis das Sendepult ihn aufhält. „Bitte kein Bett.“ „Dann eine Nachtwache“, sagst du. Er wird ruhiger. „Im Stehen?“, fragt er. „Die ganze Nacht?“ Es ist das schönste Angebot, das man ihm seit siebenundsiebzig Jahren gemacht hat.",
+    "do": ["flag:einzug_halm", "add:bewohner:1", "xp:90", "karma:1", "remove:halm"],
+    "options": [{"text": "Bis gleich auf der Burg."}]
+  },
+  "burg_da": {
+    "text": "„Moment mal“, ruft Halm, als du kommst. Dann erkennt er dich und wird rot. „Es klappt“, flüstert er. „Ich sage es, und die Leute bleiben stehen. Gestern ist sogar einer umgekehrt. Er hatte zwei Messer dabei und hat sich entschuldigt.“",
+    "options": [{"text": "Schön, dass Sie da sind."}]
+  }
 }

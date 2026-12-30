@@ -1,5 +1,9 @@
 {
-  "_start": [{"if": ["kevin_fertig"], "to": "fertig"}, {"if": [], "to": "start"}],
+  "_start": [
+    {"if": ["einzug_dauerstudent"], "to": "burg_da"},
+    {"if": ["kevin_fertig"], "to": "fertig"},
+    {"if": [], "to": "start"}
+  ],
   "start": {
     "text": "Auf den Stufen des Hörsaals sitzt ein junger Mann mit sehr altem Bart. „Psst“, sagt er. „Vorlesung.“ Vorn am Pult liegt seit 2071 der Professor. „Er macht gerade eine Kunstpause.“",
     "options": [
@@ -42,6 +46,22 @@
   },
   "fertig": {
     "text": "Kevin steht am Ausgang und schaut hinaus. „Ist das immer so hell?“, fragt er.",
-    "options": [{"text": "Nur tagsüber."}]
+    "options": [
+      {
+        "text": "Auf der Wilhelmsburg ist ein Bett frei. Komm mit.",
+        "if": ["beds", "!einzug_dauerstudent"],
+        "to": "burg_ein"
+      },
+      {"text": "Nur tagsüber."}
+    ]
+  },
+  "burg_ein": {
+    "text": "„Als was?“, fragt Kevin. „Als Lehrer“, sagst du. Er denkt nach. „Muss ich da etwas wissen?“ Du schüttelst den Kopf. Zum ersten Mal seit hundertvierundfünfzig Semestern hat er es eilig.",
+    "do": ["flag:einzug_dauerstudent", "add:bewohner:1", "xp:90", "karma:1", "remove:dauerstudent"],
+    "options": [{"text": "Bis gleich auf der Burg."}]
+  },
+  "burg_da": {
+    "text": "„Heute hatten wir Zukunftskunde“, sagt Kevin. „Ein Mädchen hat gefragt, ob es eine gibt. Ich habe gesagt: Das kommt in der Prüfung dran.“ Er strahlt. Hinter ihm schießen die Kinder Papierkugeln. Es sind keine aus Papier.",
+    "options": [{"text": "Schön, dass du da bist."}]
   }
 }

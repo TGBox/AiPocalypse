@@ -1,5 +1,9 @@
 {
-  "_start": [{"if": ["litze_kennt"], "to": "wieder"}, {"if": [], "to": "start"}],
+  "_start": [
+    {"if": ["einzug_litze"], "to": "burg_da"},
+    {"if": ["litze_kennt"], "to": "wieder"},
+    {"if": [], "to": "start"}
+  ],
   "start": {
     "text": "Eine Novizin steckt etwas sehr schnell in den Ärmel. Der Ärmel piept. „Das war mein Magen“, sagt sie. Der Ärmel piept noch einmal, trauriger.",
     "do": ["flag:litze_kennt"],
@@ -52,7 +56,21 @@
         "do": ["item:akku:-1", "karma:3", "xp:60", "flag:benno_ok", "lore:benno"],
         "to": "satt"
       },
+      {
+        "text": "Auf der Wilhelmsburg ist ein Bett frei. Komm mit.",
+        "if": ["beds", "!einzug_litze"],
+        "to": "burg_ein"
+      },
       {"text": "Gute Besserung, Magen."}
     ]
+  },
+  "burg_ein": {
+    "text": "Der Ärmel piept fragend. „Darf Benno dort laut sein?“, flüstert Litze. „Dort ist sowieso ständig jemand laut“, sagst du. Sie zieht die Kutte über den Kopf und legt sie gefaltet auf eine Bank. Darunter trägt sie noch eine Kutte. „Eine für die Übergangszeit“, sagt sie.",
+    "do": ["flag:einzug_litze", "add:bewohner:1", "xp:90", "karma:1", "remove:litze", "rep:stecker:-4"],
+    "options": [{"text": "Bis gleich, Magen."}]
+  },
+  "burg_da": {
+    "text": "„Benno hat jetzt Geschwister“, sagt Litze. Auf der Werkbank sitzen ein Wecker, eine Waage und ein Rauchmelder. Alle drei haben Namen, und der Rauchmelder schläft schlecht. „Der Orden sagt, ich bin verloren. Benno sagt: piep.“",
+    "options": [{"text": "Schön, dass du da bist."}]
   }
 }

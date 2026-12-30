@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.272.0
+
+- 2026-12-30 (c0ee23e): feat(burg): build up the fortress, hold council and face the goulash winter
+
 ## SemVer v0.271.0
 
-- 2026-12-30 (0c632c1): feat(burg): draw building sites, beds, crops and the big pot
+- 2026-12-30 (277fb78): feat(burg): draw building sites, beds, crops and the big pot
 
 ## SemVer v0.270.0
 

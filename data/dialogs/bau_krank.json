@@ -1,0 +1,18 @@
+{
+  "start": {
+    "text": "Unter dem Schutt liegen drei Bettgestelle, ein Vorhang und der letzte Patient. An seinem Fuß hängt ein Zettel: „Bitte nüchtern bleiben.“ Das ist er seit 2090.\n\nMit etwas Metall für die Beine, zwei Dosen Wundspray und Geld für Laken wäre das hier wieder eine Krankenstube.",
+    "options": [
+      {
+        "text": "Ausräumen und Betten aufstellen.",
+        "needs": {"schrott": 4, "wundspray": 2, "pfandbon": 40},
+        "to": "fertig"
+      },
+      {"text": "Später. Man soll nichts überstürzen, was seit Jahrzehnten liegt."}
+    ]
+  },
+  "fertig": {
+    "text": "Vier Stunden später stehen drei Betten in der Nische. Den letzten Patienten hat Gustl geholt. Er wog fast nichts und hatte einen Termin um halb drei.\n\nDie erste Kranke liegt schon. Sie hat sich beim Zuschauen den Rücken verrenkt.",
+    "do": ["add:raum_krank:1", "time:240", "xp:80"],
+    "options": [{"text": "Schön ist es geworden."}]
+  }
+}

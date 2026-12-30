@@ -1710,5 +1710,15 @@
     "icon": "sausage",
     "heal": 45,
     "used": "Sie findet den Weg allein. Du spürst ein Klopfen, dann ein dankbares Seufzen, dann gar nichts mehr."
+  },
+  "letzter_brief": {
+    "name": "Unzugestellter Brief",
+    "type": "misc",
+    "weight": 0,
+    "value": 0,
+    "icon": "paper",
+    "picture": "paper",
+    "keep": true,
+    "text": "An Fräulein S., Wilhelmsburg. Absender: Zoller, Post. Er riecht nach Lorbeer."
   }
 }

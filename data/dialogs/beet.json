@@ -1,0 +1,24 @@
+{
+  "start": {
+    "text": "Es wächst. Man hört es sogar, wenn man still ist. Gustl sagt, das sei normal, er höre es seit vierzig Jahren.",
+    "options": [
+      {
+        "text": "Eine Stunde Unkraut jäten. Und das, was so ähnlich aussieht.",
+        "if": ["!num:gejaetet:5"],
+        "do": ["time:60", "add:gejaetet:1", "add:vorrat:1", "xp:10"]
+      },
+      {
+        "text": "Drei weitere Beete anlegen.",
+        "if": ["num:raum_garten:1", "!num:raum_garten:2"],
+        "needs": {"schrott": 5, "seil": 1, "pfandbon": 70},
+        "to": "ausbau"
+      },
+      {"text": "Den Radieschen Glück wünschen."}
+    ]
+  },
+  "ausbau": {
+    "text": "Für drei Beete reicht der Dünger nicht, also hat Gustl herumgefragt. Elf Leute haben sich vormerken lassen. „Ich will Bohnen werden“, hat Frau Mutschler gesagt. „Mein Mann konnte Bohnen nie ausstehen.“\n\nDas Seil hält die Vogelscheuche. Sie hat sich zweimal losgemacht.",
+    "do": ["add:raum_garten:1", "time:240", "xp:120"],
+    "options": [{"text": "Bis zur Ernte."}]
+  }
+}

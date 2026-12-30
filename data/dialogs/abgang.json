@@ -1,5 +1,9 @@
 {
-  "_start": [{"if": ["abgang_echt"], "to": "still"}, {"if": [], "to": "start"}],
+  "_start": [
+    {"if": ["einzug_abgang"], "to": "burg_da"},
+    {"if": ["abgang_echt"], "to": "still"},
+    {"if": [], "to": "start"}
+  ],
   "start": {
     "text": "Ein Mann im Rüschenhemd stirbt an einer Säule. Er rutscht, röchelt, hebt noch einmal die Hand. Dann macht er sich eine Notiz. „Mit links“, murmelt er. „Achttausendundzwölf.“",
     "options": [
@@ -13,6 +17,11 @@
     "options": [
       {"text": "Dann geh nach Hause.", "to": "heim"},
       {"text": "Wie stirbt man richtig?", "to": "lernen"},
+      {
+        "text": "Auf der Wilhelmsburg ist ein Bett frei. Kommen Sie mit.",
+        "if": ["beds", "!einzug_abgang"],
+        "to": "burg_ein"
+      },
       {"text": "Hals- und Beinbruch."}
     ]
   },
@@ -42,5 +51,14 @@
   "still": {
     "text": "Herr Abgang liegt vor der Säule. Er hat die Augen offen. Neben ihm liegen achtundvierzig Papierrosen.",
     "options": [{"text": "Verbeugen."}]
+  },
+  "burg_ein": {
+    "text": "„Eine Burg?“ Herr Abgang richtet sich auf. „Mit Hof? Mit Balkon?“ Er sieht schon alles vor sich. „Zweihundert Leute, und jeden Abend sind es dieselben. Dann muss ich ja jedes Mal anders sterben.“ Er fasst sich ans Herz. Diesmal ist es Freude, sagt er. Man muss es ihm glauben.",
+    "do": ["flag:einzug_abgang", "add:bewohner:1", "xp:90", "karma:1", "remove:abgang", "flag:abgang_heim"],
+    "options": [{"text": "Bis gleich auf der Burg."}]
+  },
+  "burg_da": {
+    "text": "„Gestern bin ich an einer Rübe gestorben“, sagt Herr Abgang. „Zwei Zugaben. Die Rübe hat Blumen bekommen.“ Er senkt die Stimme. „Heute sterbe ich im Schlaf. Es ist eine sehr stille Rolle. Bitte husten Sie nicht.“",
+    "options": [{"text": "Schön, dass Sie da sind."}]
   }
 }

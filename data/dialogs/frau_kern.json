@@ -1,5 +1,9 @@
 {
-  "_start": [{"if": ["wg_dank"], "to": "danach"}, {"if": [], "to": "start"}],
+  "_start": [
+    {"if": ["einzug_frau_kern"], "to": "burg_da"},
+    {"if": ["wg_dank"], "to": "danach"},
+    {"if": [], "to": "start"}
+  ],
   "start": {
     "text": "Frau Kern steht ganz allein in der Küche und dreht sich im Kreis. Es geht. „Murat ist verreist“, sagt sie. „Zum ersten Mal ohne mich. Er hat schon zweimal geschrieben.“ Aus dem Bad hört man Wasser und Gesang. „Herr Vogt ist wach. Seit gestern. Er hat uns so viel zu erzählen, der arme Mann, er hat alles gehört.“",
     "options": [
@@ -18,6 +22,22 @@
   },
   "danach": {
     "text": "„Ich habe heute eine ganze Tafel Schokolade gegessen“, sagt Frau Kern. „Niemand hat mitgekaut.“",
-    "options": [{"text": "Guten Appetit."}]
+    "options": [
+      {
+        "text": "Auf der Wilhelmsburg ist ein Bett frei. Kommen Sie mit.",
+        "if": ["beds", "!einzug_frau_kern"],
+        "to": "burg_ein"
+      },
+      {"text": "Guten Appetit."}
+    ]
+  },
+  "burg_ein": {
+    "text": "„Auf einer Burg?“ Frau Kern sieht sich in ihrer Küche um. Es ist sehr viel Platz darin. Sie hat gestern dreimal für alle gedeckt. „Wie viele wären es denn beim Essen?“, fragt sie. „Zweihundert“, sagst du. Sie bindet sich die Schürze um. Sie hat sie die ganze Zeit in der Hand gehabt.",
+    "do": ["flag:einzug_frau_kern", "add:bewohner:1", "xp:90", "karma:1", "remove:frau_kern"],
+    "options": [{"text": "Bis gleich auf der Burg."}]
+  },
+  "burg_da": {
+    "text": "„Hier isst nie einer allein“, sagt Frau Kern und rührt. „Und wenn doch, setzt sich ein Toter dazu. Das finde ich sehr aufmerksam.“ Ihr linkes Knie will sich setzen. Sie lässt es.",
+    "options": [{"text": "Schön, dass Sie da sind."}]
   }
 }

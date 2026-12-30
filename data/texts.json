@@ -736,6 +736,41 @@
       "if": ["!geht_weiter", "!ende_stelle"],
       "art": "hero",
       "text": "Und du? Du bekamst einen Teller Suppe und ein Bett, das eigentlich nicht existiert. Auf dem Kreuz, das sie für dich geschnitzt hatten, trocknet jetzt Wäsche. Im Buch steht neben der Zweihundert, mit Bleistift: „plus eins“."
+    },
+    {
+      "if": ["winter_satt"],
+      "art": "tower",
+      "text": "In jenem Winter gab es auf der Wilhelmsburg Eintopf. Es war nur Eintopf darin. Man spricht noch heute davon, mit gesenkter Stimme, als wäre es unanständig gewesen.\nNeben Schäuffele steht seitdem ein zweiter Teller. Pünktlich um neun ist er leer."
+    },
+    {
+      "if": ["winter_teig"],
+      "art": "tower",
+      "text": "Hermann hat die Burg über den Winter gebracht. Seitdem ist ein bisschen von ihm in jedem, und manchmal sagen zweihundert Leute gleichzeitig dasselbe Wort. Meistens ist es „warm“."
+    },
+    {
+      "if": ["winter_wels"],
+      "art": "tower",
+      "text": "Der Wels reichte bis in den April. Aus den Gräten haben die Kinder ein Klettergerüst gebaut, und in seinem Schädel wohnt jetzt eine junge Familie. Sie klagt über den Geruch, aber nicht über die Miete."
+    },
+    {
+      "if": ["winter_tote"],
+      "art": "tower",
+      "text": "Es ist in jenem Winter niemand verhungert. Reihe vier ist seitdem leer, und wer davorsteht, sagt leise: „Danke, es hat geschmeckt.“ Gustl hat einen Stein gesetzt. Darauf steht ein Rezept."
+    },
+    {
+      "if": ["winter_los"],
+      "art": "tower",
+      "text": "Herr Krautter fehlt jeden Morgen um neun. Jemand hat am Aushang eine Zahl ergänzt, die zu hoch ist. Es war deine Schrift."
+    },
+    {
+      "if": ["winter_ich"],
+      "art": "tower",
+      "text": "In der Speisekammer der Burg steht ein Einmachglas mit der Aufschrift „Mit Paprika, bitte“. Niemand hat es je geöffnet. Jeden Winter stellt man es auf den Tisch, und dann holt jeder, was er unter der Matratze hat."
+    },
+    {
+      "if": ["num:bewohner:6", "num:raum_kammer:2"],
+      "art": "tower",
+      "text": "Die Kammern der Burg sind voll. An der Wand, neben den acht Strichen, wird jetzt weitergezählt, aber in die andere Richtung: ein Strich für jeden, der noch da ist."
     }
   ],
   "credits": "A(I)Pocalypse\n\nSterben bleibt immer gleich.\nDu lebst noch. Glückwunsch.\n\nDanke fürs Spielen.",

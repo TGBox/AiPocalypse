@@ -123,6 +123,214 @@
       "name": "Erwin",
       "text": "Er liegt hier, bis der Boden weich genug ist. Der Rest von ihm wird noch gesucht. Den Suppentopf will niemand fragen.",
       "solid": false
+    },
+    {
+      "id": "bau_krank",
+      "at": [14, 2],
+      "prop": "site",
+      "name": "Schutt in der Nische",
+      "text": "Hier war einmal ein Krankenzimmer. Unter dem Schutt liegt noch ein Patient. Er hat Geduld.",
+      "dialog": "bau_krank",
+      "if": ["!num:raum_krank:1"]
+    },
+    {
+      "id": "bau_werk",
+      "at": [4, 19],
+      "prop": "site",
+      "name": "Haufen unter der Plane",
+      "text": "Werkzeug, Bretter, ein Schuh mit Inhalt. Die beiden Huber wollten hier aufräumen.",
+      "dialog": "bau_werk",
+      "if": ["!num:raum_werk:1"]
+    },
+    {
+      "id": "bau_garten",
+      "at": [24, 19],
+      "prop": "site",
+      "name": "Tote Ecke",
+      "text": "Hier hat Gustl einmal Schnittlauch gesät. Er kam heraus, sah sich um und ging wieder hinein.",
+      "dialog": "bau_garten",
+      "if": ["!num:raum_garten:1"]
+    },
+    {
+      "id": "bau_kammer",
+      "at": [31, 10],
+      "prop": "site",
+      "name": "Zugemauerte Tür",
+      "text": "Frischer Mörtel von 2119. Wer das Ohr anlegt, hört nichts. Früher hat man etwas gehört.",
+      "dialog": "bau_kammer",
+      "if": ["!num:raum_kammer:1"]
+    },
+    {
+      "id": "krankenbett",
+      "at": [13, 2],
+      "prop": "bed",
+      "name": "Krankenbett",
+      "text": "Frisch bezogen. Der Fleck ist alt, und man hat ihm einen Namen gegeben.",
+      "dialog": "krankenbett",
+      "if": ["num:raum_krank:1"]
+    },
+    {
+      "id": "krankenbett2",
+      "at": [13, 5],
+      "prop": "bed",
+      "name": "Zweites Krankenbett",
+      "text": "Hier liegt meistens jemand. Gerade ist es noch warm.",
+      "dialog": "krankenbett",
+      "if": ["num:raum_krank:1"]
+    },
+    {
+      "id": "op_tisch",
+      "at": [15, 2],
+      "prop": "optable",
+      "name": "Operationstisch",
+      "text": "Aus der Metzgerei. Auf der Seite steht noch „Schulter, Bug, Hachse“, mit gestrichelten Linien.",
+      "dialog": "krankenbett",
+      "if": ["num:raum_krank:2"]
+    },
+    {
+      "id": "werkbank",
+      "at": [4, 19],
+      "prop": "workbench",
+      "name": "Werkbank",
+      "text": "Der Schraubstock ist aufgeräumt. Der Lehrling darin auch.",
+      "dialog": "werkbank",
+      "if": ["num:raum_werk:1"]
+    },
+    {
+      "id": "schleifstein",
+      "at": [7, 19],
+      "prop": "grindstone",
+      "name": "Schleifstein",
+      "text": "Er dreht sich noch von allein, seit Dienstag. Niemand möchte ihn anhalten.",
+      "dialog": "werkbank",
+      "if": ["num:raum_werk:2"]
+    },
+    {
+      "id": "beet_1",
+      "at": [23, 19],
+      "prop": "crops",
+      "name": "Rübenbeet",
+      "text": "Rüben. Eine sieht aus wie Onkel Erwin, und man hat beschlossen, sie zuletzt zu essen.",
+      "dialog": "beet",
+      "if": ["num:raum_garten:1"]
+    },
+    {
+      "id": "beet_2",
+      "at": [24, 19],
+      "prop": "crops",
+      "name": "Kohlbeet",
+      "text": "Kohlköpfe. Man zählt sie jeden Morgen, seit einmal einer zu viel dabei war.",
+      "dialog": "beet",
+      "if": ["num:raum_garten:1"]
+    },
+    {
+      "id": "beet_3",
+      "at": [25, 19],
+      "prop": "crops",
+      "name": "Beet mit Hand",
+      "text": "Radieschen. In der Mitte ragt eine Hand heraus. Sie hält ein Radieschen. Niemand traut sich, es ihr wegzunehmen.",
+      "dialog": "beet",
+      "if": ["num:raum_garten:1"]
+    },
+    {
+      "id": "beet_4",
+      "at": [23, 21],
+      "prop": "crops",
+      "name": "Bohnenbeet",
+      "text": "Bohnen, die an Knochen hochwachsen. Es sind sehr gerade Bohnen.",
+      "dialog": "beet",
+      "if": ["num:raum_garten:2"]
+    },
+    {
+      "id": "beet_5",
+      "at": [24, 21],
+      "prop": "crops",
+      "name": "Beet der Pfleiderers",
+      "text": "Hier liegen alle vier Pfleiderers. So schöne Zwiebeln hatte die Burg noch nie. Alle weinen, und keiner weiß genau, weshalb.",
+      "dialog": "beet",
+      "if": ["num:raum_garten:2"]
+    },
+    {
+      "id": "beet_6",
+      "at": [25, 21],
+      "prop": "crops",
+      "name": "Beet ohne Schild",
+      "text": "Niemand weiß, was hier wächst. Es klopft manchmal.",
+      "dialog": "beet",
+      "if": ["num:raum_garten:2"]
+    },
+    {
+      "id": "kammer_1",
+      "at": [31, 10],
+      "prop": "bunk",
+      "name": "Stockbett der Neuen",
+      "text": "Drei Stockwerke, ein Nachttopf. Die Hausordnung hängt daneben und besteht aus einem Pfeil nach unten.",
+      "dialog": "kammer",
+      "if": ["num:raum_kammer:1"]
+    },
+    {
+      "id": "kammer_2",
+      "at": [29, 10],
+      "prop": "bunk",
+      "name": "Stockbett der Neuen",
+      "text": "Drei Stockwerke, ein Nachttopf. Die Hausordnung hängt daneben und besteht aus einem Pfeil nach unten.",
+      "dialog": "kammer",
+      "if": ["num:raum_kammer:1"]
+    },
+    {
+      "id": "kammer_3",
+      "at": [27, 10],
+      "prop": "bunk",
+      "name": "Stockbett der Neuen",
+      "text": "Drei Stockwerke, ein Nachttopf. Die Hausordnung hängt daneben und besteht aus einem Pfeil nach unten.",
+      "dialog": "kammer",
+      "if": ["num:raum_kammer:2"]
+    },
+    {
+      "id": "suppentopf",
+      "at": [16, 20],
+      "prop": "cauldron",
+      "name": "Der große Topf",
+      "text": "Fasst zweihundert Portionen oder einen Posaunenchor.",
+      "dialog": "suppentopf",
+      "if": ["zuhause"]
+    },
+    {
+      "id": "ratsglocke",
+      "at": [18, 12],
+      "prop": "bell",
+      "name": "Ratsglocke",
+      "text": "Wer läutet, muss auch etwas sagen. Deshalb hat sie seit Jahren niemand geläutet.",
+      "dialog": "burgrat",
+      "if": ["zuhause"]
+    },
+    {
+      "id": "burgkiste",
+      "at": [22, 22],
+      "prop": "chest",
+      "name": "Kiste mit Überschüssen",
+      "text": "Was die Leute übrig haben, liegt hier. Finger bitte einzeln abgeben.",
+      "loot": {},
+      "if": ["zuhause"]
+    },
+    {
+      "id": "frau_naegele",
+      "at": [21, 20],
+      "prop": "corpse",
+      "name": "Frau Nägele",
+      "text": "Sie sitzt in der Sonne, zum ersten Mal seit fünfzig Jahren. Eine Amsel hat in ihr gebrütet. Herr Nägele ist sehr stolz auf die Enkel.",
+      "solid": false,
+      "if": ["einzug_naegele"]
+    },
+    {
+      "id": "posttasche",
+      "at": [27, 22],
+      "prop": "corpse",
+      "name": "Etwas im Beet",
+      "text": "Der Frost hat es aus der Erde gedrückt. Knöpfe, ein Horn aus Messing, eine Tasche aus Leder. Und jemand, der sie nicht losgelassen hat.",
+      "dialog": "postbote",
+      "solid": false,
+      "if": ["winter_da"]
     }
   ],
   "units": [
@@ -133,7 +341,18 @@
     {"id": "praktikum0", "type": "praktikum", "at": [17, 14]},
     {"id": "gustl0", "type": "gustl", "at": [19, 20]},
     {"id": "hedwig0", "type": "hedwig", "at": [15, 22]},
-    {"id": "kerstin0", "type": "kerstin", "at": [20, 24]}
+    {"id": "kerstin0", "type": "kerstin", "at": [20, 24]},
+    {"id": "agathe_burg", "type": "agathe", "at": [14, 6], "if": ["einzug_agathe"]},
+    {"id": "frau_kern_burg", "type": "frau_kern", "at": [17, 21], "if": ["einzug_frau_kern"]},
+    {"id": "naegele_burg", "type": "naegele", "at": [22, 20], "if": ["einzug_naegele"]},
+    {"id": "renate_burg", "type": "renate", "at": [27, 19], "if": ["einzug_renate"]},
+    {"id": "litze_burg", "type": "litze", "at": [5, 18], "if": ["einzug_litze"]},
+    {"id": "traugott_burg", "type": "traugott", "at": [14, 3], "if": ["einzug_traugott"]},
+    {"id": "emil_burg", "type": "emil", "at": [17, 23], "if": ["einzug_emil"]},
+    {"id": "abgang_burg", "type": "abgang", "at": [19, 11], "if": ["einzug_abgang"]},
+    {"id": "halm_burg", "type": "halm", "at": [23, 24], "if": ["einzug_halm"]},
+    {"id": "dauerstudent_burg", "type": "dauerstudent", "at": [22, 11], "if": ["einzug_dauerstudent"]},
+    {"id": "jupp_burg", "type": "jupp", "at": [28, 21], "if": ["einzug_renate"]}
   ],
   "rows": [
     "##################################",
@@ -164,5 +383,6 @@
     "#...w...w.....c.xx...xx.....cc...#",
     "#.................#.#............#",
     "##################################"
-  ]
+  ],
+  "live": true
 }

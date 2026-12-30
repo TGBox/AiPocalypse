@@ -76,6 +76,22 @@
         "if": ["zweiter_kennt", "!zwei_rede"],
         "to": "nummer_zwei"
       },
+      {
+        "text": "Kann man hier eigentlich auch wohnen? Also richtig?",
+        "if": ["!zuhause", "kerstin_tor"],
+        "to": "wohnen"
+      },
+      {"text": "Wie steht es um die Burg?", "if": ["zuhause"], "to": "stand"},
+      {
+        "text": "Vier Räume, alle mit Boden. Man kann jetzt hier wohnen.",
+        "if": ["quest:zuhause:active", "zuhause_fertig", "num:bewohner:3"],
+        "to": "gewohnt"
+      },
+      {
+        "text": "Ein Brief für Fräulein S. Er war etwas länger unterwegs.",
+        "if": ["item:letzter_brief", "!post_wahr"],
+        "to": "brief"
+      },
       {"text": "Ich gehe schon."}
     ]
   },
@@ -192,6 +208,18 @@
         "text": "Meinen Rucksack nehmen und nach Westen gehen. Für immer.",
         "do": ["flag:geht_weiter", "slides:ende"]
       },
+      {"text": "Kann man hier eigentlich auch wohnen? Also richtig?", "if": ["!zuhause"], "to": "wohnen"},
+      {"text": "Wie steht es um die Burg?", "if": ["zuhause"], "to": "stand"},
+      {
+        "text": "Vier Räume, alle mit Boden. Man kann jetzt hier wohnen.",
+        "if": ["quest:zuhause:active", "zuhause_fertig", "num:bewohner:3"],
+        "to": "gewohnt"
+      },
+      {
+        "text": "Ein Brief für Fräulein S. Er war etwas länger unterwegs.",
+        "if": ["item:letzter_brief", "!post_wahr"],
+        "to": "brief"
+      },
       {"text": "Ich komme wieder."}
     ]
   },
@@ -240,7 +268,60 @@
         "text": "Meinen Rucksack nehmen und nach Westen gehen. Für immer.",
         "do": ["flag:geht_weiter", "slides:ende"]
       },
+      {"text": "Kann man hier eigentlich auch wohnen? Also richtig?", "if": ["!zuhause"], "to": "wohnen"},
+      {"text": "Wie steht es um die Burg?", "if": ["zuhause"], "to": "stand"},
+      {
+        "text": "Vier Räume, alle mit Boden. Man kann jetzt hier wohnen.",
+        "if": ["quest:zuhause:active", "zuhause_fertig", "num:bewohner:3"],
+        "to": "gewohnt"
+      },
+      {
+        "text": "Ein Brief für Fräulein S. Er war etwas länger unterwegs.",
+        "if": ["item:letzter_brief", "!post_wahr"],
+        "to": "brief"
+      },
       {"text": "Ich komme wieder."}
     ]
+  },
+  "wohnen": {
+    "text": "„Wohnen.“ Schäuffele probiert das Wort aus wie eine Olive. „Bis jetzt haben wir hier überlebt. Das ist dasselbe, nur ohne Vorhänge.“\n\nSie dreht das Totenbuch um. Auf der Rückseite ist ein Plan der Burg, von einem Kind gemalt. Alle Räume sind schwarz, und in jedem steht „lieber nicht“. „Krankenstube, Werkstatt, Garten, Kammern. Es war alles einmal da. Bringen Sie Schrott, Bons und Leute. Leute, die etwas können. Oder die wenigstens dabei leise sind.“",
+    "do": ["flag:zuhause", "quest:zuhause:active", "add:vorrat:14"],
+    "options": [{"text": "Und was essen die alle?", "to": "topf"}, {"text": "Ich fange mit dem Schutt an."}]
+  },
+  "topf": {
+    "text": "„Den Inhalt des Topfs. Er steht im Hof bei Hedwig. Ein Topf macht hundert Leute einen halben Tag lang satt, oder einen einzigen sehr glücklich.“ Sie macht das Buch zu. „Vierzehn Töpfe haben wir noch. Und Sie können hineintun, was Sie finden. Fragen Sie sich nicht, was andere hineintun. Wenn etwas zu entscheiden ist, läutet die Ratsglocke. Ich entscheide nicht mehr gern. Ich habe einmal entschieden.“",
+    "options": [{"text": "Ich fange mit dem Schutt an."}]
+  },
+  "stand": {
+    "text": "„Man lebt“, sagt Schäuffele. Sie blättert im Totenbuch zurück und dann wieder vor. „Es sterben weniger, als ich Zeilen habe. Ich habe angefangen, Kochrezepte in die Lücken zu schreiben.“",
+    "alt": [
+      {
+        "if": ["num:raum_krank:2", "num:raum_werk:2", "num:raum_garten:2", "num:raum_kammer:2"],
+        "text": "„Heute hat ein Kind gefragt, was das ist“, sagt Schäuffele und zeigt auf das Totenbuch. „Ich habe gesagt: ein Gästebuch.“ Sie rückt die Vorhänge zurecht. Es sind Leichentücher, aber mit Blumen."
+      },
+      {
+        "if": ["!num:vorrat:4"],
+        "text": "„Der Topf ist fast leer“, sagt Schäuffele. „Heute früh haben sie den Löffel gekocht. Mit dem, der ihn gehalten hat, haben wir gerade noch reden können.“"
+      }
+    ],
+    "options": [{"text": "Weiter so."}]
+  },
+  "gewohnt": {
+    "text": "Schäuffele geht mit dir durch alle vier Räume. In der Krankenstube grüßt sie jemanden, den sie letzte Woche eingetragen hat. Im Garten zieht sie eine Rübe heraus, sieht sie an und steckt sie wieder zurück.\n\nIn den Kammern setzt sie sich auf ein Bett. Es quietscht. „Hier hat 2119 jemand gewohnt“, sagt sie. „Den habe ich nicht eintragen lassen.“ Dann gibt sie dir einen Schlüssel. Es ist der von der Speisekammer, und er hat Zahnabdrücke.",
+    "do": ["quest:zuhause:done", "xp:350", "karma:4", "item:maultasche:4"],
+    "options": [{"text": "Wer war das?", "to": "wer_2119"}, {"text": "Ich passe gut darauf auf."}]
+  },
+  "wer_2119": {
+    "text": "„Jemand mit Post“, sagt sie. Mehr sagt sie nicht. Sie streicht das Bett glatt, bis man nicht mehr sieht, dass sie darauf gesessen hat.",
+    "options": [{"text": "Ich frage ein andermal."}]
+  },
+  "brief": {
+    "text": "Sie erkennt die Schrift, bevor du ihn hinlegst. Sie macht ihn mit dem Lineal auf. Dann liest sie laut, mit der Stimme, mit der sie sonst Tote vorliest.\n\n„Liebes Fräulein Schäuffele. Sie haben heute das kurze Los gezogen, und Sie haben nichts gesagt, nur gerade gesessen. Ich habe es mit meinem vertauscht. Ich bin ohnehin immer zuerst da. Bitte essen Sie ordentlich, zwei Teller, sonst war es umsonst. Mit Paprika bin ich am besten, glaube ich. Ihr Zoller, Post.“",
+    "do": ["item:letzter_brief:-1", "flag:post_wahr", "xp:200", "karma:3", "lore:postbote"],
+    "options": [{"text": "Zwei Teller.", "to": "brief2"}]
+  },
+  "brief2": {
+    "text": "„Ich habe alle glauben lassen, ich sei gierig gewesen“, sagt sie. „Das war einfacher.“ Sie faltet den Brief sehr klein. „Er hat gefehlt, ja. Jeden Morgen um neun. Seitdem ist die Zahl am Aushang immer zu hoch. Damit nie wieder jemand Lose zieht.“\n\nSie steht auf und zieht den Mantel an. „Läuten Sie die Glocke. Diesmal wird nicht gelost. Diesmal denken wir vorher nach.“",
+    "options": [{"text": "Ich läute."}]
   }
 }

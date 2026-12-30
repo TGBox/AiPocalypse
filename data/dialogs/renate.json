@@ -1,5 +1,6 @@
 {
   "_start": [
+    {"if": ["einzug_renate"], "to": "burg_da"},
     {"if": ["gehege_leitung"], "to": "leitung"},
     {"if": ["gehege_offen"], "to": "offen"},
     {"if": ["gehege_bleibt"], "to": "bleibt"},
@@ -47,7 +48,14 @@
   },
   "offen": {
     "text": "Renate drückt gegen das Tor. Es war nie abgeschlossen. Familie Affolter steht davor und sieht es an. Jupp macht einen Schritt, dann noch einen. „Der Boden ist ja überall“, sagt er. Es ist das Erste, was er seit Jahren gesagt hat, und Renate schreibt es sich auf.",
-    "options": [{"text": "Viel Glück."}]
+    "options": [
+      {
+        "text": "Auf der Wilhelmsburg ist ein Bett frei. Komm mit.",
+        "if": ["beds", "!einzug_renate"],
+        "to": "burg_ein"
+      },
+      {"text": "Viel Glück."}
+    ]
   },
   "bleibt": {
     "text": "„Dann bleiben wir“, sagt Renate erleichtert und schiebt dir zwei Vesper durch den Zaun. „Bitte sehr. Eigentlich darf man die Besucher nicht füttern.“",
@@ -56,5 +64,14 @@
   "leitung": {
     "text": "Renate trägt jetzt eine Mütze. „Tierpflegerin“, sagt sie. „Zur Probe. Ich habe heute schon jemanden angeschrien, weil er geklopft hat. Es war herrlich.“",
     "options": [{"text": "Steht dir gut."}]
+  },
+  "burg_ein": {
+    "text": "Renate übersetzt für Jupp. „Er fragt, ob es dort Mauern gibt.“ „Sehr dicke“, sagst du. Jupp atmet auf. „Und Besucher?“ „Kaum.“ Renate sieht ihn an, er sieht sie an. „Er sagt, dann winken wir uns eben gegenseitig“, sagt sie.",
+    "do": ["flag:einzug_renate", "add:bewohner:1", "xp:90", "karma:1", "remove:renate"],
+    "options": [{"text": "Bis gleich auf der Burg."}]
+  },
+  "burg_da": {
+    "text": "„Der Jupp hat heute ‚Rübe‘ gesagt“, erzählt Renate. „Ganz von allein. Dann hat er sich erschrocken und sie gegessen.“ Hinter ihr gräbt Jupp mit beiden Händen und einem Fuß. Der andere winkt.",
+    "options": [{"text": "Schön, dass du da bist."}]
   }
 }

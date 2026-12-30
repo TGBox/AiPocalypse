@@ -1421,5 +1421,10 @@
       {"if": ["bauer_ruht"], "text": "Hat Feierabend. Er sitzt vor dem Portal und betrachtet sein Werk."}
     ],
     "title": "Der Münsterbauer"
+  },
+  "postbote": {
+    "group": "danach",
+    "title": "Zoller, Post",
+    "text": "Der Postbote von 2119 wurde nicht ausgelost. Er hat das kurze Los heimlich gegen seines getauscht, damit Fräulein Schäuffele keine Zutat wird. In der Küche hat er selbst nachgewürzt.\n\nSie hat zwei Teller gegessen, weil er sie darum gebeten hatte. Es ist die am besten zugestellte Nachricht in der Geschichte der Burg."
   }
 }

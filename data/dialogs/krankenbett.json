@@ -1,0 +1,61 @@
+{
+  "start": {
+    "text": "Das Bett ist frei. Das ist hier keine Selbstverständlichkeit und auch kein gutes Zeichen. Auf dem Nachttisch liegen ein Fieberthermometer und eine Münze. Man nimmt, was schneller geht.",
+    "options": [
+      {"text": "Mich hineinlegen und zusammenflicken lassen. Zwei Stunden.", "do": ["time:120", "heal:full"]},
+      {
+        "text": "Eine richtige Operation. Irgendetwas ist immer locker.",
+        "if": ["num:raum_krank:2", "einzug_agathe", "!op_fertig"],
+        "to": "op"
+      },
+      {
+        "text": "Einen Operationstisch und Lampen besorgen.",
+        "if": ["num:raum_krank:1", "!num:raum_krank:2"],
+        "needs": {"schrott": 6, "akku": 6, "pfandbon": 110},
+        "to": "ausbau"
+      },
+      {"text": "Aufstehen, bevor jemand das Tuch holt."}
+    ]
+  },
+  "ausbau": {
+    "text": "Der Tisch kommt aus Bläses Metzgerei. Vier Leute tragen ihn, ein fünfter trägt, was noch daran hängt. „Die Rinne ist praktisch“, sagt einer. „Da weiß man gleich, was noch dem Patienten gehört.“\n\nAls die Lampen angehen, sieht man zum ersten Mal die Decke. Jemand hat „Alles wird gut“ daraufgeschrieben. Es ist rot, und es ist nicht fertig geworden.",
+    "do": ["add:raum_krank:1", "time:240", "xp:120"],
+    "options": [{"text": "Dann kann ja nichts mehr schiefgehen."}]
+  },
+  "op": {
+    "text": "Agathe wäscht sich die Hände, dann die Arme, dann den Bürostuhl, aus dem der linke Arm besteht. „Ich kann genau eine Sache einbauen“, sagt sie. „Danach ist zu. Was darf es sein? Ich habe von allem noch eins da.“",
+    "options": [
+      {
+        "text": "Ein zweites Herz. Man weiß ja nie, wen man trifft.",
+        "do": [
+          "flag:op_fertig",
+          "flag:op_herz",
+          "time:300",
+          "heal:full",
+          "say:Es schlägt. Beide schlagen. Sie sind sich noch nicht einig, wer anfängt."
+        ]
+      },
+      {
+        "text": "Die Hände eines Uhrmachers.",
+        "do": [
+          "flag:op_fertig",
+          "skillup:locks:15",
+          "time:300",
+          "heal:full",
+          "say:Es sind schöne Hände. Nachts ziehen sie Uhren auf, die es nicht gibt."
+        ]
+      },
+      {
+        "text": "Das Auge eines Jägers.",
+        "do": [
+          "flag:op_fertig",
+          "skillup:guns:15",
+          "time:300",
+          "heal:full",
+          "say:Du siehst jetzt sehr weit. Das neue Auge weint, wenn es ein Reh sieht."
+        ]
+      },
+      {"text": "Lieber nichts. Ich bin gerade vollzählig."}
+    ]
+  }
+}
