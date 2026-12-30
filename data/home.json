@@ -1,0 +1,116 @@
+{
+  "kitchen": -1,
+  "garden": [0, 2, 4],
+  "winter": 3,
+  "beds": [2, 5, 10],
+  "rooms": {
+    "krank": {
+      "name": "Krankenstube",
+      "text": [
+        "Eine Nische voller Schutt. Wer krank wird, legt sich daneben und wird mit der Zeit mitgezählt.",
+        "Drei Betten und ein Vorhang. Hinter dem Vorhang ist nur die Wand, aber die Leute sterben ungern vor Publikum.",
+        "Mit Operationstisch. Er stammt aus einer Metzgerei und hat eine Blutrinne. Es ist überraschend, wie oft das hilft."
+      ],
+      "scene": "krankenbett"
+    },
+    "werk": {
+      "name": "Werkstatt",
+      "text": [
+        "Ein Haufen, in dem früher einmal Ordnung war. Unten schaut ein Schuh heraus. Der Schuh hat noch Zeit.",
+        "Werkbank, Schraubstock, sieben Finger im Marmeladenglas. „Zum Nachzählen“, steht darauf.",
+        "Mit Schleifstein. Seitdem ist alles auf der Burg scharf, auch die Löffel. Suppe ist jetzt etwas für Mutige."
+      ],
+      "scene": "werkbank"
+    },
+    "garten": {
+      "name": "Garten",
+      "text": [
+        "Eine Ecke im Hof, in der nichts wächst. Auch das Unkraut hat sich verabschiedet.",
+        "Drei Beete. Der Dünger heißt Familie Pfleiderer.",
+        "Sechs Beete, zwei Dutzend Rüben und eine Vogelscheuche, die abends in ein anderes Beet umzieht."
+      ],
+      "scene": "beet"
+    },
+    "kammer": {
+      "name": "Kammern",
+      "text": [
+        "Zugemauert seit 2119. Auf der Mauer steht innen: „Es ist gemütlich.“ Man kann es lesen, wenn man durch das Loch schaut.",
+        "Fünf Betten. Die Matratzen sind mit Haar gefüllt. Es wächst noch nach.",
+        "Zehn Betten, dreistöckig. Wer unten liegt, kennt nach einer Woche jeden Traum der anderen beiden."
+      ],
+      "scene": "kammer"
+    }
+  },
+  "people": {
+    "agathe": {
+      "work": "Pflegt die Kranken und die, die es werden, wenn sie nicht stillhalten. Legt alle drei Tage zwei Wundsprays in die Kiste.",
+      "gives": {"wundspray": 2},
+      "every": 3
+    },
+    "frau_kern": {
+      "work": "Kocht für zweihundert, weil sie siebzig Jahre lang für drei in einem gekocht hat. Ein Topf mehr am Tag.",
+      "pots": 1
+    },
+    "naegele": {
+      "work": "Setzt Rüben, südseitig, mit Blick. Seine Frau sitzt am Beet und hält die Vögel fern. Ein Topf mehr am Tag.",
+      "pots": 1
+    },
+    "renate": {
+      "work": "Gärtnert mit Jupp. Er gräbt, sie erklärt den Besuchern, was er dabei denkt. Ein Topf mehr am Tag.",
+      "pots": 1
+    },
+    "litze": {
+      "work": "Repariert alles, was piept, und erzieht es. Benno sitzt auf der Werkbank und hat Freunde gefunden. Alle zwei Tage zwei Akkus und Schrott.",
+      "gives": {"akku": 2, "schrott": 2},
+      "every": 2
+    },
+    "traugott": {
+      "work": "Betreibt die Blutbank. Er ist auch der Kunde und das Produkt. Alle vier Tage eine Rote Wurst, nach der niemand fragt.",
+      "gives": {"rotewurst": 1},
+      "every": 4
+    },
+    "emil": {
+      "work": "Steht an. Seit er vorn steht, stellen sich alle ordentlich hinten an, und es bleibt etwas übrig. Alle drei Tage zwei Vesper.",
+      "gives": {"vesper": 2},
+      "every": 3
+    },
+    "abgang": {
+      "work": "Stirbt jeden Abend um acht im Hof. Seitdem tut es sonst kaum noch jemand, aus Angst vor dem Vergleich. Alle drei Tage Eintrittsgeld.",
+      "gives": {"pfandbon": 14},
+      "every": 3
+    },
+    "halm": {
+      "work": "Hält Nachtwache, weil er nie wieder schlafen will. Ruft „Moment mal“, wenn jemand kommt. Alle fünf Tage Kaffee.",
+      "gives": {"kaffee": 1},
+      "every": 5
+    },
+    "dauerstudent": {
+      "work": "Unterrichtet die Kinder. Er weiß nichts, aber das gründlich. Aus den Heften drehen sie Patronen, zwölf alle drei Tage.",
+      "gives": {"muni_klammern": 12},
+      "every": 3
+    }
+  },
+  "habits": [
+    {"if": ["rat_tischgast"], "pots": -1},
+    {"if": ["rat_scheuche"], "pots": 1},
+    {"if": ["rat_brunnen_frei"], "pots": 1},
+    {"if": ["rat_brunnen_bleibt"], "pots": -1},
+    {"if": ["rat_fremde_da"], "pots": 1}
+  ],
+  "councils": ["rat_1", "rat_2", "rat_3", "rat_4", "rat_5"],
+  "council_every": 2,
+  "events": [
+    {
+      "flag": "zuhause_fertig",
+      "if": ["num:raum_krank:1", "num:raum_werk:1", "num:raum_garten:1", "num:raum_kammer:1"],
+      "do": [],
+      "text": ""
+    },
+    {
+      "flag": "winter_da",
+      "if": ["num:burg_tage:7", "num:raum_garten:1", "num:raum_kammer:1", "rat_3"],
+      "do": ["quest:winter:active"],
+      "text": "Über Nacht ist der Winter gekommen. Auf der Burg ist die Suppe im Topf festgefroren, zusammen mit dem, der sie umgerührt hat. Die Ratsglocke läutet."
+    }
+  ]
+}

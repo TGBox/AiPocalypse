@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.270.0
+
+- 2026-12-30 (b9a9880): feat(burg): add rooms, larder and people who move in
+
 ## SemVer v0.269.0
 
-- 2026-12-30 (e7a1f8d): feat(dialog): let an option use up things from the bag
+- 2026-12-30 (d773c01): feat(dialog): let an option use up things from the bag
 
 ## SemVer v0.268.0
 
