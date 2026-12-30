@@ -102,3 +102,8 @@ func test_working_it_off_is_always_possible() -> bool:
 	Law.report(state, "burg", "murder", 3)
 	var options: Array = Law.wanted_dialog(state, "burg", "Kerstin", false)["start"]["options"]
 	return options.any(func(option: Dictionary) -> bool: return state.option_allowed(option) and "law:serve" in option["do"])
+
+
+## Fights also end where no area is around that could be told.
+func test_nobody_is_told_where_nobody_lives() -> bool:
+	return Law.area_of("knoten") == "" and Law.place_text("") == ""

@@ -32,7 +32,7 @@ static func area_of(map_id: String) -> String:
 
 ## Where that is, as the beginning of a sentence.
 static func place_text(area: String) -> String:
-	var text: String = str(words()["areas"][area]["in"])
+	var text: String = str((words()["areas"] as Dictionary).get(area, {}).get("in", ""))
 	return text.left(1).to_upper() + text.substr(1)
 
 

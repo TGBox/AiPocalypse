@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.291.2
+
+- 2026-12-31 (54b8023): fix(law): end fights with witnesses in places without neighbours
+
 ## SemVer v0.291.1
 
-- 2026-12-31 (3dd86be): test(robot): play the whole game from the practice yard to Stuttgart
+- 2026-12-31 (2f167bf): test(robot): play the whole game from the practice yard to Stuttgart
 - 2026-12-31 (581960f): fix(balance): let enemies learn only half as fast on the hard setting
 
 ## SemVer v0.291.0
