@@ -1,0 +1,20 @@
+{
+  "start": {
+    "text": "Der Finger liegt da und zeigt auf dich. Du gehst einen Schritt nach links. Er zeigt auf dich. „Ich war das nicht“, sagst du. Es kommt dir selbst nicht überzeugend vor.",
+    "options": [
+      {"text": "Alles zugeben.", "to": "beichte"},
+      {"text": "Sehen, wohin er zeigt, wenn man sich duckt.", "to": "ducken"},
+      {"text": "Liegen lassen."}
+    ]
+  },
+  "beichte": {
+    "text": "Du gibst alles zu, auch das mit dem Milchreis. Der Finger krümmt sich langsam, fast zärtlich, und winkt dich heran. Du fühlst dich leichter. Du bist auch leichter, dir fehlt der Geldbeutel, ach nein, da ist er.",
+    "do": ["job:da:teil:1", "karma:2", "xp:40", "removeobj"],
+    "options": [{"text": "Einpacken und weg."}]
+  },
+  "ducken": {
+    "text": "Hinter dir ist eine lose Kachel. Dahinter liegt ein Beutel mit einem Zettel: „Eigentum der Klasse 9c, beschlagnahmt.“ Es sind Böller. Benz hat also wirklich recht gehabt.",
+    "do": ["job:da:teil:1", "item:boeller:2", "xp:40", "removeobj"],
+    "options": [{"text": "Einpacken und weg."}]
+  }
+}

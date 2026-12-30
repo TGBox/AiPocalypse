@@ -1,0 +1,25 @@
+{
+  "start": {
+    "text": "Im Eimer liegt ein Kopf und sieht zu dir auf. „Schickt er dich?“, fragt er. „Der Dicke? Sag ihm, ich komme erst zurück, wenn er sich wäscht. Ich habe siebenundzwanzig Jahre auf ihm gesessen, ich weiß, wovon ich rede.“",
+    "options": [
+      {
+        "text": "„Er vermisst dich. Er greift ständig ins Leere.“",
+        "skill": "speech",
+        "min": 35,
+        "to": "reden"
+      },
+      {"text": "Deckel auf den Eimer, fertig.", "to": "deckel"},
+      {"text": "Liegen lassen."}
+    ]
+  },
+  "reden": {
+    "text": "Der Kopf schluckt, so gut es geht. „Ins Leere?“, fragt er. „Oben oder unten?“ — „Oben.“ Es ist lange still. „Heb mich hoch“, sagt er dann. „Aber an den Ohren.“",
+    "do": ["job:da:teil:4", "karma:2", "xp:80", "removeobj"],
+    "options": [{"text": "Einpacken und weg."}]
+  },
+  "deckel": {
+    "text": "Es schimpft den ganzen Weg. Bei jeder Kurve sagt es: „Au.“ Drei Leute fragen dich, was du in dem Eimer hast. „Streit“, sagst du, und sie nicken.",
+    "do": ["job:da:teil:4", "karma:-1", "xp:40", "removeobj"],
+    "options": [{"text": "Einpacken und weg."}]
+  }
+}

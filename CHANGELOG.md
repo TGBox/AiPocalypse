@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.278.0
+
+- 2026-12-30 (822b479): feat(quest): add the notice board with work that changes every game
+
 ## SemVer v0.277.0
 
-- 2026-12-30 (0d709d6): feat(battle): let strong heroes meet stronger enemies
+- 2026-12-30 (6420a60): feat(battle): let strong heroes meet stronger enemies
 
 ## SemVer v0.276.0
 

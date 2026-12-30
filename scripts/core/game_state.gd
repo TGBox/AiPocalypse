@@ -479,6 +479,14 @@ func apply(effect: String) -> String:
 			return Language.t("Das Wasser der Burg reicht %s Tage länger.") % part[1]
 		"quest":
 			return set_quest(part[1], part[2])
+		"job":
+			match part[1]:
+				"take":
+					return Jobs.take(self, part[2])
+				"claim":
+					return Jobs.claim(self, part[2])
+				"da":
+					Jobs.finish(self, part[2], part[3])
 		"lore":
 			if learn(part[1]):
 				return Language.t("Neu in der Chronik: %s.") % Content.lore(part[1])["title"]

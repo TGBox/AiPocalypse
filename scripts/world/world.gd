@@ -212,6 +212,7 @@ func enter_map(map_id: String, cell: Vector2i) -> void:
 func _plan_of(map_id: String) -> Dictionary:
 	var plan: Dictionary = Content.map(map_id).duplicate(true)
 	plan["objects"] = (plan.get("objects", []) as Array).filter(func(object: Dictionary) -> bool: return state.check_all(object.get("if", [])))
+	Jobs.furnish(state, map_id, plan)
 	return plan
 
 
@@ -289,6 +290,12 @@ func _spawn(spec: Dictionary) -> void:
 	if spec.get("side", "") == "hostile" and not calm or unit.group in saved["hostile"] or angry:
 		unit.side = Unit.Team.HOSTILE
 	unit.is_spared = Fate.is_protected(state, type)
+	if spec.has("elite"):
+		Elite.strengthen(unit, spec["elite"], str(spec.get("title", "")))
+	else:
+		Elite.meet(state, unit, "%s/%s" % [map.id, unit.id])
+	if spec.get("wanted", false):
+		Elite.grow(unit, state.level())
 	Rules.toughen(unit, state.difficulty)
 	_soften(unit, spec)
 	if (saved["dead"] as Dictionary).has(unit.id) or spec.get("dead", false):
@@ -369,7 +376,7 @@ func bodies_at(cell: Vector2i) -> Array[Unit]:
 
 func find_unit(type: String) -> Unit:
 	for unit: Unit in units:
-		if unit.type == type:
+		if unit.type == type or unit.id == type:
 			return unit
 	return null
 
@@ -506,6 +513,7 @@ func _place_strangers(types: Array, middle: Vector2i, friendly: bool) -> void:
 		unit.group = "hilfe" if friendly else "begegnung"
 		unit.side = Unit.Team.PARTY if friendly else Unit.Team.HOSTILE
 		unit.is_guest = friendly
+		Elite.meet(state, unit, "%d/%d" % [state.minutes, index])
 		Rules.toughen(unit, state.difficulty)
 		_soften(unit)
 		var spread: Vector2i = Vector2i(_rng.randi_range(-3, 2), _rng.randi_range(-4, 4))
@@ -1604,7 +1612,7 @@ func _reload() -> void:
 
 func start_dialog(id: String, speaker: String, look: Dictionary, object: Dictionary) -> void:
 	state.store_hero_unit(hero)
-	_dialog = Content.dialog(id)
+	_dialog = Jobs.board(state) if id == Jobs.DIALOG else Content.dialog(id)
 	PerfProbe.mark("Gespräch", speaker)
 	var interlude: Dictionary = Interlude.next(state, id)
 	state.learn("p_" + id)
@@ -2420,6 +2428,9 @@ func _kill(unit: Unit, killer: Unit, brutal: bool) -> void:
 			_slide(unit)
 		state.map_state()["dead"][unit.id] = [unit.cell.x, unit.cell.y]
 		_leave_wares(unit)
+		if Jobs.is_job(unit.id) and unit.id in Jobs.active(state):
+			state.flags[unit.id + "_da"] = true
+			say(Jobs.words()["board"]["done"], UiKit.GREEN)
 		if killer.side == Unit.Team.PARTY:
 			state.count_kill(unit.type)
 			if unit.faction != "" and not justice.in_progress(): # Otherwise it depends on who saw it.

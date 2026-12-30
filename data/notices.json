@@ -1,0 +1,245 @@
+{
+  "board": {
+    "text": "Ein Brett voller Zettel, Nägel und einem Zahn, der einen Zettel hält. Manche Aufträge sind älter als ihre Auftraggeber.",
+    "empty": "Heute hängt nichts Neues da. Jemand hat stattdessen seinen Schal aufgehängt, mit ihm darin.",
+    "read": "Zettel lesen: %s",
+    "hand": "Erledigt: %s",
+    "take": "Den Zettel abreißen.",
+    "back": "Hängen lassen.",
+    "busy": "Du hast noch drei Zettel in der Tasche. Der Nagel für den vierten ist besetzt.",
+    "go": "Weitergehen.",
+    "good": "Einstecken und gehen.",
+    "done": "Hol dir den Lohn am Schwarzen Brett auf dem Münsterplatz.",
+    "extra": "Dazu liegt etwas im Umschlag: %s."
+  },
+  "extras": [
+    "defi",
+    "wundspray",
+    "dietrich",
+    "goldzahn",
+    "buch_medizin",
+    "buch_waffen",
+    "seil",
+    "boeller",
+    "rose"
+  ],
+  "titles": {"grab": "Beerdigung: %s", "kopf": "Kopfgeld: %s", "teil": "Vermisst: %s"},
+  "grab": [
+    {
+      "title": "Hausmeister Wörz",
+      "note": "„Suche Redner für Herrn Wörz. Er war nicht nett. Bitte trotzdem etwas Nettes. Kurz. — Die Mieter“",
+      "step": "Halte die Rede am Sarg von Hausmeister Wörz.",
+      "claim": "„Schönste Beerdigung seit Langem“, steht auf dem Umschlag. „Er hat nur zweimal geklopft.“",
+      "reward": 1.0,
+      "places": [["neu_ulm", [47, 36]], ["fischer", [36, 27]], ["altheim", [50, 30]]],
+      "object": {
+        "prop": "coffin",
+        "name": "Sarg von Hausmeister Wörz",
+        "text": "Auf dem Deckel klebt ein Zettel: „Hier keine Fahrräder abstellen.“ Es ist seine Schrift.",
+        "dialog": "auftrag_grab_0"
+      }
+    },
+    {
+      "title": "Witwe Elfriede",
+      "note": "„Elfriede Kolb, viermal verwitwet. Die vier Herren möchten dabei sein, bitte Stühle stellen. — Die Nachbarn“",
+      "step": "Halte die Rede am Sarg von Elfriede Kolb.",
+      "claim": "Im Umschlag ist das Geld, und ein Rezept für Pilzragout. Daneben steht: „Nicht nachkochen.“",
+      "reward": 1.0,
+      "places": [["wiblingen", [25, 29]], ["fischer", [30, 27]], ["brotmuseum", [22, 31]]],
+      "object": {
+        "prop": "coffin",
+        "name": "Sarg der Witwe Elfriede",
+        "text": "Daneben stehen vier Stühle, alle besetzt, alle seit Jahren.",
+        "dialog": "auftrag_grab_1"
+      }
+    },
+    {
+      "title": "Der Große Zamboni",
+      "note": "„Zauberer, letzte Vorstellung. Bitte beide Hälften beerdigen. — Seine Assistentin“",
+      "step": "Halte die Rede am Kasten des Großen Zamboni.",
+      "claim": "Der Umschlag ist leer. Du drehst ihn um: immer noch leer. Dann ziehst du das Geld hinter deinem eigenen Ohr hervor.",
+      "reward": 1.0,
+      "places": [["theater", [22, 38]], ["bahnhof", [50, 14]], ["stadion", [31, 41]]],
+      "object": {
+        "prop": "coffin",
+        "name": "Kasten des Großen Zamboni",
+        "text": "Ein Sternenkasten, in der Mitte durchgesägt. Am einen Ende schauen Schuhe heraus. Am anderen auch.",
+        "dialog": "auftrag_grab_2"
+      }
+    },
+    {
+      "title": "Ein lebhafter Toter",
+      "note": "„Beerdige mich bitte. Ich kann nicht zahlen, ich bin ja tot, aber meine Frau. — Alfred Nübling (tot)“",
+      "step": "Halte die Rede am Sarg von Alfred Nübling.",
+      "claim": "„Danke“, steht auf dem Umschlag. „So ruhig war es daheim noch nie. Er fehlt mir fast. — Frau Nübling“",
+      "reward": 1.0,
+      "places": [["blautal", [14, 33]], ["altheim", [30, 30]], ["neu_ulm", [47, 36]]],
+      "object": {
+        "prop": "coffin",
+        "name": "Sarg von Alfred Nübling",
+        "text": "Aus dem Sarg kommt ein Räuspern. Dann: „Es kann losgehen.“",
+        "dialog": "auftrag_grab_3"
+      }
+    },
+    {
+      "title": "Waldi, Dackel",
+      "note": "„Unser Waldi ist jetzt im Himmel. Er hat dort sicher schon jemanden gebissen. Bitte würdig. — Familie Schmid“",
+      "step": "Halte die Rede am Sarg von Dackel Waldi.",
+      "claim": "Neben dem Geld liegt ein sehr alter Knochen. „Er hätte gewollt, dass du ihn bekommst“, steht dabei. „Es ist Onkel Ernst.“",
+      "reward": 1.0,
+      "places": [["tiergarten", [28, 34]], ["stadion", [28, 42]], ["fischer", [33, 27]]],
+      "object": {
+        "prop": "coffin",
+        "name": "Ein sehr langer, schmaler Sarg",
+        "text": "Sechs Personen haben ihn getragen, wegen der Länge.",
+        "dialog": "auftrag_grab_4"
+      }
+    }
+  ],
+  "teil": [
+    {
+      "title": "Ein linkes Ohr",
+      "note": "„Verloren: linkes Ohr. Hört auf den Namen Gerhard. — Gerhard Rapp (bitte laut sprechen)“",
+      "step": "Such das linke Ohr von Gerhard Rapp.",
+      "claim": "Herr Rapp drückt sich das Ohr an den Kopf und lauscht. „Da drin redet noch jemand!“, ruft er. „Seit Freitag!“ Er zahlt und geht im Kreis, immer dem Gespräch nach.",
+      "reward": 0.9,
+      "places": [["bahnhof", [60, 16]], ["rathaus", [9, 17]], ["uni", [30, 16]]],
+      "object": {
+        "prop": "litter",
+        "name": "Etwas Muschelförmiges",
+        "text": "Es liegt an der Wand und lauscht.",
+        "dialog": "auftrag_teil_0"
+      }
+    },
+    {
+      "title": "Ein Zeigefinger",
+      "note": "„Zeigefinger verloren, beim Zeigen. Er war im Recht. — Studienrat a. D. Benz“",
+      "step": "Such den Zeigefinger von Studienrat Benz.",
+      "claim": "Studienrat Benz setzt ihn auf und hebt ihn sofort. „Na also!“, sagt er zu niemandem. Man hat ihn noch nie so glücklich gesehen. Man hat ihn überhaupt noch nie glücklich gesehen.",
+      "reward": 0.9,
+      "places": [["uni", [10, 20]], ["brotmuseum", [14, 29]], ["theater", [30, 30]]],
+      "object": {
+        "prop": "litter",
+        "name": "Ein Finger",
+        "text": "Er zeigt auf etwas.",
+        "dialog": "auftrag_teil_1"
+      }
+    },
+    {
+      "title": "Ein Gebiss",
+      "note": "„Gebiss entlaufen. Es ist hungrig und kann Schwäbisch. — Frau Gnamm (bitte zuerst füttern)“",
+      "step": "Fang das Gebiss von Frau Gnamm ein.",
+      "claim": "Frau Gnamm setzt es ein. „Endlich!“, sagt das Gebiss. „Sie hat ja nie etwas gesagt!“ Frau Gnamm schaut hilflos. Das Gebiss bedankt sich, zahlt und beißt zum Abschied in den Umschlag.",
+      "reward": 0.9,
+      "places": [["bahnhof", [30, 13]], ["altheim", [24, 28]], ["tiergarten", [24, 21]]],
+      "object": {
+        "prop": "litter",
+        "name": "Zähne",
+        "text": "Zweiunddreißig Stück, ohne Kopf drumherum. Sie kauen an einem Fahrradreifen.",
+        "dialog": "auftrag_teil_2"
+      }
+    },
+    {
+      "title": "Ein gebrochenes Herz",
+      "note": "„Habe mein Herz verloren. In Söflingen. Bitte nicht lesen, sondern suchen. — Ein junger Mann, sehr blass“",
+      "step": "Such das verlorene Herz.",
+      "claim": "Der junge Mann hält es ans Hemd. Es passt. Er bekommt Farbe, dann Hunger, dann eine Meinung. „Sie war gar nicht so toll“, sagt er. Du hast ihn geheilt, oder verdorben, das ist dasselbe.",
+      "reward": 0.9,
+      "places": [["theater", [8, 33]], ["blautal", [24, 30]], ["wiblingen", [20, 27]]],
+      "object": {
+        "prop": "chest",
+        "name": "Eine Pralinenschachtel",
+        "text": "Sie klopft.",
+        "dialog": "auftrag_teil_3"
+      }
+    },
+    {
+      "title": "Ein Kopf, der Körper ist da",
+      "note": "„SUCHE KOPF“, in sehr krakeliger Schrift, quer über drei andere Zettel. Unterschrieben mit einem Daumen.",
+      "step": "Such den Kopf, der zu dem Körper am Schwarzen Brett gehört.",
+      "claim": "Der Körper setzt ihn auf, verkehrt herum. Der Kopf sagt: „Links. Nein, dein Links.“ Beim dritten Mal passt es. Sie gehen zusammen weg und streiten darüber, wer in den letzten Wochen mehr geleistet hat.",
+      "reward": 0.9,
+      "places": [["rathaus", [30, 18]], ["stadion", [36, 20]], ["altheim", [46, 30]]],
+      "object": {
+        "prop": "barrel",
+        "name": "Ein Eimer mit Meinung",
+        "text": "„Na endlich“, sagt der Eimer.",
+        "dialog": "auftrag_teil_4"
+      }
+    }
+  ],
+  "kopf": [
+    {
+      "title": "Die Großmutter aller Tauben",
+      "note": "„Groß. Grau. Hat meinen Mann gefüttert, statt umgekehrt. Belohnung!“",
+      "step": "Erledige die Großmutter aller Tauben.",
+      "claim": "Du legst eine Feder hin, so lang wie dein Arm. Der Mann hinter dem Brett zahlt und sieht dabei die ganze Zeit nach oben.",
+      "reward": 1.0,
+      "places": [["bahnhof", [48, 12]], ["stadion", [31, 20]]],
+      "unit": {"type": "taube", "elite": "oma", "name": "Die Großmutter aller Tauben", "helpers": 2}
+    },
+    {
+      "title": "Der Keiler mit dem Abitur",
+      "note": "„Er hat uns erst überlistet, dann gefressen. Die Reihenfolge kränkt uns. — Was von der Jagdgesellschaft übrig ist“",
+      "step": "Erledige den Keiler mit dem Abitur.",
+      "claim": "„Hat er noch etwas gesagt?“, fragt der letzte Jäger. Du sagst, er habe Goethe zitiert. Der Jäger nimmt den Hut ab.",
+      "reward": 1.15,
+      "places": [["blautal", [44, 30]], ["altheim", [40, 28]], ["tiergarten", [26, 18]]],
+      "unit": {"type": "keiler", "elite": "alt", "name": "Dr. Keiler", "helpers": 1}
+    },
+    {
+      "title": "Ein Sargträger mit Meinung",
+      "note": "„Trägt nicht mehr, wen man ihm gibt. Trägt, wen er WILL. Bitte abstellen. — Fünf Hinterbliebene, darunter der Tote“",
+      "step": "Erledige den eigensinnigen Sargträger.",
+      "claim": "Man zahlt dir den vollen Betrag. Der Tote unterschreibt als Zeuge. Er ist mitgekommen, zu Fuß, das hat ihm am meisten gefehlt.",
+      "reward": 1.2,
+      "places": [["bahnhof", [75, 13]], ["neu_ulm", [20, 12]], ["fischer", [36, 19]]],
+      "unit": {"type": "mahner", "elite": "wut", "name": "Sargträger Nummer 1", "helpers": 0}
+    },
+    {
+      "title": "Der glücklichste Mensch von Ulm",
+      "note": "„Er lacht. Immer. Er hat uns umarmt, bis es geknackt hat. Bitte traurig machen, notfalls endgültig.“",
+      "step": "Erledige den glücklichsten Menschen von Ulm.",
+      "claim": "„Hat er am Schluss geweint?“, fragt eine Frau mit Halskrause. „Nein“, sagst du. Sie nickt neidisch.",
+      "reward": 1.1,
+      "places": [["klinik", [25, 28]], ["theater", [22, 33]], ["uni", [30, 15]]],
+      "unit": {"type": "gutgelaunt", "elite": "wut", "name": "Der glücklichste Mensch von Ulm", "helpers": 2}
+    },
+    {
+      "title": "Familie Rettich, ein Rumpf",
+      "note": "„Sechs Rettichs, zusammengelegt wegen der Miete. Klingeln nachts bei allen, um sich selbst zu besuchen.“",
+      "step": "Erledige Familie Rettich.",
+      "claim": "Du bekommst sechs Quittungen. Auf jeder steht „Rettich“, und jede ist mit einer anderen Hand unterschrieben. Zwei davon liegen noch im Umschlag.",
+      "reward": 1.35,
+      "places": [["bahnhof", [26, 15]], ["weststadt", [20, 28]]],
+      "unit": {"type": "zusammengelegt", "elite": "alt", "name": "Familie Rettich", "helpers": 0}
+    },
+    {
+      "title": "Das Bücherungeziefer",
+      "note": "„Es hat das Telefonbuch gefressen und kennt jetzt alle. Es ruft an. — Ein Benediktiner“",
+      "step": "Erledige das belesene Silberfischchen.",
+      "claim": "„Es hat gerade noch angerufen“, sagt der Mönch. „Es klang, als wäre es weit weg.“ Er zahlt in Kleingeld, es hat die Scheine gelesen.",
+      "reward": 1.05,
+      "places": [["wiblingen", [24, 16]], ["uni", [45, 10]]],
+      "unit": {"type": "silberfisch", "elite": "oma", "name": "Der Leser", "helpers": 3}
+    },
+    {
+      "title": "Die Kochgruppe Dienstag",
+      "note": "„Sie laden Leute zum Essen ein. Das Komma fehlt.“",
+      "step": "Erledige die Kochgruppe Dienstag.",
+      "claim": "„Und was machen wir jetzt dienstags?“, fragt jemand. Du zählst dein Geld. Das ist nicht dein Problem. Es riecht aber noch gut.",
+      "reward": 1.25,
+      "places": [["brotmuseum", [30, 31]], ["altheim", [22, 22]], ["fischer", [26, 20]]],
+      "unit": {"type": "pluenderer", "elite": "wut", "name": "Chefkoch Dienstag", "helpers": 2}
+    },
+    {
+      "title": "Die Handtasche",
+      "note": "„Krokodil entlaufen. Es hat meine Handtasche gefressen, jetzt ist es beleidigt, weil es verwandt war.“",
+      "step": "Erledige das beleidigte Krokodil.",
+      "claim": "Du gibst die Handtasche ab. Darin sind Lippenstift, Schlüssel und ein kleineres Krokodil. „Ach, da ist er ja“, sagt die Dame.",
+      "reward": 1.3,
+      "places": [["tiergarten", [30, 24]], ["blautal", [33, 32]]],
+      "unit": {"type": "krokodil", "elite": "alt", "name": "Die Verwandtschaft", "helpers": 0}
+    }
+  ]
+}

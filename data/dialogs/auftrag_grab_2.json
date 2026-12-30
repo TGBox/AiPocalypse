@@ -1,0 +1,26 @@
+{
+  "start": {
+    "text": "Die Assistentin hält noch die Säge. „Er hat gesagt, ich soll weitermachen, egal, was er ruft“, sagt sie. „Er hat dann sehr überzeugend gerufen.“ Vierzig Zuschauer sitzen da und warten, dass er wieder herauskommt. Seit neun Tagen.",
+    "options": [
+      {"text": "„Es war kein Trick.“", "to": "wahr"},
+      {"text": "„Und jetzt … verschwindet er!“", "skill": "speech", "min": 40, "to": "luege"},
+      {"text": "Die Hälften vertauscht einsetzen.", "to": "dritte"},
+      {"text": "Noch nicht. Der läuft nicht weg."}
+    ]
+  },
+  "wahr": {
+    "text": "Ein Raunen geht durch die Reihen. Dann steht einer auf und klatscht. „Das ist die beste Auflösung, die ich je gesehen habe!“ Alle toben. Die Assistentin verbeugt sich, zweimal, für jede Hälfte.",
+    "do": ["job:da:grab:2", "karma:1", "removeobj"],
+    "options": [{"text": "Erde zu Erde."}]
+  },
+  "luege": {
+    "text": "Du wirfst ein Tuch über den Kasten, murmelst etwas und klappst dahinter eine Falltür auf. Als du das Tuch wegziehst, ist er fort. Vierzig Leute stehen auf und gehen glücklich nach Hause. Unten im Keller macht es zweimal „plumps“.",
+    "do": ["job:da:grab:2", "karma:2", "xp:80", "removeobj"],
+    "options": [{"text": "Erde zu Erde."}]
+  },
+  "dritte": {
+    "text": "Vorn Füße, hinten Füße, der Kopf in der Mitte. „So wollte er immer enden“, sagt die Assistentin leise. „Überraschend.“ Ein Kaninchen kommt aus dem Hut, sieht sich das an und geht wieder hinein.",
+    "do": ["job:da:grab:2", "xp:40", "removeobj"],
+    "options": [{"text": "Erde zu Erde."}]
+  }
+}

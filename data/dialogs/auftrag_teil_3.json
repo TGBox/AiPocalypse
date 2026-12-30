@@ -1,0 +1,20 @@
+{
+  "start": {
+    "text": "Zwischen Nougat und Marzipan liegt ein Herz. Es ist in der Mitte gesprungen und klopft trotzdem. Jemand hat ein Praliné davon probiert, das danebenliegt. Hoffentlich war es das Praliné.",
+    "options": [
+      {"text": "Mit Pflaster kleben.", "needs": {"pflaster": 1}, "to": "kleben"},
+      {"text": "Ein Praliné essen und das Herz einpacken.", "to": "praline"},
+      {"text": "Liegen lassen."}
+    ]
+  },
+  "kleben": {
+    "text": "Du klebst es, kreuz und quer. Es klopft jetzt etwas schief, im Walzertakt. Eine alte Frau, die vorbeigeht, fängt an zu tanzen und weiß nicht, warum.",
+    "do": ["job:da:teil:3", "karma:3", "xp:90", "removeobj"],
+    "options": [{"text": "Einpacken und weg."}]
+  },
+  "praline": {
+    "text": "Das Praliné ist von 2070 und schmeckt nach Abschied. Dir wird warm, dann traurig, dann kurz sehr schlecht. So war das also mit der Liebe.",
+    "do": ["job:da:teil:3", "heal:15", "xp:50", "removeobj"],
+    "options": [{"text": "Einpacken und weg."}]
+  }
+}

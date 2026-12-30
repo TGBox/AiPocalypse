@@ -267,6 +267,14 @@
       "name": "Nächtliche Baustelle",
       "text": "Ein Haufen aus Quadern, Gerüst und Knochen, nach Größe sortiert.",
       "dialog": "baustelle"
+    },
+    {
+      "id": "schwarzes_brett",
+      "at": [29, 22],
+      "prop": "board",
+      "name": "Schwarzes Brett",
+      "text": "Arbeit für Leute mit Schaufel, starken Nerven oder beidem.",
+      "dialog": "brett"
     }
   ],
   "units": [

@@ -1,0 +1,20 @@
+{
+  "start": {
+    "text": "Das Gebiss lässt vom Reifen ab. „Was gucksch?“, sagt es. „Hosch no nia a Gebiss gsäh?“ Es klappert näher. Es sieht auf deine Wade wie andere auf einen Braten.",
+    "options": [
+      {"text": "Mit dem Vesper anlocken.", "needs": {"vesper": 1}, "to": "fuettern"},
+      {"text": "Mit bloßer Hand zugreifen.", "to": "greifen"},
+      {"text": "Liegen lassen."}
+    ]
+  },
+  "fuettern": {
+    "text": "Es frisst das Brot, das Papier und die Schnur. Dann rülpst es, legt sich in deine Hand und schläft ein. Es schnarcht nicht. Es knirscht.",
+    "do": ["job:da:teil:2", "karma:1", "xp:60", "removeobj"],
+    "options": [{"text": "Einpacken und weg."}]
+  },
+  "greifen": {
+    "text": "Ihr habt euch jetzt gegenseitig. Es dauert eine Weile, bis einer loslässt. Es bist du.",
+    "do": ["job:da:teil:2", "hurt:9", "xp:50", "removeobj"],
+    "options": [{"text": "Einpacken und weg."}]
+  }
+}

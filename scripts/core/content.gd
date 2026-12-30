@@ -64,4 +64,4 @@ static func faction(id: String) -> Dictionary:
 
 
 static func quest(id: String) -> Dictionary:
-	return load_file("quests").get(id, {})
+	return Jobs.quest(id) if Jobs.is_job(id) else load_file("quests").get(id, {})

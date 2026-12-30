@@ -99,7 +99,7 @@ func _fill_list(found: Array[String]) -> void:
 				follow(id))
 		_entries[id] = entry
 		_list.add_child(entry)
-	var unknown: int = Content.load_file("quests").size() - _state.quests.size()
+	var unknown: int = Content.load_file("quests").size() - _state.quests.keys().filter(func(id: String) -> bool: return not Jobs.is_job(id)).size()
 	if _filter == "" and unknown > 0:
 		_list.add_child(UiKit.wrapped(Language.t("%d weitere hat dir noch niemand aufgehalst.") % unknown, 19, UiKit.GREEN_DIM))
 
