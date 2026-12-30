@@ -2,7 +2,8 @@
 
 ## SemVer v0.284.0
 
-- 2026-12-30 (baffcf7): feat(ui): start a new game as a descendant of an earlier hero
+- 2026-12-30 (12b37d7): test(heritage): cover graves, heirlooms and inherited quirks
+- 2026-12-30 (2fd329c): feat(ui): start a new game as a descendant of an earlier hero
 
 ## SemVer v0.283.0
 
