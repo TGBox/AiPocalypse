@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.271.0
+
+- 2026-12-30 (0c632c1): feat(burg): draw building sites, beds, crops and the big pot
+
 ## SemVer v0.270.0
 
-- 2026-12-30 (b9a9880): feat(burg): add rooms, larder and people who move in
+- 2026-12-30 (0cc8a3d): feat(burg): add rooms, larder and people who move in
 
 ## SemVer v0.269.0
 

@@ -13,7 +13,7 @@ const PLASTER: Dictionary = {
 	"3": [Color(0.50, 0.56, 0.46), Color(0.42, 0.22, 0.14)], "4": [Color(0.46, 0.53, 0.58), Color(0.27, 0.24, 0.25)],
 	"5": [Color(0.72, 0.67, 0.57), Color(0.49, 0.25, 0.15)],
 }
-const TALL: Array[String] = ["house", "brick", "train", "wall", "timber", "white", "gothic", "pillar", "shelf", "server", "vending", "tree", "door", "gate", "portal", "stall", "lift", "mast"]
+const TALL: Array[String] = ["house", "brick", "train", "wall", "timber", "white", "gothic", "pillar", "shelf", "server", "vending", "tree", "door", "gate", "portal", "stall", "lift", "mast", "bunk"]
 ## What gets cut down to its foundations, with the color of the cut.
 const WALLS: Dictionary = {
 	"wall": Color(0.40, 0.33, 0.26), "timber": Color(0.62, 0.55, 0.42), "white": Color(0.74, 0.74, 0.70), "brick": Color(0.50, 0.25, 0.18),
@@ -21,12 +21,12 @@ const WALLS: Dictionary = {
 }
 const STUMP_HEIGHT: float = 7.0
 ## Things with a long side. They are mirrored when the camera looks along the other axis.
-const TURNING: Array[String] = ["pew", "goal", "chair", "bed", "fence", "sandbags", "stairs", "boat", "glider", "wreck", "shelf", "server", "vending", "locker", "altar", "socket", "corpse", "dogwreck", "clock", "van", "coffin"]
-const ANIMATED: Array[String] = ["candles", "server", "terminal", "socket", "altar", "lamp", "clock", "display", "radio", "ticket", "mast", "hearth"]
+const TURNING: Array[String] = ["pew", "goal", "chair", "bed", "fence", "sandbags", "stairs", "boat", "glider", "wreck", "shelf", "server", "vending", "locker", "altar", "socket", "corpse", "dogwreck", "clock", "van", "coffin", "bunk", "workbench", "optable"]
+const ANIMATED: Array[String] = ["candles", "server", "terminal", "socket", "altar", "lamp", "clock", "display", "radio", "ticket", "mast", "hearth", "cauldron", "grindstone"]
 const LIGHTS: Dictionary = {
 	"lamp": Color(1.0, 0.82, 0.5), "candles": Color(1.0, 0.7, 0.35), "terminal": Color(0.4, 1.0, 0.5),
 	"server": Color(0.35, 0.7, 1.0), "socket": Color(0.5, 0.7, 1.0), "altar": Color(1.0, 0.7, 0.4),
-	"hearth": Color(1.0, 0.6, 0.25), "display": Color(1.0, 0.4, 0.25), "lift": Color(0.8, 0.9, 1.0), "vending": Color(0.9, 0.5, 0.4),
+	"hearth": Color(1.0, 0.6, 0.25), "cauldron": Color(1.0, 0.6, 0.25), "display": Color(1.0, 0.4, 0.25), "lift": Color(0.8, 0.9, 1.0), "vending": Color(0.9, 0.5, 0.4),
 }
 
 static var windows_lit: bool = false
@@ -238,6 +238,7 @@ func _draw_kind(tone: float, base: Vector2) -> void:
 			Painter.box(self, base, Vector2(0.5, 0.5), 28, Color(0.74, 0.58, 0.14))
 			Painter.panel(self, base + Vector2(0, -3), true, 0.35, 0.68, 14, 16, Color(0.1, 0.1, 0.1))
 		"altar": _draw_altar()
+		"site", "workbench", "grindstone", "crops", "bunk", "cauldron", "bell", "optable": HomeProps.draw(self)
 		"stairs":
 			for i: int in 6:
 				Painter.box(self, base + Vector2(5 - i * 2.0, 5 - i * 1.6), Vector2(0.9, 0.22), 6 + i * 6.0, Color(0.46, 0.44, 0.44))
