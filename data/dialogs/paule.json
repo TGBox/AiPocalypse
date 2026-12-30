@@ -2,6 +2,12 @@
   "_start": [{"if": ["!paule_kennt"], "to": "start"}, {"if": [], "to": "wieder"}],
   "start": {
     "text": "„Pfand-Paule, angenehm! Alles hier hatte schon einen Besitzer, und keiner hat sich beschwert! Suchst du was Bestimmtes, oder probierst du an, was gerade noch warm ist?“",
+    "alt": [
+      {
+        "if": ["nachfahre"],
+        "text": "„Pfand-Paule, angenehm! Der Name gehört zum Laden, der Opa liegt unter der Theke! Du siehst aus wie {ahn}. {ahn} schuldet mir noch elf Bons. Keine Angst, so was vererbt sich nur, wenn man es zugibt!“"
+      }
+    ],
     "do": ["flag:paule_kennt"],
     "options": [
       {"text": "Zeig mir deine Ware.", "do": ["trade:paule"]},

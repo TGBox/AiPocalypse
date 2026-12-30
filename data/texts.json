@@ -868,6 +868,11 @@
       "text": "In der Speisekammer der Burg steht ein Einmachglas mit der Aufschrift „Mit Paprika, bitte“. Niemand hat es je geöffnet. Jeden Winter stellt man es auf den Tisch, und dann holt jeder, was er unter der Matratze hat."
     },
     {
+      "if": ["nachfahre"],
+      "art": "grave",
+      "text": "Neben {ahn} war noch ein Platz frei. Er ist jetzt reserviert, mit einem Handtuch.\nDie Familie hat ein drittes Mal in derselben Schublade nachgesehen. Dort liegt noch eine Sicherungskopie. Jemand wird das Laufwerk testen wollen."
+    },
+    {
       "if": ["num:bewohner:6", "num:raum_kammer:2"],
       "art": "tower",
       "text": "Die Kammern der Burg sind voll. An der Wand, neben den acht Strichen, wird jetzt weitergezählt, aber in die andere Richtung: ein Strich für jeden, der noch da ist."

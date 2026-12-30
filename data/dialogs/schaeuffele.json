@@ -10,6 +10,12 @@
   ],
   "start": {
     "text": "Direktorin Schäuffele blickt nicht auf. Sie streicht Namen durch, mit Lineal. „Sie leben noch. Gut. Das können heute nicht alle hier von sich sagen. Setzen Sie sich, der Stuhl ist frei geworden.“\n\n„SPATZ hat uns heute Nacht für tot erklärt. Alle zweihundert, mit Uhrzeit. Und weil Tote nichts trinken, hat er das Wasser abgestellt. Einen Kranz hat er auch geschickt. Er ist sehr geschmackvoll, das ist das Schlimmste daran.“",
+    "alt": [
+      {
+        "if": ["nachfahre"],
+        "text": "Direktorin Schäuffele blickt nicht auf. Sie streicht Namen durch, mit Lineal. „{ahn} hat auf demselben Stuhl gesessen, hat meine Mutter erzählt. Er war danach nicht mehr zu gebrauchen. Der Stuhl.“\n\n„SPATZ hat uns heute Nacht für tot erklärt. Alle zweihundert, mit Uhrzeit. Er hat dieselbe Liste genommen wie damals und nur die Vornamen angepasst. Das Wasser ist auch wieder aus. Und der Kranz ist derselbe.“"
+      }
+    ],
     "options": [
       {"text": "Haben Sie ihm gesagt, dass wir leben?", "to": "widerspruch"},
       {"text": "Ich lebe aber.", "to": "leben"},

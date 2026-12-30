@@ -59,6 +59,7 @@ static func paint(id: String, p: ScenePainter) -> void:
 		"gluecklos": _lucky(p)
 		"drastisch": _mess(p)
 		"vorbelastet": _burglar(p)
+		_: HeirScenes.quirk(id, p)
 
 
 ## A stairwell, a clean strip through something red, and what the broom has collected.

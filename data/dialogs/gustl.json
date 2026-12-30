@@ -7,6 +7,12 @@
   ],
   "start": {
     "text": "Ein Mann mit Spaten misst dich mit den Augen, von oben nach unten. „Eins achtundsiebzig. Gustl Wiedmann, Totengräber. Nicht erschrecken, das ist Berufskrankheit. Ich habe auch bei meiner Hochzeit gemessen.“",
+    "alt": [
+      {
+        "if": ["nachfahre"],
+        "text": "Ein Mann mit Spaten misst dich mit den Augen, von oben nach unten. „Moment. Das Maß habe ich noch.“ Er blättert in einem Heft. „{ahn}, eins achtundsiebzig. Mein Vater hat die Grube gemacht. Willst du die gleiche, oder soll es etwas Modernes sein?“"
+      }
+    ],
     "do": ["flag:gustl_kennt"],
     "options": [
       {"text": "Wie viele liegen hier?", "to": "viele"},

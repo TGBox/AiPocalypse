@@ -238,7 +238,7 @@ func _draw_kind(tone: float, base: Vector2) -> void:
 			Painter.box(self, base, Vector2(0.5, 0.5), 28, Color(0.74, 0.58, 0.14))
 			Painter.panel(self, base + Vector2(0, -3), true, 0.35, 0.68, 14, 16, Color(0.1, 0.1, 0.1))
 		"altar": _draw_altar()
-		"site", "workbench", "grindstone", "crops", "bunk", "cauldron", "bell", "optable": HomeProps.draw(self)
+		"site", "workbench", "grindstone", "crops", "bunk", "cauldron", "bell", "optable", "grave": HomeProps.draw(self)
 		"stairs":
 			for i: int in 6:
 				Painter.box(self, base + Vector2(5 - i * 2.0, 5 - i * 1.6), Vector2(0.9, 0.22), 6 + i * 6.0, Color(0.46, 0.44, 0.44))

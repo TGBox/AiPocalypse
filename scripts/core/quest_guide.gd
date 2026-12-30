@@ -130,7 +130,7 @@ static func chapter(state: GameState, quest: String) -> Dictionary:
 
 
 static func _fill(state: GameState, text: String) -> String:
-	return text.format({"lore": mini(8, state.documents_known())})
+	return text.format({"lore": mini(8, state.documents_known()), "ahn": state.ancestor.get("name", "")})
 
 
 ## The next leg of the way: {"to": map or place, "rect": cells of the exit}. Empty if there is no way.

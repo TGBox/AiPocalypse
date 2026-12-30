@@ -19,6 +19,28 @@ static func draw(prop: Prop) -> void:
 		"cauldron": _cauldron(prop)
 		"bell": _bell(prop)
 		"optable": _operating_table(prop)
+		"grave": _grave(prop)
+
+
+## A mound with a leaning stone, a wreath and one candle that somebody keeps lighting.
+static func _grave(p: Prop) -> void:
+	Painter.shadow(p, Vector2(0, 4), 17)
+	Painter.box(p, Vector2(0, 3), Vector2(0.95, 1.25), 3, SOIL)
+	Painter.box(p, Vector2(0, 0), Vector2(0.72, 1.0), 3, SOIL.lightened(0.08))
+	for i: int in 9:
+		p.draw_circle(Vector2(Painter.noise(p.cell, i) * 24 - 12, Painter.noise(p.cell, i + 9) * 12 - 4), 1.2, SOIL.lightened(0.18))
+	Painter.box(p, Vector2(4, -7), Vector2(0.62, 0.26), 5, Color(0.40, 0.39, 0.37))
+	Painter.box(p, Vector2(4, -11), Vector2(0.52, 0.18), 24, Color(0.55, 0.53, 0.50))
+	p.draw_circle(Vector2(4, -35), 6.2, Color(0.55, 0.53, 0.50))
+	p.draw_circle(Vector2(1, -26), 3.4, Color(0.80, 0.66, 0.40)) # The photo
+	p.draw_circle(Vector2(1, -25.4), 2.2, Color(0.55, 0.38, 0.28))
+	for i: int in 3:
+		p.draw_line(Vector2(-4, -20 + i * 3), Vector2(4 - i, -16.5 + i * 3), Color(0.28, 0.27, 0.26), 1.0)
+	p.draw_arc(Vector2(-6, -3), 5.0, 0, TAU, 14, Color(0.20, 0.32, 0.18), 3.0)
+	p.draw_circle(Vector2(-9, -5), 1.6, Color(0.72, 0.16, 0.16))
+	p.draw_circle(Vector2(-3, 0), 1.6, Color(0.72, 0.16, 0.16))
+	p.draw_rect(Rect2(8, -4, 4, 7), Color(0.70, 0.14, 0.12))
+	p.draw_circle(Vector2(10, -6), 1.7, Color(1.0, 0.82, 0.40))
 
 
 ## Rubble, two trestles with a plank and a bucket.

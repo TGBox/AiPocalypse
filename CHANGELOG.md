@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.283.0
+
+- 2026-12-30 (45722c7): feat(heritage): remember heroes, their graves and what runs in the family
+
 ## SemVer v0.282.0
 
-- 2026-12-30 (ce4eca8): test(stuttgart): cover the maps, the journeys and every verdict
+- 2026-12-30 (f5de80c): test(stuttgart): cover the maps, the journeys and every verdict
 - 2026-12-30 (68aa66a): feat(stuttgart): add the train to a city that settles every argument
 
 ## SemVer v0.281.0

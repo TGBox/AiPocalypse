@@ -174,14 +174,14 @@ static func furnish(state: GameState, map_id: String, plan: Dictionary) -> void:
 		elif not is_done(state, id):
 			var object: Dictionary = (job["note"]["object"] as Dictionary).duplicate(true)
 			object["id"] = id
-			object["at"] = _free_cells(plan, map_id, HexMap.to_cell(job["place"][1]), 1)[0]
+			object["at"] = free_cells(plan, map_id, HexMap.to_cell(job["place"][1]), 1)[0]
 			object["if"] = ["!%s_da" % id]
 			(plan["objects"] as Array).append(object)
 
 
 static func _add_enemies(plan: Dictionary, map_id: String, id: String, job: Dictionary) -> void:
 	var wanted: Dictionary = job["note"]["unit"]
-	var cells: Array = _free_cells(plan, map_id, HexMap.to_cell(job["place"][1]), 1 + int(wanted["helpers"]))
+	var cells: Array = free_cells(plan, map_id, HexMap.to_cell(job["place"][1]), 1 + int(wanted["helpers"]))
 	for index: int in cells.size():
 		var spec: Dictionary = {"id": id if index == 0 else "%s_h%d" % [id, index], "type": wanted["type"], "at": cells[index], "side": "hostile", "group": id, "facing": index}
 		if index == 0:
@@ -192,7 +192,7 @@ static func _add_enemies(plan: Dictionary, map_id: String, id: String, job: Dict
 
 
 ## The nearest cells around a point where something fits, as [x, y].
-static func _free_cells(plan: Dictionary, map_id: String, middle: Vector2i, count: int) -> Array:
+static func free_cells(plan: Dictionary, map_id: String, middle: Vector2i, count: int) -> Array:
 	var map: HexMap = HexMap.new(map_id, plan)
 	var taken: Array[Vector2i] = []
 	for spec: Dictionary in plan.get("units", []):

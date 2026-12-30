@@ -8,6 +8,12 @@
   ],
   "start": {
     "text": "Eine Dame mit Schreibmaschine vor dem Bauch tippt im Gehen. „Adele Stetter, Südwest-Kurier, Nachrufe. Die letzte Ausgabe erschien 2071. Ich habe seitdem ein wenig Rückstand.“ Sie sieht dich an und tippt weiter. „Lebte. Schrägstrich. Trug eine Warnweste.“",
+    "alt": [
+      {
+        "if": ["nachfahre"],
+        "text": "Eine Dame mit Schreibmaschine vor dem Bauch tippt im Gehen. „Adele Stetter, Südwest-Kurier, Nachrufe. Schon die dritte Adele, die Schreibmaschine ist die erste.“ Sie sieht dich an. „Verwandt mit {ahn}? Dann nehme ich den alten Text und ändere nur die Todesart.“"
+      }
+    ],
     "options": [
       {"text": "Sie schreiben meinen Nachruf?", "to": "nachruf"},
       {"text": "Wen haben Sie schon alles?", "to": "alle"},

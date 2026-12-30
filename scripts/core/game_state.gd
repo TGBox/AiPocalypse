@@ -66,6 +66,8 @@ var wanted: Dictionary = {}
 var unsolved: Dictionary = {}
 ## Work from the notice board, see core/jobs.gd.
 var jobs: Dictionary = {}
+## The hero of an earlier game this one descends from, see core/ancestry.gd.
+var ancestor: Dictionary = {}
 var finished: bool = false
 ## Decides which weather this game gets, and everything that is up to Chance.
 var weather_seed: int = 0
@@ -101,8 +103,10 @@ static func create(choice: Dictionary) -> GameState:
 		"wundspray": 3, "pfandbon": 25, "vesper": 1, "dietrich": 6,
 	}
 	state.weather_seed = randi()
-	state.hero["hp"] = state.max_hp()
 	state.set_quest("wasser", "active")
+	if choice.has("ancestor"):
+		Ancestry.inherit(state, choice)
+	state.hero["hp"] = state.max_hp()
 	return state
 
 
@@ -398,6 +402,8 @@ func check(condition: String) -> bool:
 			return Company.trust(self, part[1]) >= int(part[2])
 		"trait":
 			return part[1] in hero["traits"]
+		"kills":
+			return killed() >= int(part[1])
 		"day":
 			return day() >= int(part[1])
 		"chance":
@@ -703,6 +709,14 @@ func count_kill(type: String) -> void:
 	kills[type] = int(kills.get(type, 0)) + 1
 
 
+## How many lives the hero has ended so far.
+func killed() -> int:
+	var total: int = 0
+	for type: String in kills:
+		total += int(kills[type])
+	return total
+
+
 func karma_title() -> String:
 	var title: String = ""
 	for raw: Variant in Content.texts()["karma_titles"]:
@@ -725,7 +739,7 @@ func to_dict() -> Dictionary:
 		"finished": finished, "tracked": tracked, "lead": lead, "lore": lore,
 		"reputation": reputation, "counters": counters, "water_bonus": water_bonus,
 		"bonds": bonds, "orders": orders, "offended": offended, "injuries": injuries, "difficulty": difficulty,
-		"weather_seed": weather_seed, "wanted": wanted, "unsolved": unsolved, "jobs": jobs,
+		"weather_seed": weather_seed, "wanted": wanted, "unsolved": unsolved, "jobs": jobs, "ancestor": ancestor,
 	}
 
 
@@ -768,6 +782,7 @@ static func from_dict(data: Dictionary) -> GameState:
 	state.wanted = data.get("wanted", {})
 	state.unsolved = data.get("unsolved", {})
 	state.jobs = data.get("jobs", {})
+	state.ancestor = data.get("ancestor", {})
 	if not data.has("wanted"):
 		state._hand_out_picks()
 	if not data.has("lead"):

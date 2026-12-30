@@ -40,6 +40,7 @@ static func paint(art: String, p: ScenePainter) -> void:
 		"sparrow": _sparrow(p)
 		"dog": _dog(p)
 		"hero": _hero(p)
+		"grave": _grave(p)
 		_: _town(p, art == "tower")
 	# Whatever happened here, it happened in the evening.
 	p.fade(-200, 2, Color(0.36, 0.16, 0.05, 0.22), Color(0.75, 0.42, 0.12, 0.10))
@@ -366,6 +367,25 @@ static func _hero(p: ScenePainter) -> void:
 		s.rod(-6, -20, -6, 12, 5, 0.8, INK, Finish.LEATHER)
 		s.rod(5, -20, 5, 12, 5, 0.8, INK, Finish.LEATHER), 46, -100, Vector3(18, 24, 18), 1.0, 0.06)
 	p.person(HERO, 58, -35 + 0.5 * p.sway(1.4), 2.3, -0.75, 0.0, {}, "broom")
+
+
+## The family plot. Somebody has put the shovel back very neatly.
+static func _grave(p: ScenePainter) -> void:
+	_evening(p, -58)
+	_houses(p, -54, 11, 24, 17, SANDSTONE.lightened(0.05), 0.4)
+	_minster(p, 96, -50, 0.6, true)
+	p.stage("familiengrab", func(s: StageModel) -> void:
+		s.ball(-20, 34, 0, Vector3(230, 84, 20), Color(0.32, 0.28, 0.16), Finish.GRASS)
+		for i: int in 5: # The rest of the family, in the order in which they did not listen
+			var x: float = -164.0 + i * 24
+			s.box(x, -64 - i % 3 * 7, 15, 34 + i % 3 * 7, 8, 5, Color(0.48, 0.46, 0.43).darkened(0.08 * (i % 3)), Finish.ROCK, 2.4, (i % 3 - 1) * 0.09)
+		s.ball(6, -16, 24, Vector3(58, 12, 16), Color(0.26, 0.18, 0.12), Finish.ROCK)
+		s.rod(112, -76, 98, -12, 26, 1.8, WOOD, Finish.WOOD)
+		s.slab(96, -8, 26, Vector3(8, 11, 1.6), STEEL, Finish.METAL, 2.0, Vector3(0, 0, 0.2)), DUSK)
+	p.place(Vector2(4, -22), 0.03, Vector2.ONE * 1.05)
+	HeirScenes.stone(p)
+	p.place()
+	p.thing("sparrow", 20, -115, 1.0, -0.5)
 
 
 # --- Inside -------------------------------------------------------------------

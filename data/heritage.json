@@ -1,0 +1,244 @@
+{
+  "first_names": ["Kim", "Toni", "Sascha", "Robin", "Charlie", "Mika", "Uli", "Friedl"],
+  "title": "Wen beerbst du?",
+  "intro": [
+    {"art": "tower", "text": "Sterben. Sterben bleibt immer gleich. Aber geerbt wird jedes Mal anders."},
+    {
+      "art": "grave",
+      "text": "{ahn} hat Ulm gerettet, ruiniert oder beides, je nachdem, wen man fragt. Danach ist {ahn} gestorben. Das machen alle in der Familie, es ist wohl erblich."
+    },
+    {
+      "art": "office",
+      "text": "Dreißig Jahre später fand jemand in einer Schublade eine Sicherungskopie von SPATZ. Auf dem Aufkleber stand: „Bitte nicht einspielen.“\nEs war eine sehr schöne Handschrift. Er wollte nur mal sehen, ob das Laufwerk noch geht."
+    },
+    {
+      "art": "fort",
+      "text": "Seitdem ist alles wieder wie früher. Die Leute heißen auch wieder so, denn die Namensschilder waren noch gut. Auf der Wilhelmsburg ist das Wasser aus, elf Särge stehen bereit, und jeder von ihnen wurde schon einmal benutzt."
+    },
+    {
+      "art": "hero",
+      "text": "Man hat Lose gezogen. Auf allen stand dein Nachname.\nTradition verpflichtet. Herzliches Beileid."
+    }
+  ],
+  "graves": {
+    "amt": {
+      "map": "rathaus",
+      "at": [9, 17],
+      "hint": "„Liegt im Rathaus, im Flur. Auf der Liste stand {ahn} als lebendig, und Lebendige lässt der Friedhof nicht rein.“",
+      "epitaph": "„HIER LIEGT {ahn}. OFFIZIELL IMMER NOCH AUF DER TOILETTE.“",
+      "fate": "Ließ SPATZ weitermachen und starb trotzdem. Das war gegen die Absprache."
+    },
+    "afa": {
+      "map": "tiergarten",
+      "at": [28, 34],
+      "hint": "„Liegt im Tiergarten. Dort war noch eine Grube frei, und der Bär hatte nichts dagegen. Er ist ja drin.“",
+      "epitaph": "„{ahn}. NACH LÄNGERER NUTZUNG ABGESCHRIEBEN. RESTWERT: EIN ZAHN.“",
+      "fate": "Hat SPATZ abgeschrieben. Der Tod hat es umgekehrt genauso gemacht."
+    },
+    "urlaub": {
+      "map": "fischer",
+      "at": [36, 27],
+      "hint": "„Liegt im Fischerviertel am Wasser. {ahn} wollte ans Meer. Wir haben gesagt, es kommt gleich.“",
+      "epitaph": "„{ahn}. ENDLICH URLAUB. BITTE NICHT WECKEN, HAT LANGE GEDAUERT.“",
+      "fate": "Schickte SPATZ ans Meer und kam selbst nur bis zur Donau."
+    },
+    "stecker": {
+      "map": "theater",
+      "at": [22, 38],
+      "hint": "„Liegt im Theater. {ahn} hat uns damals den Strom abgedreht, da dachten wir: Dann eben im Dunkeln.“",
+      "epitaph": "„HIER RUHT {ahn}. BITTE NICHT WIEDER EINSTECKEN.“",
+      "fate": "Hat SPATZ den Stecker gezogen. Später auch versehentlich den eigenen."
+    },
+    "gewalt": {
+      "map": "stadion",
+      "at": [31, 41],
+      "hint": "„Liegt im Donaustadion. {ahn} hat gegen SPATZ gewonnen und den Jubel nicht überlebt.“",
+      "epitaph": "„{ahn}. IM KAMPF UNBESIEGT. DIE TREPPE ZÄHLT NICHT.“",
+      "fate": "Hat SPATZ besiegt. Verlor kurz darauf gegen eine Treppe."
+    },
+    "beschluss": {
+      "map": "brotmuseum",
+      "at": [22, 31],
+      "hint": "„Liegt im Museum Brot und Kunst. Man hielt {ahn} für ein Exponat und ist jetzt zu höflich, es zu ändern.“",
+      "epitaph": "„{ahn}. DIESER STEIN WAR JAHRELANG IN EINEM SCHUH.“",
+      "fate": "Verschaffte ganz Ulm einen Stein im Schuh. Dieser hier ist der größte."
+    },
+    "anruf": {
+      "map": "neu_ulm",
+      "at": [47, 36],
+      "hint": "„Liegt in Neu-Ulm, neben dem Telefon. Es klingelt dienstags. Geh lieber nicht ran.“",
+      "epitaph": "„{ahn} IST LEIDER NICHT ZU SPRECHEN. BITTE HINTERLASSEN SIE BLUMEN NACH DEM TON.“",
+      "fate": "Brachte SPATZ das Telefonieren bei. Starb in der Warteschleife."
+    },
+    "retoure": {
+      "map": "bahnhof",
+      "at": [50, 14],
+      "hint": "„Liegt am Bahnhof. Wir haben {ahn} dreimal aufgegeben und viermal zurückbekommen.“",
+      "epitaph": "„{ahn}. ANNAHME VERWEIGERT. OBEN WIE UNTEN.“",
+      "fate": "Erfand die Rückgabe von Särgen und wurde selbst nicht zurückgenommen."
+    },
+    "flaschen": {
+      "map": "blautal",
+      "at": [14, 33],
+      "hint": "„Liegt im Blautal, unter den Flaschen. Du hörst es, wenn Wind geht. {ahn} pfeift noch immer falsch.“",
+      "epitaph": "„{ahn}. LEER ZURÜCKGEGEBEN. DAS PFAND BEHÄLT DIE FAMILIE.“",
+      "fate": "Ließ SPATZ Wasser austragen und ertrank in einer Pfütze."
+    },
+    "doktor": {
+      "map": "uni",
+      "at": [30, 15],
+      "hint": "„Liegt an der Universität. {ahn} hat seinen Körper der Wissenschaft vermacht. Sie hat ihn abgelehnt, jetzt steht er halt dort.“",
+      "epitaph": "„{ahn}. DURCHGEFALLEN. EINEN METER ACHTZIG TIEF.“",
+      "fate": "Machte aus SPATZ einen Doktor und war sein letzter Patient."
+    },
+    "haelfte": {
+      "map": "wiblingen",
+      "at": [25, 29],
+      "hint": "„Liegt in Wiblingen. Also zur Hälfte. Bei der anderen Hälfte waren wir uns nicht einig.“",
+      "epitaph": "„{ahn}. FORTSETZUNG FOLGT NICHT.“",
+      "fate": "Einigte sich mit SPATZ auf die Hälfte. Bei der Beerdigung hielt man sich daran."
+    },
+    "stelle": {
+      "map": "platz",
+      "at": [24, 20],
+      "hint": "„Liegt auf dem Münsterplatz. Aber nur nachts. Tagsüber geht {ahn} noch arbeiten.“",
+      "epitaph": "„{ahn}. IST GLEICH WIEDER DA.“",
+      "fate": "Übernahm die Stelle von SPATZ und wurde nie ordentlich gekündigt."
+    }
+  },
+  "deeds": [
+    {
+      "of": "kills",
+      "sign": 1,
+      "from": 60,
+      "text": "Darunter hat jemand {kills} Striche in den Stein geritzt. Der letzte ist länger als die anderen, der Meißel ist wohl abgerutscht."
+    },
+    {
+      "of": "dead",
+      "sign": 1,
+      "from": 60,
+      "text": "Darunter steht: „Für {tote} aus der Burg, die es auch gern eilig gehabt hätten.“"
+    },
+    {
+      "of": "karma",
+      "sign": -1,
+      "from": 6,
+      "text": "Rundherum hat jemand Kaugummi festgeklebt. Es müssen Dutzende gewesen sein, und sie haben sich abgesprochen."
+    },
+    {
+      "of": "karma",
+      "sign": 1,
+      "from": 14,
+      "text": "Davor liegen frische Blumen, eine Suppe und ein Gebiss, aus dem man offenbar das Beste geben wollte."
+    },
+    {"of": "level", "sign": 1, "from": 12, "text": "Darunter steht klein: „Konnte am Ende alles. Außer das.“"},
+    {
+      "of": "level",
+      "sign": 1,
+      "from": 0,
+      "text": "Darunter ist noch viel Platz. Man hatte offenbar mit mehr gerechnet."
+    }
+  ],
+  "quest": {
+    "title": "Das Familiengrab",
+    "note": "Im Testament steht viel Unsinn und ein vernünftiger Satz: „Besucht mich mal.“ Irgendwo in der Gegend liegt dein Vorfahr, und in der Familie heißt es, er habe etwas mitgenommen.",
+    "step": "Such das Grab von {ahn}. Im Testament steht: {hint}"
+  },
+  "stone": {
+    "name": "Grab von {ahn}",
+    "text": "Der Stein steht schief. In der Familie stand noch nie jemand gerade."
+  },
+  "grave": {
+    "_start": [
+      {"if": ["grab_zu"], "to": "danach"},
+      {"if": ["grab_offen"], "to": "offen"},
+      {"if": ["grab_blumen"], "to": "wieder"},
+      {"if": [], "to": "start"}
+    ],
+    "start": {
+      "text": "Aus dem ovalen Bild sieht dich {ahn} an. Es ist dein Kinn. Es ist auch dein Misstrauen.",
+      "do": ["flag:ahn_gefunden"],
+      "options": [
+        {"text": "Blumen hinlegen.", "to": "blumen"},
+        {"text": "Ein bisschen reden.", "if": ["!grab_rat"], "to": "reden"},
+        {
+          "text": "Graben.",
+          "sure": "Das ist dein eigener Vorfahr. Und das hier ist die einzige Ruhe, die dein Vorfahr je hatte.",
+          "to": "graben"
+        },
+        {"text": "Weitergehen."}
+      ]
+    },
+    "wieder": {
+      "text": "Die Blumen sind weg. An ihrer Stelle liegt ein abgenagter Stiel. {ahn} hat offenbar Hunger, oder ein Reh hat Manieren.",
+      "options": [
+        {"text": "Ein bisschen reden.", "if": ["!grab_rat"], "to": "reden"},
+        {
+          "text": "Graben.",
+          "sure": "Das ist dein eigener Vorfahr. Und das hier ist die einzige Ruhe, die dein Vorfahr je hatte.",
+          "to": "graben"
+        },
+        {"text": "Weitergehen."}
+      ]
+    },
+    "blumen": {
+      "text": "Du legst einen Strauß hin. Es ist Löwenzahn, etwas anderes wächst hier nicht freiwillig. Aus der Erde kommt ein langer, zufriedener Laut.\n\nWahrscheinlich Gase. In der Familie war das schon immer schwer zu unterscheiden.",
+      "do": ["flag:grab_blumen", "karma:2", "xp:120", "quest:erbe:done"],
+      "options": [{"text": "Mach's gut, {ahn}."}]
+    },
+    "reden": {
+      "text": "Du erzählst vom Wasser, von der Burg und dass SPATZ wieder da ist. Lange sagt keiner etwas. Dann kippt der Stein ein Stück nach hinten, als würde darunter jemand die Augen verdrehen.\n\nAuf der Rückseite steht etwas in Kinderschrift: „Er hat keine Angst vor Waffen. Er hat Angst vor Rückfragen.“",
+      "do": ["flag:grab_rat", "xp:60"],
+      "options": [
+        {
+          "text": "Danke. Das hätte man auch vorn hinschreiben können.",
+          "if": ["!grab_blumen"],
+          "to": "blumen"
+        },
+        {"text": "Danke. Das hätte man auch vorn hinschreiben können.", "if": ["grab_blumen"]}
+      ]
+    },
+    "graben": {
+      "text": "Nach einem halben Meter stößt du auf Holz. Der Deckel ist nicht vernagelt. {ahn} liegt sehr ordentlich da, die Hände gefaltet, und hat die Sachen schon ausgezogen und zusammengelegt. Obenauf liegt ein Zettel: „Hab ich mir gedacht.“\n\nDaneben liegt ein zweiter: „Wasch es wenigstens.“",
+      "do": ["flag:grab_offen", "item:erbe", "item:pfandbon:60", "karma:-4", "xp:60", "quest:erbe:done"],
+      "options": [
+        {"text": "Zuschaufeln.", "do": ["flag:grab_zu", "karma:1"]},
+        {"text": "Offen lassen. {ahn} mochte frische Luft."}
+      ]
+    },
+    "offen": {
+      "text": "Das Grab steht noch offen. {ahn} sieht erholt aus. Auf der Brust sitzt eine Taube und tut, als gehöre sie dazu.",
+      "options": [{"text": "Zuschaufeln.", "do": ["flag:grab_zu", "karma:1"]}, {"text": "Weitergehen."}]
+    },
+    "danach": {
+      "text": "Alles ist wieder zu. Der Stein steht jetzt gerade. Du drückst ihn schief, das war so gewollt.",
+      "options": [{"text": "Weitergehen."}]
+    }
+  },
+  "heirlooms": [
+    {
+      "id": "waffe",
+      "item": "",
+      "name": "{item}",
+      "text": "Die Waffe von {ahn}. Gut gepflegt, bis auf die Flecken. Dazu etwas Munition, falls sie welche braucht. Am Griff ist eine Kerbe, die von einem Backenzahn stammt."
+    },
+    {
+      "id": "gebiss",
+      "item": "erbgebiss",
+      "name": "Das Familiengebiss",
+      "text": "Hat in fünf Mündern gewohnt und in jedem etwas gelernt. Redet besser als du."
+    },
+    {
+      "id": "karte",
+      "item": "erbkarte",
+      "name": "Die Karte auf der Haut",
+      "text": "Alle Orte, an denen {ahn} war, sauber tätowiert. Zum Glück am Rücken. Zum Glück lose."
+    },
+    {
+      "id": "strumpf",
+      "item": "erbstrumpf",
+      "name": "Der Sparstrumpf",
+      "text": "250 Pfandbons in einer Wollsocke. Der Fuß ist noch drin. Er gehörte zur Geldanlage."
+    }
+  ]
+}

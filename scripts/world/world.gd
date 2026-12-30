@@ -213,6 +213,7 @@ func _plan_of(map_id: String) -> Dictionary:
 	var plan: Dictionary = Content.map(map_id).duplicate(true)
 	plan["objects"] = (plan.get("objects", []) as Array).filter(func(object: Dictionary) -> bool: return state.check_all(object.get("if", [])))
 	Jobs.furnish(state, map_id, plan)
+	Ancestry.furnish(state, map_id, plan)
 	return plan
 
 
@@ -1616,7 +1617,9 @@ func _reload() -> void:
 
 func start_dialog(id: String, speaker: String, look: Dictionary, object: Dictionary) -> void:
 	state.store_hero_unit(hero)
-	_dialog = Jobs.board(state) if id == Jobs.DIALOG else Content.dialog(id)
+	if id == Ancestry.GRAVE:
+		HeirScenes.ancestor = state.ancestor["look"]
+	_dialog = Jobs.board(state) if id == Jobs.DIALOG else Ancestry.grave(state) if id == Ancestry.GRAVE else Content.dialog(id)
 	PerfProbe.mark("Gespräch", speaker)
 	var interlude: Dictionary = Interlude.next(state, id)
 	state.learn("p_" + id)
@@ -2544,6 +2547,7 @@ func _come_home() -> void:
 func finish_game() -> void:
 	state.apply("quest:wasser:done")
 	state.finished = true
+	Ancestry.remember(state)
 	ended.emit(ending_slides(state))
 
 
@@ -2552,7 +2556,7 @@ static func ending_slides(state: GameState) -> Array:
 	for raw: Variant in Content.texts()["endings"]:
 		var entry: Dictionary = raw as Dictionary
 		if state.check_all(entry["if"]):
-			var words: Dictionary = {"tote": GameState.RESIDENTS - state.residents, "lebende": state.residents}
+			var words: Dictionary = {"tote": GameState.RESIDENTS - state.residents, "lebende": state.residents, "ahn": state.ancestor.get("name", "")}
 			out.append({"art": entry["art"], "text": str(entry["text"]).format(words)})
 	out.append({"art": "tower", "text": Content.texts()["credits"]})
 	return out

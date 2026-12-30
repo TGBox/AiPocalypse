@@ -1804,5 +1804,30 @@
     "grams": 6000,
     "icon": "bust",
     "sound": "punch"
+  },
+  "erbgebiss": {
+    "name": "Familiengebiss",
+    "text": "Überreden +15, solange du es trägst. Es klappert mit, wenn du lügst. Beim Essen besteht es auf den ersten Bissen.",
+    "type": "misc",
+    "value": 40,
+    "grams": 90,
+    "icon": "dentures",
+    "skill": {"speech": 15}
+  },
+  "erbkarte": {
+    "name": "Landkarte, tätowiert",
+    "text": "Alle Orte deines Vorfahren sind dir bekannt. Der Leberfleck ist Neu-Ulm.",
+    "type": "misc",
+    "value": 15,
+    "grams": 120,
+    "icon": "skinmap"
+  },
+  "erbstrumpf": {
+    "name": "Sparstrumpf mit Fuß",
+    "text": "Leer. Bis auf den Fuß. Er ist kitzlig, sogar jetzt noch.",
+    "type": "misc",
+    "value": 3,
+    "grams": 900,
+    "icon": "footsock"
   }
 }

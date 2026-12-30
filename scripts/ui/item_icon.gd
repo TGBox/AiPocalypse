@@ -64,7 +64,7 @@ func _draw() -> void:
 
 static func model(s: StageModel, kind: String) -> void:
 	match kind:
-		"fist", "hand", "ear", "tooth", "dentures", "ivory", "bust", "dough", "brain", "sausage", "food", "bread", "bottle", "cup": _provisions(s, kind)
+		"fist", "hand", "ear", "tooth", "dentures", "ivory", "bust", "skinmap", "footsock", "dough", "brain", "sausage", "food", "bread", "bottle", "cup": _provisions(s, kind)
 		"broom", "press", "cleaver", "sword", "prod", "pole", "umbrella", "sabre", "scythe", "scalpel", "paddle": _hand_weapon(s, kind)
 		"pistol", "rifle", "nailgun", "shotgun", "blower", "ammo": _firearm(s, kind)
 		"vest", "harness", "coat", "hat": _clothes(s, kind)
@@ -154,6 +154,29 @@ static func _provisions(s: StageModel, kind: String) -> void:
 			s.rod(-3, 6, 3, 5, 11, 0.9, bronze.darkened(0.35), Finish.METAL)
 			s.rod(-6, -14, 8, 2, 11.4, 0.4, FigureModel.BLACK, Finish.METAL)
 			s.ball(0, 21, 0, Vector3(8, 2, 8), FigureModel.BRASS, Finish.ROCK)
+		"skinmap": # Tanned, tattooed and unmistakably a back.
+			s.slab(0, 0, 0, Vector3(26, 17, 0.8), SKIN, Finish.LEATHER, 5.0, Vector3(0.1, 0, 0.05))
+			s.rod(-20, -17, -26, -21, 0, 3.4, SKIN, Finish.LEATHER, 1.6)
+			s.rod(20, -16, 26, -20, 0, 3.4, SKIN, Finish.LEATHER, 1.6)
+			for i: int in 7: # The Danube
+				s.rod(-24 + i * 7, 4 + sin(i * 1.3) * 3, -17 + i * 7, 4 + sin((i + 1) * 1.3) * 3, 3, 0.8, Color(0.22, 0.34, 0.52), Finish.CLOTH)
+			s.rod(-4, -4, -4, -14, 3, 1.0, INK, Finish.CLOTH, 0.2)
+			s.rod(-7, -3, -1, -3, 3, 0.8, INK, Finish.CLOTH)
+			for i: int in 5:
+				s.ball(-18 + i * 9, -6 + (i * 7) % 15, 3, Vector3(1.2, 1.2, 0.8), RED, Finish.CLOTH)
+			s.ball(13, 11, 3, Vector3(2.4, 2.0, 1.4), Color(0.34, 0.20, 0.13), Finish.SKIN)
+		"footsock":
+			s.rod(-4, -14, -4, 3, 0, 8, Color(0.62, 0.34, 0.28), Finish.CLOTH, 8.6)
+			s.melt(3.0)
+			s.ball(6, 9, 0, Vector3(17, 8, 8), Color(0.62, 0.34, 0.28), Finish.CLOTH)
+			s.fresh()
+			for i: int in 3:
+				s.drum(-4, -12 + i * 6, 0, 9.0, 2.4, PAPER, Finish.CLOTH, 1.0)
+			s.rod(-4, -19, -4, -14, 0, 5.6, SKIN, Finish.SKIN, 6.4)
+			s.ball(-4, -19, 0, Vector3(5.4, 2, 5.4), BLOOD, Finish.WET)
+			s.ball(-4, -20.4, 0, Vector3(2, 1.4, 2), IVORY, Finish.SHELL)
+			s.ball(22, 7, 5, Vector3(4.4, 4, 4), SKIN, Finish.SKIN) # The hole is where the big toe is.
+			s.ball(24, 5.6, 8, Vector3(2.2, 1.6, 1.2), Color(0.92, 0.80, 0.70), Finish.SHELL)
 		"dough":
 			s.drum(0, -4, 0, 17, 25, Color(0.66, 0.80, 0.80), Finish.GLASS, 3)
 			s.ball(-7, -8, 3, Vector3(11, 9, 11), Color(0.90, 0.81, 0.63), Finish.SKIN)

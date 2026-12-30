@@ -2,6 +2,12 @@
   "_start": [{"if": ["theres_kennt"], "to": "wieder"}, {"if": [], "to": "start"}],
   "start": {
     "text": "Eine Frau in einem Schaufenster bindet einem Toten eine Krawatte. „Etwas mehr Haltung, Herr Direktor“, murmelt sie. Dann sieht sie dich. „Theres Vogel, Dekorateurin. Nicht bewegen! Dieses Licht!“",
+    "alt": [
+      {
+        "if": ["nachfahre"],
+        "text": "Eine Frau in einem Schaufenster bindet einem Toten eine Krawatte. „Etwas mehr Haltung, Herr Direktor“, murmelt sie. Dann sieht sie dich und lässt die Krawatte los. „Dieses Kinn! {ahn} hat meiner Tante damals Modell gestanden. Erst freiwillig.“"
+      }
+    ],
     "do": ["flag:theres_kennt"],
     "options": [
       {"text": "Was machen Sie da?", "to": "machen"},
