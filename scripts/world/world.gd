@@ -1767,10 +1767,11 @@ func _answer(chosen: Dictionary) -> void:
 		_run_effect(str(effect))
 	if option.has("to"):
 		_show_node(option["to"])
+	elif _city != null:
+		if mode == Mode.CITY: # The way goes on. The map behind the plan is history.
+			_city.set_process(true)
 	elif map == place and battle == null and map.def.get("live", false):
 		_catch_up()
-	elif _city != null and mode == Mode.CITY:
-		_city.set_process(true)
 	_state_changed()
 
 

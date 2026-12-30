@@ -1,8 +1,13 @@
 # Changelog
 
+## SemVer v0.290.1
+
+- 2026-12-30 (7d8728e): fix(travel): go on walking after a conversation on the city plan
+
 ## SemVer v0.290.0
 
-- 2026-12-30 (070a775): docs(readme): describe the practice yard, daily routines, the newspaper and the balance tool
+- 2026-12-30 (3792578): Merge pull request #22 from TGBox/feature/lebendig
+- 2026-12-30 (13074d3): docs(readme): describe the practice yard, daily routines, the newspaper and the balance tool
 - 2026-12-30 (6aff762): test(balance): play all fights of the game with three heroes and print the results
 - 2026-12-30 (4cd9e3e): feat(balance): let enemies and SPATZ grow with the hero, soften FRIEDA and sell better gear in Stuttgart
 
