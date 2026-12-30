@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.273.0
+
+- 2026-12-30 (6490a9a): feat(ui): show the fortress in the notebook
+
 ## SemVer v0.272.0
 
-- 2026-12-30 (c0ee23e): feat(burg): build up the fortress, hold council and face the goulash winter
+- 2026-12-30 (7b13ab4): feat(burg): build up the fortress, hold council and face the goulash winter
 
 ## SemVer v0.271.0
 
