@@ -34,4 +34,10 @@ func _init() -> void:
 			line.add_child(key)
 			line.add_child(UiKit.wrapped(Language.t(entry[1]), 22))
 			column.add_child(line)
+	var advice: Button = UiKit.button("", func() -> void: Lessons.choose(not Lessons.on))
+	var show: Callable = func() -> void: advice.text = Language.t("Ratschläge von Nummer drei: an") if Lessons.on else Language.t("Ratschläge von Nummer drei: aus")
+	advice.pressed.connect(show)
+	show.call()
 	content.add_child(UiKit.wrapped(Language.t("Wer weglaufen will, läuft über den Kartenrand. Wer liegen bleibt, wird durchsucht."), 21, UiKit.PAPER))
+	advice.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	content.add_child(advice)

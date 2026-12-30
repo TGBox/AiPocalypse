@@ -1,8 +1,13 @@
 # Changelog
 
+## SemVer v0.285.0
+
+- 2026-12-30 (aba975e): feat(ui): let a talking shoe explain the controls when they are needed
+
 ## SemVer v0.284.0
 
-- 2026-12-30 (996f917): docs: describe the fortress, Stuttgart, the notice board and descendants
+- 2026-12-30 (7169b88): Merge pull request #21 from TGBox/feature/stuttgart
+- 2026-12-30 (e6ab843): docs: describe the fortress, Stuttgart, the notice board and descendants
 - 2026-12-30 (2df9239): test(heritage): cover graves, heirlooms and inherited quirks
 - 2026-12-30 (2fd329c): feat(ui): start a new game as a descendant of an earlier hero
 

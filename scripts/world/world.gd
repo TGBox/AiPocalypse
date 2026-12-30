@@ -58,6 +58,7 @@ var tracker: QuestTracker = null
 var compass: Compass = Compass.new()
 ## The backpack next to the picture. Only visible on wide screens.
 var side_pack: SidePack = SidePack.new()
+var coach: Coach = Coach.new()
 
 var justice: Justice = Justice.new(self)
 
@@ -112,6 +113,7 @@ func _ready() -> void:
 	compass.home_requested.connect(_on_action.bind("center"))
 	combat_hud.add_sibling(level_notice)
 	combat_hud.add_sibling(chapter_card)
+	combat_hud.add_sibling(coach)
 	tracker = QuestTracker.new(view)
 	tracker.opened.connect(_on_action.bind("quests"))
 	tracker.switched.connect(_on_action.bind("track"))
@@ -148,7 +150,7 @@ func _describe_for_log() -> Dictionary:
 ## A wide window has room for the backpack on the right. Everything else stays left of it.
 func _arrange() -> void:
 	var side: float = WideLayout.side_width(size.x)
-	for part: Control in [view, bar, windows, dialog_panel, floats, combat_hud, level_notice, chapter_card, tracker, compass]:
+	for part: Control in [view, bar, windows, dialog_panel, floats, combat_hud, level_notice, chapter_card, tracker, compass, coach]:
 		part.offset_right = -side
 	side_pack.visible = side > 0.0
 	side_pack.position = Vector2(size.x - side, 0)
@@ -160,6 +162,7 @@ func begin(new_state: GameState) -> void:
 	state = new_state
 	side_pack.show_state(state)
 	enter_map(state.map_id, state.cell)
+	_teach("gehen")
 	say(Language.t("Alt zeigt alles, was sich anfassen lässt, und legt die Wände flach. Rechtsklick zeigt, wie. Rechts halten und ziehen verschiebt die Karte. F1 erklärt den Rest."), UiKit.AMBER)
 
 
@@ -206,6 +209,8 @@ func enter_map(map_id: String, cell: Vector2i) -> void:
 		_comment_on_place()
 	_greet_arrival()
 	justice.arrive()
+	if units.any(func(unit: Unit) -> bool: return unit.side == Unit.Team.HOSTILE and unit.max_ap > 0):
+		_teach("schleichen")
 
 
 ## A copy of the map without the things nobody knows about yet.
@@ -387,6 +392,11 @@ func find_unit(type: String) -> Unit:
 
 
 func leave_through(target: Dictionary) -> void:
+	if not state.check_all(target.get("if", [])):
+		say(target["barred"], UiKit.AMBER)
+		tracker.tell(target["barred"])
+		AudioManager.play("click")
+		return
 	_store_party()
 	if target.has("flag") and not state.flags.has(target["flag"]):
 		state.flags[target["flag"]] = true
@@ -602,10 +612,33 @@ func _refresh_all() -> void:
 	level_notice.refresh(state, battle != null, mode in [Mode.WINDOW, Mode.CITY])
 	chapter_card.refresh(state, battle != null or mode in [Mode.WINDOW, Mode.CITY])
 	_refresh_tracker()
+	_offer_lessons()
 	for unit: Unit in units:
 		var unit_view: UnitView = view.view_of(unit)
 		if unit_view != null:
 			unit_view.selected = battle != null and not battle.finished() and battle.active() == unit
+
+
+func _teach(lesson: String) -> void:
+	coach.teach(state, lesson)
+
+
+## Out of a fight there is time for a lesson, one after the other. Nobody reads two at once.
+func _offer_lessons() -> void:
+	if battle != null:
+		if hero.uses_gun() and hero.loaded <= 1:
+			_teach("laden")
+		return
+	if mode in [Mode.WINDOW, Mode.CITY] or coach.is_talking():
+		return
+	if state.overloaded():
+		_teach("last")
+	elif hero.hp * 2 < hero.max_hp:
+		_teach("heilen")
+	else:
+		var waiting: Array[String] = Lessons.waiting(state)
+		if not waiting.is_empty():
+			_teach(waiting[0])
 
 
 ## Quests that have lost their point come to an end, and nobody is protected longer than needed.
@@ -689,6 +722,7 @@ func attack_label() -> String:
 
 
 func _process(delta: float) -> void:
+	coach.covered = mode == Mode.WINDOW or chapter_card.visible
 	side_pack.set_usable(mode in [Mode.EXPLORE, Mode.WALKING, Mode.COMBAT])
 	view.flat = WallSight.is_flat(Input.is_key_pressed(KEY_ALT) and mode != Mode.WINDOW)
 	if state == null or map == null or mode in [Mode.CITY, Mode.WINDOW]:
@@ -1318,6 +1352,7 @@ func _try_lock(object: Dictionary) -> bool:
 		return true
 	if justice.keeps_off(object):
 		return false
+	_teach("schloss")
 	if lock["skill"] == "locks":
 		_pick_lock(object)
 		return false
@@ -1413,6 +1448,7 @@ func _search_bodies(cell: Vector2i) -> void:
 	if piles.is_empty():
 		return
 	AudioManager.play("bag")
+	_teach("eigentum")
 	var window: ExchangeWindow = ExchangeWindow.new(" + ".join(piles.map(func(pile: Dictionary) -> String: return pile["name"])), state, piles[0]["items"], false, piles)
 	window.changed.connect(_state_changed)
 	open_window(window)
@@ -1461,11 +1497,12 @@ func _on_action(action: String) -> void:
 			file.changed.connect(_state_changed)
 			open_window(file)
 		"registry":
-			var may_rest: bool = battle == null and not units.any(func(unit: Unit) -> bool: return unit.alive() and unit.side == Unit.Team.HOSTILE)
+			var may_rest: bool = battle == null and not units.any(func(unit: Unit) -> bool: return unit.alive() and unit.side == Unit.Team.HOSTILE and unit.max_ap > 0)
 			var registry: RegistryWindow = RegistryWindow.new(state, may_rest)
 			registry.rest.connect(rest)
 			open_window(registry)
 		"quests":
+			state.flags["missionen_gesehen"] = true
 			var missions: QuestWindow = QuestWindow.new(state)
 			missions.tracked.connect(refresh)
 			open_window(missions)
@@ -1862,6 +1899,7 @@ func _join(id: String) -> void:
 		present = _make_companion(id)
 		units.append(present)
 		view.add_unit(present)
+	_teach("begleiter")
 	say(Language.t("%s begleitet dich jetzt.") % present.name, UiKit.AMBER)
 
 
@@ -1948,6 +1986,12 @@ func start_battle(group: String, first: Unit) -> void:
 	battle.start(first if first != null else hero)
 	PerfProbe.mark("Kampf", "beginnt, %d Gegner" % battle.enemies_of(hero).size())
 	armed = false
+	if not state.flags.has(Lessons.PREFIX + "kampf"):
+		coach.interrupt()
+	_teach("kampf")
+	if battle.enemies_of(hero).any(func(unit: Unit) -> bool: return Monster.softness(unit, "torso") <= 0.0):
+		coach.interrupt()
+		_teach("zielen")
 	AudioManager.play("alarm")
 	say(_texts["combat"]["start"], UiKit.RED)
 	if not state.flags.has("zielhilfe"):
@@ -2153,6 +2197,8 @@ func _next_turn() -> void:
 		_finish_battle()
 		return
 	justice.run_away()
+	if battle.round_number > 1 and not battle.enemies_of(hero).any(func(unit: Unit) -> bool: return unit.nature.get("stuffed", false)):
+		_teach("zielen")
 	mode = Mode.COMBAT
 	view.center_on(Vector2(hero.cell))
 	refresh()
@@ -2418,6 +2464,9 @@ func _kill(unit: Unit, killer: Unit, brutal: bool) -> void:
 		_leave_host(unit)
 		return
 	if unit.is_guest:
+		return
+	if unit.nature.get("stuffed", false): # Nobody has died, at least not today.
+		state.map_state()["dead"][unit.id] = [unit.cell.x, unit.cell.y]
 		return
 	if unit.side == Unit.Team.PARTY:
 		state.companions.erase(unit.id)

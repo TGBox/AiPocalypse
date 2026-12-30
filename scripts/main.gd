@@ -10,6 +10,7 @@ var _screen: Control = null
 func _ready() -> void:
 	Language.load_choice()
 	WallSight.load_choice()
+	Lessons.load_choice()
 	theme = UiKit.theme()
 	show_title()
 
