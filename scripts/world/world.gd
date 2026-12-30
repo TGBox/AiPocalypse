@@ -1333,7 +1333,12 @@ func _play_step(unit: Unit, duration: float) -> void:
 		if duration <= RUN_TIME and _steps % 2 == 0:
 			return
 	var loudness: float = STEP_LOUDNESS - (8.0 if unit.is_hero and sneaking else distance * 1.2)
-	AudioManager.play("step_metal" if unit.is_machine else str(STEP_SOUNDS.get(map.floor_kind(unit.cell), "step_stone")), loudness)
+	AudioManager.play("step_metal" if unit.is_machine else str(STEP_SOUNDS.get(map.floor_kind(unit.cell), "step_stone")), loudness, _side_of(unit))
+
+
+## Where in the picture somebody is, from -1 at its left edge to 1 at the right one.
+func _side_of(unit: Unit) -> float:
+	return clampf(view.to_screen(HexGrid.to_pixel(Vector2(unit.cell))).x / maxf(1.0, view.size.x) * 2.0 - 1.0, -1.0, 1.0)
 
 
 # --- Objects ------------------------------------------------------------------
@@ -2426,18 +2431,18 @@ func _strike(attacker: Unit, target: Unit, part: String, burst: bool) -> void:
 	for i: int in shots:
 		attacker_view.strike = 1.0
 		if attacker.uses_gun():
-			AudioManager.play(sound, -3.0 if burst else 0.0)
+			AudioManager.play(sound, -3.0 if burst else 0.0, _side_of(attacker))
 			view.add_beam(attacker, target, i < hits, Color(0.55, 0.85, 1.0) if attacker.weapon.get("sound", "") == "zap" else Color(1.0, 0.75, 0.35))
 		else:
-			AudioManager.play("swing")
+			AudioManager.play("swing", 0.0, _side_of(attacker))
 		await _pause(0.07 if burst else 0.16)
 	if hits <= 0 and attacker.uses_gun():
-		AudioManager.play("miss")
+		AudioManager.play("miss", 0.0, _side_of(target))
 	if hits > 0:
 		target_view.flash = 1.0
 		if not attacker.uses_gun():
-			AudioManager.play(sound)
-		AudioManager.play("clank" if target.is_machine else "flesh", -2.0)
+			AudioManager.play(sound, 0.0, _side_of(target))
+		AudioManager.play("clank" if target.is_machine else "flesh", -2.0, _side_of(target))
 		var damage: int = int(result["damage"])
 		floats.add(target, str(damage) if damage > 0 else Language.t("prallt ab"), UiKit.RED if result["critical"] else UiKit.AMBER, 1.3)
 		if damage > 0:
@@ -2498,7 +2503,7 @@ func _kill(unit: Unit, killer: Unit, brutal: bool) -> void:
 		AudioManager.play("fall")
 		say(Language.t("%s legt sich kurz hin. Nach dem Kampf geht es wieder.") % unit.name, UiKit.AMBER)
 		return
-	AudioManager.play("scrap" if unit.is_machine else "fall")
+	AudioManager.play("scrap" if unit.is_machine else "fall", 0.0, _side_of(unit))
 	var key: String = "death_machine" if unit.is_machine else "death_person"
 	if state.bonus("drama") > 0:
 		key = "death_drama"
@@ -2506,7 +2511,7 @@ func _kill(unit: Unit, killer: Unit, brutal: bool) -> void:
 		view.shake(5.0)
 	if brutal and not unit.is_machine:
 		view.view_of(unit).torn = true
-		AudioManager.play("splat")
+		AudioManager.play("splat", 0.0, _side_of(unit))
 	say(_pick_line(key).format({"t": unit.name}), UiKit.AMBER)
 	if unit.explodes > 0 and battle != null:
 		_blow_up(unit, killer)
@@ -2550,7 +2555,7 @@ func _kill(unit: Unit, killer: Unit, brutal: bool) -> void:
 
 func _blow_up(center: Unit, killer: Unit) -> void:
 	say(str(Content.load_file("wounds")["blast"]).format({"t": center.name}), UiKit.RED)
-	AudioManager.play("boom")
+	AudioManager.play("boom", 0.0, _side_of(center))
 	view.shake(6.0)
 	view.add_blast(center)
 	for hit: Dictionary in battle.blast(center):

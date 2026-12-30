@@ -15,6 +15,9 @@ const ROOMS: Dictionary = {
 	"burg": [0.45, 0.14], "stadt": [0.55, 0.12], "tief": [0.72, 0.26], "orgel": [0.92, 0.34], "amt": [0.55, 0.18], "praxis": [0.4, 0.12], "titel": [0.5, 0.1],
 	"umland": [0.3, 0.06], "umland_nacht": [0.35, 0.1], "stadt_nacht": [0.65, 0.18], "freistaat": [0.4, 0.1],
 }
+## How far to the side a sound can come from, one bus for each step.
+const SIDES: Dictionary = {-2: "far_left", -1: "left", 1: "right", 2: "far_right"}
+const WIDTH: float = 0.5
 const MUSIC_FADE: float = 1.6
 const WEATHER_FADE: float = 2.5
 
@@ -63,7 +66,8 @@ func _exit_tree() -> void:
 
 
 ## A random variant, never the same one twice in a row. Pitch and loudness wander a little.
-func play(sound: String, loudness_db: float = 0.0) -> void:
+## "side" goes from -1 at the left edge of the picture to 1 at the right one.
+func play(sound: String, loudness_db: float = 0.0, side: float = 0.0) -> void:
 	_lock.lock()
 	var variants: Array = (_sounds.get(sound, []) as Array).duplicate()
 	_lock.unlock()
@@ -76,7 +80,7 @@ func play(sound: String, loudness_db: float = 0.0) -> void:
 	for player: AudioStreamPlayer in _players:
 		if not player.playing:
 			player.stream = variants[choice]
-			player.bus = "Interface" if sound in DRY_SOUNDS else "Effects"
+			player.bus = "Interface" if sound in DRY_SOUNDS else str(SIDES.get(roundi(clampf(side, -1.0, 1.0) * 2.0), "Effects"))
 			player.pitch_scale = randf_range(0.96, 1.05)
 			player.volume_db = loudness_db + randf_range(-1.5, 0.5)
 			player.play()
@@ -177,6 +181,15 @@ func _build_buses() -> void:
 	AudioServer.add_bus_effect(effects, _echo)
 
 
+	for side: int in SIDES:
+		if AudioServer.get_bus_index(SIDES[side]) < 0:
+			AudioServer.add_bus()
+			var index: int = AudioServer.bus_count - 1
+			var panner: AudioEffectPanner = AudioEffectPanner.new()
+			panner.pan = side / 2.0 * WIDTH
+			AudioServer.set_bus_name(index, SIDES[side])
+			AudioServer.set_bus_send(index, "Effects")
+			AudioServer.add_bus_effect(index, panner)
 func _apply_volumes() -> void:
 	for entry: Array in [["Effects", "Effects"], ["Interface", "Effects"], ["Music", "Music"]]:
 		var index: int = AudioServer.get_bus_index(entry[0])

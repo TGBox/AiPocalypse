@@ -22,8 +22,8 @@ func _is_id(text: String) -> bool:
 
 func _collect(value: Variant, key: String, into: Dictionary) -> void:
 	if value is Dictionary:
-		for inner: String in value:
-			_collect(value[inner], inner, into)
+		for inner: Variant in value:
+			_collect(value[inner], str(inner), into)
 	elif value is Array:
 		for inner: Variant in value:
 			_collect(inner, key, into)

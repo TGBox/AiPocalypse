@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.292.0
+
+- 2026-12-31 (37261e2): feat(sound): let shots, hits and steps come from their side of the picture
+
 ## SemVer v0.291.7
 
-- 2026-12-31 (86979ea): fix(sound): balance the loudness of all sounds
+- 2026-12-31 (9d4ef1d): fix(sound): balance the loudness of all sounds
 
 ## SemVer v0.291.6
 
