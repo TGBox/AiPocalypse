@@ -2,7 +2,8 @@
 
 ## SemVer v0.279.0
 
-- 2026-12-30 (811450c): feat(ui): draw the notice board, five funerals and five missing pieces
+- 2026-12-30 (60a4b70): test(quest): cover the notice board and stronger enemies
+- 2026-12-30 (282fd5b): feat(ui): draw the notice board, five funerals and five missing pieces
 
 ## SemVer v0.278.0
 
