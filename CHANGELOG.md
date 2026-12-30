@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.294.0
+
+- 2026-12-31 (e81a5fa): feat(keys): let the player choose every key
+
 ## SemVer v0.293.0
 
-- 2026-12-31 (63a81ec): feat(sound): give everybody a voice of their own
+- 2026-12-31 (f5963a7): feat(sound): give everybody a voice of their own
 
 ## SemVer v0.292.0
 

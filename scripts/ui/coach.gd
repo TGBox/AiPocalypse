@@ -65,7 +65,7 @@ func _init() -> void:
 		Lessons.choose(false)
 		_queue.clear()
 		dismiss()
-		silenced.emit(), Language.t("Keine Ratschläge mehr. In der Hilfe (F1) lässt sich das zurücknehmen."))
+		silenced.emit(), KeyMap.fill(Language.t("Keine Ratschläge mehr. In der Hilfe ({key:help}) lässt sich das zurücknehmen.")))
 	quiet.size_flags_horizontal = Control.SIZE_SHRINK_END
 	quiet.add_theme_font_size_override("font_size", 18)
 	column.add_child(quiet)
@@ -104,10 +104,10 @@ func _next() -> void:
 		return
 	var lesson: Dictionary = Lessons.all()[_queue.pop_front()]
 	_title.text = str(lesson["title"])
-	_text.text = str(lesson["text"])
+	_text.text = KeyMap.fill(str(lesson["text"]))
 	UiKit.clear(_keys)
 	for key: String in lesson["keys"]:
-		_keys.add_child(_key_cap(key))
+		_keys.add_child(_key_cap(KeyMap.fill(key)))
 	_over = lesson.get("over", false)
 	_left = STAY
 	_panel.show()

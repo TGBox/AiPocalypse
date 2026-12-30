@@ -179,7 +179,7 @@ func begin(new_state: GameState) -> void:
 	side_pack.show_state(state)
 	enter_map(state.map_id, state.cell)
 	_teach("gehen")
-	say(Language.t("Alt zeigt alles, was sich anfassen lässt, und legt die Wände flach. Rechtsklick zeigt, wie. Rechts halten und ziehen verschiebt die Karte. F1 erklärt den Rest."), UiKit.AMBER)
+	say(KeyMap.fill(Language.t("{key:reveal} zeigt alles, was sich anfassen lässt, und legt die Wände flach. Rechtsklick zeigt, wie. Rechts halten und ziehen verschiebt die Karte. {key:help} erklärt den Rest.")), UiKit.AMBER)
 
 
 func say(text: String, color: Color = UiKit.GREEN) -> void:
@@ -714,7 +714,7 @@ func _tell_leads() -> void:
 		if entry["closed"]:
 			tracker.tell(Language.t("Dieser Weg ist zu: %s") % entry["title"])
 		elif state.flags.has("auftrag"):
-			tracker.tell(Language.t("Neue Spur zu SPATZ: %s (M)") % entry["title"])
+			tracker.tell(KeyMap.fill(Language.t("Neue Spur zu SPATZ: %s ({key:quests})")) % entry["title"])
 
 
 ## Points the tracker at the next step, or at the exit that leads there.
@@ -752,13 +752,13 @@ func attack_label() -> String:
 func _process(delta: float) -> void:
 	coach.covered = mode == Mode.WINDOW or chapter_card.visible
 	side_pack.set_usable(mode in [Mode.EXPLORE, Mode.WALKING, Mode.COMBAT])
-	view.flat = WallSight.is_flat(Input.is_key_pressed(KEY_ALT) and mode != Mode.WINDOW)
+	view.flat = WallSight.is_flat(KeyMap.held("reveal") and mode != Mode.WINDOW)
 	if state == null or map == null or mode in [Mode.CITY, Mode.WINDOW]:
 		floats.hint = ""
 		floats.names = false
 		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
 		return
-	floats.names = Input.is_key_pressed(KEY_ALT)
+	floats.names = KeyMap.held("reveal")
 	_scroll(delta)
 	compass.show_home(view.wandering and not view.shows(hero.cell))
 	_update_hover()
@@ -772,7 +772,7 @@ func _process(delta: float) -> void:
 
 
 func _scroll(delta: float) -> void:
-	var direction: Vector2 = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+	var direction: Vector2 = KeyMap.direction()
 	var mouse: Vector2 = get_viewport().get_mouse_position()
 	if DisplayServer.window_is_focused() and Rect2(Vector2.ZERO, size).has_point(mouse):
 		if mouse.x < EDGE:
@@ -784,7 +784,7 @@ func _scroll(delta: float) -> void:
 		elif mouse.y > size.y - EDGE:
 			direction.y += 1.0
 	if not direction.is_zero_approx():
-		view.scroll(direction * SCROLL_SPEED * (2.0 if Input.is_key_pressed(KEY_SHIFT) else 1.0) * delta)
+		view.scroll(direction * SCROLL_SPEED * (2.0 if KeyMap.held("run") else 1.0) * delta)
 
 
 func _update_hover() -> void:
@@ -997,7 +997,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 		var cell: Vector2i = view.pick(event.position)
 		if event.button_index == MOUSE_BUTTON_LEFT:
-			click(cell, event.double_click or event.shift_pressed)
+			click(cell, event.double_click or KeyMap.held("run"))
 		elif event.button_index == MOUSE_BUTTON_RIGHT:
 			_grabbed = true
 			_grab_length = 0.0
@@ -1021,15 +1021,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _key(code: Key) -> void:
-	var actions: Dictionary = {
-		KEY_I: "inventory", KEY_C: "character", KEY_R: "registry", KEY_M: "quests", KEY_S: "sneak", KEY_A: "combat",
-		KEY_ESCAPE: "menu", KEY_SPACE: "weapon", KEY_F: "mode", KEY_Q: "swap", KEY_L: "reload",
-		KEY_ENTER: "end_turn", KEY_KP_ENTER: "end_turn", KEY_F6: "quicksave", KEY_F7: "quickload", KEY_HOME: "center", KEY_H: "center",
-		KEY_TAB: "next_enemy", KEY_F1: "help", KEY_T: "track", KEY_W: "walls", KEY_V: "aim",
-		KEY_Y: "turn_left", KEY_X: "turn_right",
-	}
-	if actions.has(code):
-		_on_action(actions[code])
+	var action: String = "menu" if code == KEY_ESCAPE else KeyMap.action_of(code)
+	if action != "":
+		_on_action(action)
 
 
 ## Looks at everything from another side. Possible at any time, even while somebody walks.

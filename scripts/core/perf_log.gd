@@ -59,8 +59,7 @@ func _ready() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	var key: InputEventKey = event as InputEventKey
-	if key != null and key.pressed and not key.echo and key.keycode == KEY_F9:
+	if KeyMap.pressed(event, "log"):
 		get_viewport().set_input_as_handled()
 		toggle()
 

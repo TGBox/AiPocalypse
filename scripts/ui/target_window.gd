@@ -70,7 +70,7 @@ func _target_row() -> HBoxContainer:
 	_name.clip_text = true
 	line.add_child(_name)
 	if _targets.size() > 1:
-		line.add_child(UiKit.button(Language.t("Nächstes Ziel (Tab)"), next_target))
+		line.add_child(UiKit.button(KeyMap.fill(Language.t("Nächstes Ziel ({key:next_enemy})")), next_target))
 	return line
 
 
@@ -112,7 +112,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 			choose(PARTS[index])
 			return
-		if key.keycode == KEY_TAB:
+		if KeyMap.pressed(key, "next_enemy"):
 			get_viewport().set_input_as_handled()
 			next_target()
 			return

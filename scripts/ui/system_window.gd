@@ -26,15 +26,22 @@ func _init(can_save: bool, in_game: bool, state: GameState = null) -> void:
 	content.add_child(_log_row())
 	var footer: HBoxContainer = UiKit.row()
 	content.add_child(footer)
-	footer.add_child(UiKit.button(Language.t("Vollbild (F11)"), func() -> void: ScreenModeController.toggle_fullscreen()))
-	footer.add_child(UiKit.button(Language.t("Steuerung (F1)"), func() -> void: get_parent().add_child(HelpWindow.new())))
+	footer.add_child(_key_button(Language.t("Vollbild ({key:fullscreen})"), func() -> void: ScreenModeController.toggle_fullscreen()))
+	footer.add_child(_key_button(Language.t("Steuerung ({key:help})"), func() -> void: get_parent().add_child(HelpWindow.new())))
 	if in_game:
-		footer.add_child(UiKit.button(Language.t("Feedback (F8)"), func() -> void: feedback_requested.emit(), Language.t("Packt Spielstand, Bild und deine Notiz in eine Datei")))
+		footer.add_child(_key_button(Language.t("Feedback ({key:feedback})"), func() -> void: feedback_requested.emit(), Language.t("Packt Spielstand, Bild und deine Notiz in eine Datei")))
 		footer.add_child(UiKit.button(Language.t("Zum Hauptmenü"), func() -> void: quit_requested.emit()))
 		var picker: LanguagePicker = LanguagePicker.new(can_save)
 		picker.size_flags_horizontal = Control.SIZE_EXPAND | Control.SIZE_SHRINK_END
 		picker.changed.connect(func() -> void: language_changed.emit())
 		footer.add_child(picker)
+
+
+## The key in its text may change while the menu is open.
+func _key_button(text: String, action: Callable, tooltip: String = "") -> Button:
+	var out: Button = UiKit.button("", action, tooltip)
+	KeyMap.watch(out, func() -> void: out.text = KeyMap.fill(text))
+	return out
 
 
 func _volume_row() -> HBoxContainer:
@@ -67,9 +74,9 @@ func _volume_row() -> HBoxContainer:
 func _log_row() -> HBoxContainer:
 	var line: HBoxContainer = UiKit.row(10)
 	line.add_child(UiKit.label(Language.t("Leistung"), 22, UiKit.PAPER))
-	var record: Button = UiKit.button("", PerfLog.toggle, Language.t("Schreibt mit, wie schnell das Spiel läuft und was es aufhält (F9)"))
+	var record: Button = UiKit.button("", PerfLog.toggle, KeyMap.fill(Language.t("Schreibt mit, wie schnell das Spiel läuft und was es aufhält ({key:log})")))
 	var show: Callable = func() -> void:
-		record.text = Language.t("Protokoll beenden (F9)") if PerfLog.recording() else Language.t("Protokollieren (F9)")
+		record.text = KeyMap.fill(Language.t("Protokoll beenden ({key:log})")) if PerfLog.recording() else KeyMap.fill(Language.t("Protokollieren ({key:log})"))
 		UiKit.light_up(record, PerfLog.recording())
 	show.call()
 	PerfLog.changed.connect(show)

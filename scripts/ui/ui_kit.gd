@@ -14,6 +14,8 @@ const METAL_LIGHT: Color = Color(0.45, 0.39, 0.30)
 const METAL_DARK: Color = Color(0.13, 0.11, 0.09)
 const SCREEN: Color = Color(0.025, 0.075, 0.035)
 const TEXT_SIZE: int = 23
+## Longer names of keys do not fit on a button and stand only in its tooltip.
+const KEY_LETTERS: int = 4
 
 static var _body: Font = null
 static var _head: Font = null
@@ -112,19 +114,23 @@ static func button(text: String, action: Callable, tooltip: String = "") -> Butt
 	return out
 
 
-## Button that shows its key in the corner.
+## Button that shows its key in the corner. The key belongs to an action of KeyMap, "menu" is always Esc.
 static func key_button(text: String, key: String, action: Callable, tooltip: String = "") -> Button:
-	var out: Button = button(text, action, tooltip if key == "" else "%s (%s)" % [tooltip, key])
+	var out: Button = button(text, action, tooltip)
 	out.add_theme_font_size_override("font_size", 18)
 	if key != "":
 		out.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		var mark: Label = label(key, 17, Color(1.0, 0.86, 0.50, 0.75))
+		var mark: Label = label("", 17, Color(1.0, 0.86, 0.50, 0.75))
 		mark.set_anchors_preset(Control.PRESET_FULL_RECT)
 		mark.offset_right = -6
 		mark.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		mark.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		out.add_child(mark)
+		KeyMap.watch(out, func() -> void:
+			var shown: String = KeyMap.label(KEY_ESCAPE) if key == "menu" else KeyMap.name_of(key)
+			out.tooltip_text = "%s (%s)" % [tooltip, shown]
+			mark.text = shown if shown.length() <= KEY_LETTERS else "")
 	return out
 
 

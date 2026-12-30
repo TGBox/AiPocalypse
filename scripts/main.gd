@@ -11,14 +11,14 @@ func _ready() -> void:
 	Language.load_choice()
 	WallSight.load_choice()
 	Lessons.load_choice()
+	KeyMap.load_choice()
 	theme = UiKit.theme()
 	get_window().files_dropped.connect(_on_files_dropped)
 	show_title()
 
 
 func _input(event: InputEvent) -> void:
-	var key: InputEventKey = event as InputEventKey
-	if key != null and key.pressed and not key.echo and key.keycode == KEY_F8:
+	if KeyMap.pressed(event, "feedback"):
 		get_viewport().set_input_as_handled()
 		open_feedback()
 
