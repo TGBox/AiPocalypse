@@ -2,7 +2,8 @@
 
 ## SemVer v0.291.6
 
-- 2026-12-31 (054026f): perf(world): look only at tall things when the hero moves
+- 2026-12-31 (9a68e95): test(robot): go on from the loaded game after an early death
+- 2026-12-31 (00b8bbe): perf(world): look only at tall things when the hero moves
 
 ## SemVer v0.291.5
 

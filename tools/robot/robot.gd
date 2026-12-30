@@ -34,6 +34,8 @@ var _last: String = ""
 var _said: String = ""
 var _limit: int = 0
 var _lost: int = 0
+## Part of the game: milliseconds, frames, the most expensive frame and its map. Only with "probe=1".
+var _costs: Dictionary = {}
 var _stuck: Array[String] = []
 var _side: Array[String] = []
 
@@ -42,6 +44,7 @@ func _ready() -> void:
 	SaveStore.folder = FOLDER
 	Ancestry.file = FOLDER + "ahnen.json"
 	DirAccess.make_dir_recursive_absolute(FOLDER)
+	PerfProbe.on = _argument("probe", "") != ""
 	_planner = RobotPlanner.new()
 	_rng.seed = int(_argument("seed", "1"))
 	_limit = int(_argument("minutes", "0")) * 60 * 60
@@ -58,6 +61,12 @@ func _argument(key: String, otherwise: String) -> String:
 
 func _process(_delta: float) -> void:
 	_frames += 1
+	if PerfProbe.on:
+		for part: String in PerfProbe.spent:
+			var cost: float = PerfProbe.spent[part] / 1000.0
+			var sum: Array = _costs.get(part, [0.0, 0, 0.0, ""])
+			_costs[part] = [sum[0] + cost, sum[1] + 1, maxf(sum[2], cost), GameManager.state.map_id if cost > sum[2] else sum[3]]
+		PerfProbe.clear()
 
 
 func _log(text: String) -> void:
@@ -78,6 +87,7 @@ func _run() -> void:
 		state = GameState.from_dict(JSON.parse_string(FileAccess.get_file_as_string(_argument("load", ""))))
 	state.difficulty = _argument("difficulty", "normal")
 	state.lead = _argument("lead", "")
+	SaveStore.write(0, state) # To go on from here after an early death.
 	GameManager.start(state)
 	_main.call("play")
 	await _wait(10)
@@ -94,6 +104,9 @@ func _run() -> void:
 
 func _finish(worked: bool, where: String) -> void:
 	_log("%s %s | %d Kämpfe, %d Tode, %.0f Spielminuten, Umwege: %s" % ["DURCHGESPIELT bis" if worked else "FESTGEFAHREN bei", where, _fights, _deaths, _frames / 3600.0, ", ".join(_stuck)])
+	PerfProbe.on = false
+	for part: String in _costs:
+		print("%-10s %7d Bilder, im Schnitt %6.2f ms, höchstens %7.2f ms (%s)" % [part, _costs[part][1], _costs[part][0] / _costs[part][1], _costs[part][2], _costs[part][3]])
 	get_tree().quit(0 if worked else 1)
 
 

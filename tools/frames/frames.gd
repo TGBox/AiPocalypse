@@ -61,6 +61,7 @@ func _run() -> void:
 		for index: int in row.size():
 			sums[index] += row[index] / maps.size()
 	print(COLUMNS % (["Mittel"] + Array(sums).map(func(value: float) -> String: return "%.2f" % value)))
+	PerfProbe.on = false
 	get_tree().quit()
 
 
