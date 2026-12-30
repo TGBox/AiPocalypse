@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.291.3
+
+- 2026-12-31 (3ff8117): perf(ground): paint the floor for the other camera turns ahead
+
 ## SemVer v0.291.2
 
-- 2026-12-31 (1a6e191): test(frames): measure the work per frame on every map
+- 2026-12-31 (545d3e9): test(frames): measure the work per frame on every map
 - 2026-12-31 (e8acff0): test(robot): leave SPATZ alive if a certain ending is wanted
 - 2026-12-31 (eeb6ade): fix(law): end fights with witnesses in places without neighbours
 

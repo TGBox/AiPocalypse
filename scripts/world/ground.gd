@@ -10,12 +10,19 @@ const COLORS: Dictionary = {
 	"grass": Color(0.27, 0.29, 0.16),
 }
 
+## Time per frame for painting ahead.
+const AHEAD_USEC: int = 1500
+
 var map: HexMap = null
 var _brush: Brush = null
+## Finished floors by the turn of the camera, so that turning back costs nothing.
+var _floors: Dictionary = {}
+var _rows: Dictionary = {}
 var _stains: FastNoiseLite = FastNoiseLite.new()
 
 
 func _init() -> void:
+	set_process(false)
 	_stains.seed = 2071
 	_stains.frequency = 0.012
 	_stains.fractal_octaves = 5
@@ -23,24 +30,56 @@ func _init() -> void:
 
 func show_map(new_map: HexMap) -> void:
 	map = new_map
+	_floors.clear()
+	_rows.clear()
 	queue_redraw()
+	set_process(true)
 
 
 func _draw() -> void:
 	if map == null:
 		return
 	var started: int = PerfProbe.begin()
-	_brush = Brush.new()
-	for y: int in map.size.y:
-		for x: int in map.size.x:
-			var cell: Vector2i = Vector2i(x, y)
-			if map.symbol(cell) != " ":
-				_draw_cell(cell)
-	for raw: Variant in map.def.get("exits", []):
-		_draw_exit(raw as Dictionary)
-	_brush.paint(self)
-	_brush = null
+	while not _finished(HexGrid.turn):
+		_paint_row(HexGrid.turn)
+	(_floors[HexGrid.turn] as Brush).paint(self)
 	PerfProbe.end("ground", started)
+
+
+## The other sides of the floor are painted ahead, a few rows per frame, so that turning does not stutter.
+func _process(_delta: float) -> void:
+	var since: int = Time.get_ticks_usec()
+	var now: int = HexGrid.turn
+	for step: int in [1, 3, 2]:
+		var turn: int = (now + step) % 4
+		while not _finished(turn):
+			if Time.get_ticks_usec() - since > AHEAD_USEC:
+				return
+			HexGrid.turn = turn
+			_paint_row(turn)
+			HexGrid.turn = now
+	set_process(false)
+
+
+func _finished(turn: int) -> bool:
+	return int(_rows.get(turn, 0)) > map.size.y
+
+
+## The last row is followed by the exits, which lie on top of everything.
+func _paint_row(turn: int) -> void:
+	var y: int = int(_rows.get(turn, 0))
+	if y == 0:
+		_floors[turn] = Brush.new()
+	_brush = _floors[turn]
+	_rows[turn] = y + 1
+	if y == map.size.y:
+		for raw: Variant in map.def.get("exits", []):
+			_draw_exit(raw as Dictionary)
+		return
+	for x: int in map.size.x:
+		var cell: Vector2i = Vector2i(x, y)
+		if map.symbol(cell) != " ":
+			_draw_cell(cell)
 
 
 func _draw_cell(cell: Vector2i) -> void:
