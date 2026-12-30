@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.291.7
+
+- 2026-12-31 (86979ea): fix(sound): balance the loudness of all sounds
+
 ## SemVer v0.291.6
 
-- 2026-12-31 (9a68e95): test(robot): go on from the loaded game after an early death
+- 2026-12-31 (22342b7): test(robot): go on from the loaded game after an early death
 - 2026-12-31 (00b8bbe): perf(world): look only at tall things when the hero moves
 
 ## SemVer v0.291.5
