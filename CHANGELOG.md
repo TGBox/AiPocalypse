@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.290.4
+
+- 2026-12-30 (e901bac): fix(save): write games to a fresh file first and refuse damaged ones
+
 ## SemVer v0.290.3
 
-- 2026-12-30 (f34f503): fix(combat): keep organs out of bodies that already fell twice
+- 2026-12-30 (34adc73): fix(combat): keep organs out of bodies that already fell twice
 
 ## SemVer v0.290.2
 

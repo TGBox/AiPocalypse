@@ -13,6 +13,8 @@ const REAL_WATER_DAYS: int = 8
 const CLAIMED_WATER_DAYS: int = 20
 const DEATHS_PER_DAY: int = 12
 const RESIDENTS: int = 200
+## What every saved game of this version has had from the beginning.
+const NEEDED: Array[String] = ["hero", "items", "flags", "quests", "maps", "shops", "known_places", "companions", "map_id", "cell", "place", "city_position", "minutes", "residents", "dry_days", "karma", "kills", "finished"]
 const OLD_GAME_PICKS: int = 8
 const MIN_RESIDENTS: int = 23
 const REPUTATION_LIMIT: int = 100
@@ -753,9 +755,9 @@ func to_dict() -> Dictionary:
 	}
 
 
-## Returns null when the data comes from an incompatible version.
+## Returns null when the data comes from an incompatible version or something is missing.
 static func from_dict(data: Dictionary) -> GameState:
-	if int(data.get("version", 0)) != VERSION:
+	if int(data.get("version", 0)) != VERSION or not data.has_all(NEEDED):
 		return null
 	var state: GameState = GameState.new()
 	state.hero = data["hero"]
