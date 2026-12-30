@@ -93,6 +93,11 @@ Im Kampf hat jede Figur Aktionspunkte (AP) für Schritte, Angriffe und Gegenstä
 - **Orte in der Stadt:** Museum Brot und Kunst, Theater Ulm und Donaustadion haben eigene Karten und Missionen. Darunter verbinden die Gänge der Bundesfestung acht Orte miteinander.
 - **Orte, die sich ändern:** Karten mit `"live": true` lassen Dinge und Leute sofort kommen und gehen, wenn sich ihre `if`-Bedingung ändert. `calm_if` an Einheiten beendet Feindschaft, `weak_if` schwächt sie.
 - **Monster:** Zusammengelegte Haushalte, Donauwels, Nachwuchs, Gutgelaunte und nachts der Münsterbauer. Was sie im Kampf anders machen, steht unter `nature` in `data/units.json`, erklärt in `scripts/core/monster.gd`.
+- **Zuhause:** Die Wilhelmsburg lässt sich ausbauen, mit Krankenstube, Werkstatt, Garten und Bewohnern aus deinen Missionen. Danach kommen Beschlüsse und ein Winter.
+- **Nach SPATZ:** Wer weiterspielt, entscheidet, wem Ulm gehört. Inzwischen legt der Abholdienst das Wort „tot“ immer großzügiger aus.
+- **Stuttgart:** Nach der Mission am Bahnhof steht ein zweiter Zug auf dem Gleis. Die Schlichterin FRIEDA hat dort jeden Streit beendet, und fünf Ausgänge warten.
+- **Schwarzes Brett:** Aufträge am Münsterplatz, in jedem Spiel andere. Starke Figuren treffen auf stärkere Gegner (`data/notices.json`, `data/elites.json`).
+- **Nachfahren:** Nach einem Ende kann das nächste Spiel mit einem Nachfahren beginnen, mit Erbstück, vererbter Marotte und einem Grab, das je nach Ende woanders liegt (`scripts/core/ancestry.gd`, `data/heritage.json`).
 - **Gruppen:** Vier Gruppen merken sich, wem du hilfst. Freunde öffnen Türen und geben Rabatt, Feinde schießen.
 - **Begleitung:** Sechs Leute und Geräte gehen mit, haben eine Meinung zu deinen Taten und können sterben. Verarzten geht mit Rechtsklick.
 - **Folgen:** Fast jeder kann sterben, und Missionen, Gespräche und Enden richten sich danach. Wer etwas sieht, hilft, flieht oder erzählt es weiter. Nur wer für die Hauptmission noch gebraucht wird, ist geschützt.
