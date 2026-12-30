@@ -2,7 +2,8 @@
 
 ## SemVer v0.291.2
 
-- 2026-12-31 (6c9e5a3): test(robot): leave SPATZ alive if a certain ending is wanted
+- 2026-12-31 (1a6e191): test(frames): measure the work per frame on every map
+- 2026-12-31 (e8acff0): test(robot): leave SPATZ alive if a certain ending is wanted
 - 2026-12-31 (eeb6ade): fix(law): end fights with witnesses in places without neighbours
 
 ## SemVer v0.291.1
