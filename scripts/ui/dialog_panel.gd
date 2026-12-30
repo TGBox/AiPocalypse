@@ -70,6 +70,10 @@ func show_node(speaker: String, look: Dictionary, node: Dictionary, state: GameS
 			_add_option(option, state)
 
 
+func words() -> String:
+	return _text.text
+
+
 ## What the last answer has changed. The message monitor is hidden behind this panel.
 func notice(text: String) -> void:
 	if text != "":

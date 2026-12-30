@@ -1,6 +1,6 @@
 extends Node
 
-## Autoload that plays all sounds and the music. SoundBook and Composer compute them in the
+## Autoload that plays all sounds, the voices and the music. SoundBook and Composer compute them in the
 ## background at start-up, no recordings are needed.
 
 signal volume_changed
@@ -8,7 +8,7 @@ signal volume_changed
 const VOICES: int = 14
 const TRACKS: Array[String] = ["titel", "burg", "stadt", "kampf", "stadt_nacht", "umland", "tief", "amt", "orgel", "freistaat", "umland_nacht", "praxis"]
 const SETTINGS_FILE: String = "user://settings.cfg"
-const DEFAULT_VOLUMES: Dictionary = {"Effects": 0.8, "Music": 0.6}
+const DEFAULT_VOLUMES: Dictionary = {"Effects": 0.8, "Music": 0.6, "Voices": 0.55}
 const DRY_SOUNDS: Array[String] = ["click", "type", "bag", "bons", "level", "knell", "alarm"]
 ## Size and share of the echo for every kind of place.
 const ROOMS: Dictionary = {
@@ -21,6 +21,7 @@ const WIDTH: float = 0.5
 const MUSIC_FADE: float = 1.6
 const WEATHER_FADE: float = 2.5
 
+var speech: Speech = Speech.new()
 var volumes: Dictionary = DEFAULT_VOLUMES.duplicate()
 var muted: bool = false
 
@@ -53,6 +54,7 @@ func _ready() -> void:
 		add_child(player)
 	_outside.bus = "Interface"
 	add_child(_outside)
+	add_child(speech)
 	_load_settings()
 	if DisplayServer.get_name() != "headless":
 		_tasks.append(WorkerThreadPool.add_task(_prepare_sounds))
@@ -164,7 +166,7 @@ func _load_settings() -> void:
 
 ## Effects run through an echo and a gentle low-pass, interface sounds stay dry.
 func _build_buses() -> void:
-	for bus: String in ["Effects", "Interface", "Music"]:
+	for bus: String in ["Effects", "Interface", "Music", "Voices"]:
 		if AudioServer.get_bus_index(bus) < 0:
 			AudioServer.add_bus()
 			AudioServer.set_bus_name(AudioServer.bus_count - 1, bus)
@@ -179,8 +181,6 @@ func _build_buses() -> void:
 	_echo.dry = 1.0
 	AudioServer.add_bus_effect(effects, soft)
 	AudioServer.add_bus_effect(effects, _echo)
-
-
 	for side: int in SIDES:
 		if AudioServer.get_bus_index(SIDES[side]) < 0:
 			AudioServer.add_bus()
@@ -190,8 +190,14 @@ func _build_buses() -> void:
 			AudioServer.set_bus_name(index, SIDES[side])
 			AudioServer.set_bus_send(index, "Effects")
 			AudioServer.add_bus_effect(index, panner)
+	var gentle: AudioEffectLowPassFilter = AudioEffectLowPassFilter.new()
+	gentle.cutoff_hz = 4200.0
+	gentle.resonance = 0.4
+	AudioServer.add_bus_effect(AudioServer.get_bus_index("Voices"), gentle)
+
+
 func _apply_volumes() -> void:
-	for entry: Array in [["Effects", "Effects"], ["Interface", "Effects"], ["Music", "Music"]]:
+	for entry: Array in [["Effects", "Effects"], ["Interface", "Effects"], ["Music", "Music"], ["Voices", "Voices"]]:
 		var index: int = AudioServer.get_bus_index(entry[0])
 		var share: float = volumes[entry[1]]
 		AudioServer.set_bus_volume_db(index, linear_to_db(maxf(0.0001, share * share)))

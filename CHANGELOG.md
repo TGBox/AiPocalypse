@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.293.0
+
+- 2026-12-31 (63a81ec): feat(sound): give everybody a voice of their own
+
 ## SemVer v0.292.0
 
-- 2026-12-31 (37261e2): feat(sound): let shots, hits and steps come from their side of the picture
+- 2026-12-31 (afb9c18): feat(sound): let shots, hits and steps come from their side of the picture
 
 ## SemVer v0.291.7
 

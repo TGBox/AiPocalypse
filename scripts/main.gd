@@ -58,6 +58,7 @@ func _switch(screen: Control) -> void:
 
 
 func show_title() -> void:
+	AudioManager.speech.forget()
 	var title: TitleScreen = TitleScreen.new()
 	title.new_game.connect(show_editor)
 	title.continue_game.connect(func() -> void: load_slot(SaveStore.latest()))

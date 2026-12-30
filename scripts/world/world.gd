@@ -70,6 +70,8 @@ var days: DayKeeper = DayKeeper.new(self)
 var _texts: Dictionary = Content.texts()
 var _dialog: Dictionary = {}
 var _speaker: String = ""
+## Recipe of the voice that belongs to the speaker, see Voice.
+var _voice: String = ""
 var _speaker_look: Dictionary = {}
 var _dialog_object: Dictionary = {}
 var _redirect: Vector2i = Vector2i(-1, -1)
@@ -1716,6 +1718,7 @@ func start_dialog(id: String, speaker: String, look: Dictionary, object: Diction
 	state.learn("p_" + id)
 	_speaker = speaker
 	_speaker_look = SceneBook.look_for(look, id)
+	_voice = Voice.name_for(id, look)
 	_dialog_object = object
 	mode = Mode.WINDOW
 	if interlude.is_empty():
@@ -1732,6 +1735,7 @@ func show_talk(speaker: String, look: Dictionary, dialog: Dictionary) -> void:
 	_dialog = dialog
 	_speaker = speaker
 	_speaker_look = look
+	_voice = Voice.name_for("", look)
 	_dialog_object = {}
 	mode = Mode.WINDOW
 	_show_node("start")
@@ -1746,12 +1750,14 @@ func _show_node(id: String) -> void:
 		_speaker = other["name"]
 		_speaker_look = other["look"]
 	dialog_panel.show_node(_speaker, _speaker_look, node, state, id)
+	AudioManager.speech.speak(_voice if not node.has("speaker") else Voice.name_for(str(node["speaker"]), _speaker_look), dialog_panel.words())
 
 
 func _show_note(title: String, text: String, options: Array, look: Dictionary = {}) -> void:
 	_dialog = {"start": {"text": text, "options": options}}
 	_speaker = title
 	_speaker_look = look
+	_voice = ""
 	_dialog_object = {}
 	mode = Mode.WINDOW
 	_show_node("start")
@@ -1790,6 +1796,7 @@ func _answer(chosen: Dictionary) -> void:
 		say(Language.t("%s hat geholfen.") % Language.t(Rules.SKILLS[option["skill"]]["name"]))
 	if not option.has("to"):
 		dialog_panel.hide()
+		AudioManager.speech.forget()
 		mode = Mode.EXPLORE if _city == null else Mode.CITY
 	var place: HexMap = map
 	for effect: Variant in option.get("do", []):
