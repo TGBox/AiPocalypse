@@ -8,6 +8,7 @@ signal ended(slides: Array)
 signal died(title: String, text: String)
 signal menu_requested
 signal reload_requested
+signal feedback_requested
 
 enum Mode { EXPLORE, WALKING, BUSY, COMBAT, WINDOW, CITY }
 
@@ -146,6 +147,15 @@ func _describe_for_log() -> Dictionary:
 		"spielzeit": state.clock_text(), "wetter": Atmosphere.weather(state), "drehung": HexGrid.turn, "waende_flach": int(view.flat),
 		"stufe": state.level(), "leben": hero.hp, "erfahrung": int(state.hero["xp"]), "feld_x": hero.cell.x, "feld_y": hero.cell.y,
 	}
+
+
+## For a report of the player: where everybody stands and what was said last.
+func report() -> Dictionary:
+	if state == null or hero == null:
+		return {}
+	_store_party()
+	var plain: RegEx = RegEx.create_from_string("\\[/?[a-z]+[^\\]]*\\]")
+	return {"situation": _describe_for_log(), "lines": plain.sub("\n".join(bar.last_lines()), "", true)}
 
 
 ## A wide window has room for the backpack on the right. Everything else stays left of it.
@@ -1633,6 +1643,9 @@ func _open_menu() -> void:
 	window.language_changed.connect(func() -> void:
 		_store_party()
 		reload_requested.emit())
+	window.feedback_requested.connect(func() -> void:
+		window.close()
+		feedback_requested.emit())
 	open_window(window)
 
 

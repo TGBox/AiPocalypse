@@ -17,7 +17,7 @@ const KEYS: Array[Array] = [
 		["Fremdes Eigentum", "steht unter der Maus. Wer zusieht, will es zurück oder ruft die Wache"], ["Aufhören", "die Waffe senken, wenn du angefangen hast. Vergessen wird es trotzdem nicht"],
 	]],
 	["Fenster", [
-		["I, C, R", "Rucksack, Werte, Notizbuch"], ["M", "alle Missionen, Fortschritt und Auswahl"], ["T", "nächste Mission verfolgen"], ["1 bis 9", "im Gespräch antworten"], ["F6, F7", "schnell speichern, schnell laden"], ["F11", "Vollbild"], ["F9", "Leistung protokollieren, noch einmal zum Beenden"], ["Esc", "schließen, Menü"],
+		["I, C, R", "Rucksack, Werte, Notizbuch"], ["M", "alle Missionen, Fortschritt und Auswahl"], ["T", "nächste Mission verfolgen"], ["1 bis 9", "im Gespräch antworten"], ["F6, F7", "schnell speichern, schnell laden"], ["F8", "Feedback: Spielstand, Bild und Notiz in einer Datei"], ["F11", "Vollbild"], ["F9", "Leistung protokollieren, noch einmal zum Beenden"], ["Esc", "schließen, Menü"],
 	]],
 ]
 

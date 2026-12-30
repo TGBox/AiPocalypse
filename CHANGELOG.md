@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.291.0
+
+- 2026-12-31 (8576462): feat(feedback): pack game, picture and note into one file for testers
+
 ## SemVer v0.290.4
 
-- 2026-12-30 (e901bac): fix(save): write games to a fresh file first and refuse damaged ones
+- 2026-12-30 (e2fc958): fix(save): write games to a fresh file first and refuse damaged ones
 
 ## SemVer v0.290.3
 

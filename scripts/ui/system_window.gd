@@ -7,6 +7,7 @@ signal save_requested(slot: int)
 signal load_requested(slot: int)
 signal quit_requested
 signal language_changed
+signal feedback_requested
 
 var _can_save: bool = false
 var _list: VBoxContainer = null
@@ -28,6 +29,7 @@ func _init(can_save: bool, in_game: bool, state: GameState = null) -> void:
 	footer.add_child(UiKit.button(Language.t("Vollbild (F11)"), func() -> void: ScreenModeController.toggle_fullscreen()))
 	footer.add_child(UiKit.button(Language.t("Steuerung (F1)"), func() -> void: get_parent().add_child(HelpWindow.new())))
 	if in_game:
+		footer.add_child(UiKit.button(Language.t("Feedback (F8)"), func() -> void: feedback_requested.emit(), Language.t("Packt Spielstand, Bild und deine Notiz in eine Datei")))
 		footer.add_child(UiKit.button(Language.t("Zum Hauptmenü"), func() -> void: quit_requested.emit()))
 		var picker: LanguagePicker = LanguagePicker.new(can_save)
 		picker.size_flags_horizontal = Control.SIZE_EXPAND | Control.SIZE_SHRINK_END
