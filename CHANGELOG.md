@@ -2,7 +2,8 @@
 
 ## SemVer v0.286.0
 
-- 2026-12-30 (846661d): feat(burg): add a practice yard and lock the tunnel until it is done or declined
+- 2026-12-30 (3f539cc): test(lessons): cover the advice, the practice yard and the locked tunnel
+- 2026-12-30 (2b0e15a): feat(burg): add a practice yard and lock the tunnel until it is done or declined
 
 ## SemVer v0.285.0
 

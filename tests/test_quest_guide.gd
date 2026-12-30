@@ -40,6 +40,9 @@ func test_main_quest_moves_on_with_the_story() -> bool:
 	if QuestGuide.next_step(state, "wasser")["at"]["unit"] != "schaeuffele":
 		return false
 	state.flags["auftrag"] = true
+	if QuestGuide.next_step(state, "wasser")["at"]["unit"] != "kerstin":
+		return false
+	state.flags["probe_nein"] = true
 	if QuestGuide.next_step(state, "wasser")["at"]["map"] != "stollen":
 		return false
 	state.flags["stollen_frei"] = true
@@ -54,6 +57,7 @@ func test_main_quest_moves_on_with_the_story() -> bool:
 func test_way_leads_through_tunnel_until_the_gate_opens() -> bool:
 	var state: GameState = _state()
 	state.known_places = ["burg", "platz", "rathaus"]
+	state.flags["probe_nein"] = true
 	if QuestGuide.next_leg(state, "burg", "rathaus")["to"] != "stollen":
 		return false
 	state.flags["kerstin_tor"] = true
