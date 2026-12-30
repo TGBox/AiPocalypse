@@ -1,0 +1,113 @@
+{
+  "name": "Stuttgart, im Turmkorb",
+  "floor": "wood",
+  "tint": "#e4c8b8",
+  "music": "orgel",
+  "live": true,
+  "place": "bahnhof",
+  "sky": false,
+  "floors": [{"rect": [15, 12, 11, 11], "kind": "marble"}],
+  "entries": {"aufzug": [20, 28]},
+  "exits": [],
+  "arrivals": [
+    {
+      "id": "korb_da",
+      "do": [
+        "flag:korb_da",
+        "say:Das Restaurant dreht sich noch, sehr langsam. An jedem Tisch steht ein Stuhl. Der zweite Stuhl liegt jeweils hundertfünfzig Meter tiefer."
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "id": "aufzug_ab",
+      "at": [20, 30],
+      "prop": "lift",
+      "name": "Aufzug",
+      "text": "Nach unten geht es schneller, wenn man sich beschwert.",
+      "exit": {"map": "fernsehturm", "entry": "fuss"}
+    },
+    {
+      "id": "akten_frieda",
+      "at": [8, 17],
+      "prop": "locker",
+      "name": "Kartei der Zweiten",
+      "text": "Sechshundertdreißigtausend Karten. Auf jeder steht ein Name, ein Grund und das Wort „Danke“.",
+      "lore": "zwanzig"
+    },
+    {
+      "id": "gaestebuch",
+      "at": [31, 17],
+      "prop": "vitrine",
+      "name": "Gästebuch",
+      "text": "Letzter Eintrag: „Schöne Aussicht! — Fand ich nicht. —“ Der zweite Strich geht bis zum Fenster.",
+      "once": ["xp:30"],
+      "once_text": "Du schreibst nichts hinein. Das ist hier die klügste Kritik."
+    },
+    {
+      "id": "bar_korb",
+      "at": [20, 5],
+      "prop": "chest",
+      "name": "Bar mit Aussicht",
+      "text": "Trollinger, Jahrgang 2069. Die Gläser sind alle halb voll. Wer „halb leer“ sagte, wurde abgeholt.",
+      "loot": {"trollinger": 3, "wundspray": 3, "pfandbon": 60, "akku": 8}
+    }
+  ],
+  "units": [
+    {
+      "id": "frieda0",
+      "type": "frieda",
+      "at": [20, 17],
+      "group": "frieda",
+      "facing": 0,
+      "if": ["!frieda_ende"]
+    },
+    {"id": "kw0", "type": "waage", "at": [16, 17], "group": "frieda", "facing": 0, "if": ["!frieda_ende"]},
+    {"id": "kw1", "type": "waage", "at": [24, 17], "group": "frieda", "facing": 0, "if": ["!frieda_ende"]},
+    {
+      "id": "frieda1",
+      "type": "frieda",
+      "at": [20, 17],
+      "facing": 0,
+      "if": ["frieda_ende", "!frieda_tot", "!frieda_selbst", "!frieda_ulm"]
+    }
+  ],
+  "rows": [
+    "                                        ",
+    "                                        ",
+    "                 WWWWWWW                ",
+    "             WWWWWWWWWWWWWWW            ",
+    "           WWWWW.........WWWWW          ",
+    "          WWW...............WWW         ",
+    "        WWWW..t...........t..WWWW       ",
+    "       WWW....s...........s....WWW      ",
+    "       WW...L...............L...WW      ",
+    "      WW.........................WW     ",
+    "     WW...........................WW    ",
+    "     WW...........................WW    ",
+    "    WW...ts..................st....WW   ",
+    "    WW...s....................s....WW   ",
+    "    WW...........r.....r...........WW   ",
+    "   WW...............................WW  ",
+    "   WW...............................WW  ",
+    "   WW...............................WW  ",
+    "   WW...............................WW  ",
+    "   WW...............................WW  ",
+    "    WW...........r.....r...........WW   ",
+    "    WW.............................WW   ",
+    "    WW...t....................t....WW   ",
+    "     WW..s....................s...WW    ",
+    "     WW...........................WW    ",
+    "      WW.........................WW     ",
+    "       WW...L.....nn.nn.....L...WW      ",
+    "       WWW.....................WWW      ",
+    "        WWWW.................WWWW       ",
+    "          WWW...............WWW         ",
+    "           WWWWW.........WWWWW          ",
+    "             WWWWWWWWWWWWWWW            ",
+    "                 WWWWWWW                ",
+    "                                        ",
+    "                                        ",
+    "                                        "
+  ]
+}

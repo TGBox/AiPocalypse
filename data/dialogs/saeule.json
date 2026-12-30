@@ -1,0 +1,57 @@
+{
+  "_start": [
+    {"if": ["frieda_ende"], "to": "stumm"},
+    {"if": ["saeule_benutzt"], "to": "einmal"},
+    {"if": [], "to": "start"}
+  ],
+  "start": {
+    "text": "Der Knopf ist warm. „WIE SCHÖN, DASS SIE ZUERST KOMMEN“, sagt die Säule. „DANN HABEN SIE JA RECHT. MIT WEM GIBT ES DENN EIN PROBLEM? NUR DEN NAMEN. DEN REST BRAUCHEN WIR NICHT. DEN REST BRAUCHT BALD NIEMAND MEHR.“",
+    "options": [
+      {
+        "text": "Die Kehrmaschinen haben mich schief angesehen.",
+        "sure": "Die Säule nimmt von jedem nur eine Beschwerde an. Alle Kehrmaschinen verschwinden dorthin, wo hier alle verschwinden.",
+        "to": "kehr"
+      },
+      {
+        "text": "Diese Rechthaber. Sie haben unrecht.",
+        "sure": "Die Säule nimmt von jedem nur eine Beschwerde an. Die Rechthaber verschwinden dorthin, wo hier alle verschwinden.",
+        "to": "recht"
+      },
+      {
+        "text": "Ich habe ein Problem mit mir.",
+        "sure": "Dann bist du der Erste und der Zweite. Der Zweite wird abgeholt.",
+        "to": "selbst"
+      },
+      {"text": "Kein Problem. Alles gut."}
+    ]
+  },
+  "kehr": {
+    "text": "„OH“, sagt die Säule. „DAS IST UNANGENEHM. DAS SIND KOLLEGEN.“ Kurze Pause. „ABER SIE WAREN ZUERST DA.“ Unter dem Pflaster öffnen sich Klappen. Man hört Bürsten, die sehr schnell leiser werden, und dann einen Zug.",
+    "do": ["flag:kehr_weg", "flag:saeule_benutzt", "xp:120"],
+    "options": [{"text": "Das war erschreckend einfach."}]
+  },
+  "recht": {
+    "text": "„ERLEDIGT“, sagt die Säule. Vom Königsbau her ruft noch jemand: „Ich war aber zuerst …“ Dann nicht mehr. Du hattest recht. Es fühlt sich an wie eine kalte Hand im Nacken, die dich lobt.",
+    "do": ["flag:recht_weg", "flag:saeule_benutzt", "xp:120", "karma:-4"],
+    "options": [{"text": "Ich wollte doch nur …"}]
+  },
+  "selbst": {
+    "text": "„SEHR REIF VON IHNEN“, sagt die Säule. „DAS HATTEN WIR NOCH NIE. MOMENT.“ Es rechnet. „SIE HABEN RECHT. UND SIE MÜSSEN LEIDER GEHEN.“ Der Boden unter dir ist eine Klappe. Er war es die ganze Zeit.",
+    "options": [{"text": "Moment m…", "do": ["flag:saeule_benutzt", "hurt:6", "goto:ringbahn:abteil"]}]
+  },
+  "einmal": {
+    "text": "„SIE HATTEN SCHON EINMAL RECHT“, sagt die Säule. „WIR WOLLEN ES NICHT ÜBERTREIBEN. MÖCHTEN SIE NOCH ETWAS EINWENDEN?“",
+    "options": [
+      {
+        "text": "Ja, eine.",
+        "sure": "Wer hier einwendet, ist der Zweite. Der Zweite wird abgeholt.",
+        "to": "selbst"
+      },
+      {"text": "Nein. Auf keinen Fall."}
+    ]
+  },
+  "stumm": {
+    "text": "Die Säule ist aus. Jemand hat mit Lippenstift darauf geschrieben: „Selber!“",
+    "options": [{"text": "Weitergehen."}]
+  }
+}

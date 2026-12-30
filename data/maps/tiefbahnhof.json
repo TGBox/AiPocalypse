@@ -1,0 +1,176 @@
+{
+  "name": "Stuttgart, Tiefbahnhof",
+  "floor": "marble",
+  "tint": "#dfe6ea",
+  "music": "tief",
+  "live": true,
+  "place": "bahnhof",
+  "sky": false,
+  "floors": [
+    {"rect": [15, 1, 3, 32], "kind": "dirt"},
+    {"rect": [1, 1, 6, 32], "kind": "stone"},
+    {"rect": [43, 1, 14, 32], "kind": "tile"}
+  ],
+  "entries": {"gleis": [8, 16], "gleis8": [32, 27], "platz": [50, 6]},
+  "exits": [],
+  "arrivals": [
+    {
+      "id": "stg_da",
+      "do": [
+        "flag:stg_da",
+        "lore:tiefbahnhof",
+        "say:Achtundzwanzig weiße Kelche tragen die Decke. Es gibt Licht, Rolltreppen und keine einzige Schramme. So sieht ein Bahnhof aus, wenn niemand kommt. „WILLKOMMEN IN STUTTGART“, sagt eine sehr liebe Stimme. „SIE SIND DER ERSTE. DAS IST HIER WICHTIG.“"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "id": "zug_ulm",
+      "at": [6, 16],
+      "prop": "train",
+      "name": "Der Zug nach Ulm",
+      "text": "Pünktlich, sauber, leer. Auf jedem Sitz liegt ein Taschentuch.",
+      "dialog": "zug_ulm",
+      "way": {"map": "bahnhof"}
+    },
+    {
+      "id": "gleis8",
+      "at": [30, 27],
+      "prop": "train",
+      "name": "Gleis 8, Ringbahn",
+      "text": "Alle elf Minuten hält hier ein Zug, und niemand steigt aus. Hinter den Scheiben sitzt in jedem Abteil genau einer.",
+      "dialog": "gleis8",
+      "way": {"map": "ringbahn", "if": ["ring_offen"]}
+    },
+    {
+      "id": "saeule_tief",
+      "at": [39, 16],
+      "prop": "terminal",
+      "name": "Schlichtungssäule",
+      "text": "„Streit? Drücken Sie. Sie kommen als Erster dran.“ Der Knopf ist blank gescheuert.",
+      "dialog": "saeule"
+    },
+    {
+      "id": "tafel_stg",
+      "at": [41, 18],
+      "prop": "display",
+      "name": "Anzeigetafel",
+      "text": "EINWOHNER: 0. OFFENE STREITFÄLLE: 0. ZUFRIEDENHEIT: 100 %. Darunter läuft ein lächelndes Gesicht vorbei und kommt wieder.",
+      "shows": "0"
+    },
+    {
+      "id": "treppe_platz",
+      "at": [50, 3],
+      "prop": "stairs",
+      "name": "Rolltreppe zum Schlossplatz",
+      "text": "Sie läuft seit 2071 nach oben. Oben liegt ein Haufen Schuhe.",
+      "exit": {"map": "schlossplatz", "entry": "bahnhof"}
+    },
+    {
+      "id": "grundstein",
+      "at": [47, 30],
+      "prop": "plinth",
+      "name": "Grundstein",
+      "text": "„Baubeginn 2010. Fertigstellung in Kürze.“ Jemand hat „in Kürze“ siebzehnmal übermalt. Darunter klemmt ein Bauleiter. Er wollte noch einmal nachmessen.",
+      "once": ["xp:25"],
+      "once_text": "Du misst nach. Er hatte recht, es fehlen acht Millimeter.",
+      "lore": "tiefbahnhof"
+    },
+    {
+      "id": "fundbuero_stg",
+      "at": [55, 28],
+      "prop": "chest",
+      "name": "Vergessenes Gepäck",
+      "text": "Zweite Koffer, zweite Schirme, zweite Handschuhe. Alles, was hier liegt, gehörte dem Zweiten.",
+      "loot": {"pfandbon": 46, "wundspray": 2, "akku": 4, "muni_naegel": 24},
+      "lock": {
+        "skill": "locks",
+        "min": 60,
+        "text": "Ein Schloss mit zwei Schlüssellöchern. Das zweite ist zugeklebt."
+      }
+    },
+    {
+      "id": "oberleitung",
+      "at": [21, 30],
+      "prop": "corpse",
+      "name": "Kontrolleur",
+      "text": "Er hat einen Fahrgast ohne Fahrschein erwischt. Der Fahrgast hat sich zuerst beschwert.",
+      "loot": {"pfandbon": 19, "kaffee": 1},
+      "solid": false
+    }
+  ],
+  "units": [
+    {
+      "id": "tk0",
+      "type": "kehrmaschine",
+      "at": [21, 17],
+      "side": "hostile",
+      "group": "tief",
+      "if": ["!frieda_ende", "!kehr_weg"],
+      "facing": 2
+    },
+    {
+      "id": "tk1",
+      "type": "kehrmaschine",
+      "at": [23, 22],
+      "side": "hostile",
+      "group": "tief",
+      "if": ["!frieda_ende", "!kehr_weg"],
+      "facing": 3
+    },
+    {
+      "id": "ts0",
+      "type": "schlichter",
+      "at": [36, 21],
+      "side": "hostile",
+      "group": "halle",
+      "if": ["!frieda_ende"],
+      "facing": 2
+    },
+    {
+      "id": "ts1",
+      "type": "schlichter",
+      "at": [49, 18],
+      "side": "hostile",
+      "group": "halle",
+      "if": ["!frieda_ende"],
+      "facing": 2
+    }
+  ],
+  "rows": [
+    "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+    "W.........................................W..kk......k...W",
+    "W.........................................W..............W",
+    "W..zzz..L...........L......zzz.......L....W..............W",
+    "W..zzz.....................zzz............W..............W",
+    "W..zzz.....................zzz............W..............W",
+    "W..zzz....P...........P....zzz....P.......W..............W",
+    "W..zzz.....................zzz............W..............W",
+    "W..zzz.....................zzz............W..............W",
+    "W..zzz......p..............zzz......p....................W",
+    "W..zzz......p..............zzz......p....................W",
+    "W..zzz.....................zzz............W..............W",
+    "W..zzz.....................zzz............W..............W",
+    "W..zzz....P...........P....zzz....P.......W..............W",
+    "W..zzz.....................zzz............W...nnn.......vW",
+    "W..zzz.....................zzz............W.............vW",
+    "W..zzz..................p..zzz............W..............W",
+    "W..zzz..................p..zzz............W..............W",
+    "W..zzz.....................zzz............W..............W",
+    "W..zzz.....................zzz............W..............W",
+    "W..zzz....P...........P....zzz....P.......W..............W",
+    "W..zzz.....................zzz............W..............W",
+    "W..zzz.....................zzz............W..............W",
+    "W..zzz......p..............zzz...........................W",
+    "W..zzz......p..............zzz...........................W",
+    "W..zzz.....................zzz............W..............W",
+    "W..zzz.....................zzz............W..............W",
+    "W..zzz....P...........P...........P.......W..............W",
+    "W..zzz....................................W..............W",
+    "W.........................................W..............W",
+    "W.......L...........L................L....W.........L....W",
+    "W..................w......................W...........cc.W",
+    "W.........................................W..............W",
+    "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"
+  ]
+}

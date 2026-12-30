@@ -10,6 +10,7 @@
     "options": [
       {"text": "Seit wann warten die Leute hier?", "to": "wann"},
       {"text": "Warum fährt der Zug nicht?", "to": "warum"},
+      {"text": "Auf dem Nachbargleis steht ein Zug.", "if": ["stg_zug", "!frieda_ende"], "to": "fremd"},
       {"text": "Gute Reise."}
     ]
   },
@@ -74,6 +75,17 @@
   },
   "danach": {
     "text": "„Der erste pünktliche Halt in der Geschichte dieses Bahnhofs“, sagt Bimmel und putzt sich die Nase mit dem Fahrplan. „Nächste Abfahrt in Kürze.“",
+    "options": [
+      {"text": "Auf dem Nachbargleis steht ein Zug.", "if": ["stg_zug", "!frieda_ende"], "to": "fremd"},
+      {"text": "Gute Reise."}
+    ]
+  },
+  "fremd": {
+    "text": "„Der ist nicht von uns“, flüstert Bimmel. „Er ist pünktlich. Er ist sauber. Er hat gegrüßt.“ Er hält sich an der Kelle fest. „Mein Großvater hat mich davor gewarnt. Er hat gesagt: Wenn einmal einer aus Stuttgart kommt, wo sie seit 2010 gebaut haben, und er kommt pünktlich, dann hat ihn kein Mensch gebaut.“",
+    "options": [{"text": "Ich fahre mit."}, {"text": "Und der nach München?", "to": "muenchen"}]
+  },
+  "muenchen": {
+    "text": "„In Kürze“, sagt Bimmel stolz. Es beruhigt ihn sehr, das sagen zu dürfen.",
     "options": [{"text": "Gute Reise."}]
   }
 }

@@ -1,0 +1,66 @@
+{
+  "_start": [
+    {"if": ["stg_frieden"], "to": "danach"},
+    {"if": ["item:kehrschild"], "to": "schild"},
+    {"if": ["stg_mack"], "to": "wieder"},
+    {"if": [], "to": "start"}
+  ],
+  "start": {
+    "text": "Eine alte Dame zieht hastig ein Leintuch über den Kopf. Darunter dampft es. „Huhu“, sagt sie halbherzig. „Ich bin der Geist von Rosalinde Mack. Bitte die Schuhe ausziehen.“",
+    "options": [
+      {"text": "Geister backen nicht.", "to": "backen"},
+      {"text": "Die Schuhe ausziehen.", "to": "schuhe"}
+    ]
+  },
+  "schuhe": {
+    "text": "Sie hebt das Leintuch. „Anstand“, sagt sie bewegt. „Seit fünfzig Jahren der Erste.“ Du bekommst Hausschuhe. In einem steckt noch ein Zeh, sie zieht ihn heraus und legt ihn zu den anderen in die Schale. „Vom Vorbesitzer.“",
+    "do": ["flag:stg_mack", "heal:15"],
+    "options": [{"text": "Warum sind Sie tot?", "to": "warum"}]
+  },
+  "backen": {
+    "text": "„Der hier schon.“ Sie zieht das Tuch weg und wischt sich Mehl von der Brille. „Psst. Der Bäuerle ist gestorben, stand an der Klingel. Da bin ich auch gestorben. Man lässt sich doch nicht nachsagen, man hätte länger gelebt, nur um recht zu haben.“",
+    "do": ["flag:stg_mack"],
+    "options": [
+      {"text": "Er ist gar nicht tot.", "if": ["stg_baeuerle"], "to": "lebt"},
+      {"text": "Worum ging der Streit?", "to": "warum"}
+    ]
+  },
+  "lebt": {
+    "text": "„Ich weiß“, sagt sie. „Er schnarcht.“ Sie sieht zur Wand. „Wenn er einmal nicht schnarcht, stehe ich auf und horche. Das heißt gar nichts. Es ist nur wegen der Ruhe.“",
+    "options": [{"text": "Worum ging der Streit?", "to": "warum"}]
+  },
+  "warum": {
+    "text": "„Um die Treppe. Er war dran. Dann hing das Schild auf einmal an seinem Haken, und er hat mich angesehen, als hätte ich ihm die Mutter überfahren. Kein Wort hat er gesagt. Ich auch nicht. Wir sind ja nicht dumm.“ Sie klopft Teig. „Seit fünfzig Jahren fegt keiner. Der Dreck unten hat jetzt Beine.“",
+    "options": [
+      {"text": "Moment. Er war also wirklich dran?", "to": "dran"},
+      {"text": "Wer hat das Schild umgehängt?", "to": "schuld"}
+    ]
+  },
+  "dran": {
+    "text": "Sie hält inne. „Das weiß ich nicht mehr“, sagt sie leise. „Ist das nicht furchtbar? Ich weiß nur noch, dass ich recht hatte.“",
+    "options": [{"text": "Wer hat das Schild umgehängt?", "to": "schuld"}]
+  },
+  "schuld": {
+    "text": "„Da war dieser Herr Zeh aus Ulm, der wollte helfen. Hat gefegt, hat uns beiden recht gegeben, und dann ging unter ihm die Klappe auf. Sein Hut lag noch da.“ Sie zeigt nach unten. „Er fährt mit den anderen. Wenn der Boden brummt, sage ich Grüß Gott.“",
+    "do": ["flag:zeh_spur"],
+    "options": [{"text": "Ich suche ihn."}]
+  },
+  "wieder": {
+    "text": "„Huhu“, sagt das Leintuch. „Ach, Sie sind es.“ Sie hält dir ein Stück Hefezopf hin. „Fegt er?“",
+    "options": [
+      {"text": "Danke für den Zopf.", "do": ["heal:20", "time:10"]},
+      {"text": "Er liegt auf dem Sofa und hört Radio.", "if": ["stg_baeuerle"], "to": "lebt"},
+      {"text": "Wer hat das Schild umgehängt?", "to": "schuld"},
+      {"text": "Bis bald."}
+    ]
+  },
+  "schild": {
+    "text": "Du hältst das Schild hoch und erzählst es laut, mitten im Treppenhaus: Der Mann aus Ulm hat gefegt. Er hat es gut gemeint und das Schild danach an den falschen Haken gehängt.\n\nZwei Türen gehen auf, einen Spalt. Zwei Tote sehen sich an, zum ersten Mal seit fünfzig Jahren. „Sie haben ja Rosinen im Zopf“, sagt der Bäuerle. „Sie haben ja noch das Radio“, sagt die Mack. Dann sagen sie es. Beide auf einmal, damit keiner der Zweite ist. Sie schreiben es dir sogar auf.",
+    "do": ["item:kehrschild:-1", "flag:stg_frieden", "item:entschuldigung:1", "xp:350", "karma:5"],
+    "options": [{"text": "Fünfzig Jahre. Wegen eines Hakens.", "to": "danach"}]
+  },
+  "danach": {
+    "text": "„Trocken!“, sagt Rosalinde Mack. „Mein Zopf! Er hat vier Stück davon gegessen und dabei ‚trocken‘ gesagt.“ Sie hat Lippenstift aufgelegt. „Morgen sage ich ihm die Meinung. Übermorgen auch. Ich habe mir eine Liste gemacht, bis 2160.“",
+    "options": [{"text": "Viel Freude dabei."}]
+  }
+}

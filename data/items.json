@@ -1720,5 +1720,89 @@
     "picture": "paper",
     "keep": true,
     "text": "An Fräulein S., Wilhelmsburg. Absender: Zoller, Post. Er riecht nach Lorbeer."
+  },
+  "waagschale": {
+    "name": "Schwingende Waagschale",
+    "type": "weapon",
+    "kind": "melee",
+    "min": 9,
+    "max": 16,
+    "ap": 4,
+    "range": 2,
+    "value": 0,
+    "grams": 0,
+    "icon": "fist",
+    "natural": true,
+    "sound": "punch"
+  },
+  "schlichtspruch": {
+    "name": "Schlichtspruch",
+    "type": "weapon",
+    "kind": "gun",
+    "min": 9,
+    "max": 17,
+    "ap": 4,
+    "range": 12,
+    "value": 0,
+    "grams": 0,
+    "icon": "pistol",
+    "natural": true,
+    "magazine": 99,
+    "sound": "wreath"
+  },
+  "trollinger": {
+    "name": "Trollinger, halbtrocken",
+    "text": "Hellrot, dünn und sehr stolz darauf. Im Glas schwimmt ein Korken, im Korken wohnt jemand.",
+    "type": "aid",
+    "value": 16,
+    "grams": 900,
+    "icon": "bottle",
+    "heal": 7,
+    "food": true,
+    "used": "Der Trollinger schmeckt nach Nachbarschaft. Du willst sofort jemandem recht geben und dann doch nicht."
+  },
+  "zeh_brot": {
+    "name": "Butterbrot für Hans",
+    "text": "Eingepackt 2098. Es ist inzwischen eher ein Fossil mit Schnittlauch.",
+    "type": "misc",
+    "value": 0,
+    "grams": 200,
+    "icon": "food",
+    "picture": "food",
+    "keep": true
+  },
+  "kehrschild": {
+    "name": "Das Kehrwochenschild",
+    "text": "„Diese Woche: SIE.“ Wegen dieses Schildes ist eine Stadt ausgestorben. Es ist aus Sperrholz.",
+    "type": "misc",
+    "value": 0,
+    "grams": 180,
+    "icon": "badge",
+    "keep": true,
+    "picture": "placard"
+  },
+  "entschuldigung": {
+    "name": "Eine Entschuldigung",
+    "text": "Ein Zettel, zwei Handschriften. „Es tut mir leid.“ „Mir auch.“ Man sieht nicht, welche zuerst da war. Sie haben sich dabei die Hand geführt.",
+    "type": "misc",
+    "value": 0,
+    "grams": 5,
+    "icon": "paper",
+    "picture": "paper",
+    "keep": true
+  },
+  "concordia_kopf": {
+    "name": "Der Kopf der Concordia",
+    "text": "Sechzig Kilo Eintracht. Wer ihn wirft, hat das letzte Wort.",
+    "type": "weapon",
+    "kind": "melee",
+    "min": 12,
+    "max": 21,
+    "ap": 5,
+    "range": 1,
+    "value": 240,
+    "grams": 6000,
+    "icon": "bust",
+    "sound": "punch"
   }
 }

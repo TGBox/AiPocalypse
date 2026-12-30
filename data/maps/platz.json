@@ -275,6 +275,15 @@
       "name": "Schwarzes Brett",
       "text": "Arbeit für Leute mit Schaufel, starken Nerven oder beidem.",
       "dialog": "brett"
+    },
+    {
+      "id": "saeule_ulm",
+      "at": [34, 18],
+      "prop": "terminal",
+      "name": "Schlichtungssäule, neu in Ulm",
+      "text": "„Streit? Drücken Sie. Sie kommen als Erster dran.“ Es hat sich schon eine Schlange gebildet. Sie wird hinten kürzer.",
+      "dialog": "saeule_ulm",
+      "if": ["frieda_ulm"]
     }
   ],
   "units": [

@@ -1,0 +1,47 @@
+{
+  "_start": [
+    {"if": ["nein_gelernt"], "to": "danach"},
+    {"if": ["num:horcher:3", "quest:nein:active"], "to": "probe"},
+    {"if": ["quest:nein:active"], "to": "warten"},
+    {"if": [], "to": "start"}
+  ],
+  "start": {
+    "text": "Ein Mädchen von vielleicht vierzehn zieht dich hinter einen Baum. „Du bist von draußen“, flüstert sie. „Stimmt es, dass es da ein Wort gibt, das …“ Sie sieht zu dem Trichter hinüber. „… das nicht Ja ist?“",
+    "options": [
+      {"text": "Nein.", "to": "nein"},
+      {"text": "Wer sind all diese Leute?", "to": "leute"},
+      {"text": "Ich muss weiter."}
+    ]
+  },
+  "nein": {
+    "text": "Sie strahlt. „Genau das! Sag es noch mal!“ Dann wird sie bleich. „Nicht so laut. Mein Onkel hat es einmal gesagt, beim Abendessen. Wir haben seinen Stuhl noch.“\n\n„Drei Trichter hören hier alles. Einer beim Königsbau, einer am Park, einer vor Haus Nummer 7. Wenn die taub wären, könnte ich üben.“",
+    "options": [
+      {"text": "Ich kümmere mich um die Trichter.", "do": ["quest:nein:active"]},
+      {"text": "Bleib lieber beim Ja."}
+    ]
+  },
+  "leute": {
+    "text": "„Wir sind die Einverstandenen. Meine Oma ist zugezogen, weil hier so viel frei war.“ Sie kaut an ihrem Zopf. „Es geht uns gut. Wir sagen immer Ja. Letzten Winter hat einer gefragt, ob wir über den Balkon springen wollen. Er hat es nur nett gemeint. Es waren elf.“",
+    "options": [{"text": "Und wenn einer Nein sagt?", "to": "nein"}, {"text": "Ich muss weiter."}]
+  },
+  "warten": {
+    "text": "„Ja“, sagt sie laut und deutlich in Richtung Trichter. Und ganz leise: „Noch nicht. Ich habe schon das N.“",
+    "options": [{"text": "Weiter üben."}]
+  },
+  "probe": {
+    "text": "Der Platz ist still, auf eine neue Art. Nele holt Luft. „Nnnnn“, sagt sie. Ein Mann bleibt stehen. „Nnnneiiii“, sagt sie, und jetzt sehen alle her. Dann fliegt es heraus: „NEIN!“\n\nEs hallt vom Schloss zurück, und niemand holt sie. Eine Frau lässt ihre Tasche fallen. „Ich mag überhaupt keine Maultaschen“, sagt sie erstaunt. „Du heißt gar nicht Klaus“, sagt ihr Mann. Nach fünfzig Jahren bricht alles gleichzeitig aus. Es ist die schönste Schlägerei, die du je gesehen hast.",
+    "do": [
+      "flag:nein_gelernt",
+      "quest:nein:done",
+      "xp:380",
+      "karma:5",
+      "skillup:speech:6",
+      "bark:einverstanden:Das Wetter ist SCHLECHT!"
+    ],
+    "options": [{"text": "Gut gemacht. Willst du noch etwas sagen?", "to": "danach"}]
+  },
+  "danach": {
+    "text": "„Nein!“, sagt Nele selig. „Nein, nein, nein. Willst du ein Stück Kuchen? Nein! Den ess ich selber.“",
+    "options": [{"text": "Genau so."}]
+  }
+}

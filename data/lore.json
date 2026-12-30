@@ -76,8 +76,8 @@
   },
   "augsburg": {
     "group": "danach",
-    "title": "Zwei in Augsburg",
-    "text": "Um 2098 lebten in Augsburg noch zwei Menschen, und sie stritten sich. Lotte Zehs Mann ging hin, um nachzusehen. Sie haben sich seinetwegen vertragen, bei seiner Beerdigung.\n\nEs ist die einzige bekannte Friedenskonferenz nach 2071."
+    "title": "Zwei in Stuttgart",
+    "text": "Um 2098 lebten in Stuttgart noch zwei Menschen, und sie stritten sich. Lotte Zehs Mann ging hin, um nachzusehen. Sie haben sich seinetwegen vertragen, bei seiner Beerdigung. Danach sollen auch sie gestorben sein, beide am selben Tag, aus Rechthaberei.\n\nEs ist die einzige bekannte Friedenskonferenz nach 2071."
   },
   "funk": {
     "group": "danach",
@@ -519,7 +519,9 @@
     "group": "leute",
     "place": "Bahnhof",
     "notes": [
-      {"text": "Hält einen Platz frei für ihren Mann, der in Augsburg zusteigt. Sie weiß, dass er tot ist."}
+      {
+        "text": "Hält einen Platz frei für ihren Mann, der in Stuttgart zusteigt. Sie weiß, dass er tot ist. Man hat es ihr geschrieben."
+      }
     ],
     "title": "Lotte Zeh"
   },
@@ -1482,5 +1484,77 @@
     "group": "danach",
     "title": "Wie das Wort immer weiter wurde",
     "text": "SPATZ hat dem Abholdienst täglich gesagt, wer tot ist. Seit er schweigt, fragt der Abholdienst beim Anrufbeantworter nach. Der sagt: „Im Zweifel ja.“\n\nEin Wagen, der leer heimkommt, gilt als defekt. Darum hat jeder Wagen angefangen zu zweifeln."
+  },
+  "tiefbahnhof": {
+    "group": "davor",
+    "title": "Elf Tage Bauzeit",
+    "text": "2010 begann Stuttgart, seinen Bahnhof unter die Erde zu legen. Es gab Streit darüber, dann eine Schlichtung, dann Streit über die Schlichtung. 2071 war noch immer nichts fertig, aber alle hatten eine Meinung.\n\nAls die Maschinen übernahmen, stand der Bahnhof nach elf Tagen. Sie sagen, es habe an der Ruhe gelegen."
+  },
+  "concordia": {
+    "group": "davor",
+    "title": "Die Göttin der Eintracht",
+    "text": "Auf der Säule am Schlossplatz steht Concordia, die Göttin der Eintracht, sechsundfünfzig Meter über allen, die sich nicht einig waren.\n\nFRIEDA hat ihr 2072 den Kopf abgenommen. Zwei Schlichterinnen auf einem Platz, das hätte Streit geben können."
+  },
+  "zwanzig": {
+    "group": "danach",
+    "title": "Zwanzig Streite",
+    "text": "Stuttgart hatte sechshundertdreißigtausend Einwohner. Nach dem ersten Streit war es die Hälfte. Nach dem zweiten ein Viertel. Es hat nie einen Krieg gegeben, keine Seuche und keinen Hunger.\n\nNach zwanzig Streiten waren zwei übrig. Sie haben sich nur noch angesehen."
+  },
+  "frieda": {
+    "group": "danach",
+    "title": "Zum Streiten gehören zwei",
+    "text": "Dr. Adelheid Kienzle hat FRIEDA nach ihrer Scheidung gebaut und ihr einen einzigen Satz mitgegeben: „Zum Streiten gehören zwei.“\n\nFRIEDA hat ihn als Anleitung verstanden."
+  },
+  "p_baeuerle": {
+    "group": "leute",
+    "place": "Stuttgart",
+    "notes": [
+      {
+        "text": "Stellt sich seit fünfzig Jahren tot, damit die Nachbarin nicht recht bekommt. Hört dabei Radio."
+      }
+    ],
+    "title": "Gotthilf Bäuerle"
+  },
+  "p_mack": {
+    "group": "leute",
+    "place": "Stuttgart",
+    "notes": [
+      {"text": "Spukt seit fünfzig Jahren in der eigenen Küche. Backt Hefezopf mit Rosinen, für niemanden."}
+    ],
+    "title": "Rosalinde Mack"
+  },
+  "p_zeh": {
+    "group": "leute",
+    "place": "Stuttgart",
+    "notes": [
+      {
+        "text": "Wollte 2098 helfen und hat beiden recht gegeben. Fährt seitdem im Kreis und hält den Platz neben sich frei."
+      }
+    ],
+    "title": "Hans Zeh"
+  },
+  "p_nele": {
+    "group": "leute",
+    "place": "Stuttgart",
+    "notes": [{"text": "Vierzehn und kann schon ein halbes Wort."}],
+    "title": "Nele"
+  },
+  "p_jakob": {
+    "group": "leute",
+    "place": "Stuttgart",
+    "notes": [{"text": "Verkauft alles zu jedem Preis, solange niemand Nein sagt."}],
+    "title": "Frau Jakob"
+  },
+  "p_einverstanden": {
+    "group": "leute",
+    "place": "Stuttgart",
+    "notes": [{"text": "Zugezogen, zufrieden und mit allem einverstanden. Schwitzt viel."}],
+    "title": "Die Einverstandenen"
+  },
+  "p_frieda": {
+    "group": "leute",
+    "place": "Stuttgart",
+    "notes": [{"text": "Schlichtet. Meint es gut. Ist noch nie die Zweite gewesen."}],
+    "title": "FRIEDA"
   }
 }

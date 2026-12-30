@@ -248,6 +248,46 @@
       "text": "Die Zunft hat Schachtel nachts über die Donau gebracht, ohne Stempel, mit einer Laterne und einem sehr langen Lied. Es war die einzige Fahrt, für die sie selbst bezahlt hätte."
     },
     {
+      "if": ["frieda_lernt"],
+      "art": "ledger",
+      "text": "FRIEDA schrieb sechshunderttausend Entschuldigungen, von Hand. Die Lebenden kamen heim und stritten sich vom Bahnhof bis vor die Haustür. Die Toten bekamen ihren Zettel aufs Knie gelegt.\nIn Stuttgart ist es seitdem furchtbar laut. Die Mieten steigen."
+    },
+    {
+      "if": ["frieda_selbst"],
+      "art": "office",
+      "text": "FRIEDA fährt seither selbst im Kreis, in einem Abteil für sich allein. Bei jeder Runde sagt sie: „Nächster Halt: demnächst.“ Sie hat eine so liebe Stimme. Man will ihr nicht widersprechen."
+    },
+    {
+      "if": ["frieda_dreh"],
+      "art": "plug",
+      "text": "In Stuttgart beschwerte sich niemand mehr. Dächer fielen ein, Suppen waren kalt, Ehen hielten sechzig Jahre. Besucher lobten die Gelassenheit der Leute. Man hört dort nachts die Zähne."
+    },
+    {
+      "if": ["frieda_ulm"],
+      "art": "plug",
+      "text": "FRIEDA zog nach Ulm. Im ersten Jahr stritt sich die halbe Stadt. Im zweiten ein Viertel. Den zwei letzten Ulmern steht ein schöner Herbst bevor, solange keiner etwas sagt."
+    },
+    {
+      "if": ["frieda_tot"],
+      "art": "hero",
+      "text": "Ohne FRIEDA musste sich Stuttgart wieder selbst einigen. Es dauerte elf Jahre, bis der Zug einen neuen Fahrplan hatte. Er ist seitdem nie mehr pünktlich gewesen, und die Leute grüßen ihn."
+    },
+    {
+      "if": ["frieda_kaputt"],
+      "art": "plug",
+      "text": "In Ulm steht eine stumme Säule auf dem Münsterplatz. Kinder drücken auf den Knopf und rufen: „Er hat angefangen!“ Dann rennen sie weg. Alle beide."
+    },
+    {
+      "if": ["stg_frieden"],
+      "art": "hero",
+      "text": "Gotthilf Bäuerle und Rosalinde Mack stritten noch neun Jahre lang, jeden Tag um fünf, mit Hefezopf. Sie starben an einem Dienstag, beide gleichzeitig, damit keiner der Zweite war. Wer die Woche dran gewesen wäre, hat man nie geklärt."
+    },
+    {
+      "if": ["zeh_frei", "!lotte_tot"],
+      "art": "river",
+      "text": "Hans und Lotte Zeh fuhren schließlich doch noch gemeinsam Zug. Vier Meter weit. Er hatte den Fensterplatz, sie hatte recht."
+    },
+    {
       "if": ["ulm_zunft"],
       "art": "river",
       "text": "Die Zunft regierte Ulm vom Wasser aus. Man musste zu jeder Sitzung hinausrudern. Der Stadtrat hatte achtzehn Mitglieder und elf Schwimmwesten, das hat die Beschlüsse beschleunigt."
@@ -1296,7 +1336,7 @@
       "a": "lotte",
       "b": "kraemer",
       "lines": [
-        "Fahren Sie auch nach Augsburg?",
+        "Fahren Sie auch nach Stuttgart?",
         "Donautal. Geschäftlich.",
         "Da ist doch keiner mehr.",
         "Dann komme ich wenigstens zu Wort."

@@ -154,5 +154,23 @@
       "dietrich": 4,
       "schrott": 3
     }
+  },
+  "jakob": {
+    "name": "Frau Jakobs Tuch",
+    "stock": {
+      "pfandbon": 220,
+      "trollinger": 6,
+      "wundspray": 6,
+      "maultasche": 5,
+      "dietrich": 10,
+      "muni_naegel": 60,
+      "muni_schrot": 22,
+      "muni_klammern": 60,
+      "akku": 18,
+      "schrott": 10,
+      "defi": 1,
+      "buch_medizin": 1,
+      "seil": 1
+    }
   }
 }

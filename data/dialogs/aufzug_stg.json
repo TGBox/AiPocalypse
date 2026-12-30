@@ -1,0 +1,7 @@
+{
+  "_start": [{"if": [], "to": "start"}],
+  "start": {
+    "text": "„150 METER“, sagt der Aufzug. „FRÜHER FUHREN ZWEI RECHTSANWÄLTE MIT. ES KAM IMMER EINER OBEN AN.“ Die Kabine riecht nach Lavendel und ein wenig nach Fallhöhe.",
+    "options": [{"text": "Nach oben.", "do": ["goto:turmkorb:aufzug"]}, {"text": "Lieber noch nicht."}]
+  }
+}

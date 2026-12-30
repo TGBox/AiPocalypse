@@ -1,0 +1,32 @@
+{
+  "_start": [{"if": ["nein_gelernt"], "to": "nein"}, {"if": [], "to": "start"}],
+  "start": {
+    "text": "„Ja“, sagt der Mensch. „Finde ich auch.“",
+    "options": [
+      {"text": "Der Himmel ist grün.", "to": "gruen"},
+      {"text": "Was ist hier passiert?", "to": "was"},
+      {"text": "Leben die letzten zwei noch?", "to": "zwei"},
+      {"text": "Schönen Tag."}
+    ]
+  },
+  "gruen": {
+    "text": "„Wunderschön grün.“ Du sagst: „Er ist blau.“ „Und wie blau!“ Schweiß läuft ihm in den Kragen. „Bitte sagen Sie nichts mehr. Ich schaffe es nicht, beides zu meinen.“",
+    "options": [{"text": "Entschuldigung."}]
+  },
+  "was": {
+    "text": "„Alles in Ordnung“, sagt er. Dann, ohne die Lippen zu bewegen: „Wer sich beschwert, hat recht. Wer dann etwas sagt, ist der Zweite. Den Zweiten holt sie.“ Und wieder laut: „Schön, gell?“",
+    "options": [{"text": "Wer ist sie?", "to": "sie"}, {"text": "Sehr schön."}]
+  },
+  "sie": {
+    "text": "Er sieht kurz nach oben, über die Dächer. Dort steht auf dem Hügel ein Turm mit einem Korb. „FRIEDA“, haucht er. „Sie meint es gut. Sie hat es bei sechshunderttausend Leuten gut gemeint.“",
+    "options": [{"text": "Danke. Ich habe nichts gehört."}]
+  },
+  "zwei": {
+    "text": "„Nein“, sagt er und erschrickt zu Tode. „Ja! Ich meine: tot, ja! Beide tot, ja, ja. Haus Nummer 7. Er backt nicht mehr, und sie hört kein Radio.“ Er denkt nach. „Oder andersherum.“",
+    "options": [{"text": "Haus Nummer 7. Danke."}]
+  },
+  "nein": {
+    "text": "„Das sehe ich völlig anders!“, ruft er dir entgegen. Du hast nichts gesagt. „Umso schlimmer!“ Er hat ein blaues Auge und war noch nie so glücklich.",
+    "options": [{"text": "Weitermachen."}]
+  }
+}

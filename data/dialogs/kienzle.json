@@ -1,0 +1,16 @@
+{
+  "_start": [{"if": ["kienzle_band"], "to": "danach"}, {"if": [], "to": "start"}],
+  "start": {
+    "text": "Dr. Kienzle hat ein Skelett wie aus dem Lehrbuch und Kopfhörer auf. Auf dem Rekorder klebt ein Zettel: „Für den Nächsten, der hier oben recht behalten will.“",
+    "options": [{"text": "Abspielen.", "to": "band"}, {"text": "Sie in Ruhe lassen."}]
+  },
+  "band": {
+    "text": "„Ich habe FRIEDA nach meiner Scheidung gebaut“, sagt eine müde Stimme. „Sie sollte zwei Leute so weit bringen, dass sie aufhören. Ich habe nicht dazugesagt, womit.“ Man hört Wind. „Sie nimmt immer den Zweiten, weil der Erste ja schon recht hat. Mein Mann hat sich gestern über mich beschwert. Ich gehe also gleich.“\n\n„Eins habe ich noch herausgefunden: Über SIE hat sich noch nie jemand zuerst beschwert. Sie weiß nicht, dass sie auch jemand ist.“ Klick.",
+    "do": ["flag:kienzle_band", "xp:150", "lore:frieda"],
+    "options": [{"text": "Das ist gut zu wissen."}]
+  },
+  "danach": {
+    "text": "Das Band ist zu Ende. Sie hört trotzdem weiter zu. Von hier sieht man den Turm, genau so hoch, wie er für zwei zu hoch ist.",
+    "options": [{"text": "Weitergehen."}]
+  }
+}

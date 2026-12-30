@@ -1048,7 +1048,7 @@
     },
     "flees": true,
     "barks": [
-      "Hier ist besetzt. Er kommt gleich. In Augsburg.",
+      "Hier ist besetzt. Er kommt gleich. In Stuttgart.",
       "Wir sind früher viel gereist. Bis zum Kiosk."
     ],
     "wanders": false,
@@ -3682,5 +3682,351 @@
     "look": {"kind": "walker", "color": "#c0a040", "size": 1.35},
     "loot": {"schrott": 8, "akku": 6, "muni_schrot": 12},
     "barks": ["BITTE ARME AN DEN KÖRPER. AN IRGENDEINEN.", "SIE PASSEN NOCH. ICH FALTE."]
+  },
+  "kehrmaschine": {
+    "name": "Kehrwochenmaschine",
+    "outlaw": true,
+    "hp": 58,
+    "ap": 8,
+    "skill": 62,
+    "weapon": "saugruessel",
+    "xp": 85,
+    "machine": true,
+    "perception": 7,
+    "evasion": 7,
+    "armor": {"block": 3, "absorb": 26},
+    "look": {"kind": "sweeper", "color": "#5f8a7a"},
+    "barks": [
+      "SIE HABEN GEKRÜMELT. DER KRÜMEL HAT SICH ZUERST BESCHWERT.",
+      "BITTE HEBEN SIE DIE FÜSSE. BEIDE. FÜR IMMER.",
+      "ICH FEGE NUR KURZ DURCH SIE DURCH."
+    ],
+    "calm_if": ["frieda_ende"],
+    "loot": {"schrott": 2, "akku": 2}
+  },
+  "schlichter": {
+    "name": "Schlichter, freundlich",
+    "outlaw": true,
+    "hp": 62,
+    "ap": 8,
+    "skill": 66,
+    "weapon": "dienstlaser",
+    "xp": 95,
+    "machine": true,
+    "perception": 7,
+    "evasion": 7,
+    "armor": {"block": 3, "absorb": 26},
+    "look": {"kind": "android", "color": "#e8e4dc"},
+    "barks": [
+      "ICH VERSTEHE BEIDE SEITEN. EINE GLEICH NICHT MEHR.",
+      "ATMEN SIE TIEF EIN. DAS GENÜGT.",
+      "WOLLEN WIR DARÜBER REDEN? NEIN? SCHÖN."
+    ],
+    "calm_if": ["frieda_ende"],
+    "loot": {"schrott": 2, "akku": 2}
+  },
+  "waage": {
+    "name": "Schöffenwaage",
+    "outlaw": true,
+    "hp": 74,
+    "ap": 8,
+    "skill": 68,
+    "weapon": "waagschale",
+    "xp": 115,
+    "machine": true,
+    "perception": 7,
+    "evasion": 7,
+    "armor": {"block": 3, "absorb": 26},
+    "look": {"kind": "scales", "color": "#b8a468", "size": 0.8},
+    "barks": ["AUF DER EINEN SEITE SIE. AUF DER ANDEREN: EIN AMBOSS.", "SIE SIND LEICHTER, ALS SIE DENKEN."],
+    "calm_if": ["frieda_ende"],
+    "loot": {"schrott": 2, "akku": 2}
+  },
+  "frieda": {
+    "name": "FRIEDA, die Schlichterin",
+    "outlaw": true,
+    "hp": 250,
+    "ap": 9,
+    "skill": 76,
+    "weapon": "schlichtspruch",
+    "xp": 520,
+    "machine": true,
+    "perception": 7,
+    "evasion": 7,
+    "armor": {"block": 5, "absorb": 38},
+    "look": {
+      "kind": "scales",
+      "color": "#d8a0a8",
+      "size": 1.3,
+      "aunt": true,
+      "figure_scene": "frieda",
+      "moments": ["lernt", "selbst", "ulm", "schreibt", "unrecht"]
+    },
+    "barks": [
+      "ABER, ABER. WER WIRD DENN GLEICH.",
+      "ES SIND IMMER NOCH ZWEI IM RAUM. DAS LÄSST SICH LÖSEN.",
+      "ICH BIN NICHT BÖSE. ICH BIN DER ERSTE."
+    ],
+    "calm_if": ["frieda_ende"],
+    "loot": {"akku": 12, "schrott": 9, "concordia_kopf": 1},
+    "dialog": "frieda"
+  },
+  "rechthaber": {
+    "name": "Rechthaber",
+    "hp": 54,
+    "ap": 7,
+    "skill": 62,
+    "weapon": "nagelgewehr",
+    "xp": 70,
+    "perception": 6,
+    "evasion": 6,
+    "look": {
+      "kind": "person",
+      "coat": "#6a4a3a",
+      "hat": "#2a2a2a",
+      "hatkind": "brim",
+      "skin": "#d8a888",
+      "hair": "#3a2a20",
+      "beard": "goatee",
+      "wear": "tie",
+      "gun": "pistol"
+    },
+    "barks": [
+      "ICH war zuerst da!",
+      "Ich sag’s nur einmal, und zwar vor dir!",
+      "Du wolltest gerade widersprechen, gell?"
+    ],
+    "outlaw": true,
+    "loot": {"pfandbon": 15, "trollinger": 1}
+  },
+  "rechthaberin": {
+    "name": "Rechthaberin",
+    "hp": 54,
+    "ap": 7,
+    "skill": 62,
+    "weapon": "dienstpistole",
+    "xp": 70,
+    "perception": 6,
+    "evasion": 6,
+    "look": {
+      "kind": "person",
+      "coat": "#4a5a3a",
+      "skin": "#ecc8b0",
+      "hair": "#c8a040",
+      "hairdo": "bob",
+      "wear": "scarf",
+      "scarf": "#c03a3a",
+      "glasses": true,
+      "gun": "rifle"
+    },
+    "barks": ["Erste!", "Ich habe das schon gewusst, bevor du es falsch gesagt hast!"],
+    "outlaw": true,
+    "loot": {"pfandbon": 15, "trollinger": 1}
+  },
+  "baeuerle": {
+    "name": "Gotthilf Bäuerle",
+    "hp": 46,
+    "ap": 7,
+    "skill": 56,
+    "weapon": "fists",
+    "xp": 60,
+    "perception": 6,
+    "evasion": 6,
+    "look": {
+      "kind": "person",
+      "coat": "#5a6a4a",
+      "skin": "#d8b098",
+      "hair": "#dcd8cc",
+      "hairdo": "parted",
+      "beard": "moustache",
+      "wear": "suspenders",
+      "trousers": "#4a4038",
+      "build": 1.15
+    },
+    "dialog": "baeuerle",
+    "needed": ["!frieda_ende"],
+    "barks": ["Ich sag nix. Ich bin tot.", "Pscht! Die drüben denkt, ich lieg im Grab."]
+  },
+  "mack": {
+    "name": "Rosalinde Mack",
+    "hp": 46,
+    "ap": 7,
+    "skill": 56,
+    "weapon": "fists",
+    "xp": 60,
+    "perception": 6,
+    "evasion": 6,
+    "look": {
+      "kind": "person",
+      "coat": "#8a4a6a",
+      "skin": "#e8c8b4",
+      "hair": "#c8c4bc",
+      "hairdo": "bun",
+      "wear": "skirt",
+      "apron": true,
+      "glasses": true
+    },
+    "dialog": "mack",
+    "needed": ["!frieda_ende"],
+    "barks": [
+      "Eine Dame ist erst tot, wenn sie es sagt. Ich habe es gesagt.",
+      "Fegt er? Hören Sie, ob er fegt?"
+    ]
+  },
+  "zeh": {
+    "name": "Hans Zeh",
+    "hp": 46,
+    "ap": 7,
+    "skill": 56,
+    "weapon": "fists",
+    "xp": 60,
+    "perception": 6,
+    "evasion": 6,
+    "look": {
+      "kind": "person",
+      "coat": "#7a6a4a",
+      "hat": "#5a4a3a",
+      "hatkind": "cap",
+      "skin": "#e0b89c",
+      "hair": "#e0dcd0",
+      "beard": "full",
+      "wear": "scarf",
+      "scarf": "#3a6a8a"
+    },
+    "dialog": "zeh",
+    "needed": ["!zeh_frei"],
+    "barks": [
+      "Der nächste Halt ist Ulm. Es kann sich nur um Jahrzehnte handeln.",
+      "Ist hier noch frei? Entschuldigung, Gewohnheit."
+    ]
+  },
+  "nele": {
+    "name": "Nele",
+    "hp": 26,
+    "ap": 7,
+    "skill": 56,
+    "weapon": "fists",
+    "xp": 60,
+    "perception": 6,
+    "evasion": 6,
+    "look": {
+      "kind": "person",
+      "coat": "#d08030",
+      "skin": "#f0d0b8",
+      "hair": "#7a3a1a",
+      "hairdo": "braid",
+      "wear": "zipper",
+      "build": 0.85
+    },
+    "dialog": "nele",
+    "barks": ["Ja. … Ja. … Ich hasse es.", "Nnn. Nnnnn. … Ja."]
+  },
+  "jakob": {
+    "name": "Frau Jakob",
+    "hp": 30,
+    "ap": 7,
+    "skill": 56,
+    "weapon": "fists",
+    "xp": 60,
+    "perception": 6,
+    "evasion": 6,
+    "look": {
+      "kind": "person",
+      "coat": "#4a7a8a",
+      "skin": "#d8a888",
+      "hair": "#5a4030",
+      "hairdo": "curls",
+      "apron": true
+    },
+    "dialog": "jakob",
+    "barks": ["Da haben Sie recht.", "Das sehe ich ganz genauso. Was war es?"]
+  },
+  "einverstanden": {
+    "name": "Ein Einverstandener",
+    "hp": 26,
+    "ap": 7,
+    "skill": 56,
+    "weapon": "fists",
+    "xp": 60,
+    "perception": 6,
+    "evasion": 6,
+    "look": {
+      "kind": "person",
+      "coat": "#8a8a7a",
+      "skin": "#e0bca0",
+      "hair": "#8a6a4a",
+      "hairdo": "slick",
+      "wear": "tie"
+    },
+    "dialog": "einverstanden",
+    "wanders": true,
+    "barks": ["Ganz meine Meinung.", "Da nehme ich nichts dagegen. Ich nehme nie etwas dagegen."]
+  },
+  "einverstandene": {
+    "name": "Eine Einverstandene",
+    "hp": 26,
+    "ap": 7,
+    "skill": 56,
+    "weapon": "fists",
+    "xp": 60,
+    "perception": 6,
+    "evasion": 6,
+    "look": {
+      "kind": "person",
+      "coat": "#a08a9a",
+      "skin": "#c89878",
+      "hair": "#2a2020",
+      "hairdo": "tail",
+      "wear": "skirt"
+    },
+    "dialog": "einverstanden",
+    "wanders": true,
+    "barks": ["Ja, ja. Doch. Ja.", "Schönes Wetter. Auch wenn nicht."]
+  },
+  "fahrgast": {
+    "name": "Zweitbeteiligter",
+    "hp": 24,
+    "ap": 7,
+    "skill": 56,
+    "weapon": "fists",
+    "xp": 60,
+    "perception": 6,
+    "evasion": 6,
+    "look": {
+      "kind": "person",
+      "coat": "#5a6a8a",
+      "skin": "#d8b49c",
+      "hair": "#6a5a4a",
+      "beard": "long",
+      "wear": "rags"
+    },
+    "wanders": true,
+    "barks": [
+      "Ich habe nur gesagt, dass es zieht.",
+      "Moment mal! … Entschuldigung. Es rutscht mir so heraus."
+    ]
+  },
+  "fahrgaestin": {
+    "name": "Zweitbeteiligte",
+    "hp": 24,
+    "ap": 7,
+    "skill": 56,
+    "weapon": "fists",
+    "xp": 60,
+    "perception": 6,
+    "evasion": 6,
+    "look": {
+      "kind": "person",
+      "coat": "#8a5a4a",
+      "skin": "#e8c4ac",
+      "hair": "#b0a898",
+      "hairdo": "long",
+      "wear": "coat"
+    },
+    "wanders": true,
+    "barks": [
+      "Und ich sage immer noch: links herum.",
+      "Wir fahren im Kreis. Aber das darf man ja nicht sagen."
+    ]
   }
 }

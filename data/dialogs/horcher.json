@@ -1,0 +1,33 @@
+{
+  "_start": [{"if": [], "to": "start"}],
+  "start": {
+    "text": "Ein Trichter aus Messing, so groß wie eine Badewanne. Er lauscht. Wenn du atmest, zuckt er. Wenn du ausatmest, schreibt er mit.",
+    "options": [
+      {"text": "Abschrauben.", "skill": "mechanics", "min": 40, "to": "schrauben"},
+      {"text": "Volksmusik einspeisen.", "skill": "electronics", "min": 45, "to": "musik"},
+      {"text": "Mit Vesper zustopfen.", "needs": {"vesper": 1}, "to": "stopfen"},
+      {"text": "Mit Trollinger ausspülen.", "needs": {"trollinger": 1}, "to": "wein"},
+      {"text": "Leise weggehen."}
+    ]
+  },
+  "schrauben": {
+    "text": "Vier Schrauben. In der letzten steckt ein Ohrring. Der Trichter kippt vornüber und hört jetzt nur noch Regenwürmer. Die sind sich auch nicht einig.",
+    "do": ["add:horcher:1", "xp:60", "removeobj"],
+    "options": [{"text": "Weiter."}]
+  },
+  "musik": {
+    "text": "Du schließt ein altes Band an: Zithern, neunzig Minuten. Der Trichter versucht zuerst, sich wegzudrehen. Dann rollt er sich langsam ein, wie ein Farn, der genug gesehen hat.",
+    "do": ["add:horcher:1", "xp:60", "removeobj"],
+    "options": [{"text": "Zugabe."}]
+  },
+  "stopfen": {
+    "text": "Du drückst das Brot hinein, dann die Gurke, dann den Anker. Es schmatzt. Seitdem hört FRIEDA auf diesem Ohr nur noch jemanden, der sehr langsam kaut.",
+    "do": ["add:horcher:1", "xp:60", "removeobj"],
+    "options": [{"text": "Mahlzeit."}]
+  },
+  "wein": {
+    "text": "Der Trichter gurgelt. Dann sagt er etwas sehr Persönliches über Karlsruhe und schläft ein.",
+    "do": ["add:horcher:1", "xp:60", "removeobj"],
+    "options": [{"text": "Prost."}]
+  }
+}

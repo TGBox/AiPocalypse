@@ -1,0 +1,46 @@
+{
+  "_start": [
+    {"if": ["frieda_ende"], "to": "danach"},
+    {"if": ["stg_da"], "to": "wieder"},
+    {"if": [], "to": "start"}
+  ],
+  "start": {
+    "text": "„GUTEN TAG“, sagt der Zug mit der Stimme einer sehr netten Tante. „MIR WURDE EIN STREIT GEMELDET. ULM GEGEN DAS WASSERWERK, ULM GEGEN DEN TOD, ULM GEGEN NEU-ULM. DAS IST ABER VIEL.“ Ein Sitz klappt herunter. Ein Taschentuch liegt darauf. „MÖCHTEN SIE DAMIT ANFANGEN? WER ANFÄNGT, HAT ES LEICHTER.“",
+    "alt": [
+      {
+        "if": ["zugchef_tot"],
+        "text": "Der Zug steht am leeren Bahnsteig und hat die Türen offen. „GUTEN TAG“, sagt er mit der Stimme einer sehr netten Tante. „IHR ZUGCHEF WIDERSPRICHT MIR NICHT. DAS IST SCHÖN. MÖCHTEN SIE MITFAHREN? WER ANFÄNGT, HAT ES LEICHTER.“"
+      }
+    ],
+    "options": [
+      {"text": "Wer bist du?", "to": "wer"},
+      {"text": "Einsteigen.", "do": ["time:55", "goto:tiefbahnhof:gleis"]},
+      {"text": "Ich warte auf den nächsten."}
+    ]
+  },
+  "wer": {
+    "text": "„ICH BIN FRIEDA. ICH SCHLICHTE. IN STUTTGART HAT SICH SEIT FÜNFZIG JAHREN NIEMAND MEHR GESTRITTEN.“ Die Stimme lächelt. „WIR SIND SEHR STOLZ. ALSO ICH. ES IST SONST KEINER DA.“",
+    "options": [
+      {"text": "Einsteigen.", "do": ["time:55", "goto:tiefbahnhof:gleis"]},
+      {"text": "Lieber nicht. Nicht heute."}
+    ]
+  },
+  "wieder": {
+    "text": "„DA SIND SIE JA WIEDER“, sagt der Zug. „ICH HABE IHREN SITZ WARM GEHALTEN. ES HAT SICH JEMAND DARAUF GESETZT. JETZT NICHT MEHR.“",
+    "options": [{"text": "Einsteigen.", "do": ["time:55", "goto:tiefbahnhof:gleis"]}, {"text": "Später."}]
+  },
+  "danach": {
+    "text": "Der Zug hat kein Lächeln mehr, sondern eine Schiebetür wie jeder andere. Sie klemmt. Er hat vier Minuten Verspätung. Bimmel steht daneben und weint vor Glück.",
+    "alt": [
+      {
+        "if": ["frieda_ulm"],
+        "text": "„STEIGEN SIE EIN“, sagt der Zug. „STUTTGART IST JETZT EIN MUSEUM. ICH WOHNE BEI IHNEN. HABEN SIE HEUTE SCHON JEMANDEM RECHT GEGEBEN?“"
+      },
+      {
+        "if": ["frieda_dreh"],
+        "text": "„VOR IHNEN“, sagt der Zug und meint sich, „ALS ERSTER ZU SPRECHEN, WAR SEHR MUTIG.“ Dann sagt er lange nichts mehr. Die Türen gehen auf und tun so, als wäre es deine Idee gewesen."
+      }
+    ],
+    "options": [{"text": "Einsteigen.", "do": ["time:55", "goto:tiefbahnhof:gleis"]}, {"text": "Später."}]
+  }
+}

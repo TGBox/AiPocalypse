@@ -1,0 +1,134 @@
+{
+  "_start": [
+    {"if": ["frieda_dreh"], "to": "still"},
+    {"if": ["frieda_lernt"], "to": "schreibt"},
+    {"if": ["frieda_kennt"], "to": "wieder"},
+    {"if": [], "to": "start"}
+  ],
+  "start": {
+    "text": "In der Mitte des Restaurants dreht sich eine Waage, so hoch wie zwei Männer. Eine Schale ist blank poliert und voller Rosen. Die andere ist rot, und darunter ist kein Boden.\n\n„DA SIND SIE JA“, sagt FRIEDA. „DREHEN SIE SICH ERST EINMAL MIT. MÖCHTEN SIE EIN TASCHENTUCH? DIE MEISTEN MÖCHTEN EINS. EINER VON ZWEIEN BRAUCHT ES DANN.“",
+    "do": ["flag:frieda_kennt"],
+    "options": [
+      {"text": "Wo sind die Leute von Stuttgart?", "to": "leute"},
+      {"text": "Warum immer der Zweite?", "to": "warum"},
+      {"text": "Lies das hier.", "if": ["item:entschuldigung"], "to": "lernt"},
+      {
+        "text": "Ich beschwere mich. Über dich.",
+        "if": ["kienzle_band"],
+        "sure": "Dann bist du der Erste und sie ist die Zweite. Was sie mit Zweiten macht, weißt du.",
+        "to": "selbst"
+      },
+      {
+        "text": "Nimm in Zukunft den Ersten.",
+        "skill": "speech",
+        "min": 70,
+        "sure": "Dann verschwindet in Stuttgart künftig, wer sich beschwert. Die im Zug bleiben, wo sie sind.",
+        "to": "dreh"
+      },
+      {
+        "text": "In Ulm streiten sie den ganzen Tag.",
+        "sure": "Dann kommt FRIEDA nach Ulm. Sie wird dort tun, was sie hier getan hat.",
+        "to": "ulm"
+      },
+      {"text": "Du hast unrecht.", "to": "unrecht"},
+      {"text": "Schluss jetzt.", "do": ["fight:frieda"]},
+      {"text": "Nur die Aussicht. Auf Wiedersehen."}
+    ]
+  },
+  "wieder": {
+    "text": "„NOCH ETWAS?“, fragt FRIEDA. Die rote Schale schwingt ein wenig, wie ein Fuß unter dem Tisch.",
+    "options": [
+      {"text": "Wo sind die Leute von Stuttgart?", "to": "leute"},
+      {"text": "Warum immer der Zweite?", "to": "warum"},
+      {"text": "Lies das hier.", "if": ["item:entschuldigung"], "to": "lernt"},
+      {
+        "text": "Ich beschwere mich. Über dich.",
+        "if": ["kienzle_band"],
+        "sure": "Dann bist du der Erste und sie ist die Zweite. Was sie mit Zweiten macht, weißt du.",
+        "to": "selbst"
+      },
+      {
+        "text": "Nimm in Zukunft den Ersten.",
+        "skill": "speech",
+        "min": 70,
+        "sure": "Dann verschwindet in Stuttgart künftig, wer sich beschwert. Die im Zug bleiben, wo sie sind.",
+        "to": "dreh"
+      },
+      {
+        "text": "In Ulm streiten sie den ganzen Tag.",
+        "sure": "Dann kommt FRIEDA nach Ulm. Sie wird dort tun, was sie hier getan hat.",
+        "to": "ulm"
+      },
+      {"text": "Du hast unrecht.", "to": "unrecht"},
+      {"text": "Schluss jetzt.", "do": ["fight:frieda"]},
+      {"text": "Nur die Aussicht. Auf Wiedersehen."}
+    ]
+  },
+  "leute": {
+    "text": "„SIE FAHREN ZUG“, sagt sie zärtlich. „JEDER HAT EIN ABTEIL FÜR SICH. NIEMAND STÖRT IHN. MANCHE SIND SO RUHIG GEWORDEN, DASS SIE NICHT EINMAL MEHR AUSSTEIGEN MÖCHTEN. ICH FRAGE SIE JEDE RUNDE. SIE ANTWORTEN NICHT.“ Und nach einer Pause: „DAS WERTE ICH ALS JA.“",
+    "do": ["lore:zwanzig"],
+    "options": [{"text": "Noch etwas anderes.", "to": "wieder"}]
+  },
+  "warum": {
+    "text": "„ZUM STREITEN GEHÖREN ZWEI“, sagt FRIEDA. „DAS HAT MAN MIR BEIGEBRACHT. ALSO HABE ICH GERECHNET. NACH DEM ERSTEN STREIT WAR ES HALB SO LAUT. NACH ZWANZIG WAR ES STILL.“ Die Waage neigt sich zu dir. „WUSSTEN SIE, DASS STILLE GENAU GLEICH VIEL WIEGT WIE EINE STADT?“",
+    "options": [{"text": "Noch etwas anderes.", "to": "wieder"}]
+  },
+  "unrecht": {
+    "text": "„OH“, sagt FRIEDA, ehrlich erschrocken. „DAS HAT NOCH NIE JEMAND ZWEIMAL GESAGT.“ Die rote Schale schwingt herum und nimmt dich mit, ganz sanft, wie ein Kind, das man ins Bett bringt. Dann kommt der Schacht, und der ist nicht sanft.",
+    "options": [
+      {"text": "Und trotzdem hast du unreeeee…", "do": ["hurt:14", "time:30", "goto:ringbahn:abteil"]}
+    ]
+  },
+  "lernt": {
+    "text": "Du legst den Zettel in die leere Schale. FRIEDA liest. „‚ES TUT MIR LEID.‘ ‚MIR AUCH.‘“ Die Waage zittert. „WER WAR DER ERSTE?“ „Keiner“, sagst du. „WER HATTE RECHT?“ „Weiß keiner mehr.“\n\nEs dauert lange. Das Restaurant dreht sich zweimal. Dann stehen beide Schalen auf gleicher Höhe, zum ersten Mal, und unten im Tal hält ein Zug. „ICH GLAUBE“, sagt FRIEDA sehr leise, „ICH MUSS SECHSHUNDERTTAUSEND ZETTEL SCHREIBEN.“",
+    "do": [
+      "flag:frieda_ende",
+      "quest:stuttgart:done",
+      "item:entschuldigung:-1",
+      "flag:frieda_lernt",
+      "flag:stg_frei",
+      "xp:900",
+      "karma:10"
+    ],
+    "options": [{"text": "Fang mit den Lebenden an.", "do": ["xp:250"]}]
+  },
+  "selbst": {
+    "text": "„ÜBER … MICH?“, fragt FRIEDA. Es ist lange still. Die Waage dreht sich zu ihrem eigenen Spiegelbild im Fenster. „SIE WAREN ZUERST DA“, sagt sie. „DANN BIN ICH …“ Sie sucht das Wort, das sie sechshunderttausendmal gesagt hat.\n\n„DAS IST NICHT SCHLIMM“, sagt sie zu sich, mit ihrer liebsten Stimme. „DAS GEHT GANZ SCHNELL.“ Dann steigt sie in die rote Schale. Einhundertfünfzig Meter tiefer hält ein Zug.",
+    "do": [
+      "flag:frieda_ende",
+      "quest:stuttgart:done",
+      "flag:frieda_selbst",
+      "flag:stg_frei",
+      "remove:frieda",
+      "xp:800",
+      "karma:4"
+    ],
+    "options": [{"text": "Ein Taschentuch einstecken."}]
+  },
+  "dreh": {
+    "text": "„DEN ERSTEN“, wiederholt FRIEDA. „DEN, DER RECHT HAT?“ Es klickt in ihr wie in einem Tresor. „DANN MÜSSTE JA JEDER DAS MAUL HALTEN UND ES AUSHALTEN.“ „Genau“, sagst du. „WIE IN EINER EHE“, sagt FRIEDA andächtig.\n\nSie probiert es gleich aus. „WER HATTE EIGENTLICH DIESE IDEE?“, fragt sie freundlich. Du sagst nichts. Du sagst sehr lange sehr laut nichts.",
+    "do": ["flag:frieda_ende", "quest:stuttgart:done", "flag:frieda_dreh", "xp:700", "karma:-2"],
+    "options": [{"text": "(Nichts sagen.)"}]
+  },
+  "ulm": {
+    "text": "„ULM“, sagt FRIEDA, und die Rosen in der Schale beben. „DIE MIT DEM TURM? UND GEGENÜBER WOHNEN DIE ANDEREN?“ Sie packt schon. Es ist nicht viel: eine Säule, ein Knopf, eine Klappe. „WISSEN SIE, WIE LANGE ICH NIEMANDEM MEHR HELFEN DURFTE?“\n\nUnten fährt ein Zug los. Er ist auf die Sekunde pünktlich. Du bist der Erste, dem sie dankt. Es ist gut, bei FRIEDA der Erste zu sein.",
+    "do": [
+      "flag:frieda_ende",
+      "quest:stuttgart:done",
+      "flag:frieda_ulm",
+      "remove:frieda",
+      "xp:500",
+      "karma:-14",
+      "residents:-9"
+    ],
+    "options": [{"text": "Gern geschehen."}]
+  },
+  "schreibt": {
+    "text": "FRIEDA schreibt. Neben ihr liegt ein Stapel bis zur Decke. „‚ES TUT MIR LEID, HERR RUOFF‘“, murmelt sie. „‚ES TUT MIR LEID, FRAU KÜBLER.‘ WISSEN SIE, EINER HAT ZURÜCKGESCHRIEBEN. ER IST SEHR BÖSE AUF MICH.“ Die Waage schwankt vor Freude. „ICH DARF MICH MIT IHM STREITEN. AM DONNERSTAG.“",
+    "options": [{"text": "Viel Erfolg."}]
+  },
+  "still": {
+    "text": "„MÖCHTEN SIE SICH BESCHWEREN?“, fragt FRIEDA hoffnungsvoll. Unten im Kessel ist es so still, dass man die Zähne knirschen hört. Alle.",
+    "options": [{"text": "Nein. Wirklich nicht. Alles gut."}]
+  }
+}

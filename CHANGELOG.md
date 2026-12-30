@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.282.0
+
+- 2026-12-30 (ef5360a): feat(stuttgart): add the train to a city that settles every argument
+
 ## SemVer v0.281.0
 
-- 2026-12-30 (f7bdaab): feat(ui): draw Stuttgart, its train, its horns and the tower
+- 2026-12-30 (33b92f0): feat(ui): draw Stuttgart, its train, its horns and the tower
 
 ## SemVer v0.280.0
 

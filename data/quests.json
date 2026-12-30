@@ -2169,5 +2169,104 @@
       }
     ],
     "outcomes": []
+  },
+  "stuttgart": {
+    "title": "Zum Streiten gehören zwei",
+    "notes": [
+      {
+        "text": "Aus Stuttgart kommt ein Zug, pünktlich und leer. Die Stadt soll ausgestorben sein, seit dort eine Maschine jeden Streit schlichtet. Lotte Zehs Mann ist vor fünfzig Jahren hingegangen."
+      },
+      {
+        "if": ["stg_da"],
+        "text": "FRIEDA schlichtet, indem sie den Zweiten abholt. Zwei Bewohner sollen bis zuletzt übrig gewesen sein, in Haus Nummer 7 am Schlossplatz."
+      },
+      {
+        "if": ["zeh_spur"],
+        "text": "Bäuerle und Mack stellen sich tot, damit keiner der Zweite ist. Hans Zeh weiß, wer das Kehrwochenschild umgehängt hat. Er fährt unter der Stadt im Kreis."
+      },
+      {
+        "if": ["item:kehrschild"],
+        "text": "Du hast das Schild. Fünfzig Jahre Streit, und schuld war ein Haken."
+      },
+      {
+        "if": ["stg_frieden"],
+        "text": "Die letzten zwei haben sich entschuldigt, gleichzeitig. Vielleicht versteht FRIEDA das Wort, wenn sie es liest."
+      },
+      {"if": ["frieda_ende"], "text": "FRIEDA hat ihren letzten Fall abgeschlossen."}
+    ],
+    "steps": [
+      {
+        "text": "Fahr am Bahnhof mit dem Zug nach Stuttgart. Er steht hinter Bimmels Zug.",
+        "done": "stg_da",
+        "at": {"map": "bahnhof", "object": "zug_stuttgart"}
+      },
+      {
+        "text": "Besuch den toten Gotthilf Bäuerle in Haus Nummer 7 am Schlossplatz.",
+        "done": "stg_baeuerle|frieda_ende",
+        "at": {"map": "schlossplatz", "unit": "baeuerle"}
+      },
+      {
+        "text": "Besuch gegenüber die tote Rosalinde Mack.",
+        "done": "stg_mack|frieda_ende",
+        "at": {"map": "schlossplatz", "unit": "mack"}
+      },
+      {
+        "text": "Such Hans Zeh in der Ringbahn. Sie hält an Gleis 8 im Tiefbahnhof, aber nur für Leute, die widersprechen.",
+        "done": "zeh_da|zeh_frei|frieda_ende",
+        "at": {"map": "ringbahn", "unit": "zeh"}
+      },
+      {
+        "text": "Lass dir von Hans Zeh das Kehrwochenschild geben.",
+        "done": "item:kehrschild|stg_frieden|zeh_frei|frieda_ende",
+        "at": {"map": "ringbahn", "unit": "zeh"}
+      },
+      {
+        "text": "Bring das Schild in Haus Nummer 7.",
+        "done": "stg_frieden|frieda_ende",
+        "at": {"map": "schlossplatz", "unit": "mack"},
+        "if": ["item:kehrschild"]
+      },
+      {
+        "text": "Fahr hinauf in den Fernsehturm und sprich mit FRIEDA. Auf der Bank unter dem Turm sitzt jemand, der sie gut kannte.",
+        "done": "frieda_ende",
+        "at": {"map": "turmkorb", "unit": "frieda"}
+      }
+    ],
+    "outcomes": [
+      {
+        "if": ["frieda_tot"],
+        "state": "done",
+        "text": "FRIEDA schweigt. In sechshunderttausend Abteilen geht das Licht an.",
+        "do": ["flag:frieda_ende", "flag:stg_frei", "xp:700"]
+      }
+    ]
+  },
+  "nein": {
+    "title": "Ein Nein für Nele",
+    "notes": [
+      {
+        "text": "In Stuttgart sagen alle Ja, weil drei Horchtrichter zuhören. Nele möchte einmal etwas anderes sagen."
+      },
+      {"if": ["num:horcher:3"], "text": "Die Trichter sind taub. Jetzt darf Nele üben."}
+    ],
+    "steps": [
+      {
+        "text": "Mach die drei Horchtrichter am Schlossplatz taub.",
+        "done": "num:horcher:3",
+        "at": {"map": "schlossplatz", "object": "horcher1"}
+      },
+      {
+        "text": "Hör dir an, was Nele zu sagen hat.",
+        "done": "nein_gelernt",
+        "at": {"map": "schlossplatz", "unit": "nele"}
+      }
+    ],
+    "outcomes": [
+      {
+        "if": ["nele_tot"],
+        "state": "failed",
+        "text": "Nele sagt gar nichts mehr. In Stuttgart nennt man das vorbildlich."
+      }
+    ]
   }
 }
