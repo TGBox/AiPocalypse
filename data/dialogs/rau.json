@@ -1,5 +1,9 @@
 {
   "_start": [
+    {
+      "if": ["quest:rosi:active", "rosi_kopfgeld", "!rosi_kopfgeld_da", "!rosi_tot", "!item:ohr"],
+      "to": "kopfgeld"
+    },
     {"if": ["rosi_belohnt"], "to": "danach"},
     {"if": ["quest:rosi:active", "item:ohr"], "to": "ohr"},
     {"if": ["quest:rosi:active", "rosi_tot"], "to": "tot"},
@@ -79,5 +83,10 @@
       {"text": "Geht es hier ins Fischerviertel?", "do": ["place:fischer"], "to": "weg"},
       {"text": "Bis bald."}
     ]
+  },
+  "kopfgeld": {
+    "text": "Rau zeichnet einen zweiten Umriss, diesmal vorsorglich. „Rosi hat gestern ihr eigenes Kopfgeld überboten. Das lasse ich mir nicht bieten.“ Sie schiebt dir zwanzig Bons hin. „Spesen. Für Munition oder Blumen, je nachdem, wie es läuft.“",
+    "do": ["flag:rosi_kopfgeld_da", "item:pfandbon:20"],
+    "options": [{"text": "Ich fange mit den Blumen an."}]
   }
 }

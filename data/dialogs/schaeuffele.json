@@ -65,7 +65,8 @@
     ],
     "options": [
       {"text": "Wie viele Vorgänger hatte ich?", "to": "drei"},
-      {"text": "Ich hole unseren Totenschein."}
+      {"text": "Ich hole unseren Totenschein."},
+      {"text": "Kann mir vorher jemand zeigen, wo bei der Pistole vorne ist?", "to": "vorne"}
     ]
   },
   "drei": {
@@ -329,5 +330,9 @@
   "brief2": {
     "text": "„Ich habe alle glauben lassen, ich sei gierig gewesen“, sagt sie. „Das war einfacher.“ Sie faltet den Brief sehr klein. „Er hat gefehlt, ja. Jeden Morgen um neun. Seitdem ist die Zahl am Aushang immer zu hoch. Damit nie wieder jemand Lose zieht.“\n\nSie steht auf und zieht den Mantel an. „Läuten Sie die Glocke. Diesmal wird nicht gelost. Diesmal denken wir vorher nach.“",
     "options": [{"text": "Ich läute."}]
+  },
+  "vorne": {
+    "text": "„Kerstin, am Tor. Ihre Vorgänger haben nicht gefragt.“ Sie streicht mit dem Lineal eine Zeile durch, nachdenklich. „Es war mir jedes Mal unangenehm, dass ich es wusste und nichts gesagt habe. Kaum länger als einen Vormittag, aber doch.“",
+    "options": [{"text": "Dann gehe ich erst zu Kerstin."}]
   }
 }

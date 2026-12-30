@@ -1,0 +1,119 @@
+{
+  "box": "Ein Zeitungskasten des Südwest-Kurier. Seit siebenundsiebzig Jahren war er leer, jetzt liegt wieder etwas darin. Adele Stetter druckt nachts, mit Ruß und viel Meinung. Auf dem Kasten sitzt eine Taube und bewacht die Kasse.",
+  "buy": "Eine Ausgabe kaufen",
+  "again": "Die Ausgabe von heute noch einmal lesen",
+  "go": "Weitergehen",
+  "fold": "Zusammenfalten. Sie wärmt noch.",
+  "city": "Seite 2: Stadt und Leute",
+  "dead": "Seite 8: Todesanzeigen",
+  "title": "SÜDWEST-KURIER, Tag %d. Gedruckt auf dem, was da war.",
+  "yesterday": "AUSSERDEM: %s. %s",
+  "calm": [
+    {
+      "headline": "Nichts passiert",
+      "text": "Die Redaktion bittet um Entschuldigung. Es wird nicht wieder vorkommen."
+    },
+    {
+      "headline": "Taube überfährt Mann",
+      "text": "Er saß. Sie saß danach auch. Beide wollen sich nicht äußern."
+    },
+    {
+      "headline": "Sonne aufgegangen",
+      "text": "Zeugen sprechen von Osten. Der Abholdienst prüft, ob sie das darf."
+    },
+    {
+      "headline": "Ältester Ulmer wird wieder älter",
+      "text": "Er wurde beim letzten Geburtstag begraben, weiß es aber nicht. Bitte nicht gratulieren."
+    },
+    {"headline": "Suppe des Tages: ja", "text": "Mehr war dem Wirt vom Schrägen Haus nicht zu entlocken."},
+    {
+      "headline": "Verlorenes Bein gefunden",
+      "text": "Es lief am Donauufer. Der Besitzer wird gebeten, schneller zu sein."
+    }
+  ],
+  "deeds": [
+    {
+      "if": ["finale"],
+      "text": "Bei SPATZ ist jemand gewesen. Die Uhren gehen, die Toten bleiben liegen. Unsere Leserbriefseite bricht zusammen."
+    },
+    {
+      "if": ["muensterbauer_tot|bauer_ruht"],
+      "text": "Der Münsterbauer hat Feierabend. Auf dem Platz liegen Quader, bitte nur kleine mitnehmen."
+    },
+    {
+      "if": ["frieda_ende"],
+      "text": "Aus Stuttgart hört man, dass jemand die Waage gerade gestellt hat. Stuttgart ist beleidigt."
+    },
+    {
+      "if": ["altheim_frei"],
+      "text": "In Altheim wird wieder um sechs gegessen. Neunzehn Räuber haben sich die Hände gewaschen."
+    },
+    {
+      "if": ["turm_fertig"],
+      "text": "Ulm hat wieder den höchsten Kirchturm. Barcelona schweigt, es liegt ja auch."
+    },
+    {
+      "if": ["quest:zug:done"],
+      "text": "Der Zug ist abgefahren! Unser Reporter stand davor. Wir suchen einen Reporter."
+    },
+    {
+      "if": ["donauwels_tot|wels_frieden"],
+      "text": "Die Donau ruft nicht mehr. Schorsch Lutz fällt trotzdem hinein, aus Gewohnheit."
+    },
+    {
+      "if": ["gespielt"],
+      "text": "Ein neuer Tod steht auf der Bühne. „Man möchte sofort mitgehen“, schreibt unser Kritiker, zuletzt."
+    },
+    {
+      "if": ["innung_erledigt"],
+      "text": "Der Metzgerturm ist leer. Die Wurst im Viertel schmeckt seither nach Wurst, viele sind enttäuscht."
+    },
+    {"if": ["rosi_tot"], "text": "Rabatt-Rosi wurde endgültig reduziert."},
+    {
+      "if": ["quest:kehrwoche:done"],
+      "text": "Der Münsterplatz ist gekehrt. Drei Angehörige suchen ihren Haufen."
+    },
+    {
+      "if": ["quest:hand:done"],
+      "text": "Erwin Kolb ist wieder vollständig. Er hat allen die Hand gegeben, nacheinander."
+    },
+    {
+      "if": ["flug_ok"],
+      "text": "Eine Berblingerin ist über die Donau geflogen! Unten stand die ganze Stadt mit einem Tuch und war fast traurig."
+    },
+    {
+      "if": ["item:antrag"],
+      "text": "Jemand hat im Rathaus einen Antrag bekommen und lebt. Die Schlange spricht von Vordrängeln."
+    },
+    {
+      "if": ["stollen_frei"],
+      "text": "Aus der Wilhelmsburg ist wieder jemand in die Stadt gekommen. Es ist der vierte Versuch. Wir haben Platz auf Seite acht freigehalten."
+    }
+  ],
+  "no_deeds": "Aus der Burg kommt niemand. Wahrscheinlich üben sie noch.",
+  "gossip": [
+    "Gesucht: rechter Schuh, Größe 43. Biete linken, mit Inhalt.",
+    "Wohnung frei. Vormieter auch.",
+    "Gebe Klavierunterricht. Bringen Sie ein Klavier mit und Hände.",
+    "Einsamer Mann, 41, alle Zähne, sucht Frau mit Kelleraufgang.",
+    "Wer hat am Dienstag meinen Vater gegrüßt? Bitte melden. Er war seit Montag tot.",
+    "Tausche Glasauge gegen Brille. Man sieht damit nichts, aber man wird gesehen.",
+    "Das Wetter: kommt vor.",
+    "Verkaufe Sarg, einmal benutzt, Vorbesitzer ausgezogen."
+  ],
+  "obituaries": [
+    "Horst Kübler, 58. Er wollte nur kurz nachsehen, was da tickt.",
+    "Renate Stahl, 71, friedlich im Bett. Das Bett fiel aus dem dritten Stock.",
+    "Familie Öxle, komplett. Der Pilz war doch keiner.",
+    "Walter Bitzer, 66. Letzte Worte: „Der tut nix.“",
+    "Gisela Ruoß, 49, Schwimmerin. Die Donau war stärker und hatte Zähne.",
+    "Dieter Hahn, 38, Dachdecker. Er war bis zum Schluss obenauf.",
+    "Ilse Munz, 80. Sie hat alle überlebt und wollte es dann auch mal wissen.",
+    "Heiner Vöhringer, 44. Er hat den Abholdienst gefragt, ob er mitfahren darf."
+  ],
+  "draft": [
+    "In Vorbereitung: {name}, Stufe {level}. Todesursache bitte bis Redaktionsschluss einreichen.",
+    "Vorabdruck: {name}. „Wir hätten es kommen sehen“, sagen alle, die nicht hingesehen haben.",
+    "Korrektur: {name} ist nicht tot, wie gestern gedruckt. Wir entschuldigen uns und lassen den Satz stehen."
+  ]
+}

@@ -1,5 +1,6 @@
 {
   "from": 8,
+  "season": {"from": 7, "most": 12, "life": 0.045, "skill": 0.8, "edge": 0.25, "xp": 0.04, "party": [0.4, 0.75, 1.0]},
   "kinds": {
     "alt": {
       "name": "%s, uralt",

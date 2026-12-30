@@ -1,5 +1,15 @@
 {
   "_start": [
+    {
+      "if": [
+        "quest:innung:active",
+        "innung_vorschuss",
+        "!innung_vorschuss_da",
+        "!innung_erledigt",
+        "!zoll_verraten"
+      ],
+      "to": "vorschuss"
+    },
     {"if": ["zoll_verraten", "!gruber_tot"], "to": "boese"},
     {"if": ["schachtel_siegel"], "to": "danach"},
     {"if": ["innung_erledigt"], "to": "erledigt"},
@@ -184,5 +194,10 @@
     "text": "„Egon! Schorsch! Die gute Decke! Nicht die mit den Flecken!“ Sie wirft dir eine Schwimmweste zu. Im Rücken ist ein Loch, vorne auch. „Das Boot liegt am Steg. Bezahlt wird hinterher. Falls es ein Hinterher gibt.“",
     "do": ["flag:zunft_fahrt", "xp:40"],
     "options": [{"text": "Bis hinterher."}]
+  },
+  "vorschuss": {
+    "text": "Schachtel nimmt diesmal beide Füße vom Tisch, erst den einen, dann den hölzernen. „Zwei Särge in einer Woche. In einem lag mein Onkel. In der Wurst liegt er jetzt auch.“ Sie zählt dir Bons hin. „Der Rest kommt, wenn der Turm leer ist. Hauptsache, bald.“",
+    "do": ["flag:innung_vorschuss_da", "item:pfandbon:15"],
+    "options": [{"text": "Mein Beileid. Zu welcher Sorte?"}, {"text": "Ich gehe sofort hin."}]
   }
 }

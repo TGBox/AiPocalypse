@@ -1,0 +1,73 @@
+{
+  "lessons": {
+    "gehen": {
+      "title": "Ein Fuß vor den anderen",
+      "text": "Ich habe damals nur einen dabeigehabt. Klick auf den Boden, und du gehst hin. Doppelklick, und du rennst. Klick auf Leute und Dinge, und du redest oder fasst hinein. Alt zeigt dir, was sich lohnt.",
+      "keys": ["Linksklick", "Doppelklick", "Alt"]
+    },
+    "missionen": {
+      "title": "Wo war ich stehen geblieben?",
+      "text": "Bei mir war es am Ende unklar. Oben links steht immer, was als Nächstes kommt, und der Pfeil zeigt hin. M zeigt alle Missionen und alle Wege zu SPATZ, T springt zur nächsten.",
+      "keys": ["M", "T"],
+      "if": ["auftrag"]
+    },
+    "kampf": {
+      "title": "Jetzt bloß nicht winken",
+      "text": "Ich habe gewinkt. Ihr seid jetzt abwechselnd dran, und alles kostet Aktionspunkte, die grünen Lämpchen unten. Klick auf den Gegner schießt, Klick auf den Boden läuft. Lampen aus? Dann beende den Zug.",
+      "keys": ["Linksklick", "Eingabe"]
+    },
+    "zielen": {
+      "title": "Es muss nicht immer der Bauch sein",
+      "text": "Mit V suchst du dir ein Körperteil aus. Kopf trifft man schwer, dafür redet danach keiner mehr dagegen. Beine machen langsam, Arme lassen Waffen fallen. Weichteile sind unfair. Mach es trotzdem.",
+      "keys": ["V"]
+    },
+    "laden": {
+      "title": "Klick. Klick. Oh.",
+      "text": "Das waren meine letzten Worte. Dein Magazin ist fast leer. L lädt nach und kostet Aktionspunkte, Q wechselt zur zweiten Waffe. Der Besen ist nie leer.",
+      "keys": ["L", "Q"]
+    },
+    "heilen": {
+      "title": "Das gehört eigentlich nach innen",
+      "text": "Bei mir kam es auch heraus, und ich dachte, es hört von selbst auf. Wundspray liegt im Rucksack. Im Kampf kostet es Aktionspunkte. Wer sich auf der Burg schlafen legt, bekommt es umsonst.",
+      "keys": ["I"]
+    },
+    "schloss": {
+      "title": "Mit Gefühl, nicht mit Gebiss",
+      "text": "Dietrich mit der Maus ausrichten, dann das Schloss drehen. Klemmt es, lass sofort los und such einen anderen Winkel. Wer weiterdreht, hat zwei halbe Dietriche. Die knacken auch nichts.",
+      "keys": ["Maus bewegen", "Drehen"],
+      "over": true
+    },
+    "eigentum": {
+      "title": "Die Letzten werden die Ersten sein",
+      "text": "Wer hinfällt, hat Taschen. Nimm alles mit, was du tragen kannst. Schrott, Bons und Zähne kauft Pfand-Paule. Dinge mit rotem Namen gehören noch jemandem, und der sieht vielleicht gerade her.",
+      "keys": ["Linksklick", "Rechtsklick"]
+    },
+    "schleichen": {
+      "title": "Zuerst hören, dann sterben",
+      "text": "Hier unten ist jemand, der dich nicht mag. Mit S schleichst du und kommst näher heran. Wer zuerst schießt, ist auch zuerst dran. Steht eine Wand im Weg, dreh die Kamera mit Y und X.",
+      "keys": ["S", "Y", "X"]
+    },
+    "stufe": {
+      "title": "Du bist gewachsen",
+      "text": "Ich bin nur geschrumpft. Mit C verteilst du deine Punkte. Lieber zwei Dinge gut können als acht Dinge fast. Ich konnte acht Dinge fast.",
+      "keys": ["C"],
+      "if": ["level:2"]
+    },
+    "nacht": {
+      "title": "Es wird dunkel. Das ist Absicht",
+      "text": "Nachts trifft man schlechter, außer neben Laternen. Die meisten Leute schlafen, und manches steht dafür auf. Im Notizbuch (R) kannst du rasten. Wer schläft, sollte vorher nachsehen, wer noch wach ist.",
+      "keys": ["R"],
+      "if": ["night"]
+    },
+    "begleiter": {
+      "title": "Endlich jemand, der vorgeht",
+      "text": "Rechtsklick auf deine Begleitung: verarzten oder sagen, ob sie rangehen soll. Wer deine Entscheidungen nicht erträgt, geht heim. Wer sie nicht überlebt, auch, nur waagerecht.",
+      "keys": ["Rechtsklick"]
+    },
+    "last": {
+      "title": "Du trägst zu viel mit dir herum",
+      "text": "Wer überladen ist, kann nicht rennen. Ich hatte drei Öfen dabei. Leg etwas in dein Bettfach, verkauf es oder gib es jemandem, der es länger trägt als du.",
+      "keys": ["I"]
+    }
+  }
+}

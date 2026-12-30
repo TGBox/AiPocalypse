@@ -22,6 +22,7 @@ var _panel: PanelContainer = UiKit.panel(UiKit.box(Color(0.04, 0.05, 0.03, 0.86)
 var _chapter: Label = UiKit.label("", 19, UiKit.GREEN)
 var _title: Label = UiKit.headline("", 23)
 var _step: Label = UiKit.wrapped("", 21, UiKit.PAPER)
+var _whereabouts: Label = UiKit.wrapped("", 18, UiKit.WATER)
 var _leads: Label = UiKit.wrapped("", 18, UiKit.GREEN)
 var _switch: Button = null
 var _news: PanelContainer = UiKit.panel(UiKit.box(Color(0.30, 0.20, 0.05, 0.94), UiKit.AMBER, 2, 8))
@@ -54,6 +55,7 @@ func _init(world_view: WorldView) -> void:
 	lines.add_child(_chapter)
 	lines.add_child(head)
 	lines.add_child(_step)
+	lines.add_child(_whereabouts)
 	lines.add_child(_leads)
 	_panel.tooltip_text = Language.t("Alle Missionen ansehen (M)")
 	_panel.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
@@ -73,6 +75,8 @@ func refresh(state: GameState) -> void:
 	_chapter.text = Language.t("Hauptmission, Kapitel %d von %d") % [chapter.get("number", 0), chapter.get("count", 0)]
 	_title.text = str(chapter.get("title", Content.quest(state.tracked).get("title", "")))
 	_step.text = str(step.get("text", state.quest_note(state.tracked)))
+	_whereabouts.text = QuestGuide.whereabouts(state, state.tracked)
+	_whereabouts.visible = _whereabouts.text != ""
 	_leads.text = _other_leads(state)
 	_leads.visible = _leads.text != ""
 	_switch.visible = state.active_quests().size() > 1

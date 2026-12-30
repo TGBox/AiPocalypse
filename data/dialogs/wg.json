@@ -1,5 +1,9 @@
 {
   "_start": [
+    {
+      "if": ["quest:wohnraum:active", "wohnraum_vier", "!wohnraum_vier_da", "!zl_frei", "!anlage_aus"],
+      "to": "neue"
+    },
     {"if": ["anlage_aus", "!wg_dank"], "to": "schrott"},
     {"if": ["wg_dank"], "to": "danach"},
     {"if": ["quest:wohnraum:active"], "to": "wieder"},
@@ -54,5 +58,10 @@
   "danach": {
     "text": "Auf dem Putzplan steht dreimal „Herr Vogt“. Er schläft.",
     "options": [{"text": "Schönen Tag euch dreien."}]
+  },
+  "neue": {
+    "text": "„Es sind Neue im Haus“, sagt Frau Kern. „Zwei Vertreter und ein Treppenhaus“, sagt Murat. Der dritte Kopf wacht kurz auf. „Haben die unterschrieben?“ Dann schläft er weiter.",
+    "do": ["flag:wohnraum_vier_da"],
+    "options": [{"text": "Ich schalte die Anlage ab, bevor noch einer klingelt."}]
   }
 }

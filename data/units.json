@@ -341,6 +341,32 @@
     ]
   },
   "wirt": {
+    "name": "Wirt Schräg",
+    "hp": 35,
+    "ap": 6,
+    "skill": 40,
+    "weapon": "fists",
+    "xp": 0,
+    "look": {
+      "kind": "person",
+      "coat": "#6d4a34",
+      "hat": "",
+      "skin": "#cf9a74",
+      "hair": "#241b14",
+      "beard": true,
+      "hairdo": "bald",
+      "wear": "suspenders",
+      "build": 1.25,
+      "apron": true
+    },
+    "dialog": "wirt",
+    "barks": [
+      "Das Haus ist gerade. Ulm ist schief.",
+      "Suppe rutscht nach links! Mitgehen! Die Augen nicht mitessen, die gehören zum Service!"
+    ],
+    "wares": "wirt"
+  },
+  "nestwirt": {
     "name": "%s, wieder unterwegs",
     "hp": 28,
     "ap": 7,
@@ -711,7 +737,8 @@
     "look": {"kind": "sparrow", "color": "#d9a52e"},
     "dialog": "spatz",
     "loot": {"sparrow": 1},
-    "barks": ["Tschilp. Verzeihung. Altlast."]
+    "barks": ["Tschilp. Verzeihung. Altlast."],
+    "learns": 1.8
   },
   "tourist": {
     "name": "Reisegruppen-Bot",
@@ -3276,7 +3303,7 @@
     "evasion": 12,
     "look": {"kind": "organ", "color": "#a83a3c", "sort": 0},
     "outlaw": true,
-    "nature": {"nests": "wirt"},
+    "nature": {"nests": "nestwirt"},
     "barks": ["*pocht hoffnungsvoll*", "*mustert deinen Brustkorb wie eine Zweizimmerwohnung*"],
     "calm_if": ["nachwuchs_frei"]
   },
@@ -3291,7 +3318,7 @@
     "evasion": 12,
     "look": {"kind": "organ", "color": "#c98a86", "sort": 1},
     "outlaw": true,
-    "nature": {"nests": "wirt"},
+    "nature": {"nests": "nestwirt"},
     "barks": ["*pfeift*", "*atmet dir nach*"],
     "calm_if": ["nachwuchs_frei"]
   },
@@ -3387,7 +3414,8 @@
     ],
     "calm_if": ["bauer_ruht"],
     "weak_if": ["bauer_locker"],
-    "dialog": "muensterbauer"
+    "dialog": "muensterbauer",
+    "learns": 1.0
   },
   "eingemauert": {
     "name": "Lehrling, halb verputzt",
@@ -3745,15 +3773,15 @@
   "frieda": {
     "name": "FRIEDA, die Schlichterin",
     "outlaw": true,
-    "hp": 250,
+    "hp": 185,
     "ap": 9,
-    "skill": 76,
+    "skill": 66,
     "weapon": "schlichtspruch",
     "xp": 520,
     "machine": true,
     "perception": 7,
     "evasion": 7,
-    "armor": {"block": 5, "absorb": 38},
+    "armor": {"block": 4, "absorb": 34},
     "look": {
       "kind": "scales",
       "color": "#d8a0a8",
@@ -4028,5 +4056,43 @@
       "Und ich sage immer noch: links herum.",
       "Wir fahren im Kreis. Aber das darf man ja nicht sagen."
     ]
+  },
+  "puppe_eins": {
+    "name": "Nummer eins, nachgebaut",
+    "hp": 16,
+    "ap": 0,
+    "skill": 0,
+    "weapon": "fists",
+    "xp": 5,
+    "machine": true,
+    "mute": true,
+    "outlaw": true,
+    "perception": 1,
+    "evasion": -25,
+    "look": {"kind": "dummy", "color": "#c8641e"},
+    "loot": {},
+    "barks": ["(raschelt vorwurfsvoll)"],
+    "nature": {"stuffed": true, "wakes": 0}
+  },
+  "puppe_zwei": {
+    "name": "Nummer zwei, nachgebaut",
+    "hp": 14,
+    "ap": 0,
+    "skill": 0,
+    "weapon": "fists",
+    "xp": 5,
+    "machine": true,
+    "mute": true,
+    "outlaw": true,
+    "perception": 1,
+    "evasion": -25,
+    "look": {"kind": "dummy", "color": "#7a6a30", "plated": true},
+    "loot": {},
+    "barks": ["(die Rübe nickt)"],
+    "nature": {
+      "stuffed": true,
+      "wakes": 0,
+      "soft": {"torso": 0.0, "arms": 0.0, "legs": 0.0, "groin": 0.0, "head": 2.0}
+    }
   }
 }

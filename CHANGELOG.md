@@ -1,8 +1,42 @@
 # Changelog
 
+## SemVer v0.290.0
+
+- 2026-12-30 (070a775): docs(readme): describe the practice yard, daily routines, the newspaper and the balance tool
+- 2026-12-30 (6aff762): test(balance): play all fights of the game with three heroes and print the results
+- 2026-12-30 (4cd9e3e): feat(balance): let enemies and SPATZ grow with the hero, soften FRIEDA and sell better gear in Stuttgart
+
+## SemVer v0.289.0
+
+- 2026-12-30 (cb56e51): test(meanwhile): cover the stories, their warnings and the newspaper
+- 2026-12-30 (52df52b): feat(world): print a daily newspaper with news, small ads and obituaries in advance
+
+## SemVer v0.288.0
+
+- 2026-12-30 (9fb2ae3): feat(quests): let missions and the city move on while the hero is elsewhere
+
+## SemVer v0.287.0
+
+- 2026-12-30 (80e6282): test(routine): check that everybody can get where the hour wants them
+- 2026-12-30 (37f93fa): feat(world): let people work, drink, pray and sleep at their own hours
+
+## SemVer v0.286.1
+
+- 2026-12-30 (80c1cda): fix(units): bring back the innkeeper, whose place a monster had taken
+
+## SemVer v0.286.0
+
+- 2026-12-30 (5dfafb1): test(lessons): cover the advice, the practice yard and the locked tunnel
+- 2026-12-30 (2b0e15a): feat(burg): add a practice yard and lock the tunnel until it is done or declined
+
+## SemVer v0.285.0
+
+- 2026-12-30 (efe4267): feat(ui): let a talking shoe explain the controls when they are needed
+
 ## SemVer v0.284.0
 
-- 2026-12-30 (996f917): docs: describe the fortress, Stuttgart, the notice board and descendants
+- 2026-12-30 (7169b88): Merge pull request #21 from TGBox/feature/stuttgart
+- 2026-12-30 (e6ab843): docs: describe the fortress, Stuttgart, the notice board and descendants
 - 2026-12-30 (2df9239): test(heritage): cover graves, heirlooms and inherited quirks
 - 2026-12-30 (2fd329c): feat(ui): start a new game as a descendant of an earlier hero
 

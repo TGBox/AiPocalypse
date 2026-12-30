@@ -365,7 +365,7 @@ func consume(id: String) -> String:
 
 ## Conditions are short texts such as "flag", "!flag", "item:id:2",
 ## "attribute:presence:7", "skill:office:50", "quest:id:done", "karma:20", "with:kerstin",
-## "known:document", "lore:8", "rep:zunft:15", "num:lachen:5", "bond:hilde:60", "chance:what:40". Several joined by "|" need only one of them to be true.
+## "known:document", "open:map:object", "dead:map:unit", "lore:8", "rep:zunft:15", "num:lachen:5", "bond:hilde:60", "chance:what:40". Several joined by "|" need only one of them to be true.
 func check(condition: String) -> bool:
 	if "|" in condition:
 		for part_condition: String in condition.split("|"):
@@ -414,6 +414,10 @@ func check(condition: String) -> bool:
 			return is_night()
 		"beds":
 			return Home.free_beds(self) > 0
+		"open":
+			return maps.has(part[1]) and part[2] in maps[part[1]]["open"]
+		"dead":
+			return maps.has(part[1]) and (maps[part[1]]["dead"] as Dictionary).has(part[2])
 	return flags.has(condition)
 
 
@@ -485,6 +489,9 @@ func apply(effect: String) -> String:
 			return Language.t("Das Wasser der Burg reicht %s Tage länger.") % part[1]
 		"quest":
 			return set_quest(part[1], part[2])
+		"track":
+			if quest_state(part[1]) == "active":
+				tracked = part[1]
 		"job":
 			match part[1]:
 				"take":
@@ -514,6 +521,9 @@ func apply(effect: String) -> String:
 		"call":
 			hero["name"] = part[1].format({"name": hero["name"]})
 			return Language.t("Man nennt dich jetzt %s.") % hero["name"]
+		"gone":
+			if not part[2] in map_state(part[1])["gone"]:
+				map_state(part[1])["gone"].append(part[2])
 		"residents":
 			residents = clampi(residents + int(part[1]), 0, RESIDENTS)
 		"skillup":

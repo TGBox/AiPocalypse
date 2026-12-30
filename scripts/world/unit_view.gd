@@ -22,7 +22,7 @@ const HEIGHTS: Dictionary = {
 	"sparrow": 78.0, "sweeper": 48.0, "walker": 46.0, "vacuum": 16.0, "pigeon": 22.0, "dog": 26.0, "boar": 32.0, "mower": 22.0,
 	"diver": 52.0, "nymph": 54.0, "mortar": 42.0, "android": 50.0, "webbi": 50.0, "penguin": 29.0, "croc": 20.0, "silverfish": 18.0,
 	"olm": 20.0, "brain": 42.0, "dough": 30.0,
-	"merged": 52.0, "catfish": 24.0, "organ": 16.0, "builder": 88.0, "scales": 58.0,
+	"merged": 52.0, "catfish": 24.0, "organ": 16.0, "builder": 88.0, "scales": 58.0, "dummy": 48.0,
 }
 
 var unit: Unit = null
@@ -106,7 +106,7 @@ func movement() -> String:
 		if torn or _is_machine():
 			return "part%d" % clampi(ceili(fallen * PART_FRAMES), 1, PART_FRAMES)
 		return "fall%d" % clampi(ceili(fallen * FALL_FRAMES), 1, FALL_FRAMES)
-	if unit.down:
+	if unit.down or unit.is_asleep:
 		return "down"
 	if strike > 0.0:
 		return "strike1" if strike > 0.45 else "strike2"
@@ -210,7 +210,7 @@ func _draw_all() -> void:
 	if unit.is_under and unit.alive():
 		_draw_lurker()
 		return
-	if fallen < 0.5 and not unit.down and what != "catfish":
+	if fallen < 0.5 and not unit.down and not unit.is_asleep and what != "catfish":
 		_draw_shadow(what)
 	_update_picture()
 	if fallen > 0.0 and what != "nymph":

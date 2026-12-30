@@ -53,7 +53,7 @@ func watchers() -> Array[Unit]:
 
 
 func _has_eyes(unit: Unit) -> bool:
-	return unit.alive() and unit.side == Unit.Team.NEUTRAL and not unit.is_mute
+	return unit.alive() and unit.side == Unit.Team.NEUTRAL and not unit.is_mute and not unit.is_asleep
 
 
 func _sight(unit: Unit) -> int:

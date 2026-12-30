@@ -1,0 +1,365 @@
+{
+  "people": {
+    "paule": {
+      "home": "platz",
+      "stops": [
+        {"from": 7},
+        {
+          "from": 20,
+          "map": "fischer",
+          "at": [13, 10],
+          "barks": [
+            "Auf dem Glas ist Pfand. Auf dem Wirt auch.",
+            "Ich trink nur aus, was andere stehen lassen. Oder wer."
+          ]
+        },
+        {"from": 23, "map": "platz", "at": [22, 20], "asleep": true}
+      ]
+    },
+    "zoran": {
+      "home": "platz",
+      "stops": [{"from": 6}, {"from": 22, "map": "platz", "at": [29, 13], "asleep": true}]
+    },
+    "adele": {
+      "home": "platz",
+      "stops": [
+        {"from": 6},
+        {
+          "from": 20,
+          "map": "fischer",
+          "at": [10, 7],
+          "barks": [
+            "Prost auf Seite acht. Die sind alle von mir.",
+            "Ich schreib schon mal deinen. Wie buchstabiert man „plötzlich“?"
+          ]
+        },
+        {"from": 23, "map": "platz", "at": [18, 23], "asleep": true}
+      ]
+    },
+    "frieder": {
+      "home": "platz",
+      "stops": [
+        {"from": 7},
+        {
+          "from": 20,
+          "map": "muenster",
+          "at": [14, 18],
+          "barks": [
+            "Hier drin mauert er nicht. Hier ist er schon fertig.",
+            "Ich schlafe neben der Säule. Nicht in der Säule. Das ist der Plan."
+          ]
+        },
+        {"from": 22, "map": "muenster", "at": [14, 18], "asleep": true}
+      ]
+    },
+    "gerda": {
+      "home": "platz",
+      "stops": [
+        {"from": 6},
+        {
+          "from": 19,
+          "map": "muenster",
+          "at": [14, 24],
+          "barks": [
+            "Herr, gib mir morgen Kundschaft mit Zähnen. Ich kaufe die an.",
+            "Ich bete für alle, die gestern probiert haben."
+          ]
+        },
+        {"from": 21, "map": "platz", "at": [31, 32], "asleep": true}
+      ]
+    },
+    "irmi": {
+      "home": "platz",
+      "stops": [{"from": 7}, {"from": 22, "map": "platz", "at": [37, 14], "asleep": true}]
+    },
+    "doktor": {
+      "home": "platz",
+      "stops": [
+        {"from": 8},
+        {
+          "from": 20,
+          "map": "fischer",
+          "at": [7, 11],
+          "barks": [
+            "Ich desinfiziere nur. Von innen. Prophylaktisch.",
+            "Der am Nebentisch hat noch vier Wochen. Zahlen kann er also."
+          ]
+        },
+        {"from": 23, "map": "platz", "at": [42, 37], "asleep": true}
+      ]
+    },
+    "rau": {
+      "home": "platz",
+      "stops": [
+        {"from": 7},
+        {
+          "from": 18,
+          "map": "platz",
+          "at": [31, 41],
+          "barks": [
+            "Abendstreife. Wer jetzt noch steht, ist verdächtig. Wer liegt, auch.",
+            "Weitergehen! Es gibt hier nichts zu sehen. Das ist ja das Schlimme."
+          ]
+        },
+        {"from": 21},
+        {"from": 2, "map": "platz", "at": [36, 49], "asleep": true}
+      ]
+    },
+    "zwerger": {
+      "home": "platz",
+      "stops": [
+        {"from": 8},
+        {
+          "from": 20,
+          "map": "fischer",
+          "at": [14, 13],
+          "barks": ["Ich esse auswärts nur Suppe. Ich weiß ja, wie das geht."]
+        },
+        {"from": 22, "map": "platz", "at": [58, 10], "asleep": true}
+      ]
+    },
+    "schachtel": {
+      "home": "fischer",
+      "stops": [
+        {"from": 7},
+        {
+          "from": 19,
+          "map": "fischer",
+          "at": [8, 13],
+          "barks": [
+            "Auf die Toten! Sie zahlen wenigstens pünktlich.",
+            "Der Tisch ist aus Sarg. Man merkt es am Trinkgeld."
+          ]
+        },
+        {"from": 22, "map": "fischer", "at": [26, 13], "asleep": true}
+      ]
+    },
+    "traudl": {
+      "home": "fischer",
+      "stops": [
+        {"from": 18},
+        {"from": 22, "map": "fischer", "at": [33, 8], "asleep": true},
+        {"from": 8},
+        {
+          "from": 13,
+          "map": "platz",
+          "at": [33, 20],
+          "barks": [
+            "Heinz mag den Platz. Hier hat er mich zum ersten Mal angelogen.",
+            "Einen halben Bon für die Wolle! Die ist doch noch warm!"
+          ]
+        }
+      ]
+    },
+    "marlene": {
+      "home": "fischer",
+      "stops": [
+        {"from": 8},
+        {
+          "from": 21,
+          "map": "fischer",
+          "at": [27, 30],
+          "barks": ["Papa wird abends gesprächig. Er schweigt dann lauter."]
+        },
+        {"from": 23, "map": "fischer", "at": [28, 23], "asleep": true}
+      ]
+    },
+    "wirt": {
+      "home": "fischer",
+      "stops": [{"from": 9}, {"from": 4, "map": "fischer", "at": [7, 7], "asleep": true}]
+    },
+    "kolja": {
+      "home": "fischer",
+      "stops": [{"from": 7}, {"from": 23, "map": "fischer", "at": [12, 10], "asleep": true}]
+    },
+    "anni": {
+      "home": "fischer",
+      "stops": [{"from": 8}, {"from": 22, "map": "fischer", "at": [9, 11], "asleep": true}]
+    },
+    "ohm": {
+      "home": "muenster",
+      "stops": [{"from": 6}, {"from": 23, "map": "muenster", "at": [14, 7], "asleep": true}]
+    },
+    "jordi": {
+      "home": "muenster",
+      "stops": [
+        {"from": 8},
+        {
+          "from": 20,
+          "map": "fischer",
+          "at": [9, 9],
+          "barks": ["In Barcelona trinkt man höher.", "Ich habe den Tresen gemessen. Auch schief."]
+        },
+        {"from": 23, "map": "muenster", "at": [23, 35], "asleep": true}
+      ]
+    },
+    "broesele": {
+      "home": "rathaus",
+      "stops": [{"from": 6}, {"from": 0, "map": "rathaus", "at": [10, 8], "asleep": true}]
+    },
+    "frau_lang": {
+      "home": "rathaus",
+      "stops": [{"from": 5}, {"from": 23, "map": "rathaus", "at": [13, 19], "asleep": true}]
+    },
+    "pfisterer": {
+      "home": "rathaus",
+      "stops": [{"from": 5}, {"from": 23, "map": "rathaus", "at": [8, 22], "asleep": true}]
+    },
+    "basti": {
+      "home": "bahnhof",
+      "stops": [{"from": 7}, {"from": 22, "map": "bahnhof", "at": [83, 15], "asleep": true}]
+    },
+    "theres": {
+      "home": "bahnhof",
+      "stops": [
+        {"from": 8},
+        {
+          "from": 20,
+          "map": "fischer",
+          "at": [11, 13],
+          "barks": ["Ich zieh euch im Kopf gerade alle um. Du bekommst einen Hut."]
+        },
+        {"from": 23, "map": "bahnhof", "at": [63, 15], "asleep": true}
+      ]
+    },
+    "gina": {
+      "home": "bahnhof",
+      "stops": [
+        {"from": 9},
+        {
+          "from": 20,
+          "map": "bahnhof",
+          "at": [13, 18],
+          "barks": ["Eis für die Wartenden! Es hält länger als ihr!"]
+        },
+        {"from": 23, "map": "bahnhof", "at": [77, 16], "asleep": true}
+      ]
+    },
+    "ott": {
+      "home": "bahnhof",
+      "stops": [{"from": 5}, {"from": 22, "map": "bahnhof", "at": [8, 14], "asleep": true}]
+    },
+    "lotte": {
+      "home": "bahnhof",
+      "stops": [{"from": 5}, {"from": 22, "map": "bahnhof", "at": [9, 22], "asleep": true}]
+    },
+    "kraemer": {
+      "home": "bahnhof",
+      "stops": [{"from": 5}, {"from": 22, "map": "bahnhof", "at": [12, 12], "asleep": true}]
+    },
+    "schaeuffele": {
+      "home": "burg",
+      "stops": [
+        {"from": 6},
+        {
+          "from": 19,
+          "map": "burg",
+          "at": [15, 19],
+          "barks": [
+            "Ich esse mit den Leuten. Dann wissen sie, dass ich auch nichts habe.",
+            "Zweihundert Teller. Nein. Lass mich noch mal zählen. Nein."
+          ]
+        },
+        {"from": 21},
+        {"from": 23, "map": "burg", "at": [5, 7], "asleep": true}
+      ]
+    },
+    "maier": {
+      "home": "burg",
+      "stops": [
+        {"from": 5},
+        {
+          "from": 12,
+          "map": "burg",
+          "at": [17, 19],
+          "barks": ["Zehn Minuten Mittag. Die Pumpe ist allein, und sie weiß es."]
+        },
+        {"from": 13},
+        {"from": 23, "map": "burg", "at": [6, 17], "asleep": true}
+      ]
+    },
+    "kurt": {
+      "home": "burg",
+      "stops": [
+        {"from": 6},
+        {
+          "from": 19,
+          "map": "burg",
+          "at": [19, 22],
+          "barks": ["Ich tausche einen linken gegen einen Witz. Barfuß lacht man anders."]
+        },
+        {"from": 22, "map": "burg", "at": [26, 4], "asleep": true}
+      ]
+    },
+    "vroni": {
+      "home": "burg",
+      "stops": [
+        {"from": 6},
+        {
+          "from": 11,
+          "map": "burg",
+          "at": [21, 13],
+          "barks": ["Der Brunnen gibt drei Eimer und ein Geräusch."]
+        },
+        {"from": 16},
+        {"from": 22, "map": "burg", "at": [28, 6], "asleep": true}
+      ]
+    },
+    "praktikum": {
+      "home": "burg",
+      "stops": [{"from": 7}, {"from": 22, "map": "burg", "at": [17, 14], "asleep": true}]
+    },
+    "gustl": {
+      "home": "burg",
+      "stops": [{"from": 6}, {"from": 22, "map": "burg", "at": [19, 20], "asleep": true}]
+    },
+    "hedwig": {
+      "home": "burg",
+      "stops": [{"from": 4}, {"from": 21, "map": "burg", "at": [13, 22], "asleep": true}]
+    },
+    "resi": {
+      "home": "neu_ulm",
+      "stops": [{"from": 10}, {"from": 0, "map": "neu_ulm", "at": [26, 18], "asleep": true}]
+    },
+    "hilde": {
+      "home": "neu_ulm",
+      "stops": [{"from": 7}, {"from": 22, "map": "neu_ulm", "at": [36, 12], "asleep": true}]
+    },
+    "walburga": {
+      "home": "wiblingen",
+      "stops": [{"from": 5}, {"from": 21, "map": "wiblingen", "at": [24, 8], "asleep": true}]
+    },
+    "hanna": {
+      "home": "blautal",
+      "stops": [{"from": 5}, {"from": 22, "map": "blautal", "at": [11, 31], "asleep": true}]
+    },
+    "kuratorin": {
+      "home": "brotmuseum",
+      "stops": [{"from": 7}, {"from": 23, "map": "brotmuseum", "at": [24, 9], "asleep": true}]
+    },
+    "intendantin": {
+      "home": "theater",
+      "stops": [{"from": 10}, {"from": 3, "map": "theater", "at": [20, 6], "asleep": true}]
+    },
+    "trainerin": {
+      "home": "stadion",
+      "stops": [{"from": 6}, {"from": 22, "map": "stadion", "at": [27, 34], "asleep": true}]
+    },
+    "toni": {
+      "home": "stadion",
+      "stops": [{"from": 9}, {"from": 1, "map": "stadion", "at": [36, 36], "asleep": true}]
+    }
+  },
+  "snores": [
+    "Chrrr… nein, ich lebe noch… chrrr…",
+    "Zzz… nicht den Zehenzettel… zzz…",
+    "Chrrr. Pause. Lange Pause. Chrrr.",
+    "Zzz… Mama, der Staubsauger… zzz…"
+  ],
+  "woken": [
+    "Wer? Was? Bin ich dran?",
+    "Ich bin wach. Ich bin wach! Ich war nie tot.",
+    "Bitte nicht rütteln. Beim letzten Mal ging etwas ab.",
+    "Ich hatte gerade so schön von Essen geträumt. Es kam zurück."
+  ]
+}

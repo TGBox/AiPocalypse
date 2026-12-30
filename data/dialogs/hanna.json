@@ -1,5 +1,15 @@
 {
   "_start": [
+    {
+      "if": [
+        "quest:eberhard:active",
+        "eberhard_teller",
+        "!eberhard_teller_da",
+        "!eberhard_heim",
+        "!eberhard_tot"
+      ],
+      "to": "teller"
+    },
     {"if": ["quest:eberhard:done"], "to": "danach"},
     {"if": ["eberhard_heim"], "to": "heim"},
     {"if": ["eberhard_tot"], "to": "witwe"},
@@ -63,5 +73,10 @@
       {"text": "Zeigen Sie mir, was Sie haben.", "do": ["trade:muehle"]},
       {"text": "Danke, ich muss weiter."}
     ]
+  },
+  "teller": {
+    "text": "Auf dem Tisch stehen zwei Teller. Einer hat Bissspuren am Rand. „Er kommt nachts bis zur Tür“, sagt Hanna leise. „Er hat gefragt, ob er die Schuhe ausziehen soll. Es sind vier.“",
+    "do": ["flag:eberhard_teller_da"],
+    "options": [{"text": "Dann sage ich ihm, dass gedeckt ist."}, {"text": "Schließ lieber ab."}]
   }
 }

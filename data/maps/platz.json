@@ -284,6 +284,14 @@
       "text": "„Streit? Drücken Sie. Sie kommen als Erster dran.“ Es hat sich schon eine Schlange gebildet. Sie wird hinten kürzer.",
       "dialog": "saeule_ulm",
       "if": ["frieda_ulm"]
+    },
+    {
+      "id": "zeitungskasten",
+      "at": [31, 24],
+      "prop": "mailbox",
+      "name": "Südwest-Kurier",
+      "text": "Ein Zeitungskasten. Die Schlagzeile ist frisch, die Taube nicht.",
+      "dialog": "kurier"
     }
   ],
   "units": [

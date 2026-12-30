@@ -55,7 +55,13 @@
     "text": "„Die da?“ Paule hebt eine Hand vom Tisch. Darunter liegt kein einziger Brief. „Die hat mir einer im Herbst gebracht. Er hat sie selbst abgemacht, beim Doktor drüben. Ob ich echten Kaffee dafür hätte, seine Frau werde siebzig.“ Er räuspert sich. „Ich hab ihm zwei Pfund gegeben. Und gesagt, ich hebe sie auf, falls er sie zurückwill.“",
     "options": [
       {"text": "Seine Frau hätte sie gern wieder.", "skill": "speech", "min": 35, "to": "hand_geschenkt"},
-      {"text": "Ich gebe dir fünfzehn Bons.", "price": 15, "to": "hand_geschenkt"},
+      {"text": "Ich gebe dir fünfzehn Bons.", "price": 15, "to": "hand_geschenkt", "if": ["!hand_schau"]},
+      {
+        "text": "Ich gebe dir dreißig Bons. Du hast ja jetzt Kundschaft.",
+        "if": ["hand_schau"],
+        "price": 30,
+        "to": "hand_geschenkt"
+      },
       {"text": "Er kann sie nicht mehr abholen. Er ist in der Suppe.", "to": "hand_suppe"},
       {"text": "Behalte sie noch."}
     ]

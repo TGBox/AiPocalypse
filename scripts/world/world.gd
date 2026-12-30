@@ -58,8 +58,10 @@ var tracker: QuestTracker = null
 var compass: Compass = Compass.new()
 ## The backpack next to the picture. Only visible on wide screens.
 var side_pack: SidePack = SidePack.new()
+var coach: Coach = Coach.new()
 
 var justice: Justice = Justice.new(self)
+var days: DayKeeper = DayKeeper.new(self)
 
 var _texts: Dictionary = Content.texts()
 var _dialog: Dictionary = {}
@@ -112,6 +114,7 @@ func _ready() -> void:
 	compass.home_requested.connect(_on_action.bind("center"))
 	combat_hud.add_sibling(level_notice)
 	combat_hud.add_sibling(chapter_card)
+	combat_hud.add_sibling(coach)
 	tracker = QuestTracker.new(view)
 	tracker.opened.connect(_on_action.bind("quests"))
 	tracker.switched.connect(_on_action.bind("track"))
@@ -148,7 +151,7 @@ func _describe_for_log() -> Dictionary:
 ## A wide window has room for the backpack on the right. Everything else stays left of it.
 func _arrange() -> void:
 	var side: float = WideLayout.side_width(size.x)
-	for part: Control in [view, bar, windows, dialog_panel, floats, combat_hud, level_notice, chapter_card, tracker, compass]:
+	for part: Control in [view, bar, windows, dialog_panel, floats, combat_hud, level_notice, chapter_card, tracker, compass, coach]:
 		part.offset_right = -side
 	side_pack.visible = side > 0.0
 	side_pack.position = Vector2(size.x - side, 0)
@@ -160,6 +163,7 @@ func begin(new_state: GameState) -> void:
 	state = new_state
 	side_pack.show_state(state)
 	enter_map(state.map_id, state.cell)
+	_teach("gehen")
 	say(Language.t("Alt zeigt alles, was sich anfassen lässt, und legt die Wände flach. Rechtsklick zeigt, wie. Rechts halten und ziehen verschiebt die Karte. F1 erklärt den Rest."), UiKit.AMBER)
 
 
@@ -191,6 +195,7 @@ func enter_map(map_id: String, cell: Vector2i) -> void:
 	for raw: Variant in map.def.get("units", []):
 		_spawn(raw as Dictionary)
 	_place_companions()
+	days.arrive()
 	view.show_map(map, units)
 	view.center_on(Vector2(cell), true)
 	view.reveal_around(hero)
@@ -206,12 +211,15 @@ func enter_map(map_id: String, cell: Vector2i) -> void:
 		_comment_on_place()
 	_greet_arrival()
 	justice.arrive()
+	if units.any(func(unit: Unit) -> bool: return unit.side == Unit.Team.HOSTILE and unit.max_ap > 0):
+		_teach("schleichen")
 
 
 ## A copy of the map without the things nobody knows about yet.
 func _plan_of(map_id: String) -> Dictionary:
 	var plan: Dictionary = Content.map(map_id).duplicate(true)
 	plan["objects"] = (plan.get("objects", []) as Array).filter(func(object: Dictionary) -> bool: return state.check_all(object.get("if", [])))
+	Routine.arrange(state, map_id, plan)
 	Jobs.furnish(state, map_id, plan)
 	Ancestry.furnish(state, map_id, plan)
 	return plan
@@ -282,7 +290,8 @@ func _spawn(spec: Dictionary) -> void:
 	var saved: Dictionary = state.map_state()
 	if not state.check_all(spec.get("if", [])):
 		return
-	if spec["id"] in saved["gone"] or state.companions.has(type) or state.flags.has(type + "_tot") and not (saved["dead"] as Dictionary).has(spec["id"]):
+	var memory: Dictionary = state.map_state(Routine.memory_of(type, map.id))
+	if spec["id"] in saved["gone"] or spec["id"] in memory["gone"] or state.companions.has(type) or state.flags.has(type + "_tot") and not (saved["dead"] as Dictionary).has(spec["id"]):
 		return
 	var unit: Unit = Unit.from_type(type)
 	unit.id = spec["id"]
@@ -292,7 +301,7 @@ func _spawn(spec: Dictionary) -> void:
 	unit.group = spec.get("group", type)
 	var calm: bool = _is_calm(spec) or _is_calm(Content.unit(type))
 	var angry: bool = unit.dialog == "" and state.hated_by(unit.faction)
-	if spec.get("side", "") == "hostile" and not calm or unit.group in saved["hostile"] or angry:
+	if spec.get("side", "") == "hostile" and not calm or unit.group in saved["hostile"] or unit.group in memory["hostile"] or angry:
 		unit.side = Unit.Team.HOSTILE
 	unit.is_spared = Fate.is_protected(state, type)
 	if spec.has("elite"):
@@ -301,6 +310,8 @@ func _spawn(spec: Dictionary) -> void:
 		Elite.meet(state, unit, "%s/%s" % [map.id, unit.id])
 	if spec.get("wanted", false):
 		Elite.grow(unit, state.level())
+	else:
+		Elite.season(state, unit)
 	Rules.toughen(unit, state.difficulty)
 	_soften(unit, spec)
 	if (saved["dead"] as Dictionary).has(unit.id) or spec.get("dead", false):
@@ -387,6 +398,11 @@ func find_unit(type: String) -> Unit:
 
 
 func leave_through(target: Dictionary) -> void:
+	if not state.check_all(target.get("if", [])):
+		say(target["barred"], UiKit.AMBER)
+		tracker.tell(target["barred"])
+		AudioManager.play("click")
+		return
 	_store_party()
 	if target.has("flag") and not state.flags.has(target["flag"]):
 		state.flags[target["flag"]] = true
@@ -518,6 +534,7 @@ func _place_strangers(types: Array, middle: Vector2i, friendly: bool) -> void:
 		unit.group = "hilfe" if friendly else "begegnung"
 		unit.side = Unit.Team.PARTY if friendly else Unit.Team.HOSTILE
 		unit.is_guest = friendly
+		Elite.season(state, unit)
 		Elite.meet(state, unit, "%d/%d" % [state.minutes, index])
 		Rules.toughen(unit, state.difficulty)
 		_soften(unit)
@@ -555,6 +572,10 @@ func settle_time() -> void:
 	reports.append_array(Succession.pass_days(state))
 	for news: Dictionary in reports:
 		say(news["text"], UiKit.RED if news["bad"] else UiKit.GREEN)
+	for story: Dictionary in Meanwhile.pass_days(state):
+		if story["known"]: # Only what the hero has already heard of gets around that quickly.
+			say(Language.t("Man erzählt sich: %s") % story["text"], UiKit.AMBER)
+			tracker.tell(Language.t("Man erzählt sich: %s") % story["headline"])
 	if not reports.is_empty() and battle == null and map.def.get("live", false):
 		_catch_up()
 	refresh()
@@ -590,6 +611,8 @@ func _refresh_all() -> void:
 		return
 	_tuck_in()
 	_follow_fate()
+	if mode in [Mode.EXPLORE, Mode.WALKING]:
+		days.follow()
 	var hero_turn: bool = battle != null and mode == Mode.COMBAT
 	if battle != null:
 		state.store_hero_unit(hero)
@@ -602,10 +625,33 @@ func _refresh_all() -> void:
 	level_notice.refresh(state, battle != null, mode in [Mode.WINDOW, Mode.CITY])
 	chapter_card.refresh(state, battle != null or mode in [Mode.WINDOW, Mode.CITY])
 	_refresh_tracker()
+	_offer_lessons()
 	for unit: Unit in units:
 		var unit_view: UnitView = view.view_of(unit)
 		if unit_view != null:
 			unit_view.selected = battle != null and not battle.finished() and battle.active() == unit
+
+
+func _teach(lesson: String) -> void:
+	coach.teach(state, lesson)
+
+
+## Out of a fight there is time for a lesson, one after the other. Nobody reads two at once.
+func _offer_lessons() -> void:
+	if battle != null:
+		if hero.uses_gun() and hero.loaded <= 1:
+			_teach("laden")
+		return
+	if mode in [Mode.WINDOW, Mode.CITY] or coach.is_talking():
+		return
+	if state.overloaded():
+		_teach("last")
+	elif hero.hp * 2 < hero.max_hp:
+		_teach("heilen")
+	else:
+		var waiting: Array[String] = Lessons.waiting(state)
+		if not waiting.is_empty():
+			_teach(waiting[0])
 
 
 ## Quests that have lost their point come to an end, and nobody is protected longer than needed.
@@ -689,6 +735,7 @@ func attack_label() -> String:
 
 
 func _process(delta: float) -> void:
+	coach.covered = mode == Mode.WINDOW or chapter_card.visible
 	side_pack.set_usable(mode in [Mode.EXPLORE, Mode.WALKING, Mode.COMBAT])
 	view.flat = WallSight.is_flat(Input.is_key_pressed(KEY_ALT) and mode != Mode.WINDOW)
 	if state == null or map == null or mode in [Mode.CITY, Mode.WINDOW]:
@@ -761,6 +808,8 @@ func hint_for(cell: Vector2i) -> String:
 			if reason != "":
 				return "%s, %s: %s" % [unit.name, condition, reason]
 			return "%s, %s: %d %%" % [unit.name, condition, battle.chance(hero, unit, "", burst)]
+		if unit.is_asleep:
+			return Language.t("%s schläft") % unit.name
 		return unit.name if unit.side != Unit.Team.HOSTILE else "%s, %s" % [unit.name, condition]
 	var bodies: Array[Unit] = bodies_at(cell)
 	if not bodies.is_empty():
@@ -816,12 +865,16 @@ func _keep_busy() -> void:
 		return
 	if _talk.is_empty() and _rng.randf() < 0.12:
 		_start_talk()
-	for unit: Unit in units:
+	for unit: Unit in units.duplicate():
 		if not unit.alive() or unit.is_hero:
 			continue
 		var distance: int = HexGrid.distance(unit.cell, hero.cell)
 		if unit.side == Unit.Team.HOSTILE:
 			_call_out(unit, distance)
+			continue
+		if unit.is_asleep:
+			if distance < EARSHOT and _rng.randf() < 0.05:
+				floats.add(unit, Routine.line("snores", _rng))
 			continue
 		if not unit.barks.is_empty() and distance < EARSHOT and _rng.randf() < 0.035 and not unit in _talk.values():
 			floats.add(unit, _remark(unit))
@@ -829,8 +882,7 @@ func _keep_busy() -> void:
 			if distance > 3:
 				_step_towards(unit, hero.cell)
 		elif unit.homeward:
-			_step_towards(unit, unit.home)
-			unit.homeward = HexGrid.distance(unit.cell, unit.home) > 1
+			days.walk_on(unit)
 		elif unit.wanders and _rng.randf() < 0.22:
 			var goal: Vector2i = unit.cell + HexGrid.DIRECTIONS[_rng.randi_range(0, 5)]
 			if HexGrid.distance(goal, unit.home) <= 4 and not map.blocked(goal) and not goal in occupied() and map.object_at(goal).is_empty():
@@ -850,7 +902,10 @@ func _remark(unit: Unit) -> String:
 	if not unit.is_machine and unit.side == Unit.Team.NEUTRAL and _rng.randf() < RUMOR_CHANCE:
 		var at_home: bool = map.id == GameState.START_MAP
 		var fitting: Array = (_texts["rumors"] as Array).filter(func(entry: Dictionary) -> bool: return entry.get("home", false) == at_home and state.check_all(entry["if"]))
-		if not fitting.is_empty():
+		var fresh: Array = Meanwhile.rumors(state)
+		if not fresh.is_empty() and not at_home and _rng.randf() < 0.5:
+			lines = fresh
+		elif not fitting.is_empty():
 			lines = fitting[_rng.randi_range(0, fitting.size() - 1)]["lines"]
 	return str(lines[_rng.randi_range(0, lines.size() - 1)])
 
@@ -870,7 +925,7 @@ func _start_talk() -> void:
 
 
 func _can_chat(unit: Unit) -> bool:
-	return unit != null and unit.alive() and unit.side != Unit.Team.HOSTILE and HexGrid.distance(unit.cell, hero.cell) < EARSHOT
+	return unit != null and unit.alive() and not unit.is_asleep and unit.side != Unit.Team.HOSTILE and HexGrid.distance(unit.cell, hero.cell) < EARSHOT
 
 
 func _continue_talk(delta: float) -> void:
@@ -1150,7 +1205,11 @@ func _meet(unit: Unit) -> void:
 		_attack_from_peace(unit)
 	elif unit.dialog != "" and not justice.refuses_to_chat(unit):
 		unit.face(hero.cell)
+		if unit.is_asleep:
+			days.wake(unit, _rng)
 		start_dialog(unit.dialog, unit.name, unit.look, {})
+	elif unit.is_asleep:
+		days.wake(unit, _rng)
 	elif unit.dialog == "" and not unit.barks.is_empty():
 		floats.add(unit, _remark(unit))
 
@@ -1318,6 +1377,7 @@ func _try_lock(object: Dictionary) -> bool:
 		return true
 	if justice.keeps_off(object):
 		return false
+	_teach("schloss")
 	if lock["skill"] == "locks":
 		_pick_lock(object)
 		return false
@@ -1386,7 +1446,7 @@ func _open_loot(object: Dictionary) -> void:
 
 ## Belongings of somebody, the same whether they are still alive or not.
 func store_of_body(unit: Unit) -> Dictionary:
-	var stores: Dictionary = state.map_state()["loot"]
+	var stores: Dictionary = state.map_state(Routine.memory_of(unit.type, map.id))["loot"]
 	var id: String = "unit_" + unit.id
 	if not stores.has(id):
 		stores[id] = Law.belongings(state, unit)
@@ -1413,6 +1473,7 @@ func _search_bodies(cell: Vector2i) -> void:
 	if piles.is_empty():
 		return
 	AudioManager.play("bag")
+	_teach("eigentum")
 	var window: ExchangeWindow = ExchangeWindow.new(" + ".join(piles.map(func(pile: Dictionary) -> String: return pile["name"])), state, piles[0]["items"], false, piles)
 	window.changed.connect(_state_changed)
 	open_window(window)
@@ -1461,11 +1522,12 @@ func _on_action(action: String) -> void:
 			file.changed.connect(_state_changed)
 			open_window(file)
 		"registry":
-			var may_rest: bool = battle == null and not units.any(func(unit: Unit) -> bool: return unit.alive() and unit.side == Unit.Team.HOSTILE)
+			var may_rest: bool = battle == null and not units.any(func(unit: Unit) -> bool: return unit.alive() and unit.side == Unit.Team.HOSTILE and unit.max_ap > 0)
 			var registry: RegistryWindow = RegistryWindow.new(state, may_rest)
 			registry.rest.connect(rest)
 			open_window(registry)
 		"quests":
+			state.flags["missionen_gesehen"] = true
 			var missions: QuestWindow = QuestWindow.new(state)
 			missions.tracked.connect(refresh)
 			open_window(missions)
@@ -1619,7 +1681,7 @@ func start_dialog(id: String, speaker: String, look: Dictionary, object: Diction
 	state.store_hero_unit(hero)
 	if id == Ancestry.GRAVE:
 		HeirScenes.ancestor = state.ancestor["look"]
-	_dialog = Jobs.board(state) if id == Jobs.DIALOG else Ancestry.grave(state) if id == Ancestry.GRAVE else Content.dialog(id)
+	_dialog = Jobs.board(state) if id == Jobs.DIALOG else Ancestry.grave(state) if id == Ancestry.GRAVE else Gazette.edition(state) if id == Gazette.DIALOG else Content.dialog(id)
 	PerfProbe.mark("Gespräch", speaker)
 	var interlude: Dictionary = Interlude.next(state, id)
 	state.learn("p_" + id)
@@ -1862,6 +1924,7 @@ func _join(id: String) -> void:
 		present = _make_companion(id)
 		units.append(present)
 		view.add_unit(present)
+	_teach("begleiter")
 	say(Language.t("%s begleitet dich jetzt.") % present.name, UiKit.AMBER)
 
 
@@ -1909,7 +1972,7 @@ func _appear(id: String) -> void:
 func _remove_units(type: String) -> void:
 	for unit: Unit in units.duplicate():
 		if unit.type == type and unit.alive():
-			state.map_state()["gone"].append(unit.id)
+			state.map_state(Routine.memory_of(type, map.id))["gone"].append(unit.id)
 			units.erase(unit)
 			view.remove_unit(unit)
 
@@ -1941,6 +2004,7 @@ func start_battle(group: String, first: Unit) -> void:
 	if not group in state.map_state()["hostile"]:
 		state.map_state()["hostile"].append(group)
 	_alarmed.clear()
+	days.wake_all()
 	battle = Battle.new(map, hero, fighting, watching)
 	battle.difficulty = state.difficulty
 	battle.fallen = units.filter(func(unit: Unit) -> bool: return not unit.alive())
@@ -1948,6 +2012,12 @@ func start_battle(group: String, first: Unit) -> void:
 	battle.start(first if first != null else hero)
 	PerfProbe.mark("Kampf", "beginnt, %d Gegner" % battle.enemies_of(hero).size())
 	armed = false
+	if not state.flags.has(Lessons.PREFIX + "kampf"):
+		coach.interrupt()
+	_teach("kampf")
+	if battle.enemies_of(hero).any(func(unit: Unit) -> bool: return Monster.softness(unit, "torso") <= 0.0):
+		coach.interrupt()
+		_teach("zielen")
 	AudioManager.play("alarm")
 	say(_texts["combat"]["start"], UiKit.RED)
 	if not state.flags.has("zielhilfe"):
@@ -2153,6 +2223,8 @@ func _next_turn() -> void:
 		_finish_battle()
 		return
 	justice.run_away()
+	if battle.round_number > 1 and not battle.enemies_of(hero).any(func(unit: Unit) -> bool: return unit.nature.get("stuffed", false)):
+		_teach("zielen")
 	mode = Mode.COMBAT
 	view.center_on(Vector2(hero.cell))
 	refresh()
@@ -2418,6 +2490,9 @@ func _kill(unit: Unit, killer: Unit, brutal: bool) -> void:
 		_leave_host(unit)
 		return
 	if unit.is_guest:
+		return
+	if unit.nature.get("stuffed", false): # Nobody has died, at least not today.
+		state.map_state()["dead"][unit.id] = [unit.cell.x, unit.cell.y]
 		return
 	if unit.side == Unit.Team.PARTY:
 		state.companions.erase(unit.id)

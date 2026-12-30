@@ -1,5 +1,17 @@
 {
   "_start": [
+    {
+      "if": [
+        "quest:altheim:active",
+        "altheim_burg",
+        "!altheim_burg_da",
+        "!altheim_frei",
+        "!altheim_leer",
+        "!altheim_dora",
+        "!altheim_schultes"
+      ],
+      "to": "kartoffeln"
+    },
     {"if": ["altheim_frei"], "to": "satt"},
     {"if": ["altheim_leer"], "to": "leer"},
     {"if": ["altheim_dora|altheim_schultes"], "to": "schade"},
@@ -79,5 +91,13 @@
   "schade": {
     "text": "„Jetzt hat nur noch einer daf Fagen“, sagt Hiltrud. „Und wieder ift ef nicht der mit den Kartoffeln.“ Sie schält weiter.",
     "options": [{"text": "Mahlzeit."}]
+  },
+  "kartoffeln": {
+    "text": "Der Topf hat jetzt eine Leiter. „Die Kinder haben Kartoffeln heimgebracht“, sagt Hiltrud. „Auf den Fäcken fteht ‚Wilhelmfburg‘. Fag niemandem waf.“ Sie schiebt dir einen Sack mit dem Fuß zurück. „Nimm. Ftehlen foll man nur von Fremden.“",
+    "do": ["flag:altheim_burg_da", "add:vorrat:3", "item:vesper:2"],
+    "options": [
+      {"text": "Hier sind deine Zähne.", "if": ["item:hiltruds_gebiss"], "to": "ruf"},
+      {"text": "Ich rede mit deinen Enkeln."}
+    ]
   }
 }

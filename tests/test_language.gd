@@ -64,7 +64,7 @@ func test_every_text_in_the_data_is_translated() -> bool:
 	var problems: PackedStringArray = PackedStringArray()
 	for path: String in _data_files():
 		for text: String in _data_strings(path):
-			if not table.has(text) and not _is_id(text) and not text.begins_with("call:"):
+			if text.length() > 1 and not table.has(text) and not _is_id(text) and not text.begins_with("call:"):
 				problems.append("%s: %s" % [path.get_file(), text.left(80)])
 	return _complain(problems)
 

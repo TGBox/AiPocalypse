@@ -85,6 +85,7 @@ Im Kampf hat jede Figur Aktionspunkte (AP) für Schritte, Angriffe und Gegenstä
 
 ### Was es sonst noch gibt
 
+- **Einstieg:** Auf der Wilhelmsburg wartet ein Übungshof. Der Tunnel in die Stadt öffnet sich, sobald du geübt oder abgelehnt hast. Danach erklärt Schuh Nummer drei jede Bedienung in dem Moment, in dem du sie brauchst (`data/lessons.json`).
 - **Eigene Figur:** Über 20 Merkmale vom Glasauge bis zum Nudelsieb, mit Vorschau. Acht Marotten mit Bild, jede hilft und schadet.
 - **Breite Bildschirme:** Auf Ultrawide-Monitoren (21:9 und breiter) wächst das Bild zur Seite, und der Rucksack bleibt rechts dauerhaft offen.
 - **Hauptmission:** Sechs Wege zu SPATZ, von der amtlichen Beschwerde bis zur Zustellung im Sarg. Welche Spur du verfolgst, wählst du im Missionsmenü (`M`). Manche Entscheidung verbaut einen Weg und öffnet einen anderen, und elf Enden warten.
@@ -92,6 +93,8 @@ Im Kampf hat jede Figur Aktionspunkte (AP) für Schritte, Angriffe und Gegenstä
 - **Umland:** Vom Stadtrand führt eine zweite Karte nach Neu-Ulm, ins Blautal, ins Donautal, zum Kloster Wiblingen, zum Sender Ermingen, zur Klinik am Eselsberg, in den Tiergarten, zur Universität, nach Altheim/Alb und zur Löwenmensch-Höhle. Unbekanntes Land ist schwarz, bis man dort war.
 - **Orte in der Stadt:** Museum Brot und Kunst, Theater Ulm und Donaustadion haben eigene Karten und Missionen. Darunter verbinden die Gänge der Bundesfestung acht Orte miteinander.
 - **Orte, die sich ändern:** Karten mit `"live": true` lassen Dinge und Leute sofort kommen und gehen, wenn sich ihre `if`-Bedingung ändert. `calm_if` an Einheiten beendet Feindschaft, `weak_if` schwächt sie.
+- **Tagesabläufe:** Die Leute arbeiten, trinken, beten und schlafen zu ihren eigenen Zeiten. Wo jemand gerade steckt, zeigt das Missionsmenü (`data/routines.json`).
+- **Es geht auch ohne dich weiter:** Liegen gelassene Missionen entwickeln sich, immer mit Vorwarnung (`data/meanwhile.json`). Was in der Stadt passiert, steht täglich in der Zeitung (`data/gazette.json`).
 - **Monster:** Zusammengelegte Haushalte, Donauwels, Nachwuchs, Gutgelaunte und nachts der Münsterbauer. Was sie im Kampf anders machen, steht unter `nature` in `data/units.json`, erklärt in `scripts/core/monster.gd`.
 - **Zuhause:** Die Wilhelmsburg lässt sich ausbauen, mit Krankenstube, Werkstatt, Garten und Bewohnern aus deinen Missionen. Danach kommen Beschlüsse und ein Winter.
 - **Nach SPATZ:** Wer weiterspielt, entscheidet, wem Ulm gehört. Inzwischen legt der Abholdienst das Wort „tot“ immer großzügiger aus.
@@ -102,7 +105,7 @@ Im Kampf hat jede Figur Aktionspunkte (AP) für Schritte, Angriffe und Gegenstä
 - **Begleitung:** Sechs Leute und Geräte gehen mit, haben eine Meinung zu deinen Taten und können sterben. Verarzten geht mit Rechtsklick.
 - **Folgen:** Fast jeder kann sterben, und Missionen, Gespräche und Enden richten sich danach. Wer etwas sieht, hilft, flieht oder erzählt es weiter. Nur wer für die Hauptmission noch gebraucht wird, ist geschützt.
 - **Schlösser und Taschen:** Türen, Schränke und Truhen sind abgeschlossen und gehören oft jemandem. Schlossknacken ist eine eigene Fertigkeit mit Minispiel, Taschendiebstahl gehört dazu.
-- **Schwierigkeit:** Drei Stufen, jederzeit im Menü umstellbar.
+- **Schwierigkeit:** Drei Stufen, jederzeit im Menü umstellbar. Ab Stufe 8 wachsen gewöhnliche Gegner mit, allein trifft man auf schwächere (`season` in `data/elites.json`).
 - **Tag, Nacht und Wetter:** Nachts und bei Nebel treffen ferne Schüsse schlechter, dafür sieht man dich später. Laternen helfen. Bei Gewitter sucht sich der Blitz Metall.
 
 Der `ScreenModeController` merkt sich beim Wechsel in den Vollbildmodus automatisch die vorherige Fenstergröße (Standard: `1280x720`) und Position und stellt diese beim Zurückwechseln sauber wieder her. Ist das Fenster breiter als 16:9, zeigt er mehr Bild statt schwarzer Balken. Auf Ultrawide-Monitoren startet das Fenster schon im Format des Bildschirms.
@@ -180,6 +183,14 @@ Neue Messpunkte: `PerfProbe.begin()` und `PerfProbe.end("name", started)` um die
 ```bash
 godot --headless --path . --script res://tests/run_tests.gd
 ```
+
+### Balance messen
+
+```bash
+godot --headless --path . -s tools/balance.gd -- runs=20 difficulty=normal
+```
+
+Spielt 25 Kämpfe vom Fluchtstollen bis FRIEDA mit Schütze, Schläger und Redner und zeigt Siege, übriges Leben, Runden und Pfandbons. `alone=1` spielt ohne Begleitung, `only=Redner` nur eine Figur.
 
 ---
 

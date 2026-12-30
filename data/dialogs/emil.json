@@ -1,5 +1,16 @@
 {
   "_start": [
+    {
+      "if": [
+        "quest:brot:active",
+        "brot_emil",
+        "!brot_emil_da",
+        "!brot_verteilt",
+        "!hermann_schlange",
+        "!hermann_frei"
+      ],
+      "to": "liegt"
+    },
     {"if": ["einzug_emil"], "to": "burg_da"},
     {"if": ["hermann_schlange"], "to": "satt"},
     {"if": ["brot_verteilt"], "to": "gips"},
@@ -92,5 +103,18 @@
   "burg_da": {
     "text": "„Hinten anstellen“, sagt Emil, ohne sich umzudrehen. Dann erkennt er dich. „Du auch“, sagt er. Hinter ihm stehen zweihundert Leute in einer Linie, so gerade, dass man etwas daran ausrichten könnte.",
     "options": [{"text": "Schön, dass du da bist."}]
+  },
+  "liegt": {
+    "text": "Emil liegt auf dem Pflaster, die Füße genau hinter der Linie. „Ich stehe noch an“, flüstert er. „Nur flacher.“ Der Zweite hat ihm eine Hand auf die Schulter gelegt. Es kann Trost sein oder Drängeln.",
+    "do": ["flag:brot_emil_da"],
+    "options": [
+      {
+        "text": "Hier, iss. Langsam.",
+        "if": ["item:vesper"],
+        "do": ["item:vesper:-1", "karma:3", "xp:40", "say:Emil isst im Liegen. Die ganze Schlange kaut mit."]
+      },
+      {"text": "Hier ist das Brot. Lasst es euch schmecken.", "if": ["item:brotlaib"], "to": "geben"},
+      {"text": "Halt durch."}
+    ]
   }
 }

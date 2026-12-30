@@ -1,5 +1,6 @@
 {
   "_start": [
+    {"if": ["quest:bauer:active", "frieder_zwei", "!frieder_zwei_da"], "to": "knie"},
     {"if": ["frieder_lebt"], "to": "lebt"},
     {"if": ["frieder_kennt"], "to": "wieder"},
     {"if": [], "to": "start"}
@@ -122,5 +123,13 @@
       "xp:150"
     ],
     "options": [{"text": "Auf dein Wohl, Frieder."}]
+  },
+  "knie": {
+    "text": "Frieders Hosenbeine sind bis zum Knie aus Beton. „Zwei Leute haben mich mit einem Löffel herausgekratzt. Er sagt, beim nächsten Mal nimmt er schnellen Mörtel.“ Zum ersten Mal sieht er nicht tot aus, sondern so, als würde er es lieber nicht. „Morgen, übermorgen. Spätestens dann stehe ich im Weg.“",
+    "do": ["flag:frieder_zwei_da"],
+    "options": [
+      {"text": "Schlaf im Münster. Ich kümmere mich um ihn."},
+      {"text": "Dich verbaut keiner mehr.", "if": ["muensterbauer_tot|bauer_ruht"], "to": "frei"}
+    ]
   }
 }
