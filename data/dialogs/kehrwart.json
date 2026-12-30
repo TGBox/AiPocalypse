@@ -1,5 +1,6 @@
 {
   "_start": [
+    {"if": ["quest:kehrwoche:active", "kehrwart_selbst", "!kehrwart_selbst_da"], "to": "selbst"},
     {"if": ["quest:kehrwoche:done"], "to": "fertig"},
     {"if": ["laub0", "laub1", "laub2", "laub3", "laub4"], "to": "sauber"},
     {"if": ["quest:kehrwoche:active"], "to": "warten"},
@@ -94,5 +95,10 @@
     "text": "Die Bürsten werden langsamer. „DANN BEWEISEN SIE ES. FÜNF HAUFEN. ODER SIE WERDEN DER SECHSTE.“",
     "do": ["quest:kehrwoche:active"],
     "options": [{"text": "Fünf Haufen. Verstanden."}]
+  },
+  "selbst": {
+    "text": "Aus dem Kehrwart schaut hinten ein Spazierstock. „EIN HAUFEN WURDE DURCH DIE VERWALTUNG BESEITIGT. DER HAUFEN HAT WIDERSPRUCH EINGELEGT. DER WIDERSPRUCH WURDE EBENFALLS BESEITIGT.“",
+    "do": ["flag:kehrwart_selbst_da"],
+    "options": [{"text": "Dann bleiben ja weniger für mich."}, {"text": "Lass bitte die Leute draußen."}]
   }
 }

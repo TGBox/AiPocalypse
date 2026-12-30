@@ -569,6 +569,10 @@ func settle_time() -> void:
 	reports.append_array(Succession.pass_days(state))
 	for news: Dictionary in reports:
 		say(news["text"], UiKit.RED if news["bad"] else UiKit.GREEN)
+	for story: Dictionary in Meanwhile.pass_days(state):
+		if story["known"]: # Only what the hero has already heard of gets around that quickly.
+			say(Language.t("Man erzählt sich: %s") % story["text"], UiKit.AMBER)
+			tracker.tell(Language.t("Man erzählt sich: %s") % story["headline"])
 	if not reports.is_empty() and battle == null and map.def.get("live", false):
 		_catch_up()
 	refresh()
@@ -895,7 +899,10 @@ func _remark(unit: Unit) -> String:
 	if not unit.is_machine and unit.side == Unit.Team.NEUTRAL and _rng.randf() < RUMOR_CHANCE:
 		var at_home: bool = map.id == GameState.START_MAP
 		var fitting: Array = (_texts["rumors"] as Array).filter(func(entry: Dictionary) -> bool: return entry.get("home", false) == at_home and state.check_all(entry["if"]))
-		if not fitting.is_empty():
+		var fresh: Array = Meanwhile.rumors(state)
+		if not fresh.is_empty() and not at_home and _rng.randf() < 0.5:
+			lines = fresh
+		elif not fitting.is_empty():
 			lines = fitting[_rng.randi_range(0, fitting.size() - 1)]["lines"]
 	return str(lines[_rng.randi_range(0, lines.size() - 1)])
 

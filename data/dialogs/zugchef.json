@@ -1,5 +1,6 @@
 {
   "_start": [
+    {"if": ["quest:zug:active", "zug_koffer", "!zug_koffer_da"], "to": "koffer"},
     {"if": ["quest:zug:done"], "to": "danach"},
     {"if": ["item:kelle"], "to": "kelle"},
     {"if": ["quest:zug:active"], "to": "warten"},
@@ -87,5 +88,13 @@
   "muenchen": {
     "text": "„In Kürze“, sagt Bimmel stolz. Es beruhigt ihn sehr, das sagen zu dürfen.",
     "options": [{"text": "Gute Reise."}]
+  },
+  "koffer": {
+    "text": "Bimmel zieht einen Koffer hinter sich her. „Fundsache. Der Herr hat seinen Anschluss schon.“ Er zeigt auf eine Bank. Der Herr sitzt sehr gerade. „Nach sieben Tagen gehört es dem Finder, und Sie sehen aus, als würden Sie Dinge finden.“",
+    "do": ["flag:zug_koffer_da", "item:wundspray:2", "item:pfandbon:12", "item:warnweste:1"],
+    "options": [
+      {"text": "Hier ist die Kelle.", "if": ["item:kelle"], "to": "kelle"},
+      {"text": "Ich nehme ihn. Gute Reise dem Herrn."}
+    ]
   }
 }

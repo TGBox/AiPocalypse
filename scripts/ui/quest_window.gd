@@ -125,6 +125,9 @@ func _show_mission(id: String) -> void:
 		_add_steps(id, Language.t("So ist es gelaufen"))
 		return
 	_detail.add_child(UiKit.wrapped(_note(id), 22))
+	var story: String = Meanwhile.latest_of(_state, id)
+	if story != "":
+		_detail.add_child(UiKit.wrapped(Language.t("Inzwischen: %s") % story, 21, UiKit.AMBER))
 	_add_leads(id)
 	var place: String = QuestGuide.place_of(_state, id)
 	if place != "":

@@ -1,5 +1,6 @@
 {
   "_start": [
+    {"if": ["quest:hand:active", "hand_kelle", "!hand_kelle_da"], "to": "kelle"},
     {"if": ["quest:hand:done"], "to": "danach"},
     {"if": ["item:erwins_hand"], "to": "hand"},
     {"if": ["quest:hand:active"], "to": "warten"},
@@ -55,5 +56,13 @@
   "danach": {
     "text": "Hedwig sitzt neben Erwin und hält Händchen. „Jetzt ist er komplett“, sagt sie. „Bis auf Mittwoch und Donnerstag.“",
     "options": [{"text": "Guten Appetit, Frau Kolb."}]
+  },
+  "kelle": {
+    "text": "Aus Erwins linkem Ärmel ragt eine Suppenkelle. „Nur bis Sie die richtige finden“, sagt Hedwig. Sie dreht an einer Schraube, und Erwin rührt einmal um. „So viel hat er in vierzig Jahren nicht im Haushalt gemacht.“",
+    "do": ["flag:hand_kelle_da"],
+    "options": [
+      {"text": "Ich habe die richtige dabei.", "if": ["item:erwins_hand"], "to": "hand"},
+      {"text": "Ich suche weiter. Er soll nicht überkochen."}
+    ]
   }
 }

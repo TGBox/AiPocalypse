@@ -176,7 +176,15 @@
     {"id": "frei2", "type": "mieter", "at": [12, 13], "facing": 3, "if": ["zl_frei"]},
     {"id": "frei3", "type": "mieterin", "at": [26, 29], "facing": 4, "if": ["zl_frei"]},
     {"id": "frei4", "type": "mieter", "at": [33, 20], "facing": 1, "if": ["zl_frei"]},
-    {"id": "frei5", "type": "mieterin", "at": [18, 27], "facing": 2, "if": ["zl_frei"]}
+    {"id": "frei5", "type": "mieterin", "at": [18, 27], "facing": 2, "if": ["zl_frei"]},
+    {
+      "id": "zl4",
+      "type": "zusammengelegt",
+      "at": [24, 20],
+      "group": "keller",
+      "side": "hostile",
+      "if": ["wohnraum_vier", "!zl_frei"]
+    }
   ],
   "rows": [
     "..............................................",

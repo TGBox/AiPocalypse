@@ -521,6 +521,9 @@ func apply(effect: String) -> String:
 		"call":
 			hero["name"] = part[1].format({"name": hero["name"]})
 			return Language.t("Man nennt dich jetzt %s.") % hero["name"]
+		"gone":
+			if not part[2] in map_state(part[1])["gone"]:
+				map_state(part[1])["gone"].append(part[2])
 		"residents":
 			residents = clampi(residents + int(part[1]), 0, RESIDENTS)
 		"skillup":

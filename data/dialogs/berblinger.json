@@ -1,5 +1,6 @@
 {
   "_start": [
+    {"if": ["quest:flug:active", "flug_gips", "!flug_gips_da", "!flug_ok", "!flug_nass"], "to": "gips"},
     {"if": ["flug_ok"], "to": "danach"},
     {"if": ["flug_nass"], "to": "nass"},
     {"if": ["item:regenschirme"], "to": "schirme"},
@@ -33,6 +34,7 @@
     "text": "„NEUNZEHN!“ Sie küsst jeden Schirm einzeln. Eine Stunde später hängt an der Bastei etwas, das wie eine sehr entschlossene Fledermaus aussieht. Unten öffnen die Fischer das Wettbuch und den Sarg. „Schau noch mal drüber, ja? Ich bin nicht objektiv, ich bin eine Berblinger.“",
     "do": ["item:regenschirme:-1"],
     "options": [
+      {"text": "Du weißt jetzt selbst, wo der Schwerpunkt liegt.", "if": ["flug_gips"], "to": "perfekt"},
       {"text": "Der Schwerpunkt liegt zu weit hinten.", "skill": "mechanics", "min": 50, "to": "perfekt"},
       {"text": "Warte bis zum Abend, dann trägt der Wind.", "skill": "survival", "min": 50, "to": "perfekt"},
       {"text": "Sieht super aus!", "to": "platsch"},
@@ -61,5 +63,13 @@
   "danach": {
     "text": "Alba hat Schlamm aus Bayern am Schuh und putzt ihn nicht ab. „Ich bin die erste Berblinger, die auf dem Friedhof nur zu Besuch ist“, sagt sie. „Es ist total ruhig. Ich weiß gar nicht, wohin mit mir.“",
     "options": [{"text": "Nach Wien?"}]
+  },
+  "gips": {
+    "text": "Alba sitzt auf der Mauer, das linke Bein in Gips. Jemand hat eine Landebahn daraufgemalt. „Elf Meter! Die Familie hat noch nie elf Meter! Gut, neun davon waren die Mauer.“ Sie klopft auf den Gips. „Seitdem weiß ich genau, wo der Schwerpunkt liegt. Er liegt da unten.“",
+    "do": ["flag:flug_gips_da"],
+    "options": [
+      {"text": "Ich habe die Schirme.", "if": ["item:regenschirme"], "to": "schirme"},
+      {"text": "Warte auf die Schirme. Bitte."}
+    ]
   }
 }

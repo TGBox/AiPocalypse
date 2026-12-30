@@ -1,4 +1,11 @@
 {
+  "_start": [
+    {
+      "if": ["quest:wels:active", "wels_boot", "!wels_boot_da", "!donauwels_tot", "!wels_frieden"],
+      "to": "boot"
+    },
+    {"if": [], "to": "start"}
+  ],
   "start": {
     "text": "Ein triefend nasser Mann hängt sich selbst über eine Leine. „Schorsch Lutz. Nein, ich bin nicht tot. Ja, sie haben mich wieder herausgefischt. Das dritte Mal diese Woche.“",
     "options": [
@@ -59,5 +66,10 @@
     "text": "„Er LEBT?“ Schorsch lässt die Leine los und fällt um. „Im Fisch? Mit Ofen?“ Er lacht, bis Wasser kommt. „Typisch. Zahlt keine Miete und hat Seeblick.“ Dann holt er zwei Flaschen Most, bindet einen Stein an die eine und wirft sie hinein. Nach einer Weile kommt sie leer zurück.",
     "do": ["flag:wels_erzaehlt", "quest:wels:done", "item:most:2", "item:pfandbon:60", "karma:3", "xp:160"],
     "options": [{"text": "Prost, Hubert."}]
+  },
+  "boot": {
+    "text": "Schorsch trägt eine geliehene Hose und hält sich an einem Pfosten fest. „Er hat zwei von der Zunft geholt. Samt Boot. Jetzt singen sie da unten.“ Er drückt dir etwas Schweres in die Hand. „Vom Silvester vor dem Ende. Ich hab’s für die Hochzeit aufgehoben. Mach ihm Bauchweh.“",
+    "do": ["flag:wels_boot_da", "item:boeller:1"],
+    "options": [{"text": "In ein Vesper gewickelt?"}, {"text": "Halt dich weiter fest."}]
   }
 }

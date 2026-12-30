@@ -1,0 +1,359 @@
+{
+  "hand": {
+    "from": ["quest:hand:active"],
+    "until": ["quest:hand:done", "quest:hand:failed", "item:erwins_hand"],
+    "stages": [
+      {
+        "flag": "hand_schau",
+        "after": 3,
+        "headline": "Hand sucht Anschluss",
+        "text": "Pfand-Paule stellt eine linke Hand mit Ehering aus. Eintritt ein Bon, Händeschütteln zwei. Seit dem Andrang verlangt er das Doppelte.",
+        "rumor": ["Ich hab der Hand die Hand gegeben. Kräftig. Kräftiger als mein Mann."]
+      },
+      {
+        "flag": "hand_kelle",
+        "after": 4,
+        "headline": "Witwe hilft sich selbst",
+        "text": "Hedwig Kolb auf der Burg hat ihrem Erwin übergangsweise eine Suppenkelle angeschraubt. Er sei jetzt geschickter als zu Lebzeiten."
+      }
+    ]
+  },
+  "flug": {
+    "from": ["quest:flug:active"],
+    "until": ["quest:flug:done", "quest:flug:failed", "flug_ok", "flug_nass", "berblinger_tot"],
+    "stages": [
+      {
+        "flag": "flug_matratze",
+        "after": 3,
+        "headline": "Matratze stürzt von Adlerbastei",
+        "text": "Alba Berblinger übt ohne Schirme. Zuerst flog eine Matratze. Sie hinterlässt zwei Kissen.",
+        "rumor": ["Heute Nacht hat’s Matratzen geregnet. Eine hat noch geschnarcht."]
+      },
+      {
+        "flag": "flug_gips",
+        "after": 4,
+        "headline": "Elf Meter weit, neun davon nach unten",
+        "text": "Alba Berblinger ist mit einem Leintuch gesprungen. Das Bein ist gebrochen, der Familienrekord auch."
+      }
+    ]
+  },
+  "eberhard": {
+    "from": ["quest:eberhard:active"],
+    "until": ["quest:eberhard:done", "quest:eberhard:failed", "eberhard_heim", "eberhard_tot"],
+    "stages": [
+      {
+        "flag": "eberhard_nebensatz",
+        "after": 3,
+        "headline": "Keiler lernt Nebensätze",
+        "text": "Bei Blaubeuren ruft das Tier nachts jetzt „Schatz, wenn du noch wach bist“. Zwei Jäger haben gekündigt.",
+        "rumor": ["Der Keiler hat gestern nach Senf gefragt. Höflich! Ich hab welchen hingestellt."]
+      },
+      {
+        "flag": "eberhard_teller",
+        "after": 4,
+        "headline": "Müllerin deckt für zwei",
+        "text": "Vor der Blaumühle steht abends ein zweiter Teller. Morgens ist er leer, und die Türklinke ist nass."
+      }
+    ]
+  },
+  "kehrwoche": {
+    "from": ["quest:kehrwoche:active"],
+    "until": ["quest:kehrwoche:done", "quest:kehrwoche:failed", "kehrwart_frei"],
+    "stages": [
+      {
+        "flag": "kehrwart_selbst",
+        "after": 3,
+        "headline": "Kehrwart greift ein",
+        "text": "Der Kehrwart 3000 hat einen Laubhaufen selbst entfernt, dazu eine Bank und einen Herrn, der darauf saß.",
+        "rumor": ["Stehen bleiben! Wer sich bewegt, ist Laub!"],
+        "do": ["flag:laub4", "gone:platz:laub4"]
+      },
+      {
+        "flag": "kehrwart_zwei",
+        "after": 4,
+        "headline": "Platz sauberer, Stimmung nicht",
+        "text": "Ein zweiter Haufen ist weg. Die Familie des Haufens bittet um Rückgabe, gern auch ungekehrt.",
+        "do": ["flag:laub1", "gone:platz:laub1"]
+      }
+    ]
+  },
+  "wels": {
+    "from": ["quest:wels:active"],
+    "until": ["quest:wels:done", "quest:wels:failed", "donauwels_tot", "wels_frieden"],
+    "stages": [
+      {
+        "flag": "wels_guertel",
+        "after": 3,
+        "headline": "Schorsch bis zum Gürtel weg",
+        "text": "Am Steg im Fischerviertel zog etwas an Schorsch Lutz. Die Zunft zog zurück. Unentschieden, Hose verloren."
+      },
+      {
+        "flag": "wels_boot",
+        "after": 4,
+        "headline": "Boot ruft um Hilfe, Boot fehlt",
+        "text": "Zwei Fischer sind samt Kahn verschwunden. Seither ruft es aus der Donau dreistimmig, und es klingt gar nicht schlecht.",
+        "rumor": ["Wer ans Wasser geht, singt bald mit."]
+      }
+    ]
+  },
+  "bauer": {
+    "from": ["quest:bauer:active"],
+    "until": ["quest:bauer:done", "quest:bauer:failed", "muensterbauer_tot", "bauer_ruht"],
+    "stages": [
+      {
+        "flag": "frieder_eins",
+        "after": 3,
+        "headline": "Verstorbener zum zweiten Mal vermessen",
+        "text": "Frieder Häge wurde nachts wieder ausgemessen. An seinem Mantel hängt jetzt ein Schild: „Nordseite, dritte Reihe, bitte nicht biegen.“"
+      },
+      {
+        "flag": "frieder_zwei",
+        "after": 3,
+        "headline": "Frieder bis zu den Knien fertig",
+        "text": "Zwei Passanten haben den eingemauerten Frieder Häge mit einem Löffel befreit. Der Münsterbauer hat Ersatzmörtel bestellt. Es eilt.",
+        "rumor": ["Der Frieder riecht nach Zement. Den holt er noch, wartet nur."]
+      },
+      {
+        "flag": "frieder_drei",
+        "after": 4,
+        "headline": "Münster wächst um einen Frieder",
+        "text": "Frieder Häge, der seit Dienstag tot war, ist es nun wirklich. Er trägt den dritten Pfeiler von links. Man sagt, er trägt ihn gut.",
+        "rumor": ["Dritter Pfeiler von links. Wenn man klopft, sagt er nichts. Früher hätte er was gesagt."],
+        "do": ["flag:frieder_tot"],
+        "if": ["!muensterbauer_tot", "!bauer_ruht"]
+      }
+    ]
+  },
+  "altheim": {
+    "from": ["quest:altheim:active"],
+    "until": [
+      "quest:altheim:done",
+      "quest:altheim:failed",
+      "altheim_frei",
+      "altheim_leer",
+      "altheim_dora",
+      "altheim_schultes"
+    ],
+    "stages": [
+      {
+        "flag": "altheim_ueberfall",
+        "after": 4,
+        "headline": "Räuber bringen Beute zurück",
+        "text": "Die Enkel von Altheim haben einen Gemüsehändler überfallen und nach zehn Minuten zurückgegeben. Er redet zu viel."
+      },
+      {
+        "flag": "altheim_burg",
+        "after": 4,
+        "headline": "Vorratskammer der Burg geplündert",
+        "text": "Maskierte haben die Wilhelmsburg überfallen und nur Kartoffeln mitgenommen. Am Tor lag ein Zettel: „Oma kocht wieder größer.“",
+        "rumor": ["Die haben mir die Kartoffel aus der Hand genommen. Und „bitte“ gesagt!"],
+        "do": ["add:vorrat:-5"]
+      }
+    ]
+  },
+  "innung": {
+    "from": ["quest:innung:active"],
+    "until": ["quest:innung:done", "quest:innung:failed", "innung_erledigt", "zoll_verraten"],
+    "stages": [
+      {
+        "flag": "innung_filiale",
+        "after": 3,
+        "headline": "Innung eröffnet Filiale auf dem Friedhof",
+        "text": "Kurze Wege, sagt Metzgermeister Bläse. Die Zunft hat Särge jetzt mit Vorhängeschlössern, innen."
+      },
+      {
+        "flag": "innung_vorschuss",
+        "after": 4,
+        "headline": "Zunft legt Geld auf den Tisch",
+        "text": "Schon wieder zwei Särge weg. Zunftmeisterin Schachtel zahlt im Voraus, solange sie noch jemanden hat, der es zählen kann."
+      }
+    ]
+  },
+  "brot": {
+    "from": ["quest:brot:active"],
+    "until": ["quest:brot:done", "quest:brot:failed", "brot_verteilt", "hermann_schlange", "hermann_frei"],
+    "stages": [
+      {
+        "flag": "brot_dreizehn",
+        "after": 3,
+        "headline": "Schlange vor dem Brotmuseum kürzer",
+        "text": "Es stehen nur noch dreizehn an. Alle sind einen Platz vorgerückt, die Stimmung ist so gut wie seit Jahren nicht."
+      },
+      {
+        "flag": "brot_emil",
+        "after": 4,
+        "headline": "Erster in der Schlange legt sich hin",
+        "text": "Emil liegt jetzt in der Schlange. Er hat seinen Platz trotzdem behalten, die anderen haben darüber abgestimmt."
+      }
+    ]
+  },
+  "wohnraum": {
+    "from": ["quest:wohnraum:active"],
+    "until": ["quest:wohnraum:done", "quest:wohnraum:failed", "zl_frei", "anlage_aus"],
+    "stages": [
+      {
+        "flag": "wohnraum_vier",
+        "after": 3,
+        "headline": "Weststadt meldet neue Mieter",
+        "text": "Die Anlage im Waschkeller hat zwei Vertreter mit dem Treppenhaus verwechselt. Es klingelt jetzt, wenn sie atmen.",
+        "rumor": ["Bei uns im Block sind drei eingezogen. In den Hausmeister."]
+      }
+    ]
+  },
+  "zug": {
+    "from": ["quest:zug:active"],
+    "until": ["quest:zug:done", "quest:zug:failed", "item:kelle"],
+    "stages": [
+      {
+        "flag": "zug_durchsage",
+        "after": 4,
+        "headline": "Regionalexpress weiter pünktlich verspätet",
+        "text": "Zugchef Bimmel bittet um Geduld. Ein Fahrgast hat die Geduld verloren und wurde danach auch nicht mehr gebraucht."
+      },
+      {
+        "flag": "zug_koffer",
+        "after": 4,
+        "headline": "Koffer ohne Herrchen",
+        "text": "An Gleis 1 steht ein herrenloser Koffer. Der Herr steht daneben, zählt aber nicht mehr."
+      }
+    ]
+  },
+  "theater": {
+    "from": ["quest:theater:active"],
+    "until": ["quest:theater:done", "quest:theater:failed", "gespielt"],
+    "stages": [
+      {
+        "flag": "theater_zwei",
+        "after": 2,
+        "headline": "Auch zweiter Tod gestorben",
+        "text": "Im Theater Ulm ist der Ersatz für den Tod mitten im ersten Satz umgefallen. Fünf Sterne vom Kritiker in Reihe drei.",
+        "rumor": ["Ich war im Theater. Der Tod ist gestorben. Ganz großes Kino."]
+      },
+      {
+        "flag": "theater_stuhl",
+        "after": 3,
+        "headline": "Stuhl spielt Tod, Publikum gespalten",
+        "text": "Intendantin Fall besetzt die Rolle mit einem Stuhl. Die Kritik: „Hölzern, aber er bleibt wenigstens stehen.“"
+      }
+    ]
+  },
+  "spiel": {
+    "from": ["quest:spiel:active"],
+    "until": ["quest:spiel:done", "quest:spiel:failed", "abgepfiffen", "stadion_weiter"],
+    "stages": [
+      {
+        "flag": "spiel_eigentor",
+        "after": 4,
+        "headline": "Tor nach siebenundsiebzig Jahren",
+        "text": "Im Donaustadion ist einem Verteidiger der Kopf ins eigene Netz gefallen. SCHIRI 2000 gibt Eckball.",
+        "rumor": ["Null zu eins! Durch Kopf!"]
+      }
+    ]
+  },
+  "rosi": {
+    "from": ["quest:rosi:active"],
+    "until": ["quest:rosi:done", "quest:rosi:failed", "rosi_tot", "item:ohr"],
+    "stages": [
+      {
+        "flag": "rosi_rabatt",
+        "after": 3,
+        "headline": "Fünfzig Prozent auf alles mit Puls",
+        "text": "Rabatt-Rosi eröffnet die Sommerschlusswochen. Wer nichts kauft, kommt in die Auslage."
+      },
+      {
+        "flag": "rosi_kopfgeld",
+        "after": 4,
+        "headline": "Kopfgeld steigt, Kopf auch",
+        "text": "Hauptwachtmeisterin Rau legt auf Rabatt-Rosi zwanzig Bons drauf. Rosi fühlt sich geschmeichelt und bietet fünfundzwanzig."
+      }
+    ]
+  },
+  "turm": {
+    "from": ["quest:turm:active"],
+    "until": ["quest:turm:done", "quest:turm:failed", "turm_fertig"],
+    "stages": [
+      {
+        "flag": "turm_messung",
+        "after": 4,
+        "headline": "Barcelona führt weiter",
+        "text": "Delegat Jordi misst jetzt viermal täglich. Beim vierten Mal weint die Turmmeisterin schon vorher."
+      }
+    ]
+  },
+  "zoll": {
+    "from": ["quest:zoll:active"],
+    "until": ["quest:zoll:done", "quest:zoll:failed"],
+    "stages": [
+      {
+        "flag": "zoll_atem",
+        "after": 4,
+        "headline": "Neu-Ulm verzollt letzten Atemzug",
+        "text": "Zollhauptmann Gruber verlangt jetzt Gebühren ab Röcheln. Die Zunft lässt ihre Toten vorher husten."
+      }
+    ]
+  },
+  "wahl": {
+    "from": ["day:3"],
+    "until": ["spatz_tot"],
+    "stages": [
+      {
+        "flag": "wahl_eins",
+        "after": 0,
+        "headline": "Einstein-Automat kandidiert",
+        "text": "Der Einstein-Automat auf dem Münsterplatz will Oberbürgermeister werden. Sein Programm hat acht Kilobyte und kostet einen Bon."
+      },
+      {
+        "flag": "wahl_zwei",
+        "after": 4,
+        "headline": "Erste Hochrechnung: Relativ",
+        "text": "Der Einstein-Automat führt mit vier Stimmen. Drei davon sind seine eigenen, die vierte sagt „Bernd“.",
+        "rumor": ["Ich hab den Automaten gewählt. Er hat mir einen Kaugummi versprochen."]
+      },
+      {
+        "flag": "wahl_drei",
+        "after": 5,
+        "headline": "Neuer Oberbürgermeister tritt zurück",
+        "text": "Nach zwei Stunden im Amt fehlte dem Einstein-Automaten Kleingeld. Es war die beste Regierung seit 2071.",
+        "rumor": ["Zwei Stunden! Und in der Zeit ist keiner gestorben, der nicht wollte."]
+      }
+    ]
+  },
+  "wurst": {
+    "from": ["day:4"],
+    "until": [],
+    "stages": [
+      {
+        "flag": "wurst_eins",
+        "after": 1,
+        "headline": "Marktfrau klagt gegen Metzgerei",
+        "text": "Gerda Nusser hält das Wort „Hausschlachtung“ für irreführend. Frau Zwerger sagt, es sei genau so gemeint."
+      },
+      {
+        "flag": "wurst_zwei",
+        "after": 4,
+        "headline": "Gericht probiert Beweismittel",
+        "text": "Im Wurststreit hat Hauptwachtmeisterin Rau als Richterin alle Beweise gegessen. Das Verfahren ruht, sie auch.",
+        "rumor": ["Freispruch mangels Wurst. So was gibt’s nur in Ulm."]
+      }
+    ]
+  },
+  "liebe": {
+    "from": ["day:6"],
+    "until": ["kolja_tot", "anni_tot"],
+    "stages": [
+      {
+        "flag": "liebe_eins",
+        "after": 0,
+        "headline": "Verlobung im Wirtshaus Schräg",
+        "text": "Kolja Renz hat Tante Anni einen Antrag gemacht. Er lag dabei. Sie hat nicht nein gesagt, sie hat gekaut."
+      },
+      {
+        "flag": "liebe_zwei",
+        "after": 5,
+        "headline": "Hochzeit fällt um",
+        "text": "Weil das Haus schief steht, ist die Torte in die Donau gerutscht. Etwas hat „Danke“ gerufen.",
+        "rumor": ["Schöne Hochzeit. Drei sind gestorben, aber keiner von meiner Seite."]
+      }
+    ]
+  }
+}

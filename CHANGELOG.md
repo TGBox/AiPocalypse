@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.288.0
+
+- 2026-12-30 (7deb810): feat(quests): let missions and the city move on while the hero is elsewhere
+
 ## SemVer v0.287.0
 
-- 2026-12-30 (79f2c2d): test(routine): check that everybody can get where the hour wants them
+- 2026-12-30 (80e6282): test(routine): check that everybody can get where the hour wants them
 - 2026-12-30 (37f93fa): feat(world): let people work, drink, pray and sleep at their own hours
 
 ## SemVer v0.286.1

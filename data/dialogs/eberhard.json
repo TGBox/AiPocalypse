@@ -16,6 +16,11 @@
   "hanna": {
     "text": "Die kleinen Augen werden feucht, oder es ist Schlamm. „Hanna. Grunz. Sag ihr, der Teig ist gut. Ich trau mich nicht heim. Ich hab gegessen, was ich war.“",
     "options": [
+      {
+        "text": "Sie deckt jeden Abend für dich. Du darfst bis in die Küche.",
+        "if": ["eberhard_teller"],
+        "to": "heim"
+      },
       {"text": "Sie hat dir ein Brot ans Fenster gestellt.", "skill": "speech", "min": 40, "to": "heim"},
       {
         "text": "Hier riecht es nach daheim. Komm mit.",

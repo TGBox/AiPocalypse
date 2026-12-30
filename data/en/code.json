@@ -953,5 +953,7 @@
   "Nachrufe im Voraus": "Obituaries in advance",
   "%s schläft": "%s is asleep",
   "%s ist um diese Zeit hier: %s. Wieder am gewohnten Platz ab %d Uhr.": "At this hour %s is here: %s. Back in the usual spot from %d:00.",
-  "%s schläft um diese Zeit. Man darf wecken, es wirkt nur ungefragt.": "%s is asleep at this hour. You may wake people, it just feels uninvited."
+  "%s schläft um diese Zeit. Man darf wecken, es wirkt nur ungefragt.": "%s is asleep at this hour. You may wake people, it just feels uninvited.",
+  "Inzwischen: %s": "Meanwhile: %s",
+  "Man erzählt sich: %s": "People are saying: %s"
 }

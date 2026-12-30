@@ -1,5 +1,6 @@
 {
   "_start": [
+    {"if": ["quest:theater:active", "theater_stuhl", "!theater_stuhl_da", "!gespielt"], "to": "stuhl"},
     {"if": ["gespielt"], "to": "danach"},
     {"if": ["quest:theater:active"], "to": "warten"},
     {"if": [], "to": "start"}
@@ -40,5 +41,10 @@
   "danach": {
     "text": "„Mein Tod!“, ruft Leonore Fall und küsst dich auf beide Wangen. „Reihe vier ist geschlossen aufgestanden. Der Boden hat nachgegeben, aber trotzdem. Kommen Sie wieder, wenn Sie etwas Neues angestellt haben.“",
     "options": [{"text": "Bis zum nächsten Ende."}]
+  },
+  "stuhl": {
+    "text": "Auf dem Kreuz steht ein Stuhl mit Kapuze. „Er hat Präsenz“, sagt die Intendantin. „Aber gestern hat sich jemand auf ihn gesetzt, mitten im dritten Akt, und jetzt glaubt keiner mehr an das Jenseits.“ Sie drückt dir Geld in die Hand. „Gage im Voraus. Retten Sie die Kunst.“",
+    "do": ["flag:theater_stuhl_da", "item:pfandbon:20"],
+    "options": [{"text": "Ich übernehme. Der Stuhl darf sich setzen."}]
   }
 }
