@@ -19,6 +19,12 @@ const KEYS: Array[Array] = [
 	["Fenster", [
 		["{key:inventory}, {key:character}, {key:registry}", "Rucksack, Werte, Notizbuch"], ["{key:quests}", "alle Missionen, Fortschritt und Auswahl"], ["{key:track}", "nächste Mission verfolgen"], ["1 bis 9", "im Gespräch antworten"], ["{key:quicksave}, {key:quickload}", "schnell speichern, schnell laden"], ["{key:feedback}", "Feedback: Spielstand, Bild und Notiz in einer Datei"], ["{key:fullscreen}", "Vollbild"], ["{key:log}", "Leistung protokollieren, noch einmal zum Beenden"], ["Esc", "schließen, Menü"],
 	]],
+	["Controller", [
+		["Linker Stick", "Mauszeiger"], ["Rechter Stick", "Karte schieben, in Fenstern blättern"], ["A", "Linksklick, zweimal schnell zum Rennen"], ["X", "Rechtsklick"], ["B", "in Fenstern zurück, sonst Kamera zurück zu dir"], ["Y", "Rucksack"],
+		["Steuerkreuz in Fenstern", "springt von Knopf zu Knopf, auch zwischen Antworten"], ["Steuerkreuz unterwegs", "hoch Werte, links Missionen, rechts Notizbuch, runter schleichen"], ["Steuerkreuz im Kampf", "hoch Körperteil anvisieren, links Waffe tauschen, rechts nächster Gegner, runter nachladen"],
+		["LB, RB", "Kamera drehen"], ["LT halten", "alles benennen und Wände flach legen"], ["RT", "rennen (halten), im Kampf Zug beenden"], ["Sticks drücken", "links zielen, rechts Wände flach oder nicht"], ["Start, Select", "Menü, diese Hilfe"],
+		["PlayStation", "A ist das Kreuz, B der Kreis, X das Viereck, Y das Dreieck"],
+	]],
 ]
 
 

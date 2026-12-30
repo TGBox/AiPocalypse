@@ -15,6 +15,7 @@ var _sizes: Dictionary = {}
 func _init() -> void:
 	super(Language.t("Bedienung"), Vector2(1080, 660))
 	content.add_child(_size_row())
+	content.add_child(_pad_row())
 	var columns: HBoxContainer = UiKit.row(24)
 	var monitor: VBoxContainer = add_monitor(content)
 	monitor.add_child(columns)
@@ -44,6 +45,23 @@ func _size_row() -> Control:
 		line.add_child(button)
 	line.add_child(UiKit.wrapped(Language.t("So groß sind Gespräche, Hinweise und Meldungen."), 21, UiKit.PAPER))
 	_light_size()
+	return line
+
+
+func _pad_row() -> Control:
+	var line: HBoxContainer = UiKit.row(10)
+	line.add_child(UiKit.label(Language.t("Controller, Zeiger"), 22, UiKit.PAPER))
+	var slider: HSlider = HSlider.new()
+	slider.custom_minimum_size = Vector2(170, 30)
+	slider.min_value = 0.4
+	slider.max_value = 2.0
+	slider.step = 0.1
+	slider.value = Gamepad.speed
+	slider.focus_mode = Control.FOCUS_NONE
+	slider.value_changed.connect(func(value: float) -> void: Gamepad.speed = value)
+	slider.drag_ended.connect(func(_changed: bool) -> void: Gamepad.save_choice())
+	line.add_child(slider)
+	line.add_child(UiKit.wrapped(Language.t("So schnell läuft er. Welcher Knopf was macht, steht in der Steuerung ganz unten."), 21, UiKit.PAPER))
 	return line
 
 

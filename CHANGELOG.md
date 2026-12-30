@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.296.0
+
+- 2026-12-31 (d6dbc62): feat(input): play with a controller
+
 ## SemVer v0.295.0
 
-- 2026-12-31 (5a046ca): feat(ui): offer three sizes of letters
+- 2026-12-31 (3f33a52): feat(ui): offer three sizes of letters
 
 ## SemVer v0.294.0
 

@@ -137,6 +137,7 @@ func _ready() -> void:
 
 
 func _exit_tree() -> void:
+	Gamepad.place = Gamepad.Place.WINDOW
 	if PerfProbe.source.get_object() == self:
 		PerfProbe.source = Callable()
 
@@ -750,6 +751,7 @@ func attack_label() -> String:
 
 
 func _process(delta: float) -> void:
+	Gamepad.place = Gamepad.Place.WINDOW if mode in [Mode.CITY, Mode.WINDOW] else Gamepad.Place.COMBAT if battle != null else Gamepad.Place.EXPLORE
 	coach.covered = mode == Mode.WINDOW or chapter_card.visible
 	side_pack.set_usable(mode in [Mode.EXPLORE, Mode.WALKING, Mode.COMBAT])
 	view.flat = WallSight.is_flat(KeyMap.held("reveal") and mode != Mode.WINDOW)
@@ -772,7 +774,7 @@ func _process(delta: float) -> void:
 
 
 func _scroll(delta: float) -> void:
-	var direction: Vector2 = KeyMap.direction()
+	var direction: Vector2 = KeyMap.direction() + Gamepad.push
 	var mouse: Vector2 = get_viewport().get_mouse_position()
 	if DisplayServer.window_is_focused() and Rect2(Vector2.ZERO, size).has_point(mouse):
 		if mouse.x < EDGE:
