@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.275.0
+
+- 2026-12-30 (0d6576b): feat(ulm): draw the oath, the ballot urns and the depot
+
 ## SemVer v0.274.0
 
-- 2026-12-30 (defc403): feat(ulm): let the collection service stretch the word dead
+- 2026-12-30 (557e0d0): feat(ulm): let the collection service stretch the word dead
 
 ## SemVer v0.273.0
 

@@ -85,7 +85,7 @@ static func _rubble_with_patient(p: ScenePainter) -> void:
 		s.rod(-60, -46, 6, -112, 2, 3.0, WOOD.darkened(0.1), Finish.WOOD))
 	p.bones("flat", DEAD_MAN, -8, -44, 2.2, 0.0)
 	p.sheet(52, -58, 34, 18, 0.12)
-	p.words(Language.t("Bitte nüchtern bleiben"), 52, -58, 5, INK, 34, false)
+	p.words(Language.t("Bitte nüchtern bleiben"), 52, -58, 4, INK, 36, false)
 	p.piece("kelle", func(s: StageModel) -> void:
 		s.rod(0, 0, 14, -6, 0, 1.8, WOOD.lightened(0.2), Finish.WOOD)
 		s.slab(-10, 4, 0, Vector3(10, 1, 7), STEEL.lightened(0.2), Finish.METAL, 0.4, Vector3(0, 0, 0.4)), -58, -8, Vector3(24, 14, 10), 1.2)
@@ -292,10 +292,10 @@ static func _beds(p: ScenePainter, grown: bool) -> void:
 					s.ball(x, y - 5, z, Vector3(5.4, 5, 5), Color(0.66, 0.28, 0.40) if row == 0 else Color(0.82, 0.68, 0.52), Finish.SKIN)
 					for k: int in 3:
 						s.rod(x, y - 9, x - 5 + k * 5, y - 22 + absf(k - 1.0) * 4, z, 1.0, LEAF.lightened(0.1), Finish.LEATHER, 1.8))
-	p.board(-86, -92, 40, 18, ScenePainter.PAPER, WOOD, -40)
-	p.words(Language.t("Ruhe sanft"), -66, -83, 7, INK, 38)
-	p.board(48, -92, 38, 18, ScenePainter.PAPER, WOOD, -40)
-	p.words(Language.t("Zwiebeln"), 67, -83, 7, INK, 36)
+	p.board(-78, -92, 40, 18, ScenePainter.PAPER, WOOD, -40)
+	p.words(Language.t("Ruhe sanft"), -58, -83, 7, INK, 38)
+	p.board(40, -92, 38, 18, ScenePainter.PAPER, WOOD, -40)
+	p.words(Language.t("Zwiebeln"), 59, -83, 7, INK, 36)
 	if grown:
 		p.somebody("naegele", -14, -46, 1.6, 0.3)
 		p.thing("hand", 26, -26 + p.sway(1.2), 1.5, 0.3, -PI / 2.0, Color(0.72, 0.62, 0.52))
