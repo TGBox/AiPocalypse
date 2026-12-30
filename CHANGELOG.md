@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.290.3
+
+- 2026-12-30 (f34f503): fix(combat): keep organs out of bodies that already fell twice
+
 ## SemVer v0.290.2
 
-- 2026-12-30 (2c866df): fix(maps): open the airlock of the town house from the inside
+- 2026-12-30 (7045fa7): fix(maps): open the airlock of the town house from the inside
 
 ## SemVer v0.290.1
 

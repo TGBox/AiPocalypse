@@ -187,6 +187,7 @@ static func nest(battle: Battle, unit: Unit, body: Unit) -> Unit:
 	host.cell = body.cell if not body.cell in battle.occupied() else battle.map.free_cell_near(body.cell, battle.occupied())
 	host.home = host.cell
 	host.turns_lost = 1
+	host.is_used = true # Once it falls, the body lies there again, and nobody moves in twice.
 	body.is_used = true
 	unit.is_used = true
 	unit.xp = 0

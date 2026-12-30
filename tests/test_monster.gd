@@ -87,6 +87,18 @@ func test_organs_move_into_the_dead_but_not_into_machines() -> bool:
 	return host.alive() and host.name.contains(body.name) and not heart.alive() and Monster.closest_body(battle, heart) == null
 
 
+## Whoever got up once stays down. The figure of a fallen host is gone, there would be nothing to get up.
+func test_no_organ_moves_into_a_fallen_host() -> bool:
+	var heart: Unit = _put("organ_herz", Vector2i(3, 4))
+	var lung: Unit = _put("organ_lunge", Vector2i(3, 5))
+	var body: Unit = _put("pluenderer", Vector2i(4, 4))
+	var battle: Battle = _battle([heart, lung, body])
+	body.hp = 0
+	var host: Unit = Monster.nest(battle, heart, body)
+	host.hp = 0
+	return Monster.closest_body(battle, lung) == null
+
+
 func test_the_builder_mends_himself_and_loses_his_scaffold() -> bool:
 	var builder: Unit = _put("muensterbauer", Vector2i(4, 4))
 	var body: Unit = _put("eingemauert", Vector2i(5, 4))
