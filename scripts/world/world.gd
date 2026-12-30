@@ -538,10 +538,11 @@ func settle_time() -> void:
 	elif state.day() - 1 == GameState.REAL_WATER_DAYS + state.water_bonus and not state.flags.has("wasser_fliesst") and not state.flags.has("trocken_gewarnt"):
 		state.flags["trocken_gewarnt"] = true
 		say(_texts["dry_warning"], UiKit.RED)
-	var from_home: Array[Dictionary] = Home.pass_days(state)
-	for news: Dictionary in from_home:
+	var reports: Array[Dictionary] = Home.pass_days(state)
+	reports.append_array(Succession.pass_days(state))
+	for news: Dictionary in reports:
 		say(news["text"], UiKit.RED if news["bad"] else UiKit.GREEN)
-	if not from_home.is_empty() and battle == null and map.def.get("live", false):
+	if not reports.is_empty() and battle == null and map.def.get("live", false):
 		_catch_up()
 	refresh()
 

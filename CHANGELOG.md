@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.274.0
+
+- 2026-12-30 (defc403): feat(ulm): let the collection service stretch the word dead
+
 ## SemVer v0.273.0
 
-- 2026-12-30 (1503c7c): test(burg): cover rooms, larder, council and winter
+- 2026-12-30 (6d2f614): test(burg): cover rooms, larder, council and winter
 - 2026-12-30 (d37f31a): feat(ui): show the fortress in the notebook
 
 ## SemVer v0.272.0
