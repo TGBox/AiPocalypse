@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.281.0
+
+- 2026-12-30 (f7bdaab): feat(ui): draw Stuttgart, its train, its horns and the tower
+
 ## SemVer v0.280.0
 
-- 2026-12-30 (f6f2dd6): feat(ui): model FRIEDA, a pair of scales with the manners of an aunt
+- 2026-12-30 (2ac454f): feat(ui): model FRIEDA, a pair of scales with the manners of an aunt
 
 ## SemVer v0.279.1
 
