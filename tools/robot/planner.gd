@@ -176,6 +176,8 @@ func only_ending(token: String) -> void:
 	for other: String in _makers.keys().filter(func(name: String) -> bool: return name.begins_with("ende_") and name != token):
 		for maker: Dictionary in _makers[other]:
 			_forbidden[maker["id"]] = true
+	for maker: Dictionary in _makers.get("spatz_tot", []): # Nobody can be talked to after that.
+		_forbidden[maker["id"]] = true
 	forget_bans()
 
 

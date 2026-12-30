@@ -2,7 +2,8 @@
 
 ## SemVer v0.291.2
 
-- 2026-12-31 (54b8023): fix(law): end fights with witnesses in places without neighbours
+- 2026-12-31 (6c9e5a3): test(robot): leave SPATZ alive if a certain ending is wanted
+- 2026-12-31 (eeb6ade): fix(law): end fights with witnesses in places without neighbours
 
 ## SemVer v0.291.1
 
