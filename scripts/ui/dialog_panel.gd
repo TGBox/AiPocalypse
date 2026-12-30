@@ -83,6 +83,8 @@ func _add_option(option: Dictionary, state: GameState) -> void:
 		tag = "[%s %d] " % [Language.t(Rules.SKILLS[option["skill"]]["name"]), int(option["min"])]
 	elif state.option_price(option) > 0:
 		tag = "[%d %s] " % [state.option_price(option), Language.t("Bon") if state.option_price(option) == 1 else Language.t("Bons")]
+	elif option.has("needs"):
+		tag = "[%s] " % state.needs_text(option["needs"])
 	var allowed: bool = state.option_allowed(option)
 	var line: String = "%d. %s%s" % [_visible_options.size(), tag, option["text"]]
 	if not allowed and option.has("skill"):

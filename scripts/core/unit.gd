@@ -44,6 +44,8 @@ var perception: int = 5
 var evasion: int = 0
 var luck: int = 5
 var crit_bonus: int = 0
+## Added to every hit, because somebody has worked on the weapon.
+var edge: int = 0
 var medicine: int = 0
 var guns: int = 30
 var melee: int = 30

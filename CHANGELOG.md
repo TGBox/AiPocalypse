@@ -1,8 +1,13 @@
 # Changelog
 
+## SemVer v0.269.0
+
+- 2026-12-30 (e7a1f8d): feat(dialog): let an option use up things from the bag
+
 ## SemVer v0.268.0
 
-- 2026-12-29 (ca79e69): test: cover second questions and the life after the ending
+- 2026-12-29 (13f344e): Merge pull request #20 from TGBox/feature/nach-spatz
+- 2026-12-29 (344c2f4): test: cover second questions and the life after the ending
 - 2026-12-29 (ff4bec1): feat: let nine people talk about what became of SPATZ
 
 ## SemVer v0.267.1
