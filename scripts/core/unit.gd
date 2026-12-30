@@ -31,6 +31,10 @@ var cell: Vector2i = Vector2i.ZERO
 var home: Vector2i = Vector2i.ZERO
 ## On the way back to that place.
 var homeward: bool = false
+## On the way out of the map, because the day goes on somewhere else.
+var is_leaving: bool = false
+## Lies there and hears nothing until somebody speaks up.
+var is_asleep: bool = false
 var facing: int = 0
 var look: Dictionary = {}
 var barks: Array = []

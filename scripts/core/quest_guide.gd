@@ -68,7 +68,7 @@ static func steps(state: GameState, quest: String, lead: String = "") -> Array[D
 		if not done and not state.check_all(step.get("if", [])) or done and step.has("if"):
 			continue
 		step = Fate.version(state, step)
-		out.append({"text": _fill(state, step["text"]), "done": done, "at": step.get("at", {}), "sub": step.get("sub", "")})
+		out.append({"text": _fill(state, step["text"]), "done": done, "at": Routine.where(state, step.get("at", {})), "sub": step.get("sub", "")})
 		if not done:
 			break
 	return out
@@ -104,6 +104,11 @@ static func progress(state: GameState, quest: String) -> Vector2i:
 static func place_of(state: GameState, quest: String) -> String:
 	var at: Dictionary = next_step(state, quest).get("at", {})
 	return str(Content.map(at["map"])["name"]) if at.has("map") else ""
+
+
+## Where the person of the next step is at this hour, if that is not where everybody would look.
+static func whereabouts(state: GameState, quest: String) -> String:
+	return Routine.note(state, next_step(state, quest).get("at", {}))
 
 
 ## The chapters on the way that is followed, each with its "page" in the whole story.

@@ -152,12 +152,16 @@ static func pocket_base(state: GameState) -> int:
 	return 25 + state.skill("locks") + state.bonus("pocket")
 
 
+## Fingers in the pocket of somebody who sleeps.
+const SLEEPER: int = 25
+
+
 ## Heavy and precious things are missed at once, and so is a hand in broad daylight.
 static func pocket_chance(state: GameState, unit: Unit, item: String, sneaking: bool, onlookers: int) -> int:
 	var data: Dictionary = Content.item(item)
 	var chance: int = pocket_base(state) - 3 * unit.perception
 	chance -= floori(int(data.get("value", 0)) / 4.0) + floori(int(data.get("grams", 0)) / 100.0) + 15 * onlookers
-	return clampi(chance + (15 if sneaking else 0), 3, 95)
+	return clampi(chance + (15 if sneaking else 0) + (SLEEPER if unit.is_asleep else 0), 3, 95)
 
 
 # --- Conversations ------------------------------------------------------------

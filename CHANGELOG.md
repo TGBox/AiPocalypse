@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.287.0
+
+- 2026-12-30 (f8ffaad): feat(world): let people work, drink, pray and sleep at their own hours
+
 ## SemVer v0.286.1
 
-- 2026-12-30 (18518f7): fix(units): bring back the innkeeper, whose place a monster had taken
+- 2026-12-30 (80c1cda): fix(units): bring back the innkeeper, whose place a monster had taken
 
 ## SemVer v0.286.0
 

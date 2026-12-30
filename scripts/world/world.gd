@@ -61,6 +61,7 @@ var side_pack: SidePack = SidePack.new()
 var coach: Coach = Coach.new()
 
 var justice: Justice = Justice.new(self)
+var days: DayKeeper = DayKeeper.new(self)
 
 var _texts: Dictionary = Content.texts()
 var _dialog: Dictionary = {}
@@ -194,6 +195,7 @@ func enter_map(map_id: String, cell: Vector2i) -> void:
 	for raw: Variant in map.def.get("units", []):
 		_spawn(raw as Dictionary)
 	_place_companions()
+	days.arrive()
 	view.show_map(map, units)
 	view.center_on(Vector2(cell), true)
 	view.reveal_around(hero)
@@ -217,6 +219,7 @@ func enter_map(map_id: String, cell: Vector2i) -> void:
 func _plan_of(map_id: String) -> Dictionary:
 	var plan: Dictionary = Content.map(map_id).duplicate(true)
 	plan["objects"] = (plan.get("objects", []) as Array).filter(func(object: Dictionary) -> bool: return state.check_all(object.get("if", [])))
+	Routine.arrange(state, map_id, plan)
 	Jobs.furnish(state, map_id, plan)
 	Ancestry.furnish(state, map_id, plan)
 	return plan
@@ -287,7 +290,8 @@ func _spawn(spec: Dictionary) -> void:
 	var saved: Dictionary = state.map_state()
 	if not state.check_all(spec.get("if", [])):
 		return
-	if spec["id"] in saved["gone"] or state.companions.has(type) or state.flags.has(type + "_tot") and not (saved["dead"] as Dictionary).has(spec["id"]):
+	var memory: Dictionary = state.map_state(Routine.memory_of(type, map.id))
+	if spec["id"] in saved["gone"] or spec["id"] in memory["gone"] or state.companions.has(type) or state.flags.has(type + "_tot") and not (saved["dead"] as Dictionary).has(spec["id"]):
 		return
 	var unit: Unit = Unit.from_type(type)
 	unit.id = spec["id"]
@@ -297,7 +301,7 @@ func _spawn(spec: Dictionary) -> void:
 	unit.group = spec.get("group", type)
 	var calm: bool = _is_calm(spec) or _is_calm(Content.unit(type))
 	var angry: bool = unit.dialog == "" and state.hated_by(unit.faction)
-	if spec.get("side", "") == "hostile" and not calm or unit.group in saved["hostile"] or angry:
+	if spec.get("side", "") == "hostile" and not calm or unit.group in saved["hostile"] or unit.group in memory["hostile"] or angry:
 		unit.side = Unit.Team.HOSTILE
 	unit.is_spared = Fate.is_protected(state, type)
 	if spec.has("elite"):
@@ -600,6 +604,8 @@ func _refresh_all() -> void:
 		return
 	_tuck_in()
 	_follow_fate()
+	if mode in [Mode.EXPLORE, Mode.WALKING]:
+		days.follow()
 	var hero_turn: bool = battle != null and mode == Mode.COMBAT
 	if battle != null:
 		state.store_hero_unit(hero)
@@ -795,6 +801,8 @@ func hint_for(cell: Vector2i) -> String:
 			if reason != "":
 				return "%s, %s: %s" % [unit.name, condition, reason]
 			return "%s, %s: %d %%" % [unit.name, condition, battle.chance(hero, unit, "", burst)]
+		if unit.is_asleep:
+			return Language.t("%s schläft") % unit.name
 		return unit.name if unit.side != Unit.Team.HOSTILE else "%s, %s" % [unit.name, condition]
 	var bodies: Array[Unit] = bodies_at(cell)
 	if not bodies.is_empty():
@@ -850,12 +858,16 @@ func _keep_busy() -> void:
 		return
 	if _talk.is_empty() and _rng.randf() < 0.12:
 		_start_talk()
-	for unit: Unit in units:
+	for unit: Unit in units.duplicate():
 		if not unit.alive() or unit.is_hero:
 			continue
 		var distance: int = HexGrid.distance(unit.cell, hero.cell)
 		if unit.side == Unit.Team.HOSTILE:
 			_call_out(unit, distance)
+			continue
+		if unit.is_asleep:
+			if distance < EARSHOT and _rng.randf() < 0.05:
+				floats.add(unit, Routine.line("snores", _rng))
 			continue
 		if not unit.barks.is_empty() and distance < EARSHOT and _rng.randf() < 0.035 and not unit in _talk.values():
 			floats.add(unit, _remark(unit))
@@ -863,8 +875,7 @@ func _keep_busy() -> void:
 			if distance > 3:
 				_step_towards(unit, hero.cell)
 		elif unit.homeward:
-			_step_towards(unit, unit.home)
-			unit.homeward = HexGrid.distance(unit.cell, unit.home) > 1
+			days.walk_on(unit)
 		elif unit.wanders and _rng.randf() < 0.22:
 			var goal: Vector2i = unit.cell + HexGrid.DIRECTIONS[_rng.randi_range(0, 5)]
 			if HexGrid.distance(goal, unit.home) <= 4 and not map.blocked(goal) and not goal in occupied() and map.object_at(goal).is_empty():
@@ -904,7 +915,7 @@ func _start_talk() -> void:
 
 
 func _can_chat(unit: Unit) -> bool:
-	return unit != null and unit.alive() and unit.side != Unit.Team.HOSTILE and HexGrid.distance(unit.cell, hero.cell) < EARSHOT
+	return unit != null and unit.alive() and not unit.is_asleep and unit.side != Unit.Team.HOSTILE and HexGrid.distance(unit.cell, hero.cell) < EARSHOT
 
 
 func _continue_talk(delta: float) -> void:
@@ -1184,7 +1195,11 @@ func _meet(unit: Unit) -> void:
 		_attack_from_peace(unit)
 	elif unit.dialog != "" and not justice.refuses_to_chat(unit):
 		unit.face(hero.cell)
+		if unit.is_asleep:
+			days.wake(unit, _rng)
 		start_dialog(unit.dialog, unit.name, unit.look, {})
+	elif unit.is_asleep:
+		days.wake(unit, _rng)
 	elif unit.dialog == "" and not unit.barks.is_empty():
 		floats.add(unit, _remark(unit))
 
@@ -1421,7 +1436,7 @@ func _open_loot(object: Dictionary) -> void:
 
 ## Belongings of somebody, the same whether they are still alive or not.
 func store_of_body(unit: Unit) -> Dictionary:
-	var stores: Dictionary = state.map_state()["loot"]
+	var stores: Dictionary = state.map_state(Routine.memory_of(unit.type, map.id))["loot"]
 	var id: String = "unit_" + unit.id
 	if not stores.has(id):
 		stores[id] = Law.belongings(state, unit)
@@ -1947,7 +1962,7 @@ func _appear(id: String) -> void:
 func _remove_units(type: String) -> void:
 	for unit: Unit in units.duplicate():
 		if unit.type == type and unit.alive():
-			state.map_state()["gone"].append(unit.id)
+			state.map_state(Routine.memory_of(type, map.id))["gone"].append(unit.id)
 			units.erase(unit)
 			view.remove_unit(unit)
 
@@ -1979,6 +1994,7 @@ func start_battle(group: String, first: Unit) -> void:
 	if not group in state.map_state()["hostile"]:
 		state.map_state()["hostile"].append(group)
 	_alarmed.clear()
+	days.wake_all()
 	battle = Battle.new(map, hero, fighting, watching)
 	battle.difficulty = state.difficulty
 	battle.fallen = units.filter(func(unit: Unit) -> bool: return not unit.alive())

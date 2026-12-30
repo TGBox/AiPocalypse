@@ -129,6 +129,9 @@ func _show_mission(id: String) -> void:
 	var place: String = QuestGuide.place_of(_state, id)
 	if place != "":
 		_detail.add_child(UiKit.wrapped(Language.t("Weiter geht es hier: %s") % place, 21, UiKit.WATER))
+	var whereabouts: String = QuestGuide.whereabouts(_state, id)
+	if whereabouts != "":
+		_detail.add_child(UiKit.wrapped(whereabouts, 21, UiKit.WATER))
 	_add_steps(id, Language.t("Schritte"))
 
 

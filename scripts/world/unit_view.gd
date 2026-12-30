@@ -106,7 +106,7 @@ func movement() -> String:
 		if torn or _is_machine():
 			return "part%d" % clampi(ceili(fallen * PART_FRAMES), 1, PART_FRAMES)
 		return "fall%d" % clampi(ceili(fallen * FALL_FRAMES), 1, FALL_FRAMES)
-	if unit.down:
+	if unit.down or unit.is_asleep:
 		return "down"
 	if strike > 0.0:
 		return "strike1" if strike > 0.45 else "strike2"
@@ -210,7 +210,7 @@ func _draw_all() -> void:
 	if unit.is_under and unit.alive():
 		_draw_lurker()
 		return
-	if fallen < 0.5 and not unit.down and what != "catfish":
+	if fallen < 0.5 and not unit.down and not unit.is_asleep and what != "catfish":
 		_draw_shadow(what)
 	_update_picture()
 	if fallen > 0.0 and what != "nymph":
