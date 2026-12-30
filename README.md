@@ -81,6 +81,10 @@ Godot muss im `PATH` oder in `GODOT_BIN` stehen, die Export-Vorlagen für seine 
 | `F9` | Leistung protokollieren, noch einmal `F9` beendet die Aufzeichnung (auch im Menü) |
 | `F11` oder `Alt + Enter` | Vollbild ↔ Fenstermodus |
 
+Alle Tasten lassen sich ändern: **Steuerung (F1) → Schrift, Tasten, Controller**. Dort steht auch die Schriftgröße (Normal, Groß, Sehr groß). Ein Controller funktioniert ohne Einrichtung: Der linke Stick bewegt den Zeiger, `A` klickt, das Steuerkreuz springt in Fenstern von Knopf zu Knopf. Die ganze Belegung steht in der Steuerung ganz unten.
+
+Für Entwickler: Tasten kommen aus `scripts/core/key_map.gd`. Texte nennen sie als `{key:walls}`, nie als Buchstaben.
+
 Im Kampf hat jede Figur Aktionspunkte (AP) für Schritte, Angriffe und Gegenstände. Gezielte Angriffe treffen seltener, können aber blenden, entwaffnen oder umwerfen. Wunden bluten und bleiben, bis man rastet oder ein Wundspray benutzt. Wer den grünen Kartenrand erreicht, entkommt.
 
 ### Was es sonst noch gibt

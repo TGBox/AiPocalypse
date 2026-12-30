@@ -2,7 +2,8 @@
 
 ## SemVer v0.296.1
 
-- 2026-12-31 (3209f94): fix(keys): name the chosen key in missions and messages as well
+- 2026-12-31 (0f3b02d): docs(readme): describe own keys, letter sizes and the controller
+- 2026-12-31 (55db93f): fix(keys): name the chosen key in missions and messages as well
 
 ## SemVer v0.296.0
 
