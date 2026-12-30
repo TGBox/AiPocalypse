@@ -4,6 +4,8 @@ extends RefCounted
 ## Drawing helpers for the isometric picture. All sizes are low-resolution pixels.
 
 const OUTLINE: Color = Color(0.05, 0.045, 0.04)
+## Two triangles for each of the three sides of a box.
+const BOX_SIDES: PackedInt32Array = [0, 1, 2, 0, 2, 3, 4, 5, 6, 4, 6, 7, 8, 9, 10, 8, 10, 11]
 
 ## True while a mirrored thing is drawn. Its light still falls from the upper left.
 static var mirrored: bool = false
@@ -30,9 +32,13 @@ static func box(item: CanvasItem, base: Vector2, size: Vector2, height: float, c
 	var right: Vector2 = base + a - b
 	var bottom: Vector2 = base + a + b
 	var left: Vector2 = base - a + b
-	item.draw_colored_polygon(PackedVector2Array([left, bottom, bottom + up, left + up]), color.darkened(0.48 if mirrored else 0.22))
-	item.draw_colored_polygon(PackedVector2Array([bottom, right, right + up, bottom + up]), color.darkened(0.22 if mirrored else 0.48))
-	item.draw_colored_polygon(PackedVector2Array([top + up, right + up, bottom + up, left + up]), color.lightened(0.08))
+	var near: Color = color.darkened(0.48 if mirrored else 0.22)
+	var far: Color = color.darkened(0.22 if mirrored else 0.48)
+	var lid: Color = color.lightened(0.08)
+	# All sides in one go. Three polygons would be three draw calls in every frame.
+	RenderingServer.canvas_item_add_triangle_array(item.get_canvas_item(), BOX_SIDES,
+		PackedVector2Array([left, bottom, bottom + up, left + up, bottom, right, right + up, bottom + up, top + up, right + up, bottom + up, left + up]),
+		PackedColorArray([near, near, near, near, far, far, far, far, lid, lid, lid, lid]))
 	item.draw_line(left + up, bottom + up, color.lightened(0.28), 1.0)
 	item.draw_line(bottom + up, right + up, color.lightened(0.05), 1.0)
 

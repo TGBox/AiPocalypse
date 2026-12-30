@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.291.4
+
+- 2026-12-31 (72cfc91): perf(props): draw a box in one go instead of three polygons
+
 ## SemVer v0.291.3
 
-- 2026-12-31 (3ff8117): perf(ground): paint the floor for the other camera turns ahead
+- 2026-12-31 (803513b): perf(ground): paint the floor for the other camera turns ahead
 
 ## SemVer v0.291.2
 
