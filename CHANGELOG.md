@@ -2,7 +2,8 @@
 
 ## SemVer v0.273.0
 
-- 2026-12-30 (6490a9a): feat(ui): show the fortress in the notebook
+- 2026-12-30 (1503c7c): test(burg): cover rooms, larder, council and winter
+- 2026-12-30 (d37f31a): feat(ui): show the fortress in the notebook
 
 ## SemVer v0.272.0
 
