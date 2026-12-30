@@ -1,0 +1,29 @@
+{
+  "_start": [{"if": ["ring_offen"], "to": "offen"}, {"if": [], "to": "start"}],
+  "start": {
+    "text": "Der Zug hält. Hinter jeder Scheibe sitzt einer und schaut geradeaus. „DIESE TÜR IST FÜR ZWEITE“, sagt die liebe Stimme. „SIE WAREN IMMER DER ERSTE. MÖCHTEN SIE DAZU ETWAS SAGEN?“",
+    "options": [
+      {"text": "„Das stimmt nicht.“", "to": "zweiter"},
+      {"text": "Die Tür aufhebeln.", "skill": "mechanics", "min": 60, "to": "hebel"},
+      {"text": "Kein Kommentar."}
+    ]
+  },
+  "zweiter": {
+    "text": "„DOCH“, sagt sie. „NEIN“, sagst du. Es ist kurz still, wie wenn ein Kind sich selbst verpetzt hat. „DANN STEIGEN SIE BITTE EIN“, sagt FRIEDA. Die Tür geht auf, und etwas mit weichen Handschuhen hilft dir.",
+    "options": [{"text": "Einsteigen lassen.", "do": ["time:11", "xp:80", "goto:ringbahn:abteil"]}]
+  },
+  "hebel": {
+    "text": "Du klemmst eine Eisenstange in die Gummilippe. Der Zug sagt „Aua“, aber höflich. Dann gibt die Tür nach. Im Wagen dreht sich niemand um. Umdrehen gilt als Einwand.",
+    "options": [{"text": "Hinein.", "do": ["flag:ring_offen", "xp:140", "goto:ringbahn:tuer"]}]
+  },
+  "offen": {
+    "text": "Der Zug kommt, wie alle elf Minuten. Die Tür schließt nicht mehr richtig. „VORSICHT“, sagt FRIEDA, „ES ZIEHT.“ Aus Abteil drei ruft jemand: „Das sage ich seit 2071!“",
+    "alt": [
+      {
+        "if": ["stg_frei"],
+        "text": "Der Zug steht. Er fährt nicht mehr im Kreis, er weiß jetzt nur noch nicht, wohin sonst. Drinnen liegen die, die nicht mehr aussteigen konnten. Jemand hat ihnen die Fenster aufgemacht."
+      }
+    ],
+    "options": [{"text": "Einsteigen.", "do": ["goto:ringbahn:tuer"]}, {"text": "Fahren lassen."}]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "_start": [{"if": ["nein_gelernt"], "to": "nein"}, {"if": [], "to": "start"}],
+  "start": {
+    "text": "„Da haben Sie recht“, sagt die Frau hinter dem Tuch voller Waren. Du hast noch nichts gesagt. „Das kostet hundert Bons. Oder zehn. Wie Sie meinen. Ich meine das auch.“",
+    "options": [
+      {"text": "Handeln.", "do": ["trade:jakob"]},
+      {"text": "Ist das hier frisch?", "to": "frisch"},
+      {
+        "text": "Sie sehen aus, als wollten Sie mir etwas schenken.",
+        "if": ["!jakob_geschenk"],
+        "to": "geschenk"
+      },
+      {"text": "Auf Wiedersehen."}
+    ]
+  },
+  "frisch": {
+    "text": "„Ja.“ — „Es bewegt sich.“ — „Ja.“ — „Es ist also schlecht?“ — „Ja, ja. Da sagen Sie was.“ Sie lächelt so verzweifelt, dass man es kaum sieht.",
+    "options": [{"text": "Handeln.", "do": ["trade:jakob"]}, {"text": "Auf Wiedersehen."}]
+  },
+  "geschenk": {
+    "text": "„Ja, natürlich“, sagt sie und drückt dir Verbandszeug und eine Flasche in die Hand. Ihre Augen sagen etwas anderes. Hinter ihr nickt ein Kind mit, sehr dünn, im Takt.",
+    "options": [
+      {"text": "Danke.", "do": ["item:wundspray:2", "item:trollinger:1", "karma:-5", "flag:jakob_geschenk"]},
+      {"text": "Behalten Sie es. Ich bestehe darauf.", "do": ["karma:4", "xp:40", "flag:jakob_geschenk"]}
+    ]
+  },
+  "nein": {
+    "text": "„NEIN“, sagt Frau Jakob, bevor du den Mund aufmachst. „Hundert Bons. Hundertzehn, wenn Sie so schauen.“ Sie hat rote Backen. „Ich habe heute schon vier Leuten nichts verkauft!“",
+    "options": [{"text": "Handeln.", "do": ["trade:jakob"]}, {"text": "Respekt."}]
+  }
+}

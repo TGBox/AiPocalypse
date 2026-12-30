@@ -1,0 +1,26 @@
+{
+  "start": {
+    "text": "Elf Mieter stehen um den Sarg. Alle haben Hausschuhe an, denn Wörz hat Straßenschuhe im Treppenhaus verboten, und man kann nie wissen. „Sagen Sie halt was“, flüstert eine Frau. „Aber lassen Sie die Tür nicht offen.“",
+    "options": [
+      {"text": "„Er war ein Scheusal.“", "to": "wahr"},
+      {"text": "„Er hat jede Treppenstufe geliebt.“", "skill": "speech", "min": 40, "to": "luege"},
+      {"text": "Den Deckel aufmachen und ihn selbst fragen.", "to": "dritte"},
+      {"text": "Noch nicht. Der läuft nicht weg."}
+    ]
+  },
+  "wahr": {
+    "text": "Es ist still. Dann sagt einer: „Endlich sagt es mal jemand.“ Dann reden alle gleichzeitig. Es wird der schönste Nachmittag, den das Haus je hatte. Um Punkt zehn Uhr klopft es von innen. Alle sind sofort leise.",
+    "do": ["job:da:grab:0", "karma:1", "removeobj"],
+    "options": [{"text": "Erde zu Erde."}]
+  },
+  "luege": {
+    "text": "Du erzählst von einem Mann, der nachts heimlich Glühbirnen gewechselt hat, damit niemand fällt. Nichts davon stimmt. Die Leute weinen. Eine Frau sagt: „Und ich habe ihm in den Briefkasten gespuckt.“ Sie wischt ihn später aus, innen und außen.",
+    "do": ["job:da:grab:0", "karma:2", "xp:80", "removeobj"],
+    "options": [{"text": "Erde zu Erde."}]
+  },
+  "dritte": {
+    "text": "Wörz liegt da mit offenen Augen und erhobenem Zeigefinger. Er ist schon seit Mittwoch so. Du drückst den Finger herunter. Er geht wieder hoch. Die Mieter nicken ergriffen: „Ja. Das war er.“",
+    "do": ["job:da:grab:0", "xp:40", "removeobj"],
+    "options": [{"text": "Erde zu Erde."}]
+  }
+}

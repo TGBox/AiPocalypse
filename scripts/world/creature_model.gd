@@ -10,7 +10,7 @@ const Join = FigureModel.Join
 const KINDS: Array[String] = [
 	"vacuum", "drone", "pigeon", "guard", "walker", "sweeper", "desk", "clerk", "kiosk", "delegate", "dog", "sparrow",
 	"boar", "mower", "diver", "nymph", "mortar", "android", "webbi", "penguin", "croc", "silverfish",
-	"olm", "brain", "dough", "merged", "catfish", "organ", "builder",
+	"olm", "brain", "dough", "merged", "catfish", "organ", "builder", "scales",
 ]
 const UPRIGHT: Basis = Basis(Vector3(1, 0, 0), Vector3(0, 0, 1), Vector3(0, -1, 0))
 const DARK: Color = Color(0.20, 0.21, 0.23)
@@ -67,6 +67,7 @@ func _add(kind: String) -> void:
 		"nymph": _add_nymph()
 		"mortar": _add_mortar()
 		"android": _add_android()
+		"scales": _add_scales()
 		"webbi": _add_webbi()
 		"penguin": _add_penguin()
 		"croc": _add_croc()
@@ -250,6 +251,69 @@ func _add_sweeper() -> void:
 	_m.limb(Vector3(8.6, 31, 0), Vector3(15.0, 25.0, 3.0), 2.2, 2.0, FigureModel.RUBBER, Finish.LEATHER)
 	_m.limb(Vector3(15.0, 25.0, 3.0), hose, 2.0, 1.8, FigureModel.RUBBER, Finish.LEATHER, Join.SOFT, 0.7)
 	_m.limb(hose, hose + Vector3(-0.5, -1.0, 4.4), 1.8, 3.0, DARK, Finish.METAL)
+
+
+## A pair of scales on wheels. One pan is full of roses, the other one is for the second party.
+func _add_scales() -> void:
+	var gold: Color = _color.lerp(FigureModel.BRASS, 0.45)
+	var red: Color = Color(0.62, 0.12, 0.13)
+	for i: int in 3:
+		var way: Vector3 = Basis(Vector3.UP, i * TAU / 3.0 + _walk * 0.1) * Vector3(0, 0, 9.0)
+		_m.limb(Vector3(0, 6.0, 0), way + Vector3(0, 3.6, 0), 1.7, 1.3, DARK, Finish.METAL)
+		_wheel(way + Vector3(0, 2.6, 0), 2.6, 1.1)
+	_m.skirt(Vector3(0, 11.0, 0), 9.4, 6.0, 4.6, 1.0, _color, Finish.SHELL)
+	_m.disc(Vector3(0, 5.4, 0), 9.8, 0.8, 0.4, gold, Finish.METAL)
+	_m.disc(Vector3(0, 17.0, 0), 5.0, 0.7, 0.3, gold, Finish.METAL)
+	_m.limb(Vector3(0, 17, 0), Vector3(0, 31, 0), 2.7, 2.0, _color.darkened(0.12), Finish.SHELL)
+	for i: int in 3:
+		_m.disc(Vector3(0, 20.0 + i * 3.6, 0), 3.1 - i * 0.2, 0.5, 0.2, gold, Finish.METAL)
+	var nod: float = sin(_idle) * 0.05
+	_m.block(Vector3(0, 36.6, 1.4), Vector3(7.2, 5.6, 3.6), 2.6, _color, Finish.SHELL)
+	_m.block(Vector3(0, 36.8, 4.6), Vector3(5.7, 4.2, 1.0), 1.4, FigureModel.BLACK, Finish.GLASS)
+	for side: float in [-1.0, 1.0]:
+		_eye(Vector3(2.5 * side, 38.0, 5.6), 1.15)
+		if _look.get("aunt", false): # Glasses make every machine look kind.
+			_m.ring(Vector3(2.6 * side, 38.0, 6.6), 2.2, 0.32, gold, Finish.METAL, Join.NEW, UPRIGHT)
+			_m.limb(Vector3(4.7 * side, 38.2, 6.4), Vector3(7.4 * side, 38.8, 1.0), 0.3, 0.3, gold)
+	for i: int in 7:
+		_m.ball(Vector3(-2.7 + i * 0.9, 34.5 + absf(i - 3.0) * (-0.25 if _angry else 0.35), 5.7), Vector3.ONE * 0.38, _glow(), Finish.GLOW)
+	if _look.get("aunt", false):
+		_m.limb(Vector3(-0.8, 38.0, 6.8), Vector3(0.8, 38.0, 6.8), 0.3, 0.3, gold)
+		for i: int in 11: # A lace collar, crocheted by somebody who no longer needs one.
+			var a: float = i * TAU / 11.0
+			_m.ball(Vector3(sin(a) * 6.0, 30.4 - cos(a) * 0.5, cos(a) * 5.2 + 0.6), Vector3(2.1, 0.7, 2.0), PAPER, Finish.CLOTH)
+		_m.ball(Vector3(0, 43.6, -1.4), Vector3(5.6, 3.0, 4.6), Color(0.74, 0.72, 0.70), Finish.HAIR)
+		_m.ball(Vector3(0, 47.0, -2.0), Vector3(3.2, 2.8, 3.0), Color(0.78, 0.76, 0.74), Finish.HAIR, Join.SOFT, 1.0)
+		_m.limb(Vector3(-4.4, 48.6, -2), Vector3(4.6, 45.6, -1.4), 0.4, 0.3, red, Finish.WOOD)
+	# The beam tips over when it strikes.
+	var tip: float = nod + (0.10 if _angry else 0.0) - _hit * 0.42
+	var middle: Vector3 = Vector3(0, 51.6, -2.4)
+	_m.limb(Vector3(0, 40, -2.6), middle, 1.7, 1.4, DARK, Finish.METAL)
+	_m.ball(middle, Vector3.ONE * 2.3, gold, Finish.METAL)
+	_m.limb(middle, middle + Vector3(0, 5.6, 0), 1.0, 0.3, gold)
+	for side: float in [-1.0, 1.0]:
+		var end: Vector3 = middle + Basis(Vector3.BACK, tip) * Vector3(18.0 * side, 0, 0)
+		_m.limb(middle, middle.lerp(end, 0.5) + Vector3(0, 1.5, 0), 1.2, 1.0, gold)
+		_m.limb(middle.lerp(end, 0.5) + Vector3(0, 1.5, 0), end, 1.0, 0.8, gold, Finish.METAL, Join.SOFT, 0.6)
+		_m.ball(end, Vector3.ONE * 1.3, gold, Finish.METAL)
+		var pan: Vector3 = end + Vector3(sin(_idle + side) * 0.5, -21.0, 2.0)
+		if side < 0.0:
+			pan += Vector3(4.0, 5.0, 15.0) * _hit
+		for i: int in 3:
+			var rim: Vector3 = Basis(Vector3.UP, i * TAU / 3.0 + 0.5) * Vector3(0, 0, 6.4)
+			_m.limb(end, pan + rim, 0.35, 0.35, gold)
+		_m.ball(pan, Vector3(7.2, 3.0, 7.2), gold if side > 0.0 else red, Finish.METAL if side > 0.0 else Finish.SHELL)
+		_m.disc(pan + Vector3(0, 2.6, 0), 8.0, 3.0, 0.2, gold, Finish.METAL, Join.CUT)
+		_m.ring(pan + Vector3(0, -0.2, 0), 7.0, 0.6, gold if side > 0.0 else red.darkened(0.2))
+		if side > 0.0: # Roses for whoever came first.
+			for i: int in 6:
+				var a: float = i * TAU / 5.0
+				var at: Vector3 = pan + (Vector3(sin(a) * 3.8, 0.9, cos(a) * 3.8) if i < 5 else Vector3(0, 2.0, 0))
+				_m.ball(at, Vector3(1.9, 1.6, 1.9), Color(0.80, 0.22, 0.30).lightened(0.1 * (i % 2)), Finish.CLOTH)
+				_m.paint_ball(at + Vector3(0, 1.5, 0), Vector3(0.9, 0.5, 0.9), Color(0.50, 0.08, 0.14))
+		else: # One shoe. The other one ran away.
+			_m.ball(pan + Vector3(0.6, 0.2, 1.4), Vector3(1.9, 1.3, 3.6), Color(0.20, 0.13, 0.09), Finish.LEATHER)
+			_m.limb(pan + Vector3(0.6, 0.6, -0.8), pan + Vector3(0.6, 2.8, -1.2), 1.6, 1.7, Color(0.20, 0.13, 0.09), Finish.LEATHER, Join.SOFT, 0.6)
 
 
 func _add_desk() -> void:

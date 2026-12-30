@@ -1,0 +1,29 @@
+{
+  "start": {
+    "text": "Der Frost hat ihn halb herausgeschoben, wie eine Schublade. Uniformknöpfe, ein Posthorn, eine Ledertasche. Die Knochen sind sehr sauber. Sie sind so sauber, dass du kurz an Suppe denkst.\n\nIn der Tasche stecken elf Briefe von 2119. Zehn sind für Leute, die nicht mehr da sind. Der elfte ist für Fräulein S.",
+    "alt": [
+      {
+        "if": ["post_gefunden"],
+        "text": "Gustl hat ihm einen Hut aufgesetzt, damit er nicht friert. Das Posthorn liegt auf der Brust. Wenn der Wind richtig steht, macht es ein kleines Geräusch, und Schäuffele schaut aus dem Fenster."
+      }
+    ],
+    "options": [
+      {
+        "text": "Den elften Brief mitnehmen.",
+        "do": ["flag:post_gefunden", "item:letzter_brief:1", "xp:60"],
+        "if": ["!post_gefunden"]
+      },
+      {
+        "text": "Die zehn anderen öffnen und vorlesen. Irgendjemand sollte es tun.",
+        "if": ["!post_zehn"],
+        "to": "zehn"
+      },
+      {"text": "Den Hut geraderücken.", "if": ["post_gefunden"]}
+    ]
+  },
+  "zehn": {
+    "text": "Neun davon sind Rechnungen. Der zehnte ist von einer Mutter und besteht aus einem Satz: „Zieh dich warm an.“ Er kam neunundzwanzig Jahre zu spät und gerade rechtzeitig. Du liest ihn zweimal vor. Beim zweiten Mal steht die halbe Burg da und hat den Kragen hochgeschlagen.",
+    "do": ["flag:post_zehn", "karma:2", "xp:50"],
+    "options": [{"text": "Und jetzt der elfte.", "to": "start"}]
+  }
+}

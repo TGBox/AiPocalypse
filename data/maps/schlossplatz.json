@@ -1,0 +1,273 @@
+{
+  "name": "Stuttgart, Schlossplatz",
+  "floor": "slab",
+  "tint": "#d8c8a4",
+  "music": "freistaat",
+  "live": true,
+  "place": "bahnhof",
+  "sky": true,
+  "floors": [
+    {"rect": [39, 12, 24, 18], "kind": "grass"},
+    {"rect": [13, 31, 23, 12], "kind": "wood"},
+    {"rect": [21, 31, 7, 12], "kind": "tile"}
+  ],
+  "entries": {"bahnhof": [37, 48], "turm": [39, 5]},
+  "exits": [
+    {"rect": [28, 53, 18, 1], "map": "tiefbahnhof", "entry": "platz", "place": "bahnhof"},
+    {"rect": [34, 0, 10, 1], "map": "fernsehturm", "entry": "platz", "place": "bahnhof", "minutes": 50}
+  ],
+  "arrivals": [
+    {
+      "id": "stg_platz",
+      "do": [
+        "lore:concordia",
+        "say:Der Platz ist gefegt. Jede Bank ist gefegt, jeder Baum, jede Taube. Am Rand stehen Leute, lächeln und nicken. Es ist nicht klar, wozu."
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "id": "concordia",
+      "at": [50, 20],
+      "prop": "plinth",
+      "name": "Jubiläumssäule",
+      "text": "Oben steht Concordia, die Göttin der Eintracht. Ihr fehlt der Kopf. Er liegt unten und ist anderer Meinung.",
+      "lore": "concordia"
+    },
+    {
+      "id": "saeule_platz",
+      "at": [48, 34],
+      "prop": "terminal",
+      "name": "Schlichtungssäule",
+      "text": "„Streit? Drücken Sie. Sie kommen als Erster dran.“ Davor liegen zwei Paar Schuhe. Ein Paar ist weggelaufen.",
+      "dialog": "saeule"
+    },
+    {
+      "id": "haustuer7",
+      "at": [24, 43],
+      "prop": "door",
+      "name": "Haus Nummer 7",
+      "text": "Zwei Klingeln: „Bäuerle“ und „Mack“. Unter beiden klebt ein Zettel: „Verstorben. Bitte nicht klingeln.“ Es ist zweimal eine andere Handschrift und zweimal derselbe Vorwurf."
+    },
+    {
+      "id": "kehrbesen",
+      "at": [24, 31],
+      "prop": "board",
+      "name": "Kehrwochentafel",
+      "text": "„Diese Woche ist dran:“ Der Haken darunter ist leer. An der Wand sind zwei Kratzspuren, eine von links, eine von rechts, beide auf Halshöhe."
+    },
+    {
+      "id": "tuer_b",
+      "at": [20, 37],
+      "prop": "door",
+      "name": "Bäuerle, Erdgeschoss links",
+      "text": "„Hier ruht Gotthilf Bäuerle.“ Dahinter läuft ein Radio und wird sehr schnell leiser."
+    },
+    {
+      "id": "tuer_m",
+      "at": [28, 37],
+      "prop": "door",
+      "name": "Mack, Erdgeschoss rechts",
+      "text": "„Hier ruht Rosalinde Mack.“ Es riecht nach frischem Hefezopf. Für eine Tote backt sie gut."
+    },
+    {
+      "id": "vorrat7",
+      "at": [36, 45],
+      "prop": "chest",
+      "name": "Biotonne, gepflegt",
+      "text": "Kartoffelschalen, zweimal in Zeitung gewickelt. Dazwischen hat jemand seine Ersparnisse versteckt, weil da nie einer hineinschaut.",
+      "loot": {"pfandbon": 52, "goldzahn": 1, "trollinger": 1}
+    },
+    {
+      "id": "sportwagen",
+      "at": [31, 48],
+      "prop": "van",
+      "name": "Ein Sportwagen",
+      "text": "Er fährt nicht. Er ist nie gefahren. Er wurde neunundsiebzig Jahre lang jeden Samstag gewaschen, zuletzt von den Verwandten des Besitzers, zuletzt mit dem Besitzer.",
+      "once": ["xp:20", "item:schrott:3"],
+      "once_text": "Du streichst über den Lack. Irgendwo in der Stadt fällt jemand in Ohnmacht."
+    },
+    {
+      "id": "horcher1",
+      "at": [33, 18],
+      "prop": "mast",
+      "name": "Ein Horchtrichter",
+      "text": "Er dreht sich zu dir. Dann zu dem, der als Zweiter etwas sagt.",
+      "dialog": "horcher"
+    },
+    {
+      "id": "horcher2",
+      "at": [60, 30],
+      "prop": "mast",
+      "name": "Ein Horchtrichter",
+      "text": "Er dreht sich zu dir. Dann zu dem, der als Zweiter etwas sagt.",
+      "dialog": "horcher"
+    },
+    {
+      "id": "horcher3",
+      "at": [46, 40],
+      "prop": "mast",
+      "name": "Ein Horchtrichter",
+      "text": "Er dreht sich zu dir. Dann zu dem, der als Zweiter etwas sagt.",
+      "dialog": "horcher"
+    },
+    {
+      "id": "schloss",
+      "at": [65, 18],
+      "prop": "portal",
+      "name": "Neues Schloss",
+      "text": "Dreihundertfünfundsechzig Zimmer, für jeden Tag eins. In jedem steht ein gedeckter Tisch für zwei. Überall ist nur ein Teller benutzt.",
+      "lore": "zwanzig"
+    },
+    {
+      "id": "demo",
+      "at": [52, 44],
+      "prop": "corpse",
+      "name": "Eine Demonstration",
+      "text": "Er hält noch das Schild: „Oben bleiben!“ Er liegt unten. Die Gegendemonstration liegt daneben, sie hatte dasselbe Schild.",
+      "loot": {"pfandbon": 14, "boeller": 2},
+      "solid": false
+    }
+  ],
+  "units": [
+    {
+      "id": "sk0",
+      "type": "kehrmaschine",
+      "at": [44, 33],
+      "side": "hostile",
+      "group": "kehr",
+      "if": ["!frieda_ende", "!kehr_weg"],
+      "facing": 0
+    },
+    {
+      "id": "sk1",
+      "type": "kehrmaschine",
+      "at": [53, 34],
+      "side": "hostile",
+      "group": "kehr",
+      "if": ["!frieda_ende", "!kehr_weg"],
+      "facing": 3
+    },
+    {
+      "id": "sk2",
+      "type": "kehrmaschine",
+      "at": [57, 33],
+      "side": "hostile",
+      "group": "kehr",
+      "if": ["!frieda_ende", "!kehr_weg"],
+      "facing": 3
+    },
+    {
+      "id": "ss0",
+      "type": "schlichter",
+      "at": [51, 16],
+      "side": "hostile",
+      "group": "saeule",
+      "if": ["!frieda_ende"],
+      "facing": 0
+    },
+    {
+      "id": "ss1",
+      "type": "waage",
+      "at": [53, 24],
+      "side": "hostile",
+      "group": "saeule",
+      "if": ["!frieda_ende"],
+      "facing": 0
+    },
+    {
+      "id": "rh0",
+      "type": "rechthaber",
+      "at": [18, 13],
+      "side": "hostile",
+      "group": "recht",
+      "facing": 0,
+      "if": ["!recht_weg"]
+    },
+    {
+      "id": "rh1",
+      "type": "rechthaberin",
+      "at": [22, 15],
+      "side": "hostile",
+      "group": "recht",
+      "facing": 1,
+      "if": ["!recht_weg"]
+    },
+    {
+      "id": "rh2",
+      "type": "rechthaber",
+      "at": [26, 14],
+      "side": "hostile",
+      "group": "recht",
+      "facing": 2,
+      "if": ["!recht_weg"]
+    },
+    {"id": "baeuerle0", "type": "baeuerle", "at": [15, 38], "facing": 1},
+    {"id": "mack0", "type": "mack", "at": [33, 38], "facing": 2},
+    {"id": "nele0", "type": "nele", "at": [40, 37], "facing": 2},
+    {"id": "jakob0", "type": "jakob", "at": [38, 42], "facing": 1},
+    {"id": "ja0", "type": "einverstanden", "at": [43, 44], "facing": 2},
+    {"id": "ja1", "type": "einverstandene", "at": [38, 39], "facing": 1},
+    {"id": "ja2", "type": "einverstanden", "at": [47, 45], "facing": 3},
+    {"id": "frei0", "type": "fahrgast", "at": [42, 10], "if": ["stg_frei"]},
+    {"id": "frei1", "type": "fahrgaestin", "at": [46, 14], "if": ["stg_frei"]},
+    {"id": "frei2", "type": "fahrgast", "at": [55, 42], "if": ["stg_frei"]},
+    {"id": "frei3", "type": "fahrgaestin", "at": [34, 22], "if": ["stg_frei"]}
+  ],
+  "rows": [
+    "2222222222555555555555555555555555..........11111111111111111111114444444444",
+    "2222222222555555555555555555555555..........11111111111111111111114444444444",
+    "2222222222555555555555555555555555..........11111111111111111111114444444444",
+    "2222222222555555555555555555555555..........11111111111111111111114444444444",
+    "2222222222........................................................4444444444",
+    "2222222222........................................................4444444444",
+    "2222222222..........................w.............................4444444444",
+    "2222222222........................................................4444444444",
+    "2222222222....T.....L.........L...............L.........L.........4444444444",
+    "2222222222........................................................4444444444",
+    "2222222222..............m.m....................................w..4444444444",
+    "2222222222........................................................4444444444",
+    "2222222222..c..................................u..................4444444444",
+    "2222222222..c....................u................................4444444444",
+    "2222222222..............................T...................T.....4444444444",
+    "2222222222........................................................4444444444",
+    "2222222222....T.....m.............................................4444444444",
+    "2222222222........................................................4444444444",
+    "2222222222........................................................4444444444",
+    "2222222222..................u.....................................4444444444",
+    "2222222222..................................o...........o.........4444444444",
+    "2222222222........................................................4444444444",
+    "2222222222..............aa..............T...................T.....4444444444",
+    "2222222222........................................................4444444444",
+    "2222222222....T...........................pp.............pp.....c.4444444444",
+    "2222222222......................................................c.4444444444",
+    "2222222222....................L...................................4444444444",
+    "2222222222..w.....................................................4444444444",
+    "2222222222..................................T...........T.........4444444444",
+    "2222222222........................................................4444444444",
+    "2222222222..#########################............ppp..............4444444444",
+    "2222222222..#kk..nn.#.......#kkk...v#....u........................4444444444",
+    "2222222222..#.......#.......#.......#.....................u.......4444444444",
+    "2222222222..#.......#.......#.......#.............................4444444444",
+    "2222222222..#.......#.......#.......#.L.......................L...4444444444",
+    "2222222222..#...ts..#.......#...t...#.............................4444444444",
+    "2222222222..#...s...#.......#...s...#.............................4444444444",
+    "2222222222..#.......................#.......................w.....4444444444",
+    "2222222222..#.......#.......#.......#.................aa..........4444444444",
+    "2222222222..#.......#.......#.......#.............................4444444444",
+    "2222222222..#.......#.......#.......#...T.........................4444444444",
+    "2222222222..#B......#.......#.....B.#.............................4444444444",
+    "2222222222..#.......#.......#.......#.............L...........T...4444444444",
+    "2222222222..############.############.............................4444444444",
+    "2222222222........................................................4444444444",
+    "2222222222........................................................4444444444",
+    "3333333333333333333333333333........u.........555555555555555555555555555555",
+    "3333333333333333333333333333..................555555555555555555555555555555",
+    "3333333333333333333333333333..................555555555555555555555555555555",
+    "3333333333333333333333333333..........u.......555555555555555555555555555555",
+    "3333333333333333333333333333..................555555555555555555555555555555",
+    "3333333333333333333333333333..................555555555555555555555555555555",
+    "3333333333333333333333333333..................555555555555555555555555555555",
+    "3333333333333333333333333333..................555555555555555555555555555555"
+  ]
+}

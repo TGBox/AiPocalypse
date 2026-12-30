@@ -1,0 +1,26 @@
+{
+  "start": {
+    "text": "Die Familie steht um den Sarg, jeder mit einem Verband an der Wade. „Er war so ein lieber“, sagt die Mutter. Der Vater sagt nichts. Ihm fehlt eine Hand. Aus dem Sarg hängt eine Leine.",
+    "options": [
+      {"text": "„Er hat jeden von euch gebissen.“", "to": "wahr"},
+      {"text": "„Er hatte zwei Herzen. Beide lang.“", "skill": "speech", "min": 40, "to": "luege"},
+      {"text": "Ein Stöckchen hineinwerfen.", "to": "dritte"},
+      {"text": "Noch nicht. Der läuft nicht weg."}
+    ]
+  },
+  "wahr": {
+    "text": "„Ja“, sagt der Vater. Es ist sein erstes Wort seit Jahren. „Aber nie im Zorn.“ Er streicht mit dem Stumpf über den Deckel. Von innen knurrt es. Man lässt den Sarg etwas schneller hinunter.",
+    "do": ["job:da:grab:4", "karma:1", "removeobj"],
+    "options": [{"text": "Erde zu Erde."}]
+  },
+  "luege": {
+    "text": "Niemand weiß, was das heißen soll, du auch nicht, aber es klingt richtig. Zweihundert Meter weiter fängt ein anderer Hund an zu heulen. Dann noch einer. Dann der Vater.",
+    "do": ["job:da:grab:4", "karma:2", "xp:80", "removeobj"],
+    "options": [{"text": "Erde zu Erde."}]
+  },
+  "dritte": {
+    "text": "Du wirfst es in die Grube. Alle warten. Es kommt nicht zurück. „Dann ist er wirklich tot“, sagt das Kind. Es ist ein sehr stiller Moment. Dann fliegt das Stöckchen heraus und trifft dich am Kopf.",
+    "do": ["job:da:grab:4", "xp:40", "removeobj"],
+    "options": [{"text": "Erde zu Erde."}]
+  }
+}

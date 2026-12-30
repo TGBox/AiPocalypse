@@ -268,7 +268,7 @@ func attack(attacker: Unit, target: Unit, part: String = "", burst: bool = false
 func _hit(attacker: Unit, target: Unit, part: String, result: Dictionary) -> void:
 	result["hits"] = int(result["hits"]) + 1
 	var weapon: Dictionary = attacker.weapon
-	var rolled: int = rng.randi_range(int(weapon["min"]), int(weapon["max"]))
+	var rolled: int = rng.randi_range(int(weapon["min"]), int(weapon["max"])) + attacker.edge
 	var crit_chance: int = attacker.luck + attacker.crit_bonus + int(weapon.get("crit", 0))
 	if part != "":
 		crit_chance += int(Rules.BODY_PARTS[part]["crit"])

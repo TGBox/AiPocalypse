@@ -1,0 +1,144 @@
+{
+  "name": "Ringbahn unter Stuttgart",
+  "floor": "metal",
+  "tint": "#c4ccd8",
+  "music": "tief",
+  "live": true,
+  "place": "bahnhof",
+  "sky": false,
+  "floors": [{"rect": [1, 6, 84, 3], "kind": "tile"}],
+  "entries": {"abteil": [31, 3], "tuer": [3, 7]},
+  "exits": [],
+  "arrivals": [
+    {
+      "id": "ring_da",
+      "do": [
+        "flag:ring_da",
+        "say:„NÄCHSTER HALT: DEMNÄCHST“, sagt die liebe Stimme. Der Zug fährt im Kreis. In jedem Abteil sitzt einer, der einmal „Moment mal“ gesagt hat."
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "id": "notbremse",
+      "at": [2, 3],
+      "prop": "terminal",
+      "name": "Notbremse",
+      "text": "„Missbrauch strafbar.“ Daneben eine Reihe Kratzer. Niemand wollte der Zweite sein, der zieht.",
+      "dialog": "notbremse",
+      "way": {"map": "tiefbahnhof"}
+    },
+    {
+      "id": "zweiter1",
+      "at": [8, 3],
+      "prop": "corpse",
+      "name": "Parkplatzstreit, 2066",
+      "text": "Er hält die Handbremse noch fest. Sie gehört zu keinem Wagen mehr.",
+      "loot": {"pfandbon": 12},
+      "solid": false
+    },
+    {
+      "id": "zweiter2",
+      "at": [18, 3],
+      "prop": "corpse",
+      "name": "Brautpaar, zweite Hälfte",
+      "text": "Sie hat „Ja, aber“ gesagt.",
+      "loot": {"goldzahn": 1},
+      "solid": false
+    },
+    {
+      "id": "zweiter3",
+      "at": [38, 3],
+      "prop": "corpse",
+      "name": "Schachspieler, Schwarz",
+      "text": "Weiß fängt an. Mehr muss man über ihn nicht wissen.",
+      "loot": {"pfandbon": 9, "kaffee": 1},
+      "solid": false
+    },
+    {
+      "id": "zweiter4",
+      "at": [49, 12],
+      "prop": "corpse",
+      "name": "Zwilling",
+      "text": "Elf Minuten jünger. Es ging um das letzte Wort.",
+      "loot": {"wundspray": 1},
+      "solid": false
+    },
+    {
+      "id": "zweiter5",
+      "at": [59, 3],
+      "prop": "corpse",
+      "name": "Zeuge",
+      "text": "Er wollte gar nicht streiten. Er wollte es nur richtigstellen.",
+      "loot": {"muni_schrot": 8},
+      "solid": false
+    },
+    {
+      "id": "zweiter6",
+      "at": [69, 12],
+      "prop": "corpse",
+      "name": "Das Echo von Degerloch",
+      "text": "Ein Mann mit Megafon. Er hat vom Berg gerufen, und jemand hat zurückgerufen.",
+      "loot": {"akku": 3, "pfandbon": 7},
+      "solid": false
+    },
+    {
+      "id": "speisewagen",
+      "at": [83, 4],
+      "prop": "locker",
+      "name": "Speisewagen",
+      "text": "Eine Karte, zwei Gerichte. Das zweite ist durchgestrichen.",
+      "loot": {"rotewurst": 3, "vesper": 3, "trollinger": 1, "wundspray": 2}
+    }
+  ],
+  "units": [
+    {"id": "zeh0", "type": "zeh", "at": [41, 3], "facing": 0, "if": ["!zeh_frei"]},
+    {"id": "rf0", "type": "fahrgast", "at": [21, 11], "if": ["!stg_frei"]},
+    {"id": "rf1", "type": "fahrgaestin", "at": [62, 11], "if": ["!stg_frei"]},
+    {"id": "rf2", "type": "fahrgast", "at": [71, 3], "if": ["!stg_frei"]},
+    {
+      "id": "rk0",
+      "type": "kehrmaschine",
+      "at": [30, 11],
+      "group": "ringk",
+      "facing": 0,
+      "side": "hostile",
+      "if": ["kehr_weg", "!frieda_ende"]
+    },
+    {
+      "id": "rr0",
+      "type": "rechthaber",
+      "at": [52, 3],
+      "group": "ringr",
+      "facing": 0,
+      "side": "hostile",
+      "if": ["recht_weg"]
+    },
+    {
+      "id": "rr1",
+      "type": "rechthaberin",
+      "at": [54, 3],
+      "group": "ringr",
+      "facing": 0,
+      "side": "hostile",
+      "if": ["recht_weg"]
+    }
+  ],
+  "rows": [
+    "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+    "WL...#.........#.........#.........#.........#.........#.........#.........#.........W",
+    "W....#.pp....p.#.pp....p.#.pp....p.#.pp....p.#.pp....p.#.pp....p.#.pp....p.#.pp....pcW",
+    "W....#.........#.........#.........#.........#.........#.........#.........#.........W",
+    "W....#.........#.........#.........#.........#.........#.........#.........#.........W",
+    "W....#####.#########.#########.#########.#########.#########.#########.#########.####W",
+    "W.................................................................u..................W",
+    "W...................u..........................u.....................................W",
+    "W....................................................................................W",
+    "W....#####.#########.#########.#########.#########.#########.#########.#########.####W",
+    "W....#.........#.........#.........#.........#.........#.........#.........#.........W",
+    "W....#.........#.........#.........#.........#.........#.........#.........#.........W",
+    "W....#.p....pp.#.p....pp.#.p....pp.#.p....pp.#.p....pp.#.p....pp.#.p....pp.#.p....ppcW",
+    "WL...#.........#.........#.........#.........#.........#.........#.........#........cW",
+    "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW"
+  ]
+}

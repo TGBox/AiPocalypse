@@ -59,7 +59,7 @@ func show_node(speaker: String, look: Dictionary, node: Dictionary, state: GameS
 	show()
 	_name.text = speaker
 	_portrait.show_look(look, part)
-	_text.text = Fate.line(state, node).replace("{name}", str(state.hero["name"]))
+	_text.text = Fate.line(state, node).replace("{name}", str(state.hero["name"])).replace("{ahn}", str(state.ancestor.get("name", "")))
 	_text.scroll_to_line(0)
 	_portrait.talking = clampf(_text.text.length() / 45.0, 1.0, 5.0) if "“" in _text.text else 0.0
 	UiKit.clear(_options)
@@ -83,6 +83,8 @@ func _add_option(option: Dictionary, state: GameState) -> void:
 		tag = "[%s %d] " % [Language.t(Rules.SKILLS[option["skill"]]["name"]), int(option["min"])]
 	elif state.option_price(option) > 0:
 		tag = "[%d %s] " % [state.option_price(option), Language.t("Bon") if state.option_price(option) == 1 else Language.t("Bons")]
+	elif option.has("needs"):
+		tag = "[%s] " % state.needs_text(option["needs"])
 	var allowed: bool = state.option_allowed(option)
 	var line: String = "%d. %s%s" % [_visible_options.size(), tag, option["text"]]
 	if not allowed and option.has("skill"):

@@ -1,0 +1,14 @@
+{
+  "start": {
+    "text": "Eine Mauer, wo eine Tür hingehört. Der Mörtel wurde in Eile aufgetragen, mit den Händen, und man sieht noch, dass es kleine Hände waren.\n\nDahinter liegen Kammern für zehn Leute. Man bräuchte Holz, Metall und jemanden, der zuerst hineingeht.",
+    "options": [
+      {"text": "Aufbrechen und Betten zimmern.", "needs": {"schrott": 5, "pfandbon": 60}, "to": "fertig"},
+      {"text": "Später. Man soll nichts überstürzen, was seit Jahrzehnten liegt."}
+    ]
+  },
+  "fertig": {
+    "text": "Drinnen riecht es nach Lorbeer. Auf dem Tisch steht ein gedeckter Teller, sauber, mit Besteck. An der Wand hat jemand die Tage gezählt und nach acht aufgehört.\n\nDu stellst fünf Betten hinein. Den Teller lässt du stehen. Alle tun das.",
+    "do": ["add:raum_kammer:1", "time:240", "xp:80"],
+    "options": [{"text": "Schön ist es geworden."}]
+  }
+}

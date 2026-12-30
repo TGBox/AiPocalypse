@@ -1,0 +1,84 @@
+{
+  "_start": [
+    {"if": ["zeh_frei", "lotte_tot"], "to": "allein"},
+    {"if": ["zeh_frei"], "to": "daheim"},
+    {"if": ["zeh_da"], "to": "wieder"},
+    {"if": [], "to": "start"}
+  ],
+  "start": {
+    "text": "Ein alter Mann mit einem Hut auf den Knien rückt zur Seite. „Ist hier noch frei?“, sagt er. „Entschuldigung. Es ist umgekehrt. Hier ist immer frei. Ich halte den Platz.“ Neben ihm lehnt ein Besen, und an der Wand hängt ein kleines Schild.",
+    "options": [
+      {"text": "Für wen?", "to": "wen"},
+      {"text": "Hans Zeh?", "to": "name"},
+      {"text": "Seit wann fahren Sie?", "to": "lange"}
+    ]
+  },
+  "lange": {
+    "text": "„Seit 2098. Es kann sich nur um Minuten handeln. Bei jeder Runde sagt sie: ‚Nächster Halt: demnächst.‘ Sie hat eine so liebe Stimme. Man will ihr nicht wehtun.“ Er sieht aus dem Fenster. Draußen ist Wand. „Schöne Strecke.“",
+    "options": [{"text": "Und für wen halten Sie den Platz?", "to": "wen"}]
+  },
+  "wen": {
+    "text": "„Für meine Lotte. Sie steigt in Ulm zu.“ Er klopft auf das Polster. Es ist noch ganz neu, das einzige im Wagen. „Sie wartet sicher nicht mehr. Fünfzig Jahre, wer wartet denn so lange?“",
+    "do": ["flag:zeh_da"],
+    "options": [
+      {"text": "Sie hat Ihnen ein Butterbrot geschickt.", "if": ["item:zeh_brot"], "to": "brot"},
+      {
+        "text": "Sie sitzt am Bahnhof und hält Ihnen den Platz frei.",
+        "if": ["!lotte_tot", "!item:zeh_brot"],
+        "to": "wartet"
+      },
+      {"text": "Lotte ist gestorben.", "if": ["lotte_tot"], "to": "tot"},
+      {"text": "Was ist das für ein Schild?", "to": "schild"}
+    ]
+  },
+  "name": {
+    "text": "Er zuckt zusammen. So hat ihn fünfzig Jahre lang keiner genannt. FRIEDA sagt „der Zweite“. „Ja“, sagt er vorsichtig. „Wenn es niemanden stört.“",
+    "do": ["flag:zeh_da"],
+    "options": [{"text": "Und für wen halten Sie den Platz?", "to": "wen"}]
+  },
+  "schild": {
+    "text": "„Das? Peinlich. Ich hab in Stuttgart bei zwei netten Leuten kurz durchgefegt. Danach wusste ich nicht mehr, an welchem Haken es hing. Also hab ich eins, zwei, drei gemacht. Und wie ich fragen will, geht der Boden auf, und ich hab es noch in der Hand.“ Er wird rot. „Hoffentlich haben die das nicht krummgenommen.“",
+    "do": ["flag:zeh_da"],
+    "options": [
+      {"text": "Geben Sie mir das Schild.", "if": ["!item:kehrschild", "!stg_frieden"], "to": "gibt"},
+      {"text": "Kein bisschen.", "if": ["!item:kehrschild", "!stg_frieden"], "to": "gibt"},
+      {"text": "Und für wen halten Sie den Platz?", "to": "wen"}
+    ]
+  },
+  "gibt": {
+    "text": "Er gibt es dir mit beiden Händen. „Sagen Sie ihnen, es tut mir leid. Ich hätte ja selber was gesagt, aber hier darf man nur einmal.“",
+    "do": ["item:kehrschild:1", "xp:120"],
+    "options": [{"text": "Und für wen halten Sie den Platz?", "to": "wen"}, {"text": "Ich sage es ihnen."}]
+  },
+  "brot": {
+    "text": "Er wickelt es aus. Es zerfällt, und er isst die Krümel einzeln, sehr langsam, wie eine Hostie. „Schnittlauch“, sagt er. Dann steht er auf, zum ersten Mal seit fünfzig Jahren. Es knackt wie ein Wald.\n\n„Moment mal“, sagt er zu der lieben Stimme, laut und deutlich. „Ich steige aus.“ Es ist sein zweiter Widerspruch. FRIEDA weiß nicht, wohin man jemanden holt, der schon hier ist. Die Tür geht auf.",
+    "do": ["item:zeh_brot:-1", "flag:zeh_frei", "xp:300", "karma:6"],
+    "options": [{"text": "Gute Heimreise, Hans.", "do": ["remove:zeh"]}]
+  },
+  "wartet": {
+    "text": "Er sagt lange nichts. „Immer noch?“, fragt er dann. „Die dumme Nuss.“ Ihm laufen die Tränen in den Bart, und er merkt es nicht. „Moment mal“, sagt er zu der lieben Stimme, laut und deutlich. „Ich steige aus.“\n\nEs ist sein zweiter Widerspruch. FRIEDA weiß nicht, wohin man jemanden holt, der schon hier ist. Die Tür geht auf.",
+    "do": ["flag:zeh_frei", "xp:300", "karma:6"],
+    "options": [{"text": "Gute Heimreise, Hans.", "do": ["remove:zeh"]}]
+  },
+  "tot": {
+    "text": "Er nickt sehr lange. Dann setzt er den Hut auf und legt die Hand auf das neue Polster. „Dann ist der Platz jetzt wohl frei“, sagt er. „Fahren muss ich trotzdem. Sie wollte ja nie allein in den Zug.“ Er steht auf. Es knackt wie ein Wald. Niemand hält ihn auf.",
+    "do": ["flag:zeh_frei", "xp:300", "karma:6"],
+    "options": [{"text": "Es tut mir leid, Hans.", "do": ["remove:zeh"]}]
+  },
+  "wieder": {
+    "text": "„Setzen Sie sich ruhig“, sagt Hans Zeh. „Aber nicht da. Da sitzt meine Frau.“ Es sitzt niemand da.",
+    "options": [
+      {"text": "Und wenn sie noch wartet?", "to": "wen"},
+      {"text": "Was ist das für ein Schild?", "if": ["!item:kehrschild", "!stg_frieden"], "to": "schild"},
+      {"text": "Bis zur nächsten Runde."}
+    ]
+  },
+  "daheim": {
+    "text": "Er sitzt neben Lotte auf Frau Otts Koffer. Der Platz zwischen ihnen ist frei. „Den halten wir jetzt zusammen“, sagt er. „Man weiß ja nie.“ Sie streiten seit einer Stunde darüber, wer länger gewartet hat, und keiner von beiden will aufhören.",
+    "options": [{"text": "Alles Gute, ihr zwei."}]
+  },
+  "allein": {
+    "text": "Er sitzt dort, wo sie immer saß, und hält den Platz daneben frei. „Sie war nie pünktlich“, sagt er. „Ich habe Zeit.“",
+    "options": [{"text": "Alles Gute, Hans."}]
+  }
+}

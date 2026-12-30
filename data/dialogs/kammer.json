@@ -1,0 +1,25 @@
+{
+  "start": {
+    "text": "Ein Bett, drei Etagen. Oben schnarcht jemand, unten betet jemand, dass er aufhört. Dazwischen ist es warm.",
+    "options": [
+      {
+        "text": "Fünf Betten mehr hineinstellen.",
+        "if": ["num:raum_kammer:1", "!num:raum_kammer:2"],
+        "needs": {"schrott": 8, "pfandbon": 120},
+        "to": "ausbau"
+      },
+      {"text": "An der Wand lauschen.", "to": "wand"},
+      {"text": "Die Decke zurechtziehen und gehen."}
+    ]
+  },
+  "wand": {
+    "text": "Acht Striche in der Wand, daneben ein Herz mit zwei Buchstaben: ein Z und ein S. Das S ist später noch einmal nachgezogen worden, sehr oft, bis der Stein nachgegeben hat.",
+    "do": ["flag:wand_gesehen"],
+    "options": [{"text": "Weitergehen."}]
+  },
+  "ausbau": {
+    "text": "Du stapelst sie bis unter die Decke. Die Kinder wollen alle nach oben, die Alten alle nach unten, und in der Mitte landen die, die nicht schnell genug etwas gesagt haben.",
+    "do": ["add:raum_kammer:1", "time:240", "xp:120"],
+    "options": [{"text": "Gute Nacht zusammen."}]
+  }
+}

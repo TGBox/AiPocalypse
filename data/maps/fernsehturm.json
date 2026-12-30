@@ -1,0 +1,130 @@
+{
+  "name": "Stuttgart, am Fernsehturm",
+  "floor": "grass",
+  "tint": "#b8c89c",
+  "music": "umland",
+  "live": true,
+  "place": "bahnhof",
+  "sky": true,
+  "floors": [
+    {"rect": [22, 15, 7, 29], "kind": "asphalt"},
+    {"rect": [22, 9, 7, 5], "kind": "marble"},
+    {"rect": [31, 17, 10, 7], "kind": "stone"}
+  ],
+  "entries": {"platz": [25, 40], "fuss": [25, 12]},
+  "exits": [
+    {"rect": [21, 43, 9, 1], "map": "schlossplatz", "entry": "turm", "place": "bahnhof", "minutes": 50}
+  ],
+  "arrivals": [],
+  "objects": [
+    {
+      "id": "aufzug_stg",
+      "at": [25, 9],
+      "prop": "lift",
+      "name": "Aufzug zum Korb",
+      "text": "„150 Meter. Höchstens eine Person oder zwei, die sich einig sind.“",
+      "dialog": "aufzug_stg",
+      "way": {"map": "turmkorb"}
+    },
+    {
+      "id": "kienzle",
+      "at": [37, 22],
+      "prop": "corpse",
+      "name": "Die Frau mit dem Tonband",
+      "text": "Sie sitzt auf der Bank mit der schönsten Aussicht und hat einen Rekorder auf dem Schoß. Am Kittel steht: „Dr. A. Kienzle, FRIEDA.“",
+      "dialog": "kienzle"
+    },
+    {
+      "id": "fernrohr",
+      "at": [12, 20],
+      "prop": "sign",
+      "name": "Münzfernrohr",
+      "text": "Man sieht den ganzen Kessel. Darin liegt Stuttgart und hält still, wie ein Hund beim Tierarzt.",
+      "once": ["xp:25"],
+      "once_text": "Du drehst weiter. In einem Fenster winkt jemand, sieht dich und zieht den Vorhang zu."
+    },
+    {
+      "id": "kiosk_turm",
+      "at": [36, 17],
+      "prop": "chest",
+      "name": "Turmkiosk",
+      "text": "Ansichtskarten: „Grüße aus Stuttgart“, Doppelpack, eine davon geschwärzt.",
+      "loot": {"kaffee": 3, "rotewurst": 2, "trollinger": 2, "pfandbon": 17}
+    }
+  ],
+  "units": [
+    {
+      "id": "fs0",
+      "type": "schlichter",
+      "at": [23, 20],
+      "side": "hostile",
+      "group": "turm",
+      "if": ["!frieda_ende"],
+      "facing": 0
+    },
+    {
+      "id": "fs1",
+      "type": "schlichter",
+      "at": [28, 20],
+      "side": "hostile",
+      "group": "turm",
+      "if": ["!frieda_ende"],
+      "facing": 0
+    },
+    {
+      "id": "fw0",
+      "type": "waage",
+      "at": [25, 17],
+      "side": "hostile",
+      "group": "turm",
+      "if": ["!frieda_ende"],
+      "facing": 0
+    }
+  ],
+  "rows": [
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTTT.TTTT...T..T......T.TTTT.TTTT.T..TTTTT..TTTTTT",
+    ".TT.TTTTT...TTT....T......T..TTTT......TTTTT...T..",
+    "T....TT.T..TT..TTT..T..............TT..T.T..TTTT.T",
+    "TT.TT..T.TTTT.TT.T......................T.TT.T...T",
+    ".TT.TTT....T...T...................T.TTT...T..T..T",
+    ".TT..TTTTT..T.......................T...T...TTT.TT",
+    "T..TT...TT..T........WWWWWWWWW.........T.T.TT..TTT",
+    "TTTTTTT.T.T.T........Wc.....cW........TT..TT.T.TT.",
+    "TT..T.....TT.........W.......W.........T.TTT...TTT",
+    "TTTT..TT.............W.......W..........T...TTTTTT",
+    "TTTT.T...............W.......W............T..T....",
+    ".TTT.................W.......W............TTTTT...",
+    "..TT.....T...........WWWW.WWWW............TTT.T..T",
+    "TT....TTT..................................TTT...T",
+    "TTTT.T..T...................................TT.T.T",
+    "T.T.T..T.......p.........................TT..TTTT.",
+    "T..T...T.......p..................nnn.v.......TTTT",
+    ".T.TTTT......................................T.T.T",
+    "..TT.T..T...........L.........L...........T...TTTT",
+    ".TT..TTTT................................TTT...TTT",
+    "TTTT.T...T.....................u.........TT.....TT",
+    "..T.TT................xx...xx............TTT......",
+    "T.T.T...TT...............................TT..TT.TT",
+    "T...TTT...T................................T..TTTT",
+    ".T..TT.T.TT......w...............pp....T..TTT..TTT",
+    ".TTTT......T...............u...........T...TTTTT.T",
+    ".TT..TTTT.T..T..........................TTT.T..TT.",
+    ".T.TTT....TT.........................w...T.....TTT",
+    ".TT.TTT.T...TTT......................T......T.T.T.",
+    "TTTT..TT.TT...T...................TTTT...T.TT..T..",
+    "TTTTT..TTT.TTT..TT..L.........LT..T....TT..TT.TT.T",
+    ".T.TTT...T.TTTT..T............TT...T.T...T.TT..TTT",
+    "TTTT..T..T.T...T...............T..T..TTTTTTTTTT.T.",
+    ".TTTT.T....T.T..T..T...........T.T.TT.TTTTTTT...T.",
+    "TT.T....T..T.T..T.TT...u......T.T....TTTT.TT.TT.TT",
+    "TTTT..T.TT.TTT...TTT...........T.T..T.TTTTT.T..TT.",
+    "T..TTTT...T..T.TTTTTT.............T.T.TT..T.TTT...",
+    "T.TT.....T...T..TT.T..........TTT.TTTT....T.T...T.",
+    "..TTTT.....TTT.TTTTTT..........TT.T..TTT.T.TT.T.TT",
+    "T..TTT.TTT.T.TT.TT.T.............TTT.T.TTT.TT.TTT.",
+    "..TTT...TT..TT.TTT..T.........TTTTTTT..T.TT...TT.T",
+    "TTTT..T.TT.T..T..TT................TT.TT...TTT.T.."
+  ]
+}

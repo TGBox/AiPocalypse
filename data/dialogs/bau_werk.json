@@ -1,0 +1,18 @@
+{
+  "start": {
+    "text": "Unter der Plane liegt eine Werkbank, und unter der Werkbank liegt ein Huber. Der andere Huber liegt in der Pumpe. Man hat sie im Leben oft verwechselt und tut es auch jetzt.\n\nEine Werkzeugrolle, Schrott zum Üben, und es könnte weitergehen.",
+    "options": [
+      {
+        "text": "Den Huber wegtragen und die Werkbank aufstellen.",
+        "needs": {"schrott": 6, "werkzeug": 1},
+        "to": "fertig"
+      },
+      {"text": "Später. Man soll nichts überstürzen, was seit Jahrzehnten liegt."}
+    ]
+  },
+  "fertig": {
+    "text": "Die Werkbank steht. Der Schraubstock klemmt, wie es sich gehört. Maier schaut herein und fragt, ob man hier auch Lungen macht.",
+    "do": ["add:raum_werk:1", "time:240", "xp:80"],
+    "options": [{"text": "Schön ist es geworden."}]
+  }
+}

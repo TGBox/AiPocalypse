@@ -1,8 +1,83 @@
 # Changelog
 
+## SemVer v0.284.0
+
+- 2026-12-30 (996f917): docs: describe the fortress, Stuttgart, the notice board and descendants
+- 2026-12-30 (2df9239): test(heritage): cover graves, heirlooms and inherited quirks
+- 2026-12-30 (2fd329c): feat(ui): start a new game as a descendant of an earlier hero
+
+## SemVer v0.283.0
+
+- 2026-12-30 (f1c23f7): feat(heritage): remember heroes, their graves and what runs in the family
+
+## SemVer v0.282.0
+
+- 2026-12-30 (f5de80c): test(stuttgart): cover the maps, the journeys and every verdict
+- 2026-12-30 (68aa66a): feat(stuttgart): add the train to a city that settles every argument
+
+## SemVer v0.281.0
+
+- 2026-12-30 (33b92f0): feat(ui): draw Stuttgart, its train, its horns and the tower
+
+## SemVer v0.280.0
+
+- 2026-12-30 (2ac454f): feat(ui): model FRIEDA, a pair of scales with the manners of an aunt
+
+## SemVer v0.279.1
+
+- 2026-12-30 (4d50639): fix(world): let things a greeting announces appear right away
+
+## SemVer v0.279.0
+
+- 2026-12-30 (f252ac2): test(quest): cover the notice board and stronger enemies
+- 2026-12-30 (282fd5b): feat(ui): draw the notice board, five funerals and five missing pieces
+
+## SemVer v0.278.0
+
+- 2026-12-30 (f8df984): feat(quest): add the notice board with work that changes every game
+
+## SemVer v0.277.0
+
+- 2026-12-30 (6420a60): feat(battle): let strong heroes meet stronger enemies
+
+## SemVer v0.276.0
+
+- 2026-12-30 (5db3f91): test(ulm): cover the rules, the urns and every result
+- 2026-12-30 (c8a8d21): feat(ulm): add the fight over the town after SPATZ, with a vote of the dead
+
+## SemVer v0.275.0
+
+- 2026-12-30 (c7a1f62): feat(ulm): draw the oath, the ballot urns and the depot
+
+## SemVer v0.274.0
+
+- 2026-12-30 (557e0d0): feat(ulm): let the collection service stretch the word dead
+
+## SemVer v0.273.0
+
+- 2026-12-30 (6d2f614): test(burg): cover rooms, larder, council and winter
+- 2026-12-30 (d37f31a): feat(ui): show the fortress in the notebook
+
+## SemVer v0.272.0
+
+- 2026-12-30 (7b13ab4): feat(burg): build up the fortress, hold council and face the goulash winter
+
+## SemVer v0.271.0
+
+- 2026-12-30 (277fb78): feat(burg): draw building sites, beds, crops and the big pot
+
+## SemVer v0.270.0
+
+- 2026-12-30 (0cc8a3d): feat(burg): add rooms, larder and people who move in
+
+## SemVer v0.269.0
+
+- 2026-12-30 (d773c01): feat(dialog): let an option use up things from the bag
+
 ## SemVer v0.268.0
 
-- 2026-12-29 (ca79e69): test: cover second questions and the life after the ending
+- 2026-12-29 (13f344e): Merge pull request #20 from TGBox/feature/nach-spatz
+- 2026-12-29 (344c2f4): test: cover second questions and the life after the ending
 - 2026-12-29 (ff4bec1): feat: let nine people talk about what became of SPATZ
 
 ## SemVer v0.267.1

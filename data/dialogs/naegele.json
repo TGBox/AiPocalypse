@@ -1,5 +1,6 @@
 {
   "_start": [
+    {"if": ["einzug_naegele"], "to": "burg_da"},
     {"if": ["naegele_tausch"], "to": "frei"},
     {"if": ["item:wartenummer"], "to": "frei"},
     {"if": ["quest:nummer:active"], "to": "start"},
@@ -62,6 +63,22 @@
   },
   "frei": {
     "text": "„Wissen Sie, dass es draußen Wetter gibt?“ Er sitzt noch, aber anders. Schräg. Fast verwegen. Seine Frau lehnt jetzt an ihm. Sie sieht zufrieden aus, soweit noch etwas da ist, das so aussehen kann.",
-    "options": [{"text": "Genießen Sie es."}]
+    "options": [
+      {
+        "text": "Auf der Wilhelmsburg ist ein Bett frei. Kommen Sie mit.",
+        "if": ["beds", "!einzug_naegele"],
+        "to": "burg_ein"
+      },
+      {"text": "Genießen Sie es."}
+    ]
+  },
+  "burg_ein": {
+    "text": "„Zieht es dort?“, fragt Herr Nägele. „Überall“, sagst du. Er nickt zufrieden und hebt seine Frau vom Stuhl. Sie ist sehr leicht, und unterwegs verliert sie einen Schuh mit Fuß. „Lassen Sie nur“, sagt er. „Den hat sie nie gemocht.“",
+    "do": ["flag:einzug_naegele", "add:bewohner:1", "xp:90", "karma:1", "remove:naegele"],
+    "options": [{"text": "Bis gleich auf der Burg."}]
+  },
+  "burg_da": {
+    "text": "„Südseite“, sagt Herr Nägele und klopft auf die Erde. „Und niemand ruft mich auf.“ Seine Frau sitzt am Beetrand. In ihr nistet eine Amsel. „Sie singt wieder“, sagt er.",
+    "options": [{"text": "Schön, dass Sie da sind."}]
   }
 }

@@ -1,0 +1,20 @@
+{
+  "start": {
+    "text": "Das Ohr klebt an der Wand, mit der Öffnung nach innen. Es zuckt. Wenn du dein eigenes danebenhältst, hörst du zwei Leute streiten. Es klingt interessant.",
+    "options": [
+      {"text": "Hineinflüstern: „Komm nach Hause.“", "to": "sanft"},
+      {"text": "Erst zu Ende lauschen.", "to": "lauschen"},
+      {"text": "Liegen lassen."}
+    ]
+  },
+  "sanft": {
+    "text": "Es löst sich von selbst und rollt in deine Hand. Es ist warm. Irgendwo in der Stadt sagt ein Mann laut: „Was?“",
+    "do": ["job:da:teil:0", "karma:1", "xp:30", "removeobj"],
+    "options": [{"text": "Einpacken und weg."}]
+  },
+  "lauschen": {
+    "text": "Es geht um Geld. Dann um eine Schwägerin. Dann um ein Versteck. Dann knallt es, und einer sagt: „So.“ Du gehst zum Versteck. Die Schwägerin war schon da, aber sie hat nicht alles tragen können.",
+    "do": ["job:da:teil:0", "item:pfandbon:35", "xp:40", "time:30", "removeobj"],
+    "options": [{"text": "Einpacken und weg."}]
+  }
+}

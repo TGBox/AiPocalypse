@@ -64,6 +64,10 @@ var difficulty: String = Rules.DEFAULT_DIFFICULTY
 var wanted: Dictionary = {}
 ## Victims nobody saw dying, by map. They are found on the next visit.
 var unsolved: Dictionary = {}
+## Work from the notice board, see core/jobs.gd.
+var jobs: Dictionary = {}
+## The hero of an earlier game this one descends from, see core/ancestry.gd.
+var ancestor: Dictionary = {}
 var finished: bool = false
 ## Decides which weather this game gets, and everything that is up to Chance.
 var weather_seed: int = 0
@@ -99,8 +103,10 @@ static func create(choice: Dictionary) -> GameState:
 		"wundspray": 3, "pfandbon": 25, "vesper": 1, "dietrich": 6,
 	}
 	state.weather_seed = randi()
-	state.hero["hp"] = state.max_hp()
 	state.set_quest("wasser", "active")
+	if choice.has("ancestor"):
+		Ancestry.inherit(state, choice)
+	state.hero["hp"] = state.max_hp()
 	return state
 
 
@@ -140,7 +146,7 @@ func level() -> int:
 
 
 func max_hp() -> int:
-	return maxi(5, Rules.max_hp(attribute("strength"), level()) + bonus("hp"))
+	return maxi(5, Rules.max_hp(attribute("strength"), level()) + bonus("hp") + Home.extra_life(self))
 
 
 func max_ap() -> int:
@@ -256,6 +262,7 @@ func update_hero_unit(unit: Unit) -> void:
 	unit.melee = skill("melee")
 	unit.armor = {"block": protection("block"), "absorb": protection("absorb")}
 	unit.reload_cost = reload_cost()
+	unit.edge = Home.edge(self)
 	unit.equip(str(hero["weapon"]) if str(hero["weapon"]) != "" else "fists")
 	unit.loaded = int(hero["loaded"].get(unit.weapon_id, 0))
 	unit.arms_crippled = "arms" in injuries
@@ -395,6 +402,8 @@ func check(condition: String) -> bool:
 			return Company.trust(self, part[1]) >= int(part[2])
 		"trait":
 			return part[1] in hero["traits"]
+		"kills":
+			return killed() >= int(part[1])
 		"day":
 			return day() >= int(part[1])
 		"chance":
@@ -403,6 +412,8 @@ func check(condition: String) -> bool:
 			return dry_days >= int(part[1])
 		"night":
 			return is_night()
+		"beds":
+			return Home.free_beds(self) > 0
 	return flags.has(condition)
 
 
@@ -424,7 +435,18 @@ func option_price(option: Dictionary) -> int:
 func option_allowed(option: Dictionary) -> bool:
 	if option.has("skill") and skill(str(option["skill"])) < int(option["min"]):
 		return false
-	return count("pfandbon") >= option_price(option)
+	return count("pfandbon") >= option_price(option) and has_all(option.get("needs", {}))
+
+
+## Whether everything is in the backpack that an option uses up, given as {item: amount}.
+func has_all(needs: Dictionary) -> bool:
+	return needs.keys().all(func(id: String) -> bool: return count(id) >= int(needs[id]))
+
+
+## The things an option uses up, as in "4 × Sortierter Schrott".
+func needs_text(needs: Dictionary) -> String:
+	return ", ".join(needs.keys().map(func(id: String) -> String:
+		return "%d %s" % [int(needs[id]), Language.t("Bons")] if id == "pfandbon" else "%d × %s" % [int(needs[id]), Content.item(id)["name"]]))
 
 
 func start_node(dialog: Dictionary) -> String:
@@ -463,6 +485,14 @@ func apply(effect: String) -> String:
 			return Language.t("Das Wasser der Burg reicht %s Tage länger.") % part[1]
 		"quest":
 			return set_quest(part[1], part[2])
+		"job":
+			match part[1]:
+				"take":
+					return Jobs.take(self, part[2])
+				"claim":
+					return Jobs.claim(self, part[2])
+				"da":
+					Jobs.finish(self, part[2], part[3])
 		"lore":
 			if learn(part[1]):
 				return Language.t("Neu in der Chronik: %s.") % Content.lore(part[1])["title"]
@@ -679,6 +709,14 @@ func count_kill(type: String) -> void:
 	kills[type] = int(kills.get(type, 0)) + 1
 
 
+## How many lives the hero has ended so far.
+func killed() -> int:
+	var total: int = 0
+	for type: String in kills:
+		total += int(kills[type])
+	return total
+
+
 func karma_title() -> String:
 	var title: String = ""
 	for raw: Variant in Content.texts()["karma_titles"]:
@@ -701,7 +739,7 @@ func to_dict() -> Dictionary:
 		"finished": finished, "tracked": tracked, "lead": lead, "lore": lore,
 		"reputation": reputation, "counters": counters, "water_bonus": water_bonus,
 		"bonds": bonds, "orders": orders, "offended": offended, "injuries": injuries, "difficulty": difficulty,
-		"weather_seed": weather_seed, "wanted": wanted, "unsolved": unsolved,
+		"weather_seed": weather_seed, "wanted": wanted, "unsolved": unsolved, "jobs": jobs, "ancestor": ancestor,
 	}
 
 
@@ -743,10 +781,14 @@ static func from_dict(data: Dictionary) -> GameState:
 	state.water_bonus = int(data.get("water_bonus", 0))
 	state.wanted = data.get("wanted", {})
 	state.unsolved = data.get("unsolved", {})
+	state.jobs = data.get("jobs", {})
+	state.ancestor = data.get("ancestor", {})
 	if not data.has("wanted"):
 		state._hand_out_picks()
 	if not data.has("lead"):
 		state._restock("seil")
+	if not data.has("jobs"):
+		state._restock("schrott")
 	if data.has("region_position"):
 		state.region_position = Vector2(float(data["region_position"][0]), float(data["region_position"][1]))
 	return state

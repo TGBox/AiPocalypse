@@ -1,0 +1,26 @@
+{
+  "start": {
+    "text": "Vier Skelette im Sonntagsanzug sitzen in der ersten Reihe. Der Nachbar stellt sie vor: „Karl, Otto, Heinz und der Neue.“ Er beugt sich zu dir. „Alle vier nach dem Mittagessen. Sie war aber auch eine gute Köchin.“",
+    "options": [
+      {"text": "„Sie hat alle vier vergiftet.“", "to": "wahr"},
+      {"text": "„Die Liebe ging durch den Magen.“", "skill": "speech", "min": 40, "to": "luege"},
+      {"text": "Vom Leichenschmaus kosten.", "to": "dritte"},
+      {"text": "Noch nicht. Der läuft nicht weg."}
+    ]
+  },
+  "wahr": {
+    "text": "Der Nachbar nickt. „Das wusste jeder. Aber keiner wollte fragen, es gab ja immer Nachtisch.“ Einem der Herren klappt der Unterkiefer herunter. Er war wohl der Einzige, der es nicht wusste.",
+    "do": ["job:da:grab:1", "karma:1", "removeobj"],
+    "options": [{"text": "Erde zu Erde."}]
+  },
+  "luege": {
+    "text": "„Und zwar ganz hindurch“, sagst du. Der Nachbar schluchzt. Du setzt Elfriede zu ihren Männern, in die Mitte, und legst ihr einen Löffel in die Hand. So eine harmonische Ehe zu fünft hat Ulm noch nicht gesehen.",
+    "do": ["job:da:grab:1", "karma:2", "xp:80", "removeobj"],
+    "options": [{"text": "Erde zu Erde."}]
+  },
+  "dritte": {
+    "text": "Es gibt Pilzragout. Es ist hervorragend. Beim dritten Löffel siehst du, dass niemand sonst isst und alle dich sehr freundlich ansehen. Einer rückt schon einen fünften Stuhl zurecht.",
+    "do": ["job:da:grab:1", "hurt:14", "xp:120", "removeobj"],
+    "options": [{"text": "Erde zu Erde."}]
+  }
+}

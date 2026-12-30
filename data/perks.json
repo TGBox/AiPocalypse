@@ -44,10 +44,56 @@
       "name": "Erblich vorbelastet",
       "text": "Deine Mutter war Einbrecherin, dein Vater lag im Safe. Dein Gesicht hängt seit der Taufe in drei Revieren.",
       "effects": {"skill:locks": 20, "lock_ease": 5, "skill:speech": -15}
+    },
+    "erb_finger": {
+      "name": "Nervöser Zeigefinger",
+      "text": "Er zuckt in der Nähe von Fremden. Dein Vorfahr hat ihn auch so bekommen, an der Hand eines anderen.",
+      "effects": {"crit": 7, "skill:sneak": -12},
+      "heir": ["kills:40"]
+    },
+    "erb_gesicht": {
+      "name": "Fahndungsgesicht",
+      "text": "Alte Leute wechseln die Straßenseite. Schlösser gehen von allein auf, damit du nicht klopfst.",
+      "effects": {"skill:locks": 15, "skill:barter": -15},
+      "heir": ["!karma:-5"]
+    },
+    "erb_heilig": {
+      "name": "Heiligenschein, undicht",
+      "text": "Er brummt, leuchtet im Dunkeln und tropft. Die Leute vertrauen dir. Motten auch.",
+      "effects": {"skill:speech": 12, "skill:sneak": -15},
+      "heir": ["karma:14"]
+    },
+    "erb_ohrwurm": {
+      "name": "Ohrwurm von SPATZ",
+      "text": "Eine nette Stimme sagt dir jeden Morgen, dass du tot bist. Man gewöhnt sich daran, sie kennt sich mit Technik aus.",
+      "effects": {"skill:electronics": 15, "attribute:perception": -1},
+      "heir": ["ende_anruf|ende_amt|ende_doktor|ende_retoure|ende_flaschen|ende_beschluss|ende_stelle"]
+    },
+    "erb_zweiter": {
+      "name": "Immer der Zweite",
+      "text": "Seit Stuttgart lässt deine Familie anderen den Vortritt. Aus Höflichkeit, sagt ihr. Der Erste widerspricht nie.",
+      "effects": {"evasion": 6, "sequence": -4},
+      "heir": ["frieda_ende"]
+    },
+    "erb_magen": {
+      "name": "Gulaschmagen",
+      "text": "Dein Vorfahr hat den Winter in der Burg überlebt. Frag nicht, womit. Dein Magen fragt auch nicht.",
+      "effects": {"food": 1, "hp": -5},
+      "heir": ["winter_vorbei"]
+    },
+    "erb_knie": {
+      "name": "Das Familienknie",
+      "text": "Es sagt das Wetter voraus und beim Schleichen auch dich. Dafür kennt ihr alle Ärzte beim Vornamen.",
+      "effects": {"skill:medicine": 15, "skill:sneak": -10},
+      "heir": []
     }
   },
   "perks": {
-    "zaeh": {"name": "Zäher Hund", "text": "15 Trefferpunkte mehr. Die Würmer werden fluchen.", "effects": {"hp": 15}},
+    "zaeh": {
+      "name": "Zäher Hund",
+      "text": "15 Trefferpunkte mehr. Die Würmer werden fluchen.",
+      "effects": {"hp": 15}
+    },
     "flott": {
       "name": "Leichtfuß",
       "text": "1 Aktionspunkt mehr. Du läufst, als hätte dich schon mal etwas am Knöchel gehabt.",

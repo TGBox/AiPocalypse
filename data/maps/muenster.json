@@ -85,6 +85,15 @@
       "name": "Loser Stein",
       "text": "Er wackelt. Darunter kommt es kalt heraus, und es riecht nach Fuß.",
       "loot": {"pfandbon": 60, "goldzahn": 2, "akku": 6, "buch_funk": 1}
+    },
+    {
+      "id": "wahlurne",
+      "at": [23, 8],
+      "prop": "plinth",
+      "name": "Wahlurne Nord",
+      "text": "Eine Urne. Diesmal für Stimmen.",
+      "dialog": "urne_muenster",
+      "if": ["wahl_da", "!ulm_neu"]
     }
   ],
   "units": [

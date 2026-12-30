@@ -1,0 +1,65 @@
+{
+  "_start": [
+    {"if": ["ulm_neu"], "to": "danach"},
+    {"if": ["!nachfolge_da"], "to": "zu"},
+    {"if": ["ja_stecker"], "to": "ja"},
+    {"if": [], "to": "start"}
+  ],
+  "zu": {
+    "text": "„Erst den Ausrufer fragen“, heißt es. „Der steht da drüben und schreit. Man kann ihn nicht verfehlen, man hat es versucht.“",
+    "options": [{"text": "Gut."}]
+  },
+  "start": {
+    "text": "„Die Lösung ist einfach“, sagt Schwester Finster zu einem Laternenpfahl. „Alles aus. Wer nichts sieht, hat keine Angst vor dem, was er sieht.“ Du räusperst dich. Sie dreht sich um. „Ach, du bist hier drüben.“",
+    "options": [
+      {"text": "Und was fehlt dir wirklich?", "to": "wunsch"},
+      {"text": "Und wenn die anderen gewinnen?", "to": "andere"},
+      {"text": "Ich überlege es mir."}
+    ]
+  },
+  "wunsch": {
+    "text": "Sie nimmt die Brille ab. „Darf ich dir etwas sagen? Ich habe Angst im Dunkeln.“ Es wird sehr still. „Seit neun Jahren. Ich habe um Mitternacht Dienst in der Krypta. Da unten hustet jemand. Es ist sonst keiner da. Ich huste dann zurück, aus Höflichkeit.“",
+    "options": [
+      {
+        "text": "Ein Nachtlicht. Ganz klein. Es ist fast aus.",
+        "needs": {"akku": 3, "schrott": 1},
+        "to": "danke"
+      },
+      {
+        "text": "Der Husten in der Krypta: Das ist die Heizung.",
+        "skill": "mechanics",
+        "min": 45,
+        "to": "husten"
+      },
+      {"text": "Mal sehen."}
+    ]
+  },
+  "ja": {
+    "text": "Schwester Finster leuchtet leise. „Ein bisschen Licht für jeden“, sagt sie. „Unter der Kleidung. Das kann man vertreten.“",
+    "options": [{"text": "Bis zum Schwören."}]
+  },
+  "danke": {
+    "text": "Sie nimmt das Licht unter die Kutte. Ihr Bauch leuchtet jetzt wie der einer Laterne. „Es ist eine Reliquie“, sagt sie fest. „Reliquien dürfen das.“ Sie sieht zum ersten Mal, wie du aussiehst. Sie sagt nichts dazu, das ist nett.",
+    "do": ["flag:ja_stecker", "rep:stecker:8", "xp:120", "karma:2"],
+    "options": [{"text": "Abgemacht."}]
+  },
+  "danach": {
+    "text": "„Es ist heller geworden“, sagt sie vorwurfsvoll. Dann, leiser: „Lass es ruhig so.“",
+    "alt": [
+      {
+        "if": ["ulm_stecker"],
+        "text": "„Es ist vollbracht“, sagt sie zu einer Regentonne. „Ab neun ist Nacht, für alle.“ Hinter ihr laufen zwei Ratsherren ineinander. Einer entschuldigt sich beim anderen für dessen Nase."
+      }
+    ],
+    "options": [{"text": "Alles Gute."}]
+  },
+  "husten": {
+    "text": "„Die Heizung“, wiederholt sie. „Wir haben seit 2071 keine Heizung.“ Ihr seht euch an. „Dann eben eine alte Heizung“, sagst du. Sie nickt lange. „Eine alte Heizung namens Bruder Volt“, sagt sie. „Damit kann ich leben. Er ja offenbar auch.“",
+    "do": ["flag:ja_stecker", "rep:stecker:8", "xp:140"],
+    "options": [{"text": "Grüß ihn schön."}]
+  },
+  "andere": {
+    "text": "„Dann wird es hell“, sagt sie und schaudert. „Weißt du, wie das hier aussieht, wenn man es sieht?“ Du siehst dich um. Sie hat nicht unrecht.",
+    "options": [{"text": "Und was fehlt dir wirklich?", "to": "wunsch"}, {"text": "Ich überlege es mir."}]
+  }
+}

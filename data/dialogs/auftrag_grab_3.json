@@ -1,0 +1,30 @@
+{
+  "start": {
+    "text": "Alfred Nübling liegt im Sarg, rosig und hellwach. „Ich will es hören“, sagt er. „Alle hören immer nur zu, wenn man tot ist. Also bin ich tot.“ Seine Frau steht daneben und hat die Schaufel schon in der Hand. „Fangen Sie an“, sagt sie. „Ich habe Zeit.“",
+    "options": [
+      {"text": "„Er lebt noch.“", "to": "wahr"},
+      {"text": "„Er war der beste Zuhörer der Welt.“", "skill": "speech", "min": 40, "to": "luege"},
+      {
+        "text": "Anfangen zu schaufeln.",
+        "to": "dritte",
+        "sure": "Er lebt. Er sagt nur, dass er tot ist. Eine Schaufel unterscheidet das nicht."
+      },
+      {"text": "Noch nicht. Der läuft nicht weg."}
+    ]
+  },
+  "wahr": {
+    "text": "„Das sagen Sie“, sagt seine Frau. Alfred sagt: „Ich verbitte mir das!“ und zieht den Deckel zu. Man einigt sich darauf, ihn bis Sonntag liegen zu lassen und dann noch einmal zu fragen.",
+    "do": ["job:da:grab:3", "karma:1", "removeobj"],
+    "options": [{"text": "Erde zu Erde."}]
+  },
+  "luege": {
+    "text": "Du redest vierzig Minuten. Alfred weint vor Glück. Beim Satz „und er widersprach nie“ sieht er seine Frau an, und sie sieht ihn an, und auf einmal legt sie die Schaufel weg und steigt zu ihm hinein. „Rück mal“, sagt sie. Der Deckel geht zu. Du gehst leise.",
+    "do": ["job:da:grab:3", "karma:2", "xp:80", "removeobj"],
+    "options": [{"text": "Erde zu Erde."}]
+  },
+  "dritte": {
+    "text": "Bei der dritten Schaufel fragt es von unten: „Ist das schon die Rede?“ Bei der zehnten: „Etwas lauter bitte!“ Bei der zwanzigsten ist er zufrieden. Seine Frau gibt dir die Hand. Sie hat einen sehr festen Händedruck.",
+    "do": ["job:da:grab:3", "karma:-8", "xp:60", "residents:-1", "removeobj"],
+    "options": [{"text": "Erde zu Erde."}]
+  }
+}

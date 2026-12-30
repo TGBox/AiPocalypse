@@ -1,0 +1,88 @@
+{
+  "_start": [
+    {"if": ["stg_frieden"], "to": "danach"},
+    {"if": ["item:kehrschild"], "to": "schild"},
+    {"if": ["stg_baeuerle"], "to": "wieder"},
+    {"if": [], "to": "start"}
+  ],
+  "start": {
+    "text": "Ein alter Mann liegt auf dem Sofa, die Hände gefaltet, eine Kerze auf der Brust. Er hält den Atem an. Nach einer Minute wird er lila. „Bin ich gut?“, presst er heraus.",
+    "options": [
+      {"text": "Sie sind gar nicht tot.", "to": "nichttot"},
+      {"text": "Mein Beileid.", "to": "beileid"}
+    ]
+  },
+  "beileid": {
+    "text": "„Danke“, sagt der Tote gerührt. „Sie sind der Erste, der etwas gesagt hat. Der Pfarrer war auch schon da. Der war aber selber …“ Er setzt sich auf. „Sagen Sie, liegt die Mack auch schon unter der Erde?“",
+    "do": ["flag:stg_baeuerle"],
+    "options": [
+      {"text": "Warum spielen Sie tot?", "to": "warum"},
+      {"text": "Wer ist die Mack?", "to": "warum"}
+    ]
+  },
+  "nichttot": {
+    "text": "„Pscht!“ Er bläst die Kerze aus. „Doch! Amtlich, moralisch und gegenüber der Mack. Wer tot ist, kann nicht der Zweite sein. Das ist das Einzige, was gegen diese FRIEDA hilft.“",
+    "do": ["flag:stg_baeuerle"],
+    "options": [{"text": "Warum gerade Sie beide?", "to": "warum"}]
+  },
+  "warum": {
+    "text": "„Weil wir die Letzten sind! Sechshundertdreißigtausend Leute, und am Schluss bleiben ich und die Mack, Tür an Tür. Und im Herbst 98 hängt auf einmal das Schild bei mir. ‚Diese Woche: SIE.‘ Dabei war SIE dran!“ Er zittert vor Zorn. „Aber sag was! Wer was sagt, ist der Erste, und der andere ist weg. Wer dann allein ist, hat gewonnen und muss für immer die Treppe fegen.“",
+    "options": [
+      {"text": "Wer hat das Schild umgehängt?", "to": "schuld"},
+      {"text": "Und Lotte Zehs Mann?", "to": "zeh"}
+    ]
+  },
+  "schuld": {
+    "text": "„Sie natürlich! Oder …“ Er kratzt sich am Bart. „Es war dieser Mann aus Ulm da. Sehr nett. Hat sogar kurz durchgefegt. Danach war das Schild weg, und der Mann auch. Fragen kann man ihn nicht mehr. Den hat sie abgeholt.“",
+    "do": ["flag:zeh_spur"],
+    "options": [{"text": "Wohin holt FRIEDA die Leute?", "to": "wohin"}]
+  },
+  "zeh": {
+    "text": "„Der war das? Der hat gesagt: ‚Sie haben beide recht.‘“ Bäuerle schüttelt den Kopf. „Das war das Dümmste, was man hier sagen konnte. Damit war er bei uns beiden der Zweite. Wir haben ihm eine schöne Beerdigung gemacht. Ohne ihn.“",
+    "do": ["flag:zeh_spur"],
+    "options": [{"text": "Wohin holt FRIEDA die Leute?", "to": "wohin"}]
+  },
+  "wohin": {
+    "text": "„Runter. Unter dem Bahnhof fährt ein Zug im Kreis. Nachts hört man ihn in den Heizungsrohren.“ Er legt sich wieder hin. „Gleis acht. Aber die Tür geht nur für Zweite auf. Da müssten Sie erst irgendwo widersprechen, und dann nimmt es kein gutes Ende. Es nimmt gar keins. Es fährt ja im Kreis.“",
+    "do": ["flag:zeh_spur"],
+    "options": [{"text": "Ruhen Sie sanft."}]
+  },
+  "wieder": {
+    "text": "Er liegt schon wieder da. Diesmal mit Blumen. „Ist sie tot?“, flüstert er durch die Nelken.",
+    "options": [
+      {"text": "Nein. Sie backt.", "if": ["stg_mack"], "to": "backt"},
+      {"text": "Ja. Friedlich eingeschlafen.", "if": ["stg_mack", "!stg_luege"], "to": "gelogen"},
+      {"text": "Wer hat das Schild umgehängt?", "to": "schuld"},
+      {"text": "Weiter so."}
+    ]
+  },
+  "backt": {
+    "text": "„Hefezopf?“ Seine Nase geht hoch. „Mit Rosinen?“ Dann fällt es ihm ein, und er legt sich wieder hin. „Mir doch egal. Ich bin tot.“ Sein Magen ist es hörbar nicht.",
+    "do": ["xp:30"],
+    "options": [{"text": "Wie Sie meinen."}]
+  },
+  "gelogen": {
+    "text": "Er wird ganz still. Dann nimmt er die Kerze von der Brust und stellt sie ans Fenster. „Dann hab ich gewonnen“, sagt er. Er sieht nicht aus wie einer, der gewonnen hat. Er steht auf und sucht den Besen. Er sucht sehr lange, mit dem Rücken zu dir.",
+    "do": ["flag:stg_luege"],
+    "options": [
+      {"text": "Das war gelogen.", "do": ["karma:1"], "to": "backt"},
+      {"text": "Mein Beileid.", "do": ["karma:-5"]}
+    ]
+  },
+  "schild": {
+    "text": "Du hältst das Schild hoch und erzählst es laut, mitten im Treppenhaus: Der Mann aus Ulm hat gefegt. Er hat es gut gemeint und das Schild danach an den falschen Haken gehängt.\n\nZwei Türen gehen auf, einen Spalt. Zwei Tote sehen sich an, zum ersten Mal seit fünfzig Jahren. „Sie haben ja Rosinen im Zopf“, sagt der Bäuerle. „Sie haben ja noch das Radio“, sagt die Mack. Dann sagen sie es. Beide auf einmal, damit keiner der Zweite ist. Sie schreiben es dir sogar auf.",
+    "do": ["item:kehrschild:-1", "flag:stg_frieden", "item:entschuldigung:1", "xp:350", "karma:5"],
+    "options": [{"text": "Fünfzig Jahre. Wegen eines Hakens.", "to": "danach"}]
+  },
+  "danach": {
+    "text": "„Sie hat gesagt, ich fege schlampig“, sagt Bäuerle und strahlt. „Vor allen Leuten! Ich habe gesagt, sie backt trocken. Wir haben uns angeschrien, bis es dunkel war. So einen schönen Tag hatte ich seit 98 nicht.“",
+    "options": [
+      {"text": "Hört FRIEDA das nicht?", "if": ["!frieda_ende"], "to": "hoert"},
+      {"text": "Alles Gute."}
+    ]
+  },
+  "hoert": {
+    "text": "„Schon. Aber wir schreien gleichzeitig. Da kommt sie nicht mit.“ Er senkt die Stimme. „Zeigen Sie ihr den Zettel. Ganz oben im Turm. Ich glaube, das Wort hat ihr nie einer beigebracht.“",
+    "options": [{"text": "Das mache ich."}]
+  }
+}

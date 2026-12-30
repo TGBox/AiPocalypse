@@ -1,0 +1,18 @@
+{
+  "start": {
+    "text": "Der Boden ist so hart, dass Gustl hier nicht einmal jemanden begraben wollte. „Man müsste ihn auflockern“, sagt er. „Und düngen. Dünger hätte ich.“ Er sieht zu Reihe vier hinüber. „Vier Stück, alle aus derselben Familie. Die haben sich immer ein Haus mit Garten gewünscht.“",
+    "options": [
+      {
+        "text": "Umgraben. Familie Pfleiderer zieht um.",
+        "needs": {"schrott": 3, "pfandbon": 30},
+        "to": "fertig"
+      },
+      {"text": "Später. Man soll nichts überstürzen, was seit Jahrzehnten liegt."}
+    ]
+  },
+  "fertig": {
+    "text": "Drei Beete. Gustl spricht ein paar Worte, zieht eine Schnur und steckt Schilder. Auf einem steht „Zwiebeln“, auf einem „Ruhe sanft“. Er hat sie verwechselt, aber beide stimmen.\n\nAm Abend kommt der erste grüne Trieb heraus. Er sieht aus, als hätte er Schultern.",
+    "do": ["add:raum_garten:1", "time:240", "xp:80"],
+    "options": [{"text": "Schön ist es geworden."}]
+  }
+}

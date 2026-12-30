@@ -14,6 +14,7 @@ const FRAMING: Dictionary = {
 	"croc": [9.0, 40.0, -0.75, 9.0], "mower": [10.0, 34.0, -0.45], "silverfish": [7.0, 34.0, -0.60],
 	"olm": [8.0, 40.0, -0.75, 9.0], "brain": [31.0, 30.0, -0.30], "dough": [14.0, 36.0, -0.30],
 	"merged": [36.0, 44.0, -0.25], "catfish": [13.0, 46.0, -0.45], "organ": [8.0, 24.0, -0.30], "builder": [58.0, 62.0, -0.30],
+	"scales": [36.0, 50.0, -0.25],
 	"jar": [40.2, 26.5, -0.22],
 }
 ## Nobody looks up to a talking head, so the camera is lower than on the map.
@@ -53,11 +54,13 @@ func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), Color(0.10, 0.11, 0.09))
 	for i: int in 9:
 		draw_rect(Rect2(0, i * size.y / 9.0, size.x, size.y / 18.0), Color(0.13, 0.13, 0.10))
-	if look.has("scene"):
+	# A figure may step into a whole scene for some moments of a conversation.
+	var scene: String = str(look.get("scene", look["figure_scene"] if node in look.get("moments", []) else ""))
+	if scene != "":
 		_painter.time = _time
 		_painter.talking = talking > 0.0
 		_painter.begin(self, size, _sharpness())
-		SceneBook.draw(str(look["scene"]), node, _painter)
+		SceneBook.draw(scene, node, _painter)
 		_painter.finish()
 	elif look.has("kind"):
 		_draw_figure()

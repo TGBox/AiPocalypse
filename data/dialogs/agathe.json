@@ -1,5 +1,6 @@
 {
   "_start": [
+    {"if": ["einzug_agathe"], "to": "burg_da"},
     {"if": ["alle_wach"], "to": "danach"},
     {"if": ["halm_wach"], "to": "wach"},
     {"if": ["traf_agathe"], "to": "wieder"},
@@ -95,12 +96,24 @@
         "to": "keller"
       },
       {"text": "Die anderen elf wecke ich auch noch.", "if": ["!alle_wach"]},
+      {
+        "text": "Auf der Wilhelmsburg ist ein Bett frei. Kommen Sie mit.",
+        "if": ["beds", "!einzug_agathe"],
+        "to": "burg_ein"
+      },
       {"text": "Sie haben gut aufgepasst.", "do": ["karma:1", "xp:20"], "to": "lob"}
     ]
   },
   "lob": {
     "text": "Sie stellt die Suppe ab und richtet ihr Häubchen. Es dauert eine Weile. „Dann habe ich jetzt Feierabend?“, fragt sie. Sie sagt es wie jemand, der das Wort nur aus Büchern kennt.",
-    "options": [{"text": "Ja. Für heute."}]
+    "options": [
+      {
+        "text": "Auf der Wilhelmsburg ist ein Bett frei. Kommen Sie mit.",
+        "if": ["beds", "!einzug_agathe"],
+        "to": "burg_ein"
+      },
+      {"text": "Ja. Für heute."}
+    ]
   },
   "danach": {
     "text": "„Alle Betten leer“, sagt Agathe. „Und keines davon musste ich danach abkochen.“ Sie sieht sich um. „Bleiben Sie zum Essen? Es gibt Suppe. Ich habe eine neue angefangen, 2140.“",
@@ -119,6 +132,11 @@
         "text": "Was klopft da im Keller?",
         "if": ["!quest:ersatzteile:active", "!quest:ersatzteile:done"],
         "to": "keller"
+      },
+      {
+        "text": "Auf der Wilhelmsburg ist ein Bett frei. Kommen Sie mit.",
+        "if": ["beds", "!einzug_agathe"],
+        "to": "burg_ein"
       },
       {"text": "Ich habe schon gegessen."}
     ]
@@ -139,5 +157,14 @@
       "xp:180"
     ],
     "options": [{"text": "Danke, Schwester."}]
+  },
+  "burg_ein": {
+    "text": "„Ein Bett? Für mich?“ Agathe sieht zu ihrem Wagen, zur Suppe, zur leeren Station. „Ich habe noch nie in einem gelegen. Nur daneben gestanden.“ Sie bindet die Schürze fester. „Haben Sie dort Kranke?“ Sie fragt es wie andere Leute nach dem Meer.",
+    "do": ["flag:einzug_agathe", "add:bewohner:1", "xp:90", "karma:1", "remove:agathe"],
+    "options": [{"text": "Bis gleich auf der Burg."}]
+  },
+  "burg_da": {
+    "text": "„Vier Fälle heute“, sagt Agathe glücklich. „Zwei Husten, ein Bein und ein Herr, der nur Aufmerksamkeit wollte. Den habe ich eingegipst.“ Auf dem Nachttisch steht Suppe von 2140. Sie ist der ganze Stolz der Station.",
+    "options": [{"text": "Schön, dass Sie da sind."}]
   }
 }

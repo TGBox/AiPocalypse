@@ -1,0 +1,41 @@
+{
+  "from": 8,
+  "kinds": {
+    "alt": {
+      "name": "%s, uralt",
+      "life": 1.7,
+      "skill": 6,
+      "edge": 3,
+      "xp": 1.8,
+      "size": 1.12,
+      "tint": "#d8d2c0"
+    },
+    "oma": {
+      "name": "%s, Großmutter",
+      "life": 1.5,
+      "skill": 10,
+      "edge": 4,
+      "xp": 2.0,
+      "size": 1.28,
+      "tint": "#8a7a96"
+    },
+    "wut": {
+      "name": "%s, nicht ausgeschlafen",
+      "life": 1.35,
+      "skill": 12,
+      "edge": 6,
+      "xp": 1.9,
+      "size": 1.06,
+      "tint": "#b0402c"
+    },
+    "zaeh": {
+      "name": "%s, zum zweiten Mal hier",
+      "life": 2.1,
+      "skill": 2,
+      "edge": 2,
+      "xp": 2.0,
+      "size": 1.1,
+      "tint": "#6c8a5a"
+    }
+  }
+}

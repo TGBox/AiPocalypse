@@ -25,6 +25,15 @@
         "quest:gary_eis:active",
         "say:Neben dir summt ein weißer Lieferwagen. Er ist das Einzige auf dem Platz, was noch funktioniert, und das ist verdächtig."
       ]
+    },
+    {
+      "id": "nachfolge",
+      "if": ["finale", "weiter"],
+      "do": [
+        "place:weinhof",
+        "quest:nachfolge:active",
+        "say:Über den Platz rollt ein Abholwagen und fragt jeden, der sitzt, ob er tot ist. Vom Weinhof her hört man Geschrei. Es klingt nach Politik."
+      ]
     }
   ],
   "objects": [
@@ -258,6 +267,23 @@
       "name": "Nächtliche Baustelle",
       "text": "Ein Haufen aus Quadern, Gerüst und Knochen, nach Größe sortiert.",
       "dialog": "baustelle"
+    },
+    {
+      "id": "schwarzes_brett",
+      "at": [29, 22],
+      "prop": "board",
+      "name": "Schwarzes Brett",
+      "text": "Arbeit für Leute mit Schaufel, starken Nerven oder beidem.",
+      "dialog": "brett"
+    },
+    {
+      "id": "saeule_ulm",
+      "at": [34, 18],
+      "prop": "terminal",
+      "name": "Schlichtungssäule, neu in Ulm",
+      "text": "„Streit? Drücken Sie. Sie kommen als Erster dran.“ Es hat sich schon eine Schlange gebildet. Sie wird hinten kürzer.",
+      "dialog": "saeule_ulm",
+      "if": ["frieda_ulm"]
     }
   ],
   "units": [

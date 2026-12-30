@@ -1,0 +1,56 @@
+{
+  "start": {
+    "text": "Der Topf brodelt. Oben schwimmt ein Lorbeerblatt, darunter schwimmt etwas mit einem Knopf. Hedwig hat eine Regel aufgestellt: Was hineinkommt, darf vorher nicht gegrüßt haben.",
+    "alt": [
+      {
+        "if": ["!num:vorrat:3"],
+        "text": "Der Topf ist fast leer. Am Grund liegt der Löffel, und vier Leute sehen den Löffel an. Einer hat schon die Serviette umgebunden."
+      }
+    ],
+    "options": [
+      {
+        "text": "Drei Vesper hineinwerfen, mit Papier. Ein Topf.",
+        "needs": {"vesper": 3},
+        "do": ["add:vorrat:1"],
+        "to": "start"
+      },
+      {
+        "text": "Zwei Maultaschen, eine Schweigeminute. Ein Topf.",
+        "needs": {"maultasche": 2},
+        "do": ["add:vorrat:1"],
+        "to": "start"
+      },
+      {
+        "text": "Eine Rote Wurst. Ein Topf, zwei Fragen.",
+        "needs": {"rotewurst": 1},
+        "do": ["add:vorrat:1"],
+        "to": "start"
+      },
+      {
+        "text": "Zwei frische Brote zum Tunken. Zwei Töpfe.",
+        "needs": {"frisches_brot": 2},
+        "do": ["add:vorrat:2"],
+        "to": "start"
+      },
+      {
+        "text": "Das Mammut. Es war mal größer. Drei Töpfe.",
+        "needs": {"rohes_mammut": 1},
+        "do": ["add:vorrat:3"],
+        "to": "start"
+      },
+      {
+        "text": "Lebensmittel für hundert Bons bestellen. Vier Töpfe.",
+        "needs": {"pfandbon": 100},
+        "do": ["add:vorrat:4"],
+        "to": "start"
+      },
+      {"text": "Den großen Zeh hineinhalten, um die Temperatur zu prüfen.", "if": ["!zeh_weg"], "to": "zeh"},
+      {"text": "Umrühren und weitergehen."}
+    ]
+  },
+  "zeh": {
+    "text": "Es zischt. Als du den Fuß herausziehst, fehlt etwas. Es tut kaum weh, das ist das Beunruhigende. „Ein halber Topf“, sagt Hedwig anerkennend und legt den Deckel darauf. „Der Nachwuchs heutzutage gibt meistens gar nichts.“",
+    "do": ["flag:zeh_weg", "hurt:12", "add:vorrat:1", "karma:1", "xp:25"],
+    "options": [{"text": "Gern geschehen."}]
+  }
+}

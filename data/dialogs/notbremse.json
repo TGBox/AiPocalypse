@@ -1,0 +1,10 @@
+{
+  "_start": [{"if": [], "to": "start"}],
+  "start": {
+    "text": "Ein roter Griff. Darüber: „NUR FÜR DEN ERSTEN.“ Du siehst dich um. Keiner sieht her. Hier hat noch nie jemand etwas zuerst getan, das war ja das Problem.",
+    "options": [
+      {"text": "Ziehen und aussteigen.", "do": ["flag:ring_offen", "time:6", "goto:tiefbahnhof:gleis8"]},
+      {"text": "Noch nicht."}
+    ]
+  }
+}

@@ -135,6 +135,15 @@
       "name": "Feuerleiter",
       "text": "Rostig, drei Stockwerke hoch. Auf halber Strecke hängt ein Schuh. Weiter oben hängt der Rest.",
       "dialog": "feuerleiter"
+    },
+    {
+      "id": "wahlurne",
+      "at": [37, 33],
+      "prop": "plinth",
+      "name": "Wahlurne Werk",
+      "text": "Eine Urne. Diesmal für Stimmen.",
+      "dialog": "urne_donautal",
+      "if": ["wahl_da", "!ulm_neu"]
     }
   ],
   "units": [

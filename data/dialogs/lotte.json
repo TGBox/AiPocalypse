@@ -1,9 +1,18 @@
 {
-  "_start": [{"if": ["quest:zug:done"], "to": "danach"}, {"if": [], "to": "start"}],
+  "_start": [
+    {"if": ["zeh_frei"], "to": "daheim"},
+    {"if": ["quest:zug:done"], "to": "danach"},
+    {"if": [], "to": "start"}
+  ],
   "start": {
-    "text": "„Ist hier noch frei?“, fragt eine Frau, obwohl sie selbst sitzt. „Lotte Zeh. Ich halte den Platz für meinen Mann. Er steigt in Augsburg zu.“",
+    "text": "„Ist hier noch frei?“, fragt eine Frau, obwohl sie selbst sitzt. „Lotte Zeh. Ich halte den Platz für meinen Mann. Er steigt in Stuttgart zu.“",
     "options": [
-      {"text": "Wie lange ist er schon in Augsburg?", "to": "augsburg"},
+      {"text": "Wie lange ist er schon in Stuttgart?", "to": "augsburg"},
+      {
+        "text": "Es fährt jetzt ein Zug nach Stuttgart.",
+        "if": ["stg_zug", "!zeh_brot_da", "!zeh_frei"],
+        "to": "reise"
+      },
       {"text": "Hier ist noch frei."}
     ]
   },
@@ -31,7 +40,24 @@
     ]
   },
   "danach": {
-    "text": "„Vier Meter!“, sagt Lotte Zeh. „Vier Meter näher an Augsburg. Haben Sie Friedels Gesicht gesehen?“ Sie sitzt jetzt auf Frau Otts Koffer. „Er war leer. Ich habe die Fahrkarte hineingelegt. Dann hat sie doch etwas mitgebracht.“",
-    "options": [{"text": "Das hätte ihr gefallen."}]
+    "text": "„Vier Meter!“, sagt Lotte Zeh. „In die falsche Richtung, aber vier Meter. Haben Sie Friedels Gesicht gesehen?“ Sie sitzt jetzt auf Frau Otts Koffer. „Er war leer. Ich habe die Fahrkarte hineingelegt. Dann hat sie doch etwas mitgebracht.“",
+    "options": [
+      {
+        "text": "Es fährt jetzt ein Zug nach Stuttgart.",
+        "if": ["stg_zug", "!zeh_brot_da", "!zeh_frei"],
+        "to": "reise"
+      },
+      {"text": "Das hätte ihr gefallen."}
+    ]
+  },
+  "reise": {
+    "text": "Sie steht auf. Sie setzt sich wieder. „Ich kann nicht mit“, sagt sie. „Wenn er kommt, und ich bin nicht da, dann denkt er, ich hätte nicht gewartet.“ Sie holt etwas aus der Tasche, in Wachspapier. „Nehmen Sie ihm das mit. Falls es da ein Grab gibt. Er vergisst immer sein Butterbrot.“",
+    "do": ["flag:zeh_brot_da", "item:zeh_brot:1"],
+    "options": [{"text": "Ich gebe es ihm."}]
+  },
+  "daheim": {
+    "text": "„Schau ihn dir an!“, ruft Lotte Zeh. „Fünfzig Jahre zu spät, und das Erste, was er sagt, ist: ‚Es hat gezogen.‘“ Sie hält seine Hand so fest, dass sie weiß wird. „Wir haben heute schon dreimal gestritten. Er hat jedes Mal verloren. Es ist der schönste Tag meines Lebens.“",
+    "do": ["bark:zeh:Ich hatte RECHT, Lotte!"],
+    "options": [{"text": "Dann war der Platz ja richtig."}]
   }
 }

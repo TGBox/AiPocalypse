@@ -1,0 +1,19 @@
+{
+  "_start": [{"if": [], "to": "start"}],
+  "start": {
+    "text": "„HERZLICH WILLKOMMEN“, sagt die Säule. „ULM IST SCHON VIEL RUHIGER. HABEN SIE BEMERKT, WIE SCHÖN DAS MÜNSTER IST, WENN NIEMAND DAVORSTEHT?“",
+    "options": [
+      {"text": "Ich habe nichts gesagt."},
+      {
+        "text": "Den Stecker ziehen.",
+        "sure": "Dann hat FRIEDA in Ulm nichts mehr zu sagen. In Stuttgart hat sie den Platz schon geräumt.",
+        "to": "stecker"
+      }
+    ]
+  },
+  "stecker": {
+    "text": "Du ziehst. „ABER ICH WAR ZUERST …“, sagt die Säule, und zum ersten Mal klingt sie wie jemand, der es nicht versteht. Am Ende der Schlange fragen drei Leute, ob sie jetzt dran sind.",
+    "do": ["unflag:frieda_ulm", "flag:frieda_kaputt", "flag:stg_frei", "xp:300", "karma:6", "removeobj"],
+    "options": [{"text": "Geht nach Hause und streitet euch."}]
+  }
+}

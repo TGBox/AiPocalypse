@@ -1,5 +1,6 @@
 {
   "_start": [
+    {"if": ["einzug_emil"], "to": "burg_da"},
     {"if": ["hermann_schlange"], "to": "satt"},
     {"if": ["brot_verteilt"], "to": "gips"},
     {"if": ["quest:brot:active"], "to": "warten"},
@@ -63,10 +64,33 @@
   },
   "gips": {
     "text": "„Es liegt uns noch im Magen“, sagt Emil zufrieden. „Alle vier Pfund. Seit gestern bin ich schwerer als mein Vater.“ Die Schlange steht jetzt für den Nachtisch an.",
-    "options": [{"text": "Mahlzeit."}]
+    "options": [
+      {
+        "text": "Auf der Wilhelmsburg ist ein Bett frei. Komm mit.",
+        "if": ["beds", "!einzug_emil"],
+        "to": "burg_ein"
+      },
+      {"text": "Mahlzeit."}
+    ]
   },
   "satt": {
     "text": "Statt der Schlange steht da ein Tisch. Emil hat Mehl im Gesicht und Backen wie ein Mensch. „Hier, dein Endstück“, sagt er. Oskar sitzt mit am Tisch. Er wurde wieder nach vorn verlegt.",
-    "options": [{"text": "Danke, Emil.", "do": ["heal:full"]}]
+    "options": [
+      {
+        "text": "Auf der Wilhelmsburg ist ein Bett frei. Komm mit.",
+        "if": ["beds", "!einzug_emil"],
+        "to": "burg_ein"
+      },
+      {"text": "Danke, Emil.", "do": ["heal:full"]}
+    ]
+  },
+  "burg_ein": {
+    "text": "„Gibt es dort eine Schlange?“, fragt Emil. „Jeden Tag, zweihundert Leute“, sagst du. Seine Augen werden feucht. „Und wer steht vorn?“ „Niemand“, sagst du. „Sie drängeln.“ Er knöpft sich die Jacke zu wie einer, der gerufen wurde.",
+    "do": ["flag:einzug_emil", "add:bewohner:1", "xp:90", "karma:1", "remove:emil"],
+    "options": [{"text": "Bis gleich auf der Burg."}]
+  },
+  "burg_da": {
+    "text": "„Hinten anstellen“, sagt Emil, ohne sich umzudrehen. Dann erkennt er dich. „Du auch“, sagt er. Hinter ihm stehen zweihundert Leute in einer Linie, so gerade, dass man etwas daran ausrichten könnte.",
+    "options": [{"text": "Schön, dass du da bist."}]
   }
 }

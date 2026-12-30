@@ -5,7 +5,7 @@ extends GameWindow
 
 signal rest(hours: int)
 
-const PAGES: Dictionary = {"now": "Lage und Rast", "company": "Begleitung", "people": "Leute", "groups": "Gruppen", "chronicle": "Chronik"}
+const PAGES: Dictionary = {"now": "Lage und Rast", "home": "Burg", "company": "Begleitung", "people": "Leute", "groups": "Gruppen", "chronicle": "Chronik"}
 const GROUPS: Dictionary = {
 	"davor": "Die Zeit davor", "ende": "Neun Tage", "danach": "Siebenundsiebzig Jahre", "heute": "Ulm heute",
 }
@@ -37,14 +37,14 @@ func show_page(page: String) -> void:
 	UiKit.clear(_tabs)
 	for id: String in PAGES:
 		var tab: Button = UiKit.button(_tab_title(id), show_page.bind(id))
-		tab.custom_minimum_size.x = 150
+		tab.custom_minimum_size.x = 140
 		UiKit.light_up(tab, id == page)
 		_tabs.add_child(tab)
 	_refresh()
 
 
 func _tab_title(page: String) -> String:
-	if page in ["now", "groups"]:
+	if page in ["now", "home", "groups"]:
 		return Language.t(PAGES[page])
 	if page == "company":
 		return Language.t("%s (%d von %d)") % [Language.t(PAGES[page]), Company.party_size(_state), Rules.companion_limit(_state.attribute("presence"))]
@@ -72,6 +72,8 @@ func _refresh() -> void:
 		"now":
 			_show_situation()
 			_show_beds()
+		"home":
+			_list_home()
 		"people":
 			_list_people()
 		"company":
@@ -87,6 +89,77 @@ func _add_line(id: String, text: String, color: Color) -> void:
 	if id == _selected.get(_page, ""):
 		button.add_theme_stylebox_override("normal", UiKit.box(Color(0.08, 0.20, 0.10), UiKit.GREEN_DIM, 1, 3))
 	_list.add_child(button)
+
+
+# --- The fortress -------------------------------------------------------------
+
+func _list_home() -> void:
+	if not Home.started(_state):
+		_list.add_child(UiKit.wrapped(Language.t("Lebende: %d") % _state.residents, 24))
+		_detail.add_child(_headline("Wilhelmsburg"))
+		_detail.add_child(UiKit.wrapped(Language.t("Hier wird bisher nur überlebt. Direktorin Schäuffele weiß, was man daraus machen könnte."), 23))
+		return
+	var residents: Array[String] = Home.people(_state)
+	if not Home.data()["rooms"].has(_selected.get("home", "")) and not _selected.get("home", "") in residents:
+		_selected["home"] = Home.data()["rooms"].keys()[0]
+	_show_larder()
+	_list.add_child(UiKit.label(Language.t("Räume"), 20, UiKit.PAPER))
+	for id: String in Home.data()["rooms"]:
+		var stage: int = Home.stage(_state, id)
+		_add_line(id, str(Home.data()["rooms"][id]["name"]), UiKit.GREEN if stage > 0 else UiKit.GREEN_DIM)
+		_list.add_child(Meter.create(Vector2(0, 10), stage, 2.0, UiKit.GREEN if stage == 2 else UiKit.AMBER))
+	_list.add_child(UiKit.label(Language.t("Eingezogen"), 20, UiKit.PAPER))
+	if residents.is_empty():
+		_list.add_child(UiKit.wrapped(Language.t("Noch niemand. Frag die, denen du geholfen hast und die nicht wissen, wohin."), 20, UiKit.GREEN_DIM))
+	for id: String in residents:
+		_add_line(id, str(Content.unit(id)["name"]), UiKit.GREEN)
+	if Home.data()["rooms"].has(_selected["home"]):
+		_show_room(_selected["home"])
+	else:
+		_show_resident(_selected["home"])
+
+
+func _show_larder() -> void:
+	var pots: int = Home.food(_state)
+	var change: int = Home.per_day(_state)
+	var color: Color = UiKit.RED if pots + change * 3 < 0 else UiKit.AMBER if change < 0 else UiKit.GREEN
+	_list.add_child(UiKit.label(Language.t("Vorrat: %d Töpfe") % pots, 26, color))
+	_list.add_child(Meter.create(Vector2(0, 14), pots, Home.LARDER, color))
+	_list.add_child(UiKit.label(Language.t("Pro Tag: %s") % ("%+d" % change), 21, color))
+	_list.add_child(UiKit.label(Language.t("Lebende: %d") % _state.residents, 21))
+	_list.add_child(UiKit.label(Language.t("Betten: %d von %d belegt") % [Home.people(_state).size(), Home.beds(_state)], 21))
+	var words: String = Language.t("Es wird nicht weniger. Das hat es hier noch nie gegeben.")
+	if change < 0:
+		words = Language.t("Leer. Ab jetzt stirbt jeden Tag jemand.") if pots == 0 else Language.t("So reicht es noch %d Tage.") % floori(pots / float(-change))
+	_detail.add_child(UiKit.wrapped(words, 21, color))
+	if Home.pending(_state):
+		_detail.add_child(UiKit.wrapped(Language.t("Die Ratsglocke läutet. Jemand muss etwas entscheiden."), 21, UiKit.AMBER))
+	if Home.free_beds(_state) <= 0:
+		_detail.add_child(UiKit.wrapped(Language.t("Es fehlen Betten. Die Kammern sind im Gang vor dem Lager."), 21, UiKit.PAPER))
+
+
+## The picture shows the building site until something has been done about it.
+func _show_room(id: String) -> void:
+	var room: Dictionary = Home.data()["rooms"][id]
+	var stage: int = Home.stage(_state, id)
+	var picture: Portrait = Portrait.new()
+	picture.custom_minimum_size = Vector2(250, 300)
+	picture.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	picture.show_look({"scene": room["scene"] if stage > 0 else "bau_" + id})
+	_detail.add_child(_headline(str(room["name"])))
+	_detail.add_child(UiKit.label(Language.t("Stufe %d von 2") % stage, 20, UiKit.PAPER))
+	_detail.add_child(picture)
+	_detail.add_child(UiKit.wrapped(str(room["text"][stage]), 23))
+
+
+func _show_resident(id: String) -> void:
+	var portrait: Portrait = Portrait.new()
+	portrait.custom_minimum_size = Vector2(230, 270)
+	portrait.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	portrait.show_look(Content.unit(id).get("look", {}))
+	_detail.add_child(_headline(str(Content.unit(id)["name"])))
+	_detail.add_child(portrait)
+	_detail.add_child(UiKit.wrapped(str(Home.data()["people"][id]["work"]), 23))
 
 
 # --- People and chronicle -----------------------------------------------------

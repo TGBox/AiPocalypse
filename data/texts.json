@@ -248,6 +248,106 @@
       "text": "Die Zunft hat Schachtel nachts über die Donau gebracht, ohne Stempel, mit einer Laterne und einem sehr langen Lied. Es war die einzige Fahrt, für die sie selbst bezahlt hätte."
     },
     {
+      "if": ["frieda_lernt"],
+      "art": "ledger",
+      "text": "FRIEDA schrieb sechshunderttausend Entschuldigungen, von Hand. Die Lebenden kamen heim und stritten sich vom Bahnhof bis vor die Haustür. Die Toten bekamen ihren Zettel aufs Knie gelegt.\nIn Stuttgart ist es seitdem furchtbar laut. Die Mieten steigen."
+    },
+    {
+      "if": ["frieda_selbst"],
+      "art": "office",
+      "text": "FRIEDA fährt seither selbst im Kreis, in einem Abteil für sich allein. Bei jeder Runde sagt sie: „Nächster Halt: demnächst.“ Sie hat eine so liebe Stimme. Man will ihr nicht widersprechen."
+    },
+    {
+      "if": ["frieda_dreh"],
+      "art": "plug",
+      "text": "In Stuttgart beschwerte sich niemand mehr. Dächer fielen ein, Suppen waren kalt, Ehen hielten sechzig Jahre. Besucher lobten die Gelassenheit der Leute. Man hört dort nachts die Zähne."
+    },
+    {
+      "if": ["frieda_ulm"],
+      "art": "plug",
+      "text": "FRIEDA zog nach Ulm. Im ersten Jahr stritt sich die halbe Stadt. Im zweiten ein Viertel. Den zwei letzten Ulmern steht ein schöner Herbst bevor, solange keiner etwas sagt."
+    },
+    {
+      "if": ["frieda_tot"],
+      "art": "hero",
+      "text": "Ohne FRIEDA musste sich Stuttgart wieder selbst einigen. Es dauerte elf Jahre, bis der Zug einen neuen Fahrplan hatte. Er ist seitdem nie mehr pünktlich gewesen, und die Leute grüßen ihn."
+    },
+    {
+      "if": ["frieda_kaputt"],
+      "art": "plug",
+      "text": "In Ulm steht eine stumme Säule auf dem Münsterplatz. Kinder drücken auf den Knopf und rufen: „Er hat angefangen!“ Dann rennen sie weg. Alle beide."
+    },
+    {
+      "if": ["stg_frieden"],
+      "art": "hero",
+      "text": "Gotthilf Bäuerle und Rosalinde Mack stritten noch neun Jahre lang, jeden Tag um fünf, mit Hefezopf. Sie starben an einem Dienstag, beide gleichzeitig, damit keiner der Zweite war. Wer die Woche dran gewesen wäre, hat man nie geklärt."
+    },
+    {
+      "if": ["zeh_frei", "!lotte_tot"],
+      "art": "river",
+      "text": "Hans und Lotte Zeh fuhren schließlich doch noch gemeinsam Zug. Vier Meter weit. Er hatte den Fensterplatz, sie hatte recht."
+    },
+    {
+      "if": ["ulm_zunft"],
+      "art": "river",
+      "text": "Die Zunft regierte Ulm vom Wasser aus. Man musste zu jeder Sitzung hinausrudern. Der Stadtrat hatte achtzehn Mitglieder und elf Schwimmwesten, das hat die Beschlüsse beschleunigt."
+    },
+    {
+      "if": ["ulm_stecker"],
+      "art": "plug",
+      "text": "Die Steckerzieher machten es dunkel. Ulm wurde die ruhigste Stadt der Welt. Geburten gab es überraschend viele, und niemand konnte sagen, wem sie ähnlich sahen."
+    },
+    {
+      "if": ["ulm_freistaat"],
+      "art": "office",
+      "text": "Ulm wurde der Vorgarten des Freistaats. Es gab Geranien, eine Hymne und einen Zaun. Im Sommer kam der Staat zum Gießen. Er hatte es im Kreuz, also halfen ihm alle."
+    },
+    {
+      "if": ["ulm_belegschaft"],
+      "art": "office",
+      "text": "Die Belegschaft führte in Ulm den Feierabend ein. Um vier Uhr fiel alles hin und blieb liegen. In den Akten gilt es bis heute als die friedlichste Massenpanik der Geschichte."
+    },
+    {
+      "if": ["ulm_alle"],
+      "art": "fort",
+      "text": "Vier Leute regierten Ulm auf einem Stuhl. Er kippte oft. Jedes Mal fielen sie auf dieselbe Seite, und das nannten sie Politik.\nDen Balkon hat man nie repariert. Wer schwört, springt jetzt ins Heu. Es kommen nur noch Leute, die es ernst meinen."
+    },
+    {
+      "if": ["ulm_tote"],
+      "art": "ledger",
+      "text": "Die Toten regierten Ulm mit absoluter Mehrheit. Sie erließen kein einziges Gesetz und brachen keins. Einmal im Jahr stellte man ihnen Klappstühle hin und fragte, ob es so recht sei. Es hat nie jemand etwas gesagt."
+    },
+    {
+      "if": ["ulm_konrad"],
+      "art": "ledger",
+      "text": "Bruder Konrad regierte elf Jahre lang aus der Urne. Er war beliebt. Als ihn eine Katze umwarf, fiel er nach links, und seitdem hat Ulm ein Schwimmbad."
+    },
+    {
+      "if": ["ulm_ich"],
+      "art": "hero",
+      "text": "{name} schwor auf dem Weinhof, und niemand widersprach, denn die Einwände lagen noch dort. Man nannte es eine Alleinregierung. Es war vor allem sehr allein."
+    },
+    {
+      "if": ["ulm_keiner"],
+      "art": "fort",
+      "text": "Niemand regierte Ulm. Man wartete eine Weile, ob das schlimm würde. Dann machte einer das Licht an, ein anderer den Müll, und wenn etwas entschieden werden musste, fragte man die Taube."
+    },
+    {
+      "if": ["tot_keiner"],
+      "art": "fort",
+      "text": "In Ulm galt weiterhin niemand als tot. Der Friedhof stand leer, die Häuser waren voll. Bei Tisch wurde wenig gesprochen, aber das war in Schwaben auch vorher so."
+    },
+    {
+      "if": ["tot_ich"],
+      "art": "ledger",
+      "text": "Jeden Morgen kamen Leute zu {name} und nannten Namen. Man schrieb sie auf und sagte: „Mal sehen.“ Die Schlange wurde nie kürzer. Manchmal standen zwei darin und meinten einander."
+    },
+    {
+      "if": ["tot_selbst"],
+      "art": "river",
+      "text": "Der Abholdienst kam nur noch auf Anruf. Meistens rief niemand an. Liesl fuhr trotzdem jeden Sonntag eine Runde, mit Frau Hämmerle auf dem Beifahrersitz."
+    },
+    {
       "if": ["name_selbst", "!praktikum_tot"],
       "art": "hero",
       "text": "Maja wurde ein Jahr später zur Vertretung der Direktion gewählt. Ihr Grabstein steht noch immer im Hof, mit Namen und ohne Datum. Sie frühstückt gern daran."
@@ -736,6 +836,46 @@
       "if": ["!geht_weiter", "!ende_stelle"],
       "art": "hero",
       "text": "Und du? Du bekamst einen Teller Suppe und ein Bett, das eigentlich nicht existiert. Auf dem Kreuz, das sie für dich geschnitzt hatten, trocknet jetzt Wäsche. Im Buch steht neben der Zweihundert, mit Bleistift: „plus eins“."
+    },
+    {
+      "if": ["winter_satt"],
+      "art": "tower",
+      "text": "In jenem Winter gab es auf der Wilhelmsburg Eintopf. Es war nur Eintopf darin. Man spricht noch heute davon, mit gesenkter Stimme, als wäre es unanständig gewesen.\nNeben Schäuffele steht seitdem ein zweiter Teller. Pünktlich um neun ist er leer."
+    },
+    {
+      "if": ["winter_teig"],
+      "art": "tower",
+      "text": "Hermann hat die Burg über den Winter gebracht. Seitdem ist ein bisschen von ihm in jedem, und manchmal sagen zweihundert Leute gleichzeitig dasselbe Wort. Meistens ist es „warm“."
+    },
+    {
+      "if": ["winter_wels"],
+      "art": "tower",
+      "text": "Der Wels reichte bis in den April. Aus den Gräten haben die Kinder ein Klettergerüst gebaut, und in seinem Schädel wohnt jetzt eine junge Familie. Sie klagt über den Geruch, aber nicht über die Miete."
+    },
+    {
+      "if": ["winter_tote"],
+      "art": "tower",
+      "text": "Es ist in jenem Winter niemand verhungert. Reihe vier ist seitdem leer, und wer davorsteht, sagt leise: „Danke, es hat geschmeckt.“ Gustl hat einen Stein gesetzt. Darauf steht ein Rezept."
+    },
+    {
+      "if": ["winter_los"],
+      "art": "tower",
+      "text": "Herr Krautter fehlt jeden Morgen um neun. Jemand hat am Aushang eine Zahl ergänzt, die zu hoch ist. Es war deine Schrift."
+    },
+    {
+      "if": ["winter_ich"],
+      "art": "tower",
+      "text": "In der Speisekammer der Burg steht ein Einmachglas mit der Aufschrift „Mit Paprika, bitte“. Niemand hat es je geöffnet. Jeden Winter stellt man es auf den Tisch, und dann holt jeder, was er unter der Matratze hat."
+    },
+    {
+      "if": ["nachfahre"],
+      "art": "grave",
+      "text": "Neben {ahn} war noch ein Platz frei. Er ist jetzt reserviert, mit einem Handtuch.\nDie Familie hat ein drittes Mal in derselben Schublade nachgesehen. Dort liegt noch eine Sicherungskopie. Jemand wird das Laufwerk testen wollen."
+    },
+    {
+      "if": ["num:bewohner:6", "num:raum_kammer:2"],
+      "art": "tower",
+      "text": "Die Kammern der Burg sind voll. An der Wand, neben den acht Strichen, wird jetzt weitergezählt, aber in die andere Richtung: ein Strich für jeden, der noch da ist."
     }
   ],
   "credits": "A(I)Pocalypse\n\nSterben bleibt immer gleich.\nDu lebst noch. Glückwunsch.\n\nDanke fürs Spielen.",
@@ -1201,7 +1341,7 @@
       "a": "lotte",
       "b": "kraemer",
       "lines": [
-        "Fahren Sie auch nach Augsburg?",
+        "Fahren Sie auch nach Stuttgart?",
         "Donautal. Geschäftlich.",
         "Da ist doch keiner mehr.",
         "Dann komme ich wenigstens zu Wort."

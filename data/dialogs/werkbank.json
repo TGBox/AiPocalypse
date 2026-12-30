@@ -1,0 +1,60 @@
+{
+  "start": {
+    "text": "Auf der Werkbank ist Platz für zwei Hände. An der Kante sind Kerben, eine für jeden, der nicht aufgepasst hat. Der Schrott sieht dich erwartungsvoll an.",
+    "options": [
+      {
+        "text": "Nägel im Gurt drehen, zwanzig Stück.",
+        "needs": {"schrott": 2},
+        "do": ["item:muni_naegel:20", "time:30"],
+        "to": "start"
+      },
+      {
+        "text": "Kugeln gießen, fünfzehn Stück.",
+        "needs": {"schrott": 2},
+        "do": ["item:muni_klammern:15", "time:30"],
+        "to": "start"
+      },
+      {
+        "text": "Dietriche feilen, drei Stück.",
+        "needs": {"schrott": 1},
+        "do": ["item:dietrich:3", "time:30"],
+        "to": "start"
+      },
+      {
+        "text": "Einen Böller stopfen. Alle anderen gehen kurz hinaus.",
+        "if": ["num:raum_werk:2"],
+        "needs": {"schrott": 3, "muni_schrot": 3},
+        "do": ["item:boeller:1", "time:45"],
+        "to": "start"
+      },
+      {
+        "text": "Meine Waffen schleifen und wuchten. Alle.",
+        "if": ["num:raum_werk:2", "!waffe_geschliffen"],
+        "needs": {"schrott": 6, "pfandbon": 60},
+        "to": "scharf"
+      },
+      {
+        "text": "Einen Schleifstein einbauen.",
+        "if": ["num:raum_werk:1", "!num:raum_werk:2"],
+        "needs": {"schrott": 8, "pruefgeraet": 1, "pfandbon": 80},
+        "to": "ausbau"
+      },
+      {"text": "Hände weg, solange es noch zwei sind."}
+    ]
+  },
+  "ausbau": {
+    "text": "Der Schleifstein kommt vom Alten Friedhof. „Unserem lieben Vater“ steht darauf, und mit jeder Umdrehung wird der Vater etwas dünner.\n\nAls er zum ersten Mal läuft, legt Gustl den Hut ab. Dann hält er den Spaten daran.",
+    "do": ["add:raum_werk:1", "time:240", "xp:120"],
+    "options": [{"text": "Ruhe in Funken."}]
+  },
+  "scharf": {
+    "text": "Es dauert zwei Stunden. Danach schneidet die Klinge den Schatten vom Tisch, und bei den Läufen hört man die Kugeln schon vorher unruhig werden. Auch der Besen ist jetzt scharf. Niemand weiß, wie das zugegangen ist.",
+    "do": [
+      "flag:waffe_geschliffen",
+      "time:120",
+      "xp:60",
+      "say:Alle deine Waffen richten drei Punkte mehr Schaden an."
+    ],
+    "options": [{"text": "Vorsichtig einpacken."}]
+  }
+}

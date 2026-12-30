@@ -185,6 +185,16 @@
         "key": "festungsschluessel",
         "text": "Ein Schloss von 1859, dick wie ein Oberschenkel. Es wurde nie geöffnet und ist beleidigt, dass du es versuchst."
       }
+    },
+    {
+      "id": "zug_stuttgart",
+      "at": [5, 27],
+      "prop": "train",
+      "name": "Der Zug aus Stuttgart",
+      "text": "Vorn ist kein Führerstand, sondern ein Lächeln. Alle Türen stehen offen.",
+      "dialog": "zug_stuttgart",
+      "way": {"map": "tiefbahnhof", "if": ["stg_zug"]},
+      "if": ["stg_zug"]
     }
   ],
   "units": [
@@ -199,7 +209,8 @@
     {"id": "zugchef0", "type": "zugchef", "at": [8, 17]},
     {"id": "ott0", "type": "ott", "at": [8, 14]},
     {"id": "lotte0", "type": "lotte", "at": [9, 22]},
-    {"id": "kraemer0", "type": "kraemer", "at": [12, 12]}
+    {"id": "kraemer0", "type": "kraemer", "at": [12, 12]},
+    {"id": "zeh_heim", "type": "zeh", "at": [9, 21], "facing": 0, "if": ["zeh_frei"]}
   ],
   "rows": [
     "                        111111        22222222WWWWWWWWWWWWWWWWWW    555555555         4444444444",
@@ -236,5 +247,34 @@
     " .......................                                                                        ",
     "                                                                                                ",
     "                                                                                                "
+  ],
+  "arrivals": [
+    {
+      "id": "stg_zug0",
+      "if": ["quest:zug:done", "!stg_zug"],
+      "do": [
+        "flag:stg_zug",
+        "quest:stuttgart:active",
+        "say:Hinter Bimmels Zug steht auf einmal ein zweiter. Er ist sauber. Er ist leer. Auf dem Schild steht „Stuttgart“, und er ist auf die Sekunde pünktlich. Bimmel muss sich setzen."
+      ]
+    },
+    {
+      "id": "stg_zug1",
+      "if": ["quest:zug:failed", "!stg_zug"],
+      "do": [
+        "flag:stg_zug",
+        "quest:stuttgart:active",
+        "say:Hinter Bimmels Zug steht auf einmal ein zweiter. Er ist sauber. Er ist leer. Auf dem Schild steht „Stuttgart“, und er ist auf die Sekunde pünktlich. Bimmel muss sich setzen."
+      ]
+    },
+    {
+      "id": "stg_zug2",
+      "if": ["finale", "!stg_zug"],
+      "do": [
+        "flag:stg_zug",
+        "quest:stuttgart:active",
+        "say:Hinter Bimmels Zug steht auf einmal ein zweiter. Er ist sauber. Er ist leer. Auf dem Schild steht „Stuttgart“, und er ist auf die Sekunde pünktlich. Bimmel muss sich setzen."
+      ]
+    }
   ]
 }

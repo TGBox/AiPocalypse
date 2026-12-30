@@ -129,7 +129,7 @@ func test_every_picture_fits_into_the_studio() -> bool:
 	for moment: float in [0.0, 1.3, 4.1]:
 		painter.time = moment
 		painter.talking = moment > 1.0
-		for id: String in RoadScenes.IDS + ThingScenes.IDS + FindScenes.IDS + PlaceScenes.IDS + MonsterScenes.IDS:
+		for id: String in RoadScenes.IDS + ThingScenes.IDS + FindScenes.IDS + PlaceScenes.IDS + MonsterScenes.IDS + StuttgartScenes.IDS + HeirScenes.ids():
 			var nodes: Array = ["start"]
 			if FileAccess.file_exists("res://data/dialogs/%s.json" % id):
 				nodes.append_array(Content.dialog(id).keys())
@@ -137,9 +137,9 @@ func test_every_picture_fits_into_the_studio() -> bool:
 				SceneBook.draw(id, node, painter)
 		for find: Dictionary in _surprises():
 			SceneBook.draw(SurpriseScenes.ID, str(find["art"]), painter)
-		for art: String in ["office", "ledger", "plug", "fort", "river", "glider", "sparrow", "dog", "hero", "tower", "ruin"]:
+		for art: String in ["office", "ledger", "plug", "fort", "river", "glider", "sparrow", "dog", "hero", "grave", "tower", "ruin"]:
 			SlideArt.paint(art, painter)
-		for quirk: String in Content.load_file("perks"):
+		for quirk: String in Content.load_file("perks")["traits"]:
 			TraitPicture.paint(quirk, painter)
 		PickleJar.draw_back(painter)
 		PickleJar.draw_front(painter)

@@ -1,0 +1,237 @@
+{
+  "name": "Betriebshof des Abholdienstes",
+  "floor": "asphalt",
+  "tint": "#a8aeb8",
+  "music": "tief",
+  "live": true,
+  "place": "betriebshof",
+  "sky": true,
+  "floors": [
+    {"rect": [6, 6, 26, 12], "kind": "metal"},
+    {"rect": [38, 6, 10, 9], "kind": "tile"},
+    {"rect": [38, 21, 10, 9], "kind": "tile"}
+  ],
+  "entries": {"region": [26, 37], "buero": [44, 13]},
+  "exits": [{"rect": [0, 39, 54, 1], "to": "region"}],
+  "arrivals": [
+    {
+      "id": "hof_da",
+      "do": ["flag:hof_da", "say:Über dem Tor steht: „Wir holen jeden ab.“ Es war als Versprechen gemeint."]
+    }
+  ],
+  "objects": [
+    {
+      "id": "wagen1",
+      "at": [9, 9],
+      "prop": "van",
+      "name": "Wagen eins, Horst",
+      "text": "Der Motor läuft. Seit 2080. Jemand hat den Schlüssel stecken lassen, und den Fahrer."
+    },
+    {
+      "id": "wagen2",
+      "at": [14, 9],
+      "prop": "van",
+      "name": "Wagen zwei, Gudrun",
+      "text": "Auf der Ladefläche liegen zwölf Personen. Zwei spielen Karten.",
+      "loot": {"pfandbon": 26, "most": 1}
+    },
+    {
+      "id": "wagen3",
+      "at": [19, 9],
+      "prop": "van",
+      "name": "Wagen drei, Horst der Zweite",
+      "text": "Der erste Horst war kürzer. Man hat das nach dem Unfall korrigiert."
+    },
+    {
+      "id": "wagen4",
+      "at": [24, 9],
+      "prop": "van",
+      "name": "Wagen vier, Frau Dr. Ebert",
+      "text": "Fährt nur Akademiker. Hinten riecht es nach Formalin und Rechthaben."
+    },
+    {
+      "id": "wagen5",
+      "at": [28, 9],
+      "prop": "van",
+      "name": "Wagen fünf, der Kleine",
+      "text": "Für Kinder, Hunde und halbe Portionen.",
+      "loot": {"akku": 6, "pflaster": 2}
+    },
+    {
+      "id": "wagen6",
+      "at": [9, 14],
+      "prop": "van",
+      "name": "Wagen sechs, Uschi",
+      "text": "Uschi blinkt links. Sie blinkt seit elf Jahren links. Sie wird es noch tun, dann werden alle schauen."
+    },
+    {
+      "id": "wagen7",
+      "at": [14, 14],
+      "prop": "van",
+      "name": "Wagen sieben, Pfarrer",
+      "text": "Sagt bei jedem Schlagloch „Amen“."
+    },
+    {
+      "id": "wagen8",
+      "at": [24, 14],
+      "prop": "van",
+      "name": "Wagen acht, Herbert",
+      "text": "Herbert ist leer. Er hat geweint, das Wischwasser ist alle."
+    },
+    {
+      "id": "liesl",
+      "at": [19, 14],
+      "prop": "van",
+      "name": "Wagen neun, Liesl",
+      "text": "Der letzte Wagen, den die Leitstelle getauft hat. Der Scheinwerfer zwinkert.",
+      "dialog": "liesl"
+    },
+    {
+      "id": "tuer_buero",
+      "at": [43, 15],
+      "prop": "door",
+      "name": "Disposition",
+      "text": "„Bitte klopfen. Wer nicht klopfen kann, wird geholt.“"
+    },
+    {
+      "id": "tonband",
+      "at": [44, 8],
+      "prop": "terminal",
+      "name": "Anrufbeantworter",
+      "text": "Ein Gerät von 1996, mit Kassette. Daneben steht eine Zimmerpflanze. Sie wird täglich für tot erklärt.",
+      "dialog": "tonband"
+    },
+    {
+      "id": "tuer_sort",
+      "at": [37, 25],
+      "prop": "door",
+      "name": "Sortierraum",
+      "text": "Von innen hört man es leise rascheln. Es sind die Socken."
+    },
+    {
+      "id": "fundsachen",
+      "at": [46, 24],
+      "prop": "chest",
+      "name": "Fundsachen",
+      "text": "Was in den Wagen liegen geblieben ist: Brillen, Prothesen, ein Taufkleid und sehr viele Schlüssel. Niemand kam je wieder heim, aber alle hatten abgeschlossen.",
+      "loot": {"goldzahn": 3, "dietrich": 4, "pfandbon": 44, "defi": 1}
+    },
+    {
+      "id": "kartei",
+      "at": [38, 29],
+      "prop": "locker",
+      "name": "Kartei der Abgeholten",
+      "text": "Einunddreißigtausend Karten. Bei den letzten vierzig steht unter „Beschwerden“: „ja, laut“.",
+      "lore": "regeln"
+    },
+    {
+      "id": "ladung",
+      "at": [44, 28],
+      "prop": "corpse",
+      "name": "Die Lieferung von heute",
+      "text": "Fünf Leute, ordentlich gestapelt. „Ist es schon vorbei?“, fragt der zweite von unten. Du sagst: „Fast.“ Er dankt.",
+      "loot": {"pfandbon": 15, "vesper": 1},
+      "solid": false
+    }
+  ],
+  "units": [
+    {
+      "id": "traeger0",
+      "type": "mahner",
+      "at": [26, 27],
+      "facing": 0,
+      "side": "hostile",
+      "group": "hof",
+      "if": ["!band_geloest"]
+    },
+    {
+      "id": "traeger1",
+      "type": "mahner",
+      "at": [17, 24],
+      "facing": 1,
+      "side": "hostile",
+      "group": "hof",
+      "if": ["!band_geloest"]
+    },
+    {
+      "id": "bote0",
+      "type": "aussendienst",
+      "at": [29, 20],
+      "facing": 0,
+      "side": "hostile",
+      "group": "hof",
+      "if": ["!band_geloest"]
+    },
+    {
+      "id": "bote1",
+      "type": "aussendienst",
+      "at": [22, 16],
+      "facing": 0,
+      "side": "hostile",
+      "group": "halle",
+      "if": ["!band_geloest"]
+    },
+    {
+      "id": "sortierer",
+      "type": "oberpacker",
+      "at": [42, 24],
+      "facing": 2,
+      "side": "hostile",
+      "group": "sort",
+      "if": ["!band_geloest"]
+    },
+    {
+      "id": "sortier2",
+      "type": "sauger",
+      "at": [45, 27],
+      "facing": 2,
+      "side": "hostile",
+      "group": "sort",
+      "if": ["!band_geloest"]
+    },
+    {"id": "stapel0", "type": "mieter", "at": [43, 24], "facing": 1, "if": ["band_geloest"]},
+    {"id": "stapel1", "type": "mieterin", "at": [32, 30], "facing": 1, "if": ["band_geloest"]}
+  ],
+  "rows": [
+    "......................................................",
+    "......................................................",
+    "..ffffffffffffffffffffffffffffffffffffffffffffffffff..",
+    "..f................................................f..",
+    "..f................................................f..",
+    "..f..qqqqqqqqqqqqqqqqqqqqqqqqqqqq....WWWWWWWWWWWW..f..",
+    "..f..q..........................q....Wkkk.......W..f..",
+    "..f..q.cc.....................ccq....W..........W..f..",
+    "..f..q..........................q....W..........W..f..",
+    "..f..q..........................q.w..W..nnn.....W..f..",
+    "..f..q..........................q....W..........W..f..",
+    "..f..q..........................q....W...s......W..f..",
+    "..f..q..........................q....W..........W..f..",
+    "..f..q..........................q....W..........W..f..",
+    "..f..q..........................q....W..........W..f..",
+    "..f..q..........................q....WWWWWW.WWWWW..f..",
+    "..f..q.bb.....................c.q..................f..",
+    "..f..q..........................q.............u....f..",
+    "..f..qqqqqqqqqqqq.....qqqqqqqqqqq..................f..",
+    "..f................................................f..",
+    "..f..................................qqqqqqqqqqqq..f..",
+    "..f..................................q.kkk.kkk.kq..f..",
+    "..f..T..............L...u............q..........q..f..",
+    "..f..................................q..........q..f..",
+    "..f.........u................xx......q..........q..f..",
+    "..f.............................................q..f..",
+    "..f.................xx...........L...q....tt....q..f..",
+    "..f.....aa...........................q..........q..f..",
+    "..f..................................q....tt....q..f..",
+    "..f..................................q..........q..f..",
+    "..f..T...................xx..........qqqqqqqqqqqq..f..",
+    "..f................................................f..",
+    "..f...........L....................................f..",
+    "..f..w........................u........L........w..f..",
+    "..f................................................f..",
+    "..fffffffffffffffffffff........fffffffffffffffffffff..",
+    "......................................................",
+    "......................................................",
+    "......................................................",
+    "......................................................"
+  ]
+}

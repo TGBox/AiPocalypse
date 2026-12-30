@@ -187,6 +187,15 @@
       "name": "Jemand im Wasser",
       "text": "Eine Hand winkt aus der Donau. Daneben steht ein Schild: „Baden verboten“. Die obere Hälfte fehlt, mit Bissspur.",
       "dialog": "wels_ufer"
+    },
+    {
+      "id": "wahlurne",
+      "at": [19, 33],
+      "prop": "plinth",
+      "name": "Wahlurne Fluss",
+      "text": "Eine Urne. Diesmal für Stimmen.",
+      "dialog": "urne_fischer",
+      "if": ["wahl_da", "!ulm_neu"]
     }
   ],
   "units": [

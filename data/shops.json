@@ -18,7 +18,8 @@
       "buch_waffen": 1,
       "dackelherz": 1,
       "dietrich": 14,
-      "seil": 1
+      "seil": 1,
+      "schrott": 14
     }
   },
   "doktor": {"name": "Doktor Schupf", "stock": {"pfandbon": 60, "wundspray": 10, "kaffee": 3, "most": 4}},
@@ -51,7 +52,7 @@
   },
   "lager": {
     "name": "Lager der Burg",
-    "stock": {"pfandbon": 30, "wundspray": 3, "muni_klammern": 40, "vesper": 3}
+    "stock": {"pfandbon": 30, "wundspray": 3, "muni_klammern": 40, "vesper": 3, "schrott": 10}
   },
   "biergarten": {
     "name": "Resis Biergarten",
@@ -91,7 +92,8 @@
       "wundspray": 5,
       "laserpointer": 1,
       "dietrich": 10,
-      "werkzeug": 1
+      "werkzeug": 1,
+      "schrott": 16
     }
   },
   "praxis": {
@@ -151,6 +153,24 @@
       "rohes_mammut": 5,
       "dietrich": 4,
       "schrott": 3
+    }
+  },
+  "jakob": {
+    "name": "Frau Jakobs Tuch",
+    "stock": {
+      "pfandbon": 220,
+      "trollinger": 6,
+      "wundspray": 6,
+      "maultasche": 5,
+      "dietrich": 10,
+      "muni_naegel": 60,
+      "muni_schrot": 22,
+      "muni_klammern": 60,
+      "akku": 18,
+      "schrott": 10,
+      "defi": 1,
+      "buch_medizin": 1,
+      "seil": 1
     }
   }
 }

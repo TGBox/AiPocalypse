@@ -1,5 +1,9 @@
 {
-  "_start": [{"if": ["traugott_frei"], "to": "frei"}, {"if": [], "to": "start"}],
+  "_start": [
+    {"if": ["einzug_traugott"], "to": "burg_da"},
+    {"if": ["traugott_frei"], "to": "frei"},
+    {"if": [], "to": "start"}
+  ],
   "start": {
     "text": "In der Waschanlage hängt ein Mann zwischen zwei Bürsten. Er ist so blass, dass man die Kacheln durch ihn zu sehen glaubt. „Ich wollte nur für zehn Euro“, sagt er. „Und einmal Luft prüfen.“",
     "options": [
@@ -20,6 +24,22 @@
   },
   "frei": {
     "text": "„Ich gehe gleich“, sagt Traugott. „Ich muss nur noch warten, bis die Beine wieder wissen, wem sie gehören.“",
-    "options": [{"text": "Lass dir Zeit."}]
+    "options": [
+      {
+        "text": "Auf der Wilhelmsburg ist ein Bett frei. Komm mit.",
+        "if": ["beds", "!einzug_traugott"],
+        "to": "burg_ein"
+      },
+      {"text": "Lass dir Zeit."}
+    ]
+  },
+  "burg_ein": {
+    "text": "„Ist es weit?“, fragt Traugott. Du zeigst auf den Handwagen. Er legt sich hinein und verschränkt die Arme über der Brust. Zwei Räuber nehmen im Vorbeigehen die Mützen ab. „Ich lebe noch“, sagt er. Sie setzen sie wieder auf, enttäuscht.",
+    "do": ["flag:einzug_traugott", "add:bewohner:1", "xp:90", "karma:1", "remove:traugott"],
+    "options": [{"text": "Bis gleich auf der Burg."}]
+  },
+  "burg_da": {
+    "text": "„Ich gebe wieder“, sagt Traugott und zeigt den Schlauch im Arm. „Freiwillig diesmal. Das ist ein ganz anderes Gefühl. Man wird genauso blass, aber die Leute sagen danke.“ Dann schläft er im Stehen ein.",
+    "options": [{"text": "Schön, dass du da bist."}]
   }
 }

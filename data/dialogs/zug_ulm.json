@@ -1,0 +1,16 @@
+{
+  "_start": [{"if": [], "to": "start"}],
+  "start": {
+    "text": "„SIE GEHEN SCHON?“, fragt der Zug. „ICH NEHME ES NICHT PERSÖNLICH. ICH NEHME IMMER NUR EINEN PERSÖNLICH.“",
+    "alt": [
+      {
+        "if": ["frieda_ende"],
+        "text": "Der Zug nach Ulm steht da und schweigt. Irgendwo hinten streiten zwei um einen Fensterplatz. Es ist das schönste Geräusch, das dieser Bahnhof je gehört hat."
+      }
+    ],
+    "options": [
+      {"text": "Nach Ulm, bitte.", "do": ["time:55", "goto:bahnhof:city"]},
+      {"text": "Noch nicht."}
+    ]
+  }
+}
