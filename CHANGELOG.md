@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.290.0
+
+- 2026-12-30 (b8e6bf0): feat(balance): let enemies and SPATZ grow with the hero, soften FRIEDA and sell better gear in Stuttgart
+
 ## SemVer v0.289.0
 
-- 2026-12-30 (2852635): test(meanwhile): cover the stories, their warnings and the newspaper
+- 2026-12-30 (cb56e51): test(meanwhile): cover the stories, their warnings and the newspaper
 - 2026-12-30 (52df52b): feat(world): print a daily newspaper with news, small ads and obituaries in advance
 
 ## SemVer v0.288.0

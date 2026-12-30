@@ -310,6 +310,8 @@ func _spawn(spec: Dictionary) -> void:
 		Elite.meet(state, unit, "%s/%s" % [map.id, unit.id])
 	if spec.get("wanted", false):
 		Elite.grow(unit, state.level())
+	else:
+		Elite.season(state, unit)
 	Rules.toughen(unit, state.difficulty)
 	_soften(unit, spec)
 	if (saved["dead"] as Dictionary).has(unit.id) or spec.get("dead", false):
@@ -532,6 +534,7 @@ func _place_strangers(types: Array, middle: Vector2i, friendly: bool) -> void:
 		unit.group = "hilfe" if friendly else "begegnung"
 		unit.side = Unit.Team.PARTY if friendly else Unit.Team.HOSTILE
 		unit.is_guest = friendly
+		Elite.season(state, unit)
 		Elite.meet(state, unit, "%d/%d" % [state.minutes, index])
 		Rules.toughen(unit, state.difficulty)
 		_soften(unit)

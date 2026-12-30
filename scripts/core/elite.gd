@@ -23,6 +23,26 @@ static func meet(state: GameState, unit: Unit, key: String) -> void:
 	strengthen(unit, kinds[Chance.roll(state, "elite_art/" + key) % kinds.size()])
 
 
+## The city learns along with the hero: ordinary enemies get tougher step by step, and those with
+## "learns" in data/units.json do so by that factor, even if they still want to talk. Whoever comes
+## alone is taken less seriously.
+static func season(state: GameState, unit: Unit) -> void:
+	var factor: float = float(Content.unit(unit.type).get("learns", 0.0))
+	if factor == 0.0:
+		if unit.side != Unit.Team.HOSTILE or unit.dialog != "" or unit.xp <= 0 or unit.xp > MOST_XP:
+			return
+		factor = 1.0
+	var how: Dictionary = data()["season"]
+	var party: Array = how["party"]
+	var steps: float = clampi(state.level() - int(how["from"]), 0, int(how["most"])) * factor * float(party[mini(state.companions.size(), party.size() - 1)])
+	unit.max_hp = roundi(unit.max_hp * (1.0 + float(how["life"]) * steps))
+	unit.hp = unit.max_hp
+	unit.guns += roundi(float(how["skill"]) * steps)
+	unit.melee += roundi(float(how["skill"]) * steps)
+	unit.edge += floori(float(how["edge"]) * steps)
+	unit.xp = roundi(unit.xp * (1.0 + float(how["xp"]) * steps))
+
+
 ## In percent, grows with the level of the hero.
 static func chance(level: int) -> int:
 	return clampi((level - int(data()["from"]) + 2) * 5, 0, MOST_LIKELY)

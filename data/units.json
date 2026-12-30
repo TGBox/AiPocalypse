@@ -737,7 +737,8 @@
     "look": {"kind": "sparrow", "color": "#d9a52e"},
     "dialog": "spatz",
     "loot": {"sparrow": 1},
-    "barks": ["Tschilp. Verzeihung. Altlast."]
+    "barks": ["Tschilp. Verzeihung. Altlast."],
+    "learns": 1.8
   },
   "tourist": {
     "name": "Reisegruppen-Bot",
@@ -3413,7 +3414,8 @@
     ],
     "calm_if": ["bauer_ruht"],
     "weak_if": ["bauer_locker"],
-    "dialog": "muensterbauer"
+    "dialog": "muensterbauer",
+    "learns": 1.0
   },
   "eingemauert": {
     "name": "Lehrling, halb verputzt",
@@ -3771,15 +3773,15 @@
   "frieda": {
     "name": "FRIEDA, die Schlichterin",
     "outlaw": true,
-    "hp": 250,
+    "hp": 185,
     "ap": 9,
-    "skill": 76,
+    "skill": 66,
     "weapon": "schlichtspruch",
     "xp": 520,
     "machine": true,
     "perception": 7,
     "evasion": 7,
-    "armor": {"block": 5, "absorb": 38},
+    "armor": {"block": 4, "absorb": 34},
     "look": {
       "kind": "scales",
       "color": "#d8a0a8",
