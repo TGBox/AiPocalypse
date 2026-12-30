@@ -4,7 +4,7 @@ extends RefCounted
 ## does not wait for a player to find it.
 
 const WORLD_EFFECTS: Array[String] = ["say", "bark", "time", "rest", "fight", "trade", "join", "leave", "remove", "removeobj", "goto", "ending", "slides", "ambush", "hint", "wave", "appear", "law", "search"]
-const STATE_EFFECTS: Array[String] = ["job", "flag", "unflag", "xp", "item", "karma", "quest", "place", "heal", "hurt", "rewind", "skillup", "lore", "rep", "add", "water", "bond", "residents", "call", "track"]
+const STATE_EFFECTS: Array[String] = ["job", "flag", "unflag", "xp", "item", "karma", "quest", "place", "heal", "hurt", "rewind", "skillup", "lore", "rep", "add", "water", "bond", "residents", "call", "track", "gone"]
 
 
 func _ids(folder: String) -> Array[String]:

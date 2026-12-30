@@ -2,7 +2,8 @@
 
 ## SemVer v0.289.0
 
-- 2026-12-30 (6bf45ea): feat(world): print a daily newspaper with news, small ads and obituaries in advance
+- 2026-12-30 (2852635): test(meanwhile): cover the stories, their warnings and the newspaper
+- 2026-12-30 (52df52b): feat(world): print a daily newspaper with news, small ads and obituaries in advance
 
 ## SemVer v0.288.0
 
