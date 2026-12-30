@@ -2,7 +2,8 @@
 
 ## SemVer v0.282.0
 
-- 2026-12-30 (ef5360a): feat(stuttgart): add the train to a city that settles every argument
+- 2026-12-30 (ce4eca8): test(stuttgart): cover the maps, the journeys and every verdict
+- 2026-12-30 (68aa66a): feat(stuttgart): add the train to a city that settles every argument
 
 ## SemVer v0.281.0
 
