@@ -18,7 +18,7 @@ jobs:
           lfs: false
 
       - name: Import project resources
-        run: godot --headless --editor --quit --path .
+        run: godot --headless --import --path .
 
       - name: Run headless tests
         run: godot --headless --path . --script res://tests/run_tests.gd

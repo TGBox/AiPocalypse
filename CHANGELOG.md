@@ -2,7 +2,9 @@
 
 ## SemVer v0.296.1
 
-- 2026-12-31 (0f3b02d): docs(readme): describe own keys, letter sizes and the controller
+- 2026-12-31 (4731072): ci: import all resources before the tests run
+- 2026-12-31 (02aa857): Merge pull request #23 from TGBox/feature/feinschliff
+- 2026-12-31 (7d2d811): docs(readme): describe own keys, letter sizes and the controller
 - 2026-12-31 (55db93f): fix(keys): name the chosen key in missions and messages as well
 
 ## SemVer v0.296.0
