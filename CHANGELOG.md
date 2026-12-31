@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.298.0
+
+- 2026-12-31 (7607bfe): feat(heroes): give the three ready-made heroes a face of their own
+
 ## SemVer v0.297.2
 
-- 2026-12-31 (5bce004): test(figures): check that marks can be seen and the map stays light
+- 2026-12-31 (e99f271): test(figures): check that marks can be seen and the map stays light
 - 2026-12-31 (161f250): perf(figures): draw simpler figures on the map
 
 ## SemVer v0.297.1
