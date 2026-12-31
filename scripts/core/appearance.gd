@@ -43,7 +43,7 @@ const PAGES: Array[Dictionary] = [
 	{"name": "Zubehör", "rows": [
 		{"key": "hatkind", "name": "Kopfbedeckung", "options": [["Keine", NO_HAT], ["Schiebermütze", "cap"], ["Baseballcap", "baseball"], ["Hut", "brim"], ["Zylinder", "top"], ["Pudelmütze", "beanie"], ["Kopftuch", "kerchief"], ["Stirnband", "band"], ["Helm", "helmet"], ["Kochmütze", "cook"], ["Nudelsieb", "sieve"], ["Verkehrshütchen", "cone"]]},
 		{"key": "hat", "name": "Farbe", "colors": ["#3a3a30", "#26262a", "#6b4a2c", "#8a3b2a", "#d8662a", "#c29a3c", "#4d6242", "#34506a", "#6a5876", "#9a9a9a", "#d8d2c0"]},
-		{"key": "extra", "name": "Schmuck", "options": [["Keiner", ""], ["Ohrring", "earring"], ["Kette aus Zähnen", "teeth"], ["Friedhofsblume", "flower"], ["Orden", "medal"], ["Patronengurt", "bandolier"], ["Quietscheente", "duck"]]},
+		{"key": "extra", "name": "Schmuck", "options": [["Keiner", ""], ["Ohrring", "earring"], ["Kette aus Zähnen", "teeth"], ["Friedhofsblume", "flower"], ["Orden", "medal"], ["Patronengurt", "bandolier"], ["Quietscheente", "duck"], ["Werkzeug", "tools"]]},
 	]},
 ]
 

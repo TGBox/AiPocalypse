@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.297.1
+
+- 2026-12-31 (f69cc5e): fix(figures): build real faces, clothes and hands
+
 ## SemVer v0.297.0
 
-- 2026-12-31 (8b9bc8d): feat(figures): let models carry more and finer shapes
+- 2026-12-31 (7e25e38): feat(figures): let models carry more and finer shapes
 
 ## SemVer v0.296.3
 

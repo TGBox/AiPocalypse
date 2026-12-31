@@ -1,4 +1,6 @@
 {
+  "Fahr mit der Maus über einen Wert, um mehr zu erfahren.": "Move the mouse over a value to learn more.",
+  "Werkzeug": "Tools",
   "Controller": "Controller",
   "Controller, Zeiger": "Controller pointer",
   "So schnell läuft er. Welcher Knopf was macht, steht in der Steuerung ganz unten.": "This is how fast it runs. What each button does is at the very bottom of the controls.",
@@ -341,7 +343,6 @@
   "Wirklich?": "Really?",
   "Kapitel %d": "Chapter %d",
   "Steckbrief: %s": "Profile: %s",
-  "Fahr mit der Maus über einen Wert, um mehr zu erfahren.": "Move the mouse over a value to learn more.",
   "Stufe": "Level",
   "Alle zwei Stufen darfst du eine Eigenheit wählen. Man wird ja wunderlich.": "Every two levels you may pick a perk. One does get peculiar.",
   "Erfahrung": "Experience",
