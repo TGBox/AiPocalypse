@@ -15,7 +15,14 @@
         "hair": "#6b2f1c",
         "goggles": true,
         "hairdo": "tail",
-        "wear": "suspenders"
+        "wear": "suspenders",
+        "scarf": "#3f7a86",
+        "trousers": "#34445a",
+        "iris": "#4f7a46",
+        "mouth": "smile",
+        "mark": "soot",
+        "gloves": "#5a4630",
+        "extra": "tools"
       }
     },
     {
@@ -32,7 +39,15 @@
         "skin": "#c08a66",
         "hair": "#1f1813",
         "hatkind": "brim",
-        "wear": "tie"
+        "wear": "tie",
+        "hairdo": "slick",
+        "beard": "moustache",
+        "eyes": "tired",
+        "iris": "#5a3a22",
+        "mouth": "gold",
+        "face": "narrow",
+        "trousers": "#2c3440",
+        "extra": "flower"
       }
     },
     {
@@ -52,7 +67,15 @@
         "hatkind": "kerchief",
         "hairdo": "braid",
         "build": 1.2,
-        "wear": "suspenders"
+        "wear": "suspenders",
+        "scarf": "#d0a03a",
+        "trousers": "#4a4a3a",
+        "iris": "#4a7a9a",
+        "brows": "thick",
+        "nose": "broken",
+        "mouth": "grim",
+        "mark": "scar",
+        "extra": "teeth"
       }
     }
   ]

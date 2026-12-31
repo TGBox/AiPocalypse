@@ -4,6 +4,8 @@ extends Node2D
 ## Shows one unit: walking, attacking, falling over. The pictures come from FigureStudio,
 ## which takes them of the solid models built by PersonModel and CreatureModel.
 
+## Pixels per unit of the model from which on small things are worth building.
+const COARSE_UP_TO: float = 1.5
 const PERSON_TILE: Array[Vector2i] = [Vector2i(120, 108), Vector2i(60, 82)]
 const CREATURE_TILE: Array[Vector2i] = [Vector2i(136, 124), Vector2i(68, 98)]
 ## For creatures that do not fit into the usual picture.
@@ -166,10 +168,13 @@ static func pose_of(what: String) -> Dictionary:
 	return {}
 
 
-static func build_model(look: Dictionary, icon: String, what: String, is_hero: bool, is_hostile: bool) -> FigureModel:
+## "coarse" leaves out what nobody can see from up here, like fingers and shoelaces.
+static func build_model(look: Dictionary, icon: String, what: String, is_hero: bool, is_hostile: bool, coarse: bool = false) -> FigureModel:
 	var model: FigureModel = null
 	if str(look.get("kind", "person")) == "person":
-		model = PersonModel.build(look, icon, pose_of(what), is_hero)
+		var pose: Dictionary = pose_of(what)
+		pose["coarse"] = coarse
+		model = PersonModel.build(look, icon, pose, is_hero)
 	else:
 		model = CreatureModel.build(look, pose_of(what), is_hostile)
 	if what.begins_with("part"):
@@ -189,7 +194,7 @@ func _photo(what: String) -> FigureStudio.Picture:
 	var turned: float = yaw()
 	var key: String = "%s|%s|%s|%d|%d|%.1f|%d" % [_look_text, icon, what, int(is_hostile), int(unit.is_hero), detail, roundi(turned / YAW_STEP)]
 	var tile: Array[Vector2i] = PERSON_TILE if is_person else LARGE_TILE if kind() in LARGE else CREATURE_TILE
-	var maker: Callable = UnitView.build_model.bind(look.duplicate(), icon, what, unit.is_hero, is_hostile)
+	var maker: Callable = UnitView.build_model.bind(look.duplicate(), icon, what, unit.is_hero, is_hostile, detail < COARSE_UP_TO)
 	return FigureStudio.picture(key, maker, turned, detail, Vector2i(tile[0] * detail), Vector2i(tile[1] * detail))
 
 

@@ -19,6 +19,16 @@ func test_every_lesson_comes_up_once() -> bool:
 	return not Lessons.is_due(state, "gibt es nicht")
 
 
+## The shoe says who it is before it says anything else, in the story and in the game.
+func test_the_shoe_introduces_itself() -> bool:
+	if str(Lessons.all().keys()[0]) != "vorstellung" or not str(Lessons.all()["vorstellung"]["title"]).contains("Nummer drei"):
+		return false
+	for slides: Array in [Content.texts()["intro"], Ancestry.words()["intro"]]:
+		if not slides.any(func(slide: Dictionary) -> bool: return slide["art"] == "shoe" and str(slide["text"]).contains("Nummer drei")):
+			return false
+	return true
+
+
 func test_lessons_wait_for_their_moment() -> bool:
 	var state: GameState = _hero()
 	Lessons.on = true

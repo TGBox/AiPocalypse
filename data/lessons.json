@@ -1,8 +1,14 @@
 {
   "lessons": {
+    "vorstellung": {
+      "from": "Ein Schuh räuspert sich:",
+      "title": "Gestatten, Nummer drei",
+      "text": "Der Dritte, den sie losgeschickt haben. Beziehungsweise das, was davon in den Schuh gepasst hat. Ich habe draußen jeden Fehler gemacht, den es gibt, und die tödlichen zweimal. Bevor du dran bist, melde ich mich.",
+      "keys": []
+    },
     "gehen": {
       "title": "Ein Fuß vor den anderen",
-      "text": "Ich habe damals nur einen dabeigehabt. Klick auf den Boden, und du gehst hin. Doppelklick, und du rennst. Klick auf Leute und Dinge, und du redest oder fasst hinein. {key:reveal} zeigt dir, was sich lohnt.",
+      "text": "Meine zwei sehen sich nur noch nachts. Klick auf den Boden, und du gehst hin. Doppelklick, und du rennst. Klick auf Leute und Dinge, und du redest oder fasst hinein. {key:reveal} zeigt dir, was sich lohnt.",
       "keys": ["Linksklick", "Doppelklick", "{key:reveal}"]
     },
     "missionen": {

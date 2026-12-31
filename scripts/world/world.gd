@@ -179,6 +179,7 @@ func begin(new_state: GameState) -> void:
 	state = new_state
 	side_pack.show_state(state)
 	enter_map(state.map_id, state.cell)
+	_teach("vorstellung") # Nobody takes advice from a shoe they have not met.
 	_teach("gehen")
 	say(KeyMap.fill(Language.t("{key:reveal} zeigt alles, was sich anfassen lässt, und legt die Wände flach. Rechtsklick zeigt, wie. Rechts halten und ziehen verschiebt die Karte. {key:help} erklärt den Rest.")), UiKit.AMBER)
 

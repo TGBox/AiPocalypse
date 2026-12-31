@@ -1,8 +1,38 @@
 # Changelog
 
+## SemVer v0.300.0
+
+- 2026-12-31 (7635994): feat(lessons): introduce number three before the first advice
+
+## SemVer v0.299.1
+
+- 2026-12-31 (9fc210c): fix(scenes): let rooms fill the whole width of a slide
+
+## SemVer v0.299.0
+
+- 2026-12-31 (f719fa2): feat(rules): let quirks lift an attribute above ten
+
+## SemVer v0.298.0
+
+- 2026-12-31 (c2b5c1a): feat(heroes): give the three ready-made heroes a face of their own
+
+## SemVer v0.297.2
+
+- 2026-12-31 (e99f271): test(figures): check that marks can be seen and the map stays light
+- 2026-12-31 (161f250): perf(figures): draw simpler figures on the map
+
+## SemVer v0.297.1
+
+- 2026-12-31 (ab5bdb4): fix(figures): build real faces, clothes and hands
+
+## SemVer v0.297.0
+
+- 2026-12-31 (7e25e38): feat(figures): let models carry more and finer shapes
+
 ## SemVer v0.296.3
 
-- 2026-12-31 (899a400): fix(build): write logo, version and names into the exe
+- 2026-12-31 (60400d5): Merge pull request #25 from TGBox/feature/exe-logo
+- 2026-12-31 (e40812a): fix(build): write logo, version and names into the exe
 
 ## SemVer v0.296.2
 
