@@ -184,3 +184,28 @@ func test_hands_find_what_they_hold() -> bool:
 			return false
 	var look: Dictionary = {"kind": "person", "wear": "labcoat", "mask": "surgeon", "hat": "#6fa8a2", "hatkind": "surgeon", "gloves": "#b2d6d1"}
 	return _check(PersonModel.build(look, "fist", {"reach": [null, Vector3(10, 30, 8)], "finger": true}))
+
+
+## A mark that lies below the skin is one nobody sees. That has happened to the eye patch.
+func test_marks_lie_on_the_skin() -> bool:
+	for face: String in ["", "round", "square", "narrow"]:
+		var model: FigureModel = PersonModel.build_head({"kind": "person", "face": face, "hairdo": "bald", "mark": "patch"})
+		var leather: float = 0.0
+		for group: int in range(1, 9):
+			leather = maxf(leather, _front_of(model, group))
+		if leather < _front_of(model, 0) + 0.3:
+			return false
+	return true
+
+
+## How far a group reaches to the front where the right eye is.
+func _front_of(model: FigureModel, group: int) -> float:
+	model.frame = Transform3D(Basis.IDENTITY, PersonModel.HEAD).scaled_local(Vector3.ONE * PersonModel.HEAD_SIZE)
+	return model.surface(group, 1.3, 0.5)
+
+
+func test_figures_on_the_map_are_simpler() -> bool:
+	var look: Dictionary = Appearance.default_look()
+	var near: FigureModel = UnitView.build_model(look, "fist", "idle0", true, false)
+	var far: FigureModel = UnitView.build_model(look, "fist", "idle0", true, false, true)
+	return far.count < near.count * 0.75

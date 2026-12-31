@@ -2,7 +2,8 @@
 
 ## SemVer v0.297.2
 
-- 2026-12-31 (50f5cbd): perf(figures): draw simpler figures on the map
+- 2026-12-31 (5bce004): test(figures): check that marks can be seen and the map stays light
+- 2026-12-31 (161f250): perf(figures): draw simpler figures on the map
 
 ## SemVer v0.297.1
 
