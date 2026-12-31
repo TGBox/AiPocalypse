@@ -39,3 +39,14 @@ func test_a_known_fault_makes_spatz_weaker() -> bool:
 	var patched: Unit = Unit.from_type("spatz")
 	Rules.weaken(patched)
 	return patched.max_hp < whole.max_hp and patched.hp == patched.max_hp and int(patched.armor["absorb"]) < int(whole.armor["absorb"]) and int(Unit.from_type("spatz").armor["absorb"]) == int(whole.armor["absorb"])
+
+
+## Points end at ten. A quirk does not have to care.
+func test_a_quirk_lifts_an_attribute_above_ten() -> bool:
+	var attributes: Dictionary = {}
+	for id: String in Rules.ATTRIBUTES:
+		attributes[id] = Rules.ATTRIBUTE_BASE
+	attributes["luck"] = Rules.ATTRIBUTE_MAX
+	attributes["perception"] = Rules.ATTRIBUTE_MIN
+	var state: GameState = GameState.create({"name": "Test", "attributes": attributes, "tags": ["guns"], "traits": ["gluecklos"]})
+	return state.attribute("luck") == 12 and state.make_hero_unit().luck == 12 and state.attribute("perception") == Rules.ATTRIBUTE_MIN

@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.299.0
+
+- 2026-12-31 (760c50b): feat(rules): let quirks lift an attribute above ten
+
 ## SemVer v0.298.0
 
-- 2026-12-31 (7607bfe): feat(heroes): give the three ready-made heroes a face of their own
+- 2026-12-31 (c2b5c1a): feat(heroes): give the three ready-made heroes a face of their own
 
 ## SemVer v0.297.2
 

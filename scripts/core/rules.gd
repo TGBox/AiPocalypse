@@ -81,6 +81,11 @@ const BODY_PARTS: Dictionary = {
 }
 
 
+## Points only go up to ATTRIBUTE_MAX. What quirks add comes on top and may go beyond it.
+static func attribute_with(bought: int, quirks: int) -> int:
+	return maxi(bought + quirks, ATTRIBUTE_MIN)
+
+
 static func base_skill(attributes: Dictionary, skill: String) -> int:
 	var sources: Array = SKILLS[skill]["from"]
 	return 5 + 3 * (int(attributes[sources[0]]) + int(attributes[sources[1]]))

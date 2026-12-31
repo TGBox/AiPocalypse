@@ -126,8 +126,7 @@ func bonus(kind: String) -> int:
 
 
 func attribute(id: String) -> int:
-	var value: int = int(hero["attributes"][id]) + bonus("attribute:" + id)
-	return clampi(value, Rules.ATTRIBUTE_MIN, Rules.ATTRIBUTE_MAX)
+	return Rules.attribute_with(int(hero["attributes"][id]), bonus("attribute:" + id))
 
 
 func skill(id: String) -> int:

@@ -7,7 +7,7 @@ signal hero_ready(choice: Dictionary)
 signal cancelled
 
 const TRAIT_HINT: String = "Bis zu zwei Marotten, gern auch keine. Jede hilft und schadet zugleich."
-const VALUE_HINT: String = "Fahr mit der Maus über einen Wert, um mehr zu erfahren."
+const VALUE_HINT: String = "Fahr mit der Maus über einen Wert, um mehr zu erfahren. Punkte gehen bis 10, Marotten auch darüber."
 ## Wider than this the page only gets margins.
 const WIDEST: float = 1500.0
 
@@ -275,6 +275,11 @@ func _refresh() -> void:
 		watcher.call()
 
 
+## An attribute as the game will start with it.
+func _starting_attribute(id: String) -> int:
+	return Rules.attribute_with(int(_choice["attributes"][id]), _quirk_bonus("attribute:" + id))
+
+
 ## What the chosen quirks add to one value.
 func _quirk_bonus(kind: String) -> int:
 	var total: int = 0
@@ -287,7 +292,7 @@ func _quirk_bonus(kind: String) -> int:
 func _starting_skill(id: String) -> int:
 	var attributes: Dictionary = {}
 	for key: String in Rules.ATTRIBUTES:
-		attributes[key] = clampi(int(_choice["attributes"][key]) + _quirk_bonus("attribute:" + key), Rules.ATTRIBUTE_MIN, Rules.ATTRIBUTE_MAX)
+		attributes[key] = _starting_attribute(key)
 	var value: int = Rules.base_skill(attributes, id) + _quirk_bonus("skill:" + id)
 	return clampi(value + (Rules.TAG_BONUS if id in _choice["tags"] else 0), 0, Rules.SKILL_MAX)
 
@@ -439,7 +444,7 @@ func _fill_attributes(column: VBoxContainer, note: Label) -> void:
 		row.add_child(value)
 		row.add_child(_step_button("+", id, 1))
 		_watchers.append(func() -> void:
-			value.text = str(int(_choice["attributes"][id]))
+			value.text = str(_starting_attribute(id))
 			label.text = Language.t(Rules.ATTRIBUTES[id]["name"]) + _quirk_note("attribute:" + id))
 		row.mouse_filter = Control.MOUSE_FILTER_STOP
 		_explain(row, note, "%s: %s" % [Language.t(Rules.ATTRIBUTES[id]["name"]), Language.t(Rules.ATTRIBUTES[id]["text"])], Language.t(VALUE_HINT))
