@@ -11,8 +11,44 @@ func _ready() -> void:
 	Language.load_choice()
 	WallSight.load_choice()
 	Lessons.load_choice()
+	KeyMap.load_choice()
+	TextSize.load_choice()
 	theme = UiKit.theme()
+	get_window().files_dropped.connect(_on_files_dropped)
 	show_title()
+
+
+func _input(event: InputEvent) -> void:
+	if KeyMap.pressed(event, "feedback"):
+		get_viewport().set_input_as_handled()
+		open_feedback()
+
+
+# --- Words from testers -------------------------------------------------------
+
+## The picture is taken first, or it would only show the window that asks for the words.
+func open_feedback() -> void:
+	if get_children().any(func(node: Node) -> bool: return node is FeedbackWindow and not node.is_queued_for_deletion()):
+		return
+	var picture: Image = get_viewport().get_texture().get_image()
+	var report: Dictionary = (_screen as World).report() if _screen is World else {}
+	var state: GameState = GameManager.state if _screen is World else null
+	add_child(FeedbackWindow.new(picture, state, report))
+
+
+## A file from a tester continues where it was written.
+func _on_files_dropped(files: PackedStringArray) -> void:
+	var state: GameState = Feedback.unpack(files[0]) if files.size() == 1 and files[0].get_extension().to_lower() == "zip" else null
+	if state == null:
+		return
+	var question: ConfirmWindow = ConfirmWindow.new(Language.t("Danach überschreibt das automatische Speichern deinen Platz „Automatisch“."), Language.t("Den Spielstand aus %s laden") % files[0].get_file())
+	question.agreed.connect(func() -> void:
+		GameManager.start(state)
+		play())
+	add_child(question)
+
+
+# --- Screens ------------------------------------------------------------------
 
 
 func _switch(screen: Control) -> void:
@@ -23,6 +59,7 @@ func _switch(screen: Control) -> void:
 
 
 func show_title() -> void:
+	AudioManager.speech.forget()
 	var title: TitleScreen = TitleScreen.new()
 	title.new_game.connect(show_editor)
 	title.continue_game.connect(func() -> void: load_slot(SaveStore.latest()))
@@ -73,6 +110,10 @@ func play() -> void:
 	_switch(world)
 	world.menu_requested.connect(show_title)
 	world.reload_requested.connect(play)
+	world.feedback_requested.connect(func() -> void:
+		await RenderingServer.frame_post_draw # The menu has to be gone from the picture.
+		await RenderingServer.frame_post_draw
+		open_feedback())
 	world.died.connect(_show_death)
 	world.ended.connect(func(slides: Array) -> void:
 		var outro: SlideShow = SlideShow.new(slides)

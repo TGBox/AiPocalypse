@@ -1,6 +1,6 @@
 extends Node
 
-## Autoload that plays all sounds and the music. SoundBook and Composer compute them in the
+## Autoload that plays all sounds, the voices and the music. SoundBook and Composer compute them in the
 ## background at start-up, no recordings are needed.
 
 signal volume_changed
@@ -8,16 +8,20 @@ signal volume_changed
 const VOICES: int = 14
 const TRACKS: Array[String] = ["titel", "burg", "stadt", "kampf", "stadt_nacht", "umland", "tief", "amt", "orgel", "freistaat", "umland_nacht", "praxis"]
 const SETTINGS_FILE: String = "user://settings.cfg"
-const DEFAULT_VOLUMES: Dictionary = {"Effects": 0.8, "Music": 0.6}
+const DEFAULT_VOLUMES: Dictionary = {"Effects": 0.8, "Music": 0.6, "Voices": 0.55}
 const DRY_SOUNDS: Array[String] = ["click", "type", "bag", "bons", "level", "knell", "alarm"]
 ## Size and share of the echo for every kind of place.
 const ROOMS: Dictionary = {
 	"burg": [0.45, 0.14], "stadt": [0.55, 0.12], "tief": [0.72, 0.26], "orgel": [0.92, 0.34], "amt": [0.55, 0.18], "praxis": [0.4, 0.12], "titel": [0.5, 0.1],
 	"umland": [0.3, 0.06], "umland_nacht": [0.35, 0.1], "stadt_nacht": [0.65, 0.18], "freistaat": [0.4, 0.1],
 }
+## How far to the side a sound can come from, one bus for each step.
+const SIDES: Dictionary = {-2: "far_left", -1: "left", 1: "right", 2: "far_right"}
+const WIDTH: float = 0.5
 const MUSIC_FADE: float = 1.6
 const WEATHER_FADE: float = 2.5
 
+var speech: Speech = Speech.new()
 var volumes: Dictionary = DEFAULT_VOLUMES.duplicate()
 var muted: bool = false
 
@@ -50,6 +54,7 @@ func _ready() -> void:
 		add_child(player)
 	_outside.bus = "Interface"
 	add_child(_outside)
+	add_child(speech)
 	_load_settings()
 	if DisplayServer.get_name() != "headless":
 		_tasks.append(WorkerThreadPool.add_task(_prepare_sounds))
@@ -63,7 +68,8 @@ func _exit_tree() -> void:
 
 
 ## A random variant, never the same one twice in a row. Pitch and loudness wander a little.
-func play(sound: String, loudness_db: float = 0.0) -> void:
+## "side" goes from -1 at the left edge of the picture to 1 at the right one.
+func play(sound: String, loudness_db: float = 0.0, side: float = 0.0) -> void:
 	_lock.lock()
 	var variants: Array = (_sounds.get(sound, []) as Array).duplicate()
 	_lock.unlock()
@@ -76,7 +82,7 @@ func play(sound: String, loudness_db: float = 0.0) -> void:
 	for player: AudioStreamPlayer in _players:
 		if not player.playing:
 			player.stream = variants[choice]
-			player.bus = "Interface" if sound in DRY_SOUNDS else "Effects"
+			player.bus = "Interface" if sound in DRY_SOUNDS else str(SIDES.get(roundi(clampf(side, -1.0, 1.0) * 2.0), "Effects"))
 			player.pitch_scale = randf_range(0.96, 1.05)
 			player.volume_db = loudness_db + randf_range(-1.5, 0.5)
 			player.play()
@@ -160,7 +166,7 @@ func _load_settings() -> void:
 
 ## Effects run through an echo and a gentle low-pass, interface sounds stay dry.
 func _build_buses() -> void:
-	for bus: String in ["Effects", "Interface", "Music"]:
+	for bus: String in ["Effects", "Interface", "Music", "Voices"]:
 		if AudioServer.get_bus_index(bus) < 0:
 			AudioServer.add_bus()
 			AudioServer.set_bus_name(AudioServer.bus_count - 1, bus)
@@ -175,10 +181,23 @@ func _build_buses() -> void:
 	_echo.dry = 1.0
 	AudioServer.add_bus_effect(effects, soft)
 	AudioServer.add_bus_effect(effects, _echo)
+	for side: int in SIDES:
+		if AudioServer.get_bus_index(SIDES[side]) < 0:
+			AudioServer.add_bus()
+			var index: int = AudioServer.bus_count - 1
+			var panner: AudioEffectPanner = AudioEffectPanner.new()
+			panner.pan = side / 2.0 * WIDTH
+			AudioServer.set_bus_name(index, SIDES[side])
+			AudioServer.set_bus_send(index, "Effects")
+			AudioServer.add_bus_effect(index, panner)
+	var gentle: AudioEffectLowPassFilter = AudioEffectLowPassFilter.new()
+	gentle.cutoff_hz = 4200.0
+	gentle.resonance = 0.4
+	AudioServer.add_bus_effect(AudioServer.get_bus_index("Voices"), gentle)
 
 
 func _apply_volumes() -> void:
-	for entry: Array in [["Effects", "Effects"], ["Interface", "Effects"], ["Music", "Music"]]:
+	for entry: Array in [["Effects", "Effects"], ["Interface", "Effects"], ["Music", "Music"], ["Voices", "Voices"]]:
 		var index: int = AudioServer.get_bus_index(entry[0])
 		var share: float = volumes[entry[1]]
 		AudioServer.set_bus_volume_db(index, linear_to_db(maxf(0.0001, share * share)))

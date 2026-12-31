@@ -10,12 +10,12 @@ const HOLD: String = "hold"
 const ALWAYS: String = "always"
 const MODES: Dictionary = {
 	NEAR: {"name": "Stehen lassen", "text": "Nur die Wand direkt vor dir wird durchsichtig."},
-	HOLD: {"name": "Mit Alt", "text": "Wände sind flach, solange du Alt hältst."},
+	HOLD: {"name": "Mit {key:reveal}", "text": "Wände sind flach, solange du {key:reveal} hältst."},
 	ALWAYS: {"name": "Immer flach", "text": "Von jedem Haus bleibt der Grundriss. Wie damals."},
 }
 
 static var mode: String = HOLD
-## Where the key W returns to.
+## Where the key for the walls returns to.
 static var _before: String = HOLD
 
 

@@ -41,23 +41,24 @@ func sound(id: String) -> SoundClip:
 			return _gun(1.30, 0.62).noise(0.0, 0.5, 700.0, 140.0, 1.0, 0.004, 0.13).tone(0.0, 0.6, 96.0, 42.0, 0.6, 0.004, 0.14).finish(0.85)
 		"nail":
 			return _clip(0.30).noise(0.0, 0.05, 2600.0, 900.0, 0.55, 0.002, 0.012, SoundClip.Pass.BAND, 0.9).tone(0.0, 0.12, _near(170.0), 70.0, 0.7, 0.002, 0.030) \
-				.ring(0.004, [[_near(610.0), 0.12, 0.018], [_near(987.0), 0.07, 0.012]], 1.0).noise(0.02, 0.22, 3400.0, 1800.0, 0.10, 0.010, 0.050, SoundClip.Pass.BAND, 0.8).finish(0.50)
+				.ring(0.004, [[_near(610.0), 0.12, 0.018], [_near(987.0), 0.07, 0.012]], 1.0).noise(0.02, 0.22, 3400.0, 1800.0, 0.10, 0.010, 0.050, SoundClip.Pass.BAND, 0.8).finish(0.62)
 		"zap":
 			return _clip(0.50).noise(0.0, 0.40, 1900.0, 420.0, 0.45, 0.006, 0.090, SoundClip.Pass.BAND, 2.4).tone(0.0, 0.42, _near(640.0), 130.0, 0.32, 0.008, 0.100) \
-				.tone(0.0, 0.42, _near(646.0), 131.0, 0.24, 0.008, 0.100).grains(0.02, 0.28, 16, 1500.0, 3600.0, 0.22, 0.003).tone(0.0, 0.2, 90.0, 50.0, 0.4, 0.005, 0.05).finish(0.52)
+				.tone(0.0, 0.42, _near(646.0), 131.0, 0.24, 0.008, 0.100).grains(0.02, 0.28, 16, 1500.0, 3600.0, 0.22, 0.003).tone(0.0, 0.2, 90.0, 50.0, 0.4, 0.005, 0.05).finish(0.42)
 		"swing":
-			return _clip(0.28).noise(0.0, 0.25, _near(420.0), _near(1150.0), 0.8, 0.110, 0.045, SoundClip.Pass.BAND, 1.3).finish(0.26)
+			return _clip(0.28).noise(0.0, 0.25, _near(420.0), _near(1150.0), 0.8, 0.110, 0.045, SoundClip.Pass.BAND, 1.1).finish(0.17)
 		"miss":
-			return _clip(0.30).noise(0.0, 0.28, _near(1500.0), 480.0, 0.7, 0.030, 0.070, SoundClip.Pass.BAND, 2.0).finish(0.20)
+			return _clip(0.30).noise(0.0, 0.28, _near(1500.0), 480.0, 0.7, 0.030, 0.070, SoundClip.Pass.BAND, 1.4).finish(0.15)
 		"punch":
-			return _clip(0.26).noise(0.0, 0.14, _near(620.0), 160.0, 1.1, 0.003, 0.030).tone(0.0, 0.20, _near(140.0), 62.0, 0.6, 0.003, 0.040).finish(0.55)
+			return _clip(0.26).noise(0.0, 0.14, _near(620.0), 160.0, 1.1, 0.003, 0.030).tone(0.0, 0.20, _near(140.0), 62.0, 0.6, 0.003, 0.040) \
+				.noise(0.002, 0.05, _near(1250.0), 600.0, 0.55, 0.004, 0.014, SoundClip.Pass.BAND, 0.8).finish(0.66)
 		"slice":
 			return _clip(0.34).noise(0.0, 0.12, _near(3200.0), 1400.0, 0.30, 0.012, 0.030, SoundClip.Pass.BAND, 1.1).noise(0.03, 0.20, 700.0, 200.0, 0.9, 0.006, 0.045) \
 				.tone(0.03, 0.18, _near(120.0), 60.0, 0.35, 0.004, 0.045).grains(0.05, 0.14, 7, 400.0, 1100.0, 0.5, 0.009).finish(0.50)
 		"flesh":
 			return _clip(0.34).noise(0.0, 0.16, _near(520.0), 170.0, 1.0, 0.005, 0.036).grains(0.02, 0.17, 9, 300.0, 950.0, 0.7, 0.011).tone(0.0, 0.16, _near(115.0), 62.0, 0.3, 0.004, 0.040).finish(0.46)
 		"clank":
-			return _clip(0.60).noise(0.0, 0.05, 1500.0, 500.0, 0.5, 0.002, 0.012).ring(0.0, _metal(_near(270.0), 0.10), 0.32).tone(0.0, 0.12, _near(120.0), 70.0, 0.4, 0.003, 0.030).finish(0.42)
+			return _clip(0.60).noise(0.0, 0.05, 1500.0, 500.0, 0.5, 0.002, 0.012).ring(0.0, _metal(_near(270.0), 0.10), 0.32).tone(0.0, 0.12, _near(120.0), 70.0, 0.4, 0.003, 0.030).finish(0.60)
 		"splat":
 			return _clip(1.10).noise(0.0, 0.30, 700.0, 110.0, 1.2, 0.004, 0.070).tone(0.0, 0.32, 95.0, 48.0, 0.5, 0.004, 0.080).grains(0.04, 0.85, 34, 260.0, 1200.0, 0.75, 0.014).finish(0.64)
 		"fall":
@@ -68,12 +69,12 @@ func sound(id: String) -> SoundClip:
 		"blower":
 			return _blower()
 		"wreath":
-			return _clip(0.50).noise(0.0, 0.40, _near(500.0), 1300.0, 0.6, 0.090, 0.090, SoundClip.Pass.BAND, 1.0).grains(0.04, 0.34, 20, 1600.0, 3600.0, 0.24, 0.004).finish(0.34)
+			return _clip(0.50).noise(0.0, 0.40, _near(500.0), 1300.0, 0.6, 0.090, 0.090, SoundClip.Pass.BAND, 1.0).grains(0.04, 0.34, 20, 1600.0, 3600.0, 0.24, 0.004).finish(0.27)
 		"open":
 			return _clip(0.70).ring(0.0, [[_near(310.0), 0.4, 0.020], [_near(520.0), 0.2, 0.012]], 0.8).noise(0.05, 0.45, 260.0, 420.0, 0.5, 0.16, 0.12, SoundClip.Pass.BAND, 3.0) \
 				.noise(0.42, 0.16, 300.0, 120.0, 0.9, 0.006, 0.040).tone(0.42, 0.18, 94.0, 58.0, 0.5, 0.005, 0.045).finish(0.40)
 		"bag":
-			return _clip(0.40).noise(0.0, 0.30, _near(1300.0), 800.0, 0.35, 0.060, 0.070, SoundClip.Pass.BAND, 0.8).grains(0.03, 0.26, 14, 900.0, 2600.0, 0.26, 0.007).finish(0.24)
+			return _clip(0.40).noise(0.0, 0.30, _near(1300.0), 800.0, 0.35, 0.060, 0.070, SoundClip.Pass.BAND, 0.8).grains(0.03, 0.26, 14, 900.0, 2600.0, 0.26, 0.007).finish(0.18)
 		"reload":
 			return _clip(0.50).ring(0.0, [[_near(720.0), 0.25, 0.014], [_near(1180.0), 0.12, 0.010]], 0.9).noise(0.0, 0.04, 1800.0, 900.0, 0.35, 0.002, 0.010) \
 				.ring(0.20, [[_near(480.0), 0.35, 0.020], [_near(860.0), 0.16, 0.012]], 1.0).noise(0.20, 0.07, 1300.0, 500.0, 0.5, 0.002, 0.016).tone(0.20, 0.10, 150.0, 80.0, 0.4, 0.003, 0.025).finish(0.38)
@@ -82,7 +83,7 @@ func sound(id: String) -> SoundClip:
 		"eat":
 			return _clip(0.62).grains(0.0, 0.10, 9, 500.0, 1500.0, 0.6, 0.008).grains(0.22, 0.10, 8, 450.0, 1300.0, 0.5, 0.008).grains(0.42, 0.10, 6, 400.0, 1100.0, 0.4, 0.009).finish(0.32)
 		"spray":
-			return _clip(0.65).noise(0.0, 0.55, 3000.0, 3800.0, 0.5, 0.050, 0.30, SoundClip.Pass.BAND, 0.7).finish(0.20)
+			return _clip(0.65).noise(0.0, 0.55, 1500.0, 1900.0, 0.5, 0.060, 0.26, SoundClip.Pass.BAND, 0.6).finish(0.17)
 		"thunder":
 			return _clip(3.4).noise(0.0, 0.5, _near(900.0), 160.0, 0.5, 0.015, 0.10).noise(0.08, 3.2, _near(190.0), 60.0, 1.0, 0.10, 0.75).noise(_near(0.7), 2.2, 130.0, 55.0, 0.8, 0.25, 0.55) \
 				.tone(0.05, 2.0, 62.0, 34.0, 0.4, 0.06, 0.5).finish(0.60)
@@ -91,7 +92,7 @@ func sound(id: String) -> SoundClip:
 		"knell":
 			return _clip(4.2).ring(0.0, _bell(130.8, 1.3), 0.45, 0.006).ring(1.8, _bell(130.8, 1.1), 0.25, 0.006).finish(0.55)
 		"level":
-			return _clip(1.7).ring(0.0, _mallet(392.0), 0.5, 0.004).ring(0.14, _mallet(493.9), 0.5, 0.004).ring(0.28, _mallet(587.3), 0.55, 0.004).ring(0.46, _mallet(784.0), 0.5, 0.004).finish(0.40)
+			return _clip(1.7).ring(0.0, _mallet(392.0), 0.5, 0.004).ring(0.14, _mallet(493.9), 0.5, 0.004).ring(0.28, _mallet(587.3), 0.55, 0.004).ring(0.46, _mallet(784.0), 0.5, 0.004).finish(0.26)
 		"splash":
 			return _clip(1.0).noise(0.0, 0.35, _near(900.0), 260.0, 1.0, 0.010, 0.080).tone(0.02, 0.30, _near(150.0), 62.0, 0.4, 0.010, 0.070) \
 				.grains(0.16, 0.70, 30, 500.0, 1700.0, 0.35, 0.012).noise(0.20, 0.7, 420.0, 200.0, 0.4, 0.06, 0.20).finish(0.44)
@@ -100,7 +101,7 @@ func sound(id: String) -> SoundClip:
 		"rattle":
 			return _clip(0.12).ring(0.0, [[_near(540.0), 0.30, 0.010], [_near(910.0), 0.14, 0.008]], 0.8, 0.002).ring(0.045, [[_near(610.0), 0.24, 0.010]], 0.7, 0.002).noise(0.0, 0.05, 1700.0, 900.0, 0.12, 0.002, 0.008).finish(0.20)
 		"snap":
-			return _clip(0.34).noise(0.0, 0.03, 3600.0, 1500.0, 0.6, 0.001, 0.006).ring(0.002, [[_near(1240.0), 0.30, 0.050], [_near(1870.0), 0.14, 0.036]], 0.7).ring(0.13, [[_near(1510.0), 0.12, 0.030]], 0.5).finish(0.34)
+			return _clip(0.34).noise(0.0, 0.03, 3600.0, 1500.0, 0.6, 0.001, 0.006).ring(0.002, [[_near(1240.0), 0.30, 0.050], [_near(1870.0), 0.14, 0.036]], 0.7).ring(0.13, [[_near(1510.0), 0.12, 0.030]], 0.5).finish(0.24)
 		"type":
 			return _clip(0.05).noise(0.0, 0.03, _near(1500.0), 700.0, 0.4, 0.002, 0.006, SoundClip.Pass.BAND, 0.9).tone(0.0, 0.03, _near(210.0), 160.0, 0.3, 0.002, 0.008).finish(0.13)
 	return _clip(0.09).ring(0.0, [[_near(330.0), 0.5, 0.012], [_near(560.0), 0.18, 0.007]], 1.0, 0.003).noise(0.0, 0.02, 1400.0, 800.0, 0.15, 0.002, 0.005).finish(0.24)
@@ -115,7 +116,7 @@ func loop(id: String) -> SoundClip:
 			clip.noise(i, 2.6, _near(1500.0), 1700.0, 0.30, 1.0, 0.9, SoundClip.Pass.BAND, 0.6)
 			clip.grains(i, 1.2, 26 if storm else 16, 500.0, 1700.0, 0.20, 0.007)
 		clip.noise(i, 3.2, _near(300.0), _near(420.0), 0.5 if storm else 0.22, 1.3, 1.0, SoundClip.Pass.BAND, 1.2)
-	return clip.finish(0.42 if storm else 0.30)
+	return clip.finish(0.34 if storm else 0.28)
 
 
 func _clip(seconds: float) -> SoundClip:
@@ -144,7 +145,7 @@ func _scrap() -> SoundClip:
 	var clip: SoundClip = _clip(1.0).noise(0.0, 0.2, 420.0, 130.0, 0.9, 0.005, 0.05).tone(0.0, 0.2, 105.0, 60.0, 0.35, 0.005, 0.05)
 	for i: int in 6:
 		clip.ring(0.03 + i * 0.09 + _rng.randf() * 0.05, _metal(_near(250.0 + i * 55.0), 0.05), 0.24 - i * 0.03)
-	return clip.finish(0.46)
+	return clip.finish(0.66)
 
 
 func _blower() -> SoundClip:

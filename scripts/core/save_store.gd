@@ -5,26 +5,40 @@ extends RefCounted
 
 const SLOTS: int = 6
 
+## Tools that play on their own keep their games somewhere else.
+static var folder: String = "user://"
+
 
 static func path(slot: int) -> String:
-	return "user://spielstand_%d.json" % slot
+	return folder + "spielstand_%d.json" % slot
 
 
+## The old file stays until the new one is complete, so that a crash or a power cut costs nothing.
 static func write(slot: int, state: GameState) -> bool:
 	var started: int = PerfProbe.begin()
-	var file: FileAccess = FileAccess.open(path(slot), FileAccess.WRITE)
+	var fresh: String = path(slot) + ".neu"
+	var file: FileAccess = FileAccess.open(fresh, FileAccess.WRITE)
 	if file == null:
 		return false
 	file.store_string(JSON.stringify(state.to_dict()))
+	var worked: bool = file.get_error() == OK
+	file.close()
+	if worked:
+		worked = DirAccess.rename_absolute(fresh, path(slot)) == OK
 	PerfProbe.end("save", started)
-	return file.get_error() == OK
+	return worked
 
 
 static func read(slot: int) -> GameState:
-	if not FileAccess.file_exists(path(slot)):
+	return parse(FileAccess.get_file_as_string(path(slot))) if FileAccess.file_exists(path(slot)) else null
+
+
+## Null for anything that is not a complete game.
+static func parse(text: String) -> GameState:
+	var json: JSON = JSON.new()
+	if json.parse(text) != OK or not json.data is Dictionary:
 		return null
-	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(path(slot)))
-	return GameState.from_dict(parsed) if parsed is Dictionary else null
+	return GameState.from_dict(json.data)
 
 
 ## Short description for the slot list, empty if the slot holds nothing readable.

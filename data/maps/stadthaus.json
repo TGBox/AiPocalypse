@@ -18,6 +18,7 @@
         "skill": "electronics",
         "min": 75,
         "key": "besucherausweis",
+        "inside": [13, 1, 16, 7],
         "text": "Die Schleuse verlangt einen Ausweis. Oder einen Zehenzettel."
       },
       "id_open": "schleuse"

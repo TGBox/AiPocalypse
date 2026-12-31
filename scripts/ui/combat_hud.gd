@@ -16,7 +16,7 @@ var _column: VBoxContainer = UiKit.column(4)
 var _enemies: Array[Unit] = []
 var _hero_turn: bool = false
 var _active_name: String = ""
-var _aim: Button = UiKit.key_button("", "V", func() -> void: aimed.emit(null), Language.t("Zeigt die Trefferchance für Kopf, Rumpf, Arme, Weichteile und Beine"))
+var _aim: Button = UiKit.key_button("", "aim", func() -> void: aimed.emit(null), Language.t("Zeigt die Trefferchance für Kopf, Rumpf, Arme, Weichteile und Beine"))
 
 
 func _init(world_view: WorldView) -> void:
@@ -59,7 +59,7 @@ func refresh(battle: Battle, hero: Unit, hero_turn: bool, burst: bool) -> void:
 ## Crosshair next to every opponent.
 func _aim_button(battle: Battle, hero: Unit, unit: Unit, hero_turn: bool) -> Button:
 	var reason: String = battle.why_not(hero, unit, "torso")
-	var button: Button = UiKit.button("", func() -> void: aimed.emit(unit), Language.t("Körperteil anvisieren (V)") if reason == "" else reason)
+	var button: Button = UiKit.button("", func() -> void: aimed.emit(unit), KeyMap.fill(Language.t("Körperteil anvisieren ({key:aim})")) if reason == "" else reason)
 	button.custom_minimum_size = Vector2(CHIP.y, CHIP.y)
 	button.disabled = not hero_turn or reason != ""
 	button.draw.connect(func() -> void:
@@ -72,7 +72,7 @@ func _aim_button(battle: Battle, hero: Unit, unit: Unit, hero_turn: bool) -> But
 
 
 func _chip(battle: Battle, hero: Unit, unit: Unit, hero_turn: bool, burst: bool) -> Button:
-	var chip: Button = UiKit.button("", func() -> void: focused.emit(unit), Language.t("Klick: hinschauen (Tab: der Nächste)"))
+	var chip: Button = UiKit.button("", func() -> void: focused.emit(unit), KeyMap.fill(Language.t("Klick: hinschauen ({key:next_enemy}: der Nächste)")))
 	chip.custom_minimum_size = CHIP
 	chip.add_theme_stylebox_override("normal", UiKit.box(Color(0.05, 0.06, 0.05, 0.82), UiKit.AMBER if battle.active() == unit else UiKit.METAL_LIGHT, 2, 6))
 	chip.add_theme_stylebox_override("hover", UiKit.box(Color(0.16, 0.13, 0.08, 0.92), UiKit.AMBER, 2, 6))

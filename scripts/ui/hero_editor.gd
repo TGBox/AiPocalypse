@@ -119,14 +119,13 @@ func _ancestor_card(ancestor: Dictionary, ancestors: Array) -> Control:
 	portrait.show_look(ancestor["look"])
 	column.add_child(portrait)
 	column.add_child(UiKit.headline(str(ancestor["name"]), 28))
-	column.add_child(UiKit.label(Language.t("Stufe %d, %d. Generation") % [int(ancestor.get("level", 1)), int(ancestor.get("generation", 1))], 21, UiKit.GREEN_DIM))
-	column.add_child(UiKit.wrapped(str(Ancestry.words()["graves"][ancestor["end"]]["fate"]), 21))
+	var words: VBoxContainer = UiKit.column(5)
+	column.add_child(UiKit.scroll(words)) # Large letters need more room than there is.
+	words.add_child(UiKit.label(Language.t("Stufe %d, %d. Generation") % [int(ancestor.get("level", 1)), int(ancestor.get("generation", 1))], 21, UiKit.GREEN_DIM))
+	words.add_child(UiKit.wrapped(str(Ancestry.words()["graves"][ancestor["end"]]["fate"]), 21))
 	if ancestor.get("alive", false):
-		column.add_child(UiKit.wrapped(Language.t("Lebt in einem Spielstand noch. Das hat in dieser Familie nie jemanden am Erben gehindert."), 19, UiKit.AMBER))
-	_add_quirk(column, str(ancestor["quirk"]))
-	var gap: Control = Control.new()
-	gap.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	column.add_child(gap)
+		words.add_child(UiKit.wrapped(Language.t("Lebt in einem Spielstand noch. Das hat in dieser Familie nie jemanden am Erben gehindert."), 19, UiKit.AMBER))
+	_add_quirk(words, str(ancestor["quirk"]))
 	column.add_child(UiKit.button(Language.t("Beerben"), func() -> void:
 		_choice = Ancestry.child_of(ancestor, _rng)
 		_show_heirlooms(ancestors)))
@@ -164,10 +163,7 @@ func _show_heirlooms(ancestors: Array) -> void:
 		var name: Label = UiKit.wrapped(str(entry["name"]), 28, UiKit.AMBER)
 		name.add_theme_font_override("font", UiKit.head_font())
 		lines.add_child(name)
-		lines.add_child(UiKit.wrapped(str(entry["text"]), 21))
-		var gap: Control = Control.new()
-		gap.size_flags_vertical = Control.SIZE_EXPAND_FILL
-		lines.add_child(gap)
+		lines.add_child(UiKit.scroll(UiKit.wrapped(str(entry["text"]), 21)))
 		lines.add_child(UiKit.button(Language.t("Das nehme ich"), func() -> void:
 			_choice["heirloom"] = entry["id"]
 			_show_custom()))
@@ -184,30 +180,29 @@ func _card(hero: Dictionary) -> Control:
 	var column: VBoxContainer = UiKit.column(5)
 	screen.add_child(column)
 	var portrait: Portrait = Portrait.new()
-	portrait.custom_minimum_size = Vector2(200, 128)
+	portrait.custom_minimum_size = Vector2(200, 112)
 	portrait.show_look(hero["look"])
 	column.add_child(portrait)
 	column.add_child(UiKit.headline(str(hero["name"]), 28))
-	column.add_child(UiKit.label(str(hero["title"]), 22, UiKit.GREEN_DIM))
-	column.add_child(UiKit.wrapped(str(hero["text"]), 21))
+	var words: VBoxContainer = UiKit.column(5)
+	column.add_child(UiKit.scroll(words)) # Large letters need more room than there is.
+	words.add_child(UiKit.label(str(hero["title"]), 22, UiKit.GREEN_DIM))
+	words.add_child(UiKit.wrapped(str(hero["text"]), 21))
 	var values: PackedStringArray = PackedStringArray()
 	for id: String in Rules.ATTRIBUTES:
 		values.append("%s %d" % [Language.t(Rules.ATTRIBUTES[id]["name"]), int(hero["attributes"][id])])
-	column.add_child(UiKit.wrapped(", ".join(values), 19, UiKit.AMBER))
+	words.add_child(UiKit.wrapped(", ".join(values), 19, UiKit.AMBER))
 	var tags: PackedStringArray = PackedStringArray()
 	for id: Variant in hero["tags"]:
 		tags.append(Language.t(Rules.SKILLS[id]["name"]))
-	column.add_child(UiKit.wrapped(Language.t("Hauptfächer: ") + ", ".join(tags), 19))
+	words.add_child(UiKit.wrapped(Language.t("Hauptfächer: ") + ", ".join(tags), 19))
 	for id: Variant in hero["traits"]:
 		var data: Dictionary = Content.load_file("perks")["traits"][id]
 		var line: HBoxContainer = UiKit.row(8)
 		line.add_child(TraitPicture.create(str(id), Vector2(78, 42)))
 		line.add_child(UiKit.wrapped(str(data["name"]), 19, UiKit.PAPER))
 		line.tooltip_text = "%s. %s" % [Rules.effect_text(data["effects"]), data["text"]]
-		column.add_child(line)
-	var gap: Control = Control.new()
-	gap.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	column.add_child(gap)
+		words.add_child(line)
 	column.add_child(UiKit.button(Language.t("Losschicken"), _send.bind(hero)))
 	return screen
 
@@ -247,7 +242,7 @@ func _add_tabs(bar: Container, parent: Container, pages: Array[Array], font_size
 			UiKit.light_up(buttons[i], i == index)
 	for i: int in pages.size():
 		var button: Button = UiKit.button(str(pages[i][0]), turn_to.bind(i))
-		button.add_theme_font_size_override("font_size", font_size)
+		UiKit.size_text(button, font_size)
 		buttons.append(button)
 		bar.add_child(button)
 		stage.add_child(pages[i][1])
@@ -385,7 +380,7 @@ func _look_row(row: Dictionary) -> Control:
 
 func _look_button(key: String, text: String, value: Variant) -> Button:
 	var button: Button = UiKit.button(text, _wear.bind(key, value))
-	button.add_theme_font_size_override("font_size", 17)
+	UiKit.size_text(button, 17)
 	_watchers.append(func() -> void: UiKit.light_up(button, Appearance.same(_choice["look"][key], value)))
 	return button
 
@@ -456,7 +451,7 @@ func _step_button(text: String, id: String, step: int) -> Button:
 		_choice["attributes"][id] = int(_choice["attributes"][id]) + step
 		_refresh())
 	button.custom_minimum_size.x = 40
-	button.add_theme_font_size_override("font_size", 16)
+	UiKit.size_text(button, 16)
 	_watchers.append(func() -> void:
 		var value: int = int(_choice["attributes"][id]) + step
 		button.disabled = value < Rules.ATTRIBUTE_MIN or value > Rules.ATTRIBUTE_MAX or (step > 0 and _points_left() <= 0))
@@ -498,7 +493,7 @@ func _traits_page() -> Control:
 	for id: String in catalog:
 		if not Ancestry.is_heir_quirk(id) or id in _choice["traits"]:
 			grid.add_child(_trait_card(id, catalog[id], note))
-	column.add_child(grid)
+	column.add_child(UiKit.scroll(grid))
 	note.custom_minimum_size.y = 50
 	column.add_child(note)
 	return column
@@ -533,6 +528,7 @@ func _trait_card(id: String, data: Dictionary, note: Label) -> Button:
 		column.add_child(UiKit.label(str(line["text"]), 17, ItemFacts.BETTER if line["good"] else ItemFacts.WORSE))
 	for part: Node in column.get_children():
 		(part as Control).mouse_filter = Control.MOUSE_FILTER_IGNORE
+	UiKit.keep_size(column) # The cards are full.
 	_watchers.append(func() -> void:
 		var chosen: bool = id in _choice["traits"]
 		UiKit.light_up(card, chosen)

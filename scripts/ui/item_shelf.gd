@@ -51,7 +51,7 @@ func _add_tab(row: HBoxContainer, text: String, chosen: bool, choose: Callable) 
 		choose.call()
 		_show()
 		changed.emit())
-	tab.add_theme_font_size_override("font_size", 14 if _narrow else 16)
+	UiKit.size_text(tab, 14 if _narrow else 16)
 	tab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	UiKit.light_up(tab, chosen)
 	if _narrow:

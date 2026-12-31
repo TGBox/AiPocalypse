@@ -8,6 +8,10 @@ const PIXEL_SIZE: int = 2
 ## Things this far outside the picture still move, so that tall ones do not stand still at its edge.
 const SIGHT_MARGIN: float = 110.0
 const FADE_ALPHA: float = 0.28
+## Nothing that can be clicked reaches further than this from its foot.
+const PICK_RANGE: float = 130.0
+const TALL_TARGETS: Array[String] = ["door", "locker", "portal", "lift", "clock", "display", "gate", "stairs", "socket", "vitrine"]
+const LATE_PER_FRAME: int = 60
 const MAX_STAINS: int = 80
 const NIGHT: Color = Color(0.34, 0.42, 0.72)
 const SUNSET: Color = Color(1.08, 0.70, 0.48)
@@ -42,7 +46,11 @@ var stains: Array[Dictionary] = []
 var _viewport: SubViewport = SubViewport.new()
 var _root: Node2D = Node2D.new()
 var _ground: Ground = Ground.new()
+var _puddles: Node2D = Node2D.new()
 var _marks: Node2D = Node2D.new()
+## What the marks looked like when they were drawn last.
+var _marked: Array = []
+var _had_threats: bool = false
 var _actors: Node2D = Node2D.new()
 var _effects: EffectLayer = EffectLayer.new()
 var _weather: WeatherLayer = WeatherLayer.new()
@@ -50,6 +58,10 @@ var _camera: Camera2D = Camera2D.new()
 var _tint: CanvasModulate = CanvasModulate.new()
 var _hero_light: PointLight2D = PointLight2D.new()
 var _props: Dictionary = {}
+## Things out of sight that still have to be drawn anew.
+var _late: Dictionary = {}
+## Things high enough to hide somebody.
+var _tall: Array[Prop] = []
 var _views: Dictionary = {}
 var _fresh: bool = true
 var _glow: GradientTexture2D = GradientTexture2D.new()
@@ -72,11 +84,13 @@ func _init() -> void:
 	add_child(_viewport)
 	_viewport.add_child(_root)
 	_actors.y_sort_enabled = true
-	for node: Node in [_ground, _marks, _actors, _effects, _weather, _camera, _tint, _hero_light]:
+	for node: Node in [_ground, _puddles, _marks, _actors, _effects, _weather, _camera, _tint, _hero_light]:
 		_root.add_child(node)
 	_ground.z_index = -10
+	_puddles.z_index = -6
 	_marks.z_index = -5
 	_effects.z_index = 50
+	_puddles.draw.connect(_draw_stains)
 	_marks.draw.connect(_draw_marks)
 	_weather.thundered.connect(func() -> void: AudioManager.play("thunder", -5.0))
 	var fade: Gradient = Gradient.new()
@@ -107,12 +121,15 @@ func _build_map(new_map: HexMap, units: Array[Unit]) -> void:
 	for child: Node in _actors.get_children():
 		child.queue_free()
 	_props.clear()
+	_late.clear()
+	_tall.clear()
 	_views.clear()
 	_lamps.clear()
 	_fresh = true
 	route.clear()
 	threats.clear()
 	stains.clear()
+	_puddles.queue_redraw()
 	_effects.clear()
 	_ground.show_map(map)
 	for y: int in map.size.y:
@@ -131,6 +148,8 @@ func _build_map(new_map: HexMap, units: Array[Unit]) -> void:
 func _add_prop(kind: String, cell: Vector2i, object: Dictionary) -> void:
 	var prop: Prop = Prop.create(kind, cell, map, object)
 	_props[cell] = prop
+	if prop.is_tall():
+		_tall.append(prop)
 	_actors.add_child(prop)
 	if Prop.LIGHTS.has(kind) and (kind != "candles" or (cell.x + cell.y) % 2 == 0) and object.get("lit", true):
 		var light: PointLight2D = PointLight2D.new()
@@ -162,6 +181,8 @@ func show_object(object: Dictionary) -> void:
 
 func remove_prop(cell: Vector2i) -> void:
 	if _props.has(cell):
+		_late.erase(_props[cell])
+		_tall.erase(_props[cell])
 		(_props[cell] as Prop).queue_free()
 		_props.erase(cell)
 
@@ -220,9 +241,27 @@ func _light_windows(lit: bool) -> void:
 	if lit == Prop.windows_lit:
 		return
 	Prop.windows_lit = lit
-	for prop: Prop in _props.values():
-		if prop.kind == "house":
+	_redraw_props(_props.values().filter(func(prop: Prop) -> bool: return prop.kind == "house"))
+
+
+## Whatever is in the picture changes at once, the rest of the map follows during the next frames.
+func _redraw_props(props: Array) -> void:
+	for prop: Prop in props:
+		if Prop.sight.has_point(prop.position):
 			prop.queue_redraw()
+		elif not _late.has(prop):
+			_late[prop] = true
+
+
+func _catch_up() -> void:
+	for prop: Prop in _late.keys().slice(0, LATE_PER_FRAME):
+		_late.erase(prop)
+		prop.queue_redraw()
+
+
+func _look_at_sight() -> void:
+	var seen: Vector2 = size / PIXEL_SIZE
+	Prop.sight = Rect2(_camera.get_screen_center_position() - seen / 2.0, seen).grow(SIGHT_MARGIN)
 
 
 # --- Camera and picking -------------------------------------------------------
@@ -260,10 +299,12 @@ func _rotate(quarters: int) -> void:
 	_camera.position = HexGrid.to_pixel(middle)
 	_camera.reset_smoothing()
 	_ground.queue_redraw()
+	_puddles.queue_redraw()
 	_effects.clear()
 	for prop: Prop in _props.values():
 		prop.position = HexGrid.to_pixel(Vector2(prop.cell))
-		prop.queue_redraw()
+	_look_at_sight()
+	_redraw_props(_props.values())
 	for unit_view: UnitView in _views.values():
 		unit_view.ground = unit_view.ground
 	if _hero != null:
@@ -296,6 +337,8 @@ func pick(screen: Vector2) -> Vector2i:
 	var depth: float = -INF
 	for unit: Unit in _views:
 		var view: UnitView = _views[unit]
+		if absf(view.position.x - point.x) > PICK_RANGE or absf(view.position.y - point.y) > PICK_RANGE:
+			continue
 		var weight: float = view.position.y if unit.alive() else -10000.0
 		if view.click_area().has_point(point) and weight > depth:
 			depth = weight
@@ -303,8 +346,9 @@ func pick(screen: Vector2) -> Vector2i:
 	for object: Dictionary in map.objects:
 		var cell: Vector2i = HexMap.to_cell(object["at"])
 		var foot: Vector2 = HexGrid.to_pixel(Vector2(cell))
-		var tall: bool = str(object["prop"]) in ["door", "locker", "portal", "lift", "clock", "display", "gate", "stairs", "socket", "vitrine"]
-		var height: float = 44.0 if tall else 24.0
+		if absf(foot.x - point.x) > PICK_RANGE or absf(foot.y - point.y) > PICK_RANGE:
+			continue
+		var height: float = 44.0 if str(object["prop"]) in TALL_TARGETS else 24.0
 		if Rect2(foot + Vector2(-13, -height), Vector2(26, height + 8)).has_point(point) and foot.y > depth:
 			depth = foot.y
 			best = cell
@@ -316,11 +360,16 @@ func pick(screen: Vector2) -> Vector2i:
 func _process(delta: float) -> void:
 	if map == null:
 		return
-	var seen: Vector2 = size / PIXEL_SIZE
-	Prop.sight = Rect2(_camera.get_screen_center_position() - seen / 2.0, seen).grow(SIGHT_MARGIN)
+	_look_at_sight()
+	if not _late.is_empty():
+		_catch_up()
 	_shake = maxf(0.0, _shake - delta * 18.0)
 	_camera.offset = Vector2(randf_range(-_shake, _shake), randf_range(-_shake, _shake)).round()
-	_marks.queue_redraw()
+	var now: Array = [hover, route, route_affordable, HexGrid.turn]
+	if now != _marked or not threats.is_empty() or _had_threats:
+		_marked = now.duplicate(true)
+		_had_threats = not threats.is_empty()
+		_marks.queue_redraw()
 
 
 ## Walls in front of the hero turn transparent.
@@ -336,22 +385,19 @@ func _reveal(hero: Unit) -> void:
 	if view == null:
 		return
 	_hero_light.position = view.position + Vector2(0, -16)
-	for cell: Vector2i in _props:
-		var prop: Prop = _props[cell]
-		if not prop.is_tall():
-			continue
+	for prop: Prop in _tall:
 		var offset: Vector2 = prop.position - view.position
 		var hides: bool = offset.y > 2.0 and offset.y < (138.0 if prop.kind == "house" else 92.0) and absf(offset.x) < 58.0
 		if flat:
 			hides = prop.gives_way()
-		prop.modulate.a = FADE_ALPHA if hides else 1.0
+		var seen: float = FADE_ALPHA if hides else 1.0
+		if prop.modulate.a != seen:
+			prop.modulate.a = seen
 
 
 func _cut_walls() -> void:
 	Prop.flat = flat
-	for prop: Prop in _props.values():
-		if prop.is_wall():
-			prop.queue_redraw()
+	_redraw_props(_props.values().filter(func(prop: Prop) -> bool: return prop.is_wall()))
 	if _hero != null:
 		reveal_around(_hero)
 
@@ -387,13 +433,16 @@ func add_stain(unit: Unit, amount: float) -> void:
 		stains.append({"at": HexGrid.to_ground(foot + Vector2(randf_range(-13, 13), randf_range(-7, 7))), "size": randf_range(0.8, 1.2 + amount * 0.14), "color": Color(color, randf_range(0.45, 0.8))})
 	while stains.size() > MAX_STAINS:
 		stains.pop_front()
+	_puddles.queue_redraw()
+
+
+func _draw_stains() -> void:
+	for stain: Dictionary in stains:
+		_puddles.draw_set_transform(HexGrid.to_pixel(stain["at"]), 0.0, Vector2(1.0, 0.55))
+		_puddles.draw_circle(Vector2.ZERO, stain["size"], stain["color"])
 
 
 func _draw_marks() -> void:
-	for stain: Dictionary in stains:
-		_marks.draw_set_transform(HexGrid.to_pixel(stain["at"]), 0.0, Vector2(1.0, 0.55))
-		_marks.draw_circle(Vector2.ZERO, stain["size"], stain["color"])
-	_marks.draw_set_transform(Vector2.ZERO)
 	for i: int in route.size():
 		var color: Color = Color(0.95, 0.80, 0.30, 0.55)
 		if route_affordable >= 0 and i >= route_affordable:

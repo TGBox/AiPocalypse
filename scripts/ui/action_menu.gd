@@ -17,7 +17,7 @@ func _init(title: String, actions: Array[Dictionary], at: Vector2) -> void:
 			picked.emit(id)
 			queue_free())
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		button.add_theme_font_size_override("font_size", 17)
+		UiKit.size_text(button, 17)
 		column.add_child(button)
 	position = at + Vector2(12, -20)
 	ready.connect(func() -> void: position = position.clamp(Vector2.ZERO, (get_parent_area_size() - Vector2(0, InterfaceBar.BAR_HEIGHT) - get_combined_minimum_size()).max(Vector2.ZERO)))

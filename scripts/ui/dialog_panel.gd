@@ -38,7 +38,7 @@ func _init() -> void:
 	_name = UiKit.headline("", 26)
 	words.add_child(_name)
 	_text.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_text.add_theme_font_size_override("normal_font_size", 25)
+	UiKit.size_text(_text, 25, true, &"normal_font_size")
 	_text.add_theme_color_override("default_color", Color(0.74, 1.0, 0.76))
 	words.add_child(_text)
 	var answers: PanelContainer = UiKit.panel(UiKit.screen_box(14))
@@ -68,6 +68,10 @@ func show_node(speaker: String, look: Dictionary, node: Dictionary, state: GameS
 		var option: Dictionary = raw as Dictionary
 		if state.option_visible(option):
 			_add_option(option, state)
+
+
+func words() -> String:
+	return _text.text
 
 
 ## What the last answer has changed. The message monitor is hidden behind this panel.

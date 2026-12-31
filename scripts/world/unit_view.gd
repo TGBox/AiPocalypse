@@ -25,6 +25,9 @@ const HEIGHTS: Dictionary = {
 	"merged": 52.0, "catfish": 24.0, "organ": 16.0, "builder": 88.0, "scales": 58.0, "dummy": 48.0,
 }
 
+const CLICK_WIDTHS: Dictionary = {"sparrow": 22.0, "builder": 22.0, "catfish": 20.0, "merged": 16.0}
+const SHADOW_WIDTHS: Dictionary = {"sparrow": 26.0, "walker": 19.0, "desk": 18.0, "boar": 15.0, "croc": 16.0, "olm": 16.0, "dough": 14.0, "mortar": 15.0, "pigeon": 6.0, "penguin": 7.0, "dog": 9.0, "merged": 15.0, "organ": 7.0, "builder": 22.0, "scales": 15.0}
+
 var unit: Unit = null
 var walking: bool = false
 var strike: float = 0.0
@@ -47,6 +50,9 @@ var _key: String = ""
 var _look_hash: int = 0
 var _look_text: String = ""
 var _picture: FigureStudio.Picture = null
+## True while the right picture is still being taken.
+var _waits: bool = false
+var _drawn: int = 0
 
 
 static func create(for_unit: Unit) -> UnitView:
@@ -69,8 +75,18 @@ func _process(delta: float) -> void:
 	elif unit.alive() and fallen > 0.0:
 		fallen = maxf(0.0, fallen - delta * 2.0)
 		_update_depth()
-	if Prop.sight.has_point(position) or not get_viewport() is SubViewport:
+	if (_moves() or _state_of_drawing() != _drawn) and (Prop.sight.has_point(position) or not get_viewport() is SubViewport):
 		queue_redraw()
+
+
+## True while the picture is different in every frame, or is still being taken.
+func _moves() -> bool:
+	return strike > 0.0 or flash > 0.0 or fallen > 0.0 and fallen < 1.0 or unit.is_under or _picture == null or _waits or kind() in ["nymph", "diver"]
+
+
+## Everything a figure at rest depends on.
+func _state_of_drawing() -> int:
+	return hash([movement(), unit.facing, HexGrid.turn, selected, fallen, torn, detail, unit.look.hash(), _icon(), unit.alive(), unit.side])
 
 
 func _update_depth() -> void:
@@ -80,7 +96,7 @@ func _update_depth() -> void:
 ## Screen rectangle that counts as a click on this figure.
 func click_area() -> Rect2:
 	var height: float = float(HEIGHTS.get(kind(), 47.0)) * float(unit.look.get("size", 1.0))
-	var wide: float = {"sparrow": 22.0, "builder": 22.0, "catfish": 20.0, "merged": 16.0}.get(kind(), 11.0)
+	var wide: float = float(CLICK_WIDTHS.get(kind(), 11.0))
 	return Rect2(position + Vector2(-wide, -height), Vector2(wide * 2.0, height + 5))
 
 
@@ -181,11 +197,13 @@ func _update_picture() -> void:
 	var what: String = movement()
 	var key: String = "%s%d%d%d%s" % [what, unit.facing, HexGrid.turn, unit.look.hash(), _icon()]
 	if key == _key:
+		_waits = false
 		return
 	if walking and not _key.begins_with("walk"):
 		for i: int in WALK_FRAMES:
 			_photo("walk%d" % i)
 	var found: FigureStudio.Picture = _photo(what)
+	_waits = found == null
 	if found != null:
 		_picture = found
 		_key = key
@@ -202,6 +220,7 @@ func _draw() -> void:
 func _draw_all() -> void:
 	if unit == null:
 		return
+	_drawn = _state_of_drawing()
 	if selected and unit.alive():
 		var ring: PackedVector2Array = HexGrid.corners()
 		ring.append(ring[0])
@@ -236,7 +255,7 @@ func _draw_all() -> void:
 
 ## Soft, with a hard core below the feet. It reaches away from the evening sun like the shadows of the houses.
 func _draw_shadow(what: String) -> void:
-	var wide: float = {"sparrow": 26.0, "walker": 19.0, "desk": 18.0, "boar": 15.0, "croc": 16.0, "olm": 16.0, "dough": 14.0, "mortar": 15.0, "pigeon": 6.0, "penguin": 7.0, "dog": 9.0, "merged": 15.0, "organ": 7.0, "builder": 22.0, "scales": 15.0}.get(what, 10.0)
+	var wide: float = float(SHADOW_WIDTHS.get(what, 10.0))
 	wide *= float(unit.look.get("size", 1.0))
 	for ring: Array in [[1.35, 0.16], [1.0, 0.22], [0.65, 0.22]]:
 		draw_set_transform(Vector2(wide * 0.16, 0.5), 0.0, Vector2(1.0, 0.5))

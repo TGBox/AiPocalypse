@@ -16,14 +16,14 @@ func _complain(problems: PackedStringArray) -> bool:
 
 ## Ids are written in small ASCII letters, everything else is something to read.
 func _is_id(text: String) -> bool:
-	var id: RegEx = RegEx.create_from_string("^[a-z0-9_:+\\-.#, ><=!|]*$")
+	var id: RegEx = RegEx.create_from_string("^[a-z0-9_:+\\-.#, ><=!|{}]*$")
 	return id.search(text) != null
 
 
 func _collect(value: Variant, key: String, into: Dictionary) -> void:
 	if value is Dictionary:
-		for inner: String in value:
-			_collect(value[inner], inner, into)
+		for inner: Variant in value:
+			_collect(value[inner], str(inner), into)
 	elif value is Array:
 		for inner: Variant in value:
 			_collect(inner, key, into)

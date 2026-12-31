@@ -21,9 +21,9 @@ func _init() -> void:
 	offset_left = offset_right - AREA.x
 	offset_bottom = -InterfaceBar.BAR_HEIGHT - 8
 	offset_top = offset_bottom - AREA.y
-	_add_button("Y", -1, Vector2(0, 16), Language.t("Kamera nach links drehen (Y)"))
-	_add_button("X", 1, Vector2(116, 16), Language.t("Kamera nach rechts drehen (X)"))
-	_home = UiKit.key_button(Language.t("Zur Figur"), "H", func() -> void: home_requested.emit(), Language.t("Kamera zurück zu dir"))
+	_add_button("turn_left", -1, Vector2(0, 16), Language.t("Kamera nach links drehen ({key:turn_left})"))
+	_add_button("turn_right", 1, Vector2(116, 16), Language.t("Kamera nach rechts drehen ({key:turn_right})"))
+	_home = UiKit.key_button(Language.t("Zur Figur"), "center", func() -> void: home_requested.emit(), Language.t("Kamera zurück zu dir"))
 	_home.position = Vector2(0, -HOME_HEIGHT - 6)
 	_home.size = Vector2(AREA.x, HOME_HEIGHT)
 	_home.visible = false
@@ -37,7 +37,7 @@ func show_home(away: bool) -> void:
 
 
 func _add_button(key: String, quarters: int, at: Vector2, tooltip: String) -> void:
-	var button: Button = UiKit.button("", func() -> void: turned.emit(quarters), tooltip)
+	var button: Button = UiKit.button("", func() -> void: turned.emit(quarters))
 	button.position = at
 	button.size = Vector2(40, 44)
 	button.draw.connect(func() -> void:
@@ -47,7 +47,10 @@ func _add_button(key: String, quarters: int, at: Vector2, tooltip: String) -> vo
 		button.draw_arc(center, 8.0, from, to, 14, UiKit.AMBER, 2.5)
 		var tip: Vector2 = center + Vector2.from_angle(to) * 8.0
 		button.draw_colored_polygon(PackedVector2Array([tip + Vector2(-5, -1), tip + Vector2(5, -1), tip + Vector2(0, 6)]), UiKit.AMBER)
-		button.draw_string(UiKit.body_font(), Vector2(0, 39), key, HORIZONTAL_ALIGNMENT_CENTER, 40, 18, UiKit.PAPER))
+		button.draw_string(UiKit.body_font(), Vector2(0, 39), KeyMap.name_of(key).left(5), HORIZONTAL_ALIGNMENT_CENTER, 40, 18, UiKit.PAPER))
+	KeyMap.watch(button, func() -> void:
+		button.tooltip_text = KeyMap.fill(tooltip)
+		button.queue_redraw())
 	add_child(button)
 
 

@@ -81,6 +81,10 @@ Godot muss im `PATH` oder in `GODOT_BIN` stehen, die Export-Vorlagen für seine 
 | `F9` | Leistung protokollieren, noch einmal `F9` beendet die Aufzeichnung (auch im Menü) |
 | `F11` oder `Alt + Enter` | Vollbild ↔ Fenstermodus |
 
+Alle Tasten lassen sich ändern: **Steuerung (F1) → Schrift, Tasten, Controller**. Dort steht auch die Schriftgröße (Normal, Groß, Sehr groß). Ein Controller funktioniert ohne Einrichtung: Der linke Stick bewegt den Zeiger, `A` klickt, das Steuerkreuz springt in Fenstern von Knopf zu Knopf. Die ganze Belegung steht in der Steuerung ganz unten.
+
+Für Entwickler: Tasten kommen aus `scripts/core/key_map.gd`. Texte nennen sie als `{key:walls}`, nie als Buchstaben.
+
 Im Kampf hat jede Figur Aktionspunkte (AP) für Schritte, Angriffe und Gegenstände. Gezielte Angriffe treffen seltener, können aber blenden, entwaffnen oder umwerfen. Wunden bluten und bleiben, bis man rastet oder ein Wundspray benutzt. Wer den grünen Kartenrand erreicht, entkommt.
 
 ### Was es sonst noch gibt
@@ -191,6 +195,18 @@ godot --headless --path . -s tools/balance.gd -- runs=20 difficulty=normal
 ```
 
 Spielt 25 Kämpfe vom Fluchtstollen bis FRIEDA mit Schütze, Schläger und Redner und zeigt Siege, übriges Leben, Runden und Pfandbons. `alone=1` spielt ohne Begleitung, `only=Redner` nur eine Figur.
+
+### Das ganze Spiel spielen lassen
+
+```bash
+godot --headless --fixed-fps 60 --path . res://tools/robot/robot.tscn -- seed=1 hero=0 difficulty=normal lead=dienst ending=anruf
+```
+
+Ein Roboter spielt vom Übungshof bis Stuttgart, mit denselben Klicks wie ein Mensch. Die letzte Zeile sagt, wie weit er kam (`DURCHGESPIELT bis …` oder `FESTGEFAHREN bei …`). `load=<Datei>` setzt einen Spielstand fort, `language=en` spielt auf Englisch. Eigene Spielstände bleiben unberührt.
+
+### Feedback von Testern
+
+F8 oder **Menü → Feedback** packt Notiz, Bildschirmfoto und Spielstand in eine Zip-Datei unter `user://feedback`. Wer eine solche Datei auf das Spielfenster zieht, spielt genau an dieser Stelle weiter.
 
 ---
 

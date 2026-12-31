@@ -23,7 +23,8 @@ var _time: float = 0.0
 func _init() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_button = UiKit.button("", func() -> void: opened.emit(), Language.t("Werte öffnen (C)"))
+	_button = UiKit.button("", func() -> void: opened.emit())
+	KeyMap.watch(_button, func() -> void: _button.tooltip_text = KeyMap.fill(Language.t("Werte öffnen ({key:character})")))
 	_button.set_anchors_preset(Control.PRESET_TOP_RIGHT)
 	_button.offset_left = -326
 	_button.offset_right = -12
@@ -85,7 +86,7 @@ func refresh(state: GameState, fighting: bool, covered: bool) -> void:
 
 func _celebrate(level: int, choices: PackedStringArray) -> void:
 	_banner_title.text = Language.t("STUFE %d") % level
-	_banner_text.text = Language.t("Du lebst noch und hast daraus gelernt.\n%s\nTaste C") % "  ·  ".join(choices)
+	_banner_text.text = KeyMap.fill(Language.t("Du lebst noch und hast daraus gelernt.\n%s\nTaste {key:character}")) % "  ·  ".join(choices)
 	_banner.modulate.a = 0.0
 	_banner.show()
 	var tween: Tween = create_tween()

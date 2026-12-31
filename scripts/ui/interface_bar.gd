@@ -55,19 +55,26 @@ func _init() -> void:
 	_build_weapon()
 	_build_life()
 	_build_clock()
+	UiKit.keep_size(_fixed)
 
 
 ## The monitor is exactly as high as its lines, so none of them is ever cut in half.
 func _build_log() -> void:
-	var line_height: float = UiKit.body_font().get_height(LOG_SIZE)
 	_monitor.position = Vector2(22, 12)
-	_monitor.size = Vector2(LOG_WIDTH, line_height * VISIBLE_LINES + 16)
 	add_child(_monitor)
 	_log.scroll_following = true
 	_log.bbcode_enabled = true
-	_log.add_theme_font_size_override("normal_font_size", LOG_SIZE)
+	UiKit.size_text(_log, LOG_SIZE, true, &"normal_font_size")
 	_log.add_theme_constant_override("line_separation", 0)
 	_monitor.add_child(_log)
+	_log.theme_changed.connect(_fit_log)
+	_fit_log()
+
+
+func _fit_log() -> void:
+	var room: float = UiKit.body_font().get_height(LOG_SIZE) * VISIBLE_LINES
+	var line_height: float = UiKit.body_font().get_height(TextSize.text(LOG_SIZE))
+	_monitor.size = Vector2(_monitor.size.x if _monitor.size.x > LOG_WIDTH else LOG_WIDTH, line_height * floorf(room / line_height) + 16)
 
 
 func _stretch() -> void:
@@ -85,13 +92,13 @@ func _build_buttons() -> void:
 	grid.add_theme_constant_override("h_separation", 5)
 	grid.add_theme_constant_override("v_separation", 3)
 	for entry: Array in [
-		[Language.t("Rucksack"), "I", "inventory", Language.t("Ansehen, anlegen, benutzen")], [Language.t("Werte"), "C", "character", Language.t("Werte und Fertigkeiten")],
-		[Language.t("Missionen"), "M", "quests", Language.t("Alle Missionen, wie weit sie sind und welche du verfolgst")], [Language.t("Notizen"), "R", "registry", Language.t("Uhr, Rast, Begleitung, Leute und Chronik")],
-		[Language.t("Schleichen"), "S", "sneak", Language.t("Langsamer, leiser, schwerer zu sehen")], [Language.t("Wände"), "W", "walls", Language.t("Hohe Wände flach legen, um in die Ecken zu sehen")],
-		[Language.t("Kampf"), "A", "combat", Language.t("Jemanden angreifen, der noch nichts ahnt")], [Language.t("Menü"), Language.t("Esc"), "menu", Language.t("Speichern, Laden, Lautstärke, Hilfe")],
+		[Language.t("Rucksack"), "inventory", Language.t("Ansehen, anlegen, benutzen")], [Language.t("Werte"), "character", Language.t("Werte und Fertigkeiten")],
+		[Language.t("Missionen"), "quests", Language.t("Alle Missionen, wie weit sie sind und welche du verfolgst")], [Language.t("Notizen"), "registry", Language.t("Uhr, Rast, Begleitung, Leute und Chronik")],
+		[Language.t("Schleichen"), "sneak", Language.t("Langsamer, leiser, schwerer zu sehen")], [Language.t("Wände"), "walls", Language.t("Hohe Wände flach legen, um in die Ecken zu sehen")],
+		[Language.t("Kampf"), "combat", Language.t("Jemanden angreifen, der noch nichts ahnt")], [Language.t("Menü"), "menu", Language.t("Speichern, Laden, Lautstärke, Hilfe")],
 	]:
-		var id: String = entry[2]
-		var button: Button = UiKit.key_button(entry[0], entry[1], func() -> void: action.emit(id), entry[3])
+		var id: String = entry[1]
+		var button: Button = UiKit.key_button(entry[0], id, func() -> void: action.emit(id), entry[2])
 		button.custom_minimum_size = Vector2(112, 30)
 		grid.add_child(button)
 		_buttons[id] = button
@@ -109,7 +116,8 @@ func _low_buttons() -> Theme:
 
 
 func _build_weapon() -> void:
-	_weapon_button = UiKit.button("", func() -> void: action.emit("weapon"), Language.t("Linksklick: zielen (Leertaste)\nRechtsklick: Angriffsart wechseln (F)"))
+	_weapon_button = UiKit.button("", func() -> void: action.emit("weapon"))
+	KeyMap.watch(_weapon_button, func() -> void: _weapon_button.tooltip_text = KeyMap.fill(Language.t("Linksklick: zielen ({key:weapon})\nRechtsklick: Angriffsart wechseln ({key:mode})")))
 	_weapon_button.position = Vector2(686, 32)
 	_weapon_button.size = Vector2(228, 104)
 	_weapon_button.gui_input.connect(func(event: InputEvent) -> void:
@@ -128,11 +136,11 @@ func _build_weapon() -> void:
 	_weapon_mode = UiKit.label("", 20, UiKit.AMBER)
 	_weapon_mode.position = Vector2(10, 79)
 	_weapon_button.add_child(_weapon_mode)
-	var swap: Button = UiKit.key_button(Language.t("Tauschen"), "Q", func() -> void: action.emit("swap"), Language.t("Zweitwaffe aus dem Gürtel nehmen"))
+	var swap: Button = UiKit.key_button(Language.t("Tauschen"), "swap", func() -> void: action.emit("swap"), Language.t("Zweitwaffe aus dem Gürtel nehmen"))
 	swap.position = Vector2(920, 32)
 	swap.size = Vector2(92, 50)
 	_fixed.add_child(swap)
-	_reload = UiKit.key_button(Language.t("Laden|Waffe"), "L", func() -> void: action.emit("reload"), Language.t("Magazin nachladen"))
+	_reload = UiKit.key_button(Language.t("Laden|Waffe"), "reload", func() -> void: action.emit("reload"), Language.t("Magazin nachladen"))
 	_reload.position = Vector2(920, 86)
 	_reload.size = Vector2(92, 50)
 	_fixed.add_child(_reload)
@@ -177,12 +185,13 @@ func _build_clock() -> void:
 	_fixed.add_child(_level_box)
 	_combat_box = UiKit.column(4)
 	_combat_box.position = Vector2(1140, 67)
-	_end_turn = UiKit.key_button(Language.t("Zug beenden"), "", func() -> void: action.emit("end_turn"), Language.t("Eingabetaste"))
+	_end_turn = UiKit.key_button(Language.t("Zug beenden"), "", func() -> void: action.emit("end_turn"))
+	KeyMap.watch(_end_turn, func() -> void: _end_turn.tooltip_text = KeyMap.name_of("end_turn"))
 	_end_turn.custom_minimum_size = Vector2(122, 36)
 	_combat_box.add_child(_end_turn)
 	var leave: Button = UiKit.key_button(Language.t("Aufhören"), "", func() -> void: action.emit("end_combat"), Language.t("Kampf verlassen, wenn niemand in der Nähe ist, oder die Waffe senken, wenn du angefangen hast"))
 	leave.custom_minimum_size = Vector2(122, 30)
-	leave.add_theme_font_size_override("font_size", 15)
+	UiKit.size_text(leave, 15)
 	_combat_box.add_child(leave)
 	_fixed.add_child(_combat_box)
 

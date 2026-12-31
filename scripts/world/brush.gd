@@ -12,13 +12,15 @@ var _indices: PackedInt32Array = PackedInt32Array()
 ## Convex shapes only.
 func polygon(shape: PackedVector2Array, color: Color) -> void:
 	var first: int = _points.size()
-	for point: Vector2 in shape:
-		_points.append(point)
+	_points.append_array(shape)
+	if shape.size() == 4: # Nearly everything has four corners, and there are tens of thousands of them.
+		_colors.append_array(PackedColorArray([color, color, color, color]))
+		_indices.append_array(PackedInt32Array([first, first + 1, first + 2, first, first + 2, first + 3]))
+		return
+	for index: int in shape.size():
 		_colors.append(color)
 	for index: int in range(1, shape.size() - 1):
-		_indices.append(first)
-		_indices.append(first + index)
-		_indices.append(first + index + 1)
+		_indices.append_array(PackedInt32Array([first, first + index, first + index + 1]))
 
 
 func line(from: Vector2, to: Vector2, color: Color, width: float = 1.0) -> void:

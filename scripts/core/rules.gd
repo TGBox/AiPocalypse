@@ -67,7 +67,7 @@ const MAX_SELL_SHARE: float = 0.55
 const DIFFICULTIES: Dictionary = {
 	"easy": {"name": "Gnädig", "text": "Gegner zielen, als täten sie es ungern. Für alle, die wegen der Geschichte hier sind.", "aim": -15, "damage": 0.65, "life": 0.8},
 	"normal": {"name": "Ulmer Durchschnitt", "text": "Fair. Man stirbt, aber man versteht hinterher, warum.", "aim": -6, "damage": 0.88, "life": 1.0},
-	"hard": {"name": "Schmerzhaft ehrlich", "text": "Gegner treffen besser, halten mehr aus und meinen es persönlich.", "aim": 6, "damage": 1.18, "life": 1.18},
+	"hard": {"name": "Schmerzhaft ehrlich", "text": "Gegner treffen besser, halten mehr aus und meinen es persönlich.", "aim": 6, "damage": 1.18, "life": 1.18, "season": 0.5},
 }
 const DEFAULT_DIFFICULTY: String = "normal"
 

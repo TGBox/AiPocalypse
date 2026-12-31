@@ -22,19 +22,12 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("toggle_fullscreen"):
+	var key: InputEventKey = event as InputEventKey
+	if key == null or not key.pressed or key.echo:
+		return
+	if KeyMap.pressed(key, "fullscreen") or key.alt_pressed and key.keycode in [KEY_ENTER, KEY_KP_ENTER]:
 		toggle_fullscreen()
 		get_viewport().set_input_as_handled()
-		return
-
-	if event is InputEventKey:
-		var key_event: InputEventKey = event as InputEventKey
-		if key_event.pressed and not key_event.echo:
-			var is_f11: bool = key_event.keycode == KEY_F11
-			var is_alt_enter: bool = (key_event.keycode == KEY_ENTER or key_event.keycode == KEY_KP_ENTER) and key_event.alt_pressed
-			if is_f11 or is_alt_enter:
-				toggle_fullscreen()
-				get_viewport().set_input_as_handled()
 
 
 func is_fullscreen() -> bool:

@@ -18,6 +18,7 @@ var goal: Vector2i = Vector2i(-1, -1)
 var goal_unit: Unit = null
 
 var _view: WorldView = null
+var _pointed: bool = false
 var _panel: PanelContainer = UiKit.panel(UiKit.box(Color(0.04, 0.05, 0.03, 0.86), UiKit.METAL_LIGHT, 2, 9))
 var _chapter: Label = UiKit.label("", 19, UiKit.GREEN)
 var _title: Label = UiKit.headline("", 23)
@@ -50,14 +51,17 @@ func _init(world_view: WorldView) -> void:
 	_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_title.clip_text = true
 	head.add_child(_title)
-	_switch = UiKit.button("T", func() -> void: switched.emit(), Language.t("Andere Mission verfolgen (T)"))
+	_switch = UiKit.button("", func() -> void: switched.emit())
+	KeyMap.watch(_switch, func() -> void:
+		_switch.text = KeyMap.name_of("track")
+		_switch.tooltip_text = KeyMap.fill(Language.t("Andere Mission verfolgen ({key:track})")))
 	head.add_child(_switch)
 	lines.add_child(_chapter)
 	lines.add_child(head)
 	lines.add_child(_step)
 	lines.add_child(_whereabouts)
 	lines.add_child(_leads)
-	_panel.tooltip_text = Language.t("Alle Missionen ansehen (M)")
+	KeyMap.watch(_panel, func() -> void: _panel.tooltip_text = KeyMap.fill(Language.t("Alle Missionen ansehen ({key:quests})")))
 	_panel.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	_panel.gui_input.connect(func(event: InputEvent) -> void:
 		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
@@ -91,7 +95,7 @@ func _other_leads(state: GameState) -> String:
 		return Language.t("Es gibt sicher noch andere Wege. Hör dich um.")
 	var way: String = QuestGuide.lead_of(state, state.tracked)
 	var name: String = known.filter(func(entry: Dictionary) -> bool: return entry["id"] == way)[0]["title"]
-	return Language.t("Spur: %s. Andere Spuren: %d (M)") % [name, known.size() - 1]
+	return KeyMap.fill(Language.t("Spur: %s. Andere Spuren: %d ({key:quests})")) % [name, known.size() - 1]
 
 
 ## Several messages in a row are shown together.
@@ -108,7 +112,10 @@ func _process(delta: float) -> void:
 		_news_left -= delta
 		_news.modulate.a = clampf(_news_left, 0.0, 1.0)
 		_news.visible = _news_left > 0.0
-	queue_redraw()
+	var points: bool = goal.x >= 0 or goal_unit != null
+	if points or _pointed:
+		queue_redraw()
+	_pointed = points
 
 
 func _draw() -> void:

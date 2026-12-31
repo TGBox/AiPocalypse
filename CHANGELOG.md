@@ -1,8 +1,86 @@
 # Changelog
 
+## SemVer v0.296.1
+
+- 2026-12-31 (0f3b02d): docs(readme): describe own keys, letter sizes and the controller
+- 2026-12-31 (55db93f): fix(keys): name the chosen key in missions and messages as well
+
+## SemVer v0.296.0
+
+- 2026-12-31 (b392345): feat(input): play with a controller
+
+## SemVer v0.295.0
+
+- 2026-12-31 (3f33a52): feat(ui): offer three sizes of letters
+
+## SemVer v0.294.0
+
+- 2026-12-31 (2e96f97): feat(keys): let the player choose every key
+
+## SemVer v0.293.0
+
+- 2026-12-31 (f5963a7): feat(sound): give everybody a voice of their own
+
+## SemVer v0.292.0
+
+- 2026-12-31 (afb9c18): feat(sound): let shots, hits and steps come from their side of the picture
+
+## SemVer v0.291.7
+
+- 2026-12-31 (9d4ef1d): fix(sound): balance the loudness of all sounds
+
+## SemVer v0.291.6
+
+- 2026-12-31 (22342b7): test(robot): go on from the loaded game after an early death
+- 2026-12-31 (00b8bbe): perf(world): look only at tall things when the hero moves
+
+## SemVer v0.291.5
+
+- 2026-12-31 (5fdaba1): perf(world): draw figures, marks and hints only when they changed
+
+## SemVer v0.291.4
+
+- 2026-12-31 (8361fd4): perf(props): draw a box in one go instead of three polygons
+
+## SemVer v0.291.3
+
+- 2026-12-31 (803513b): perf(ground): paint the floor for the other camera turns ahead
+
+## SemVer v0.291.2
+
+- 2026-12-31 (545d3e9): test(frames): measure the work per frame on every map
+- 2026-12-31 (e8acff0): test(robot): leave SPATZ alive if a certain ending is wanted
+- 2026-12-31 (eeb6ade): fix(law): end fights with witnesses in places without neighbours
+
+## SemVer v0.291.1
+
+- 2026-12-31 (2f167bf): test(robot): play the whole game from the practice yard to Stuttgart
+- 2026-12-31 (581960f): fix(balance): let enemies learn only half as fast on the hard setting
+
+## SemVer v0.291.0
+
+- 2026-12-31 (50bd5e1): feat(feedback): pack game, picture and note into one file for testers
+
+## SemVer v0.290.4
+
+- 2026-12-30 (e2fc958): fix(save): write games to a fresh file first and refuse damaged ones
+
+## SemVer v0.290.3
+
+- 2026-12-30 (34adc73): fix(combat): keep organs out of bodies that already fell twice
+
+## SemVer v0.290.2
+
+- 2026-12-30 (7045fa7): fix(maps): open the airlock of the town house from the inside
+
+## SemVer v0.290.1
+
+- 2026-12-30 (fc4ed4a): fix(travel): go on walking after a conversation on the city plan
+
 ## SemVer v0.290.0
 
-- 2026-12-30 (070a775): docs(readme): describe the practice yard, daily routines, the newspaper and the balance tool
+- 2026-12-30 (3792578): Merge pull request #22 from TGBox/feature/lebendig
+- 2026-12-30 (13074d3): docs(readme): describe the practice yard, daily routines, the newspaper and the balance tool
 - 2026-12-30 (6aff762): test(balance): play all fights of the game with three heroes and print the results
 - 2026-12-30 (4cd9e3e): feat(balance): let enemies and SPATZ grow with the hero, soften FRIEDA and sell better gear in Stuttgart
 

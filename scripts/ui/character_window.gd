@@ -113,7 +113,7 @@ func _train_button(text: String, id: String, times: int) -> Button:
 			_state.train(id)
 		changed.emit()
 		refresh())
-	button.add_theme_font_size_override("font_size", 15)
+	UiKit.size_text(button, 15)
 	return button
 
 

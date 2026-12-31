@@ -8,6 +8,7 @@ signal ended(slides: Array)
 signal died(title: String, text: String)
 signal menu_requested
 signal reload_requested
+signal feedback_requested
 
 enum Mode { EXPLORE, WALKING, BUSY, COMBAT, WINDOW, CITY }
 
@@ -19,6 +20,8 @@ const VICTIM_STANDING: int = -12
 const EDGE: float = 12.0
 const SCROLL_SPEED: float = 760.0
 ## A held right mouse button moves the map after this distance. Less than that is a plain right click.
+## A resting mouse looks again after so many frames.
+const HOVER_PAUSE: int = 6
 const GRAB_DISTANCE: float = 6.0
 ## Way of the mouse with the middle button held that turns the camera by a quarter.
 const TURN_DRAG: float = 110.0
@@ -49,6 +52,7 @@ var battle: Battle = null
 var mode: Mode = Mode.BUSY
 var armed: bool = false
 var attack_mode: String = "single"
+var _hover_place: Vector2 = Vector2.INF
 var sneaking: bool = false
 var floats: FloatLayer = null
 var combat_hud: CombatHud = null
@@ -66,6 +70,8 @@ var days: DayKeeper = DayKeeper.new(self)
 var _texts: Dictionary = Content.texts()
 var _dialog: Dictionary = {}
 var _speaker: String = ""
+## Recipe of the voice that belongs to the speaker, see Voice.
+var _voice: String = ""
 var _speaker_look: Dictionary = {}
 var _dialog_object: Dictionary = {}
 var _redirect: Vector2i = Vector2i(-1, -1)
@@ -131,6 +137,7 @@ func _ready() -> void:
 
 
 func _exit_tree() -> void:
+	Gamepad.place = Gamepad.Place.WINDOW
 	if PerfProbe.source.get_object() == self:
 		PerfProbe.source = Callable()
 
@@ -146,6 +153,15 @@ func _describe_for_log() -> Dictionary:
 		"spielzeit": state.clock_text(), "wetter": Atmosphere.weather(state), "drehung": HexGrid.turn, "waende_flach": int(view.flat),
 		"stufe": state.level(), "leben": hero.hp, "erfahrung": int(state.hero["xp"]), "feld_x": hero.cell.x, "feld_y": hero.cell.y,
 	}
+
+
+## For a report of the player: where everybody stands and what was said last.
+func report() -> Dictionary:
+	if state == null or hero == null:
+		return {}
+	_store_party()
+	var plain: RegEx = RegEx.create_from_string("\\[/?[a-z]+[^\\]]*\\]")
+	return {"situation": _describe_for_log(), "lines": plain.sub("\n".join(bar.last_lines()), "", true)}
 
 
 ## A wide window has room for the backpack on the right. Everything else stays left of it.
@@ -164,7 +180,7 @@ func begin(new_state: GameState) -> void:
 	side_pack.show_state(state)
 	enter_map(state.map_id, state.cell)
 	_teach("gehen")
-	say(Language.t("Alt zeigt alles, was sich anfassen lässt, und legt die Wände flach. Rechtsklick zeigt, wie. Rechts halten und ziehen verschiebt die Karte. F1 erklärt den Rest."), UiKit.AMBER)
+	say(KeyMap.fill(Language.t("{key:reveal} zeigt alles, was sich anfassen lässt, und legt die Wände flach. Rechtsklick zeigt, wie. Rechts halten und ziehen verschiebt die Karte. {key:help} erklärt den Rest.")), UiKit.AMBER)
 
 
 func say(text: String, color: Color = UiKit.GREEN) -> void:
@@ -699,7 +715,7 @@ func _tell_leads() -> void:
 		if entry["closed"]:
 			tracker.tell(Language.t("Dieser Weg ist zu: %s") % entry["title"])
 		elif state.flags.has("auftrag"):
-			tracker.tell(Language.t("Neue Spur zu SPATZ: %s (M)") % entry["title"])
+			tracker.tell(KeyMap.fill(Language.t("Neue Spur zu SPATZ: %s ({key:quests})")) % entry["title"])
 
 
 ## Points the tracker at the next step, or at the exit that leads there.
@@ -735,15 +751,16 @@ func attack_label() -> String:
 
 
 func _process(delta: float) -> void:
+	Gamepad.place = Gamepad.Place.WINDOW if mode in [Mode.CITY, Mode.WINDOW] else Gamepad.Place.COMBAT if battle != null else Gamepad.Place.EXPLORE
 	coach.covered = mode == Mode.WINDOW or chapter_card.visible
 	side_pack.set_usable(mode in [Mode.EXPLORE, Mode.WALKING, Mode.COMBAT])
-	view.flat = WallSight.is_flat(Input.is_key_pressed(KEY_ALT) and mode != Mode.WINDOW)
+	view.flat = WallSight.is_flat(KeyMap.held("reveal") and mode != Mode.WINDOW)
 	if state == null or map == null or mode in [Mode.CITY, Mode.WINDOW]:
 		floats.hint = ""
 		floats.names = false
 		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
 		return
-	floats.names = Input.is_key_pressed(KEY_ALT)
+	floats.names = KeyMap.held("reveal")
 	_scroll(delta)
 	compass.show_home(view.wandering and not view.shows(hero.cell))
 	_update_hover()
@@ -757,7 +774,7 @@ func _process(delta: float) -> void:
 
 
 func _scroll(delta: float) -> void:
-	var direction: Vector2 = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+	var direction: Vector2 = KeyMap.direction() + Gamepad.push
 	var mouse: Vector2 = get_viewport().get_mouse_position()
 	if DisplayServer.window_is_focused() and Rect2(Vector2.ZERO, size).has_point(mouse):
 		if mouse.x < EDGE:
@@ -769,7 +786,7 @@ func _scroll(delta: float) -> void:
 		elif mouse.y > size.y - EDGE:
 			direction.y += 1.0
 	if not direction.is_zero_approx():
-		view.scroll(direction * SCROLL_SPEED * (2.0 if Input.is_key_pressed(KEY_SHIFT) else 1.0) * delta)
+		view.scroll(direction * SCROLL_SPEED * (2.0 if KeyMap.held("run") else 1.0) * delta)
 
 
 func _update_hover() -> void:
@@ -780,6 +797,10 @@ func _update_hover() -> void:
 
 func _find_hover() -> void:
 	var mouse: Vector2 = view.get_local_mouse_position()
+	var place: Vector2 = view.to_world(mouse)
+	if place == _hover_place and Engine.get_process_frames() % HOVER_PAUSE != 0: # Only what is below a resting mouse may move.
+		return
+	_hover_place = place
 	if not Rect2(Vector2.ZERO, view.size).has_point(mouse):
 		floats.hint = ""
 		view.hover = Vector2i(-1, -1)
@@ -978,7 +999,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 		var cell: Vector2i = view.pick(event.position)
 		if event.button_index == MOUSE_BUTTON_LEFT:
-			click(cell, event.double_click or event.shift_pressed)
+			click(cell, event.double_click or KeyMap.held("run"))
 		elif event.button_index == MOUSE_BUTTON_RIGHT:
 			_grabbed = true
 			_grab_length = 0.0
@@ -1002,15 +1023,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _key(code: Key) -> void:
-	var actions: Dictionary = {
-		KEY_I: "inventory", KEY_C: "character", KEY_R: "registry", KEY_M: "quests", KEY_S: "sneak", KEY_A: "combat",
-		KEY_ESCAPE: "menu", KEY_SPACE: "weapon", KEY_F: "mode", KEY_Q: "swap", KEY_L: "reload",
-		KEY_ENTER: "end_turn", KEY_KP_ENTER: "end_turn", KEY_F6: "quicksave", KEY_F7: "quickload", KEY_HOME: "center", KEY_H: "center",
-		KEY_TAB: "next_enemy", KEY_F1: "help", KEY_T: "track", KEY_W: "walls", KEY_V: "aim",
-		KEY_Y: "turn_left", KEY_X: "turn_right",
-	}
-	if actions.has(code):
-		_on_action(actions[code])
+	var action: String = "menu" if code == KEY_ESCAPE else KeyMap.action_of(code)
+	if action != "":
+		_on_action(action)
 
 
 ## Looks at everything from another side. Possible at any time, even while somebody walks.
@@ -1316,7 +1331,12 @@ func _play_step(unit: Unit, duration: float) -> void:
 		if duration <= RUN_TIME and _steps % 2 == 0:
 			return
 	var loudness: float = STEP_LOUDNESS - (8.0 if unit.is_hero and sneaking else distance * 1.2)
-	AudioManager.play("step_metal" if unit.is_machine else str(STEP_SOUNDS.get(map.floor_kind(unit.cell), "step_stone")), loudness)
+	AudioManager.play("step_metal" if unit.is_machine else str(STEP_SOUNDS.get(map.floor_kind(unit.cell), "step_stone")), loudness, _side_of(unit))
+
+
+## Where in the picture somebody is, from -1 at its left edge to 1 at the right one.
+func _side_of(unit: Unit) -> float:
+	return clampf(view.to_screen(HexGrid.to_pixel(Vector2(unit.cell))).x / maxf(1.0, view.size.x) * 2.0 - 1.0, -1.0, 1.0)
 
 
 # --- Objects ------------------------------------------------------------------
@@ -1373,6 +1393,10 @@ func _try_lock(object: Dictionary) -> bool:
 	var skill_name: String = Language.t(Rules.SKILLS[lock["skill"]]["name"])
 	if lock.has("key") and state.count(lock["key"]) > 0:
 		say((Language.t("%s: Der Schlüssel passt. Offen.") if lock["skill"] == "locks" else Language.t("%s: Es piept freundlich. Offen.")) % object["name"])
+		_open_object(object)
+		return true
+	if HexMap.is_inside(lock, hero.cell):
+		say(Language.t("%s: Von dieser Seite ist es nur ein Knopf.") % object["name"])
 		_open_object(object)
 		return true
 	if justice.keeps_off(object):
@@ -1629,6 +1653,9 @@ func _open_menu() -> void:
 	window.language_changed.connect(func() -> void:
 		_store_party()
 		reload_requested.emit())
+	window.feedback_requested.connect(func() -> void:
+		window.close()
+		feedback_requested.emit())
 	open_window(window)
 
 
@@ -1687,6 +1714,7 @@ func start_dialog(id: String, speaker: String, look: Dictionary, object: Diction
 	state.learn("p_" + id)
 	_speaker = speaker
 	_speaker_look = SceneBook.look_for(look, id)
+	_voice = Voice.name_for(id, look)
 	_dialog_object = object
 	mode = Mode.WINDOW
 	if interlude.is_empty():
@@ -1703,6 +1731,7 @@ func show_talk(speaker: String, look: Dictionary, dialog: Dictionary) -> void:
 	_dialog = dialog
 	_speaker = speaker
 	_speaker_look = look
+	_voice = Voice.name_for("", look)
 	_dialog_object = {}
 	mode = Mode.WINDOW
 	_show_node("start")
@@ -1717,12 +1746,14 @@ func _show_node(id: String) -> void:
 		_speaker = other["name"]
 		_speaker_look = other["look"]
 	dialog_panel.show_node(_speaker, _speaker_look, node, state, id)
+	AudioManager.speech.speak(_voice if not node.has("speaker") else Voice.name_for(str(node["speaker"]), _speaker_look), dialog_panel.words())
 
 
 func _show_note(title: String, text: String, options: Array, look: Dictionary = {}) -> void:
 	_dialog = {"start": {"text": text, "options": options}}
 	_speaker = title
 	_speaker_look = look
+	_voice = ""
 	_dialog_object = {}
 	mode = Mode.WINDOW
 	_show_node("start")
@@ -1761,16 +1792,18 @@ func _answer(chosen: Dictionary) -> void:
 		say(Language.t("%s hat geholfen.") % Language.t(Rules.SKILLS[option["skill"]]["name"]))
 	if not option.has("to"):
 		dialog_panel.hide()
+		AudioManager.speech.forget()
 		mode = Mode.EXPLORE if _city == null else Mode.CITY
 	var place: HexMap = map
 	for effect: Variant in option.get("do", []):
 		_run_effect(str(effect))
 	if option.has("to"):
 		_show_node(option["to"])
+	elif _city != null:
+		if mode == Mode.CITY: # The way goes on. The map behind the plan is history.
+			_city.set_process(true)
 	elif map == place and battle == null and map.def.get("live", false):
 		_catch_up()
-	elif _city != null and mode == Mode.CITY:
-		_city.set_process(true)
 	_state_changed()
 
 
@@ -1888,7 +1921,7 @@ func _gain(effect: String) -> void:
 	if state.level() > before:
 		PerfProbe.mark("Stufe", str(state.level()))
 		AudioManager.play("level")
-		say(Language.t("Neue Stufe! Klick oben rechts oder drück C."), UiKit.AMBER)
+		say(KeyMap.fill(Language.t("Neue Stufe! Klick oben rechts oder drück {key:character}.")), UiKit.AMBER)
 	_state_changed()
 
 
@@ -2022,7 +2055,7 @@ func start_battle(group: String, first: Unit) -> void:
 	say(_texts["combat"]["start"], UiKit.RED)
 	if not state.flags.has("zielhilfe"):
 		state.flags["zielhilfe"] = true
-		say(Language.t("Mit V suchst du dir den Körperteil aus. Kopf, Beine, was dir gerade fehlt."), UiKit.AMBER)
+		say(KeyMap.fill(Language.t("Mit {key:aim} suchst du dir den Körperteil aus. Kopf, Beine, was dir gerade fehlt.")), UiKit.AMBER)
 	_next_turn()
 
 
@@ -2401,18 +2434,18 @@ func _strike(attacker: Unit, target: Unit, part: String, burst: bool) -> void:
 	for i: int in shots:
 		attacker_view.strike = 1.0
 		if attacker.uses_gun():
-			AudioManager.play(sound, -3.0 if burst else 0.0)
+			AudioManager.play(sound, -3.0 if burst else 0.0, _side_of(attacker))
 			view.add_beam(attacker, target, i < hits, Color(0.55, 0.85, 1.0) if attacker.weapon.get("sound", "") == "zap" else Color(1.0, 0.75, 0.35))
 		else:
-			AudioManager.play("swing")
+			AudioManager.play("swing", 0.0, _side_of(attacker))
 		await _pause(0.07 if burst else 0.16)
 	if hits <= 0 and attacker.uses_gun():
-		AudioManager.play("miss")
+		AudioManager.play("miss", 0.0, _side_of(target))
 	if hits > 0:
 		target_view.flash = 1.0
 		if not attacker.uses_gun():
-			AudioManager.play(sound)
-		AudioManager.play("clank" if target.is_machine else "flesh", -2.0)
+			AudioManager.play(sound, 0.0, _side_of(target))
+		AudioManager.play("clank" if target.is_machine else "flesh", -2.0, _side_of(target))
 		var damage: int = int(result["damage"])
 		floats.add(target, str(damage) if damage > 0 else Language.t("prallt ab"), UiKit.RED if result["critical"] else UiKit.AMBER, 1.3)
 		if damage > 0:
@@ -2473,7 +2506,7 @@ func _kill(unit: Unit, killer: Unit, brutal: bool) -> void:
 		AudioManager.play("fall")
 		say(Language.t("%s legt sich kurz hin. Nach dem Kampf geht es wieder.") % unit.name, UiKit.AMBER)
 		return
-	AudioManager.play("scrap" if unit.is_machine else "fall")
+	AudioManager.play("scrap" if unit.is_machine else "fall", 0.0, _side_of(unit))
 	var key: String = "death_machine" if unit.is_machine else "death_person"
 	if state.bonus("drama") > 0:
 		key = "death_drama"
@@ -2481,7 +2514,7 @@ func _kill(unit: Unit, killer: Unit, brutal: bool) -> void:
 		view.shake(5.0)
 	if brutal and not unit.is_machine:
 		view.view_of(unit).torn = true
-		AudioManager.play("splat")
+		AudioManager.play("splat", 0.0, _side_of(unit))
 	say(_pick_line(key).format({"t": unit.name}), UiKit.AMBER)
 	if unit.explodes > 0 and battle != null:
 		_blow_up(unit, killer)
@@ -2525,7 +2558,7 @@ func _kill(unit: Unit, killer: Unit, brutal: bool) -> void:
 
 func _blow_up(center: Unit, killer: Unit) -> void:
 	say(str(Content.load_file("wounds")["blast"]).format({"t": center.name}), UiKit.RED)
-	AudioManager.play("boom")
+	AudioManager.play("boom", 0.0, _side_of(center))
 	view.shake(6.0)
 	view.add_blast(center)
 	for hit: Dictionary in battle.blast(center):

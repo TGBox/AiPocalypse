@@ -142,6 +142,14 @@ func opaque(cell: Vector2i) -> bool:
 	return object.get("opaque", false)
 
 
+## Whether somebody stands on the side of a lock where it opens without a key: "inside" is [x, y, width, height].
+static func is_inside(lock: Dictionary, cell: Vector2i) -> bool:
+	if not lock.has("inside"):
+		return false
+	var area: Array = lock["inside"]
+	return Rect2i(int(area[0]), int(area[1]), int(area[2]), int(area[3])).has_point(cell)
+
+
 ## Exit zone below a cell, empty if there is none.
 func exit_at(cell: Vector2i) -> Dictionary:
 	for raw: Variant in def.get("exits", []):

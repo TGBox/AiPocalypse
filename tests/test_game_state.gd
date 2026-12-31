@@ -74,3 +74,21 @@ func test_saves_survive_json() -> bool:
 
 func test_foreign_saves_are_refused() -> bool:
 	return GameState.from_dict({"version": 1}) == null
+
+
+func test_broken_games_are_refused() -> bool:
+	return SaveStore.parse("") == null and SaveStore.parse("{\"version\": 2") == null and SaveStore.parse("{\"version\": 2, \"hero\": {}}") == null and SaveStore.parse("[1]") == null
+
+
+## The new file replaces the old one only when it is complete.
+func test_writing_leaves_no_half_a_game() -> bool:
+	SaveStore.folder = "user://probe_"
+	var state: GameState = GameState.create(Content.load_file("heroes")["heroes"][0])
+	var worked: bool = SaveStore.write(1, state)
+	state.minutes = 7777
+	worked = SaveStore.write(1, state) and worked
+	var again: GameState = SaveStore.read(1)
+	var rest: bool = FileAccess.file_exists(SaveStore.path(1) + ".neu")
+	DirAccess.remove_absolute(SaveStore.path(1))
+	SaveStore.folder = "user://"
+	return worked and not rest and again != null and again.minutes == 7777

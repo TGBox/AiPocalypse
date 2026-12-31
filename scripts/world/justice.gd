@@ -329,9 +329,9 @@ func settle() -> void:
 		if unit.alive() and unit.side == Unit.Team.HOSTILE:
 			unit.side = Unit.Team.NEUTRAL
 		world.state.map_state()["hostile"].erase(unit.group)
-	if tellers > 0:
+	if tellers > 0 and area() != "": # In the wild and at SPATZ there is nobody to tell.
 		_accuse_in_public(dead)
-	elif not dead.is_empty():
+	elif tellers == 0 and not dead.is_empty():
 		_leave_a_riddle(dead)
 	_clear_crime()
 
