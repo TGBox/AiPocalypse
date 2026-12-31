@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.299.1
+
+- 2026-12-31 (feb5af6): fix(scenes): let rooms fill the whole width of a slide
+
 ## SemVer v0.299.0
 
-- 2026-12-31 (760c50b): feat(rules): let quirks lift an attribute above ten
+- 2026-12-31 (f719fa2): feat(rules): let quirks lift an attribute above ten
 
 ## SemVer v0.298.0
 

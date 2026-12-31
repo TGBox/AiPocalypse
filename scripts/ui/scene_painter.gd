@@ -409,11 +409,12 @@ func country(ground_line: float, soil: Color = Color(0.30, 0.28, 0.16)) -> void:
 func room(wall: Color, floor_line: float, floor_color: Color, wall_finish: FigureModel.Finish = FigureModel.Finish.PLASTER, floor_finish: FigureModel.Finish = FigureModel.Finish.PLASTER, skirting: bool = true) -> void:
 	fade(-200, floor_line, wall.darkened(0.45), wall)
 	fade(floor_line, 4, floor_color.lightened(0.05), floor_color.darkened(0.4))
-	stage("room|%s|%.0f|%s|%d|%d|%s" % [wall.to_html(), floor_line, floor_color.to_html(), wall_finish, floor_finish, skirting], func(s: StageModel) -> void:
-		s.box(-92, -206, 184, 206 + floor_line + 4, -20, 6, wall.lightened(0.06), wall_finish, 0.2)
-		s.slab(0, floor_line / 2.0 + 2.0, -8, Vector3(92, -floor_line / 2.0 + 5.0, 2), floor_color, floor_finish, 0.2, Vector3(-0.45, 0, 0))
+	var reach: float = half + 2.0 # Slides are wider than portraits.
+	stage("room|%.0f|%s|%.0f|%s|%d|%d|%s" % [reach, wall.to_html(), floor_line, floor_color.to_html(), wall_finish, floor_finish, skirting], func(s: StageModel) -> void:
+		s.box(-reach, -206, reach * 2.0, 206 + floor_line + 4, -20, 6, wall.lightened(0.06), wall_finish, 0.2)
+		s.slab(0, floor_line / 2.0 + 2.0, -8, Vector3(reach, -floor_line / 2.0 + 5.0, 2), floor_color, floor_finish, 0.2, Vector3(-0.45, 0, 0))
 		if skirting:
-			s.box(-92, floor_line - 5, 184, 6, -17, 3, wall.darkened(0.4), FigureModel.Finish.WOOD, 0.6))
+			s.box(-reach, floor_line - 5, reach * 2.0, 6, -17, 3, wall.darkened(0.4), FigureModel.Finish.WOOD, 0.6))
 	# The lamp is somewhere in front, the corners stay to themselves.
 	fade(-200, -130, Color(0, 0, 0, 0.50), Color(0, 0, 0, 0.0))
 
