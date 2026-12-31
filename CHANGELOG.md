@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.297.2
+
+- 2026-12-31 (50f5cbd): perf(figures): draw simpler figures on the map
+
 ## SemVer v0.297.1
 
-- 2026-12-31 (f69cc5e): fix(figures): build real faces, clothes and hands
+- 2026-12-31 (ab5bdb4): fix(figures): build real faces, clothes and hands
 
 ## SemVer v0.297.0
 
