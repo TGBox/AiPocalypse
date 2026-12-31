@@ -63,7 +63,16 @@ texture_format/s3tc_bptc=true
 texture_format/etc2_astc=false
 binary_format/architecture="x86_64"
 codesign/enable=false
-application/modify_resources=false
+application/modify_resources=true
+application/icon="res://assets/AiPocalypse.ico"
+application/console_wrapper_icon="res://assets/AiPocalypse.ico"
+application/file_version="{version}.0"
+application/product_version="{version}.0"
+application/company_name="TGBox"
+application/product_name="A(I)Pocalypse"
+application/file_description="A(I)Pocalypse"
+application/copyright="© 2026 TGBox"
+application/trademarks=""
 '@
 
 # Godot and git write harmless notes to stderr, Windows PowerShell would stop at the first one.
@@ -163,10 +172,10 @@ function Copy-Project {
 }
 
 function Export-Game {
-    param([string]$Project, [string]$GodotBin)
+    param([string]$Project, [string]$GodotBin, [version]$Version)
     $exe = Join-Path $Project "builds\AiPocalypse.exe"
     New-Item -ItemType Directory -Force -Path (Split-Path -Parent $exe) | Out-Null
-    [System.IO.File]::WriteAllText((Join-Path $Project "export_presets.cfg"), $Preset, (New-Object System.Text.UTF8Encoding($false)))
+    [System.IO.File]::WriteAllText((Join-Path $Project "export_presets.cfg"), $Preset.Replace("{version}", "$Version"), (New-Object System.Text.UTF8Encoding($false)))
     Write-Host "Godot liest das Projekt ein ..."
     Invoke-Tool $GodotBin @("--headless", "--path", $Project, "--import") | Out-Null
     Write-Host "Godot baut die Exe ..."
@@ -179,6 +188,12 @@ function Export-Game {
             throw "Es fehlen die Export-Vorlagen für diese Godot-Version. Einmal in Godot laden: Editor > Exportvorlagen verwalten > Herunterladen und installieren."
         }
         throw "Der Export ist fehlgeschlagen."
+    }
+    # Godot only warns if it could not write the logo and the details, the exe would keep its own.
+    $details = (Get-Item -LiteralPath $exe).VersionInfo
+    if ($details.ProductName -ne "A(I)Pocalypse" -or $details.FileVersion -ne "$Version.0") {
+        $result.Lines | Where-Object { $_ -match "error|warning|icon|rcedit" } | Select-Object -First 15 | ForEach-Object { Write-Host "  $_" }
+        throw "Logo und Dateieigenschaften fehlen in der Exe."
     }
     return $exe
 }
@@ -197,7 +212,7 @@ try {
     if (-not $Here -and @(Invoke-Git @("status", "--porcelain")).Count -gt 0) {
         Write-Host "Hinweis: Änderungen ohne Commit sind nicht dabei. Mit -Here werden sie mitgebaut." -ForegroundColor Yellow
     }
-    $built = Export-Game $work $godotBin
+    $built = Export-Game $work $godotBin $version
     $target = Join-Path $RepoRoot "builds\AiPocalypse.exe"
     New-Item -ItemType Directory -Force -Path (Split-Path -Parent $target) | Out-Null
     try {
@@ -205,6 +220,8 @@ try {
     } catch {
         throw "'$target' lässt sich nicht ersetzen. Läuft das Spiel noch?"
     }
+    # Explorer remembers the logo of an older exe with the same name.
+    Invoke-Tool "ie4uinit.exe" @("-show") | Out-Null
     $size = [math]::Round((Get-Item -LiteralPath $target).Length / 1MB)
     $seconds = [math]::Round(((Get-Date) - $started).TotalSeconds)
     Write-Host "Fertig nach $seconds s: $target ($size MB, Version $version)" -ForegroundColor Green

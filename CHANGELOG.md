@@ -1,8 +1,17 @@
 # Changelog
 
+## SemVer v0.296.3
+
+- 2026-12-31 (899a400): fix(build): write logo, version and names into the exe
+
+## SemVer v0.296.2
+
+- 2026-12-31 (d3c4398): fix(window): show the logo of the game in title bar and taskbar
+
 ## SemVer v0.296.1
 
-- 2026-12-31 (4731072): ci: import all resources before the tests run
+- 2026-12-31 (b450ce5): Merge pull request #24 from TGBox/fix/ci-import
+- 2026-12-31 (0bafd7c): ci: import all resources before the tests run
 - 2026-12-31 (02aa857): Merge pull request #23 from TGBox/feature/feinschliff
 - 2026-12-31 (7d2d811): docs(readme): describe own keys, letter sizes and the controller
 - 2026-12-31 (55db93f): fix(keys): name the chosen key in missions and messages as well
