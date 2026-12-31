@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.296.3
+
+- 2026-12-31 (899a400): fix(build): write logo, version and names into the exe
+
 ## SemVer v0.296.2
 
-- 2026-12-31 (536d6d6): fix(window): show the logo of the game in title bar and taskbar
+- 2026-12-31 (d3c4398): fix(window): show the logo of the game in title bar and taskbar
 
 ## SemVer v0.296.1
 

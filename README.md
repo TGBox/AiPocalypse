@@ -40,7 +40,7 @@ godot --path .
 .\build
 ```
 
-Sucht unter allen lokalen Branches die höchste Version und legt sie als `builds/AiPocalypse.exe` ab. Der ausgecheckte Branch bleibt, wie er ist. In VS Code geht dasselbe mit `Strg+Umschalt+B`.
+Sucht unter allen lokalen Branches die höchste Version und legt sie als `builds/AiPocalypse.exe` ab. Der ausgecheckte Branch bleibt, wie er ist. In VS Code geht dasselbe mit `Strg+Umschalt+B`. Logo, Version und die übrigen Dateieigenschaften der Exe schreibt das Skript selbst hinein, die Angaben stehen oben in `scripts/build.ps1`.
 
 | Zusatz | Wirkung |
 | --- | --- |
