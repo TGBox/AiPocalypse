@@ -17,6 +17,7 @@ var covered: bool = false
 
 var _over: bool = false
 var _panel: PanelContainer = UiKit.panel(UiKit.box(Color(0.09, 0.08, 0.05, 0.96), UiKit.AMBER, 2, 10))
+var _from: Label = UiKit.label("", 18, UiKit.GREEN)
 var _title: Label = UiKit.headline("", 24)
 var _text: Label = UiKit.wrapped("", 20, UiKit.PAPER)
 var _keys: HFlowContainer = HFlowContainer.new()
@@ -52,7 +53,7 @@ func _init() -> void:
 	var words: VBoxContainer = UiKit.column(2)
 	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	words.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	words.add_child(UiKit.label(Language.t("Nummer drei rät:"), 18, UiKit.GREEN))
+	words.add_child(_from)
 	_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	words.add_child(_title)
 	head.add_child(words)
@@ -66,9 +67,14 @@ func _init() -> void:
 		_queue.clear()
 		dismiss()
 		silenced.emit(), KeyMap.fill(Language.t("Keine Ratschläge mehr. In der Hilfe ({key:help}) lässt sich das zurücknehmen.")))
-	quiet.size_flags_horizontal = Control.SIZE_SHRINK_END
 	UiKit.size_text(quiet, 18)
-	column.add_child(quiet)
+	var clear: Button = UiKit.button(Language.t("Verstanden"), dismiss)
+	UiKit.size_text(clear, 18)
+	var answers: HBoxContainer = UiKit.row(8)
+	answers.alignment = BoxContainer.ALIGNMENT_END
+	answers.add_child(quiet)
+	answers.add_child(clear)
+	column.add_child(answers)
 	_panel.hide()
 
 
@@ -103,6 +109,7 @@ func _next() -> void:
 	if _queue.is_empty():
 		return
 	var lesson: Dictionary = Lessons.all()[_queue.pop_front()]
+	_from.text = str(lesson.get("from", Language.t("Nummer drei rät:")))
 	_title.text = str(lesson["title"])
 	_text.text = KeyMap.fill(str(lesson["text"]))
 	UiKit.clear(_keys)

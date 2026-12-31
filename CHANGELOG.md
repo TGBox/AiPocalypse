@@ -1,8 +1,12 @@
 # Changelog
 
+## SemVer v0.300.0
+
+- 2026-12-31 (7635994): feat(lessons): introduce number three before the first advice
+
 ## SemVer v0.299.1
 
-- 2026-12-31 (feb5af6): fix(scenes): let rooms fill the whole width of a slide
+- 2026-12-31 (9fc210c): fix(scenes): let rooms fill the whole width of a slide
 
 ## SemVer v0.299.0
 

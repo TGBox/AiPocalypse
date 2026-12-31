@@ -41,6 +41,7 @@ static func paint(art: String, p: ScenePainter) -> void:
 		"dog": _dog(p)
 		"hero": _hero(p)
 		"grave": _grave(p)
+		"shoe": DailyScenes.draw(DailyScenes.SHOE, "", p)
 		_: _town(p, art == "tower")
 	# Whatever happened here, it happened in the evening.
 	p.fade(-200, 2, Color(0.36, 0.16, 0.05, 0.22), Color(0.75, 0.42, 0.12, 0.10))
