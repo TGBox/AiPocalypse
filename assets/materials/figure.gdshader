@@ -4,12 +4,12 @@ render_mode unshaded, blend_disabled;
 // Turns one solid model into one small picture. The model is a list of soft shapes, see
 // FigureModel for the layout. Every pixel looks along a few rays, so edges come out smooth.
 
-const int SHAPES = 176;
+const int SHAPES = 256;
 const int ROWS = 5;
 const int NEAR = 56;
 const int DOTS = 8;
 
-uniform vec4 shapes[880];
+uniform vec4 shapes[1280];
 uniform int shape_count = 0;
 uniform float yaw = 0.0;
 uniform vec2 tile = vec2(72.0, 80.0);
@@ -119,7 +119,8 @@ float relief(vec3 p, int finish) {
 		return noise(p * vec3(0.55, 0.38, 0.55)) * 0.52 + sin(p.y * 1.7 + p.x * 0.9) * 0.07 + noise(p * 1.4) * 0.16;
 	}
 	if (finish == 2) {
-		return sin(p.x * 4.2 + p.y * 1.4 + noise(p) * 3.0) * 0.13 + noise(p * 2.0) * 0.25;
+		float strand = noise(p * vec3(3.4, 0.75, 3.4)) * 0.34 + noise(p * vec3(7.0, 1.3, 7.0)) * 0.12;
+		return strand + noise(p * 0.8) * 0.18;
 	}
 	if (finish == 4) {
 		return noise(p * 0.9) * 0.3;
@@ -246,8 +247,9 @@ vec4 look_along(vec2 at, int near[NEAR], int count, float from, float to, mat3 t
 		color = mix(color, color * vec3(1.06, 0.76, 0.70), smoothstep(0.45, 0.9, coarse) * 0.35);
 		shine = 0.10;
 	} else if (finish == 2) {
-		color *= 0.75 + 0.5 * fine;
-		shine = 0.12;
+		color *= 0.66 + 0.44 * noise(p * vec3(4.4, 0.9, 4.4)) + 0.24 * coarse;
+		shine = 0.16;
+		tight = 18.0;
 	} else if (finish == 3) {
 		color *= 0.72 + 0.55 * coarse;
 		color = mix(color, vec3(0.16, 0.06, 0.02), smoothstep(0.62, 0.85, noise(p * 0.8 + 7.0)) * 0.55);
@@ -331,7 +333,7 @@ void fragment() {
 		bool close = length(off) < reach;
 		if (close && int(a.w + 0.5) % 16 == 2 && shapes[i * ROWS + 2].w > 0.9999) {
 			// Long flat pieces would be in everybody's way with a round border.
-			vec3 half_size = shapes[i * ROWS + 1].xyz + shapes[i * ROWS + 4].x * 0.3 + 1.6 / detail;
+			vec3 half_size = shapes[i * ROWS + 1].xyz + shapes[i * ROWS + 4].x * 0.7 + 1.6 / detail;
 			vec2 extent = vec2(abs(c) * half_size.x + abs(s) * half_size.z, cos(pitch) * half_size.y + sin(pitch) * (abs(s) * half_size.x + abs(c) * half_size.z));
 			close = off.x < extent.x && off.y < extent.y;
 		}

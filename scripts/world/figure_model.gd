@@ -10,7 +10,7 @@ enum Join { NEW, SOFT, CUT, PAINT }
 ## How a surface takes the light.
 enum Finish { CLOTH, SKIN, HAIR, METAL, LEATHER, SHELL, WOOD, GLASS, GLOW, WATER, MASONRY, PLASTER, BOARDS, GRASS, TILES, ROCK, WET }
 
-const MAX_SHAPES: int = 176
+const MAX_SHAPES: int = 256
 const ROWS: int = 5
 const MAX_DOTS: int = 8
 
@@ -32,6 +32,7 @@ var count: int = 0
 var dots: Array[Dictionary] = []
 
 var _group: int = -1
+var _last_group: int = -1
 
 
 ## The group that new shapes with Join.SOFT, CUT and PAINT belong to.
@@ -85,6 +86,57 @@ func paint_block(at: Vector3, half: Vector3, color: Color, finish: Finish = Fini
 
 func paint_limb(from: Vector3, to: Vector3, thick: float, color: Color, finish: Finish = Finish.CLOTH) -> void:
 	limb(from, to, thick, thick, color, finish, Join.PAINT)
+
+
+## Where somebody looking along the z axis meets the shapes of a group: z in front of the point,
+## or behind it with "way" -1. Things that lie on skin or cloth get their place from this.
+func surface(id: int, x: float, y: float, way: float = 1.0) -> float:
+	var z: float = 9.0 * way
+	var size: float = _scale()
+	for step: int in 14:
+		var gap: float = _distance(id, frame * Vector3(x, y, z)) / size
+		if gap < 0.02:
+			break
+		z -= gap * way
+		if z * way < -4.0:
+			return 0.0
+	return z
+
+
+## The same sum as in the shader, for the soft shapes bodies are made of.
+func _distance(id: int, point: Vector3) -> float:
+	var out: float = 1000.0
+	for i: int in count:
+		var row: int = i * ROWS
+		if roundi(data[row + 4].w) != id:
+			continue
+		var kind: int = roundi(data[row].w)
+		@warning_ignore("integer_division")
+		var join: int = kind / 16
+		if join == Join.PAINT:
+			continue
+		var from: Vector3 = point - _narrow(data[row])
+		var form: Vector3 = _narrow(data[row + 1])
+		var gap: float = 1000.0
+		match kind % 16:
+			Shape.BALL:
+				var turned: Vector3 = Quaternion(data[row + 2].x, data[row + 2].y, data[row + 2].z, data[row + 2].w).inverse() * from
+				var near: float = (turned / form).length()
+				gap = near * (near - 1.0) / maxf((turned / (form * form)).length(), 0.0001)
+			Shape.LIMB:
+				var along: Vector3 = form - _narrow(data[row])
+				var share: float = clampf(from.dot(along) / maxf(along.length_squared(), 0.0001), 0.0, 1.0)
+				gap = (from - along * share).length() - lerpf(data[row + 1].w, data[row + 4].y, share)
+			_:
+				continue
+		var soft: float = maxf(data[row + 4].x, 0.001)
+		if join == Join.CUT:
+			var bite: float = maxf(soft - absf(out + gap), 0.0) / soft
+			out = maxf(out, -gap) + bite * bite * soft * 0.25
+		else:
+			var blend: float = maxf(soft - absf(out - gap), 0.0) / soft
+			out = minf(out, gap) - blend * blend * soft * 0.25
+	return out
 
 
 ## "size" is in pixels.
@@ -142,7 +194,8 @@ func _add(shape: Shape, join: Join, at: Vector3, form: Vector4, turn: Basis, col
 		push_warning("Figure has too many shapes.")
 		return
 	if join == Join.NEW:
-		_group += 1
+		_last_group += 1
+		_group = _last_group
 	var quat: Quaternion = (frame.basis.orthonormalized() * turn).get_rotation_quaternion()
 	if quat.w < 0.0:
 		quat = -quat
@@ -151,5 +204,5 @@ func _add(shape: Shape, join: Join, at: Vector3, form: Vector4, turn: Basis, col
 	data.append(form)
 	data.append(Vector4(quat.x, quat.y, quat.z, quat.w))
 	data.append(Vector4(light.r, light.g, light.b, float(finish)))
-	data.append(Vector4(soft * _scale(), end, reach + soft * _scale() * 0.3, float(_group)))
+	data.append(Vector4(soft * _scale(), end, reach + soft * _scale() * 0.7, float(_group)))
 	count += 1

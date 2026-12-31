@@ -1,8 +1,13 @@
 # Changelog
 
+## SemVer v0.297.0
+
+- 2026-12-31 (8b9bc8d): feat(figures): let models carry more and finer shapes
+
 ## SemVer v0.296.3
 
-- 2026-12-31 (899a400): fix(build): write logo, version and names into the exe
+- 2026-12-31 (60400d5): Merge pull request #25 from TGBox/feature/exe-logo
+- 2026-12-31 (e40812a): fix(build): write logo, version and names into the exe
 
 ## SemVer v0.296.2
 
